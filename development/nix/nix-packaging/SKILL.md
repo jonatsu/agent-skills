@@ -1,6 +1,6 @@
 ---
 name: nix-packaging
-description: "Package software for Nix as a derivation, from source or from a prebuilt .deb, .rpm, tarball, or AppImage. Use when writing or fixing a mkDerivation, fetching and hashing sources, sorting build and runtime dependencies, fixing a prebuilt binary's missing libraries, or wrapping a program with makeWrapper or an FHS environment. For flake structure and inputs, use nix-flakes."
+description: "Package software for Nix as a derivation, from source or from a prebuilt .deb, .rpm, tarball, or AppImage. Use when writing or fixing a mkDerivation, fetching and hashing sources, bumping a package's version with nix-update or its update script, sorting build and runtime dependencies, fixing a prebuilt binary's missing libraries, or wrapping a program with makeWrapper or an FHS environment. For flake structure and inputs, use nix-flakes."
 license: MIT
 metadata:
   author: Joonas Onatsu
@@ -45,6 +45,9 @@ Use `lib.fakeHash` only while scaffolding: the first build fails and prints the 
 # For .zip archives, add unzip to nativeBuildInputs
 nativeBuildInputs = [ unzip ];
 ```
+
+Before bumping a package's version, or adding or filtering update scripts, read
+[references/update-scripts.md](references/update-scripts.md).
 
 ## Step 3: Write Derivation
 
@@ -233,6 +236,12 @@ stdenv.mkDerivation {
   '';
 }
 ```
+
+An add-on bundle can hold only the add-ons and their launchers, not the base distribution. A tool that validates its
+install directory then rejects the bundle: give it the base package's path, and the bundle's path through the variable
+the package reads add-ons from, both in the wrapper. PyGhidra, for example, needs
+`GHIDRA_INSTALL_DIR=${pkgs.ghidra}/lib/ghidra` and `NIX_GHIDRAHOME=${ghidra.withExtensions (…)}/lib/ghidra/Ghidra`,
+because `ghidra.withExtensions` joins only the extensions.
 
 ## Step 5: Test the Package
 
