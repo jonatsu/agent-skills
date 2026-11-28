@@ -49,41 +49,41 @@ provenance and ABI checks.
 Constants can identify an algorithm family but do not prove its mode, key source, purpose, or security consequence.\
 Distinguish software implementations from hardware-offload wrappers by following their actual callees and operations.
 
-| Algorithm        | Markers                                      | Interpretation                                     |
-| ---------------- | -------------------------------------------- | -------------------------------------------------- |
-| MD5              | `67452301 EFCDAB89 98BADCFE 10325476`        | Initial state, also shared with part of SHA-1      |
-| MD5              | `D76AA478 E8C7B756 242070DB C1BDCEEE`        | First four round-table values                      |
-| SHA-1            | MD5's initial words plus `C3D2E1F0`          | Initial state                                      |
-| SHA-1            | `5A827999 6ED9EBA1 8F1BBCDC CA62C1D6`        | Round constants                                    |
-| SHA-256          | `6A09E667 BB67AE85 3C6EF372 A54FF53A`        | First four initial-state words                     |
-| SHA-256          | `428A2F98 71374491 B5C0FBCF E9B5DBA5`        | First four round constants                         |
-| SHA-512          | `6A09E667F3BCC908`                           | First initial-state word; verify 64-bit operations |
-| HMAC             | Repeated bytes `36` and `5C`                 | Inner/outer key pads; check hash composition       |
-| CRC32            | `EDB88320`                                   | Reversed polynomial                                |
-| CRC32-C          | `82F63B78`                                   | Castagnoli polynomial                              |
-| AES              | `63 7C 77 7B F2 6B 6F C5`                    | Start of forward S-box                             |
-| AES inverse      | `52 09 6A D5 30 36 A5 38`                    | Start of inverse S-box; mode remains unresolved    |
-| RC4              | 256-byte state and initialisation/swap loops | Check key scheduling and stream operations         |
-| Salsa20/ChaCha20 | `61707865 3320646E 79622D32 6B206574`        | Little-endian words for `expand 32-byte k`         |
-| Poly1305         | `0FFFFFFC` and related masks                 | Candidate key-clamping operations                  |
+| Algorithm | Markers | Interpretation |
+| -- | -- | -- |
+| MD5 | `67452301 EFCDAB89 98BADCFE 10325476` | Initial state, also shared with part of SHA-1 |
+| MD5 | `D76AA478 E8C7B756 242070DB C1BDCEEE` | First four round-table values |
+| SHA-1 | MD5's initial words plus `C3D2E1F0` | Initial state |
+| SHA-1 | `5A827999 6ED9EBA1 8F1BBCDC CA62C1D6` | Round constants |
+| SHA-256 | `6A09E667 BB67AE85 3C6EF372 A54FF53A` | First four initial-state words |
+| SHA-256 | `428A2F98 71374491 B5C0FBCF E9B5DBA5` | First four round constants |
+| SHA-512 | `6A09E667F3BCC908` | First initial-state word; verify 64-bit operations |
+| HMAC | Repeated bytes `36` and `5C` | Inner/outer key pads; check hash composition |
+| CRC32 | `EDB88320` | Reversed polynomial |
+| CRC32-C | `82F63B78` | Castagnoli polynomial |
+| AES | `63 7C 77 7B F2 6B 6F C5` | Start of forward S-box |
+| AES inverse | `52 09 6A D5 30 36 A5 38` | Start of inverse S-box; mode remains unresolved |
+| RC4 | 256-byte state and initialisation/swap loops | Check key scheduling and stream operations |
+| Salsa20/ChaCha20 | `61707865 3320646E 79622D32 6B206574` | Little-endian words for `expand 32-byte k` |
+| Poly1305 | `0FFFFFFC` and related masks | Candidate key-clamping operations |
 
 Base64 uses `ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/`; the URL-safe variant uses `-` and `_`.\
 Base32 uses `ABCDEFGHIJKLMNOPQRSTUVWXYZ234567`; hexadecimal encoders can expose `0123456789abcdef` or its uppercase\
 variant. Check table use before identifying a decoder or encoder.
 
-| Format | Initial bytes or marker                                                    |
-| ------ | -------------------------------------------------------------------------- |
-| zlib   | `78 01`, `78 9C`, or `78 DA`, subject to header validation                 |
-| gzip   | `1F 8B`                                                                    |
-| ZIP    | `50 4B 03 04`                                                              |
-| bzip2  | `42 5A 68`                                                                 |
-| LZMA   | Candidate `5D 00 00` plus dictionary-size fields; validate the full header |
-| ELF    | `7F 45 4C 46`                                                              |
-| CramFS | `45 3D CD 28` little-endian magic                                          |
-| PNG    | `89 50 4E 47 0D 0A 1A 0A`                                                  |
-| JPEG   | `FF D8 FF`                                                                 |
-| PDF    | `25 50 44 46`                                                              |
-| SQLite | `SQLite format 3` followed by NUL                                          |
+| Format | Initial bytes or marker |
+| -- | -- |
+| zlib | `78 01`, `78 9C`, or `78 DA`, subject to header validation |
+| gzip | `1F 8B` |
+| ZIP | `50 4B 03 04` |
+| bzip2 | `42 5A 68` |
+| LZMA | Candidate `5D 00 00` plus dictionary-size fields; validate the full header |
+| ELF | `7F 45 4C 46` |
+| CramFS | `45 3D CD 28` little-endian magic |
+| PNG | `89 50 4E 47 0D 0A 1A 0A` |
+| JPEG | `FF D8 FF` |
+| PDF | `25 50 44 46` |
+| SQLite | `SQLite format 3` followed by NUL |
 
 `DEADBEEF` and `DEADC0DE` can be sentinel or fill values. `CAFEBABE` and `FEEDFACE` can be file-format markers or\
 deliberately reused sentinels. Interpret runtime fill patterns against the actual compiler and operating system,\
@@ -91,14 +91,14 @@ including Windows-specific patterns when that platform applies.
 
 ## Call-pattern fingerprints
 
-| Observed relationship                            | Candidate role  | Verification                               |
-| ------------------------------------------------ | --------------- | ------------------------------------------ |
-| Size to pointer, later release of that pointer   | Allocation/free | Follow ownership and failure handling      |
-| Same object around a critical region             | Lock/unlock     | Verify exclusion behavior and nesting      |
-| Path and flags to handle, later handle-only call | Open/close      | Check handle uses and error values         |
-| Context creation followed by teardown            | Init/destroy    | Follow the object's lifetime               |
-| Increment/decrement, destruction at zero         | Ref/unref       | Confirm shared counter and destructor path |
-| Build a request, then parse related output       | Protocol pair   | Verify command discriminator and layouts   |
+| Observed relationship | Candidate role | Verification |
+| -- | -- | -- |
+| Size to pointer, later release of that pointer | Allocation/free | Follow ownership and failure handling |
+| Same object around a critical region | Lock/unlock | Verify exclusion behavior and nesting |
+| Path and flags to handle, later handle-only call | Open/close | Check handle uses and error values |
+| Context creation followed by teardown | Init/destroy | Follow the object's lifetime |
+| Increment/decrement, destruction at zero | Ref/unref | Confirm shared counter and destructor path |
+| Build a request, then parse related output | Protocol pair | Verify command discriminator and layouts |
 
 Memory-operation candidates include `(dst, src, count)` and `(dst, value, count)` patterns. Comparison candidates often\
 return zero for equality; confirm both comparison and result tests. Format-string arguments identify formatting\
@@ -118,17 +118,17 @@ size can bound the object only when it allocates one object, rather than an arra
 alignment, flexible arrays, unions, and ownership before assigning a final size. An apparent pointer offset in C can be\
 scaled by the inferred pointee type; verify effective byte offsets in instructions.
 
-| Observed use                       | Candidate field                                                      |
-| ---------------------------------- | -------------------------------------------------------------------- |
-| Called indirectly                  | Function pointer or pointer-table entry                              |
-| Passed to string routines          | Character data, requiring pointer versus inline-array discrimination |
-| Used as a memory-copy count        | Byte count or size value                                             |
-| Incremented across operations      | Counter or index                                                     |
-| Decremented to zero before release | Reference count                                                      |
-| Compared against a small set       | State or enum                                                        |
-| Masked and shifted                 | Flags or packed fields                                               |
-| Multiplied with another field      | Dimension or element-count calculation                               |
-| Validated at initialisation        | Possible magic/version discriminator                                 |
+| Observed use | Candidate field |
+| -- | -- |
+| Called indirectly | Function pointer or pointer-table entry |
+| Passed to string routines | Character data, requiring pointer versus inline-array discrimination |
+| Used as a memory-copy count | Byte count or size value |
+| Incremented across operations | Counter or index |
+| Decremented to zero before release | Reference count |
+| Compared against a small set | State or enum |
+| Masked and shifted | Flags or packed fields |
+| Multiplied with another field | Dimension or element-count calculation |
+| Validated at initialisation | Possible magic/version discriminator |
 
 Access width establishes storage width; alignment only supplies supporting evidence. Four-byte alignment alone does not\
 prove an integer, and eight-byte alignment alone does not prove a 64-bit field. Separate inline arrays from pointers by\

@@ -31,36 +31,36 @@ owns the product.
 
 ### Route to a sibling skill
 
-| Task                                                                       | Skill                              |
-| -------------------------------------------------------------------------- | ---------------------------------- |
-| Configure a control, and prove on the artefact that it took effect         | **yocto-security-hardening**       |
+| Task | Skill |
+| -- | -- |
+| Configure a control, and prove on the artefact that it took effect | **yocto-security-hardening** |
 | Which known vulnerabilities affect this image; SBOM; VEX; CVE release gate | **yocto-vulnerability-management** |
-| BitBake mechanics, recipes, `.bbappend`, licence obligations               | **yocto-openembedded-development** |
-| U-Boot verified boot and FIT verification                                  | **u-boot-development**             |
-| Runtime kernel, driver or OTA behaviour on a booted board                  | **embedded-linux-bringup**         |
+| BitBake mechanics, recipes, `.bbappend`, licence obligations | **yocto-openembedded-development** |
+| U-Boot verified boot and FIT verification | **u-boot-development** |
+| Runtime kernel, driver or OTA behaviour on a booted board | **embedded-linux-bringup** |
 
 ### Route the task to a reference
 
-| Task or symptom                                                                           | Reference                                  |
-| ----------------------------------------------------------------------------------------- | ------------------------------------------ |
-| "Audit this image"; no build tree; which release is this; is this what ships              | `references/auditing-without-metadata.md`  |
-| Running Lynis, OpenSCAP, `buck-security`, `check_security.bbclass`; what they skip        | `references/running-the-auditors.md`       |
-| Running `testimage`; what a green suite means; container obstacles; reading skips         | `references/oeqa-security-suites.md`       |
+| Task or symptom | Reference |
+| -- | -- |
+| "Audit this image"; no build tree; which release is this; is this what ships | `references/auditing-without-metadata.md` |
+| Running Lynis, OpenSCAP, `buck-security`, `check_security.bbclass`; what they skip | `references/running-the-auditors.md` |
+| Running `testimage`; what a green suite means; container obstacles; reading skips | `references/oeqa-security-suites.md` |
 | `checksec` over a rootfs; kernel hardening symbols; a wall of red that is mostly intended | `references/binary-and-kernel-findings.md` |
-| Credentials, SSH exposure, what starts and listens, setuid, mount options, MAC policy     | `references/configuration-findings.md`     |
-| Turning findings into a CI gate; baselines and drift; severity; writing the report        | `references/gating-and-reporting.md`       |
+| Credentials, SSH exposure, what starts and listens, setuid, mount options, MAC policy | `references/configuration-findings.md` |
+| Turning findings into a CI gate; baselines and drift; severity; writing the report | `references/gating-and-reporting.md` |
 
 ## Provenance gate
 
 Establish what the artefact is before auditing it. An audit of the wrong image produces confident reassurance
 about something that does not ship.
 
-| Question               | Where the answer is                                        |
-| ---------------------- | ---------------------------------------------------------- |
-| Which release?         | `DISTRO_VERSION` in `testdata.json`; else package versions |
-| Which recipe built it? | `PN` in `testdata.json`, never the filename                |
-| What is installed?     | the `.manifest` beside the image                           |
-| Is this what ships?    | ask. Nothing in the artefact answers it                    |
+| Question | Where the answer is |
+| -- | -- |
+| Which release? | `DISTRO_VERSION` in `testdata.json`; else package versions |
+| Which recipe built it? | `PN` in `testdata.json`, never the filename |
+| What is installed? | the `.manifest` beside the image |
+| Is this what ships? | ask. Nothing in the artefact answers it |
 
 The filename really does lie. `meta-security`'s `security-test-image` deploys artefacts named
 `security-build-image-*`, because the base recipe it `require`s exports `IMAGE_BASENAME`. Two image recipes

@@ -85,11 +85,11 @@ reference file nobody wrote. Treat a skill that only its author has scored as un
 
 Report the verdict as one of three words, then one sentence in the skill's terms.
 
-| Verdict               | Condition                                                                                 |
-| --------------------- | ----------------------------------------------------------------------------------------- |
-| `Ready`               | No Must fix finding is open.                                                              |
-| `Ready after changes` | Fixing the listed findings makes the skill ready, with no rework.                         |
-| `Not ready`           | It needs rework, such as a split or a redesign, or a decision the findings cannot settle. |
+| Verdict | Condition |
+| -- | -- |
+| `Ready` | No Must fix finding is open. |
+| `Ready after changes` | Fixing the listed findings makes the skill ready, with no rework. |
+| `Not ready` | It needs rework, such as a split or a redesign, or a decision the findings cannot settle. |
 
 **The sentence states the evidence behind the verdict.** Without a full evaluation, a `Ready` sentence names the
 behavior that remains unmeasured, such as "Ready: passes review lite; discovery and execution on Codex are

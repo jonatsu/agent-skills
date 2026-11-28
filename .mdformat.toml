@@ -5,3 +5,7 @@ end_of_line = "lf"
 number = true
 wrap = "keep"
 codeformatters = []
+
+# Padded cells make a one-row edit re-pad the whole table; compact tables render the same.
+[plugin.tables]
+compact_tables = true

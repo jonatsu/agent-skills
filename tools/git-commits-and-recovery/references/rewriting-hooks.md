@@ -30,14 +30,14 @@ are ordinary.
 **`--git-path` is absolute only from a linked worktree, or when `core.hooksPath` is itself absolute.**
 Otherwise it is relative to the **current directory**. Measured the same day, from two levels down:
 
-| Configuration                            | `git rev-parse --git-path hooks/pre-commit` |
-| ---------------------------------------- | ------------------------------------------- |
-| Plain clone, from the root               | `.git/hooks/pre-commit`                     |
-| Plain clone, two levels down             | `../../.git/hooks/pre-commit`               |
-| `core.hooksPath=.husky`, from the root   | `.husky/pre-commit`                         |
-| `core.hooksPath=.husky`, two levels down | `../../.husky/pre-commit`                   |
-| `core.hooksPath=/abs/path`               | `/abs/path/pre-commit`                      |
-| Linked worktree                          | `/abs/path/to/main/.git/hooks/pre-commit`   |
+| Configuration | `git rev-parse --git-path hooks/pre-commit` |
+| -- | -- |
+| Plain clone, from the root | `.git/hooks/pre-commit` |
+| Plain clone, two levels down | `../../.git/hooks/pre-commit` |
+| `core.hooksPath=.husky`, from the root | `.husky/pre-commit` |
+| `core.hooksPath=.husky`, two levels down | `../../.husky/pre-commit` |
+| `core.hooksPath=/abs/path` | `/abs/path/pre-commit` |
+| Linked worktree | `/abs/path/to/main/.git/hooks/pre-commit` |
 
 Husky sets `core.hooksPath` **relatively**, so the redirected case is exactly as unsafe as the plain one. Resolve the
 path afresh where you use it, rather than storing the string and reusing it from elsewhere.

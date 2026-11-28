@@ -17,19 +17,19 @@ states.
 
 ## Comparison
 
-| Framework                 | Licence      | Runs on an MCU target                               | Heap, exceptions, RTTI, language level                             | Mocking                                       | Release and maintenance                                        |
-| ------------------------- | ------------ | --------------------------------------------------- | ------------------------------------------------------------------ | --------------------------------------------- | -------------------------------------------------------------- |
-| CppUTest                  | BSD-3-Clause | Yes when built with its library-disable options     | Leak detector replaces `new`, `delete`, and `malloc` with a header | CppUMock, in `CppUTestExt`                    | v4.0 (2020-05-27); HEAD 2026-11-03; slow release cadence       |
-| Unity                     | MIT          | Yes                                                 | No heap use stated; C only                                         | Through CMock                                 | v2.7.0 (2026-07-16); HEAD 2026-10-31                           |
-| CMock                     | MIT          | Mocks run on target or host; generator needs Ruby   | Mock runtime is C                                                  | Header-driven generation for Unity            | v2.7.0 (2026-07-16); HEAD 2026-10-17                           |
-| GoogleTest and GoogleMock | BSD-3-Clause | Host only in practice (inference)                   | C++17 minimum; exceptions and RTTI autodetected                    | Virtual methods only                          | v1.18.0 (2026-08-10); HEAD 2026-11-17                          |
-| Catch2                    | BSL-1.0      | Host (inference)                                    | C++14 minimum; exceptions on by default, experimental off switch   | None                                          | v3.16.1 (2026-10-08); HEAD 2026-11-15                          |
-| doctest                   | MIT          | Host (inference)                                    | C++11; exceptions can be disabled by a macro                       | None                                          | v2.5.3 (2026-07-06); master HEAD 2026-03-27; moderate activity |
-| cmocka                    | Apache-2.0   | Yes: needs only the standard C library, no `fork()` | C99; no heap or C++ need stated                                    | Built in: `will_return`, `expect_*`, `mock()` | 2.0.2 (2026-01-12) on GitLab; maintained                       |
-| Check                     | LGPL-2.1     | No: host only, tests run in a forked process        | C only                                                             | None                                          | 0.15.2 (2020-08-07); HEAD 2026-07-13; low activity             |
-| Criterion                 | MIT          | No: host only                                       | C99 and C++11                                                      | None stated (inference: none)                 | v2.5.0 (2026-10-03); HEAD 2026-11-14                           |
-| Zephyr ztest with FFF     | Unverified   | Yes, inside Zephyr, on boards and simulators        | C; part of the Zephyr tree                                         | FFF: `DEFINE_FAKE_VOID_FUN`, `RESET_FAKE`     | Ships with Zephyr 4.5.0 (2026-10-28)                           |
-| systemd test macros       | Unverified   | Not applicable: host tests of systemd itself        | C                                                                  | None                                          | In `src/shared/tests.h` at v260.7                              |
+| Framework | Licence | Runs on an MCU target | Heap, exceptions, RTTI, language level | Mocking | Release and maintenance |
+| -- | -- | -- | -- | -- | -- |
+| CppUTest | BSD-3-Clause | Yes when built with its library-disable options | Leak detector replaces `new`, `delete`, and `malloc` with a header | CppUMock, in `CppUTestExt` | v4.0 (2020-05-27); HEAD 2026-11-03; slow release cadence |
+| Unity | MIT | Yes | No heap use stated; C only | Through CMock | v2.7.0 (2026-07-16); HEAD 2026-10-31 |
+| CMock | MIT | Mocks run on target or host; generator needs Ruby | Mock runtime is C | Header-driven generation for Unity | v2.7.0 (2026-07-16); HEAD 2026-10-17 |
+| GoogleTest and GoogleMock | BSD-3-Clause | Host only in practice (inference) | C++17 minimum; exceptions and RTTI autodetected | Virtual methods only | v1.18.0 (2026-08-10); HEAD 2026-11-17 |
+| Catch2 | BSL-1.0 | Host (inference) | C++14 minimum; exceptions on by default, experimental off switch | None | v3.16.1 (2026-10-08); HEAD 2026-11-15 |
+| doctest | MIT | Host (inference) | C++11; exceptions can be disabled by a macro | None | v2.5.3 (2026-07-06); master HEAD 2026-03-27; moderate activity |
+| cmocka | Apache-2.0 | Yes: needs only the standard C library, no `fork()` | C99; no heap or C++ need stated | Built in: `will_return`, `expect_*`, `mock()` | 2.0.2 (2026-01-12) on GitLab; maintained |
+| Check | LGPL-2.1 | No: host only, tests run in a forked process | C only | None | 0.15.2 (2020-08-07); HEAD 2026-07-13; low activity |
+| Criterion | MIT | No: host only | C99 and C++11 | None stated (inference: none) | v2.5.0 (2026-10-03); HEAD 2026-11-14 |
+| Zephyr ztest with FFF | Unverified | Yes, inside Zephyr, on boards and simulators | C; part of the Zephyr tree | FFF: `DEFINE_FAKE_VOID_FUN`, `RESET_FAKE` | Ships with Zephyr 4.5.0 (2026-10-28) |
+| systemd test macros | Unverified | Not applicable: host tests of systemd itself | C | None | In `src/shared/tests.h` at v260.7 |
 
 ## Notes per Framework
 

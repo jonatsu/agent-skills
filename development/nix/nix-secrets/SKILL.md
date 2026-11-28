@@ -20,15 +20,15 @@ the world-readable Nix store.
 
 ### Decision matrix
 
-| Criterion            | agenix                       | sops-nix                              |
-| -------------------- | ---------------------------- | ------------------------------------- |
-| Simplicity           | Simpler: one file per secret | More complex: structured files        |
-| Encryption           | age (SSH keys)               | age, GPG, AWS KMS, GCP KMS, Vault     |
-| Secret structure     | One secret per `.age` file   | Multiple secrets per YAML/JSON file   |
-| Templates            | No                           | Yes: embed secrets in config files    |
-| Eval-time validation | No                           | Yes: checks sops files against config |
-| Scalability          | Good for few secrets         | Better for many grouped secrets       |
-| Home-manager         | Supported                    | Supported (requires systemd/user)     |
+| Criterion | agenix | sops-nix |
+| -- | -- | -- |
+| Simplicity | Simpler: one file per secret | More complex: structured files |
+| Encryption | age (SSH keys) | age, GPG, AWS KMS, GCP KMS, Vault |
+| Secret structure | One secret per `.age` file | Multiple secrets per YAML/JSON file |
+| Templates | No | Yes: embed secrets in config files |
+| Eval-time validation | No | Yes: checks sops files against config |
+| Scalability | Good for few secrets | Better for many grouped secrets |
+| Home-manager | Supported | Supported (requires systemd/user) |
 
 **Recommendation**: Start with agenix. Graduate to sops-nix when one-file-per-secret becomes painful.
 

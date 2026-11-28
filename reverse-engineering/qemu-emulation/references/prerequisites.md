@@ -10,14 +10,14 @@ package exists for the host release and supplies the required executable before 
 systems, `apt-cache policy PACKAGE` and `apt-cache show PACKAGE` inspect catalogue availability;\
 `dpkg -S /absolute/executable` identifies the installed provider. Other distributions require their native equivalents.
 
-| Selected operation           | Candidate dependency to verify                                                               |
-| ---------------------------- | -------------------------------------------------------------------------------------------- |
-| Linux user-mode emulation    | Target-specific `qemu-*` executable; often `qemu-user` on Debian/Ubuntu                      |
-| ARM system emulation         | `qemu-system-arm`; often package `qemu-system-arm` on Debian/Ubuntu                          |
-| Cross-architecture debugging | GDB with the guest target; often `gdb-multiarch` on Debian/Ubuntu                            |
-| Inspect guest ELF metadata   | `readelf` and an architecture-capable disassembler; package varies by target                 |
-| Dynamic guest program        | Guest runtime loader plus matching ABI libraries from the supplied rootfs/sysroot            |
-| System boot                  | Compatible kernel/firmware, DTB where required, root filesystem, and supported machine model |
+| Selected operation | Candidate dependency to verify |
+| -- | -- |
+| Linux user-mode emulation | Target-specific `qemu-*` executable; often `qemu-user` on Debian/Ubuntu |
+| ARM system emulation | `qemu-system-arm`; often package `qemu-system-arm` on Debian/Ubuntu |
+| Cross-architecture debugging | GDB with the guest target; often `gdb-multiarch` on Debian/Ubuntu |
+| Inspect guest ELF metadata | `readelf` and an architecture-capable disassembler; package varies by target |
+| Dynamic guest program | Guest runtime loader plus matching ABI libraries from the supplied rootfs/sysroot |
+| System boot | Compatible kernel/firmware, DTB where required, root filesystem, and supported machine model |
 
 These names are candidates, not portable installation commands. Verify installed versions and repository metadata\
 locally. A cross-compiler is needed to build guest code, not necessarily to execute an already supplied guest binary. A\

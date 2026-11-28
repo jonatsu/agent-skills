@@ -12,11 +12,11 @@ All three skills improve on the base model, on both Sonnet and Opus. Scores belo
 `10-compatible-migration`. Seven long skill-arm documents were first graded from a truncated copy; the scores below use
 their full regrade, described in `2026-11-17-pipeline-skills-round-2.md`:
 
-| Skill                     | Sonnet without | Sonnet with | Opus without | Opus with |
-| ------------------------- | -------------- | ----------- | ------------ | --------- |
-| `idea-brainstorming`      | 0.81           | 0.93        | 0.82         | 0.93      |
-| `technical-design`        | 0.79           | 0.91        | 0.79         | 0.91      |
-| `implementation-planning` | 0.71           | 0.97        | 0.79         | 0.97      |
+| Skill | Sonnet without | Sonnet with | Opus without | Opus with |
+| -- | -- | -- | -- | -- |
+| `idea-brainstorming` | 0.81 | 0.93 | 0.82 | 0.93 |
+| `technical-design` | 0.79 | 0.91 | 0.79 | 0.91 |
+| `implementation-planning` | 0.71 | 0.97 | 0.79 | 0.97 |
 
 The largest gains are where the base model overreaches. Without the skill, both models planned
 `07-requirements-with-design-gap` by inventing the missing architecture (queued jobs, encryption scheme, status codes)
@@ -44,11 +44,11 @@ belongs in a spec but not that architecture-dependent evidence belongs to techni
 ones together (`b4dd870`). `technical-design` now keeps designing what holds under any answer while a proposed spec
 is open (`4b2df37`). The affected cases ran three more times per model with the skill, graded the same way:
 
-| Case                         | Sonnet runs    | Opus runs       |
-| ---------------------------- | -------------- | --------------- |
-| `no-spec-design-grows-large` | 1.0, 1.0, 1.0  | 0.9, 0.9, 0.9   |
-| `multi-outcome-scope`        | 1.0, 1.0, 1.0  | 1.0, 1.0, 1.0   |
-| `composable-branches`        | 1.0, 0.5, 0.33 | 0.83, 0.83, 1.0 |
+| Case | Sonnet runs | Opus runs |
+| -- | -- | -- |
+| `no-spec-design-grows-large` | 1.0, 1.0, 1.0 | 0.9, 0.9, 0.9 |
+| `multi-outcome-scope` | 1.0, 1.0, 1.0 | 1.0, 1.0, 1.0 |
+| `composable-branches` | 1.0, 0.5, 0.33 | 0.83, 0.83, 1.0 |
 
 Every run of `no-spec-design-grows-large` now continues the design; Opus loses half an outcome for keeping the
 decision in its reply rather than a written design basis. `multi-outcome-scope` shows that the composition rule did

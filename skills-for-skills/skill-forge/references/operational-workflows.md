@@ -12,14 +12,14 @@ number of authoring steps do not create a need for operational machinery.
 For each consequential operation, answer the following from the task's requirements and verified tool
 contracts. Group operations when they share the same conditions and recovery behavior.
 
-| Establish                | What the author must settle                                                                                                    |
-| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
-| Authoritative state      | Name the record or service that governs the decision, how to read it, and the identity or revision the observation belongs to. |
-| Entry conditions         | State what must hold before acting and when to recheck observations that may have changed.                                     |
-| Allowed effects          | Name the changes this operation may make under the authority already granted.                                                  |
-| Enforcement ownership    | Identify the tool, runtime, script, or person responsible for each requirement and what that owner can actually guarantee.     |
-| Completion evidence      | Define the observation that proves the intended result and distinguishes it from partial or uncertain completion.              |
-| Failure and continuation | Specify the response to interruption, conflicting state, and a later invocation, including the evidence needed to continue.    |
+| Establish | What the author must settle |
+| -- | -- |
+| Authoritative state | Name the record or service that governs the decision, how to read it, and the identity or revision the observation belongs to. |
+| Entry conditions | State what must hold before acting and when to recheck observations that may have changed. |
+| Allowed effects | Name the changes this operation may make under the authority already granted. |
+| Enforcement ownership | Identify the tool, runtime, script, or person responsible for each requirement and what that owner can actually guarantee. |
+| Completion evidence | Define the observation that proves the intended result and distinguishes it from partial or uncertain completion. |
+| Failure and continuation | Specify the response to interruption, conflicting state, and a later invocation, including the evidence needed to continue. |
 
 Keep the contract in the smallest form that lets an implementer act without inventing a consequential
 decision. A few sentences can suffice. Where operations depend on each other, make their legal ordering and

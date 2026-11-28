@@ -21,13 +21,13 @@ variables. Confirm the resolved `CONFIG_ENV_IS_IN_*` settings, runtime backend s
 device, hardware partition, offsets, sizes, and erase geometry. Use the actual Linux implementation and version of
 `fw_printenv` and `fw_setenv`; identical executable names do not establish identical formats or configuration.
 
-| Backend           | Check before writes                                                                                  |
-| ----------------- | ---------------------------------------------------------------------------------------------------- |
-| MMC               | Device, eMMC hardware partition, `CONFIG_ENV_OFFSET`, size, redundancy, any board-specific selection |
-| NAND              | Offset and range, erase blocks, bad-block handling and space for every copy                          |
-| SPI flash         | Bus and device, offset, sector geometry, size and redundant region                                   |
-| UBI or filesystem | Volume or device, partition, and file identity, backend-specific save and recovery behavior          |
-| `ENV_IS_NOWHERE`  | No save callback; save fails or the command is absent, depending on build                            |
+| Backend | Check before writes |
+| -- | -- |
+| MMC | Device, eMMC hardware partition, `CONFIG_ENV_OFFSET`, size, redundancy, any board-specific selection |
+| NAND | Offset and range, erase blocks, bad-block handling and space for every copy |
+| SPI flash | Bus and device, offset, sector geometry, size and redundant region |
+| UBI or filesystem | Volume or device, partition, and file identity, backend-specific save and recovery behavior |
+| `ENV_IS_NOWHERE` | No save callback; save fails or the command is absent, depending on build |
 
 `setenv name value` changes RAM; `setenv name` deletes from RAM. `env default -a` replaces RAM values with compiled
 defaults. `saveenv` and `env save` attempt persistence; inspect their status. `printenv` immediately afterward still reads
@@ -44,13 +44,13 @@ Resetting update variables is also different from resetting all environment stat
 
 Choose what must be recovered before selecting a format:
 
-| Capture                | What it preserves                                     | Recovery limits                                                         |
-| ---------------------- | ----------------------------------------------------- | ----------------------------------------------------------------------- |
-| Console transcript     | Visible name and value evidence                       | Not a lossless import file; may be truncated or expose secrets          |
-| Text export (`-t`)     | Escaped name and value text                           | Match importer escaping and newlines and complete exported length       |
-| Binary export (`-b`)   | NUL-separated RAM values                              | Preserve full length; lacks raw backend headers and layout              |
-| Checksum export (`-c`) | Environment export with checksum header               | Not automatically an exact redundant-media snapshot                     |
-| Raw backend backup     | Captured bytes, including relevant headers and copies | Restore only through a qualified procedure aware of layout and geometry |
+| Capture | What it preserves | Recovery limits |
+| -- | -- | -- |
+| Console transcript | Visible name and value evidence | Not a lossless import file; may be truncated or expose secrets |
+| Text export (`-t`) | Escaped name and value text | Match importer escaping and newlines and complete exported length |
+| Binary export (`-b`) | NUL-separated RAM values | Preserve full length; lacks raw backend headers and layout |
+| Checksum export (`-c`) | Environment export with checksum header | Not automatically an exact redundant-media snapshot |
+| Raw backend backup | Captured bytes, including relevant headers and copies | Restore only through a qualified procedure aware of layout and geometry |
 
 For a RAM snapshot, reserve a verified safe buffer large enough for the complete environment, separate from every load,
 DT, stack, heap, and reserved region. Export success sets `filesize`; capture that length before any other operation

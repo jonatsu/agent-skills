@@ -86,13 +86,13 @@ checks, and a wrong loading hypothesis.
 
 ## Complete or diagnose the run
 
-| Symptom                             | Investigate before changing the setup                                                                      |
-| ----------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| Present executable reported missing | PT_INTERP path, sysroot contents, library ABI, then actual guest file accesses                             |
-| Illegal instruction                 | Decoding mode, CPU extensions, guest ABI, selected emulator, and fault location                            |
-| System boot stalls                  | Serial output, kernel/board/DTB compatibility, root device and drivers, then device accesses               |
-| Device syscall fails                | Required guest driver and QEMU device model, or an explicit stub boundary                                  |
-| Debugger cannot attach              | Stub enabled, listener transport/address, port availability, firewall/isolation, and debugger architecture |
+| Symptom | Investigate before changing the setup |
+| -- | -- |
+| Present executable reported missing | PT_INTERP path, sysroot contents, library ABI, then actual guest file accesses |
+| Illegal instruction | Decoding mode, CPU extensions, guest ABI, selected emulator, and fault location |
+| System boot stalls | Serial output, kernel/board/DTB compatibility, root device and drivers, then device accesses |
+| Device syscall fails | Required guest driver and QEMU device model, or an explicit stub boundary |
+| Debugger cannot attach | Stub enabled, listener transport/address, port availability, firewall/isolation, and debugger architecture |
 
 Change one supported hypothesis at a time and rerun the discriminating input. Preserve failed-run diagnostics; use\
 fresh state when replay could otherwise conceal a setup change. Finish with the reached code path and observable\

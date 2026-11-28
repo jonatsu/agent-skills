@@ -26,14 +26,14 @@ change, sequential ownership keeps the shared CLI integration and review evidenc
 
 The example assumes an existing command-line package with these inspected surfaces:
 
-| Surface                                                           | Established role                                                                |
-| ----------------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| `src/catalog/input.py`                                            | Input loading; currently returns decoded JSON without requiring an array.       |
-| `src/catalog/check.py`                                            | Entry-checking module, currently without identifier validation.                 |
-| `src/catalog/cli.py`                                              | Existing `catalog-check` entry point and output handling.                       |
-| `tests/test_input.py`, `tests/test_check.py`, `tests/test_cli.py` | Existing unit and subprocess test suites.                                       |
-| `docs/usage.md`                                                   | User-facing command documentation.                                              |
-| `AGENTS.md`, `justfile`                                           | Coding guidance and the existing `just check` command for all checks and tests. |
+| Surface | Established role |
+| -- | -- |
+| `src/catalog/input.py` | Input loading; currently returns decoded JSON without requiring an array. |
+| `src/catalog/check.py` | Entry-checking module, currently without identifier validation. |
+| `src/catalog/cli.py` | Existing `catalog-check` entry point and output handling. |
+| `tests/test_input.py`, `tests/test_check.py`, `tests/test_cli.py` | Existing unit and subprocess test suites. |
+| `docs/usage.md` | User-facing command documentation. |
+| `AGENTS.md`, `justfile` | Coding guidance and the existing `just check` command for all checks and tests. |
 
 The paired design owns requirements R1–R5 and the contracts in sections 5, 6 and 8.
 This plan changes the existing tool to realize those contracts. It creates no new packaging,

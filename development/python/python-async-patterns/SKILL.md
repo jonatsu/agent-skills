@@ -30,13 +30,13 @@ An explicit modernization or conventions review permits broader recommendations.
 Async buys concurrency for **waiting**, not for computing. A single event loop runs one thing at a time; it
 wins only when that thing is usually blocked on I/O.
 
-| Workload                                          | Use                                                         |
-| ------------------------------------------------- | ----------------------------------------------------------- |
-| Many concurrent network or database calls         | asyncio                                                     |
-| CPU-bound computation                             | Not asyncio: `python-parallelism`                           |
-| Mixed I/O and CPU                                 | asyncio, with the CPU work offloaded to a thread or process |
-| A handful of sequential calls, a short script     | Plain synchronous code                                      |
-| One request at a time, blocking library available | Plain synchronous code                                      |
+| Workload | Use |
+| -- | -- |
+| Many concurrent network or database calls | asyncio |
+| CPU-bound computation | Not asyncio: `python-parallelism` |
+| Mixed I/O and CPU | asyncio, with the CPU work offloaded to a thread or process |
+| A handful of sequential calls, a short script | Plain synchronous code |
+| One request at a time, blocking library available | Plain synchronous code |
 
 **Async is not free.** It splits every library choice into two ecosystems, makes stack traces harder to read,
 and turns any accidental blocking call into a stall that affects every other task. Adopt it when the
@@ -235,16 +235,16 @@ context with `contextvars`, and retries.
 
 ## Diagnosing
 
-| Symptom                                      | Look at                                                    |
-| -------------------------------------------- | ---------------------------------------------------------- |
-| Nothing runs concurrently                    | Awaiting each call in a loop instead of scheduling first   |
-| Whole process stalls                         | A blocking call on the loop; run in debug mode             |
-| Hangs on shutdown or Ctrl-C                  | `CancelledError` caught without re-raising                 |
-| `coroutine ... was never awaited`            | A coroutine created and dropped; nothing ran               |
-| Work continues after an error                | `gather` without `TaskGroup`; siblings are not cancelled   |
-| `attached to a different loop`               | An object created under one loop used under another        |
+| Symptom | Look at |
+| -- | -- |
+| Nothing runs concurrently | Awaiting each call in a loop instead of scheduling first |
+| Whole process stalls | A blocking call on the loop; run in debug mode |
+| Hangs on shutdown or Ctrl-C | `CancelledError` caught without re-raising |
+| `coroutine ... was never awaited` | A coroutine created and dropped; nothing ran |
+| Work continues after an error | `gather` without `TaskGroup`; siblings are not cancelled |
+| `attached to a different loop` | An object created under one loop used under another |
 | `cannot be called from a running event loop` | `asyncio.run` in a notebook, test or handler; just `await` |
-| Unbounded memory or connection errors        | No semaphore, or a client created per request              |
+| Unbounded memory or connection errors | No semaphore, or a client created per request |
 
 Read [diagnosing.md](references/diagnosing.md) when the row's fix does not resolve the symptom, when the
 symptom is not listed, or when async code runs slower than the synchronous version. It covers `asyncio.all_tasks`
@@ -254,14 +254,14 @@ snapshots, `py-spy`, and each row in depth.
 
 Prefer the standard library. Reach for these when they solve a problem you actually have.
 
-| Tool                                                                                     | What it gives you                                                                 |
-| ---------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
-| [uvloop](https://github.com/MagicStack/uvloop)                                           | A faster event loop implementation, drop-in on Linux and macOS                    |
-| [anyio](https://github.com/agronholm/anyio)                                              | One API over asyncio and Trio, plus structured concurrency on both                |
-| [Trio](https://github.com/python-trio/trio)                                              | A separate async runtime built around structured concurrency and cancel scopes    |
-| [aiomisc](https://github.com/aiokitchen/aiomisc)                                         | Service scaffolding: entrypoints, worker pools, periodic tasks, graceful shutdown |
-| [aiofiles](https://github.com/Tinche/aiofiles)                                           | File I/O offloaded to a thread pool behind an async API                           |
-| [httpx](https://github.com/encode/httpx), [aiohttp](https://github.com/aio-libs/aiohttp) | Async HTTP clients                                                                |
+| Tool | What it gives you |
+| -- | -- |
+| [uvloop](https://github.com/MagicStack/uvloop) | A faster event loop implementation, drop-in on Linux and macOS |
+| [anyio](https://github.com/agronholm/anyio) | One API over asyncio and Trio, plus structured concurrency on both |
+| [Trio](https://github.com/python-trio/trio) | A separate async runtime built around structured concurrency and cancel scopes |
+| [aiomisc](https://github.com/aiokitchen/aiomisc) | Service scaffolding: entrypoints, worker pools, periodic tasks, graceful shutdown |
+| [aiofiles](https://github.com/Tinche/aiofiles) | File I/O offloaded to a thread pool behind an async API |
+| [httpx](https://github.com/encode/httpx), [aiohttp](https://github.com/aio-libs/aiohttp) | Async HTTP clients |
 
 Check the upstream documentation for the current API rather than trusting a summary. Trio replaces asyncio
 rather than adding to it, so an asyncio program adopts anyio to support both.

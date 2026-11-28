@@ -89,13 +89,13 @@ page. The CLI exports one page per image, chosen with `-p`, which counts from 1.
 A style is a string of `key=value;` pairs, and a bare word without `=` names a shape or base style:
 `ellipse;whiteSpace=wrap;html=1;`. The keys used most:
 
-| Purpose   | Keys                                                                                         |
-| --------- | -------------------------------------------------------------------------------------------- |
-| Shape     | `rounded=1`, `ellipse`, `rhombus`, `shape=cylinder3`, `shape=document`, `shape=note`, `text` |
-| Color     | `fillColor=#dae8fc`, `strokeColor=#6c8ebf`, `fontColor=#333333`                              |
-| Text      | `whiteSpace=wrap`, `html=1`, `fontSize=14`, `fontStyle=1` (bold), `align`, `verticalAlign`   |
-| Edge      | `edgeStyle=orthogonalEdgeStyle`, `endArrow=block`, `dashed=1`, `curved=1`                    |
-| Container | `swimlane`, `startSize=30`, `group`, `container=1`, `collapsible=0`                          |
+| Purpose | Keys |
+| -- | -- |
+| Shape | `rounded=1`, `ellipse`, `rhombus`, `shape=cylinder3`, `shape=document`, `shape=note`, `text` |
+| Color | `fillColor=#dae8fc`, `strokeColor=#6c8ebf`, `fontColor=#333333` |
+| Text | `whiteSpace=wrap`, `html=1`, `fontSize=14`, `fontStyle=1` (bold), `align`, `verticalAlign` |
+| Edge | `edgeStyle=orthogonalEdgeStyle`, `endArrow=block`, `dashed=1`, `curved=1` |
+| Container | `swimlane`, `startSize=30`, `group`, `container=1`, `collapsible=0` |
 
 Look up anything else in the style reference linked at the top, rather than guessing a key: draw.io ignores an
 unknown key without complaint, so a guessed key simply does nothing.

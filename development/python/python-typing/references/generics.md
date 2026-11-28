@@ -20,12 +20,12 @@ def total_weight(animals: Sequence[Animal]) -> float:      # accepts list[Dog]
     return sum(a.weight for a in animals)
 ```
 
-| Want                          | Use                                       | Variance         |
-| ----------------------------- | ----------------------------------------- | ---------------- |
-| Read a sequence               | `Sequence[T]`                             | Covariant        |
-| Read any iterable, once       | `Iterable[T]`                             | Covariant        |
-| Read a mapping                | `Mapping[K, V]`                           | Covariant in `V` |
-| Mutate the caller's container | `list[T]`, `dict[K, V]`, `MutableMapping` | Invariant        |
+| Want | Use | Variance |
+| -- | -- | -- |
+| Read a sequence | `Sequence[T]` | Covariant |
+| Read any iterable, once | `Iterable[T]` | Covariant |
+| Read a mapping | `Mapping[K, V]` | Covariant in `V` |
+| Mutate the caller's container | `list[T]`, `dict[K, V]`, `MutableMapping` | Invariant |
 
 A parameter typed `Sequence` rather than `list` accepts tuples and any other sequence, documents that the
 function does not mutate, and stops the variance error before it happens. Return concrete types

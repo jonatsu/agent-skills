@@ -119,12 +119,12 @@ a fact.
 Every passage is procedural or descriptive, and the class sets its sentence limit. Classify the passage in front
 of you, not the document: a how-to guide contains explanation, and a commit message contains instructions.
 
-|           | Procedural                   | Descriptive                        |
-| --------- | ---------------------------- | ---------------------------------- |
-| Job       | Tells the reader what to do  | Explains what something is or does |
-| Verb form | Imperative                   | Simple present, past, or future    |
-| Limit     | **20 words per sentence**    | **25 words per sentence**          |
-| Unit      | One instruction per sentence | One topic per paragraph            |
+|  | Procedural | Descriptive |
+| -- | -- | -- |
+| Job | Tells the reader what to do | Explains what something is or does |
+| Verb form | Imperative | Simple present, past, or future |
+| Limit | **20 words per sentence** | **25 words per sentence** |
+| Unit | One instruction per sentence | One topic per paragraph |
 
 The limits are ceilings, and they bind commit bodies and error messages too. Split a sentence over its limit
 unless splitting makes it less clear. A tighter external limit, such as a 72-character commit subject, governs

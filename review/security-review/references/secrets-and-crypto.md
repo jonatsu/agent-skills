@@ -36,14 +36,14 @@ its rotation.
 Judge cryptography by what the code is trying to achieve. The common error is a construct that is correct for
 one goal used for another.
 
-| Goal                         | Correct construct                                     |
-| ---------------------------- | ----------------------------------------------------- |
-| Store a password             | A memory-hard password hash with a per-user salt      |
-| Verify a message came intact | A keyed MAC, or an authenticated encryption mode      |
-| Encrypt data                 | Authenticated encryption with a unique nonce per key  |
-| Derive a key from a secret   | A key derivation function, not a plain hash           |
-| Generate a token or an ID    | The platform's cryptographically secure random source |
-| Fingerprint a file           | Any collision-resistant hash, and a fast one is fine  |
+| Goal | Correct construct |
+| -- | -- |
+| Store a password | A memory-hard password hash with a per-user salt |
+| Verify a message came intact | A keyed MAC, or an authenticated encryption mode |
+| Encrypt data | Authenticated encryption with a unique nonce per key |
+| Derive a key from a secret | A key derivation function, not a plain hash |
+| Generate a token or an ID | The platform's cryptographically secure random source |
+| Fingerprint a file | Any collision-resistant hash, and a fast one is fine |
 
 Flag the mismatches, not the algorithm names in isolation. A fast hash over a file is correct. The same hash
 over a password is a defect. A non-cryptographic random source in a sampling decision is correct; the same

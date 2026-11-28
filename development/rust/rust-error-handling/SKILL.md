@@ -12,12 +12,12 @@ metadata:
 How Rust code reports failure: the error types a module returns, the context each layer adds, and the
 message and exit status a person or script finally sees. Other subjects have their own skills:
 
-| Subject                                   | Skill                 |
-| ----------------------------------------- | --------------------- |
-| Panics, `expect`, and everyday style      | `rust-style`          |
-| `JoinError` and failures in spawned tasks | `rust-async`          |
+| Subject | Skill |
+| -- | -- |
+| Panics, `expect`, and everyday style | `rust-style` |
+| `JoinError` and failures in spawned tasks | `rust-async` |
 | A wrapped child's exit status and signals | `rust-unix-processes` |
-| Testing error variants and error output   | `rust-testing`        |
+| Testing error variants and error output | `rust-testing` |
 
 Current known: thiserror 2.0.21 and anyhow 1.0.104, checked on 2026-11-08 against their documentation and
 probes on Rust 1.99.1.

@@ -6,12 +6,12 @@ the kernel open the interpreter at registration, so the interpreter works inside
 
 ## Host Packages on Ubuntu
 
-| Purpose                | Ubuntu 24.04 LTS                 | Ubuntu 26.04 LTS             |
-| ---------------------- | -------------------------------- | ---------------------------- |
-| Emulation              | `qemu-user-static`               | `qemu-user-binfmt`           |
-| Podman engine          | `podman` (4.x) and `buildah`     | `podman` (5.x) and `buildah` |
-| Docker engine          | `docker.io`                      | `docker.io`                  |
-| Docker BuildKit client | `docker-buildx`, from `-updates` | `docker-buildx`              |
+| Purpose | Ubuntu 24.04 LTS | Ubuntu 26.04 LTS |
+| -- | -- | -- |
+| Emulation | `qemu-user-static` | `qemu-user-binfmt` |
+| Podman engine | `podman` (4.x) and `buildah` | `podman` (5.x) and `buildah` |
+| Docker engine | `docker.io` | `docker.io` |
+| Docker BuildKit client | `docker-buildx`, from `-updates` | `docker-buildx` |
 
 On 24.04, install `qemu-user-static`. Its sibling `qemu-user-binfmt` registers the dynamically linked interpreter
 without the `F` flag, so foreign binaries fail inside containers. On 26.04, `qemu-user` is statically linked,

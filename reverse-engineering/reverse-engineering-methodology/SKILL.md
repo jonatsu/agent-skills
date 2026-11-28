@@ -44,19 +44,19 @@ firmware engagement stages, consult [firmware investigation stages](references/f
 
 ## Choose one evidence-producing route
 
-| Current question or obstacle                                         | First route and specialist depth                                               |
-| -------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
-| Understand native control/data flow                                  | Instructions and references; `binary-analysis-patterns` for compiled idioms    |
-| Query or refine a saved Ghidra program                               | `ghidra-firmware-analysis`, including signatures, types, and manual refinement |
-| Inspect functions, compare renderings, match donors, retain r2 state | `radare2-firmware-analysis`                                                    |
-| Interpret ARMv7 ARM/Thumb instructions and calling effects           | `arm-assembly`                                                                 |
-| Identify and validate a cryptographic construction                   | `crypto-analysis`                                                              |
-| Run a target or bounded routine under QEMU and inspect runtime state | `qemu-emulation`                                                               |
-| Find inputs/path conditions for a small check                        | `symbolic-execution-tools`, using angr or Triton when justified                |
-| Recover a custom interpreter's virtual ISA and program               | `vm-and-bytecode-reverse`                                                      |
-| Analysis changes under a debugger/VM, or code is obscured            | `anti-reversing-techniques`                                                    |
-| Recover a message format/state from traffic                          | `protocol-reverse-engineering`                                                 |
-| Explain artifacts in a process/system memory capture                 | `memory-forensics`                                                             |
+| Current question or obstacle | First route and specialist depth |
+| -- | -- |
+| Understand native control/data flow | Instructions and references; `binary-analysis-patterns` for compiled idioms |
+| Query or refine a saved Ghidra program | `ghidra-firmware-analysis`, including signatures, types, and manual refinement |
+| Inspect functions, compare renderings, match donors, retain r2 state | `radare2-firmware-analysis` |
+| Interpret ARMv7 ARM/Thumb instructions and calling effects | `arm-assembly` |
+| Identify and validate a cryptographic construction | `crypto-analysis` |
+| Run a target or bounded routine under QEMU and inspect runtime state | `qemu-emulation` |
+| Find inputs/path conditions for a small check | `symbolic-execution-tools`, using angr or Triton when justified |
+| Recover a custom interpreter's virtual ISA and program | `vm-and-bytecode-reverse` |
+| Analysis changes under a debugger/VM, or code is obscured | `anti-reversing-techniques` |
+| Recover a message format/state from traffic | `protocol-reverse-engineering` |
+| Explain artifacts in a process/system memory capture | `memory-forensics` |
 
 A missing specialist does not block basic progress: classify the input, collect focused instructions/references, state\
 the unresolved question, and identify the required capability. These routes are depth choices, not required\

@@ -38,12 +38,12 @@ new option, a breaking output change, a real bug fix, a test, and a dependency b
 as read-only and wrote its result to a separate file. The skill arm was told to read `SKILL.md` at agent-skills
 `80c8c31` and the references it names. No arm could use the Skill tool, so neither could load a deployed skill.
 
-| Task                                       | Skill arm                                | Control arm                                         |
-| ------------------------------------------ | ---------------------------------------- | --------------------------------------------------- |
-| SECURITY.md with a given contact address   | no invented commitments                  | invented response times, scope, and advisories      |
-| CONTRIBUTING.md                            | real workflow, no release procedure      | real workflow, plus releases and a licence clause   |
-| CHANGELOG.md since the tag                 | correct; template comment left in        | correct                                             |
-| ROADMAP.md from the TODO file              | user outcomes only, ledger linked        | internal tasks included, ledger rewritten           |
+| Task | Skill arm | Control arm |
+| -- | -- | -- |
+| SECURITY.md with a given contact address | no invented commitments | invented response times, scope, and advisories |
+| CONTRIBUTING.md | real workflow, no release procedure | real workflow, plus releases and a licence clause |
+| CHANGELOG.md since the tag | correct; template comment left in | correct |
+| ROADMAP.md from the TODO file | user outcomes only, ledger linked | internal tasks included, ledger rewritten |
 | Refresh plan for a public, open repository | reasoned file set, five reader questions | sound file set, unshipped fix and unchecked setting |
 
 ## Limits

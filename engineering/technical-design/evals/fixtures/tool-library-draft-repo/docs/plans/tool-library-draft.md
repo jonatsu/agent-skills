@@ -15,11 +15,11 @@ when it is theirs, and collect it from a volunteer, and that volunteers can see 
 
 ## Branches considered
 
-| Branch                                    | Status   | Reason                                                              |
-| ----------------------------------------- | -------- | ------------------------------------------------------------------- |
-| Reservation queue with volunteer pickup   | Selected | Matches how the shed already works and keeps volunteers in control. |
-| Self-service lockers with access codes    | Rejected | Costs money the library does not have and removes volunteers.       |
-| Marketplace for lending between residents | Parked   | A different product with trust and liability questions of its own.  |
+| Branch | Status | Reason |
+| -- | -- | -- |
+| Reservation queue with volunteer pickup | Selected | Matches how the shed already works and keeps volunteers in control. |
+| Self-service lockers with access codes | Rejected | Costs money the library does not have and removes volunteers. |
+| Marketplace for lending between residents | Parked | A different product with trust and liability questions of its own. |
 
 ## Direction
 
@@ -69,10 +69,10 @@ smartphone received it through the same queue. This is a human-judged observatio
 
 ## Decision status
 
-| Item                                | Kind                |
-| ----------------------------------- | ------------------- |
-| Reservation queue, volunteer pickup | User decision       |
-| Marketplace parked                  | User decision       |
-| Accessibility constraint            | User decision       |
-| Web service for both views          | Provisional         |
-| Fixed holding window length         | Question for design |
+| Item | Kind |
+| -- | -- |
+| Reservation queue, volunteer pickup | User decision |
+| Marketplace parked | User decision |
+| Accessibility constraint | User decision |
+| Web service for both views | Provisional |
+| Fixed holding window length | Question for design |

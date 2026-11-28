@@ -12,15 +12,15 @@ Everyday Python defaults for code whose conventions are not already settled. Thi
 that need judgment, including value types, logging, and docstrings, and hands each detailed subject to its
 specialist. Load the specialist when the task reaches its subject:
 
-| Subject                                                           | Skill                       |
-| ----------------------------------------------------------------- | --------------------------- |
+| Subject | Skill |
+| -- | -- |
 | Tool configuration, dependencies, and HTTP or CLI library choices | `python-project-management` |
-| Annotation interfaces and type-checker problems                   | `python-typing`             |
-| Boundary validation, exception design, and translation            | `python-error-handling`     |
-| Module layout, package boundaries, and import direction           | `python-architecture`       |
-| Asynchronous code and asynchronous resource lifetimes             | `python-async-patterns`     |
-| Parallel CPU work with threads, processes, or joblib              | `python-parallelism`        |
-| Tests and test configuration                                      | `python-testing`            |
+| Annotation interfaces and type-checker problems | `python-typing` |
+| Boundary validation, exception design, and translation | `python-error-handling` |
+| Module layout, package boundaries, and import direction | `python-architecture` |
+| Asynchronous code and asynchronous resource lifetimes | `python-async-patterns` |
+| Parallel CPU work with threads, processes, or joblib | `python-parallelism` |
+| Tests and test configuration | `python-testing` |
 
 ## Respect Project Conventions
 

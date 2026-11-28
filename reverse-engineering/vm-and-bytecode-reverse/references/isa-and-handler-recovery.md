@@ -5,15 +5,15 @@
 Use one row per distinct decoded instruction form. Several handler addresses can implement the same operation, and one\
 handler can select different forms using flags or operands.
 
-| Field                | Evidence to retain                                                                      |
-| -------------------- | --------------------------------------------------------------------------------------- |
-| Opcode/form          | Raw encoding, dispatch lookup, handler addresses                                        |
-| Length and operands  | Fetch increments, operand reads, endianness, signedness, variable-length rules          |
-| Input state          | Registers/stack/memory read, required flags, validity preconditions                     |
-| Output state         | Values written, width/truncation, flags, memory effects                                 |
-| Control flow         | Fallthrough, branch origin/unit, target calculation, calls/returns, halt                |
-| Exceptional behavior | Stack bounds, division faults, invalid operands, external helper failures               |
-| Validation           | Native instruction range, concrete examples, trace comparisons, unresolved alternatives |
+| Field | Evidence to retain |
+| -- | -- |
+| Opcode/form | Raw encoding, dispatch lookup, handler addresses |
+| Length and operands | Fetch increments, operand reads, endianness, signedness, variable-length rules |
+| Input state | Registers/stack/memory read, required flags, validity preconditions |
+| Output state | Values written, width/truncation, flags, memory effects |
+| Control flow | Fallthrough, branch origin/unit, target calculation, calls/returns, halt |
+| Exceptional behavior | Stack bounds, division faults, invalid operands, external helper failures |
+| Validation | Native instruction range, concrete examples, trace comparisons, unresolved alternatives |
 
 Decode reads before naming operands. A fetched byte may be an index, signed displacement, immediate, or part of another\
 field. Determine whether an index selects an instruction, register, table element, or memory address from its eventual\

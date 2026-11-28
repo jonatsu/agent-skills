@@ -21,12 +21,12 @@ raises `InvalidEndpointError`.
 
 Retry state lives in the existing `deliveries` table, added by migration `0002`:
 
-| Column            | Type    | Meaning                                                                         |
-| ----------------- | ------- | ------------------------------------------------------------------------------- |
-| `attempts`        | INTEGER | Attempts claimed so far, default 0                                              |
-| `next_attempt_at` | TEXT    | UTC time the delivery becomes due; NULL once terminal                           |
-| `last_error`      | TEXT    | Short reason for the latest failure or the `dead` reason, never a response body |
-| `lease_until`     | TEXT    | UTC time until which a worker owns the row; NULL when unclaimed                 |
+| Column | Type | Meaning |
+| -- | -- | -- |
+| `attempts` | INTEGER | Attempts claimed so far, default 0 |
+| `next_attempt_at` | TEXT | UTC time the delivery becomes due; NULL once terminal |
+| `last_error` | TEXT | Short reason for the latest failure or the `dead` reason, never a response body |
+| `lease_until` | TEXT | UTC time until which a worker owns the row; NULL when unclaimed |
 
 Times are UTC text in the `YYYY-MM-DD HH:MM:SS` form that `created_at` already uses. `status` gains the values
 `pending` and `dead`. Existing rows keep `delivered` or `failed` and are never retried.
@@ -48,13 +48,13 @@ delivery makes at most 8 attempts, spanning roughly one hour.
 
 ### D4. Failure classification
 
-| Outcome                                   | Action                                  |
-| ----------------------------------------- | --------------------------------------- |
-| 2xx                                       | `delivered`                             |
-| 408, 429, any 5xx, timeout, network error | retry with backoff                      |
-| 429 with a numeric `Retry-After`          | retry after the larger of header and D3 |
-| 1xx, 3xx, any other 4xx                   | `dead`, reason `rejected`               |
-| eighth retryable failure                  | `dead`, reason `exhausted`              |
+| Outcome | Action |
+| -- | -- |
+| 2xx | `delivered` |
+| 408, 429, any 5xx, timeout, network error | retry with backoff |
+| 429 with a numeric `Retry-After` | retry after the larger of header and D3 |
+| 1xx, 3xx, any other 4xx | `dead`, reason `rejected` |
+| eighth retryable failure | `dead`, reason `exhausted` |
 
 A `Retry-After` value above one hour counts as one hour. A missing or non-numeric value is ignored. Redirects are not
 followed.

@@ -57,29 +57,29 @@ The boundary list is the review's spine. Everything after it is depth on one bou
 Reason through the six categories before you enumerate findings. The value is in the questions you would
 otherwise skip, not in the acronym.
 
-| Category               | Question at this boundary                                                       |
-| ---------------------- | ------------------------------------------------------------------------------- |
-| Spoofing               | Is the identity of the caller or the data source verified, and by what?         |
-| Tampering              | Can the data, the code, or the build be modified without detection?             |
-| Repudiation            | Can a security-relevant action be traced back to who caused it?                 |
+| Category | Question at this boundary |
+| -- | -- |
+| Spoofing | Is the identity of the caller or the data source verified, and by what? |
+| Tampering | Can the data, the code, or the build be modified without detection? |
+| Repudiation | Can a security-relevant action be traced back to who caused it? |
 | Information disclosure | Does anything leak secrets, personal data, or internal state past its audience? |
-| Denial of service      | Can input exhaust memory, CPU, connections, disk, recursion depth, or spend?    |
-| Elevation of privilege | Can input reach a more privileged path than its caller holds?                   |
+| Denial of service | Can input exhaust memory, CPU, connections, disk, recursion depth, or spend? |
+| Elevation of privilege | Can input reach a more privileged path than its caller holds? |
 
 ### 4. Trace the data flow before flagging
 
 For every lead, answer where the value actually comes from. This single question removes most false
 positives.
 
-| Attacker-controlled                             | Operator-controlled                           |
-| ----------------------------------------------- | --------------------------------------------- |
-| Request query, body, form, and path segments    | Environment variables set at deployment       |
-| Most request headers, and unsigned cookies      | Configuration files read from the server      |
-| Uploaded file content, names, and archive paths | Compile-time constants and enum members       |
-| Message-queue and webhook payloads              | Framework settings objects                    |
-| Content fetched from a user-supplied URL        | Signed or server-side session state           |
-| Records written by another tenant or user       | Internal service addresses from configuration |
-| WebSocket frames and streamed chunks            | Values an administrator alone can write       |
+| Attacker-controlled | Operator-controlled |
+| -- | -- |
+| Request query, body, form, and path segments | Environment variables set at deployment |
+| Most request headers, and unsigned cookies | Configuration files read from the server |
+| Uploaded file content, names, and archive paths | Compile-time constants and enum members |
+| Message-queue and webhook payloads | Framework settings objects |
+| Content fetched from a user-supplied URL | Signed or server-side session state |
+| Records written by another tenant or user | Internal service addresses from configuration |
+| WebSocket frames and streamed chunks | Values an administrator alone can write |
 
 Operator-controlled is not the same as safe. It is safe against an external attacker. It stays relevant if the
 threat model includes a malicious operator, a compromised build, or configuration that a tenant supplies. Say
@@ -95,15 +95,15 @@ Read the reference for every surface the scope contains, and only those, before 
 surface. The references carry the exceptions that separate a finding from a false positive, and a review that
 never opens one is working from recall.
 
-| Surface in the code                                             | Read                                      |
-| --------------------------------------------------------------- | ----------------------------------------- |
-| Queries, commands, templates, parsers, paths, outbound requests | `references/injection-and-parsing.md`     |
-| Uploads, stored files, archives, and served content             | `references/injection-and-parsing.md`     |
-| Login, sessions, tokens, permission checks, tenancy, CSRF       | `references/identity-and-access.md`       |
-| Secrets, keys, hashing, randomness, personal data, logs         | `references/secrets-and-crypto.md`        |
-| Config, headers, CORS, containers, IaC, CI, dependencies        | `references/platform-and-supply-chain.md` |
-| Workflows, state machines, concurrency, quotas, error paths     | `references/logic-and-availability.md`    |
-| Prompts, tools, MCP servers, retrieved content, autonomy        | `references/agent-and-llm-surfaces.md`    |
+| Surface in the code | Read |
+| -- | -- |
+| Queries, commands, templates, parsers, paths, outbound requests | `references/injection-and-parsing.md` |
+| Uploads, stored files, archives, and served content | `references/injection-and-parsing.md` |
+| Login, sessions, tokens, permission checks, tenancy, CSRF | `references/identity-and-access.md` |
+| Secrets, keys, hashing, randomness, personal data, logs | `references/secrets-and-crypto.md` |
+| Config, headers, CORS, containers, IaC, CI, dependencies | `references/platform-and-supply-chain.md` |
+| Workflows, state machines, concurrency, quotas, error paths | `references/logic-and-availability.md` |
+| Prompts, tools, MCP servers, retrieved content, autonomy | `references/agent-and-llm-surfaces.md` |
 
 Language and framework specifics stay outside this skill. When a finding depends on one, verify the behavior
 against that project's own documentation and cite it in the finding.
@@ -130,21 +130,21 @@ sentence that the review is incomplete.
 
 ### 7. Gate on confidence, then on severity
 
-| Confidence | Test                                                                  | What to do                         |
-| ---------- | --------------------------------------------------------------------- | ---------------------------------- |
-| High       | Vulnerable construct plus a traced attacker-controlled input          | Report as a finding                |
-| Medium     | Vulnerable construct, but the input source or a mitigation is unclear | List under Unverified              |
-| Low        | Theoretical, stylistic, or defense in depth with no reachable path    | Leave out, or note once in passing |
+| Confidence | Test | What to do |
+| -- | -- | -- |
+| High | Vulnerable construct plus a traced attacker-controlled input | Report as a finding |
+| Medium | Vulnerable construct, but the input source or a mitigation is unclear | List under Unverified |
+| Low | Theoretical, stylistic, or defense in depth with no reachable path | Leave out, or note once in passing |
 
 Severity describes impact once exploitability is established.
 
-| Severity | Meaning                                                 | Tier       |
-| -------- | ------------------------------------------------------- | ---------- |
-| Critical | Direct exploit, severe impact, no authentication needed | Must fix   |
-| High     | Exploitable under realistic conditions, major impact    | Must fix   |
-| Medium   | Needs specific conditions, or bounded impact            | Should fix |
-| Low      | Defense in depth, minimal direct impact                 | Consider   |
-| Info     | Observation with no impact claim                        | Consider   |
+| Severity | Meaning | Tier |
+| -- | -- | -- |
+| Critical | Direct exploit, severe impact, no authentication needed | Must fix |
+| High | Exploitable under realistic conditions, major impact | Must fix |
+| Medium | Needs specific conditions, or bounded impact | Should fix |
+| Low | Defense in depth, minimal direct impact | Consider |
+| Info | Observation with no impact claim | Consider |
 
 ### 8. Report
 

@@ -20,15 +20,15 @@ exercised on hardware for this skill; confirm each option with the tool's `--hel
 
 ## 1. Choose the Tool
 
-| Probe or target           | Tool                                                                                                             |
-| ------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| Pico probe or Debug Probe | OpenOCD, pyOCD, or probe-rs (CMSIS-DAP)                                                                          |
-| J-Link                    | J-Link GDB Server for SEGGER's flash loaders and device support; OpenOCD, pyOCD, or probe-rs work at basic level |
-| RP2350                    | OpenOCD master or a Raspberry Pi build (release 0.12.0 lacks it), or probe-rs                                    |
-| ESP32 family              | `openocd-esp32` (ESP-IDF installs it), or probe-rs                                                               |
-| Raspberry Pi 4            | OpenOCD `target/bcm2711.cfg`, or probe-rs over JTAG                                                              |
-| Raspberry Pi 5            | J-Link GDB Server (`BCM2712_A76_n`), or probe-rs (`RaspberryPi5B`)                                               |
-| A Rust project            | probe-rs, which also runs `defmt` logging                                                                        |
+| Probe or target | Tool |
+| -- | -- |
+| Pico probe or Debug Probe | OpenOCD, pyOCD, or probe-rs (CMSIS-DAP) |
+| J-Link | J-Link GDB Server for SEGGER's flash loaders and device support; OpenOCD, pyOCD, or probe-rs work at basic level |
+| RP2350 | OpenOCD master or a Raspberry Pi build (release 0.12.0 lacks it), or probe-rs |
+| ESP32 family | `openocd-esp32` (ESP-IDF installs it), or probe-rs |
+| Raspberry Pi 4 | OpenOCD `target/bcm2711.cfg`, or probe-rs over JTAG |
+| Raspberry Pi 5 | J-Link GDB Server (`BCM2712_A76_n`), or probe-rs (`RaspberryPi5B`) |
+| A Rust project | probe-rs, which also runs `defmt` logging |
 
 When the `dbgprobe` MCP server (`es617/dbgprobe-mcp-server`) is configured, it can drive a J-Link directly, with
 RTT and SVD register decoding. It supports J-Link only; for a CMSIS-DAP probe, or any protocol its J-Link backend
@@ -51,12 +51,12 @@ tool references say which file to install.
   listens on every interface unless given `-LocalhostOnly 1`.
 - Start at a low clock (1 MHz or less) until the connection is proven.
 
-| Tool              | GDB port                      | Other ports                         |
-| ----------------- | ----------------------------- | ----------------------------------- |
-| OpenOCD           | 3333 (next core 3334, and on) | telnet 4444, Tcl 6666               |
-| pyOCD             | 3333 (plus the core number)   | telnet 4444, probe server 5555      |
-| probe-rs `gdb`    | `localhost:1337`              | none; RTT through `attach` or `run` |
-| J-Link GDB Server | 2331                          | SWO 2332, telnet 2333, RTT 19021    |
+| Tool | GDB port | Other ports |
+| -- | -- | -- |
+| OpenOCD | 3333 (next core 3334, and on) | telnet 4444, Tcl 6666 |
+| pyOCD | 3333 (plus the core number) | telnet 4444, probe server 5555 |
+| probe-rs `gdb` | `localhost:1337` | none; RTT through `attach` or `run` |
+| J-Link GDB Server | 2331 | SWO 2332, telnet 2333, RTT 19021 |
 
 ## 3. Prove the Connection, Then Flash
 

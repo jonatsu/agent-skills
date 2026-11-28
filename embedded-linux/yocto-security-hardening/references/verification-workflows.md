@@ -8,16 +8,16 @@ a substitute for the other, and most controls need one of each.
 
 Everything here reads the deploy directory or the datastore. Nothing boots.
 
-| Question                                              | Command                                                                                       |
-| ----------------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| What actually shipped?                                | `tmp/deploy/images/<machine>/<image>-<machine>.rootfs.manifest`                               |
-| Which kernel modules shipped?                         | `grep '^kernel-module-' <manifest>`                                                           |
-| Is a binary hardened?                                 | `checksec --file=<path>` / `--dir=<dir>`: **`checksec-native` needs a one-line bbappend**     |
-| Did a kernel symbol survive?                          | `grep CONFIG_… <kernel build dir>/.config`, plus `cfg/mismatch.txt`                           |
+| Question | Command |
+| -- | -- |
+| What actually shipped? | `tmp/deploy/images/<machine>/<image>-<machine>.rootfs.manifest` |
+| Which kernel modules shipped? | `grep '^kernel-module-' <manifest>` |
+| Is a binary hardened? | `checksec --file=<path>` / `--dir=<dir>`: **`checksec-native` needs a one-line bbappend** |
+| Did a kernel symbol survive? | `grep CONFIG_… <kernel build dir>/.config`, plus `cfg/mismatch.txt` |
 | Did the recipe drop `LDFLAGS`, strip, or leak rpaths? | the `ldflags`, `already-stripped`, `rpaths` `ERROR_QA` checks, already run at `do_package_qa` |
-| What changed since the last release?                  | `buildhistory` diff                                                                           |
-| Is the build reproducible?                            | `oe-selftest -r reproducible.ReproducibleTests.test_reproducible_builds`                      |
-| Which postprocess commands ran?                       | `bitbake-getvar -r <image> ROOTFS_POSTPROCESS_COMMAND`                                        |
+| What changed since the last release? | `buildhistory` diff |
+| Is the build reproducible? | `oe-selftest -r reproducible.ReproducibleTests.test_reproducible_builds` |
+| Which postprocess commands ran? | `bitbake-getvar -r <image> ROOTFS_POSTPROCESS_COMMAND` |
 
 **The postprocess grep is the cheapest high-value check in this list.** It shows, in one expanded value, every
 credential and rootfs tweak the image applied:
@@ -68,10 +68,10 @@ Building a separate hardened image to test also tests the wrong thing.
 
 The pattern that resolves it is three images from one base:
 
-| Image       | Contents                                                       | Used for                                              |
-| ----------- | -------------------------------------------------------------- | ----------------------------------------------------- |
-| `prod`      | what ships                                                     | the release artefact                                  |
-| `dev`       | prod plus developer conveniences                               | development, never released                           |
+| Image | Contents | Used for |
+| -- | -- | -- |
+| `prod` | what ships | the release artefact |
+| `dev` | prod plus developer conveniences | development, never released |
 | `prod-test` | **prod's package set** plus the scanners and oeqa dependencies | running the security suite against production content |
 
 `prod-test` must inherit prod's `IMAGE_INSTALL` and features and add only test tooling: the moment it changes

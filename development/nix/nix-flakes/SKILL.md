@@ -114,12 +114,12 @@ config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) [ "vscode" ];
 
 Verified against nixpkgs `c043004` with `nix eval .#devShells.<system>.default.drvPath`:
 
-| Setup                                                        | Pure eval                                           |
-| ------------------------------------------------------------ | --------------------------------------------------- |
-| `config.allowUnfree` passed to `import nixpkgs` in the flake | Succeeds                                            |
-| No config                                                    | Fails: "has an unfree license, refused to evaluate" |
-| No config, `NIXPKGS_ALLOW_UNFREE=1`                          | Fails; the variable needs `--impure`                |
-| No config, `NIXPKGS_ALLOW_UNFREE=1 --impure`                 | Succeeds, identical `.drv` to the first row         |
+| Setup | Pure eval |
+| -- | -- |
+| `config.allowUnfree` passed to `import nixpkgs` in the flake | Succeeds |
+| No config | Fails: "has an unfree license, refused to evaluate" |
+| No config, `NIXPKGS_ALLOW_UNFREE=1` | Fails; the variable needs `--impure` |
+| No config, `NIXPKGS_ALLOW_UNFREE=1 --impure` | Succeeds, identical `.drv` to the first row |
 
 Rows one and four produce the same derivation path, so the widely repeated claim that in-flake
 `config.allowUnfree` does not apply to `nix develop` is wrong. Reach for `--impure` only when you cannot edit
@@ -185,24 +185,24 @@ outputs = inputs@{ flake-parts, ... }:
 Use the current names: `packages.<sys>.default` replaces the deprecated `defaultPackage`, and `overlays.default`
 replaces `overlay`.
 
-| Output                        | Used by                  | Structure                          |
-| ----------------------------- | ------------------------ | ---------------------------------- |
-| `packages.<sys>.<name>`       | `nix build`              | Derivation                         |
-| `devShells.<sys>.<name>`      | `nix develop`            | Derivation                         |
-| `apps.<sys>.<name>`           | `nix run`                | `{ type, program }`                |
-| `nixosConfigurations.<name>`  | `nixos-rebuild`          | `nixosSystem { ... }`              |
-| `homeConfigurations.<name>`   | `home-manager`           | `homeManagerConfiguration { ... }` |
-| `overlays.default`            | nixpkgs overlay          | `final: prev: { ... }`             |
-| `checks.<sys>.<name>`         | `nix flake check`        | Derivation                         |
-| `formatter.<sys>`             | `nix fmt`                | Formatter derivation               |
-| `templates.<name>`            | `nix flake init`         | `{ path, description }`            |
-| `legacyPackages.<sys>`        | `nixpkgs.legacyPackages` | Pre-flake compatibility            |
-| `hydraJobs.<sys>`             | Hydra CI                 | Build jobs for Hydra               |
-| `nixosModules.<name>`         | NixOS module import      | Reusable NixOS module              |
-| `homeManagerModules.<name>`   | home-manager import      | Reusable HM module                 |
-| `bundlers.<sys>.<name>`       | `nix bundle`             | Bundle into portable format        |
-| `darwinConfigurations.<name>` | nix-darwin               | macOS system config                |
-| `darwinModules.<name>`        | nix-darwin module        | Reusable darwin module             |
+| Output | Used by | Structure |
+| -- | -- | -- |
+| `packages.<sys>.<name>` | `nix build` | Derivation |
+| `devShells.<sys>.<name>` | `nix develop` | Derivation |
+| `apps.<sys>.<name>` | `nix run` | `{ type, program }` |
+| `nixosConfigurations.<name>` | `nixos-rebuild` | `nixosSystem { ... }` |
+| `homeConfigurations.<name>` | `home-manager` | `homeManagerConfiguration { ... }` |
+| `overlays.default` | nixpkgs overlay | `final: prev: { ... }` |
+| `checks.<sys>.<name>` | `nix flake check` | Derivation |
+| `formatter.<sys>` | `nix fmt` | Formatter derivation |
+| `templates.<name>` | `nix flake init` | `{ path, description }` |
+| `legacyPackages.<sys>` | `nixpkgs.legacyPackages` | Pre-flake compatibility |
+| `hydraJobs.<sys>` | Hydra CI | Build jobs for Hydra |
+| `nixosModules.<name>` | NixOS module import | Reusable NixOS module |
+| `homeManagerModules.<name>` | home-manager import | Reusable HM module |
+| `bundlers.<sys>.<name>` | `nix bundle` | Bundle into portable format |
+| `darwinConfigurations.<name>` | nix-darwin | macOS system config |
+| `darwinModules.<name>` | nix-darwin module | Reusable darwin module |
 
 ### meta.mainProgram
 

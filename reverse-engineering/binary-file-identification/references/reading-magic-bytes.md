@@ -46,19 +46,19 @@ offset usually marks an embedded or appended file, which the container step hand
 A short, high-value set for a first read. Confirm an exact version from the full header or a registry tool;\
 these identify the family, not every variant.
 
-| Format or family       | Signature (hex)                | Position | Note                                              |
-| ---------------------- | ------------------------------ | -------- | ------------------------------------------------- |
-| ELF executable         | `7F 45 4C 46` (`.ELF`)         | BOF      | Offset 4 gives 32- or 64-bit, offset 5 endianness |
-| PE / DOS executable    | `4D 5A` (`MZ`)                 | BOF      | `PE\0\0` at the offset stored at `0x3C`           |
-| PDF                    | `25 50 44 46` (`%PDF`)         | BOF      | `%%EOF` trailer near the end                      |
-| ZIP and ZIP-based      | `50 4B 03 04` (`PK..`)         | BOF      | DOCX, JAR, APK, and ODT are ZIP containers        |
-| gzip                   | `1F 8B`                        | BOF      | Often wraps a tar stream                          |
-| xz                     | `FD 37 7A 58 5A 00`            | BOF      | —                                                 |
-| PNG                    | `89 50 4E 47 0D 0A 1A 0A`      | BOF      | `IEND` chunk marks the end                        |
-| JPEG                   | `FF D8 FF`                     | BOF      | Ends with `FF D9`                                 |
-| squashfs               | `68 73 71 73` or `73 71 73 68` | BOF      | Endianness flips the magic; common in firmware    |
-| Device tree blob (DTB) | `D0 0D FE ED`                  | BOF      | Big-endian magic                                  |
-| U-Boot legacy image    | `27 05 19 56`                  | BOF      | 64-byte header precedes the payload               |
+| Format or family | Signature (hex) | Position | Note |
+| -- | -- | -- | -- |
+| ELF executable | `7F 45 4C 46` (`.ELF`) | BOF | Offset 4 gives 32- or 64-bit, offset 5 endianness |
+| PE / DOS executable | `4D 5A` (`MZ`) | BOF | `PE\0\0` at the offset stored at `0x3C` |
+| PDF | `25 50 44 46` (`%PDF`) | BOF | `%%EOF` trailer near the end |
+| ZIP and ZIP-based | `50 4B 03 04` (`PK..`) | BOF | DOCX, JAR, APK, and ODT are ZIP containers |
+| gzip | `1F 8B` | BOF | Often wraps a tar stream |
+| xz | `FD 37 7A 58 5A 00` | BOF | — |
+| PNG | `89 50 4E 47 0D 0A 1A 0A` | BOF | `IEND` chunk marks the end |
+| JPEG | `FF D8 FF` | BOF | Ends with `FF D9` |
+| squashfs | `68 73 71 73` or `73 71 73 68` | BOF | Endianness flips the magic; common in firmware |
+| Device tree blob (DTB) | `D0 0D FE ED` | BOF | Big-endian magic |
+| U-Boot legacy image | `27 05 19 56` | BOF | 64-byte header precedes the payload |
 
 ## False Matches and How to Avoid Them
 

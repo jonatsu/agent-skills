@@ -139,25 +139,25 @@ reference-style links and section dividers instead.
 
 ## Named Moves
 
-| Move                                     | What it does                                                                                                  | Use when                                               |
-| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
-| Demo-before-install                      | Proof of function precedes the ask for the reader's time                                                      | Always, in whatever medium fits                        |
-| Zero-to-working in N steps               | A numbered happy path placed before the formal install section                                                | Setup is short and the payoff is fast                  |
-| Tiered help escalation                   | Closing ordered by response latency: in-tool help, then diagnostics, then FAQ, then issue search, then humans | Any project with users who will get stuck              |
-| Anticipated-objection dialogue           | State the reader's skepticism verbatim, answer it with a concrete scenario                                    | The project resembles something the reader already has |
-| Front-door scoping CTA                   | Say explicitly, before the first heading, that the full manual lives elsewhere                                | A real documentation site exists                       |
-| Checklist-as-pitch                       | List the reader's own requirements as bullets, then claim the boxes                                           | The reader can self-qualify                            |
-| Comparison table vs named alternatives   | Feature grid with a competitor column                                                                         | Differentiation is the reader's actual question        |
-| Honest-limit redirect                    | Closing section naming the alternatives and who each suits                                                    | Always                                                 |
-| `--help`-shaped options block            | CLI flags as a block mirroring real `--help` output, not a table                                              | Documenting a command-line interface                   |
-| Bold-label-over-snippet                  | Each example self-describes in one bold line above its block                                                  | A run of sibling examples a reader will skim           |
-| Lifecycle section for the returning user | "Updating" as a first-class section, branching on whether they customized                                     | A released project people re-visit                     |
-| Named safety subsection                  | A real heading naming the risk and its consequence, not a buried footnote                                     | The tool can destroy or leak something                 |
-| Reference-style links at the foot        | `[label][ref]` in prose, resolved in one block at the end                                                     | Long prose-heavy documents                             |
-| Elided real example                      | Genuine config with `...` marking omission                                                                    | A synthetic toy example would misrepresent the shape   |
-| Annotated directory tree                 | Fenced tree with a trailing comment per meaningful line                                                       | Layout is part of what the reader must learn           |
-| Per-section emoji as TOC glyph           | Same emoji in the heading and its TOC entry                                                                   | The TOC is long enough to want visual scanning         |
-| Logo-as-download-link                    | The masthead graphic is the primary CTA                                                                       | There is one obvious primary action                    |
+| Move | What it does | Use when |
+| -- | -- | -- |
+| Demo-before-install | Proof of function precedes the ask for the reader's time | Always, in whatever medium fits |
+| Zero-to-working in N steps | A numbered happy path placed before the formal install section | Setup is short and the payoff is fast |
+| Tiered help escalation | Closing ordered by response latency: in-tool help, then diagnostics, then FAQ, then issue search, then humans | Any project with users who will get stuck |
+| Anticipated-objection dialogue | State the reader's skepticism verbatim, answer it with a concrete scenario | The project resembles something the reader already has |
+| Front-door scoping CTA | Say explicitly, before the first heading, that the full manual lives elsewhere | A real documentation site exists |
+| Checklist-as-pitch | List the reader's own requirements as bullets, then claim the boxes | The reader can self-qualify |
+| Comparison table vs named alternatives | Feature grid with a competitor column | Differentiation is the reader's actual question |
+| Honest-limit redirect | Closing section naming the alternatives and who each suits | Always |
+| `--help`-shaped options block | CLI flags as a block mirroring real `--help` output, not a table | Documenting a command-line interface |
+| Bold-label-over-snippet | Each example self-describes in one bold line above its block | A run of sibling examples a reader will skim |
+| Lifecycle section for the returning user | "Updating" as a first-class section, branching on whether they customized | A released project people re-visit |
+| Named safety subsection | A real heading naming the risk and its consequence, not a buried footnote | The tool can destroy or leak something |
+| Reference-style links at the foot | `[label][ref]` in prose, resolved in one block at the end | Long prose-heavy documents |
+| Elided real example | Genuine config with `...` marking omission | A synthetic toy example would misrepresent the shape |
+| Annotated directory tree | Fenced tree with a trailing comment per meaningful line | Layout is part of what the reader must learn |
+| Per-section emoji as TOC glyph | Same emoji in the heading and its TOC entry | The TOC is long enough to want visual scanning |
+| Logo-as-download-link | The masthead graphic is the primary CTA | There is one obvious primary action |
 
 **The tiered help escalation is the highest-leverage closing in the set.** It is an ordered
 path from cheapest to slowest, not "see the docs". The order: in-tool help keys, a built-in diagnostic

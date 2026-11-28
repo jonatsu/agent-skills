@@ -28,16 +28,16 @@ Resolve it before running a bundled script; a bare `scripts/…` path only works
 
 ## Choose the Converter
 
-| Need                                                              | Converter                                           |
-| ----------------------------------------------------------------- | --------------------------------------------------- |
+| Need | Converter |
+| -- | -- |
 | Office, OpenDocument, RTF, EPUB, CSV, or ordinary PDF-to-Markdown | **anydoc**: the default; fastest and needs no setup |
-| PDF classification, selected pages, coordinates, bounding boxes   | pdf-inspector                                       |
-| Images, audio, video, YouTube, URLs, Wikipedia, RSS, Outlook      | MarkItDown                                          |
-| ZIP archives, or EPUB needing MarkItDown's specific handling      | MarkItDown                                          |
-| An MCP server for a local agent                                   | MarkItDown (`markitdown-mcp`)                       |
-| A scanned, image-only, or mixed PDF                               | pdf-inspector local OCR, or an approved remote path |
-| Page screenshots or pixel-faithful rendering                      | None of these; use a PDF renderer                   |
-| PDF merge, split, form filling, or watermarking                   | None; all three only read                           |
+| PDF classification, selected pages, coordinates, bounding boxes | pdf-inspector |
+| Images, audio, video, YouTube, URLs, Wikipedia, RSS, Outlook | MarkItDown |
+| ZIP archives, or EPUB needing MarkItDown's specific handling | MarkItDown |
+| An MCP server for a local agent | MarkItDown (`markitdown-mcp`) |
+| A scanned, image-only, or mixed PDF | pdf-inspector local OCR, or an approved remote path |
+| Page screenshots or pixel-faithful rendering | None of these; use a PDF renderer |
+| PDF merge, split, form filling, or watermarking | None; all three only read |
 
 When anydoc and MarkItDown both support the input, anydoc also gives one output shape across every format.
 
@@ -71,12 +71,12 @@ The format is detected from file content, with the extension as a fallback for s
 and `ppsx` resolve to these. Run `anydoc --help` for the current list rather than trusting this one after an
 upgrade.
 
-| Exit | Meaning                                                       |
-| ---- | ------------------------------------------------------------- |
-| 0    | success                                                       |
-| 1    | the document could not be read or converted                   |
-| 2    | usage error: unknown option, missing input, or bad `--format` |
-| 3    | pages of a PDF need OCR; see Rule 3 before doing anything     |
+| Exit | Meaning |
+| -- | -- |
+| 0 | success |
+| 1 | the document could not be read or converted |
+| 2 | usage error: unknown option, missing input, or bad `--format` |
+| 3 | pages of a PDF need OCR; see Rule 3 before doing anything |
 
 **For a large document, write to a file with `-o` and read the parts you need.** Streaming a whole book
 through stdout into context wastes the budget the conversion was meant to save.
@@ -216,34 +216,34 @@ faithful rendering.
 
 ## Troubleshooting
 
-| Problem                               | Likely fix                                                                            |
-| ------------------------------------- | ------------------------------------------------------------------------------------- |
-| anydoc exits 3                        | The PDF needs OCR. Apply Rule 3; do not rerun with `--ocr hosted` unprompted          |
-| anydoc exits 2 on stdin CSV           | stdin carries no extension; pass `--format csv`                                       |
-| anydoc exits 1                        | The document is corrupt, encrypted, or not the format detected; try `--format`        |
-| `anydoc: command not found`           | Use the `npx -y @firecrawl/anydoc` fallback, or install anydoc                        |
-| `MissingDependencyException`          | Install the matching MarkItDown extra, or `[all]`                                     |
-| `UnsupportedFormatException`          | Add `StreamInfo`/CLI hints, install the needed extra, or use another converter        |
-| Empty image output                    | Install ExifTool for metadata, or configure an approved vision client                 |
-| Scanned PDF has little text           | Use pdf-inspector local OCR, or apply Rule 3 before any hosted OCR path               |
-| `text_content` warning or old example | Replace it with `result.markdown`                                                     |
-| MarkItDown plugin is not used         | Confirm `markitdown --list-plugins`, then enable plugins explicitly                   |
-| Large memory usage                    | Avoid huge `data:` URIs and non-seekable streams; split inputs                        |
-| Remote URI risk                       | Validate scheme, destination, redirects, size and timeout before `convert_response()` |
-| Windows console character loss        | Prefer `-o output.md`, which writes UTF-8                                             |
+| Problem | Likely fix |
+| -- | -- |
+| anydoc exits 3 | The PDF needs OCR. Apply Rule 3; do not rerun with `--ocr hosted` unprompted |
+| anydoc exits 2 on stdin CSV | stdin carries no extension; pass `--format csv` |
+| anydoc exits 1 | The document is corrupt, encrypted, or not the format detected; try `--format` |
+| `anydoc: command not found` | Use the `npx -y @firecrawl/anydoc` fallback, or install anydoc |
+| `MissingDependencyException` | Install the matching MarkItDown extra, or `[all]` |
+| `UnsupportedFormatException` | Add `StreamInfo`/CLI hints, install the needed extra, or use another converter |
+| Empty image output | Install ExifTool for metadata, or configure an approved vision client |
+| Scanned PDF has little text | Use pdf-inspector local OCR, or apply Rule 3 before any hosted OCR path |
+| `text_content` warning or old example | Replace it with `result.markdown` |
+| MarkItDown plugin is not used | Confirm `markitdown --list-plugins`, then enable plugins explicitly |
+| Large memory usage | Avoid huge `data:` URIs and non-seekable streams; split inputs |
+| Remote URI risk | Validate scheme, destination, redirects, size and timeout before `convert_response()` |
+| Windows console character loss | Prefer `-o output.md`, which writes UTF-8 |
 
 ## Reference Files
 
-| File                             | Read when                                                                 |
-| -------------------------------- | ------------------------------------------------------------------------- |
-| `references/markitdown_setup.md` | Installing MarkItDown: venv, extras, verification                         |
-| `references/pdf_inspector.md`    | PDF classification, pages, coordinates, regions, interfaces and local OCR |
-| `references/api_reference.md`    | Python classes, result object, conversion methods, CLI flags, exceptions  |
-| `references/file_formats.md`     | Exact built-in formats, extras, behavior and limitations                  |
-| `references/ocr.md`              | Vision descriptions, the OCR plugin, credentials and data flow            |
-| `references/mcp_and_plugins.md`  | MCP transports, their security, and custom plugin authoring               |
-| `references/security.md`         | Trust boundaries, URI/SSRF controls, archives, plugins, prompt injection  |
-| `references/workflows.md`        | Batch, literature, RAG, stream and validation recipes                     |
+| File | Read when |
+| -- | -- |
+| `references/markitdown_setup.md` | Installing MarkItDown: venv, extras, verification |
+| `references/pdf_inspector.md` | PDF classification, pages, coordinates, regions, interfaces and local OCR |
+| `references/api_reference.md` | Python classes, result object, conversion methods, CLI flags, exceptions |
+| `references/file_formats.md` | Exact built-in formats, extras, behavior and limitations |
+| `references/ocr.md` | Vision descriptions, the OCR plugin, credentials and data flow |
+| `references/mcp_and_plugins.md` | MCP transports, their security, and custom plugin authoring |
+| `references/security.md` | Trust boundaries, URI/SSRF controls, archives, plugins, prompt injection |
+| `references/workflows.md` | Batch, literature, RAG, stream and validation recipes |
 
 ## Sources and Current Known Versions
 

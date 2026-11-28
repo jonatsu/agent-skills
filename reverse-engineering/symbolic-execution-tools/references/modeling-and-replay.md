@@ -41,14 +41,14 @@ device-bound behavior, distinguish testing a mathematical predicate from reprodu
 
 ## Interpret stopping conditions
 
-| Result                  | What it establishes                               | What remains open                                              |
-| ----------------------- | ------------------------------------------------- | -------------------------------------------------------------- |
-| Sat                     | An assignment satisfies the recorded constraints  | Reachability and fidelity of the target model; concrete replay |
-| Unsat                   | No assignment satisfies that exact model          | Whether input bounds, hooks, and state match the target        |
-| Unknown                 | The solver did not decide                         | The property itself                                            |
-| Timeout or state limit  | The resource budget was consumed                  | Unexplored paths and possible candidates                       |
-| Unsupported instruction | Semantics are missing at a named address          | Effects needed to continue soundly                             |
-| Replay failure          | The model/candidate does not reproduce the oracle | Which initialization, hook, or semantics caused disagreement   |
+| Result | What it establishes | What remains open |
+| -- | -- | -- |
+| Sat | An assignment satisfies the recorded constraints | Reachability and fidelity of the target model; concrete replay |
+| Unsat | No assignment satisfies that exact model | Whether input bounds, hooks, and state match the target |
+| Unknown | The solver did not decide | The property itself |
+| Timeout or state limit | The resource budget was consumed | Unexplored paths and possible candidates |
+| Unsupported instruction | Semantics are missing at a named address | Effects needed to continue soundly |
+| Replay failure | The model/candidate does not reproduce the oracle | Which initialization, hook, or semantics caused disagreement |
 
 For multiple candidates, ask whether one witness answers the question or uniqueness/coverage is required. One\
 satisfying assignment does not establish that it is the only solution.

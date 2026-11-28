@@ -94,10 +94,10 @@ def load(source: Reader) -> Config:
 Any object with a matching `read` satisfies this, including `io.BytesIO`, an open file, and a test double.
 That is the point: the caller is not forced to import your base class.
 
-| Use        | When                                                                               |
-| ---------- | ---------------------------------------------------------------------------------- |
-| `Protocol` | You consume something and only care about its shape                                |
-| ABC        | You provide a base class with shared implementation, and want an explicit registry |
+| Use | When |
+| -- | -- |
+| `Protocol` | You consume something and only care about its shape |
+| ABC | You provide a base class with shared implementation, and want an explicit registry |
 
 Add `@runtime_checkable` only if you need `isinstance`, and know that it checks method names only, not
 signatures.
@@ -179,16 +179,16 @@ checker honours that form differently; the reference says how.
 
 ## Common Complaints
 
-| Message                                                               | Usually means                                                       |
-| --------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| `Item "None" of "X \| None" has no attribute`                         | Narrow the optional first, or the check is invisible to the checker |
-| `Incompatible types in assignment` on an empty container              | Annotate it: `items: list[str] = []`                                |
-| `Returning Any from function declared to return X`                    | An untyped dependency is leaking; convert at the boundary           |
-| `Argument has incompatible type "list[Dog]"; expected "list[Animal]"` | `list` is invariant; take `Sequence[Animal]`                        |
-| `Cannot determine type of "x"`                                        | Circular inference; annotate the attribute explicitly               |
-| `Library stubs not installed for "x"`                                 | Missing stubs; install the `types-*` package                        |
-| `Module has no attribute` on a real attribute                         | The type information omits it: stale stubs, or a runtime attribute  |
-| `Need type annotation for "x"`                                        | Inference had nothing to work from                                  |
+| Message | Usually means |
+| -- | -- |
+| `Item "None" of "X \| None" has no attribute` | Narrow the optional first, or the check is invisible to the checker |
+| `Incompatible types in assignment` on an empty container | Annotate it: `items: list[str] = []` |
+| `Returning Any from function declared to return X` | An untyped dependency is leaking; convert at the boundary |
+| `Argument has incompatible type "list[Dog]"; expected "list[Animal]"` | `list` is invariant; take `Sequence[Animal]` |
+| `Cannot determine type of "x"` | Circular inference; annotate the attribute explicitly |
+| `Library stubs not installed for "x"` | Missing stubs; install the `types-*` package |
+| `Module has no attribute` on a real attribute | The type information omits it: stale stubs, or a runtime attribute |
+| `Need type annotation for "x"` | Inference had nothing to work from |
 
 ## Before Calling Typing Work Done
 

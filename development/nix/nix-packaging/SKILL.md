@@ -200,10 +200,10 @@ runtime dependency list.
 
 ### Dependency Categories
 
-| Attribute               | When to use                                                                                                                                     |
-| ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| `nativeBuildInputs`     | Tools needed at BUILD time only: compilers, code generators, `pkg-config`, `cmake`, `meson`, `makeWrapper`                                      |
-| `buildInputs`           | Libraries needed at BUILD and RUN time: `gtk3`, `glib`, `mesa`, `openssl`                                                                       |
+| Attribute | When to use |
+| -- | -- |
+| `nativeBuildInputs` | Tools needed at BUILD time only: compilers, code generators, `pkg-config`, `cmake`, `meson`, `makeWrapper` |
+| `buildInputs` | Libraries needed at BUILD and RUN time: `gtk3`, `glib`, `mesa`, `openssl` |
 | `propagatedBuildInputs` | Libraries needed by consumers of this package at their build time. Use sparingly; only when headers or pkg-config files are required downstream |
 
 `autoPatchelfHook` resolves only libraries listed in `buildInputs`, so put every library a prebuilt binary links
@@ -320,11 +320,11 @@ small module system per program and emits an ordinary derivation usable anywhere
 a one-off env-var or PATH tweak; reach for a wrapper-module library once the wrapping needs generated config
 or cross-environment reuse.
 
-| Approach                      | Scope             | Portability                                                         |
-| ----------------------------- | ----------------- | ------------------------------------------------------------------- |
+| Approach | Scope | Portability |
+| -- | -- | -- |
 | `makeWrapper` + `symlinkJoin` | Single derivation | Any derivation consumer; baked-in config must be rebuilt per target |
-| `nix-wrapper-modules`         | Module system     | NixOS, HM, nix-darwin, devshell, shell                              |
-| `buildFHSEnv`                 | FHS sandbox       | Anywhere (heavy)                                                    |
+| `nix-wrapper-modules` | Module system | NixOS, HM, nix-darwin, devshell, shell |
+| `buildFHSEnv` | FHS sandbox | Anywhere (heavy) |
 
 ## Unfree Packages
 

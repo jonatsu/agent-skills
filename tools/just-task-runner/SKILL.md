@@ -61,14 +61,14 @@ dependencies. Do not pass it to work around a prompt.
 A flat justfile with doc comments is the right structure, and stays right until a specific problem appears.
 Climb a rung only when its trigger has fired, and name the trigger when proposing the change.
 
-| Trigger                                                                                | Mechanism                                                      |
-| -------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
-| A reader scans past the recipe they wanted in `just --list`                            | `[group('name')]` on recipes and modules                       |
-| A recipe exists only to be depended on                                                 | `_` name prefix, or `[private]` to hide it without renaming    |
-| Two recipes share a long invocation prefix                                             | A `:=` variable holding the prefix                             |
-| Two recipes differ only in an argument or flag                                         | One parameterized recipe, invoked through dependency arguments |
-| The file is too long to read, but its definitions belong to one namespace              | `import`                                                       |
-| A subdirectory owns a lifecycle of its own, or names need a prefix to stay unambiguous | `mod`                                                          |
+| Trigger | Mechanism |
+| -- | -- |
+| A reader scans past the recipe they wanted in `just --list` | `[group('name')]` on recipes and modules |
+| A recipe exists only to be depended on | `_` name prefix, or `[private]` to hide it without renaming |
+| Two recipes share a long invocation prefix | A `:=` variable holding the prefix |
+| Two recipes differ only in an argument or flag | One parameterized recipe, invoked through dependency arguments |
+| The file is too long to read, but its definitions belong to one namespace | `import` |
+| A subdirectory owns a lifecycle of its own, or names need a prefix to stay unambiguous | `mod` |
 
 Comment banners help source readers but do not appear in `just --list` or `just --groups`. Use groups when
 callers need that organization; `--list --unsorted` retains their file order.

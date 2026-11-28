@@ -27,11 +27,11 @@ bitbake <image> -c testimage
 
 Measured under kas-container with Docker. Three obstacles, in the order they appear:
 
-| Symptom                                             | Cause and fix                                                                                                                                                                   |
-| --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `TUN control device /dev/net/tun is unavailable`    | pass `--device /dev/net/tun` and `--cap-add NET_ADMIN` to the engine                                                                                                            |
-| `You have no read or write permission on /dev/kvm`  | before kas 5.5, the entrypoint rebuilds the build user without supplementary groups, so `--group-add` does not reach it. Upgrade kas, or set `QEMU_USE_KVM = ""` and accept TCG |
-| `Setting up tap device failed: sudo … runqemu-ifup` | `TEST_RUNQEMUPARAMS = "slirp"`: user-mode networking, no tap, no sudo                                                                                                           |
+| Symptom | Cause and fix |
+| -- | -- |
+| `TUN control device /dev/net/tun is unavailable` | pass `--device /dev/net/tun` and `--cap-add NET_ADMIN` to the engine |
+| `You have no read or write permission on /dev/kvm` | before kas 5.5, the entrypoint rebuilds the build user without supplementary groups, so `--group-add` does not reach it. Upgrade kas, or set `QEMU_USE_KVM = ""` and accept TCG |
+| `Setting up tap device failed: sudo … runqemu-ifup` | `TEST_RUNQEMUPARAMS = "slirp"`: user-mode networking, no tap, no sudo |
 
 `slirp` plus TCG works with no privilege at all and is the configuration the results below came from. It is
 slower and it is not upstream's CI environment, which matters for timing-sensitive or network-topology-sensitive
@@ -67,11 +67,11 @@ binaries.
 
 `security-test-image` at `scarthgap` commit `b13f170`, `qemux86-64`. **58 results: 33 passed, 16 failed, 9 skipped.**
 
-| Result  | Cases                                                                                                                            |
-| ------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| PASSED  | `test_checksec_fortify`, every `--help` smoke test, 9 of 21 SMACK label-manipulation cases                                       |
-| FAILED  | 12 of 21 SMACK enforcement cases, `ima.test_ima_enabled`, `apparmor.test_apparmor_aa_complain`, `clamav.test_freshclam_download` |
-| SKIPPED | 4 IMA and 4 suricata-update cases behind failed dependencies, `apparmor.test_apparmor_aa_enforce`                                |
+| Result | Cases |
+| -- | -- |
+| PASSED | `test_checksec_fortify`, every `--help` smoke test, 9 of 21 SMACK label-manipulation cases |
+| FAILED | 12 of 21 SMACK enforcement cases, `ima.test_ima_enabled`, `apparmor.test_apparmor_aa_complain`, `clamav.test_freshclam_download` |
+| SKIPPED | 4 IMA and 4 suricata-update cases behind failed dependencies, `apparmor.test_apparmor_aa_enforce` |
 
 **The tests that assert nothing passed. Nearly every test that asserts a real property failed.**
 

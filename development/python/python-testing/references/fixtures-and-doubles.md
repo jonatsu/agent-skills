@@ -67,15 +67,15 @@ every run, and a heavy import at its top slows down even a single-test invocatio
 
 ## Built-in Fixtures
 
-| Fixture            | Gives you                                                       |
-| ------------------ | --------------------------------------------------------------- |
-| `tmp_path`         | A `pathlib.Path` to a fresh directory, per test                 |
-| `tmp_path_factory` | The same, session-scoped, for shared expensive artifacts        |
-| `monkeypatch`      | Attribute, dict, and environment patching, undone automatically |
-| `capsys`, `capfd`  | Captured stdout and stderr                                      |
-| `caplog`           | Captured log records, with level control                        |
-| `recwarn`          | Captured warnings                                               |
-| `request`          | The test's own context: params, node, markers                   |
+| Fixture | Gives you |
+| -- | -- |
+| `tmp_path` | A `pathlib.Path` to a fresh directory, per test |
+| `tmp_path_factory` | The same, session-scoped, for shared expensive artifacts |
+| `monkeypatch` | Attribute, dict, and environment patching, undone automatically |
+| `capsys`, `capfd` | Captured stdout and stderr |
+| `caplog` | Captured log records, with level control |
+| `recwarn` | Captured warnings |
+| `request` | The test's own context: params, node, markers |
 
 Use these before writing your own. `tmp_path` in particular removes the need for a filesystem double in most
 tests.

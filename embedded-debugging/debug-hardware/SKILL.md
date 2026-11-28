@@ -67,11 +67,11 @@ udev rule. Each tool ships its own rules file; `debug-server-tools` names them.
 
 ## 3. Choose the Probe and Interface
 
-| Probe                             | Interfaces            | Levels       | Notes                                   |
-| --------------------------------- | --------------------- | ------------ | --------------------------------------- |
-| Pico or Pico 2 running debugprobe | SWD only, CMSIS-DAP   | 3.3 V        | No JTAG, no SWO; UART bridge on GP4/GP5 |
-| Raspberry Pi Debug Probe          | SWD only, CMSIS-DAP   | 3.3 V        | Same firmware; no reset line            |
-| SEGGER J-Link Base                | JTAG, cJTAG, SWD, SWO | 1.2 V to 5 V | Follows VTref; SWO in UART mode only    |
+| Probe | Interfaces | Levels | Notes |
+| -- | -- | -- | -- |
+| Pico or Pico 2 running debugprobe | SWD only, CMSIS-DAP | 3.3 V | No JTAG, no SWO; UART bridge on GP4/GP5 |
+| Raspberry Pi Debug Probe | SWD only, CMSIS-DAP | 3.3 V | Same firmware; no reset line |
+| SEGGER J-Link Base | JTAG, cJTAG, SWD, SWO | 1.2 V to 5 V | Follows VTref; SWO in UART mode only |
 
 SWD needs two signals and suits Arm Cortex-M and Cortex-A debug ports. JTAG is the choice for a target that has no
 SWD, such as the original ESP32's Xtensa cores, or where a board exposes only JTAG. The per-probe details, firmware,

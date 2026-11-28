@@ -104,13 +104,13 @@ When a finding rests on a quantitative law, such as Fitts's law or the response-
 
 Rate each finding on Nielsen's scale, from what the problem costs the user:
 
-| Rating | Meaning                         |
-| ------ | ------------------------------- |
-| 0      | Not a usability problem         |
-| 1      | Cosmetic; fix if time allows    |
-| 2      | Minor; low priority             |
-| 3      | Major; high priority            |
-| 4      | Catastrophe; fix before release |
+| Rating | Meaning |
+| -- | -- |
+| 0 | Not a usability problem |
+| 1 | Cosmetic; fix if time allows |
+| 2 | Minor; low priority |
+| 3 | Major; high priority |
+| 4 | Catastrophe; fix before release |
 
 Judge three factors: frequency, impact, and persistence. Frequency is how often it occurs, impact is how badly it
 hurts when it does, and persistence is whether users overcome it once they know.

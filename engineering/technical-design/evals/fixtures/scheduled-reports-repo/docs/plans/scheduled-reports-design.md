@@ -20,11 +20,11 @@ database holds users and saved reports. The service is new and owns schedules, r
 
 ## 5. Building block view
 
-| Component   | Responsibility                                                                                     |
-| ----------- | -------------------------------------------------------------------------------------------------- |
-| Scheduler   | Finds schedules whose next run time has passed, creates one run for each, and advances the time.   |
-| Renderer    | Asks the reporting product for the PDF of a saved report at the run time.                          |
-| Dispatcher  | Sends the PDF to each recipient through the mail provider and returns the provider's answer.       |
+| Component | Responsibility |
+| -- | -- |
+| Scheduler | Finds schedules whose next run time has passed, creates one run for each, and advances the time. |
+| Renderer | Asks the reporting product for the PDF of a saved report at the run time. |
+| Dispatcher | Sends the PDF to each recipient through the mail provider and returns the provider's answer. |
 | Schedule DB | Stores schedules, recipients, runs, and delivery records. Only the Scheduler writes next run time. |
 
 The Scheduler and the Dispatcher never call each other. A run record connects them: the Scheduler creates it, and a
@@ -49,12 +49,12 @@ to the next occurrence after now, so no skipped occurrence is created (SRD-5).
 
 ## 9. Architecture decisions
 
-| Decision                                                         | Status      | Reason                                                              |
-| ---------------------------------------------------------------- | ----------- | ------------------------------------------------------------------- |
-| Store next run time as a UTC instant plus the schedule's zone    | Decided     | Recomputing from the zone keeps wall-clock time across DST changes. |
-| One run record per planned occurrence, unique by schedule + time | Decided     | Makes scheduler restarts and parallel instances safe.               |
-| Render at run time, not at schedule creation                     | Decided     | SRD-3 requires the report as it stands at that time.                |
-| Use the existing job queue for workers                           | Provisional | Avoids a new dependency; its limits are unchecked.                  |
+| Decision | Status | Reason |
+| -- | -- | -- |
+| Store next run time as a UTC instant plus the schedule's zone | Decided | Recomputing from the zone keeps wall-clock time across DST changes. |
+| One run record per planned occurrence, unique by schedule + time | Decided | Makes scheduler restarts and parallel instances safe. |
+| Render at run time, not at schedule creation | Decided | SRD-3 requires the report as it stands at that time. |
+| Use the existing job queue for workers | Provisional | Avoids a new dependency; its limits are unchecked. |
 
 ## Questions register
 

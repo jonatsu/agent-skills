@@ -16,14 +16,14 @@ Addresses are in the System Control Block, base `0xE000ED00`.
 
 ## Fault Registers
 
-| Register | Address      | Holds                                                                  |
-| -------- | ------------ | ---------------------------------------------------------------------- |
-| `SHCSR`  | `0xE000ED24` | Fault handler enables (MEMFAULTENA 16, BUSFAULTENA 17, USGFAULTENA 18) |
-| `CFSR`   | `0xE000ED28` | MMFSR [7:0], BFSR [15:8], UFSR [31:16]                                 |
-| `HFSR`   | `0xE000ED2C` | VECTTBL [1], FORCED [30], DEBUGEVT [31]                                |
-| `DFSR`   | `0xE000ED30` | Why the core entered debug state, not why it faulted                   |
-| `MMFAR`  | `0xE000ED34` | MemManage address, valid only with `MMARVALID`                         |
-| `BFAR`   | `0xE000ED38` | Bus-fault address, valid only with `BFARVALID`                         |
+| Register | Address | Holds |
+| -- | -- | -- |
+| `SHCSR` | `0xE000ED24` | Fault handler enables (MEMFAULTENA 16, BUSFAULTENA 17, USGFAULTENA 18) |
+| `CFSR` | `0xE000ED28` | MMFSR [7:0], BFSR [15:8], UFSR [31:16] |
+| `HFSR` | `0xE000ED2C` | VECTTBL [1], FORCED [30], DEBUGEVT [31] |
+| `DFSR` | `0xE000ED30` | Why the core entered debug state, not why it faulted |
+| `MMFAR` | `0xE000ED34` | MemManage address, valid only with `MMARVALID` |
+| `BFAR` | `0xE000ED38` | Bus-fault address, valid only with `BFARVALID` |
 
 `CFSR` and `HFSR` bits are sticky and cleared by writing 1. `MMFAR` and `BFAR` are one physical register on the
 Cortex-M4, so only one valid bit is set at a time, and the address is updated only while its valid bit is clear: a
@@ -33,28 +33,28 @@ From GDB: `x/wx 0xE000ED28` for `CFSR`, `x/wx 0xE000ED2C` for `HFSR`.
 
 ## CFSR Bits
 
-| Bit | Name          | Meaning                                                                       |
-| --- | ------------- | ----------------------------------------------------------------------------- |
-| 0   | `IACCVIOL`    | Instruction fetch from a non-executable region; stacked PC is the instruction |
-| 1   | `DACCVIOL`    | Load or store not permitted; `MMFAR` holds the address                        |
-| 3   | `MUNSTKERR`   | MemManage fault while unstacking on exception return                          |
-| 4   | `MSTKERR`     | MemManage fault while stacking on exception entry; the frame may be wrong     |
-| 5   | `MLSPERR`     | MemManage fault during lazy FP state preservation                             |
-| 7   | `MMARVALID`   | `MMFAR` is valid                                                              |
-| 8   | `IBUSERR`     | Instruction bus error                                                         |
-| 9   | `PRECISERR`   | Precise data bus error; stacked PC is the instruction, `BFAR` the address     |
-| 10  | `IMPRECISERR` | Imprecise data bus error; stacked PC is unrelated                             |
-| 11  | `UNSTKERR`    | Bus fault while unstacking                                                    |
-| 12  | `STKERR`      | Bus fault while stacking                                                      |
-| 13  | `LSPERR`      | Bus fault during lazy FP state preservation                                   |
-| 15  | `BFARVALID`   | `BFAR` is valid                                                               |
-| 16  | `UNDEFINSTR`  | Undefined instruction                                                         |
-| 17  | `INVSTATE`    | Invalid state, such as a branch to an address with bit 0 clear                |
-| 18  | `INVPC`       | Invalid `EXC_RETURN` loaded into PC                                           |
-| 19  | `NOCP`        | Coprocessor access, such as FPU use with the FPU disabled                     |
-| 20  | `STKOF`       | Stack-limit violation (Armv8-M only)                                          |
-| 24  | `UNALIGNED`   | Unaligned access, when `CCR.UNALIGN_TRP` is set; LDM, STM, LDRD, STRD always  |
-| 25  | `DIVBYZERO`   | Division by zero, when `CCR.DIV_0_TRP` is set                                 |
+| Bit | Name | Meaning |
+| -- | -- | -- |
+| 0 | `IACCVIOL` | Instruction fetch from a non-executable region; stacked PC is the instruction |
+| 1 | `DACCVIOL` | Load or store not permitted; `MMFAR` holds the address |
+| 3 | `MUNSTKERR` | MemManage fault while unstacking on exception return |
+| 4 | `MSTKERR` | MemManage fault while stacking on exception entry; the frame may be wrong |
+| 5 | `MLSPERR` | MemManage fault during lazy FP state preservation |
+| 7 | `MMARVALID` | `MMFAR` is valid |
+| 8 | `IBUSERR` | Instruction bus error |
+| 9 | `PRECISERR` | Precise data bus error; stacked PC is the instruction, `BFAR` the address |
+| 10 | `IMPRECISERR` | Imprecise data bus error; stacked PC is unrelated |
+| 11 | `UNSTKERR` | Bus fault while unstacking |
+| 12 | `STKERR` | Bus fault while stacking |
+| 13 | `LSPERR` | Bus fault during lazy FP state preservation |
+| 15 | `BFARVALID` | `BFAR` is valid |
+| 16 | `UNDEFINSTR` | Undefined instruction |
+| 17 | `INVSTATE` | Invalid state, such as a branch to an address with bit 0 clear |
+| 18 | `INVPC` | Invalid `EXC_RETURN` loaded into PC |
+| 19 | `NOCP` | Coprocessor access, such as FPU use with the FPU disabled |
+| 20 | `STKOF` | Stack-limit violation (Armv8-M only) |
+| 24 | `UNALIGNED` | Unaligned access, when `CCR.UNALIGN_TRP` is set; LDM, STM, LDRD, STRD always |
+| 25 | `DIVBYZERO` | Division by zero, when `CCR.DIV_0_TRP` is set |
 
 Armv8-M with the Security Extension adds SecureFault, reported in `SFSR`, and banks `MMFSR`, `MMFAR`, and `UFSR`
 between security states.
@@ -100,16 +100,16 @@ access, a `BKPT` with no debugger, an invalid branch, or a bad memory access.
 
 ## Reset Causes
 
-| Target    | Register                             | Flags                                                                                                        |
-| --------- | ------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
-| STM32F4   | `RCC_CSR` at `0x40023874`            | BOR 25, PIN 26, POR 27, SFT 28, IWDG 29, WWDG 30, LPWR 31; RMVF 24 clears                                    |
-| STM32H743 | `RCC_RSR` at `0x580244D0`            | CPU 17, D1 19, D2 20, BOR 21, PIN 22, POR 23, SFT 24, IWDG1 26, WWDG1 28, LPWR 30                            |
-| nRF52840  | `POWER->RESETREAS` at `0x40000400`   | RESETPIN 0, DOG 1, SREQ 2, LOCKUP 3, OFF 16, LPCOMP 17, DIF 18, NFC 19, VBUS 20                              |
-| RP2040    | `CHIP_RESET` at `0x40064008`         | HAD_POR 8, HAD_RUN 16, HAD_PSM_RESTART 20                                                                    |
-| RP2040    | `WATCHDOG->REASON` at `0x40058008`   | TIMER 0, FORCE 1; both zero after a hardware reset                                                           |
-| RP2350    | `POWMAN->CHIP_RESET` at `0x4010002C` | HAD_POR 16, HAD_BOR 17, HAD_RESCUE 21, watchdog bits 22 to 24 and 28, HAD_HZD_SYS_RESET_REQ 27               |
-| RP2350    | `WATCHDOG->REASON` at `0x400D8008`   | TIMER 0, FORCE 1; cleared by a debugger reset of either core                                                 |
-| ESP-IDF   | `esp_reset_reason()`                 | `ESP_RST_PANIC`, `ESP_RST_INT_WDT`, `ESP_RST_TASK_WDT`, `ESP_RST_BROWNOUT`, `ESP_RST_CPU_LOCKUP`, and others |
+| Target | Register | Flags |
+| -- | -- | -- |
+| STM32F4 | `RCC_CSR` at `0x40023874` | BOR 25, PIN 26, POR 27, SFT 28, IWDG 29, WWDG 30, LPWR 31; RMVF 24 clears |
+| STM32H743 | `RCC_RSR` at `0x580244D0` | CPU 17, D1 19, D2 20, BOR 21, PIN 22, POR 23, SFT 24, IWDG1 26, WWDG1 28, LPWR 30 |
+| nRF52840 | `POWER->RESETREAS` at `0x40000400` | RESETPIN 0, DOG 1, SREQ 2, LOCKUP 3, OFF 16, LPCOMP 17, DIF 18, NFC 19, VBUS 20 |
+| RP2040 | `CHIP_RESET` at `0x40064008` | HAD_POR 8, HAD_RUN 16, HAD_PSM_RESTART 20 |
+| RP2040 | `WATCHDOG->REASON` at `0x40058008` | TIMER 0, FORCE 1; both zero after a hardware reset |
+| RP2350 | `POWMAN->CHIP_RESET` at `0x4010002C` | HAD_POR 16, HAD_BOR 17, HAD_RESCUE 21, watchdog bits 22 to 24 and 28, HAD_HZD_SYS_RESET_REQ 27 |
+| RP2350 | `WATCHDOG->REASON` at `0x400D8008` | TIMER 0, FORCE 1; cleared by a debugger reset of either core |
+| ESP-IDF | `esp_reset_reason()` | `ESP_RST_PANIC`, `ESP_RST_INT_WDT`, `ESP_RST_TASK_WDT`, `ESP_RST_BROWNOUT`, `ESP_RST_CPU_LOCKUP`, and others |
 
 Other STM32 families and nRF parts use different layouts; read the part's CMSIS device header. The nRF and STM32
 flags stay set until written, so a value may include earlier resets.

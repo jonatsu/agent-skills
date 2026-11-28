@@ -39,15 +39,15 @@ Set `GOPATH` in the config `[env]` block to fix it for every mise-spawned proces
 
 ## `go.*` settings
 
-| Setting                    | Default                        | What it actually governs                                                                                                                                                                                                                      |
-| -------------------------- | ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `go.set_gopath`            | `false`                        | **Deprecated.** True sets `GOPATH` to `installs/go/<ver>/packages`, inside the toolchain dir; discarded on every Go upgrade. Fires a runtime deprecation warning.                                                                             |
-| `go.set_gobin`             | unset (tri-state)              | Only the **go toolchain's** exec env, never the `go:` backend. Unset sets `GOBIN` only when `GOBIN` is absent from the pre-activation env; `true` always sets it; `false` never does, so a hand-run `go install` falls back to `$GOPATH/bin`. |
-| `go.set_goroot`            | `true`                         | Sets `GOROOT` to the active toolchain. Safe to leave on: the `go:` backend strips an inherited `GOROOT` before every install anyway.                                                                                                          |
-| `go.skip_checksum`         | unset                          | Skips checksum verification on SDK tarball download.                                                                                                                                                                                          |
-| `go.download_mirror`       | `https://dl.google.com/go`     | SDK tarball mirror.                                                                                                                                                                                                                           |
-| `go.repo`                  | `https://github.com/golang/go` | Git source for `go`.                                                                                                                                                                                                                          |
-| `go.default_packages_file` | `~/.default-go-packages`       | Deprecated; warn 2027.11.0, remove 2028.11.0. Use tool postinstall hooks or the `go:` backend.                                                                                                                                                |
+| Setting | Default | What it actually governs |
+| -- | -- | -- |
+| `go.set_gopath` | `false` | **Deprecated.** True sets `GOPATH` to `installs/go/<ver>/packages`, inside the toolchain dir; discarded on every Go upgrade. Fires a runtime deprecation warning. |
+| `go.set_gobin` | unset (tri-state) | Only the **go toolchain's** exec env, never the `go:` backend. Unset sets `GOBIN` only when `GOBIN` is absent from the pre-activation env; `true` always sets it; `false` never does, so a hand-run `go install` falls back to `$GOPATH/bin`. |
+| `go.set_goroot` | `true` | Sets `GOROOT` to the active toolchain. Safe to leave on: the `go:` backend strips an inherited `GOROOT` before every install anyway. |
+| `go.skip_checksum` | unset | Skips checksum verification on SDK tarball download. |
+| `go.download_mirror` | `https://dl.google.com/go` | SDK tarball mirror. |
+| `go.repo` | `https://github.com/golang/go` | Git source for `go`. |
+| `go.default_packages_file` | `~/.default-go-packages` | Deprecated; warn 2027.11.0, remove 2028.11.0. Use tool postinstall hooks or the `go:` backend. |
 
 `go.set_gopath`'s deprecation string is the authoritative guidance and worth quoting when someone reaches for
 it:

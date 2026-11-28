@@ -57,12 +57,12 @@ wrong depth:
 
 Pick the tool by what you are merging:
 
-| Situation                                               | Use                                                                       |
-| ------------------------------------------------------- | ------------------------------------------------------------------------- |
-| Gating one group inside a literal                       | `lib.optionalAttrs` at that group's own name                              |
-| The value is an OPTION                                  | `lib.mkIf` / `lib.mkMerge`; the module system merges by the option's type |
-| Two plain attrsets that may share names at any depth    | `lib.recursiveUpdate`                                                     |
-| Two plain attrsets, guaranteed-disjoint top-level names | `//` is fine                                                              |
+| Situation | Use |
+| -- | -- |
+| Gating one group inside a literal | `lib.optionalAttrs` at that group's own name |
+| The value is an OPTION | `lib.mkIf` / `lib.mkMerge`; the module system merges by the option's type |
+| Two plain attrsets that may share names at any depth | `lib.recursiveUpdate` |
+| Two plain attrsets, guaranteed-disjoint top-level names | `//` is fine |
 
 Never use `//` to combine two trees that share a name unless you intend the right-hand side to win wholesale.
 The failure is silent: no error, no warning, and the merged value is exactly what `nix eval` reports.
@@ -109,10 +109,10 @@ error: The option `foo.b' was accessed but has no value defined. Try setting the
 
 Reading one field directly, or `builtins.attrNames`, is safe; only forcing a value's evaluation throws.
 
-| Type                                                                                                     | Has `emptyValue`? | Behaviour when unset        |
-| -------------------------------------------------------------------------------------------------------- | ----------------- | --------------------------- |
-| `str`, `bool`, `int`, `float`, `path`, `package`, `enum`, `either`, `lines`, `commas`, `anything`, `raw` | No                | **throws**                  |
-| `nullOr X`, `attrsOf`, `lazyAttrsOf`, `listOf`, `submodule`, `attrs`, `unique` wrapping one of those     | Yes               | silently yields empty value |
+| Type | Has `emptyValue`? | Behaviour when unset |
+| -- | -- | -- |
+| `str`, `bool`, `int`, `float`, `path`, `package`, `enum`, `either`, `lines`, `commas`, `anything`, `raw` | No | **throws** |
+| `nullOr X`, `attrsOf`, `lazyAttrsOf`, `listOf`, `submodule`, `attrs`, `unique` wrapping one of those | Yes | silently yields empty value |
 
 Measured on nixpkgs master `af8ad534c6dc23cac562c372e66d81f2bb487b9a` (2026-09-06, `lib/types.nix` +
 `lib/modules.nix`); the error string is that rev's wording.

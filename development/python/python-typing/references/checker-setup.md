@@ -2,12 +2,12 @@
 
 ## Which Checker
 
-| Checker      | Notes                                                                                                   |
-| ------------ | ------------------------------------------------------------------------------------------------------- |
-| mypy         | The reference implementation, the most configurable, the widest plugin support                          |
-| pyright      | Fast, the checker behind Pylance, stricter about some inference by default                              |
+| Checker | Notes |
+| -- | -- |
+| mypy | The reference implementation, the most configurable, the widest plugin support |
+| pyright | Fast, the checker behind Pylance, stricter about some inference by default |
 | basedpyright | A pyright fork with stricter defaults, configured in `[tool.basedpyright]`; common as a language server |
-| ty           | Astral's checker, very fast, pre-1.0; check its current version and status before adopting it in a gate |
+| ty | Astral's checker, very fast, pre-1.0; check its current version and status before adopting it in a gate |
 
 Use whichever the project already uses. Two checkers in one project means two sets of suppressions and two
 sets of disagreements, so adopt a second one only deliberately.

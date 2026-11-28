@@ -11,12 +11,12 @@ if a task needs cloud layout extraction, structured custom fields, audio, or vid
 
 ## Decision Guide
 
-| Requirement                                             | Best fit                                                 |
-| ------------------------------------------------------- | -------------------------------------------------------- |
-| Describe a standalone JPEG/PNG or images on PPTX slides | Built-in `llm_client` path                               |
-| Read text from PDF/DOCX/PPTX/XLSX embedded images       | `markitdown-ocr`                                         |
-| OCR scanned PDFs                                        | `markitdown-ocr` full-page fallback, or an Azure service |
-| Data must remain local                                  | Use a separate local OCR/layout parser                   |
+| Requirement | Best fit |
+| -- | -- |
+| Describe a standalone JPEG/PNG or images on PPTX slides | Built-in `llm_client` path |
+| Read text from PDF/DOCX/PPTX/XLSX embedded images | `markitdown-ocr` |
+| OCR scanned PDFs | `markitdown-ocr` full-page fallback, or an Azure service |
+| Data must remain local | Use a separate local OCR/layout parser |
 
 Neither built-in descriptions nor the official plugin is a local Tesseract workflow. Both send image bytes to
 an external provider.

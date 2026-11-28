@@ -77,12 +77,12 @@ piece of content:
 - Does it inform **action** (what to do) or **understanding** (what is so and why)?
 - Does it serve the reader's **study** (acquiring a skill) or their **work** (applying one)?
 
-| Type         | Informs       | Serves | The reader                              | What tends to leak in  |
-| ------------ | ------------- | ------ | --------------------------------------- | ---------------------- |
-| Tutorial     | Action        | Study  | A learner following a guided lesson     | Explanation            |
-| How-to guide | Action        | Work   | A competent reader doing one real task  | Teaching, reference    |
-| Reference    | Understanding | Work   | Someone looking one fact up mid-task    | Instruction, narrative |
-| Explanation  | Understanding | Study  | Someone stepping back to understand why | Procedure, reference   |
+| Type | Informs | Serves | The reader | What tends to leak in |
+| -- | -- | -- | -- | -- |
+| Tutorial | Action | Study | A learner following a guided lesson | Explanation |
+| How-to guide | Action | Work | A competent reader doing one real task | Teaching, reference |
+| Reference | Understanding | Work | Someone looking one fact up mid-task | Instruction, narrative |
+| Explanation | Understanding | Study | Someone stepping back to understand why | Procedure, reference |
 
 Give each document one primary type, and keep content of another type off its main path. Move it to an existing
 document of that type when that document's reader needs it there, and link to it. Otherwise keep it in its own

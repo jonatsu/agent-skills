@@ -12,17 +12,17 @@ series).
 with a bootloader or a blank section first. `strings` finds a filesystem's magic number even off a fixed offset; common\
 embedded filesystem and compression magics:
 
-| Format                   | Magic bytes               |
-| ------------------------ | ------------------------- |
-| CramFS                   | `45 3D CD 28`             |
-| UBIFS                    | `31 18 10 06`             |
-| JFFS2                    | `85 19`                   |
-| SquashFS (little-endian) | `73 71 73 68` (`sqsh`)    |
-| SquashFS (big-endian)    | `68 73 71 73` (`hsqs`)    |
-| zip                      | `50 4B 03 04`             |
-| rar                      | `52 61 72 21 1A 07 01 00` |
-| 7z                       | `37 7A BC AF 27 1C`       |
-| xz                       | `FD 37 7A 58 5A 00`       |
+| Format | Magic bytes |
+| -- | -- |
+| CramFS | `45 3D CD 28` |
+| UBIFS | `31 18 10 06` |
+| JFFS2 | `85 19` |
+| SquashFS (little-endian) | `73 71 73 68` (`sqsh`) |
+| SquashFS (big-endian) | `68 73 71 73` (`hsqs`) |
+| zip | `50 4B 03 04` |
+| rar | `52 61 72 21 1A 07 01 00` |
+| 7z | `37 7A BC AF 27 1C` |
+| xz | `FD 37 7A 58 5A 00` |
 
 Byte order in a signature follows the image's endianness, and some vendors modify a filesystem's magic outright to fit\
 their build or to obfuscate it: DD-WRT's router firmware, for example, can carry `tqsh` (big-endian) instead of the\

@@ -17,10 +17,10 @@ Home-manager owns user space: packages, dotfiles, and `programs.*`. Put `service
 
 ## Deployment Mode
 
-| Mode             | Wiring                                                                            | Use when                                  |
-| ---------------- | --------------------------------------------------------------------------------- | ----------------------------------------- |
-| **NixOS module** | `home-manager.nixosModules.home-manager` in the host's `modules` list             | The target runs NixOS and you control it  |
-| **Standalone**   | `home-manager.lib.homeManagerConfiguration` producing `homeConfigurations.<name>` | Non-NixOS Linux, macOS, or no root access |
+| Mode | Wiring | Use when |
+| -- | -- | -- |
+| **NixOS module** | `home-manager.nixosModules.home-manager` in the host's `modules` list | The target runs NixOS and you control it |
+| **Standalone** | `home-manager.lib.homeManagerConfiguration` producing `homeConfigurations.<name>` | Non-NixOS Linux, macOS, or no root access |
 
 ```nix
 # NixOS module mode — inside the host's NixOS configuration
@@ -74,11 +74,11 @@ module argument or an option instead.
 
 ## Packages and Programs
 
-| Question                                | Answer | Location                             |
-| --------------------------------------- | ------ | ------------------------------------ |
-| Needs root, or must exist before login? | yes    | `environment.systemPackages` (NixOS) |
-| User-space tool?                        | yes    | `home.packages`                      |
-| Does home-manager ship a module for it? | yes    | `programs.<name>.enable` (preferred) |
+| Question | Answer | Location |
+| -- | -- | -- |
+| Needs root, or must exist before login? | yes | `environment.systemPackages` (NixOS) |
+| User-space tool? | yes | `home.packages` |
+| Does home-manager ship a module for it? | yes | `programs.<name>.enable` (preferred) |
 
 Prefer `programs.<name>.enable` over a raw package: the module generates config files, wires shell
 integration, and registers user services. Adding the raw package instead gives you the binary and none of
@@ -92,12 +92,12 @@ Put each package in exactly one of `environment.systemPackages` and `home.packag
 The most common silent failure: **an overlay defined in home-manager does nothing when
 `useGlobalPkgs = true`.**
 
-| `useGlobalPkgs` | Overlay defined in              | Effect                           |
-| --------------- | ------------------------------- | -------------------------------- |
-| `true`          | NixOS `nixpkgs.overlays`        | System AND home-manager packages |
-| `true`          | home-manager `nixpkgs.overlays` | **Nothing, silently ignored**    |
-| `false`         | home-manager `nixpkgs.overlays` | home-manager packages only       |
-| `false`         | NixOS `nixpkgs.overlays`        | System packages only             |
+| `useGlobalPkgs` | Overlay defined in | Effect |
+| -- | -- | -- |
+| `true` | NixOS `nixpkgs.overlays` | System AND home-manager packages |
+| `true` | home-manager `nixpkgs.overlays` | **Nothing, silently ignored** |
+| `false` | home-manager `nixpkgs.overlays` | home-manager packages only |
+| `false` | NixOS `nixpkgs.overlays` | System packages only |
 
 `useGlobalPkgs = true` makes home-manager reuse the system `pkgs` wholesale, so its own nixpkgs settings
 (overlays, `config.allowUnfree`) are never consulted. Keep it `true` unless users genuinely need different

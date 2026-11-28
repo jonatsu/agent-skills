@@ -9,14 +9,14 @@ arrive too late.
 
 Classify observed evidence before choosing a technique:
 
-| Evidence                                    | Investigation                                                               | Candidate local intervention                                     |
-| ------------------------------------------- | --------------------------------------------------------------------------- | ---------------------------------------------------------------- |
-| Debug-state API query                       | Follow return value and output buffer into the decision                     | Scope a hook to the relevant call and preserve API semantics     |
-| Direct process/thread structure read        | Verify target OS/build, architecture, and actual field access               | Modify a working-copy decision or narrowly modeled read          |
-| Tracing request fails                       | Inspect error, existing tracer, policy, and namespaces                      | Correct the analysis route or model only the confirmed check     |
-| Signal or exception path differs            | Trace handler installation, delivery, debugger first/second-chance settings | Forward the specific exception as the program expects            |
-| Code bytes or debug registers are inspected | Identify scanned region and comparison                                      | Use a compatible observation method or controlled decision patch |
-| Parent/child repeatedly checks liveness     | Recover protocol, ownership and expected side effects                       | Follow both processes or model the checked exchange              |
+| Evidence | Investigation | Candidate local intervention |
+| -- | -- | -- |
+| Debug-state API query | Follow return value and output buffer into the decision | Scope a hook to the relevant call and preserve API semantics |
+| Direct process/thread structure read | Verify target OS/build, architecture, and actual field access | Modify a working-copy decision or narrowly modeled read |
+| Tracing request fails | Inspect error, existing tracer, policy, and namespaces | Correct the analysis route or model only the confirmed check |
+| Signal or exception path differs | Trace handler installation, delivery, debugger first/second-chance settings | Forward the specific exception as the program expects |
+| Code bytes or debug registers are inspected | Identify scanned region and comparison | Use a compatible observation method or controlled decision patch |
+| Parent/child repeatedly checks liveness | Recover protocol, ownership and expected side effects | Follow both processes or model the checked exchange |
 
 A tracing failure is not definitive evidence of another debugger. Permissions, process state, security policy, and\
 tracing restrictions can produce the same result. Similarly, a debugger-name string can be a diagnostic message or\

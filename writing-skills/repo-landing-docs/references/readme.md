@@ -85,13 +85,13 @@ rather than fabricating a plausible transcript.
 
 Common sections that usually answer nothing, and what to do instead:
 
-| Section                             | Verdict                                                                             |
-| ----------------------------------- | ----------------------------------------------------------------------------------- |
-| Contributing, Changelog             | One-line pointer to the file. The prose belongs in `CONTRIBUTING.md`.               |
-| License                             | One line naming the licence and linking `LICENSE`. Never the text.                  |
-| Features, as a bullet list of nouns | Fold into question 2, or show it in the example instead.                            |
-| Roadmap, Acknowledgements, Author   | Only where a reader's decision depends on it.                                       |
-| CLI options, as a Markdown table    | Use a fenced block mirroring real `--help` output; it cannot drift from the binary. |
+| Section | Verdict |
+| -- | -- |
+| Contributing, Changelog | One-line pointer to the file. The prose belongs in `CONTRIBUTING.md`. |
+| License | One line naming the licence and linking `LICENSE`. Never the text. |
+| Features, as a bullet list of nouns | Fold into question 2, or show it in the example instead. |
+| Roadmap, Acknowledgements, Author | Only where a reader's decision depends on it. |
+| CLI options, as a Markdown table | Use a fenced block mirroring real `--help` output; it cannot drift from the binary. |
 
 A front door that links out is doing its job. Every line the reader must scan past to reach question 4 is a
 cost.

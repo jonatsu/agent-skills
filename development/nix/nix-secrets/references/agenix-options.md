@@ -12,30 +12,30 @@
 
 ## NixOS Options
 
-| Option                       | Type          | Default                           | Description                      |
-| ---------------------------- | ------------- | --------------------------------- | -------------------------------- |
-| `age.secrets.<name>.file`    | `path`        | required                          | Path to encrypted `.age` file    |
-| `age.secrets.<name>.path`    | `str`         | `/run/agenix/<name>`              | Decrypted output path (readOnly) |
-| `age.secrets.<name>.name`    | `str`         | `<name>`                          | Filename after decryption        |
-| `age.secrets.<name>.mode`    | `str`         | `0400`                            | File permissions                 |
-| `age.secrets.<name>.owner`   | `str`         | `root`                            | File owner                       |
-| `age.secrets.<name>.group`   | `str`         | `root`                            | File group                       |
-| `age.secrets.<name>.symlink` | `bool`        | `true`                            | Symlink vs copy to tmpfs         |
-| `age.ageBin`                 | `str`         | `age`                             | Path to age binary               |
-| `age.secretsMountPoint`      | `str`         | `/run/agenix.d`                   | Mount point for secrets          |
-| `age.secretsDir`             | `str`         | `/run/agenix`                     | Directory for decrypted secrets  |
-| `age.identityPaths`          | `listOf path` | `[/etc/ssh/ssh_host_ed25519_key]` | Paths to identity keys           |
+| Option | Type | Default | Description |
+| -- | -- | -- | -- |
+| `age.secrets.<name>.file` | `path` | required | Path to encrypted `.age` file |
+| `age.secrets.<name>.path` | `str` | `/run/agenix/<name>` | Decrypted output path (readOnly) |
+| `age.secrets.<name>.name` | `str` | `<name>` | Filename after decryption |
+| `age.secrets.<name>.mode` | `str` | `0400` | File permissions |
+| `age.secrets.<name>.owner` | `str` | `root` | File owner |
+| `age.secrets.<name>.group` | `str` | `root` | File group |
+| `age.secrets.<name>.symlink` | `bool` | `true` | Symlink vs copy to tmpfs |
+| `age.ageBin` | `str` | `age` | Path to age binary |
+| `age.secretsMountPoint` | `str` | `/run/agenix.d` | Mount point for secrets |
+| `age.secretsDir` | `str` | `/run/agenix` | Directory for decrypted secrets |
+| `age.identityPaths` | `listOf path` | `[/etc/ssh/ssh_host_ed25519_key]` | Paths to identity keys |
 
 ## home-manager Options
 
-| Option                    | Type          | Default                          | Description                      |
-| ------------------------- | ------------- | -------------------------------- | -------------------------------- |
-| `age.secrets.<name>.file` | `path`        | required                         | Path to encrypted `.age` file    |
-| `age.secrets.<name>.path` | `str`         | `$XDG_RUNTIME_DIR/agenix/<name>` | Decrypted output path (readOnly) |
-| `age.secrets.<name>.name` | `str`         | `<name>`                         | Filename after decryption        |
-| `age.secrets.<name>.mode` | `str`         | `0400`                           | File permissions                 |
-| `age.identityPaths`       | `listOf path` | required                         | Paths to identity keys           |
-| `age.package`             | `package`     | `pkgs.age`                       | age package to use               |
+| Option | Type | Default | Description |
+| -- | -- | -- | -- |
+| `age.secrets.<name>.file` | `path` | required | Path to encrypted `.age` file |
+| `age.secrets.<name>.path` | `str` | `$XDG_RUNTIME_DIR/agenix/<name>` | Decrypted output path (readOnly) |
+| `age.secrets.<name>.name` | `str` | `<name>` | Filename after decryption |
+| `age.secrets.<name>.mode` | `str` | `0400` | File permissions |
+| `age.identityPaths` | `listOf path` | required | Paths to identity keys |
+| `age.package` | `package` | `pkgs.age` | age package to use |
 
 Home-manager agenix has no `owner` or `group` options. Secrets are owned by the user running
 home-manager. If a service needs different ownership, use NixOS-level agenix instead.

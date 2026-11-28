@@ -49,11 +49,11 @@ records written at once then do not collide.
 
 Common patterns appear in these forms:
 
-| Pattern             | Example                                         |
-| ------------------- | ----------------------------------------------- |
-| Zero-padded slug    | `0014-store-reports-in-object-storage.md`       |
-| Prefixed and titled | `ADR-014-Store-Reports-In-Object-Storage.rst`   |
-| Dated               | `2026-03-11-store-reports-in-object-storage.md` |
+| Pattern | Example |
+| -- | -- |
+| Zero-padded slug | `0014-store-reports-in-object-storage.md` |
+| Prefixed and titled | `ADR-014-Store-Reports-In-Object-Storage.rst` |
+| Dated | `2026-03-11-store-reports-in-object-storage.md` |
 
 Where no convention exists, use `docs/decisions/` with zero-padded sequential Markdown files, as
 `context-architecture`'s default layout does. Match the markup of the surrounding documentation set, not this

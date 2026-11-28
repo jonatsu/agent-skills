@@ -22,17 +22,17 @@ modification, and exploitation stays within the engagement's actual scope.
 
 ## Choose a stage
 
-| Stage | Reference                                                                       | Read when you need to…                                                                                                                                                       |
-| ----- | ------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1     | [information gathering](references/01-information-gathering.md)                 | Open-source reconnaissance: manufacturer and certification sources, code repos, and the technical facts worth documenting before touching the device.                        |
-| 2     | [obtaining firmware](references/02-obtaining-firmware.md)                       | Get a firmware image: direct download, intercepting an update, or reading it off the board through a debug port or a memory chip.                                            |
-| 3     | [analyzing firmware](references/03-analyzing-firmware.md)                       | Turn a raw dump into a standardized binary and locate its sections: format conversion, entropy analysis, signature search, sectioning.                                       |
-| 4     | [extracting the filesystem](references/04-extracting-filesystem.md)             | Identify and pull the filesystem(s) out of an image: magic numbers, `binwalk`, manual `dd` extraction, mounting.                                                             |
-| 5     | [analyzing filesystem contents](references/05-analyzing-filesystem-contents.md) | Read the extracted filesystem without executing it: the boot process, startup scripts, credentials, and files of interest.                                                   |
-| 6     | [firmware emulation](references/06-firmware-emulation.md)                       | Run the firmware, or one executable from it, virtually with QEMU, Unicorn, Renode, Qiling, or Firmadyne, removing the dependency on physical hardware.                       |
-| 7     | [dynamic analysis](references/07-dynamic-analysis.md)                           | Study the device while it runs, emulated or real: debugger-attached emulation, physical debug ports, a targeted pentest pass, fuzzing, bootloader and firmware modification. |
-| 8     | [runtime analysis](references/08-runtime-analysis.md)                           | Instrument, debug, trace, and log a live process: hardware and software debuggers, `strace`/`ftrace`, Frida, Qiling.                                                         |
-| 9     | [exploitation of executables](references/09-exploitation-of-executables.md)     | Turn a suspected memory-corruption bug into a working proof of concept: the bug classes, the mitigations that block them, and the techniques that evade them.                |
+| Stage | Reference | Read when you need to… |
+| -- | -- | -- |
+| 1 | [information gathering](references/01-information-gathering.md) | Open-source reconnaissance: manufacturer and certification sources, code repos, and the technical facts worth documenting before touching the device. |
+| 2 | [obtaining firmware](references/02-obtaining-firmware.md) | Get a firmware image: direct download, intercepting an update, or reading it off the board through a debug port or a memory chip. |
+| 3 | [analyzing firmware](references/03-analyzing-firmware.md) | Turn a raw dump into a standardized binary and locate its sections: format conversion, entropy analysis, signature search, sectioning. |
+| 4 | [extracting the filesystem](references/04-extracting-filesystem.md) | Identify and pull the filesystem(s) out of an image: magic numbers, `binwalk`, manual `dd` extraction, mounting. |
+| 5 | [analyzing filesystem contents](references/05-analyzing-filesystem-contents.md) | Read the extracted filesystem without executing it: the boot process, startup scripts, credentials, and files of interest. |
+| 6 | [firmware emulation](references/06-firmware-emulation.md) | Run the firmware, or one executable from it, virtually with QEMU, Unicorn, Renode, Qiling, or Firmadyne, removing the dependency on physical hardware. |
+| 7 | [dynamic analysis](references/07-dynamic-analysis.md) | Study the device while it runs, emulated or real: debugger-attached emulation, physical debug ports, a targeted pentest pass, fuzzing, bootloader and firmware modification. |
+| 8 | [runtime analysis](references/08-runtime-analysis.md) | Instrument, debug, trace, and log a live process: hardware and software debuggers, `strace`/`ftrace`, Frida, Qiling. |
+| 9 | [exploitation of executables](references/09-exploitation-of-executables.md) | Turn a suspected memory-corruption bug into a working proof of concept: the bug classes, the mitigations that block them, and the techniques that evade them. |
 
 ## How the stages depend on each other
 

@@ -15,15 +15,15 @@ release's help when a name differs.
 
 ## Find the fact the decompiler trusts
 
-| Symptom in the C                                              | Usual cause                                                                      |
-| ------------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| `in_<reg>` or `unaff_<reg>` variables                         | a wrong signature, a register holding a global, or a callee's side effect        |
-| `extraout_<reg>` variables                                    | a value assumed to survive a call that kills it, or a callee's wrong return type |
-| a return or argument narrower than the register the code uses | a wrong return type or calling convention on the function or a callee            |
-| a constant that is an address inside the same function        | broken stack analysis, often a callee that moves `sp` against its convention     |
-| junk code or error bookmarks after a call                     | a callee that never returns but is not marked so                                 |
-| `(*UNRECOVERED_JUMPTABLE)()` with a jump-table warning        | an unbounded switch, or a return the decompiler reads as an indirect jump        |
-| pcode operations such as `ZEXT`, `SUB`, or `CONCAT`           | widths that the declared types do not explain                                    |
+| Symptom in the C | Usual cause |
+| -- | -- |
+| `in_<reg>` or `unaff_<reg>` variables | a wrong signature, a register holding a global, or a callee's side effect |
+| `extraout_<reg>` variables | a value assumed to survive a call that kills it, or a callee's wrong return type |
+| a return or argument narrower than the register the code uses | a wrong return type or calling convention on the function or a callee |
+| a constant that is an address inside the same function | broken stack analysis, often a callee that moves `sp` against its convention |
+| junk code or error bookmarks after a call | a callee that never returns but is not marked so |
+| `(*UNRECOVERED_JUMPTABLE)()` with a jump-table warning | an unbounded switch, or a return the decompiler reads as an indirect jump |
+| pcode operations such as `ZEXT`, `SUB`, or `CONCAT` | widths that the declared types do not explain |
 
 Correct the signature, data-type size, or function attribute the symptom points to, then re-decompile the function and\
 its callers. Three bundled scripts find candidates across a program. `FindPotentialDecompilerProblems` lists problems\

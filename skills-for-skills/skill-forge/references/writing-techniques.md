@@ -8,12 +8,12 @@ makes another worse.
 Name the failure first, from a control run or a recorded failure where one exists. Then write it in the form that
 prevents it:
 
-| Failure                                                        | Form that prevents it                                                                  |
-| -------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| The agent knows a rule and skips it when something pushes back | A prohibition, with the reason it exists and the positive action to take instead       |
-| The output exists but has the wrong shape                      | A positive recipe: the parts the output contains, in order                             |
-| The output lacks one required element                          | A required slot in the template the agent fills in                                     |
-| The right behavior depends on the situation                    | A condition keyed to something the agent can observe, stating what to do when it holds |
+| Failure | Form that prevents it |
+| -- | -- |
+| The agent knows a rule and skips it when something pushes back | A prohibition, with the reason it exists and the positive action to take instead |
+| The output exists but has the wrong shape | A positive recipe: the parts the output contains, in order |
+| The output lacks one required element | A required slot in the template the agent fills in |
+| The right behavior depends on the situation | A condition keyed to something the agent can observe, stating what to do when it holds |
 
 A prohibition aimed at a shape problem gives the agent something to negotiate with and tends to produce more of
 the unwanted content. A recipe leaves nothing to negotiate, since the output matches it or does not.

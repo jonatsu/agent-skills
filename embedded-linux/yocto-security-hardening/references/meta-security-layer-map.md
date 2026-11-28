@@ -8,19 +8,19 @@ patch set upstream lacks) and record the reason next to the dependency.
 Read from a `scarthgap` clone of `git.yoctoproject.org/meta-security`. This is more than most secondary
 summaries describe:
 
-| Area                | Contents                                                                                                        |
-| ------------------- | --------------------------------------------------------------------------------------------------------------- |
-| Sublayers           | `meta-hardening`, `meta-integrity` (IMA/EVM), `meta-tpm`, `meta-parsec`                                         |
-| Build-time gate     | `classes/check_security.bbclass`                                                                                |
-| Image integrity     | `classes/dm-verity-img.bbclass`, `recipes-core/images/dm-verity-image-initramfs.bb`, `docs/dm-verity*.txt`      |
-| Images              | `security-build-image`, `security-client-image`, `security-server-image`, `security-test-image`                 |
-| Packagegroups       | `packagegroup-core-security` and the `-utils`/`-scanners`/`-audit`/`-ids`/`-mac` groups it aggregates           |
-| Compliance auditing | **`lynis` 3.1.6**, `openscap` 1.3.9, `scap-security-guide` 0.1.71                                               |
-| Scanners            | **`checksec` 2.6.0** (`-native` needs a `.bbappend`), `buck-security`, `arpwatch`, `clamav`, `chkrootkit`       |
-| Intrusion detection | `aide`, `crowdsec`, `ossec`, `samhain`, `suricata`, `tripwire`                                                  |
-| MAC                 | AppArmor, SMACK, `ccs-tools`                                                                                    |
-| Kernel              | `lkrg`                                                                                                          |
-| Runtime tests       | `lib/oeqa/runtime/cases/`: aide, apparmor, checksec, clamav, firejail, samhain, smack, sssd, suricata, tripwire |
+| Area | Contents |
+| -- | -- |
+| Sublayers | `meta-hardening`, `meta-integrity` (IMA/EVM), `meta-tpm`, `meta-parsec` |
+| Build-time gate | `classes/check_security.bbclass` |
+| Image integrity | `classes/dm-verity-img.bbclass`, `recipes-core/images/dm-verity-image-initramfs.bb`, `docs/dm-verity*.txt` |
+| Images | `security-build-image`, `security-client-image`, `security-server-image`, `security-test-image` |
+| Packagegroups | `packagegroup-core-security` and the `-utils`/`-scanners`/`-audit`/`-ids`/`-mac` groups it aggregates |
+| Compliance auditing | **`lynis` 3.1.6**, `openscap` 1.3.9, `scap-security-guide` 0.1.71 |
+| Scanners | **`checksec` 2.6.0** (`-native` needs a `.bbappend`), `buck-security`, `arpwatch`, `clamav`, `chkrootkit` |
+| Intrusion detection | `aide`, `crowdsec`, `ossec`, `samhain`, `suricata`, `tripwire` |
+| MAC | AppArmor, SMACK, `ccs-tools` |
+| Kernel | `lkrg` |
+| Runtime tests | `lib/oeqa/runtime/cases/`: aide, apparmor, checksec, clamav, firejail, samhain, smack, sssd, suricata, tripwire |
 
 Two consequences worth acting on. **Lynis is packaged upstream**, so a third-party layer's Lynis recipe is a
 re-implementation rather than the reference. And **`checksec` declares a `-native` variant that does not build

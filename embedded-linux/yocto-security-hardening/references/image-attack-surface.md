@@ -44,12 +44,12 @@ allow-empty-password allow-root-login serial-autologin-root post-install-logging
 On master the list is identical **minus `debug-tweaks`**, which was removed at 5.2 Walnascar. It gated exactly
 four postcommands, each of which survives as its own feature:
 
-| Removed umbrella | Surviving feature      | Postcommand it drives                |
-| ---------------- | ---------------------- | ------------------------------------ |
-| `debug-tweaks`   | `empty-root-password`  | suppresses `zap_empty_root_password` |
-| `debug-tweaks`   | `allow-empty-password` | `ssh_allow_empty_password`           |
-| `debug-tweaks`   | `allow-root-login`     | `ssh_allow_root_login`               |
-| `debug-tweaks`   | `post-install-logging` | `postinst_enable_logging`            |
+| Removed umbrella | Surviving feature | Postcommand it drives |
+| -- | -- | -- |
+| `debug-tweaks` | `empty-root-password` | suppresses `zap_empty_root_password` |
+| `debug-tweaks` | `allow-empty-password` | `ssh_allow_empty_password` |
+| `debug-tweaks` | `allow-root-login` | `ssh_allow_root_login` |
+| `debug-tweaks` | `post-install-logging` | `postinst_enable_logging` |
 
 The split is a security improvement: postinst logging no longer costs you a passwordless root login. Upgrading
 a 5.0 configuration to 5.2 or later means naming the ones you actually wanted.

@@ -17,20 +17,20 @@ Guides** are the authoritative answer, not the current Reference Manual.
 
 ## By Problem Type
 
-| Problem / question                                                  | Manual                                                             | Section                                                            |
-| ------------------------------------------------------------------- | ------------------------------------------------------------------ | ------------------------------------------------------------------ |
-| What does a variable mean / default to?                             | Reference Manual                                                   | Variables Glossary                                                 |
-| What does a task do; task order?                                    | Reference Manual                                                   | Tasks                                                              |
-| Which class provides X; how to inherit it?                          | Reference Manual                                                   | Classes                                                            |
-| A `do_*_qa` / QA error meaning                                      | Reference Manual                                                   | QA Error and Warning Messages                                      |
-| Recipe/`.bb` syntax, operators, overrides, fetchers                 | BitBake User Manual                                                | Syntax and Operators; Fetchers                                     |
-| `bitbake` command flags, `-e`, `-g`, `-c`                           | BitBake User Manual                                                | The BitBake Command                                                |
-| Writing recipes, `devtool`, layers, images, SDK                     | Development Tasks Manual                                           | (task-named sections)                                              |
-| Adding/porting a machine, `MACHINE`, BSP layout                     | BSP Developer's Guide                                              | whole guide                                                        |
-| Kernel recipe, config fragments, `KERNEL_DEVICETREE`, `linux-yocto` | Kernel Development Manual                                          | whole guide                                                        |
-| License compliance, `LIC_FILES_CHKSUM`, `archiver`                  | Development Tasks Manual                                           | Working with Licenses / Maintaining Open Source License Compliance |
-| Did syntax/behavior change between releases?                        | Migration Guides                                                   | the release-to-release page                                        |
-| First-project pitfalls, hard-won gotchas                            | "What I wish I'd known" material + this skill's best-practices ref | —                                                                  |
+| Problem / question | Manual | Section |
+| -- | -- | -- |
+| What does a variable mean / default to? | Reference Manual | Variables Glossary |
+| What does a task do; task order? | Reference Manual | Tasks |
+| Which class provides X; how to inherit it? | Reference Manual | Classes |
+| A `do_*_qa` / QA error meaning | Reference Manual | QA Error and Warning Messages |
+| Recipe/`.bb` syntax, operators, overrides, fetchers | BitBake User Manual | Syntax and Operators; Fetchers |
+| `bitbake` command flags, `-e`, `-g`, `-c` | BitBake User Manual | The BitBake Command |
+| Writing recipes, `devtool`, layers, images, SDK | Development Tasks Manual | (task-named sections) |
+| Adding/porting a machine, `MACHINE`, BSP layout | BSP Developer's Guide | whole guide |
+| Kernel recipe, config fragments, `KERNEL_DEVICETREE`, `linux-yocto` | Kernel Development Manual | whole guide |
+| License compliance, `LIC_FILES_CHKSUM`, `archiver` | Development Tasks Manual | Working with Licenses / Maintaining Open Source License Compliance |
+| Did syntax/behavior change between releases? | Migration Guides | the release-to-release page |
+| First-project pitfalls, hard-won gotchas | "What I wish I'd known" material + this skill's best-practices ref | — |
 
 CVE and SBOM questions route to **yocto-vulnerability-management**.
 

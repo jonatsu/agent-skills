@@ -3,12 +3,12 @@
 The build's job is to produce the signed artefacts and put the right hashes, keys and image types in the right
 places. Whether the boot ROM and bootloader **enforce** any of it is not a Yocto question.
 
-| Layer                                                  | Owner                                  |
-| ------------------------------------------------------ | -------------------------------------- |
-| ROM/SoC secure boot, fuses, key hashes                 | vendor documentation; **out of scope** |
-| U-Boot verification, FIT `required`, console lockdown  | **u-boot-development**                 |
-| Producing and signing the FIT, verity image, initramfs | **this skill**                         |
-| Runtime verity/IMA behaviour on a booted board         | **embedded-linux-bringup**             |
+| Layer | Owner |
+| -- | -- |
+| ROM/SoC secure boot, fuses, key hashes | vendor documentation; **out of scope** |
+| U-Boot verification, FIT `required`, console lockdown | **u-boot-development** |
+| Producing and signing the FIT, verity image, initramfs | **this skill** |
+| Runtime verity/IMA behaviour on a booted board | **embedded-linux-bringup** |
 
 The chain has one property worth stating before any mechanism: **dm-verity protects rootfs integrity only.**
 Without a verified boot chain above it authenticating the bootloader, kernel and initramfs, an attacker
@@ -97,12 +97,12 @@ Everything above starts at U-Boot. What authenticates U-Boot itself is the SoC's
 differ per part, and this skill will not pretend otherwise. What generalises is the shape a platform must
 provide, and the questions to ask of it:
 
-| The platform must have                                      | Ask                                                                |
-| ----------------------------------------------------------- | ------------------------------------------------------------------ |
-| A ROM-verified first-stage container format                 | What does the ROM actually verify, and what does it skip?          |
-| A one-time-programmable store for the root key hash         | Where, how many, and is it revocable?                              |
-| **A lifecycle state that makes verification mandatory**     | Is the part still in an open state that verifies and boots anyway? |
-| A host tool that both builds and offline-verifies the image | Can CI check the artefact without a board?                         |
+| The platform must have | Ask |
+| -- | -- |
+| A ROM-verified first-stage container format | What does the ROM actually verify, and what does it skip? |
+| A one-time-programmable store for the root key hash | Where, how many, and is it revocable? |
+| **A lifecycle state that makes verification mandatory** | Is the part still in an open state that verifies and boots anyway? |
+| A host tool that both builds and offline-verifies the image | Can CI check the artefact without a board? |
 
 **The third row is the trap, and it is the same shape as `CONFIG_FIT_SIGNATURE`.** On typical parts, burning
 the root-key hash changes nothing on its own: the ROM keeps booting unsigned or badly-signed images until the

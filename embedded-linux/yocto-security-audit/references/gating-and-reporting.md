@@ -18,13 +18,13 @@ against gating on a suite you have not read.
 
 Gate on a small number of properties you chose, each of which fails for exactly one reason:
 
-| Gate on                                                | Not on                                 |
-| ------------------------------------------------------ | -------------------------------------- |
-| named oeqa cases you have read, or your own assertions | the suite's exit status                |
-| a specific `checksec` property on a named binary list  | a whole-rootfs `checksec` sweep        |
-| the absence of `root::` in `/etc/shadow`               | "debug-tweaks not in `IMAGE_FEATURES`" |
-| a setuid inventory diff against a committed baseline   | the setuid count                       |
-| the manifest diff against the previous release         | package count                          |
+| Gate on | Not on |
+| -- | -- |
+| named oeqa cases you have read, or your own assertions | the suite's exit status |
+| a specific `checksec` property on a named binary list | a whole-rootfs `checksec` sweep |
+| the absence of `root::` in `/etc/shadow` | "debug-tweaks not in `IMAGE_FEATURES`" |
+| a setuid inventory diff against a committed baseline | the setuid count |
+| the manifest diff against the previous release | package count |
 
 Two properties make a gate durable:
 
@@ -71,13 +71,13 @@ is a complete and honest severity for an artefact whose role you were not told.
 
 Each has its own shape, and each is covered where the finding is produced:
 
-| Category                                | Usual cause                                                           |
-| --------------------------------------- | --------------------------------------------------------------------- |
-| `checksec` red cells                    | the `security_flags.inc` exemptions: intended state                   |
+| Category | Usual cause |
+| -- | -- |
+| `checksec` red cells | the `security_flags.inc` exemptions: intended state |
 | kernel-hardening-checker "failed" lines | upstream recommendations that cost performance, declined deliberately |
-| Lynis warnings on a minimal image       | checks assuming a general-purpose distribution                        |
-| oeqa failures                           | configuration collisions and environment, not the image               |
-| "package X is ancient"                  | a backported fix; route to **yocto-vulnerability-management**         |
+| Lynis warnings on a minimal image | checks assuming a general-purpose distribution |
+| oeqa failures | configuration collisions and environment, not the image |
+| "package X is ancient" | a backported fix; route to **yocto-vulnerability-management** |
 
 ## The report
 

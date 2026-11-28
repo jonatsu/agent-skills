@@ -18,19 +18,19 @@ When the type is unclear, ask. Default to the generic `assets/README.template.md
 
 ## Section matrix
 
-| Section            | OSS      | Personal | Internal | Config |
-| ------------------ | -------- | -------- | -------- | ------ |
-| Name / Description | Yes      | Yes      | Yes      | Yes    |
-| Badges             | Yes      | Optional | No       | No     |
-| Installation       | Yes      | Yes      | Yes      | No     |
-| Usage / Examples   | Yes      | Yes      | Yes      | Brief  |
-| What's here        | No       | No       | No       | Yes    |
-| How to extend      | No       | No       | Optional | Yes    |
-| Contributing       | Pointer  | Optional | Pointer  | No     |
-| License            | Pointer  | Optional | No       | No     |
-| Architecture       | Optional | No       | Yes      | No     |
-| Gotchas / Notes    | Optional | Optional | Yes      | Yes    |
-| Last reviewed      | No       | No       | Optional | Yes    |
+| Section | OSS | Personal | Internal | Config |
+| -- | -- | -- | -- | -- |
+| Name / Description | Yes | Yes | Yes | Yes |
+| Badges | Yes | Optional | No | No |
+| Installation | Yes | Yes | Yes | No |
+| Usage / Examples | Yes | Yes | Yes | Brief |
+| What's here | No | No | No | Yes |
+| How to extend | No | No | Optional | Yes |
+| Contributing | Pointer | Optional | Pointer | No |
+| License | Pointer | Optional | No | No |
+| Architecture | Optional | No | Yes | No |
+| Gotchas / Notes | Optional | Optional | Yes | Yes |
+| Last reviewed | No | No | Optional | Yes |
 
 **Pointer** means one line naming the file and linking it, never a section body. Contribution guidelines and
 license text are maintained in `CONTRIBUTING.md` and `LICENSE`; restating them here creates two copies that

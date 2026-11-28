@@ -13,12 +13,12 @@ Run and supervise other programs from Rust: start them, pass their terminal and 
 how they ended. Each step has a failure that compiles and looks fine until a user presses Ctrl-C, resizes a
 window, or runs the tool from a script. Other subjects have their own skills:
 
-| Subject                                               | Skill                 |
-| ----------------------------------------------------- | --------------------- |
-| Tasks, `select!`, cancellation, and shutdown on tokio | `rust-async`          |
-| Error types and messages at the binary's edge         | `rust-error-handling` |
-| Testing exit codes, streams, and signals of a command | `rust-testing`        |
-| Everyday style, lints, and `unsafe_code = "forbid"`   | `rust-style`          |
+| Subject | Skill |
+| -- | -- |
+| Tasks, `select!`, cancellation, and shutdown on tokio | `rust-async` |
+| Error types and messages at the binary's edge | `rust-error-handling` |
+| Testing exit codes, streams, and signals of a command | `rust-testing` |
+| Everyday style, lints, and `unsafe_code = "forbid"` | `rust-style` |
 
 Current known: nix 0.31.3, rustix 1.1.6, pty-process 0.5.4, and tokio 1.54.1, checked on 2026-11-08 against
 their API documentation and probes on Linux. nix and rustix change their APIs between minor versions, so
@@ -38,11 +38,11 @@ output, and error, plus anything passed through `Stdio`. A Rust program ignores 
 Map a spawn failure to the exit status shells use, so callers can tell the wrapper's failure from the
 child's:
 
-| Spawn error                                                         | Exit status |
-| ------------------------------------------------------------------- | ----------- |
-| `io::ErrorKind::NotFound` for the program itself                    | 127         |
-| `io::ErrorKind::PermissionDenied`, or `raw_os_error()` is `ENOEXEC` | 126         |
-| Any other failure before the child runs                             | 125         |
+| Spawn error | Exit status |
+| -- | -- |
+| `io::ErrorKind::NotFound` for the program itself | 127 |
+| `io::ErrorKind::PermissionDenied`, or `raw_os_error()` is `ENOEXEC` | 126 |
+| Any other failure before the child runs | 125 |
 
 `NotFound` also covers a missing script interpreter (`#!/nonexistent/sh`) and a missing working directory.
 Check that the program exists before spawning when the status must tell these apart, and report the missing

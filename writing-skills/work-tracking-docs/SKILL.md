@@ -23,13 +23,13 @@ Keep the fewest ledgers the work needs, each in a durable, shared place, never i
 that place is a tracked file at the root, and elsewhere, such as in a wiki or a shared drive, it is a page beside
 the work it tracks, with the same jobs and exits.
 
-| Ledger      | Holds                                                                                        | Lives                                                                                                                 | An entry leaves when                                                                               |
-| ----------- | -------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| TODO        | Open work needed soon. Each entry stands alone: what, why, what is known, and what closes it | `TODO.md` at the root                                                                                                 | It is done, handled elsewhere, or stale. What a later reader needs moves to its durable home first |
-| Backlog     | Wanted work nothing depends on yet                                                           | A section of `TODO.md`, then `BACKLOG.md` at the root once deferrals crowd the TODO                                   | As for TODO                                                                                        |
-| Roadmap     | Goals and direction a user can see, never tasks                                              | `ROADMAP.md` at the root, only with outside users or a committed direction                                            | It ships, and the changelog records it                                                             |
-| Changelog   | Changes that reach users or the main branch, newest first                                    | `CHANGELOG.md` at the root, only when the project has releases or consumers, or commit messages stop carrying history | Never                                                                                              |
-| Plan status | Where a plan stands and its next move                                                        | A short banner at the top of the plan                                                                                 | The plan is archived                                                                               |
+| Ledger | Holds | Lives | An entry leaves when |
+| -- | -- | -- | -- |
+| TODO | Open work needed soon. Each entry stands alone: what, why, what is known, and what closes it | `TODO.md` at the root | It is done, handled elsewhere, or stale. What a later reader needs moves to its durable home first |
+| Backlog | Wanted work nothing depends on yet | A section of `TODO.md`, then `BACKLOG.md` at the root once deferrals crowd the TODO | As for TODO |
+| Roadmap | Goals and direction a user can see, never tasks | `ROADMAP.md` at the root, only with outside users or a committed direction | It ships, and the changelog records it |
+| Changelog | Changes that reach users or the main branch, newest first | `CHANGELOG.md` at the root, only when the project has releases or consumers, or commit messages stop carrying history | Never |
+| Plan status | Where a plan stands and its next move | A short banner at the top of the plan | The plan is archived |
 
 When the project keeps open work in an issue tracker, the tracker replaces the TODO and backlog, and a document
 cites "issue #N". A file ledger then holds only what the tracker cannot, such as the maintainer's private review

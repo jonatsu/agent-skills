@@ -188,12 +188,12 @@ Every entry has the same shape: **a setting whose name implies a property, whose
 hides or excludes.** Hence the Iron Law, and hence a verification beside every control rather than a
 configuration snippet alone.
 
-| Verification shape          | Worked example here                                                          |
-| --------------------------- | ---------------------------------------------------------------------------- |
-| Inspect the built rootfs    | `grep '^root:' etc/shadow` rather than trusting `IMAGE_FEATURES`             |
-| Boot the *first-boot* state | deferred postinsts are invisible on a second boot                            |
-| Read the gate, not the name | `contains` needs every feature; `contains_any` needs one                     |
-| Check the resolved set      | the image manifest, never `bitbake-getvar -r <image> IMAGE_INSTALL`          |
-| Prove the negative case     | an unsigned FIT must fail to boot; a bad-key sstate archive must be rejected |
+| Verification shape | Worked example here |
+| -- | -- |
+| Inspect the built rootfs | `grep '^root:' etc/shadow` rather than trusting `IMAGE_FEATURES` |
+| Boot the *first-boot* state | deferred postinsts are invisible on a second boot |
+| Read the gate, not the name | `contains` needs every feature; `contains_any` needs one |
+| Check the resolved set | the image manifest, never `bitbake-getvar -r <image> IMAGE_INSTALL` |
+| Prove the negative case | an unsigned FIT must fail to boot; a bad-key sstate archive must be rejected |
 
 The last shape generalises: **a control that has never been observed failing has not been shown to work.**

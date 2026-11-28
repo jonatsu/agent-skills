@@ -16,14 +16,14 @@ JTAG (IEEE 1149) is the most common hardware debug interface; a compliant device
 (debug-port state), `TDI`/`TDO` (instruction and data in/out), and, when the debug port's post-startup state is\
 undetermined, `TRST*` (reset it to resynchronize). Common options, cheapest and most open-source-friendly last:
 
-| Debugger                 | Targets                              | Software                          |
-| ------------------------ | ------------------------------------ | --------------------------------- |
-| Segger J-Link            | ARM v7/v8, mainly Cortex-M           | Proprietary, widely IDE-supported |
-| Microchip ICP (PICkit)   | 8/16/32-bit PIC, DSP                 | Proprietary                       |
-| TI TMDSEMU110-U (XDS110) | ARM v7/v8/v9, Cortex-A/R/M           | Proprietary                       |
-| ST-Link                  | ARM v6/v7/v8 Cortex-M/R (ST parts)   | Open or closed; J-Link or OpenOCD |
-| FTDI FT2232HX            | Reconfigurable JTAG/USART/I2C/SPI    | Open-source OpenOCD               |
-| Bus Pirate               | USART/JTAG/SPI/I2C, ARM v7/PIC/Atmel | Open-source OCSP                  |
+| Debugger | Targets | Software |
+| -- | -- | -- |
+| Segger J-Link | ARM v7/v8, mainly Cortex-M | Proprietary, widely IDE-supported |
+| Microchip ICP (PICkit) | 8/16/32-bit PIC, DSP | Proprietary |
+| TI TMDSEMU110-U (XDS110) | ARM v7/v8/v9, Cortex-A/R/M | Proprietary |
+| ST-Link | ARM v6/v7/v8 Cortex-M/R (ST parts) | Open or closed; J-Link or OpenOCD |
+| FTDI FT2232HX | Reconfigurable JTAG/USART/I2C/SPI | Open-source OpenOCD |
+| Bus Pirate | USART/JTAG/SPI/I2C, ARM v7/PIC/Atmel | Open-source OCSP |
 
 ## Software debuggers
 

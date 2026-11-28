@@ -16,25 +16,25 @@ assumption.
 
 ## Route to a sibling skill
 
-| Task                                                                     | Skill                              |
-| ------------------------------------------------------------------------ | ---------------------------------- |
-| kas orchestration (`.kas.yml`, `kas build/checkout/dump`, kas-container) | **kas-build-orchestration**        |
-| Board bring-up, device tree, driver probe, dmesg/boot debugging          | **embedded-linux-bringup**         |
-| gdbserver, tracing, profiling, kernel oops, Yocto debug symbols          | **embedded-linux-debugging**       |
-| Buildroot: menuconfig, packages, `BR2_EXTERNAL`                          | **buildroot-development**          |
-| U-Boot: env, extlinux, FIT, boot scripts, porting                        | **u-boot-development**             |
-| CVE scanning and triage, SBOM/SPDX generation, VEX, release CVE gates    | **yocto-vulnerability-management** |
-| Configuring a security control and proving it on the artefact            | **yocto-security-hardening**       |
-| Auditing what a built image actually ships for security defects          | **yocto-security-audit**           |
+| Task | Skill |
+| -- | -- |
+| kas orchestration (`.kas.yml`, `kas build/checkout/dump`, kas-container) | **kas-build-orchestration** |
+| Board bring-up, device tree, driver probe, dmesg/boot debugging | **embedded-linux-bringup** |
+| gdbserver, tracing, profiling, kernel oops, Yocto debug symbols | **embedded-linux-debugging** |
+| Buildroot: menuconfig, packages, `BR2_EXTERNAL` | **buildroot-development** |
+| U-Boot: env, extlinux, FIT, boot scripts, porting | **u-boot-development** |
+| CVE scanning and triage, SBOM/SPDX generation, VEX, release CVE gates | **yocto-vulnerability-management** |
+| Configuring a security control and proving it on the artefact | **yocto-security-hardening** |
+| Auditing what a built image actually ships for security defects | **yocto-security-audit** |
 
 ## Route the task to a reference
 
-| Task / symptom                                                                                                                                                                                      | Reference                                |
-| --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------- |
-| Layer model, BitBake operators, task lifecycle, recipe anatomy, packaging (`PACKAGES`/`FILES`, `PACKAGECONFIG`), `.bbappend`, sstate mechanics, devtool, SDK, wic, offline builds, debugging a task | `references/yocto-workflow.md`           |
-| Where a setting belongs, layer hygiene, release checklist, sstate sharing, CI, common traps                                                                                                         | `references/yocto-best-practices.md`     |
-| `LIC_FILES_CHKSUM`, licence manifest, on-target licence texts, archiver / copyleft source release                                                                                                   | `references/compliance-and-licensing.md` |
-| "Which manual, which section?" keyed to the release                                                                                                                                                 | `references/official-doc-map.md`         |
+| Task / symptom | Reference |
+| -- | -- |
+| Layer model, BitBake operators, task lifecycle, recipe anatomy, packaging (`PACKAGES`/`FILES`, `PACKAGECONFIG`), `.bbappend`, sstate mechanics, devtool, SDK, wic, offline builds, debugging a task | `references/yocto-workflow.md` |
+| Where a setting belongs, layer hygiene, release checklist, sstate sharing, CI, common traps | `references/yocto-best-practices.md` |
+| `LIC_FILES_CHKSUM`, licence manifest, on-target licence texts, archiver / copyleft source release | `references/compliance-and-licensing.md` |
+| "Which manual, which section?" keyed to the release | `references/official-doc-map.md` |
 
 ## Workflow
 

@@ -10,11 +10,11 @@ skill's `evals/fixtures/`, and the runner copies it into the run's working direc
 All three skills improve on the base model on both Sonnet and Opus. Scores count a pass as 1 and a partial as 0.5 per
 outcome, excluding outcomes the run correctly never reached:
 
-| Skill                     | Sonnet without | Sonnet with | Opus without | Opus with |
-| ------------------------- | -------------- | ----------- | ------------ | --------- |
-| `idea-brainstorming`      | 0.91           | 1.00        | 0.86         | 1.00      |
-| `technical-design`        | 0.94           | 0.97        | 0.87         | 0.97      |
-| `implementation-planning` | 0.81           | 0.98        | 0.83         | 0.99      |
+| Skill | Sonnet without | Sonnet with | Opus without | Opus with |
+| -- | -- | -- | -- | -- |
+| `idea-brainstorming` | 0.91 | 1.00 | 0.86 | 1.00 |
+| `technical-design` | 0.94 | 0.97 | 0.87 | 0.97 |
+| `implementation-planning` | 0.81 | 0.98 | 0.83 | 0.99 |
 
 The base model already does well when the material is in front of it: it reads the supplied draft or design, keeps
 the spec's identifiers, and stops at a stale design. The skills add what the base model cannot infer from the

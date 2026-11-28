@@ -18,16 +18,16 @@ design does not set product policy, the plan does not choose architecture, and t
 the plan. When a stage finds an earlier document missing or unsettled, it routes back to the skill that writes it
 instead of guessing forward.
 
-| Document           | What it is                                                               | Written by                   | Used or checked by                   |
-| ------------------ | ------------------------------------------------------------------------ | ---------------------------- | ------------------------------------ |
-| Project goals      | What the project is for, its success signal, scope, and who decides      | `define-goal`                | Every later document and session     |
-| Idea draft         | A direction worth pursuing, with one observable sign of success          | `idea-brainstorming`         | The spec, or the design when no spec |
-| **Spec**           | What the finished product must do, and how its acceptance is judged      | `writing-specs`              | Design, plan, conformance review     |
-| Design             | How the system will do what the spec says, including how it fails        | `technical-design`           | Plan, conformance review             |
-| Plan               | The work in dependency order, each unit with its verification and review | `implementation-planning`    | Build, conformance review            |
-| Run goal           | When an unattended run is finished, and the evidence that proves it      | `define-goal`                | The harness goal loop                |
-| Code               | The change itself, landed as small verified commits                      | `incremental-implementation` | Unit review, conformance review      |
-| Conformance report | Whether the code matches the spec, design, and plan, with every mismatch | `conformance-review`         | Closes the work, or sends it back    |
+| Document | What it is | Written by | Used or checked by |
+| -- | -- | -- | -- |
+| Project goals | What the project is for, its success signal, scope, and who decides | `define-goal` | Every later document and session |
+| Idea draft | A direction worth pursuing, with one observable sign of success | `idea-brainstorming` | The spec, or the design when no spec |
+| **Spec** | What the finished product must do, and how its acceptance is judged | `writing-specs` | Design, plan, conformance review |
+| Design | How the system will do what the spec says, including how it fails | `technical-design` | Plan, conformance review |
+| Plan | The work in dependency order, each unit with its verification and review | `implementation-planning` | Build, conformance review |
+| Run goal | When an unattended run is finished, and the evidence that proves it | `define-goal` | The harness goal loop |
+| Code | The change itself, landed as small verified commits | `incremental-implementation` | Unit review, conformance review |
+| Conformance report | Whether the code matches the spec, design, and plan, with every mismatch | `conformance-review` | Closes the work, or sends it back |
 
 ```mermaid
 flowchart TD

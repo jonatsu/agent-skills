@@ -21,17 +21,17 @@ For each `mrc`/`mcr`, retain the complete coprocessor, opcode, CRn, CRm, and opc
 identify a register. Compare the tuple with documentation for the actual core and extensions. An `mrc` destination of\
 `pc` has special effects; inspect the architectural rule instead of treating it as an ordinary load.
 
-| Evidence sought                          | Register families to resolve                                  |
-| ---------------------------------------- | ------------------------------------------------------------- |
-| Core and optional features               | MIDR, feature identification registers, MPIDR                 |
-| MMU, caches, alignment, vector selection | SCTLR and implementation-defined auxiliary controls           |
-| Floating-point access                    | CPACR and applicable security controls                        |
-| Translation bases and format             | TTBR0, TTBR1, TTBCR                                           |
-| Short-descriptor domain checks           | DACR                                                          |
-| Abort diagnosis                          | DFSR, IFSR, DFAR, IFAR and extension-specific state           |
-| Cache or TLB synchronization             | Maintenance operation encodings, barriers, shareability scope |
-| Exception dispatch                       | VBAR and security/virtualization variants                     |
-| Address-space or thread identity         | CONTEXTIDR and thread identification registers                |
+| Evidence sought | Register families to resolve |
+| -- | -- |
+| Core and optional features | MIDR, feature identification registers, MPIDR |
+| MMU, caches, alignment, vector selection | SCTLR and implementation-defined auxiliary controls |
+| Floating-point access | CPACR and applicable security controls |
+| Translation bases and format | TTBR0, TTBR1, TTBCR |
+| Short-descriptor domain checks | DACR |
+| Abort diagnosis | DFSR, IFSR, DFAR, IFAR and extension-specific state |
+| Cache or TLB synchronization | Maintenance operation encodings, barriers, shareability scope |
+| Exception dispatch | VBAR and security/virtualization variants |
+| Address-space or thread identity | CONTEXTIDR and thread identification registers |
 
 Do not assume that Cortex-A implementation-defined controls describe another vendor's ARMv7-A core. Record raw values\
 before assigning bitfield names so a later interpretation can be corrected.

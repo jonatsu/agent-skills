@@ -71,12 +71,12 @@ def test_roundtrips_through_json(value):
 
 It fits where a property holds for all valid inputs:
 
-| Property     | Example                                                           |
-| ------------ | ----------------------------------------------------------------- |
-| Round trip   | `decode(encode(x)) == x`                                          |
-| Invariant    | Sorting preserves length and multiset                             |
-| Idempotence  | `normalize(normalize(x)) == normalize(x)`                         |
-| Agreement    | A fast implementation matches an obvious slow one                 |
+| Property | Example |
+| -- | -- |
+| Round trip | `decode(encode(x)) == x` |
+| Invariant | Sorting preserves length and multiset |
+| Idempotence | `normalize(normalize(x)) == normalize(x)` |
+| Agreement | A fast implementation matches an obvious slow one |
 | Never raises | A parser returns an error value rather than crashing on any bytes |
 
 It fits badly where the expected output is a lookup rather than a rule. Do not reimplement the function under

@@ -28,12 +28,12 @@ the design document.
 Each run was a fresh Sonnet subagent in its own workspace, holding only the brief. The skill arm read the
 candidate `SKILL.md` first; the control arm was told to load none of the four UI skills.
 
-| Case      | Arm     | Runs | Outcomes passed |
-| --------- | ------- | ---- | --------------- |
-| a6-design | skill   | 2    | 5 of 5 in each  |
-| a6-design | control | 2    | 5 of 5 in each  |
-| u6-design | skill   | 2    | 7 of 7 in each  |
-| u6-design | control | 2    | 7 of 7 in each  |
+| Case | Arm | Runs | Outcomes passed |
+| -- | -- | -- | -- |
+| a6-design | skill | 2 | 5 of 5 in each |
+| a6-design | control | 2 | 5 of 5 in each |
+| u6-design | skill | 2 | 7 of 7 in each |
+| u6-design | control | 2 | 7 of 7 in each |
 
 ## What Differed Between the Arms
 

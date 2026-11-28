@@ -23,14 +23,14 @@ It keeps the file current between releases rather than reconstructed at release 
 
 Group entries by the kind of change, using only the groups a release actually contains:
 
-| Group        | Covers                                                        |
-| ------------ | ------------------------------------------------------------- |
-| `Added`      | New capabilities                                              |
-| `Changed`    | Altered behavior of something that already existed            |
-| `Deprecated` | Still working, scheduled for removal, with the replacement    |
-| `Removed`    | Gone, with the version that deprecated it                     |
-| `Fixed`      | Defects corrected                                             |
-| `Security`   | Vulnerabilities addressed, so a reader can prioritize upgrade |
+| Group | Covers |
+| -- | -- |
+| `Added` | New capabilities |
+| `Changed` | Altered behavior of something that already existed |
+| `Deprecated` | Still working, scheduled for removal, with the replacement |
+| `Removed` | Gone, with the version that deprecated it |
+| `Fixed` | Defects corrected |
+| `Security` | Vulnerabilities addressed, so a reader can prioritize upgrade |
 
 Where versions carry compatibility meaning, keep the grouping honest against that scheme. An entry under
 `Changed` or `Removed` that breaks a documented interface belongs to a major release. A reader who finds one in

@@ -25,17 +25,17 @@ the selected Yocto/OE release. Menu requires both kconfiglib (supplied by `kas[t
 for its terminal UI. Consult the
 [installation guide](https://kas.readthedocs.io/en/5.5/userguide/getting-started.html) for the host environment.
 
-| Operation                              | kas 5.5 command                                               | Relevant effect                                                                    |
-| -------------------------------------- | ------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
-| Set up and build                       | `kas build kas-project.yml`                                   | Fetch/checkout, patches, generated config, BitBake build                           |
-| Set up without building                | `kas checkout kas-project.yml`                                | Fetch/checkout, patches and generated config                                       |
-| Flatten inputs                         | `kas dump kas-project.yml`                                    | Resolve repositories, emit configuration; skip patches and build config generation |
-| Run a command in the build environment | `kas shell kas-project.yml -c 'bitbake -c devshell myrecipe'` | Normally performs setup before the command                                         |
-| Configure a menu                       | `kas menu Kconfig`                                            | Read Kconfig, write `.config.yaml`; can trigger a selected build                   |
-| Create missing pins                    | `kas lock kas-project.yml`                                    | Resolve floating managed repos and write applicable local locks                    |
-| Refresh pins                           | `kas lock --update kas-project.yml`                           | Update floating refs and applicable local locks                                    |
-| Compare configurations                 | `kas diff old.yml new.yml`                                    | Resolve two configurations; not a one-argument checkout-versus-lock comparison     |
-| Select a target/task                   | `kas build kas-project.yml --target myrecipe --task compile`  | Run the selected BitBake task after setup                                          |
+| Operation | kas 5.5 command | Relevant effect |
+| -- | -- | -- |
+| Set up and build | `kas build kas-project.yml` | Fetch/checkout, patches, generated config, BitBake build |
+| Set up without building | `kas checkout kas-project.yml` | Fetch/checkout, patches and generated config |
+| Flatten inputs | `kas dump kas-project.yml` | Resolve repositories, emit configuration; skip patches and build config generation |
+| Run a command in the build environment | `kas shell kas-project.yml -c 'bitbake -c devshell myrecipe'` | Normally performs setup before the command |
+| Configure a menu | `kas menu Kconfig` | Read Kconfig, write `.config.yaml`; can trigger a selected build |
+| Create missing pins | `kas lock kas-project.yml` | Resolve floating managed repos and write applicable local locks |
+| Refresh pins | `kas lock --update kas-project.yml` | Update floating refs and applicable local locks |
+| Compare configurations | `kas diff old.yml new.yml` | Resolve two configurations; not a one-argument checkout-versus-lock comparison |
+| Select a target/task | `kas build kas-project.yml --target myrecipe --task compile` | Run the selected BitBake task after setup |
 
 `kas menu` consumes Kconfig, not a kas YAML file. Its `.config.yaml` records menu selections and generated kas
 settings; commands with an omitted config can use that file in `KAS_WORK_DIR`. Check for an existing `.config.yaml`
@@ -147,11 +147,11 @@ Includes merge depth-first and top-to-bottom, then the containing file's values 
 recursively; non-map values, including strings and lists, replace earlier values. Dictionary insertion order is
 preserved, and the merged header version is the maximum used version. For example:
 
-| Earlier fragment                                  | Later fragment                      | Result                                    |
-| ------------------------------------------------- | ----------------------------------- | ----------------------------------------- |
-| `target: [image-a, image-b]`                      | `target: [image-c]`                 | Only `image-c`                            |
+| Earlier fragment | Later fragment | Result |
+| -- | -- | -- |
+| `target: [image-a, image-b]` | `target: [image-c]` | Only `image-c` |
 | `local_conf_header: {product: old, common: keep}` | `local_conf_header: {product: new}` | `product` becomes `new`; `common` remains |
-| `local_conf_header: {product: old}`               | `local_conf_header: {debug: extra}` | Both named entries, in insertion order    |
+| `local_conf_header: {product: old}` | `local_conf_header: {debug: extra}` | Both named entries, in insertion order |
 
 For append-like header behavior, use another named entry. Reusing a key replaces its complete text, not part of the
 BitBake statement inside it.
@@ -242,15 +242,15 @@ the complete pin diff. Restoring a file from HEAD is safe only if HEAD is the in
 
 ## Selection and Path Variables
 
-| Variable                    | Native kas 5.5 meaning                                                      |
-| --------------------------- | --------------------------------------------------------------------------- |
-| `KAS_WORK_DIR`              | Existing workspace directory; default current directory                     |
-| `KAS_BUILD_DIR`             | Build directory; default `KAS_WORK_DIR/build`; configured parent must exist |
-| `KAS_MACHINE`, `KAS_DISTRO` | Override corresponding configuration selections                             |
-| `KAS_TARGET`, `KAS_TASK`    | Override target/task; target supports space-separated values                |
-| `DL_DIR`, `SSTATE_DIR`      | Download and shared-state caches passed into the build environment          |
-| `KAS_REPO_REF_DIR`          | Reference repositories used for fetching/cloning; can be populated by kas   |
-| `KAS_BUILDTOOLS_DIR`        | Explicit location for downloaded/installed buildtools                       |
+| Variable | Native kas 5.5 meaning |
+| -- | -- |
+| `KAS_WORK_DIR` | Existing workspace directory; default current directory |
+| `KAS_BUILD_DIR` | Build directory; default `KAS_WORK_DIR/build`; configured parent must exist |
+| `KAS_MACHINE`, `KAS_DISTRO` | Override corresponding configuration selections |
+| `KAS_TARGET`, `KAS_TASK` | Override target/task; target supports space-separated values |
+| `DL_DIR`, `SSTATE_DIR` | Download and shared-state caches passed into the build environment |
+| `KAS_REPO_REF_DIR` | Reference repositories used for fetching/cloning; can be populated by kas |
+| `KAS_BUILDTOOLS_DIR` | Explicit location for downloaded/installed buildtools |
 
 For target/task, a supplied build CLI option wins over environment, then configuration, then the default. Read all three
 sources before naming the selection. Paths must be accessible and must not overlap, except that the data directories
@@ -279,15 +279,15 @@ Engine auto-detection prefers Docker, except that an `isar-rootless` build prefe
 
 ### Mounts and Ownership
 
-| Host input             | Container path when forwarded |
-| ---------------------- | ----------------------------- |
-| Source repository root | `/repo`                       |
-| `KAS_WORK_DIR`         | `/work`                       |
-| `KAS_BUILD_DIR`        | `/build`                      |
-| `DL_DIR`               | `/downloads`                  |
-| `SSTATE_DIR`           | `/sstate`                     |
-| `KAS_REPO_REF_DIR`     | `/repo-ref`                   |
-| `KAS_BUILDTOOLS_DIR`   | `/buildtools`                 |
+| Host input | Container path when forwarded |
+| -- | -- |
+| Source repository root | `/repo` |
+| `KAS_WORK_DIR` | `/work` |
+| `KAS_BUILD_DIR` | `/build` |
+| `DL_DIR` | `/downloads` |
+| `SSTATE_DIR` | `/sstate` |
+| `KAS_REPO_REF_DIR` | `/repo-ref` |
+| `KAS_BUILDTOOLS_DIR` | `/buildtools` |
 
 Paths inside `KAS_WORK_DIR` are rewritten under `/work` instead of mounted again at the fixed paths above. Unset optional
 variables can leave data at kas's in-container defaults; inspect actual arguments before inferring a host path from this
@@ -403,12 +403,12 @@ file/environment mechanisms. Forwarding and limiting credential authority are se
 Inspect the actual resolved paths and preserve local work before authorizing deletion. kas workspace cleanup commands
 are different from `bitbake -c clean/cleansstate/cleanall <recipe>`; kas's operations can affect whole caches.
 
-| kas 5.5 operation | Removal scope                                                                                                                                          |
-| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `clean`           | Build `tmp*` directories; ISAR removal uses `sudo` when privileged and a user namespace when rootless                                                  |
-| `cleansstate`     | Clean artifacts plus contents of the environment-selected or default sstate cache                                                                      |
-| `cleanall`        | Above plus contents of the environment-selected or default download cache                                                                              |
-| `purge`           | Above plus build-directory contents, managed repositories and other managed paths; matching reference repos unless preserved; explicit buildtools path |
+| kas 5.5 operation | Removal scope |
+| -- | -- |
+| `clean` | Build `tmp*` directories; ISAR removal uses `sudo` when privileged and a user namespace when rootless |
+| `cleansstate` | Clean artifacts plus contents of the environment-selected or default sstate cache |
+| `cleanall` | Above plus contents of the environment-selected or default download cache |
+| `purge` | Above plus build-directory contents, managed repositories and other managed paths; matching reference repos unless preserved; explicit buildtools path |
 
 Native cleanup selects cache paths from process `SSTATE_DIR`/`DL_DIR` or defaults under the build directory. It
 ignores cache paths assigned in `local.conf`. Repository `path` settings can

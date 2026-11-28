@@ -58,18 +58,18 @@ are down to the artefact itself, and the table below is what remains.
 
 ## What the artefact alone still tells you
 
-| Question                           | How, with no build tree                                                                                                            |
-| ---------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| Question | How, with no build tree |
+| -- | -- |
 | What is installed, at what version | the `.manifest`; failing that, the opkg, dpkg or rpm database, which exists only when `package-management` was in `IMAGE_FEATURES` |
-| Layer revisions                    | `/etc/buildinfo`, when the image inherited `image-buildinfo`                                                                       |
-| Release, approximately             | `/etc/os-release`, and the versions of `bash`, `glibc`, `busybox` against release history                                          |
-| Root credentials                   | `/etc/shadow`, `/etc/passwd`                                                                                                       |
-| What starts at boot                | `/etc/systemd/system/`, `/lib/systemd/system/*.wants/`, or `/etc/init.d` and `rc*.d`                                               |
-| Service exposure                   | unit files' `ExecStart`, `User=`, and any config the daemon reads                                                                  |
-| Binary hardening                   | `checksec --dir=` over the unpacked tree                                                                                           |
-| Kernel configuration               | `/proc/config.gz` on target, or the shipped `.config`/`bzImage` if deployed                                                        |
-| MAC policy present                 | `/etc/apparmor.d/`, `/etc/selinux/`, `/etc/smack/`                                                                                 |
-| SBOM, if generated                 | `.spdx.tar.zst` at 5.0, `.spdx.json` at 6.0; route to **yocto-vulnerability-management**                                           |
+| Layer revisions | `/etc/buildinfo`, when the image inherited `image-buildinfo` |
+| Release, approximately | `/etc/os-release`, and the versions of `bash`, `glibc`, `busybox` against release history |
+| Root credentials | `/etc/shadow`, `/etc/passwd` |
+| What starts at boot | `/etc/systemd/system/`, `/lib/systemd/system/*.wants/`, or `/etc/init.d` and `rc*.d` |
+| Service exposure | unit files' `ExecStart`, `User=`, and any config the daemon reads |
+| Binary hardening | `checksec --dir=` over the unpacked tree |
+| Kernel configuration | `/proc/config.gz` on target, or the shipped `.config`/`bzImage` if deployed |
+| MAC policy present | `/etc/apparmor.d/`, `/etc/selinux/`, `/etc/smack/` |
+| SBOM, if generated | `.spdx.tar.zst` at 5.0, `.spdx.json` at 6.0; route to **yocto-vulnerability-management** |
 
 Unpacking without root is the usual practical obstacle. A `.tar.*` rootfs needs nothing special; GNU tar detects the compression:
 

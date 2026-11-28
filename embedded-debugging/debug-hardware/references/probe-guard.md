@@ -96,16 +96,16 @@ reason tells the agent to hand the user the command. The user runs it in their o
 
 ## What It Guards
 
-| Tool                                 | Stopped                                                                         |
-| ------------------------------------ | ------------------------------------------------------------------------------- |
-| `openocd`                            | Any argument naming erase, lock or unlock, protect, `option_write`, or recover  |
-| `pyocd`                              | `erase`, `-e chip` or `--erase=chip`, and `auto_unlock=true`                    |
-| `probe-rs`, `cargo embed` or `flash` | `probe-rs erase`, `--allow-erase-all`, and `--chip-erase`                       |
-| `JLinkExe`                           | Any `-CommandFile`, because the guard cannot read the file                      |
-| GDB (`gdb`, `*-gdb`, `gdb-*`)        | A `monitor` command that erases, locks, unlocks, or recovers                    |
-| `nrfjprog`, `nrfutil`                | Erase-all, page and UICR erase, `--chiperase`, recover, and `ERASE_ALL` options |
-| `esptool`, `espefuse`, `idf.py`      | `erase_flash`, `erase_region`, `--erase-all`, and every eFuse burn or protect   |
-| `STM32_Programmer_CLI`, `st-flash`   | Erase and option-byte writes; `st-flash erase`                                  |
+| Tool | Stopped |
+| -- | -- |
+| `openocd` | Any argument naming erase, lock or unlock, protect, `option_write`, or recover |
+| `pyocd` | `erase`, `-e chip` or `--erase=chip`, and `auto_unlock=true` |
+| `probe-rs`, `cargo embed` or `flash` | `probe-rs erase`, `--allow-erase-all`, and `--chip-erase` |
+| `JLinkExe` | Any `-CommandFile`, because the guard cannot read the file |
+| GDB (`gdb`, `*-gdb`, `gdb-*`) | A `monitor` command that erases, locks, unlocks, or recovers |
+| `nrfjprog`, `nrfutil` | Erase-all, page and UICR erase, `--chiperase`, recover, and `ERASE_ALL` options |
+| `esptool`, `espefuse`, `idf.py` | `erase_flash`, `erase_region`, `--erase-all`, and every eFuse burn or protect |
+| `STM32_Programmer_CLI`, `st-flash` | Erase and option-byte writes; `st-flash erase` |
 
 OpenOCD's `flash write_image erase` passes, since it erases only what it rewrites. The guard looks through `sudo`,
 `env`, `timeout`, `uvx`, `uv run`, `python -m`, variable assignments, command chains, and one level of `sh -c`.

@@ -7,13 +7,13 @@ Use emulation only for behavior the selected machine can represent.
 
 Keep these claims separate:
 
-| Claim                        | Evidence and limitation                                                                                 |
-| ---------------------------- | ------------------------------------------------------------------------------------------------------- |
-| The file arrived intact      | Hash the exact host artifact and destination file; a matching file may still be unused                  |
-| The artifact is compatible   | Inspect ELF ABI or module metadata against the target; this does not identify its code                  |
-| The boot path selected it    | Inspect boot selection and logs, including fallback paths; a file on the boot partition is insufficient |
-| The running instance uses it | Correlate build identity, loaded module state, live DT properties, and process executable               |
-| The change works             | Exercise the relevant device or application behavior on that running instance                           |
+| Claim | Evidence and limitation |
+| -- | -- |
+| The file arrived intact | Hash the exact host artifact and destination file; a matching file may still be unused |
+| The artifact is compatible | Inspect ELF ABI or module metadata against the target; this does not identify its code |
+| The boot path selected it | Inspect boot selection and logs, including fallback paths; a file on the boot partition is insufficient |
+| The running instance uses it | Correlate build identity, loaded module state, live DT properties, and process executable |
+| The change works | Exercise the relevant device or application behavior on that running instance |
 
 For a userspace binary, use the same path in the transfer and verification steps:
 

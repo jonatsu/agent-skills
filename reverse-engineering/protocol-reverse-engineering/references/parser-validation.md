@@ -19,16 +19,16 @@ maximum length and diagnostic handling for malformed framing; do not silently de
 
 Use captures not used to infer the model, plus synthetic byte-level cases:
 
-| Case                                         | Required outcome                                             |
-| -------------------------------------------- | ------------------------------------------------------------ |
-| Every header split point and payload split   | Incremental parser requests more bytes without losing state  |
-| Multiple complete messages in one chunk      | Consume each message exactly once                            |
-| Truncated final header or payload            | Report incomplete with position, not a fabricated message    |
-| Zero, boundary and oversized lengths         | Accept only permitted sizes; bound memory and work           |
-| Invalid magic, unknown version/type          | Apply documented invalid/unknown handling                    |
-| Nested TLV truncation and repeated fields    | Preserve valid unknowns; reject out-of-bounds values         |
+| Case | Required outcome |
+| -- | -- |
+| Every header split point and payload split | Incremental parser requests more bytes without losing state |
+| Multiple complete messages in one chunk | Consume each message exactly once |
+| Truncated final header or payload | Report incomplete with position, not a fabricated message |
+| Zero, boundary and oversized lengths | Accept only permitted sizes; bound memory and work |
+| Invalid magic, unknown version/type | Apply documented invalid/unknown handling |
+| Nested TLV truncation and repeated fields | Preserve valid unknowns; reject out-of-bounds values |
 | Reassembled gaps or duplicate transport data | Preserve uncertainty or normalize before application parsing |
-| Captured error/handshake/reconnect variants  | Decode according to observed state and direction             |
+| Captured error/handshake/reconnect variants | Decode according to observed state and direction |
 
 A serializer/parser round trip is useful but can share the same incorrect assumption. Compare serialized output to\
 independent capture bytes or implementation evidence. For stateful protocols, validate full exchanges rather than\

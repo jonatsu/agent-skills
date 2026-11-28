@@ -185,21 +185,21 @@ Or source it from your `BR2_EXTERNAL` tree's `Config.in` (see `buildroot-advance
 
 ## Key Package Variables
 
-| Variable                    | Purpose                                                                      |
-| --------------------------- | ---------------------------------------------------------------------------- |
-| `<PKG>_VERSION`             | Version string (feeds the source filename)                                   |
-| `<PKG>_SOURCE`              | Source archive filename; normally keep the generated default for VCS sources |
-| `<PKG>_SITE`                | Base URL or VCS URL                                                          |
-| `<PKG>_SITE_METHOD`         | Override only: auto-detected from `<PKG>_SITE` (see below)                   |
-| `<PKG>_GIT_SUBMODULES`      | `YES` to init submodules after clone                                         |
-| `<PKG>_LICENSE`             | SPDX identifier(s)                                                           |
-| `<PKG>_LICENSE_FILES`       | Path(s) to license text within the source                                    |
-| `<PKG>_DEPENDENCIES`        | Packages that build first (build order only)                                 |
-| `<PKG>_CONF_OPTS`           | Extra options for configure/cmake/meson                                      |
-| `<PKG>_MAKE_OPTS`           | Extra options passed to `make` at build                                      |
-| `<PKG>_INSTALL_TARGET`      | `YES` (default): install into `$(TARGET_DIR)`                                |
-| `<PKG>_INSTALL_STAGING`     | `YES`: install headers + `.so` into `$(STAGING_DIR)`                         |
-| `<PKG>_INSTALL_TARGET_CMDS` | Target install commands; infrastructure may provide a default                |
+| Variable | Purpose |
+| -- | -- |
+| `<PKG>_VERSION` | Version string (feeds the source filename) |
+| `<PKG>_SOURCE` | Source archive filename; normally keep the generated default for VCS sources |
+| `<PKG>_SITE` | Base URL or VCS URL |
+| `<PKG>_SITE_METHOD` | Override only: auto-detected from `<PKG>_SITE` (see below) |
+| `<PKG>_GIT_SUBMODULES` | `YES` to init submodules after clone |
+| `<PKG>_LICENSE` | SPDX identifier(s) |
+| `<PKG>_LICENSE_FILES` | Path(s) to license text within the source |
+| `<PKG>_DEPENDENCIES` | Packages that build first (build order only) |
+| `<PKG>_CONF_OPTS` | Extra options for configure/cmake/meson |
+| `<PKG>_MAKE_OPTS` | Extra options passed to `make` at build |
+| `<PKG>_INSTALL_TARGET` | `YES` (default): install into `$(TARGET_DIR)` |
+| `<PKG>_INSTALL_STAGING` | `YES`: install headers + `.so` into `$(STAGING_DIR)` |
+| `<PKG>_INSTALL_TARGET_CMDS` | Target install commands; infrastructure may provide a default |
 
 Set `<PKG>_INSTALL_STAGING = YES` for a library that other packages link against; otherwise its headers and shared
 objects never reach `$(STAGING_DIR)` and downstream links fail.
@@ -242,13 +242,13 @@ MYPKG_SITE_METHOD = local
 Buildroot stamps each build step, so a bare `make` skips a package that already built even after you edit its source or
 `.mk`. Force the step you changed with the matching target below.
 
-| Change                                                                                        | Appropriate operation                                               |
-| --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| Install commands only                                                                         | `<pkg>-reinstall`                                                   |
-| Source edit in the active build tree or source override                                       | `<pkg>-rebuild`: compilation and installation                       |
-| Configure options or configure inputs                                                         | `<pkg>-reconfigure`: configuration, compilation, and installation   |
-| Extract/patch inputs or a need to recreate this package's build tree                          | Preserve local edits, then `<pkg>-dirclean` and rebuild the package |
-| Package removed, architecture/toolchain changed, or affected dependents cannot be established | Fresh/full build; per-package uninstall is unsupported              |
+| Change | Appropriate operation |
+| -- | -- |
+| Install commands only | `<pkg>-reinstall` |
+| Source edit in the active build tree or source override | `<pkg>-rebuild`: compilation and installation |
+| Configure options or configure inputs | `<pkg>-reconfigure`: configuration, compilation, and installation |
+| Extract/patch inputs or a need to recreate this package's build tree | Preserve local edits, then `<pkg>-dirclean` and rebuild the package |
+| Package removed, architecture/toolchain changed, or affected dependents cannot be established | Fresh/full build; per-package uninstall is unsupported |
 
 `-dirclean` does not remove installed files or cached downloads. Recreating the build tree normally reuses cached source
 archives; it does not necessarily download again. Rebuilding a dependency does not automatically rebuild every consumer.
@@ -299,12 +299,12 @@ build: the listed packages finish before this one configures. Express what must 
 
 Buildroot's "Security Hardening Options" menu sets the hardening for every target package:
 
-| Option                 | Effect                                                                                         |
-| ---------------------- | ---------------------------------------------------------------------------------------------- |
-| `BR2_PIC_PIE`          | Position-independent executables; default where the toolchain and shared libraries support it  |
-| `BR2_SSP_*`            | Stack protector: `REGULAR`, `STRONG` (the default when supported), or `ALL`, which costs speed |
-| `BR2_RELRO_*`          | `PARTIAL` or `FULL`; full RELRO makes the GOT read-only, costs start-up time, and selects PIE  |
-| `BR2_FORTIFY_SOURCE_*` | `_1` (the default, compile-time checks), `_2` (adds run-time checks), `_3` (GCC 12 or newer)   |
+| Option | Effect |
+| -- | -- |
+| `BR2_PIC_PIE` | Position-independent executables; default where the toolchain and shared libraries support it |
+| `BR2_SSP_*` | Stack protector: `REGULAR`, `STRONG` (the default when supported), or `ALL`, which costs speed |
+| `BR2_RELRO_*` | `PARTIAL` or `FULL`; full RELRO makes the GOT read-only, costs start-up time, and selects PIE |
+| `BR2_FORTIFY_SOURCE_*` | `_1` (the default, compile-time checks), `_2` (adds run-time checks), `_3` (GCC 12 or newer) |
 
 The two halves reach packages by different routes, so a package that ignores one route loses part of the hardening:
 

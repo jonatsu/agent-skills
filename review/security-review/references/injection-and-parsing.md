@@ -9,17 +9,17 @@ channels, never to escape harder.
 Name the interpreter before you reason about the defect. Each one has its own separated-channel construct, and
 the correct question is whether that construct is in use.
 
-| Interpreter                 | Separated-channel construct                            |
-| --------------------------- | ------------------------------------------------------ |
-| SQL engine                  | Bound parameters, or a query builder that binds        |
-| Document or key-value store | Typed values and an operator allowlist                 |
-| Operating system            | An argument vector, with no shell                      |
-| Directory service           | Encoded filter and DN components                       |
-| Template engine             | Data passed as context, never compiled into the source |
-| Expression evaluator        | No untrusted input, ever                               |
-| Browser DOM                 | Text assignment, or contextual encoding                |
-| Path resolver               | Resolve, then check containment                        |
-| Serializer                  | A data-only format with a schema                       |
+| Interpreter | Separated-channel construct |
+| -- | -- |
+| SQL engine | Bound parameters, or a query builder that binds |
+| Document or key-value store | Typed values and an operator allowlist |
+| Operating system | An argument vector, with no shell |
+| Directory service | Encoded filter and DN components |
+| Template engine | Data passed as context, never compiled into the source |
+| Expression evaluator | No untrusted input, ever |
+| Browser DOM | Text assignment, or contextual encoding |
+| Path resolver | Resolve, then check containment |
+| Serializer | A data-only format with a schema |
 
 ## SQL and Query Languages
 

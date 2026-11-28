@@ -48,22 +48,22 @@ Built-in converters are enabled by default. Third-party plugins are disabled by 
 
 Recognized constructor keywords include:
 
-| Keyword                | Purpose                                                                |
-| ---------------------- | ---------------------------------------------------------------------- |
-| `requests_session`     | Custom `requests.Session` used by HTTP(S) URI conversion               |
-| `llm_client`           | OpenAI-compatible client for image descriptions and compatible plugins |
-| `llm_model`            | Provider-specific model identifier                                     |
-| `llm_prompt`           | Prompt for image description/OCR                                       |
-| `exiftool_path`        | Explicit trusted ExifTool executable                                   |
-| `style_map`            | Mammoth style map for DOCX conversion                                  |
-| `docintel_endpoint`    | Enable Azure Document Intelligence                                     |
-| `docintel_credential`  | Explicit `AzureKeyCredential` or token credential                      |
-| `docintel_file_types`  | Restrict Document Intelligence routing                                 |
-| `docintel_api_version` | Azure Document Intelligence API version                                |
-| `cu_endpoint`          | Enable Azure Content Understanding                                     |
-| `cu_credential`        | Explicit `AzureKeyCredential` or token credential                      |
-| `cu_analyzer_id`       | Custom Content Understanding analyzer                                  |
-| `cu_file_types`        | Restrict Content Understanding routing                                 |
+| Keyword | Purpose |
+| -- | -- |
+| `requests_session` | Custom `requests.Session` used by HTTP(S) URI conversion |
+| `llm_client` | OpenAI-compatible client for image descriptions and compatible plugins |
+| `llm_model` | Provider-specific model identifier |
+| `llm_prompt` | Prompt for image description/OCR |
+| `exiftool_path` | Explicit trusted ExifTool executable |
+| `style_map` | Mammoth style map for DOCX conversion |
+| `docintel_endpoint` | Enable Azure Document Intelligence |
+| `docintel_credential` | Explicit `AzureKeyCredential` or token credential |
+| `docintel_file_types` | Restrict Document Intelligence routing |
+| `docintel_api_version` | Azure Document Intelligence API version |
+| `cu_endpoint` | Enable Azure Content Understanding |
+| `cu_credential` | Explicit `AzureKeyCredential` or token credential |
+| `cu_analyzer_id` | Custom Content Understanding analyzer |
+| `cu_file_types` | Restrict Content Understanding routing |
 
 The public signature uses `**kwargs`; spell these names exactly.
 
@@ -242,12 +242,12 @@ DocumentConverterResult(
 
 Attributes and conversions:
 
-| Interface             | Status                               |
-| --------------------- | ------------------------------------ |
-| `result.markdown`     | Canonical converted Markdown         |
-| `result.title`        | Optional source-derived title        |
+| Interface | Status |
+| -- | -- |
+| `result.markdown` | Canonical converted Markdown |
+| `result.title` | Optional source-derived title |
 | `result.text_content` | Soft-deprecated alias for `markdown` |
-| `str(result)`         | Returns `markdown`                   |
+| `str(result)` | Returns `markdown` |
 
 ```python
 result = MarkItDown().convert_local("paper.pdf")
@@ -268,13 +268,13 @@ result = converter.convert_local(
 
 Common options:
 
-| Option                                  | Used by                                                           |
-| --------------------------------------- | ----------------------------------------------------------------- |
-| `keep_data_uris`                        | HTML/Markdown conversion; preserve rather than truncate data URIs |
-| `youtube_transcript_languages`          | YouTube transcript language preference                            |
-| `llm_client`, `llm_model`, `llm_prompt` | Image/PPTX description and compatible plugins                     |
-| `style_map`                             | DOCX conversion                                                   |
-| `exiftool_path`                         | Image/audio metadata                                              |
+| Option | Used by |
+| -- | -- |
+| `keep_data_uris` | HTML/Markdown conversion; preserve rather than truncate data URIs |
+| `youtube_transcript_languages` | YouTube transcript language preference |
+| `llm_client`, `llm_model`, `llm_prompt` | Image/PPTX description and compatible plugins |
+| `style_map` | DOCX conversion |
+| `exiftool_path` | Image/audio metadata |
 
 ## Exceptions
 
@@ -286,12 +286,12 @@ from markitdown import (
 )
 ```
 
-| Exception                    | Meaning                                                                |
-| ---------------------------- | ---------------------------------------------------------------------- |
-| `MissingDependencyException` | The converter matched, but its optional dependency is unavailable      |
-| `UnsupportedFormatException` | No registered converter accepted the source                            |
-| `FileConversionException`    | One or more matching converters attempted and failed                   |
-| `TypeError`                  | `convert()` received an unsupported source type, such as a text stream |
+| Exception | Meaning |
+| -- | -- |
+| `MissingDependencyException` | The converter matched, but its optional dependency is unavailable |
+| `UnsupportedFormatException` | No registered converter accepted the source |
+| `FileConversionException` | One or more matching converters attempted and failed |
+| `TypeError` | `convert()` received an unsupported source type, such as a text stream |
 
 ```python
 from markitdown import (
@@ -344,22 +344,22 @@ markitdown [options] [filename]
 
 If `filename` is omitted, MarkItDown reads binary input from stdin.
 
-| Option                                    | Meaning                              |
-| ----------------------------------------- | ------------------------------------ |
-| `-v`, `--version`                         | Print package version                |
-| `-o`, `--output PATH`                     | Write UTF-8 Markdown to a file       |
-| `-x`, `--extension EXT`                   | File-extension hint                  |
-| `-m`, `--mime-type TYPE`                  | MIME-type hint                       |
-| `-c`, `--charset NAME`                    | Charset hint                         |
-| `-d`, `--use-docintel`                    | Use Azure Document Intelligence      |
-| `-e`, `--endpoint URL`                    | Document Intelligence endpoint       |
-| `--use-cu`, `--use-content-understanding` | Use Azure Content Understanding      |
-| `--cu-endpoint URL`                       | Content Understanding endpoint       |
-| `--cu-analyzer ID`                        | Custom analyzer ID                   |
-| `--cu-file-types LIST`                    | Comma-separated CU file types        |
-| `-p`, `--use-plugins`                     | Enable installed third-party plugins |
-| `--list-plugins`                          | List discovered plugins and exit     |
-| `--keep-data-uris`                        | Preserve full data URIs              |
+| Option | Meaning |
+| -- | -- |
+| `-v`, `--version` | Print package version |
+| `-o`, `--output PATH` | Write UTF-8 Markdown to a file |
+| `-x`, `--extension EXT` | File-extension hint |
+| `-m`, `--mime-type TYPE` | MIME-type hint |
+| `-c`, `--charset NAME` | Charset hint |
+| `-d`, `--use-docintel` | Use Azure Document Intelligence |
+| `-e`, `--endpoint URL` | Document Intelligence endpoint |
+| `--use-cu`, `--use-content-understanding` | Use Azure Content Understanding |
+| `--cu-endpoint URL` | Content Understanding endpoint |
+| `--cu-analyzer ID` | Custom analyzer ID |
+| `--cu-file-types LIST` | Comma-separated CU file types |
+| `-p`, `--use-plugins` | Enable installed third-party plugins |
+| `--list-plugins` | List discovered plugins and exit |
+| `--keep-data-uris` | Preserve full data URIs |
 
 Document Intelligence and Content Understanding are mutually exclusive in one CLI invocation.
 

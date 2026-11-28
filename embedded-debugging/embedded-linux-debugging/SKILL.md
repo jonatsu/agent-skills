@@ -25,14 +25,14 @@ and restore what the session changed.
 
 Read the last output before the failure, from the serial console:
 
-| Last thing seen                                    | Layer         | Go to           |
-| -------------------------------------------------- | ------------- | --------------- |
-| Nothing, or only the boot ROM                      | Boot firmware | JTAG, section 3 |
-| U-Boot or SPL banner, then silence or an exception | Bootloader    | Section 4       |
-| `Starting kernel ...`, then silence                | Early kernel  | Section 2       |
-| A kernel oops, panic, or `WARN`                    | Kernel        | Section 2       |
-| Userspace messages, then a crash or a hang         | Userspace     | Section 5       |
-| No crash, but slow, wrong, or leaking              | Any           | Section 6       |
+| Last thing seen | Layer | Go to |
+| -- | -- | -- |
+| Nothing, or only the boot ROM | Boot firmware | JTAG, section 3 |
+| U-Boot or SPL banner, then silence or an exception | Bootloader | Section 4 |
+| `Starting kernel ...`, then silence | Early kernel | Section 2 |
+| A kernel oops, panic, or `WARN` | Kernel | Section 2 |
+| Userspace messages, then a crash or a hang | Userspace | Section 5 |
+| No crash, but slow, wrong, or leaking | Any | Section 6 |
 
 Serial capture belongs to `serial-console-debugging`; keep the whole log, not an excerpt, since the lines before a
 failure usually name its cause.

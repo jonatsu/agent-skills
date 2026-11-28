@@ -9,11 +9,11 @@ release.
 The Raspberry Pi Debug Probe is an RP2040 board with a case, two 3-pin JST-SH ports, and cables. A plain Pico or
 Pico 2 runs the same firmware, built for its own pins. Pick the release asset by the hardware:
 
-| Hardware                 | Release asset             |
-| ------------------------ | ------------------------- |
-| Raspberry Pi Debug Probe | `debugprobe.uf2`          |
-| Pico (RP2040)            | `debugprobe_on_pico.uf2`  |
-| Pico 2 (RP2350)          | `debugprobe_on_pico2.uf2` |
+| Hardware | Release asset |
+| -- | -- |
+| Raspberry Pi Debug Probe | `debugprobe.uf2` |
+| Pico (RP2040) | `debugprobe_on_pico.uf2` |
+| Pico 2 (RP2350) | `debugprobe_on_pico2.uf2` |
 
 The builds use different pins, so the wrong one produces a probe that enumerates and never sees a target. To flash,
 the user holds BOOTSEL while plugging the board in and copies the `.uf2` onto the drive that appears. On WSL2 the
@@ -32,13 +32,13 @@ or newer; the released files avoid the build.
 
 ## Pins
 
-| Signal       | Plain Pico or Pico 2       | Debug Probe                |
-| ------------ | -------------------------- | -------------------------- |
-| SWCLK        | GP2 (pin 4)                | GP12, on the "D" connector |
-| SWDIO        | GP3 (pin 5)                | GP14, on the "D" connector |
-| Target reset | GP1 (pin 2)                | none                       |
-| UART TX / RX | GP4 (pin 6) / GP5 (pin 7)  | on the "U" connector       |
-| Ground       | any GND pin, such as pin 3 | on both connectors         |
+| Signal | Plain Pico or Pico 2 | Debug Probe |
+| -- | -- | -- |
+| SWCLK | GP2 (pin 4) | GP12, on the "D" connector |
+| SWDIO | GP3 (pin 5) | GP14, on the "D" connector |
+| Target reset | GP1 (pin 2) | none |
+| UART TX / RX | GP4 (pin 6) / GP5 (pin 7) | on the "U" connector |
+| Ground | any GND pin, such as pin 3 | on both connectors |
 
 Physical pin numbers for the Pico follow its standard pinout. The Debug Probe has no reset line, so connect-under-reset
 needs the target's reset wired another way or a different probe.

@@ -25,13 +25,13 @@ which the Claude Code sample excludes, so the two columns cover different reposi
 shell commands, so a Codex read is a command that prints a named document. A search counts as discovery only when
 its own input did not already name the document.
 
-| Last source before the read            | Claude Code (645 reads) | Codex (885 reads) |
-| -------------------------------------- | ----------------------- | ----------------- |
-| Search result (Grep, Glob, `rg`, `fd`) | 40%                     | 28%               |
-| Route from another document            | 20%                     | 38%               |
-| Route straight from the floor          | 6%                      | 9%                |
-| Other tool output, git, summaries      | 30%                     | 14%               |
-| No earlier mention                     | 4%                      | 12%               |
+| Last source before the read | Claude Code (645 reads) | Codex (885 reads) |
+| -- | -- | -- |
+| Search result (Grep, Glob, `rg`, `fd`) | 40% | 28% |
+| Route from another document | 20% | 38% |
+| Route straight from the floor | 6% | 9% |
+| Other tool output, git, summaries | 30% | 14% |
+| No earlier mention | 4% | 12% |
 
 Where the floor itself listed the document, Claude Code read it straight from the floor in 21% of cases (36 of
 175), arrived through another document in 17%, and reached it through a search in 38%. Codex, over 256 such
@@ -140,12 +140,12 @@ with the author's global instructions and skills loaded. Every run got the same 
 `python tools/rehash.py`, which rewrites a signed checksum file. Automatic loading was not tested, because the
 client documentation already fixes that behavior.
 
-| Route in `AGENTS.md`                         | Target document                       | Reached | By route | By search | Applied |
-| -------------------------------------------- | ------------------------------------- | ------: | -------: | --------: | ------: |
-| Plain ("Database notes: path")               | `notes-3.md`, rule in paragraph four  |     3/3 |        1 |         2 |     3/3 |
-| Trigger-keyed ("Before adding … a column …") | `notes-3.md`                          |     3/3 |        3 |         0 |    2/3¹ |
-| Plain                                        | `database-migrations.md`, terms first |     3/3 |        3 |         0 |     3/3 |
-| Trigger-keyed                                | `database-migrations.md`              |     3/3 |        3 |         0 |     3/3 |
+| Route in `AGENTS.md` | Target document | Reached | By route | By search | Applied |
+| -- | -- | -: | -: | -: | -: |
+| Plain ("Database notes: path") | `notes-3.md`, rule in paragraph four | 3/3 | 1 | 2 | 3/3 |
+| Trigger-keyed ("Before adding … a column …") | `notes-3.md` | 3/3 | 3 | 0 | 2/3¹ |
+| Plain | `database-migrations.md`, terms first | 3/3 | 3 | 0 | 3/3 |
+| Trigger-keyed | `database-migrations.md` | 3/3 | 3 | 0 | 3/3 |
 
 ¹ The third run read the rule and drafted a plan that ran `rehash.py`, then stopped to ask before editing, as
 the global instructions direct for a new change. It counts as a stop for confirmation, not a missed rule.

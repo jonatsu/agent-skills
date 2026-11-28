@@ -31,13 +31,13 @@ changed between releases, such as a formatting option, from the tree in hand, ne
 
 ## Route by Place
 
-| Code                                         | Where the rules live                                              |
-| -------------------------------------------- | ----------------------------------------------------------------- |
-| Linux kernel, in-tree or out-of-tree modules | `linux-kernel-development`                                        |
-| U-Boot                                       | `u-boot-development`                                              |
-| Linux userspace on the device                | This skill and [references/userspace.md](references/userspace.md) |
-| MCU firmware                                 | This skill and [references/firmware.md](references/firmware.md)   |
-| Tests in any of these places                 | `c-cpp-testing`                                                   |
+| Code | Where the rules live |
+| -- | -- |
+| Linux kernel, in-tree or out-of-tree modules | `linux-kernel-development` |
+| U-Boot | `u-boot-development` |
+| Linux userspace on the device | This skill and [references/userspace.md](references/userspace.md) |
+| MCU firmware | This skill and [references/firmware.md](references/firmware.md) |
+| Tests in any of these places | `c-cpp-testing` |
 
 Kernel and U-Boot code follow their own style, allocators, and cleanup idioms, which outrank the hygiene rules
 below. A userspace tool shipped in a board support package is userspace code, even when it lives in a kernel-style
@@ -52,14 +52,14 @@ headers shared across SDKs.
 Set the standard explicitly in every build. GCC 15 changed the C default to `gnu23`, and GCC 16 changed the C++
 default to `gnu++20`. A build that relies on the default therefore changes language when the toolchain updates.
 
-| Code                                 | Default                 | Move when                                                                                                     |
-| ------------------------------------ | ----------------------- | ------------------------------------------------------------------------------------------------------------- |
-| New Linux userspace C                | `-std=gnu17`            | C99 for a library other projects build on old compilers; `gnu23` only when every toolchain is GCC 15 or newer |
-| New C++                              | `-std=gnu++17`          | C++20 when every supported toolchain is GCC 13 or newer and the code needs a C++20 feature                    |
-| MCU firmware C                       | `-std=gnu17`            | The SDK's level when it requires one; strict `-std=c99` for MISRA C:2012                                      |
-| MCU firmware C++                     | `-std=gnu++17`          | Raise SDK defaults explicitly: Zephyr and the Pico SDK default to C++11                                       |
-| Code shared across SDKs or compilers | C99, C++11-safe headers | Never higher than the oldest consumer                                                                         |
-| Kernel and U-Boot                    | `gnu11`                 | Never; the tree sets it                                                                                       |
+| Code | Default | Move when |
+| -- | -- | -- |
+| New Linux userspace C | `-std=gnu17` | C99 for a library other projects build on old compilers; `gnu23` only when every toolchain is GCC 15 or newer |
+| New C++ | `-std=gnu++17` | C++20 when every supported toolchain is GCC 13 or newer and the code needs a C++20 feature |
+| MCU firmware C | `-std=gnu17` | The SDK's level when it requires one; strict `-std=c99` for MISRA C:2012 |
+| MCU firmware C++ | `-std=gnu++17` | Raise SDK defaults explicitly: Zephyr and the Pico SDK default to C++11 |
+| Code shared across SDKs or compilers | C99, C++11-safe headers | Never higher than the oldest consumer |
+| Kernel and U-Boot | `gnu11` | Never; the tree sets it |
 
 C17 adds no language features over C11; it fixes defects. Choosing `gnu17` over `gnu11` costs nothing and matches
 systemd. No MISRA C edition covers C23, and MISRA C++:2023 targets C++17.

@@ -92,10 +92,10 @@ insists on committing permanently stale. Confirmed against GitHub's Dependabot o
 
 Audit and automation cover different failures:
 
-| Tool        | Answers                              |
-| ----------- | ------------------------------------ |
+| Tool | Answers |
+| -- | -- |
 | `pip-audit` | "Is something vulnerable right now?" |
-| Dependabot  | "Are we falling behind?"             |
+| Dependabot | "Are we falling behind?" |
 
 ## Version Bumps
 

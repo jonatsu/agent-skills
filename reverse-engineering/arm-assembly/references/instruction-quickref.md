@@ -10,15 +10,15 @@ interpretation.
 flag-setting suffix does not mean every flag changes: logical operations typically preserve V; shift carry depends on\
 encoding. Track flags individually when reconstructing a predicate.
 
-| Condition           | True when                                    | Typical comparison after `cmp a,b` |
-| ------------------- | -------------------------------------------- | ---------------------------------- |
-| EQ / NE             | Z / not Z                                    | equal / unequal                    |
-| CS or HS / CC or LO | C / not C                                    | unsigned greater-or-equal / less   |
-| HI / LS             | C and not Z / not C or Z                     | unsigned greater / less-or-equal   |
-| GE / LT             | N equals V / N differs from V                | signed greater-or-equal / less     |
-| GT / LE             | not Z and N equals V / Z or N differs from V | signed greater / less-or-equal     |
-| MI / PL             | N / not N                                    | negative / nonnegative result      |
-| VS / VC             | V / not V                                    | signed overflow / no overflow      |
+| Condition | True when | Typical comparison after `cmp a,b` |
+| -- | -- | -- |
+| EQ / NE | Z / not Z | equal / unequal |
+| CS or HS / CC or LO | C / not C | unsigned greater-or-equal / less |
+| HI / LS | C and not Z / not C or Z | unsigned greater / less-or-equal |
+| GE / LT | N equals V / N differs from V | signed greater-or-equal / less |
+| GT / LE | not Z and N equals V / Z or N differs from V | signed greater / less-or-equal |
+| MI / PL | N / not N | negative / nonnegative result |
+| VS / VC | V / not V | signed overflow / no overflow |
 
 For subtraction, C represents no borrow. Thus `sbc d,a,b` computes `a - b - (1-C)`. `adc` includes carry; reverse\
 subtraction exchanges the operands. `rsb d,a,#0` forms two's-complement negation. The signed and unsigned\
@@ -30,20 +30,20 @@ independent branch. A Thumb instruction may update flags differently inside an I
 
 ## Values and bit operations
 
-| Family                            | Interpretation to test                                                                    |
-| --------------------------------- | ----------------------------------------------------------------------------------------- |
-| MOV / MOVW / MOVT                 | Copy or construct a value; MOVW clears the upper half, MOVT replaces it                   |
-| ADD / SUB / ADR                   | Integer arithmetic or address formation, depending on later uses                          |
-| AND / ORR / EOR / BIC / MVN / ORN | Intersection, union, XOR, bit clearing, complement, or union with complement              |
-| LSL / LSR / ASR                   | Left shift, zero-fill right shift, or sign-fill right shift                               |
-| ROR / RRX                         | Rotation within 32 bits or one-bit rotation through carry                                 |
-| UBFX / SBFX                       | Extract a field with zero or sign extension                                               |
-| BFI / BFC                         | Replace or clear a field while preserving other bits                                      |
-| CLZ                               | Count leading zero bits; inspect zero-input behavior before assigning logarithmic meaning |
-| MUL / MLA / MLS                   | Low-width product, add-product, or subtract-product                                       |
-| UMULL / SMULL                     | Unsigned or signed full-width product into low/high destination registers                 |
-| UMLAL / SMLAL                     | Accumulate a full-width product into a register pair                                      |
-| UDIV / SDIV                       | Division where the selected core and instruction state implement it                       |
+| Family | Interpretation to test |
+| -- | -- |
+| MOV / MOVW / MOVT | Copy or construct a value; MOVW clears the upper half, MOVT replaces it |
+| ADD / SUB / ADR | Integer arithmetic or address formation, depending on later uses |
+| AND / ORR / EOR / BIC / MVN / ORN | Intersection, union, XOR, bit clearing, complement, or union with complement |
+| LSL / LSR / ASR | Left shift, zero-fill right shift, or sign-fill right shift |
+| ROR / RRX | Rotation within 32 bits or one-bit rotation through carry |
+| UBFX / SBFX | Extract a field with zero or sign extension |
+| BFI / BFC | Replace or clear a field while preserving other bits |
+| CLZ | Count leading zero bits; inspect zero-input behavior before assigning logarithmic meaning |
+| MUL / MLA / MLS | Low-width product, add-product, or subtract-product |
+| UMULL / SMULL | Unsigned or signed full-width product into low/high destination registers |
+| UMLAL / SMLAL | Accumulate a full-width product into a register pair |
+| UDIV / SDIV | Division where the selected core and instruction state implement it |
 
 Integer divide is not available on every ARMv7 implementation. Confirm core capabilities rather than inferring them\
 from the ISA label. Immediate encodings differ between ARM, Thumb16, and Thumb-2. A mnemonic does not guarantee the\
@@ -57,12 +57,12 @@ may carry integers, pointers, packed flags, or copied bytes. `ldrd` can represen
 Endianness governs byte interpretation and multiword values; a register-pair notation alone does not establish memory\
 order.
 
-| Address form             | Effective address and base update                                                             |
-| ------------------------ | --------------------------------------------------------------------------------------------- |
-| `[base,#offset]`         | Access base plus offset; preserve base                                                        |
-| `[base,#offset]!`        | Update base by offset, then access the new base                                               |
-| `[base],#offset`         | Access old base, then update base by offset                                                   |
-| `[base,index,lsl #k]`    | Access base plus index scaled by a power of two                                               |
+| Address form | Effective address and base update |
+| -- | -- |
+| `[base,#offset]` | Access base plus offset; preserve base |
+| `[base,#offset]!` | Update base by offset, then access the new base |
+| `[base],#offset` | Access old base, then update base by offset |
+| `[base,index,lsl #k]` | Access base plus index scaled by a power of two |
 | PC-relative literal load | Compute architectural PC, apply encoding-specific alignment and offset, then read the literal |
 
 For common ARM-state reads, PC is the instruction address plus eight; for common Thumb forms it is plus four. Some\

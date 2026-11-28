@@ -40,98 +40,98 @@ count cannot tell the two apart.
 
 The table lists unused skills first, then the rest by total loads. "Own" means `jonatsu/agent-skills`.
 
-| Skill                            | Source                   | Tier   | Agent loads | Subagent loads | Typed by user | Last use   | Class          |
-| -------------------------------- | ------------------------ | ------ | ----------- | -------------- | ------------- | ---------- | -------------- |
-| `coding-standards`               | own                      | direct | 14          | 28             | 47            | 2026-11-16 | used           |
-| `python-style`                   | own                      | lazy   | 35          | 41             | 0             | 2026-11-16 | used           |
-| `git-commits-and-recovery`       | own                      | direct | 58          | 6              | 0             | 2026-11-15 | used           |
-| `bash-shell`                     | own                      | direct | 44          | 13             | 0             | 2026-11-15 | used           |
-| `conformance-review`             | own                      | lazy   | 1           | 45             | 0             | 2026-11-13 | used           |
-| `technical-design`               | own                      | direct | 14          | 3              | 29            | 2026-11-16 | used           |
-| `rust-testing`                   | own                      | lazy   | 2           | 40             | 0             | 2026-11-14 | used           |
-| `writing-prompts`                | own                      | direct | 42          | 0              | 0             | 2026-11-15 | used           |
-| `rust-style`                     | own                      | lazy   | 4           | 35             | 0             | 2026-11-13 | used           |
-| `security-review`                | own                      | lazy   | 0           | 2              | 37            | 2026-11-16 | used           |
-| `skill-forge`                    | own                      | lazy   | 16          | 23             | 0             | 2026-11-16 | used           |
-| `define-goal`                    | own                      | direct | 36          | 0              | 0             | 2026-11-15 | used           |
-| `writing-for-agents`             | mattpocock/skills        | direct | 23          | 11             | 0             | 2026-11-16 | used           |
-| `brooks-audit`                   | own                      | lazy   | 0           | 0              | 29            | 2026-09-15 | used           |
-| `rust-error-handling`            | own                      | lazy   | 1           | 28             | 0             | 2026-11-13 | used           |
-| `cli-ui-ux`                      | own                      | lazy   | 8           | 15             | 5             | 2026-11-16 | used           |
-| `note-for-later`                 | own                      | direct | 21          | 0              | 4             | 2026-11-16 | used           |
-| `writing-documentation`          | own                      | direct | 14          | 10             | 0             | 2026-11-16 | used           |
-| `test-driven-development`        | own                      | lazy   | 2           | 15             | 6             | 2026-11-13 | used           |
-| `interview-me`                   | own                      | direct | 22          | 0              | 0             | 2026-11-16 | used           |
-| `python-testing`                 | own                      | lazy   | 12          | 9              | 0             | 2026-11-16 | used           |
-| `implementation-planning`        | own                      | direct | 18          | 1              | 0             | 2026-11-14 | used           |
-| `posix-shell`                    | own                      | direct | 13          | 6              | 0             | 2026-11-15 | used           |
-| `rust-unix-processes`            | own                      | lazy   | 2           | 17             | 0             | 2026-11-13 | used           |
-| `writing-skill-descriptions`     | own                      | lazy   | 8           | 10             | 0             | 2026-11-16 | used           |
-| `nix-flakes`                     | own                      | lazy   | 11          | 6              | 0             | 2026-11-16 | used           |
-| `chezmoi-dotfiles`               | own                      | lazy   | 14          | 2              | 0             | 2026-11-07 | used           |
-| `rust-async`                     | own                      | lazy   | 2           | 14             | 0             | 2026-11-13 | used           |
-| `writing-for-humans`             | own                      | direct | 5           | 10             | 0             | 2026-11-16 | used           |
-| `yocto-openembedded-development` | own                      | lazy   | 15          | 0              | 0             | 2026-11-11 | used           |
-| `docker-podman-containers`       | own                      | lazy   | 6           | 6              | 0             | 2026-11-16 | used           |
-| `dispatching-subagents`          | own                      | direct | 10          | 0              | 0             | 2026-11-15 | used           |
-| `agents-context-docs`            | own                      | direct | 7           | 1              | 0             | 2026-11-15 | used           |
-| `home-manager`                   | own                      | lazy   | 8           | 0              | 0             | 2026-11-07 | used           |
-| `python-error-handling`          | own                      | lazy   | 2           | 5              | 0             | 2026-11-16 | used           |
-| `python-typing`                  | own                      | lazy   | 0           | 7              | 0             | 2026-11-16 | used           |
-| `systematic-debugging`           | own                      | lazy   | 3           | 0              | 4             | 2026-11-09 | used           |
-| `systemd-units`                  | own                      | lazy   | 6           | 1              | 0             | 2026-11-15 | used           |
-| `kasetto-skill-tool`             | own                      | lazy   | 6           | 0              | 0             | 2026-11-02 | used           |
-| `mise-tools`                     | own                      | lazy   | 6           | 0              | 0             | 2026-11-16 | used           |
-| `test-engineer`                  | own                      | lazy   | 0           | 0              | 6             | 2026-09-14 | used           |
-| `cc-safety-net`                  | own                      | lazy   | 4           | 1              | 0             | 2026-10-27 | used           |
-| `just-task-runner`               | own                      | lazy   | 3           | 2              | 0             | 2026-11-16 | used           |
-| `repo-management`                | own                      | direct | 5           | 0              | 0             | 2026-11-15 | used           |
-| `context-architecture`           | own                      | direct | 3           | 1              | 0             | 2026-11-09 | used           |
-| `idea-brainstorming`             | own                      | direct | 4           | 0              | 0             | 2026-11-10 | used           |
-| `kas-build-orchestration`        | own                      | lazy   | 4           | 0              | 0             | 2026-11-02 | used           |
-| `writing-readmes`                | own                      | direct | 4           | 0              | 0             | 2026-11-07 | used           |
-| `direnv-nix-direnv`              | own                      | lazy   | 2           | 1              | 0             | 2026-11-10 | used           |
-| `nix-packaging`                  | own                      | lazy   | 3           | 0              | 0             | 2026-11-11 | used           |
-| `session-handoff`                | own                      | direct | 3           | 0              | 0             | 2026-10-12 | used           |
-| `u-boot-development`             | own                      | lazy   | 3           | 0              | 0             | 2026-11-02 | used           |
-| `document-conversion`            | own                      | lazy   | 2           | 0              | 0             | 2026-10-29 | used           |
-| `incremental-implementation`     | own                      | direct | 2           | 0              | 0             | 2026-11-09 | used           |
-| `python-architecture`            | own                      | lazy   | 1           | 1              | 0             | 2026-11-16 | used           |
-| `python-async-patterns`          | own                      | lazy   | 2           | 0              | 0             | 2026-10-09 | used           |
-| `python-project-management`      | own                      | lazy   | 1           | 1              | 0             | 2026-11-16 | used           |
-| `apt-fetch-emulation`            | own                      | lazy   | 0           | 1              | 0             | 2026-10-16 | used           |
-| `ast-grep`                       | own                      | direct | 0           | 1              | 0             | 2026-10-24 | used           |
-| `gdb-debugging`                  | own                      | lazy   | 1           | 0              | 0             | 2026-10-12 | used           |
-| `nixos-config`                   | own                      | lazy   | 1           | 0              | 0             | 2026-10-13 | used           |
-| `session-reflect`                | own                      | direct | 1           | 0              | 0             | 2026-11-10 | used           |
-| `using-git-worktrees`            | own                      | direct | 1           | 0              | 0             | 2026-10-24 | used           |
-| `context-compression`            | own                      | direct | 0           | 0              | 0             | never      | direct, unused |
-| `domain-modeling`                | own                      | direct | 0           | 0              | 0             | 2026-09-27 | direct, unused |
-| `git-history-investigation`      | own                      | direct | 0           | 0              | 0             | never      | direct, unused |
-| `github-ops`                     | own                      | direct | 0           | 0              | 0             | 2026-10-03 | direct, unused |
-| `writing-specs`                  | own                      | direct | 0           | 0              | 0             | never      | direct, unused |
-| `accessibility`                  | own                      | lazy   | 0           | 0              | 0             | never      | lazy, unused   |
-| `brooks-debt`                    | own                      | lazy   | 0           | 0              | 0             | never      | lazy, unused   |
-| `brooks-health`                  | own                      | lazy   | 0           | 0              | 0             | never      | lazy, unused   |
-| `brooks-review`                  | own                      | lazy   | 0           | 0              | 0             | never      | lazy, unused   |
-| `brooks-sweep`                   | own                      | lazy   | 0           | 0              | 0             | never      | lazy, unused   |
-| `brooks-test`                    | own                      | lazy   | 0           | 0              | 0             | never      | lazy, unused   |
-| `buildroot-development`          | own                      | lazy   | 0           | 0              | 0             | never      | lazy, unused   |
-| `debug-hardware`                 | own                      | lazy   | 0           | 0              | 0             | never      | lazy, unused   |
-| `debug-server-tools`             | own                      | lazy   | 0           | 0              | 0             | never      | lazy, unused   |
-| `drawio-diagrams`                | own                      | lazy   | 0           | 0              | 0             | 2026-10-02 | lazy, unused   |
-| `embedded-linux-bringup`         | own                      | lazy   | 0           | 0              | 0             | 2026-10-10 | lazy, unused   |
-| `embedded-linux-debugging`       | own                      | lazy   | 0           | 0              | 0             | never      | lazy, unused   |
-| `lint-config-audit`              | own                      | lazy   | 0           | 0              | 0             | never      | lazy, unused   |
-| `mcu-firmware-debugging`         | own                      | lazy   | 0           | 0              | 0             | never      | lazy, unused   |
-| `mermaid-diagrams`               | softaworks/agent-toolkit | lazy   | 0           | 0              | 0             | 2026-09-24 | lazy, unused   |
-| `nix-secrets`                    | own                      | lazy   | 0           | 0              | 0             | 2026-07-19 | lazy, unused   |
-| `prompt-debugging`               | own                      | lazy   | 0           | 0              | 0             | never      | lazy, unused   |
-| `python-parallelism`             | own                      | lazy   | 0           | 0              | 0             | 2026-09-16 | lazy, unused   |
-| `serial-console-debugging`       | own                      | lazy   | 0           | 0              | 0             | 2026-10-10 | lazy, unused   |
-| `systemd-networking`             | own                      | lazy   | 0           | 0              | 0             | never      | lazy, unused   |
-| `to-questionnaire`               | own                      | lazy   | 0           | 0              | 0             | never      | lazy, unused   |
-| `usability`                      | own                      | lazy   | 0           | 0              | 0             | never      | lazy, unused   |
-| `yocto-security-audit`           | own                      | lazy   | 0           | 0              | 0             | 2026-09-11 | lazy, unused   |
-| `yocto-security-hardening`       | own                      | lazy   | 0           | 0              | 0             | 2026-10-19 | lazy, unused   |
-| `yocto-vulnerability-management` | own                      | lazy   | 0           | 0              | 0             | 2026-10-06 | lazy, unused   |
+| Skill | Source | Tier | Agent loads | Subagent loads | Typed by user | Last use | Class |
+| -- | -- | -- | -- | -- | -- | -- | -- |
+| `coding-standards` | own | direct | 14 | 28 | 47 | 2026-11-16 | used |
+| `python-style` | own | lazy | 35 | 41 | 0 | 2026-11-16 | used |
+| `git-commits-and-recovery` | own | direct | 58 | 6 | 0 | 2026-11-15 | used |
+| `bash-shell` | own | direct | 44 | 13 | 0 | 2026-11-15 | used |
+| `conformance-review` | own | lazy | 1 | 45 | 0 | 2026-11-13 | used |
+| `technical-design` | own | direct | 14 | 3 | 29 | 2026-11-16 | used |
+| `rust-testing` | own | lazy | 2 | 40 | 0 | 2026-11-14 | used |
+| `writing-prompts` | own | direct | 42 | 0 | 0 | 2026-11-15 | used |
+| `rust-style` | own | lazy | 4 | 35 | 0 | 2026-11-13 | used |
+| `security-review` | own | lazy | 0 | 2 | 37 | 2026-11-16 | used |
+| `skill-forge` | own | lazy | 16 | 23 | 0 | 2026-11-16 | used |
+| `define-goal` | own | direct | 36 | 0 | 0 | 2026-11-15 | used |
+| `writing-for-agents` | mattpocock/skills | direct | 23 | 11 | 0 | 2026-11-16 | used |
+| `brooks-audit` | own | lazy | 0 | 0 | 29 | 2026-09-15 | used |
+| `rust-error-handling` | own | lazy | 1 | 28 | 0 | 2026-11-13 | used |
+| `cli-ui-ux` | own | lazy | 8 | 15 | 5 | 2026-11-16 | used |
+| `note-for-later` | own | direct | 21 | 0 | 4 | 2026-11-16 | used |
+| `writing-documentation` | own | direct | 14 | 10 | 0 | 2026-11-16 | used |
+| `test-driven-development` | own | lazy | 2 | 15 | 6 | 2026-11-13 | used |
+| `interview-me` | own | direct | 22 | 0 | 0 | 2026-11-16 | used |
+| `python-testing` | own | lazy | 12 | 9 | 0 | 2026-11-16 | used |
+| `implementation-planning` | own | direct | 18 | 1 | 0 | 2026-11-14 | used |
+| `posix-shell` | own | direct | 13 | 6 | 0 | 2026-11-15 | used |
+| `rust-unix-processes` | own | lazy | 2 | 17 | 0 | 2026-11-13 | used |
+| `writing-skill-descriptions` | own | lazy | 8 | 10 | 0 | 2026-11-16 | used |
+| `nix-flakes` | own | lazy | 11 | 6 | 0 | 2026-11-16 | used |
+| `chezmoi-dotfiles` | own | lazy | 14 | 2 | 0 | 2026-11-07 | used |
+| `rust-async` | own | lazy | 2 | 14 | 0 | 2026-11-13 | used |
+| `writing-for-humans` | own | direct | 5 | 10 | 0 | 2026-11-16 | used |
+| `yocto-openembedded-development` | own | lazy | 15 | 0 | 0 | 2026-11-11 | used |
+| `docker-podman-containers` | own | lazy | 6 | 6 | 0 | 2026-11-16 | used |
+| `dispatching-subagents` | own | direct | 10 | 0 | 0 | 2026-11-15 | used |
+| `agents-context-docs` | own | direct | 7 | 1 | 0 | 2026-11-15 | used |
+| `home-manager` | own | lazy | 8 | 0 | 0 | 2026-11-07 | used |
+| `python-error-handling` | own | lazy | 2 | 5 | 0 | 2026-11-16 | used |
+| `python-typing` | own | lazy | 0 | 7 | 0 | 2026-11-16 | used |
+| `systematic-debugging` | own | lazy | 3 | 0 | 4 | 2026-11-09 | used |
+| `systemd-units` | own | lazy | 6 | 1 | 0 | 2026-11-15 | used |
+| `kasetto-skill-tool` | own | lazy | 6 | 0 | 0 | 2026-11-02 | used |
+| `mise-tools` | own | lazy | 6 | 0 | 0 | 2026-11-16 | used |
+| `test-engineer` | own | lazy | 0 | 0 | 6 | 2026-09-14 | used |
+| `cc-safety-net` | own | lazy | 4 | 1 | 0 | 2026-10-27 | used |
+| `just-task-runner` | own | lazy | 3 | 2 | 0 | 2026-11-16 | used |
+| `repo-management` | own | direct | 5 | 0 | 0 | 2026-11-15 | used |
+| `context-architecture` | own | direct | 3 | 1 | 0 | 2026-11-09 | used |
+| `idea-brainstorming` | own | direct | 4 | 0 | 0 | 2026-11-10 | used |
+| `kas-build-orchestration` | own | lazy | 4 | 0 | 0 | 2026-11-02 | used |
+| `writing-readmes` | own | direct | 4 | 0 | 0 | 2026-11-07 | used |
+| `direnv-nix-direnv` | own | lazy | 2 | 1 | 0 | 2026-11-10 | used |
+| `nix-packaging` | own | lazy | 3 | 0 | 0 | 2026-11-11 | used |
+| `session-handoff` | own | direct | 3 | 0 | 0 | 2026-10-12 | used |
+| `u-boot-development` | own | lazy | 3 | 0 | 0 | 2026-11-02 | used |
+| `document-conversion` | own | lazy | 2 | 0 | 0 | 2026-10-29 | used |
+| `incremental-implementation` | own | direct | 2 | 0 | 0 | 2026-11-09 | used |
+| `python-architecture` | own | lazy | 1 | 1 | 0 | 2026-11-16 | used |
+| `python-async-patterns` | own | lazy | 2 | 0 | 0 | 2026-10-09 | used |
+| `python-project-management` | own | lazy | 1 | 1 | 0 | 2026-11-16 | used |
+| `apt-fetch-emulation` | own | lazy | 0 | 1 | 0 | 2026-10-16 | used |
+| `ast-grep` | own | direct | 0 | 1 | 0 | 2026-10-24 | used |
+| `gdb-debugging` | own | lazy | 1 | 0 | 0 | 2026-10-12 | used |
+| `nixos-config` | own | lazy | 1 | 0 | 0 | 2026-10-13 | used |
+| `session-reflect` | own | direct | 1 | 0 | 0 | 2026-11-10 | used |
+| `using-git-worktrees` | own | direct | 1 | 0 | 0 | 2026-10-24 | used |
+| `context-compression` | own | direct | 0 | 0 | 0 | never | direct, unused |
+| `domain-modeling` | own | direct | 0 | 0 | 0 | 2026-09-27 | direct, unused |
+| `git-history-investigation` | own | direct | 0 | 0 | 0 | never | direct, unused |
+| `github-ops` | own | direct | 0 | 0 | 0 | 2026-10-03 | direct, unused |
+| `writing-specs` | own | direct | 0 | 0 | 0 | never | direct, unused |
+| `accessibility` | own | lazy | 0 | 0 | 0 | never | lazy, unused |
+| `brooks-debt` | own | lazy | 0 | 0 | 0 | never | lazy, unused |
+| `brooks-health` | own | lazy | 0 | 0 | 0 | never | lazy, unused |
+| `brooks-review` | own | lazy | 0 | 0 | 0 | never | lazy, unused |
+| `brooks-sweep` | own | lazy | 0 | 0 | 0 | never | lazy, unused |
+| `brooks-test` | own | lazy | 0 | 0 | 0 | never | lazy, unused |
+| `buildroot-development` | own | lazy | 0 | 0 | 0 | never | lazy, unused |
+| `debug-hardware` | own | lazy | 0 | 0 | 0 | never | lazy, unused |
+| `debug-server-tools` | own | lazy | 0 | 0 | 0 | never | lazy, unused |
+| `drawio-diagrams` | own | lazy | 0 | 0 | 0 | 2026-10-02 | lazy, unused |
+| `embedded-linux-bringup` | own | lazy | 0 | 0 | 0 | 2026-10-10 | lazy, unused |
+| `embedded-linux-debugging` | own | lazy | 0 | 0 | 0 | never | lazy, unused |
+| `lint-config-audit` | own | lazy | 0 | 0 | 0 | never | lazy, unused |
+| `mcu-firmware-debugging` | own | lazy | 0 | 0 | 0 | never | lazy, unused |
+| `mermaid-diagrams` | softaworks/agent-toolkit | lazy | 0 | 0 | 0 | 2026-09-24 | lazy, unused |
+| `nix-secrets` | own | lazy | 0 | 0 | 0 | 2026-07-19 | lazy, unused |
+| `prompt-debugging` | own | lazy | 0 | 0 | 0 | never | lazy, unused |
+| `python-parallelism` | own | lazy | 0 | 0 | 0 | 2026-09-16 | lazy, unused |
+| `serial-console-debugging` | own | lazy | 0 | 0 | 0 | 2026-10-10 | lazy, unused |
+| `systemd-networking` | own | lazy | 0 | 0 | 0 | never | lazy, unused |
+| `to-questionnaire` | own | lazy | 0 | 0 | 0 | never | lazy, unused |
+| `usability` | own | lazy | 0 | 0 | 0 | never | lazy, unused |
+| `yocto-security-audit` | own | lazy | 0 | 0 | 0 | 2026-09-11 | lazy, unused |
+| `yocto-security-hardening` | own | lazy | 0 | 0 | 0 | 2026-10-19 | lazy, unused |
+| `yocto-vulnerability-management` | own | lazy | 0 | 0 | 0 | 2026-10-06 | lazy, unused |

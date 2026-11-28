@@ -76,14 +76,14 @@ configuration empties it after every install.
 The builder's local cache disappears with the builder. Export it with `--cache-to` and import it with
 `--cache-from` when builders are ephemeral, which is the CI case.
 
-| Backend    | Choose it when                                                                              |
-| ---------- | ------------------------------------------------------------------------------------------- |
-| `registry` | The default choice: cache lives in its own image reference, apart from the output           |
-| `inline`   | A single-stage image pushed to a registry; it caches only layers that reach the image       |
-| `gha`      | Building in GitHub Actions within its cache size limits                                     |
-| `local`    | Testing, or a self-managed shared directory                                                 |
-| `s3`       | Check the backend page first: the Docker docs listed it as unreleased when this was written |
-| `azblob`   | Check the backend page first: the Docker docs listed it as unreleased when this was written |
+| Backend | Choose it when |
+| -- | -- |
+| `registry` | The default choice: cache lives in its own image reference, apart from the output |
+| `inline` | A single-stage image pushed to a registry; it caches only layers that reach the image |
+| `gha` | Building in GitHub Actions within its cache size limits |
+| `local` | Testing, or a self-managed shared directory |
+| `s3` | Check the backend page first: the Docker docs listed it as unreleased when this was written |
+| `azblob` | Check the backend page first: the Docker docs listed it as unreleased when this was written |
 
 - Export with `mode=max` to cache intermediate stages too. The default `min` caches only the layers in the
   final image, which misses most of a multi-stage build.

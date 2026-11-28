@@ -32,12 +32,12 @@ allows. Its owner decides what may spend it, such as releases or risky changes. 
 not from what the system does today, and keep them few. Set an internal SLO tighter than any SLA, the contract
 that carries consequences.
 
-| SLO    | Downtime per 30 days | Downtime per year |
-| ------ | -------------------- | ----------------- |
-| 99%    | 7.2 hours            | 3.65 days         |
-| 99.9%  | 43.2 minutes         | 8.76 hours        |
-| 99.95% | 21.6 minutes         | 4.38 hours        |
-| 99.99% | 4.32 minutes         | 52.6 minutes      |
+| SLO | Downtime per 30 days | Downtime per year |
+| -- | -- | -- |
+| 99% | 7.2 hours | 3.65 days |
+| 99.9% | 43.2 minutes | 8.76 hours |
+| 99.95% | 21.6 minutes | 4.38 hours |
+| 99.99% | 4.32 minutes | 52.6 minutes |
 
 Dependencies in series multiply: two at 99.9% give about 99.8%. Redundant copies that fail independently give
 `1 − (1 − a)^n`. Use that formula only for truly independent failures. A shared zone, deployment, or

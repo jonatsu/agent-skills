@@ -18,12 +18,12 @@ logging, changes the device and the evidence; capture first, then change.
 
 ## 1. Classify the Symptom
 
-| Symptom                              | First question                                   | Section |
-| ------------------------------------ | ------------------------------------------------ | ------- |
-| Stops in a fault handler, or panics  | Which fault, at which instruction?               | 2 or 5  |
-| Stops responding, core still running | Where is it looping, and what is it waiting for? | 3       |
-| Resets by itself                     | What does the reset-cause register say?          | 3       |
-| Runs, but output is wrong or missing | What does a log from the right place say?        | 4       |
+| Symptom | First question | Section |
+| -- | -- | -- |
+| Stops in a fault handler, or panics | Which fault, at which instruction? | 2 or 5 |
+| Stops responding, core still running | Where is it looping, and what is it waiting for? | 3 |
+| Resets by itself | What does the reset-cause register say? | 3 |
+| Runs, but output is wrong or missing | What does a log from the right place say? | 4 |
 
 Halt the core and read its state before resetting anything: a reset destroys the fault registers, and on RP2350 even a
 debugger reset clears the watchdog's reason register.

@@ -19,18 +19,18 @@ files at the pins named below. A note marked "inference" is a reading of those f
 An SDK's default is a build-file value, not a requirement, unless the details below say required. Read the tree's
 build file before trusting a row.
 
-| SDK or RTOS           | Pin                               | C                                   | C++                                   |
-| --------------------- | --------------------------------- | ----------------------------------- | ------------------------------------- |
-| Zephyr                | `v4.5.0` (`41d10b597304`)         | `c17` default, `c23` optional       | `c++11` default, 98 to 26 selectable  |
-| ESP-IDF 6.x           | `v6.0` (`662a3be35475`), `v6.1.1` | `gnu23`                             | `gnu++26`, exceptions off by default  |
-| ESP-IDF 5.x           | `v5.5.4` (`735507283d5b`)         | `gnu17`                             | `gnu++2b`                             |
-| Raspberry Pi Pico SDK | `2.3.1` (`079c6f390236`)          | `CMAKE_C_STANDARD 11`               | `CMAKE_CXX_STANDARD 11`               |
-| STM32Cube             | no ST repository states one       | CubeMX-generated CMake wants C11+   | not stated                            |
-| Arduino AVR core      | `1.8.8` (`86df345b3cf4`)          | `gnu11`                             | `gnu++11 -fno-exceptions`             |
-| Arduino Renesas core  | `1.6.0` (`424e86eff92d`)          | `gnu11`                             | `gnu++17 -fno-rtti -fno-exceptions`   |
-| Apache NuttX          | `nuttx-13.1.0` (`2b5c0de5e933`)   | no `-std` found (compiler default)  | `gnu++17`, or `gnu++20` with `LIBCXX` |
-| FreeRTOS Kernel       | `V11.3.3` (`89592801dd8b`)        | core is C90-clean, needs `stdint.h` | not stated                            |
-| Arm CMSIS 6           | `v6.4.0` (`af1b110e46a1`)         | C99 headers                         | C++03 headers                         |
+| SDK or RTOS | Pin | C | C++ |
+| -- | -- | -- | -- |
+| Zephyr | `v4.5.0` (`41d10b597304`) | `c17` default, `c23` optional | `c++11` default, 98 to 26 selectable |
+| ESP-IDF 6.x | `v6.0` (`662a3be35475`), `v6.1.1` | `gnu23` | `gnu++26`, exceptions off by default |
+| ESP-IDF 5.x | `v5.5.4` (`735507283d5b`) | `gnu17` | `gnu++2b` |
+| Raspberry Pi Pico SDK | `2.3.1` (`079c6f390236`) | `CMAKE_C_STANDARD 11` | `CMAKE_CXX_STANDARD 11` |
+| STM32Cube | no ST repository states one | CubeMX-generated CMake wants C11+ | not stated |
+| Arduino AVR core | `1.8.8` (`86df345b3cf4`) | `gnu11` | `gnu++11 -fno-exceptions` |
+| Arduino Renesas core | `1.6.0` (`424e86eff92d`) | `gnu11` | `gnu++17 -fno-rtti -fno-exceptions` |
+| Apache NuttX | `nuttx-13.1.0` (`2b5c0de5e933`) | no `-std` found (compiler default) | `gnu++17`, or `gnu++20` with `LIBCXX` |
+| FreeRTOS Kernel | `V11.3.3` (`89592801dd8b`) | core is C90-clean, needs `stdint.h` | not stated |
+| Arm CMSIS 6 | `v6.4.0` (`af1b110e46a1`) | C99 headers | C++03 headers |
 
 Details behind the rows:
 
@@ -77,14 +77,14 @@ standard compiles at the compiler's default, which differs between GCC releases.
 MISRA text is paywalled, and this skill carries none. Do not quote or reconstruct rule text. Ask for the project's
 rule list or checker configuration, and use this table only to pick `-std`.
 
-| Edition        | Language it targets                  | Source                                    |
-| -------------- | ------------------------------------ | ----------------------------------------- |
-| MISRA C:2012   | C99, with guidelines kept for C90    | misra.org.uk, published 18 March 2013     |
-| MISRA C:2023   | C90, C99, C11, and C18               | misra.org.uk, published April 2023        |
-| MISRA C:2025   | C11 and C18, and earlier             | misra.org.uk, published March 2025        |
-| MISRA C++:2023 | C++17 (ISO/IEC 14882:2017)           | misra.org.uk, published October 2023      |
-| MISRA C++:2008 | C++03 (inference from the 2008 date) | superseded by C++:2023                    |
-| AUTOSAR C++14  | C++14                                | obsolete; MISRA C++:2023 is the successor |
+| Edition | Language it targets | Source |
+| -- | -- | -- |
+| MISRA C:2012 | C99, with guidelines kept for C90 | misra.org.uk, published 18 March 2013 |
+| MISRA C:2023 | C90, C99, C11, and C18 | misra.org.uk, published April 2023 |
+| MISRA C:2025 | C11 and C18, and earlier | misra.org.uk, published March 2025 |
+| MISRA C++:2023 | C++17 (ISO/IEC 14882:2017) | misra.org.uk, published October 2023 |
+| MISRA C++:2008 | C++03 (inference from the 2008 date) | superseded by C++:2023 |
+| AUTOSAR C++14 | C++14 | obsolete; MISRA C++:2023 is the successor |
 
 - Under MISRA C:2012, build with strict `-std=c99`. Under C:2023 or C:2025, use strict `-std=c11` or `-std=c17`.
   Strict means no GNU extensions, so write `c`, not `gnu`.
@@ -103,11 +103,11 @@ its own `printf` and string helpers.
 
 - C11 makes three features optional, and a bare-metal toolchain may lack them. Test the macro before use:
 
-  | Feature                 | Macro defined when it is absent |
-  | ----------------------- | ------------------------------- |
-  | Atomics (`_Atomic`)     | `__STDC_NO_ATOMICS__`           |
-  | Threads (`<threads.h>`) | `__STDC_NO_THREADS__`           |
-  | Variable-length arrays  | `__STDC_NO_VLA__`               |
+  | Feature | Macro defined when it is absent |
+  | -- | -- |
+  | Atomics (`_Atomic`) | `__STDC_NO_ATOMICS__` |
+  | Threads (`<threads.h>`) | `__STDC_NO_THREADS__` |
+  | Variable-length arrays | `__STDC_NO_VLA__` |
 
   Avoid all three unless the target documents support. The `SKILL.md` warning set already flags VLAs.
 

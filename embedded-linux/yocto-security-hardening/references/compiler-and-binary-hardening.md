@@ -9,16 +9,16 @@ Iron Law.
 `meta/conf/distro/include/security_flags.inc`, read at scarthgap: 71 lines, of which **18 are per-recipe
 opt-outs**.
 
-| Variable                   | Value                                                  |
-| -------------------------- | ------------------------------------------------------ |
-| `SECURITY_STACK_PROTECTOR` | `-fstack-protector-strong`                             |
-| `SECURITY_STRINGFORMAT`    | `-Wformat -Wformat-security -Werror=format-security`   |
-| `SECURITY_LDFLAGS`         | `-Wl,-z,relro,-z,now`: full RELRO plus BIND_NOW        |
-| `SECURITY_X_LDFLAGS`       | `-Wl,-z,relro`: **partial RELRO only**                 |
-| `GCCPIE`                   | `--enable-default-pie`                                 |
-| `SECURITY_PIE_CFLAGS`      | `-pie -fPIE`, injected **only when `GCCPIE` is empty** |
-| `SECURITY_NOPIE_CFLAGS`    | `-no-pie -fno-PIE`, used by the opt-outs               |
-| `lcl_maybe_fortify`        | `${OPTLEVEL} -D_FORTIFY_SOURCE=2`                      |
+| Variable | Value |
+| -- | -- |
+| `SECURITY_STACK_PROTECTOR` | `-fstack-protector-strong` |
+| `SECURITY_STRINGFORMAT` | `-Wformat -Wformat-security -Werror=format-security` |
+| `SECURITY_LDFLAGS` | `-Wl,-z,relro,-z,now`: full RELRO plus BIND_NOW |
+| `SECURITY_X_LDFLAGS` | `-Wl,-z,relro`: **partial RELRO only** |
+| `GCCPIE` | `--enable-default-pie` |
+| `SECURITY_PIE_CFLAGS` | `-pie -fPIE`, injected **only when `GCCPIE` is empty** |
+| `SECURITY_NOPIE_CFLAGS` | `-no-pie -fno-PIE`, used by the opt-outs |
+| `lcl_maybe_fortify` | `${OPTLEVEL} -D_FORTIFY_SOURCE=2` |
 
 Applied through `TARGET_CC_ARCH:append:class-target`, `TARGET_LDFLAGS:append:class-target` and the
 `class-cross-canadian` equivalents, so the flags land on target builds, and SDK/native builds are a separate
@@ -29,16 +29,16 @@ other or both … The idea would be over time to reduce this list to nothing."* 
 
 ## The exemptions, by name
 
-| Exempted recipe                                  | What it loses                                       |
-| ------------------------------------------------ | --------------------------------------------------- |
-| `glibc`, `glibc-testsuite`, `gcc-runtime`        | all `SECURITY_CFLAGS`                               |
-| **`grub`, `grub-efi`**, `mkelfimage` (x86)       | all `SECURITY_CFLAGS`                               |
-| `libgcc` (powerpc)                               | all `SECURITY_CFLAGS`                               |
-| `valgrind`, `sysklogd`                           | PIE (`NOPIE` substitute) and all `SECURITY_LDFLAGS` |
-| **`busybox`**, `gcc`                             | `SECURITY_STRINGFORMAT`                             |
-| `glibc`, `glibc-testsuite`, `gcc-runtime`, `ltp` | `SECURITY_STACK_PROTECTOR`                          |
-| `xserver-xorg`                                   | full RELRO → **partial**                            |
-| everything on powerpc (through 5.3)              | PIE                                                 |
+| Exempted recipe | What it loses |
+| -- | -- |
+| `glibc`, `glibc-testsuite`, `gcc-runtime` | all `SECURITY_CFLAGS` |
+| **`grub`, `grub-efi`**, `mkelfimage` (x86) | all `SECURITY_CFLAGS` |
+| `libgcc` (powerpc) | all `SECURITY_CFLAGS` |
+| `valgrind`, `sysklogd` | PIE (`NOPIE` substitute) and all `SECURITY_LDFLAGS` |
+| **`busybox`**, `gcc` | `SECURITY_STRINGFORMAT` |
+| `glibc`, `glibc-testsuite`, `gcc-runtime`, `ltp` | `SECURITY_STACK_PROTECTOR` |
+| `xserver-xorg` | full RELRO → **partial** |
+| everything on powerpc (through 5.3) | PIE |
 
 So on a typical embedded image, **the primary userspace (`busybox`) builds without
 `-Werror=format-security`, and the bootloader (`grub`) builds with no security CFLAGS at all.** "I enabled
@@ -134,12 +134,12 @@ recipe's source checkout, or install the target package into a prod-test image a
 
 What to read in the output, mapped back to the flags above:
 
-| Column       | Set by                         | Expect                                                                                                                         |
-| ------------ | ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
-| RELRO        | `SECURITY_LDFLAGS`             | Full; **Partial** on `xserver-xorg` by design                                                                                  |
-| STACK CANARY | `SECURITY_STACK_PROTECTOR`     | Canary found; absent on the exempted recipes                                                                                   |
-| PIE          | `GCCPIE`/`SECURITY_PIE_CFLAGS` | PIE enabled; absent on powerpc through 5.3                                                                                     |
-| FORTIFY      | `lcl_maybe_fortify`            | present when the binary calls a fortifiable function; **absent can mean no such call, an exempt recipe, or an explicit `-O0`** |
+| Column | Set by | Expect |
+| -- | -- | -- |
+| RELRO | `SECURITY_LDFLAGS` | Full; **Partial** on `xserver-xorg` by design |
+| STACK CANARY | `SECURITY_STACK_PROTECTOR` | Canary found; absent on the exempted recipes |
+| PIE | `GCCPIE`/`SECURITY_PIE_CFLAGS` | PIE enabled; absent on powerpc through 5.3 |
+| FORTIFY | `lcl_maybe_fortify` | present when the binary calls a fortifiable function; **absent can mean no such call, an exempt recipe, or an explicit `-O0`** |
 
 **A per-binary result that matches the exemption table is a pass, not a finding.** Compare against the list
 above before reporting; the useful finding is a binary that is *not* exempted and *not* hardened.
@@ -149,14 +149,14 @@ above before reporting; the useful finding is a binary that is *not* exempted an
 `insane.bbclass` runs these at `do_package_qa`. Their severity matters, because a warning does not stop a
 release:
 
-| Check                      | Default class                         | What it catches                                                     |
-| -------------------------- | ------------------------------------- | ------------------------------------------------------------------- |
-| `ldflags`                  | **`ERROR_QA`**                        | the recipe dropped `LDFLAGS`, so RELRO/BIND_NOW never applied       |
-| `already-stripped`         | **`ERROR_QA`**                        | the recipe stripped its own binaries, defeating debug packaging     |
-| `rpaths`, `useless-rpaths` | **`ERROR_QA`**                        | build-host paths or redundant search paths burned into ELF headers  |
-| `installed-vs-shipped`     | **`ERROR_QA`**                        | files built and packaged nowhere; they vanish from the image        |
-| `textrel`                  | `WARN_QA` at 5.0; `ERROR_QA` from 5.1 | text relocations                                                    |
-| `buildpaths`               | `WARN_QA` at 5.0; `ERROR_QA` from 5.1 | host paths leaking into the artefact; also a reproducibility signal |
+| Check | Default class | What it catches |
+| -- | -- | -- |
+| `ldflags` | **`ERROR_QA`** | the recipe dropped `LDFLAGS`, so RELRO/BIND_NOW never applied |
+| `already-stripped` | **`ERROR_QA`** | the recipe stripped its own binaries, defeating debug packaging |
+| `rpaths`, `useless-rpaths` | **`ERROR_QA`** | build-host paths or redundant search paths burned into ELF headers |
+| `installed-vs-shipped` | **`ERROR_QA`** | files built and packaged nowhere; they vanish from the image |
+| `textrel` | `WARN_QA` at 5.0; `ERROR_QA` from 5.1 | text relocations |
+| `buildpaths` | `WARN_QA` at 5.0; `ERROR_QA` from 5.1 | host paths leaking into the artefact; also a reproducibility signal |
 
 On 5.0, promote them in the distro conf: `ERROR_QA:append = " textrel buildpaths"`. **Never clear a
 failure with `INSANE_SKIP` before the named paths are explained**: silencing `installed-vs-shipped` does not

@@ -163,13 +163,13 @@ hang:
 
 ## Synchronizing Between Tasks
 
-| Primitive           | Use for                                           |
-| ------------------- | ------------------------------------------------- |
-| `asyncio.Event`     | One-shot signal: shutdown, readiness              |
-| `asyncio.Semaphore` | Bounding how many tasks do a thing at once        |
-| `asyncio.Lock`      | Guarding a critical section that spans an `await` |
-| `asyncio.Condition` | Waiting for a state change with a predicate       |
-| `asyncio.Queue`     | Handing work between tasks with backpressure      |
+| Primitive | Use for |
+| -- | -- |
+| `asyncio.Event` | One-shot signal: shutdown, readiness |
+| `asyncio.Semaphore` | Bounding how many tasks do a thing at once |
+| `asyncio.Lock` | Guarding a critical section that spans an `await` |
+| `asyncio.Condition` | Waiting for a state change with a predicate |
+| `asyncio.Queue` | Handing work between tasks with backpressure |
 
 Use `asyncio.Lock`, never `threading.Lock`, inside async code: the threading lock blocks the whole loop.
 

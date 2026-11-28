@@ -28,12 +28,12 @@ For a binary protocol, put the port in raw mode:
 
 `VTIME` counts tenths of a second. The four combinations behave differently:
 
-| `VMIN` | `VTIME` | `read()` returns                                                                             |
-| ------ | ------- | -------------------------------------------------------------------------------------------- |
-| 0      | 0       | At once, with whatever is available, possibly 0 bytes                                        |
-| > 0    | 0       | After `VMIN` bytes, blocking without limit                                                   |
-| 0      | > 0     | After the first byte, or 0 bytes once `VTIME` expires                                        |
-| > 0    | > 0     | After `VMIN` bytes, or when `VTIME` passes between bytes; the timer starts at the first byte |
+| `VMIN` | `VTIME` | `read()` returns |
+| -- | -- | -- |
+| 0 | 0 | At once, with whatever is available, possibly 0 bytes |
+| > 0 | 0 | After `VMIN` bytes, blocking without limit |
+| 0 | > 0 | After the first byte, or 0 bytes once `VTIME` expires |
+| > 0 | > 0 | After `VMIN` bytes, or when `VTIME` passes between bytes; the timer starts at the first byte |
 
 `ioctl(fd, TIOCEXCL)` makes further opens of the port fail with `EBUSY`, except for a process with `CAP_SYS_ADMIN`. It
 does not affect a process that already holds the port open, so it does not replace a lock between cooperating

@@ -75,13 +75,13 @@ creates the descriptor, never with a later `fcntl`. Another thread can `fork` an
 open(2) calls the flag "essential in some multithreaded programs" for that reason.
 
 | Call that creates a descriptor | Set close-on-exec with |
-| ------------------------------ | ---------------------- |
-| `open`                         | `O_CLOEXEC`            |
-| `socket`                       | `SOCK_CLOEXEC`         |
-| `recvmsg` (received fds)       | `MSG_CMSG_CLOEXEC`     |
-| `fcntl` duplication            | `F_DUPFD_CLOEXEC`      |
-| `signalfd`                     | `SFD_CLOEXEC`          |
-| `fopen`                        | mode letter `e`        |
+| -- | -- |
+| `open` | `O_CLOEXEC` |
+| `socket` | `SOCK_CLOEXEC` |
+| `recvmsg` (received fds) | `MSG_CMSG_CLOEXEC` |
+| `fcntl` duplication | `F_DUPFD_CLOEXEC` |
+| `signalfd` | `SFD_CLOEXEC` |
+| `fopen` | mode letter `e` |
 
 `close_range(first, last, CLOSE_RANGE_CLOEXEC)` marks a whole range close-on-exec (since Linux 5.11).
 `CLOSE_RANGE_UNSHARE` avoids races with threads that share the descriptor table (close_range(2)).

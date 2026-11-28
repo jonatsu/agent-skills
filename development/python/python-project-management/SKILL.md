@@ -31,23 +31,23 @@ An explicit modernization or conventions review permits broader recommendations.
 
 ## Decide What You Are Setting Up
 
-| Situation                                | Do this                                                                               |
-| ---------------------------------------- | ------------------------------------------------------------------------------------- |
-| Single file with dependencies            | PEP 723 inline metadata, [pep723-scripts.md](references/pep723-scripts.md)            |
-| Multi-file project, not distributed      | `uv init`, then the minimal setup below                                               |
-| Reusable package or library              | `uv init --package`, then [pyproject-reference.md](references/pyproject-reference.md) |
-| Authorized tooling migration             | [migration-checklist.md](references/migration-checklist.md)                           |
-| Project that already works, needs upkeep | [dependency-maintenance.md](references/dependency-maintenance.md)                     |
+| Situation | Do this |
+| -- | -- |
+| Single file with dependencies | PEP 723 inline metadata, [pep723-scripts.md](references/pep723-scripts.md) |
+| Multi-file project, not distributed | `uv init`, then the minimal setup below |
+| Reusable package or library | `uv init --package`, then [pyproject-reference.md](references/pyproject-reference.md) |
+| Authorized tooling migration | [migration-checklist.md](references/migration-checklist.md) |
+| Project that already works, needs upkeep | [dependency-maintenance.md](references/dependency-maintenance.md) |
 
 ## The Tools and What They Replace
 
-| Tool       | Purpose                                                       | Replaces                                        |
-| ---------- | ------------------------------------------------------------- | ----------------------------------------------- |
-| uv         | Packages, dependencies, virtual environments, Python versions | pip, virtualenv, pip-tools, pipx, pyenv, Poetry |
-| ruff       | Linting and formatting                                        | flake8, black, isort, pyupgrade, pydocstyle     |
-| mypy       | Type checking                                                 | —                                               |
-| pytest     | Testing                                                       | unittest                                        |
-| pre-commit | Git hook runner                                               | —                                               |
+| Tool | Purpose | Replaces |
+| -- | -- | -- |
+| uv | Packages, dependencies, virtual environments, Python versions | pip, virtualenv, pip-tools, pipx, pyenv, Poetry |
+| ruff | Linting and formatting | flake8, black, isort, pyupgrade, pydocstyle |
+| mypy | Type checking | — |
+| pytest | Testing | unittest |
+| pre-commit | Git hook runner | — |
 
 **Two of these have faster rivals worth knowing but not defaulting to.** `ty` is Astral's type checker and is
 much faster than mypy; as of 2026-09-04 it is version 0.0.78 and classified Beta on PyPI, so choose it only

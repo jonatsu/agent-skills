@@ -13,12 +13,12 @@ How to lay out, write, and run tests in a Rust crate, with the crates that make 
 skill covers the Rust mechanics; deciding what to test belongs to `test-engineer`, and working test-first to
 `test-driven-development`. The Rust skills cover their own subjects:
 
-| Subject                                                  | Skill                 |
-| -------------------------------------------------------- | --------------------- |
-| Everyday style, lints, and moving logic into the library | `rust-style`          |
-| Error types, and which variant a test should expect      | `rust-error-handling` |
-| Tasks, cancellation, and shutdown under test             | `rust-async`          |
-| Child processes and signals under test                   | `rust-unix-processes` |
+| Subject | Skill |
+| -- | -- |
+| Everyday style, lints, and moving logic into the library | `rust-style` |
+| Error types, and which variant a test should expect | `rust-error-handling` |
+| Tasks, cancellation, and shutdown under test | `rust-async` |
+| Child processes and signals under test | `rust-unix-processes` |
 
 Current known: assert_cmd 2.2.2, insta 1.49.0, rstest 0.28.0, proptest 1.12.0, tokio 1.54.1, and
 cargo-nextest 0.9.151, checked on 2026-11-08 against their documentation and by running the examples on

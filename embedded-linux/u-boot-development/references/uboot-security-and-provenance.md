@@ -94,11 +94,11 @@ OTP and eFuse writes cannot be reversed. An image rejected after provisioning is
 authenticated recovery, others restrict it. Before proposing provisioning, resolve the silicon revision, ROM scheme,
 lifecycle, customer-key state, revocation and rollback rules, image format and vendor recovery policy.
 
-| Example family or scheme | Distinction to establish                                                                                         |
-| ------------------------ | ---------------------------------------------------------------------------------------------------------------- |
-| NXP HAB                  | Match HAB version and silicon; HABv3 evidence is not an i.MX6/8 HABv4 procedure, and AHAB uses a different chain |
-| TI K3                    | Distinguish GP, HS-FS and HS-SE; do not infer factory customer-key enforcement from “HS” alone                   |
-| STM32MP                  | Match chip revision, ROM authentication format and provisioning state; SPL and TF-A responsibilities vary        |
+| Example family or scheme | Distinction to establish |
+| -- | -- |
+| NXP HAB | Match HAB version and silicon; HABv3 evidence is not an i.MX6/8 HABv4 procedure, and AHAB uses a different chain |
+| TI K3 | Distinguish GP, HS-FS and HS-SE; do not infer factory customer-key enforcement from “HS” alone |
+| STM32MP | Match chip revision, ROM authentication format and provisioning state; SPL and TF-A responsibilities vary |
 
 The [v2025.10 K3 guide](https://github.com/u-boot/u-boot/blob/v2025.10/doc/board/ti/k3.rst) documents HS-FS/HS-SE
 roles. NXP AN4547 Rev. 0 (10/2012), section 2.2, describes HABv3 authenticated serial-download recovery as a bounded

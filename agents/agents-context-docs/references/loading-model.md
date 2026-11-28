@@ -35,12 +35,12 @@ Ordinary content updates do not require repeated online research.
 For repositories targeting Claude Code, Codex, OpenCode, and Copilot CLI on a filesystem with symlinks, use a
 real `AGENTS.md` and a sibling `CLAUDE.md` symlink to it. Every client then reads the same content:
 
-| Repository state         | Claude Code                       | Codex                      | OpenCode                                           | Copilot CLI                          |
-| ------------------------ | --------------------------------- | -------------------------- | -------------------------------------------------- | ------------------------------------ |
-| `AGENTS.md` only         | read since 2.1.277 *(documented)* | read *(documented)*        | read *(documented)*                                | read *(documented)*                  |
-| `CLAUDE.md` only         | read *(documented)*               | not read unless configured | fallback when `AGENTS.md` is absent *(documented)* | read *(documented)*                  |
-| Both real and divergent  | `CLAUDE.md` only                  | `AGENTS.md`                | `AGENTS.md`                                        | both, with no defined conflict order |
-| One real and one symlink | same content                      | same content               | same content                                       | same content                         |
+| Repository state | Claude Code | Codex | OpenCode | Copilot CLI |
+| -- | -- | -- | -- | -- |
+| `AGENTS.md` only | read since 2.1.277 *(documented)* | read *(documented)* | read *(documented)* | read *(documented)* |
+| `CLAUDE.md` only | read *(documented)* | not read unless configured | fallback when `AGENTS.md` is absent *(documented)* | read *(documented)* |
+| Both real and divergent | `CLAUDE.md` only | `AGENTS.md` | `AGENTS.md` | both, with no defined conflict order |
+| One real and one symlink | same content | same content | same content | same content |
 
 Keep the symlink even though current Claude Code reads `AGENTS.md` alone. Claude Code reads `CLAUDE.md` only on
 versions before 2.1.277, in some first sessions after an upgrade, and when its `AGENTS.md` plugin is disabled.

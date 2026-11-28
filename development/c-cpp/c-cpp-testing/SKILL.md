@@ -20,14 +20,14 @@ because two frameworks in one tree split every helper and fixture.
 
 ## Choose the Tools by Place
 
-| Place                    | Unit framework                                                                      | Memory checking                                                                       | Coverage                              |
-| ------------------------ | ----------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- | ------------------------------------- |
-| Embedded Linux userspace | cmocka for C; GoogleTest with GoogleMock for C++                                    | Sanitizers on host builds; Valgrind's memcheck on the target for binaries not rebuilt | gcov with gcovr, collected on target  |
-| MCU firmware             | Unity with CMock through Ceedling, or CppUTest, on a host build of the same sources | Sanitizers on the host build                                                          | gcov with gcovr on the host build     |
-| Zephyr                   | ztest with twister, mocks with the Fake Function Framework                          | Check the tree's documentation                                                        | `CONFIG_COVERAGE` on QEMU or the host |
-| ESP-IDF                  | Unity run by pytest-embedded, CMock for host mocks                                  | Check the tree's documentation                                                        | Check the tree's documentation        |
-| Linux kernel             | KUnit, and kselftest for userspace-facing behaviour                                 | KASAN, UBSAN, and KCSAN in a debug configuration (`linux-kernel-development`)         | Check the tree's documentation        |
-| U-Boot                   | The sandbox `ut` tests and `test/py`                                                | The sandbox built with `CONFIG_ASAN`                                                  | Check the tree's documentation        |
+| Place | Unit framework | Memory checking | Coverage |
+| -- | -- | -- | -- |
+| Embedded Linux userspace | cmocka for C; GoogleTest with GoogleMock for C++ | Sanitizers on host builds; Valgrind's memcheck on the target for binaries not rebuilt | gcov with gcovr, collected on target |
+| MCU firmware | Unity with CMock through Ceedling, or CppUTest, on a host build of the same sources | Sanitizers on the host build | gcov with gcovr on the host build |
+| Zephyr | ztest with twister, mocks with the Fake Function Framework | Check the tree's documentation | `CONFIG_COVERAGE` on QEMU or the host |
+| ESP-IDF | Unity run by pytest-embedded, CMock for host mocks | Check the tree's documentation | Check the tree's documentation |
+| Linux kernel | KUnit, and kselftest for userspace-facing behaviour | KASAN, UBSAN, and KCSAN in a debug configuration (`linux-kernel-development`) | Check the tree's documentation |
+| U-Boot | The sandbox `ut` tests and `test/py` | The sandbox built with `CONFIG_ASAN` | Check the tree's documentation |
 
 Move off the default when the tree already uses another framework, or for these reasons:
 

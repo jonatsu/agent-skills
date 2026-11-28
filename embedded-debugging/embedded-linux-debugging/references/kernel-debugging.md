@@ -46,14 +46,14 @@ export CROSS_COMPILE=aarch64-linux-gnu-     # the target's tool prefix, or the h
 
 Command-line settings that change what a crash does:
 
-| Parameter               | Effect                                                                              |
-| ----------------------- | ----------------------------------------------------------------------------------- |
-| `panic=<seconds>`       | Reboot after a panic: 0 waits forever, negative reboots at once                     |
-| `oops=panic`            | Turn every oops into a panic; with `panic=`, a reboot                               |
-| `panic_on_warn=1`       | Panic on `WARN()`, useful to trigger a dump at the warning                          |
-| `print-fatal-signals=1` | Log fatal signals that kill userspace processes                                     |
-| `ignore_loglevel`       | Print every kernel message to the console                                           |
-| `loglevel=8`            | Print messages below level 8, which includes `KERN_DEBUG`; `loglevel=7` excludes it |
+| Parameter | Effect |
+| -- | -- |
+| `panic=<seconds>` | Reboot after a panic: 0 waits forever, negative reboots at once |
+| `oops=panic` | Turn every oops into a panic; with `panic=`, a reboot |
+| `panic_on_warn=1` | Panic on `WARN()`, useful to trigger a dump at the warning |
+| `print-fatal-signals=1` | Log fatal signals that kill userspace processes |
+| `ignore_loglevel` | Print every kernel message to the console |
+| `loglevel=8` | Print messages below level 8, which includes `KERN_DEBUG`; `loglevel=7` excludes it |
 
 Most have a sysctl counterpart under `/proc/sys/kernel/`, such as `panic_on_oops` and `panic_on_warn`.
 

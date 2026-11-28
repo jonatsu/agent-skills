@@ -20,20 +20,20 @@ history.
 
 ## Reversibility
 
-| Operation                                 | Recovery                        | Cost             |
-| ----------------------------------------- | ------------------------------- | ---------------- |
-| Amend or local branch move                | Reflog                          | Cheap            |
-| `git reset --soft` or `--mixed`           | Reflog; worktree remains        | Cheap            |
-| Rebase                                    | Abort; otherwise `ORIG_HEAD`    | Cheap            |
-| Merge                                     | Abort; otherwise `ORIG_HEAD`    | Conditional      |
-| Cherry-pick                               | Abort; otherwise reflog         | Cheap            |
-| `git branch -D`                           | Reflog while commit is retained | Partial          |
-| `git reset --hard` with a dirty tree      | Reflog for commits              | None for edits   |
-| `git restore` or `git checkout -- <path>` | None for overwritten edits      | None             |
-| Force-push over work never fetched        | Nothing under local control     | None             |
-| `git worktree remove --force` (dirty)     | None for uncommitted content    | None             |
-| `git clean -f`, `-fd`, or `-fdx`          | None                            | None             |
-| `git filter-repo`                         | A bundle taken before the run   | None without one |
+| Operation | Recovery | Cost |
+| -- | -- | -- |
+| Amend or local branch move | Reflog | Cheap |
+| `git reset --soft` or `--mixed` | Reflog; worktree remains | Cheap |
+| Rebase | Abort; otherwise `ORIG_HEAD` | Cheap |
+| Merge | Abort; otherwise `ORIG_HEAD` | Conditional |
+| Cherry-pick | Abort; otherwise reflog | Cheap |
+| `git branch -D` | Reflog while commit is retained | Partial |
+| `git reset --hard` with a dirty tree | Reflog for commits | None for edits |
+| `git restore` or `git checkout -- <path>` | None for overwritten edits | None |
+| Force-push over work never fetched | Nothing under local control | None |
+| `git worktree remove --force` (dirty) | None for uncommitted content | None |
+| `git clean -f`, `-fd`, or `-fdx` | None | None |
+| `git filter-repo` | A bundle taken before the run | None without one |
 
 Each active operation has its own abort; run it before anything else. [recovery.md](recovery.md) covers
 reading `ORIG_HEAD` and the reflog once an operation has completed.

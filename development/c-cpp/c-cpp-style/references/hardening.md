@@ -73,21 +73,21 @@ version of every other flag. Probe each flag before adding it, and drop it for a
 
 What each flag protects and costs, where the sources state it:
 
-| Flag                                                   | Effect                                                                                                                             | Cost or limit                                                              |
-| ------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
-| `-fstack-protector-strong`                             | Guards a function's stack against overwrite; `-fstack-protector` guards only functions with `alloca` or buffers of 8 bytes or more | `-fstack-protector-all` has a noted performance cost (Buildroot help text) |
-| `-fstack-clash-protection`                             | Stack clash defence                                                                                                                | No cost verified                                                           |
-| `-fPIE -pie`                                           | Position-independent executable                                                                                                    | Needs shared libraries and a PIE-capable toolchain                         |
-| `-z relro -z now`                                      | Full RELRO: the GOT becomes read-only                                                                                              | Start-up time; full RELRO selects PIE                                      |
-| `-z noexecstack`                                       | Non-executable stack                                                                                                               | No cost verified                                                           |
-| `-z nodlopen`                                          | Object cannot be loaded with `dlopen`                                                                                              | No cost verified                                                           |
-| `-fstrict-flex-arrays=3`                               | Treats only true flexible array members as flexible                                                                                | Breaks code that uses trailing arrays as flexible (inference)              |
-| `-D_GLIBCXX_ASSERTIONS`                                | libstdc++ run-time assertions                                                                                                      | libstdc++ only                                                             |
-| libc++ fast hardening mode                             | libc++ run-time checks                                                                                                             | The libc++ docs say it has no ABI impact and recommend it for production   |
-| `-fno-strict-overflow`                                 | Signed overflow is not optimised away                                                                                              | Does not replace explicit overflow checks                                  |
-| `-fno-delete-null-pointer-checks`                      | Keeps null checks the optimiser would remove                                                                                       | Disables `-Wnull-dereference`, so keep that warning in development builds  |
-| `-ftrivial-auto-var-init=zero`                         | Zeroes uninitialised locals                                                                                                        | Size cost on embedded targets; hides bugs from warnings and sanitizers     |
-| `-fcf-protection=full`, `-mbranch-protection=standard` | Control-flow protection, per architecture                                                                                          | Architecture-specific                                                      |
+| Flag | Effect | Cost or limit |
+| -- | -- | -- |
+| `-fstack-protector-strong` | Guards a function's stack against overwrite; `-fstack-protector` guards only functions with `alloca` or buffers of 8 bytes or more | `-fstack-protector-all` has a noted performance cost (Buildroot help text) |
+| `-fstack-clash-protection` | Stack clash defence | No cost verified |
+| `-fPIE -pie` | Position-independent executable | Needs shared libraries and a PIE-capable toolchain |
+| `-z relro -z now` | Full RELRO: the GOT becomes read-only | Start-up time; full RELRO selects PIE |
+| `-z noexecstack` | Non-executable stack | No cost verified |
+| `-z nodlopen` | Object cannot be loaded with `dlopen` | No cost verified |
+| `-fstrict-flex-arrays=3` | Treats only true flexible array members as flexible | Breaks code that uses trailing arrays as flexible (inference) |
+| `-D_GLIBCXX_ASSERTIONS` | libstdc++ run-time assertions | libstdc++ only |
+| libc++ fast hardening mode | libc++ run-time checks | The libc++ docs say it has no ABI impact and recommend it for production |
+| `-fno-strict-overflow` | Signed overflow is not optimised away | Does not replace explicit overflow checks |
+| `-fno-delete-null-pointer-checks` | Keeps null checks the optimiser would remove | Disables `-Wnull-dereference`, so keep that warning in development builds |
+| `-ftrivial-auto-var-init=zero` | Zeroes uninitialised locals | Size cost on embedded targets; hides bugs from warnings and sanitizers |
+| `-fcf-protection=full`, `-mbranch-protection=standard` | Control-flow protection, per architecture | Architecture-specific |
 
 More OpenSSF positions:
 
@@ -140,12 +140,12 @@ Yocto (`meta/conf/distro/include/security_flags.inc` in openembedded-core, blob 
 
 Buildroot (tag `2026.08.2`, `Config.in`, `package/Makefile.in`, `toolchain/toolchain-wrapper.mk`):
 
-| Option                                        | Effect                                                                                |
-| --------------------------------------------- | ------------------------------------------------------------------------------------- |
-| `BR2_PIC_PIE`                                 | PIE, on by default where supported                                                    |
-| `BR2_SSP_NONE`, `_REGULAR`, `_STRONG`, `_ALL` | `-fstack-protector`, `-fstack-protector-strong` (default when supported), or `-all`   |
-| `BR2_RELRO_NONE`, `_PARTIAL`, `_FULL`         | Full is the default when PIE is supported; it selects PIE                             |
-| `BR2_FORTIFY_SOURCE_1`, `_2`, `_3`            | Level 1 is the default; level 3 needs GCC 12 or newer; all need glibc and above `-O0` |
+| Option | Effect |
+| -- | -- |
+| `BR2_PIC_PIE` | PIE, on by default where supported |
+| `BR2_SSP_NONE`, `_REGULAR`, `_STRONG`, `_ALL` | `-fstack-protector`, `-fstack-protector-strong` (default when supported), or `-all` |
+| `BR2_RELRO_NONE`, `_PARTIAL`, `_FULL` | Full is the default when PIE is supported; it selects PIE |
+| `BR2_FORTIFY_SOURCE_1`, `_2`, `_3` | Level 1 is the default; level 3 needs GCC 12 or newer; all need glibc and above `-O0` |
 
 - Buildroot's toolchain wrapper adds the stack protector, PIE, and RELRO, so they reach every compile through the
   wrapper. `_FORTIFY_SOURCE` travels in `TARGET_CFLAGS` through `TARGET_HARDENED`. Inference: it reaches only builds

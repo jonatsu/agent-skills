@@ -13,12 +13,12 @@ Asynchronous Rust on the tokio runtime: how tasks run, how they stop, and how th
 compiles can still hang, lose data on cancellation, or stall the runtime, so most of this skill is about those
 failures. Other subjects have their own skills:
 
-| Subject                                                     | Skill                 |
-| ----------------------------------------------------------- | --------------------- |
-| Everyday style, lints, and the crate's minimum Rust version | `rust-style`          |
-| Error types inside tasks and at the binary's edge           | `rust-error-handling` |
-| Child processes, pseudo-terminals, and Unix signals         | `rust-unix-processes` |
-| `#[tokio::test]`, paused time, and testing async code       | `rust-testing`        |
+| Subject | Skill |
+| -- | -- |
+| Everyday style, lints, and the crate's minimum Rust version | `rust-style` |
+| Error types inside tasks and at the binary's edge | `rust-error-handling` |
+| Child processes, pseudo-terminals, and Unix signals | `rust-unix-processes` |
+| `#[tokio::test]`, paused time, and testing async code | `rust-testing` |
 
 Current known: tokio 1.54.1 and tokio-util 0.7.20, checked on 2026-11-08 against their API documentation for
 those versions. tokio-util changes its API between minor versions, so confirm a signature on docs.rs for the
@@ -146,13 +146,13 @@ function stops here and is never resumed?
 An operation is **cancellation safe** when dropping it before it completes loses nothing, so recreating it
 continues the work. The tokio documentation lists, among others:
 
-| Cancellation safe                                               | Not cancellation safe                                                                                                            |
-| --------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| `mpsc::Receiver::recv`, `broadcast::Receiver::recv`             | `AsyncReadExt::read_exact`, `read_to_end`, `read_to_string`                                                                      |
-| `watch::Receiver::changed`                                      | `AsyncWriteExt::write_all`                                                                                                       |
-| `TcpListener::accept`, `UnixListener::accept`                   | tokio's `Mutex::lock`, `RwLock::read` and `write`, `Semaphore::acquire`, `Notify::notified`, which lose their place in the queue |
-| `AsyncReadExt::read`, `AsyncWriteExt::write`, `StreamExt::next` |                                                                                                                                  |
-| `signal::unix::Signal::recv`                                    |                                                                                                                                  |
+| Cancellation safe | Not cancellation safe |
+| -- | -- |
+| `mpsc::Receiver::recv`, `broadcast::Receiver::recv` | `AsyncReadExt::read_exact`, `read_to_end`, `read_to_string` |
+| `watch::Receiver::changed` | `AsyncWriteExt::write_all` |
+| `TcpListener::accept`, `UnixListener::accept` | tokio's `Mutex::lock`, `RwLock::read` and `write`, `Semaphore::acquire`, `Notify::notified`, which lose their place in the queue |
+| `AsyncReadExt::read`, `AsyncWriteExt::write`, `StreamExt::next` |  |
+| `signal::unix::Signal::recv` |  |
 
 Cancelling an unsafe operation is not always a bug: during shutdown, a half-read message usually does not
 matter. It is a bug inside a loop that retries, where each cancellation silently loses data.

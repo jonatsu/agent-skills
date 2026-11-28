@@ -32,15 +32,15 @@ Neither all I2C devices nor all successful driver probes create a dedicated char
 
 For each consumer, identify its provider, binding property, driver lookup, enabled state, and required sequencing.
 
-| Resource       | Questions that discriminate causes                                                                                     |
-| -------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| Clock          | Does `clock-names` match the driver's lookup? Is the provider bound? What rate and enable/prepare counts are reported? |
-| Regulator      | Does each named `<rail>-supply` match the binding? Is the provider available and the voltage suitable?                 |
-| Reset/GPIO     | Does the driver use logical assertion or a raw level? Who owns the line, and what are its active level and timing?     |
-| Pinctrl        | Is the required state selected? Does another peripheral own those pins?                                                |
-| Interrupt      | Does the specifier match the interrupt controller's cells and polarity/trigger contract?                               |
-| DMA            | Are channels, addressability, reserved memory, and coherency constraints appropriate for this driver?                  |
-| Media endpoint | Do both endpoints identify the intended connection and supported bus/lane configuration?                               |
+| Resource | Questions that discriminate causes |
+| -- | -- |
+| Clock | Does `clock-names` match the driver's lookup? Is the provider bound? What rate and enable/prepare counts are reported? |
+| Regulator | Does each named `<rail>-supply` match the binding? Is the provider available and the voltage suitable? |
+| Reset/GPIO | Does the driver use logical assertion or a raw level? Who owns the line, and what are its active level and timing? |
+| Pinctrl | Is the required state selected? Does another peripheral own those pins? |
+| Interrupt | Does the specifier match the interrupt controller's cells and polarity/trigger contract? |
+| DMA | Are channels, addressability, reserved memory, and coherency constraints appropriate for this driver? |
+| Media endpoint | Do both endpoints identify the intended connection and supported bus/lane configuration? |
 
 Missing resources can produce explicit errors, deferred probing, optional fallbacks, or later failures depending on
 the driver. Read that path instead of assuming every missing resource is silent.

@@ -8,12 +8,12 @@ that reach that mapping. A self-consistent hash tree does not establish that its
 dm-verity verifies covered blocks as they are read through a read-only mapping.
 Unread corrupt data may not prevent boot. Without recovery by configured error correction, Linux v6.12 behaves as follows:
 
-| Selected policy         | Result when corrupt data is detected                                           |
-| ----------------------- | ------------------------------------------------------------------------------ |
-| Default                 | Fail the affected I/O; do not return the corrupt data as successfully verified |
-| `ignore_corruption`     | Log and permit the read; weakens integrity enforcement                         |
-| `restart_on_corruption` | Restart; needs a recovery policy that avoids an endless restart loop           |
-| `panic_on_corruption`   | Panic; needs a usable recovery path                                            |
+| Selected policy | Result when corrupt data is detected |
+| -- | -- |
+| Default | Fail the affected I/O; do not return the corrupt data as successfully verified |
+| `ignore_corruption` | Log and permit the read; weakens integrity enforcement |
+| `restart_on_corruption` | Restart; needs a recovery policy that avoids an endless restart loop |
+| `panic_on_corruption` | Panic; needs a usable recovery path |
 
 I/O errors and integrity mismatches have distinct policy controls. Check the installed kernel's options and defaults.
 `ignore_zero_blocks` returns zeroes for blocks expected to be zero rather than accepting arbitrary on-media contents.

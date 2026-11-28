@@ -67,7 +67,7 @@ Acceptance: after the owner changes the time of day, the next delivery arrives a
 
 ## Revision history
 
-| Revision | Date       | Change                                                          |
-| -------- | ---------- | --------------------------------------------------------------- |
-| 2        | 2026-10-27 | Added pause and resume (SRD-5); the recipient limit is now ten. |
-| 1        | 2026-10-06 | First accepted revision.                                        |
+| Revision | Date | Change |
+| -- | -- | -- |
+| 2 | 2026-10-27 | Added pause and resume (SRD-5); the recipient limit is now ten. |
+| 1 | 2026-10-06 | First accepted revision. |

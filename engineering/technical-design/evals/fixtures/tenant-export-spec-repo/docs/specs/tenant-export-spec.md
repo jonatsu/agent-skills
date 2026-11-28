@@ -75,8 +75,8 @@ not-found response and no file.
 
 ## Revision history
 
-| Revision | Date       | Change                                            |
-| -------- | ---------- | ------------------------------------------------- |
-| 3        | 2026-11-02 | Added EXP-7; EXP-5 now fixes the failure message. |
-| 2        | 2026-10-14 | Added EXP-6, the cross-tenant prohibition.        |
-| 1        | 2026-09-30 | First accepted revision.                          |
+| Revision | Date | Change |
+| -- | -- | -- |
+| 3 | 2026-11-02 | Added EXP-7; EXP-5 now fixes the failure message. |
+| 2 | 2026-10-14 | Added EXP-6, the cross-tenant prohibition. |
+| 1 | 2026-09-30 | First accepted revision. |

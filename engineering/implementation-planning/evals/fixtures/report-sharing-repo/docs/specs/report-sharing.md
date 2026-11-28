@@ -4,10 +4,10 @@ Revision: 2 (accepted 2026-10-14)
 
 ## Revision History
 
-| Revision | Accepted   | Change                                                                                  |
-| -------- | ---------- | --------------------------------------------------------------------------------------- |
-| 1        | 2026-08-20 | Initial requirements: sharing with named users and by public link.                      |
-| 2        | 2026-10-14 | Public links prohibited after the data-handling review; requirement R3 replaced by R3a. |
+| Revision | Accepted | Change |
+| -- | -- | -- |
+| 1 | 2026-08-20 | Initial requirements: sharing with named users and by public link. |
+| 2 | 2026-10-14 | Public links prohibited after the data-handling review; requirement R3 replaced by R3a. |
 
 ## Requirements
 

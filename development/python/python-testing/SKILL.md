@@ -82,11 +82,11 @@ def database_url(tmp_path_factory):
     return f"sqlite:///{tmp_path_factory.mktemp('db') / 'test.db'}"
 ```
 
-| Scope                        | Created once per | Use for                                 |
-| ---------------------------- | ---------------- | --------------------------------------- |
-| `function` (default)         | Test             | Anything mutable                        |
-| `class`, `module`, `package` | That grouping    | Expensive setup shared by related tests |
-| `session`                    | Run              | Containers, servers, compiled artifacts |
+| Scope | Created once per | Use for |
+| -- | -- | -- |
+| `function` (default) | Test | Anything mutable |
+| `class`, `module`, `package` | That grouping | Expensive setup shared by related tests |
+| `session` | Run | Containers, servers, compiled artifacts |
 
 **A wider scope shares mutable state between tests.** That is how a suite becomes order-dependent and starts
 passing alone but failing in a full run. Widen scope only for setup that is genuinely expensive, and keep what
@@ -164,14 +164,14 @@ Prefer the narrowest fake that works, in this order:
 
 Symptoms and where to look:
 
-| Symptom                          | Likely cause                                                          |
-| -------------------------------- | --------------------------------------------------------------------- |
-| Async test reported as skipped   | No async plugin, or a missing mode setting                            |
-| Test not collected at all        | File or function name outside the discovery patterns                  |
-| Marker appears to do nothing     | Unregistered marker, no `--strict-markers`                            |
-| Coverage threshold never fails   | Settings under `[tool.pytest]` instead of `[tool.pytest.ini_options]` |
-| Passes alone, fails in the suite | Shared state from a wider-scoped fixture                              |
-| Passes locally, fails in CI      | Environment, time zone, locale, or ordering assumption                |
+| Symptom | Likely cause |
+| -- | -- |
+| Async test reported as skipped | No async plugin, or a missing mode setting |
+| Test not collected at all | File or function name outside the discovery patterns |
+| Marker appears to do nothing | Unregistered marker, no `--strict-markers` |
+| Coverage threshold never fails | Settings under `[tool.pytest]` instead of `[tool.pytest.ini_options]` |
+| Passes alone, fails in the suite | Shared state from a wider-scoped fixture |
+| Passes locally, fails in CI | Environment, time zone, locale, or ordering assumption |
 
 `pytest --collect-only` shows what pytest actually found, and `-rs` shows what it skipped. Both answer
 "did my test run" faster than reading the code again.

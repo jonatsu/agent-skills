@@ -18,13 +18,13 @@ applying a command or configuration symbol. Read the relevant reference when ent
 
 ## Routing
 
-| Task                                                                  | Reference                                                              |
-| --------------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| Environment defaults, backups, persistence, bootcount                 | [Environment](references/uboot-environment.md)                         |
-| Boot selection, scripts, image formats, FIT creation, network loading | [Boot scripts](references/uboot-boot-scripts.md)                       |
-| Board port, DT source, driver model, SPL memory, A/B integration      | [Porting](references/uboot-porting.md)                                 |
+| Task | Reference |
+| -- | -- |
+| Environment defaults, backups, persistence, bootcount | [Environment](references/uboot-environment.md) |
+| Boot selection, scripts, image formats, FIT creation, network loading | [Boot scripts](references/uboot-boot-scripts.md) |
+| Board port, DT source, driver model, SPL memory, A/B integration | [Porting](references/uboot-porting.md) |
 | Signature enforcement, shell access, SoC lifecycle, artifact identity | [Security and provenance](references/uboot-security-and-provenance.md) |
-| C coding style, checkpatch, sandbox tests, clangd, sending patches    | [Coding](references/uboot-coding.md)                                   |
+| C coding style, checkpatch, sandbox tests, clangd, sending patches | [Coding](references/uboot-coding.md) |
 
 Use **embedded-linux-bringup** for the kernel's device tree, runtime drivers, rootfs integrity, OTA integration, and
 host flashing checks. Use **buildroot-development** for `BR2_TARGET_UBOOT_*`, **yocto-openembedded-development** for
@@ -78,16 +78,16 @@ before use. Loading or executing a script can perform any action the script cont
 Use bounded captures of relevant variables and failures. A complete recovery export is a separate artifact and may
 contain secrets; protect it and avoid placing its full contents in logs.
 
-| Boundary       | Useful evidence and its limit                                                                                                        |
-| -------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| Identity       | `version`, source revision, generated version header, effective config; a banner alone cannot identify every payload                 |
-| Environment    | Relevant `printenv` values, backend config, Linux tool, version, and config; printenv shows RAM, not saved bytes                     |
-| Load           | Command status, actual address, captured size, expected format and hash, RAM layout; a short `md` or DT model string is insufficient |
-| SPL            | Last output plus source stage and map; SPL can fail before or after DRAM initialization                                              |
-| Boot selection | `bootcmd`, targets, prefixes, bootmeth order and selected file; no universal extlinux-first rule                                     |
-| Driver model   | `dm tree` bound and probed state, compatible match and dependencies; DM topology is not every DT node                                |
-| FIT            | `dumpimage -l` for structure, trusted control DT for keys and policy, enforcing verifier for acceptance and rejection                |
-| Handoff        | Kernel console and actual command line and DT; upstream image authentication does not cover every later fixup                        |
+| Boundary | Useful evidence and its limit |
+| -- | -- |
+| Identity | `version`, source revision, generated version header, effective config; a banner alone cannot identify every payload |
+| Environment | Relevant `printenv` values, backend config, Linux tool, version, and config; printenv shows RAM, not saved bytes |
+| Load | Command status, actual address, captured size, expected format and hash, RAM layout; a short `md` or DT model string is insufficient |
+| SPL | Last output plus source stage and map; SPL can fail before or after DRAM initialization |
+| Boot selection | `bootcmd`, targets, prefixes, bootmeth order and selected file; no universal extlinux-first rule |
+| Driver model | `dm tree` bound and probed state, compatible match and dependencies; DM topology is not every DT node |
+| FIT | `dumpimage -l` for structure, trusted control DT for keys and policy, enforcing verifier for acceptance and rejection |
+| Handoff | Kernel console and actual command line and DT; upstream image authentication does not cover every later fixup |
 
 ## Version and configuration checks
 

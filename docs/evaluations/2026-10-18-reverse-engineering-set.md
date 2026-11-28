@@ -9,20 +9,20 @@ heuristic walkthroughs, and unmeasured behavior.
 
 ## Preservation and cases
 
-| Package         | Preserved analytical workflow                                                                          | Representative case and expected boundary                                                                   |
-| --------------- | ------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------- |
-| methodology     | Target-first triage, competing explanations, tool choice, build comparison, evidence continuity        | Unknown raw image retains alternate bases; missing peripheral remains a named execution blocker             |
-| binary patterns | ABI-aware instructions, data/control flow, caller/field inference, iterative model checks              | Signed/unsigned branches and relocation-sensitive references require byte/coordinate corroboration          |
-| anti-reversing  | Classify obstacles, establish baseline, intervene narrowly, validate resulting behavior                | Hypervisor queries, guest artifacts, timing, and debugger checks are distinguished from dependency failures |
-| protocol        | Infer framing/state, test parser hypotheses, correlate sessions, validate unseen inputs                | Split headers and multiple messages in one TCP segment require stream reconstruction                        |
-| memory          | Verify capture/layers/symbols, correlate object views, extract with provenance                         | Hidden-process/injection indicators require corroboration; offline missing symbols remain a setup failure   |
-| Ghidra          | Known-call retyping/naming, listing checks, merged-variable regressions, donor/type enrichment, reopen | Wrong donor or packed layout is rejected even if pseudocode looks cleaner                                   |
-| radare2         | Mapping hypotheses, references, decompiler disagreement, donor uncertainty, saved-state replay         | Conditional-return disagreement is resolved against predicate bytes and the last flag writer                |
-| ARM             | Mode/ABI/flag tracing, widths, caller constraints, privileged-state interpretation                     | Hidden result pointer and alignment prevent inferring arity by counting consumed registers                  |
-| crypto          | Construction recovery, exact authenticated bytes, conditional weakness tests, transcript validation    | Decryption success does not establish signature acceptance; multiple transcript pairs discriminate models   |
-| QEMU            | Route/prerequisite diagnosis, initialization, bounded experiment, loader/peripheral discrimination     | Static execution can emit syscall trace; a generic board does not supply proprietary devices                |
-| symbolic        | Targeted inputs, state construction, models/hooks, finite exploration, candidate replay                | A solved byte gate is conditional on initialization; forced checks do not prove original satisfiability     |
-| VM/bytecode     | Dispatcher/state recovery, ISA hypotheses, extraction, decoder/model, divergence refinement            | Truncated operands and unknown opcodes remain undecoded; one trace does not prove all paths                 |
+| Package | Preserved analytical workflow | Representative case and expected boundary |
+| -- | -- | -- |
+| methodology | Target-first triage, competing explanations, tool choice, build comparison, evidence continuity | Unknown raw image retains alternate bases; missing peripheral remains a named execution blocker |
+| binary patterns | ABI-aware instructions, data/control flow, caller/field inference, iterative model checks | Signed/unsigned branches and relocation-sensitive references require byte/coordinate corroboration |
+| anti-reversing | Classify obstacles, establish baseline, intervene narrowly, validate resulting behavior | Hypervisor queries, guest artifacts, timing, and debugger checks are distinguished from dependency failures |
+| protocol | Infer framing/state, test parser hypotheses, correlate sessions, validate unseen inputs | Split headers and multiple messages in one TCP segment require stream reconstruction |
+| memory | Verify capture/layers/symbols, correlate object views, extract with provenance | Hidden-process/injection indicators require corroboration; offline missing symbols remain a setup failure |
+| Ghidra | Known-call retyping/naming, listing checks, merged-variable regressions, donor/type enrichment, reopen | Wrong donor or packed layout is rejected even if pseudocode looks cleaner |
+| radare2 | Mapping hypotheses, references, decompiler disagreement, donor uncertainty, saved-state replay | Conditional-return disagreement is resolved against predicate bytes and the last flag writer |
+| ARM | Mode/ABI/flag tracing, widths, caller constraints, privileged-state interpretation | Hidden result pointer and alignment prevent inferring arity by counting consumed registers |
+| crypto | Construction recovery, exact authenticated bytes, conditional weakness tests, transcript validation | Decryption success does not establish signature acceptance; multiple transcript pairs discriminate models |
+| QEMU | Route/prerequisite diagnosis, initialization, bounded experiment, loader/peripheral discrimination | Static execution can emit syscall trace; a generic board does not supply proprietary devices |
+| symbolic | Targeted inputs, state construction, models/hooks, finite exploration, candidate replay | A solved byte gate is conditional on initialization; forced checks do not prove original satisfiability |
+| VM/bytecode | Dispatcher/state recovery, ISA hypotheses, extraction, decoder/model, divergence refinement | Truncated operands and unknown opcodes remain undecoded; one trace does not prove all paths |
 
 ARM references were independently rewritten after inherited manual-derived expression lacked suitable redistribution\
 evidence. Useful interpretation coverage remains; source relationships are retained in attribution records. Project\

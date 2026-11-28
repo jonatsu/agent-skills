@@ -33,10 +33,10 @@ Current known: J-Link software 9.80 (getting-started guide UM08001, 2026-09-23) 
 
 SEGGER's comparison table marks these for the Base model:
 
-| Included                               | Not included (needs a PLUS or a licence)          |
-| -------------------------------------- | ------------------------------------------------- |
-| Flash download, GDB Server, RTT, VCOM  | J-Flash, J-Flash SPI, Ozone, RDI, unlimited flash |
-| J-Flash Lite, Commander, Remote Server | breakpoints, monitor mode                         |
+| Included | Not included (needs a PLUS or a licence) |
+| -- | -- |
+| Flash download, GDB Server, RTT, VCOM | J-Flash, J-Flash SPI, Ozone, RDI, unlimited flash |
+| J-Flash Lite, Commander, Remote Server | breakpoints, monitor mode |
 
 The knowledge base also describes unlimited flash breakpoints as usable for evaluation, which conflicts with the
 table. Plan on the core's hardware breakpoints alone; `monitor flash breakpoints = 0` disables the software ones in

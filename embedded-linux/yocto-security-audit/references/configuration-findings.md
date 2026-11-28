@@ -14,12 +14,12 @@ awk -F: '$3==0 {print $1}' rootfs/etc/passwd           # every uid-0 account, no
 awk -F: '$7 !~ /(nologin|false)$/ {print $1, $7}' rootfs/etc/passwd   # accounts with a real shell
 ```
 
-| Finding                               | Why it matters                                                             |
-| ------------------------------------- | -------------------------------------------------------------------------- |
-| `root::`                              | empty root password; `empty-root-password` was set, or zapping did not run |
-| a second uid-0 account                | a root equivalent that audits and monitoring usually miss                  |
-| a shared password hash across devices | one compromised device compromises the fleet                               |
-| a hash present at all                 | it is offline-crackable; the question is whether it should be there        |
+| Finding | Why it matters |
+| -- | -- |
+| `root::` | empty root password; `empty-root-password` was set, or zapping did not run |
+| a second uid-0 account | a root equivalent that audits and monitoring usually miss |
+| a shared password hash across devices | one compromised device compromises the fleet |
+| a hash present at all | it is offline-crackable; the question is whether it should be there |
 
 **The fleet-wide point is the one people miss.** `extrausers` sets the same credentials on every device built
 from that image, so a recovered hash is a fleet key, not a device key. You cannot see this from one artefact;

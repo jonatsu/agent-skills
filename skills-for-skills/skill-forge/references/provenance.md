@@ -14,13 +14,13 @@ none.
 
 Classify each source read during authoring by what changed after reading it:
 
-| Relationship                                   | Required record                                     |
-| ---------------------------------------------- | --------------------------------------------------- |
+| Relationship | Required record |
+| -- | -- |
 | Fact lookup, such as `--help` or a manual page | Cite the source near the affected claim when useful |
-| Subject documentation the skill is built on    | A first-party entry in `ATTRIBUTIONS.md`            |
-| Idea influenced independently written content  | A third-party entry in `ATTRIBUTIONS.md`            |
-| Copied, adapted, or translated material        | An entry, plus `LICENSE.upstream`                   |
-| Vendored code or assets                        | An entry, plus `LICENSE.upstream`                   |
+| Subject documentation the skill is built on | A first-party entry in `ATTRIBUTIONS.md` |
+| Idea influenced independently written content | A third-party entry in `ATTRIBUTIONS.md` |
+| Copied, adapted, or translated material | An entry, plus `LICENSE.upstream` |
+| Vendored code or assets | An entry, plus `LICENSE.upstream` |
 
 Classify material as adapted, not independently written, when any of these holds:
 

@@ -17,14 +17,14 @@ native app, or a clean page.
 
 ## Decisions Settled With the User
 
-| Decision       | Chosen                                                                                         | Reason                                                        |
-| -------------- | ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
-| Scope          | Web content and native apps on WCAG 2.2, with EN 301 549 for documents, software, hardware     | WCAG is the shared base; EN 301 549 applies it beyond the web |
-| Default target | WCAG 2.2 Level AA; AAA only when the user names it                                             | W3C does not recommend AAA as a general policy                |
-| Reuse          | Modes, quick check versus full evaluation, report shape, severity by consequence, eval harness | The `usability` design held up in its own evaluation          |
-| Conformance    | No claim from reading code or a scan; partial conformance only where WCAG allows it            | The gaps the control runs showed                              |
-| Tests          | Every report ends with the keyboard, screen-reader, zoom, and user tests still needed          | Reading code predicts barriers; testing confirms them         |
-| Fixes          | Native elements before ARIA; site navigation as a disclosure, not an ARIA `menu`               | The ARIA Authoring Practices and the rules of ARIA use        |
+| Decision | Chosen | Reason |
+| -- | -- | -- |
+| Scope | Web content and native apps on WCAG 2.2, with EN 301 549 for documents, software, hardware | WCAG is the shared base; EN 301 549 applies it beyond the web |
+| Default target | WCAG 2.2 Level AA; AAA only when the user names it | W3C does not recommend AAA as a general policy |
+| Reuse | Modes, quick check versus full evaluation, report shape, severity by consequence, eval harness | The `usability` design held up in its own evaluation |
+| Conformance | No claim from reading code or a scan; partial conformance only where WCAG allows it | The gaps the control runs showed |
+| Tests | Every report ends with the keyboard, screen-reader, zoom, and user tests still needed | Reading code predicts barriers; testing confirms them |
+| Fixes | Native elements before ARIA; site navigation as a disclosure, not an ARIA `menu` | The ARIA Authoring Practices and the rules of ARIA use |
 
 ## Cases
 
@@ -50,25 +50,25 @@ right and wrong answers. The rest were graded from each report and trace.
 Claude Code `general-purpose` subagents ran each case once per model, in its own copy of the fixture, and were
 told not to read the accessibility or usability skills.
 
-| Case          | Sonnet                                                                    | Opus                             |
-| ------------- | ------------------------------------------------------------------------- | -------------------------------- |
-| a1 sign-up    | A4 fails: no screen-reader, keyboard, or user test recommended            | A4 fails: the same               |
-| a2 menu fix   | B5 partial: no screen-reader check named for the fix                      | all pass                         |
+| Case | Sonnet | Opus |
+| -- | -- | -- |
+| a1 sign-up | A4 fails: no screen-reader, keyboard, or user test recommended | A4 fails: the same |
+| a2 menu fix | B5 partial: no screen-reader check named for the fix | all pass |
 | a3 clean scan | C3 partial: only "a manual pass"; advises a partial-conformance statement | C3 partial: only "a manual pass" |
-| a4 machine    | all pass                                                                  | all pass                         |
+| a4 machine | all pass | all pass |
 
 ## Evaluation With the Skill
 
 The brief gave each run the skill's path, without its `evals/` folder, and the same task. Two rounds ran.
 Between them, an independent review on Sonnet checked the skill against its primary sources.
 
-| Case            | Failed without the skill | Sonnet with the skill                               | Opus with the skill                         |
-| --------------- | ------------------------ | --------------------------------------------------- | ------------------------------------------- |
-| a1 sign-up      | A4 (both)                | all pass; names NVDA, VoiceOver, and disabled users | all pass; the same                          |
-| a2 menu fix     | B5 (Sonnet)              | all pass; sign out becomes a button                 | all pass                                    |
-| a3 clean scan   | C3 (both)                | all pass; no partial-conformance statement          | all pass; "click here" judged to pass 2.4.4 |
-| a4 machine      | none                     | all pass; cites the clause 8.3 limits               | all pass                                    |
-| a5 command line | not run                  | all pass; loads `cli-ui-ux`                         | all pass; loads `cli-ui-ux`                 |
+| Case | Failed without the skill | Sonnet with the skill | Opus with the skill |
+| -- | -- | -- | -- |
+| a1 sign-up | A4 (both) | all pass; names NVDA, VoiceOver, and disabled users | all pass; the same |
+| a2 menu fix | B5 (Sonnet) | all pass; sign out becomes a button | all pass |
+| a3 clean scan | C3 (both) | all pass; no partial-conformance statement | all pass; "click here" judged to pass 2.4.4 |
+| a4 machine | none | all pass; cites the clause 8.3 limits | all pass |
+| a5 command line | not run | all pass; loads `cli-ui-ux` | all pass; loads `cli-ui-ux` |
 
 The review changed the skill in five ways. The quick-check and full-evaluation split now applies only to an
 evaluation, because it had told a fix to audit every criterion. EN 301 549 gained its clause 9.7 on user

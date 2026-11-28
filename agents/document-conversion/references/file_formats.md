@@ -18,26 +18,26 @@ uv pip install "markitdown"
 
 ## Built-in Converter Matrix
 
-| Input             | Typical extensions/source                     | Extra                                  | Main behavior                                                  | Important limitations/network                                                                     |
-| ----------------- | --------------------------------------------- | -------------------------------------- | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| Plain text        | `.txt`, `.md`, recognized text, JSON/XML text | Core                                   | Decodes text while preserving content                          | JSON/XML are not guaranteed to be normalized or pretty-printed                                    |
-| CSV               | `.csv`, `text/csv`                            | Core                                   | Dedicated CSV-to-Markdown table conversion                     | Very wide/large tables can create large Markdown                                                  |
-| HTML              | `.html`, `.htm`                               | Core                                   | Headings, links, lists, tables, and readable text              | CSS layout, client-side rendering, and visual fidelity are not preserved                          |
-| RSS/Atom-like XML | feed content/URLs                             | Core                                   | Feed-focused Markdown                                          | Remote retrieval uses network if a URI is supplied                                                |
-| Wikipedia page    | Wikipedia URL                                 | Core                                   | Page-oriented Markdown                                         | Network; URL-specific converter                                                                   |
-| Bing result page  | Bing search-result URL                        | Core                                   | Search-result-oriented Markdown                                | Network; HTML and service behavior can change                                                     |
-| YouTube           | `https://www.youtube.com/watch?...`           | `youtube-transcription` for transcript | Metadata, description, and available transcript                | Fetches YouTube page/transcript; captions may be absent or restricted                             |
-| ZIP               | `.zip`                                        | Core                                   | Iterates members and invokes nested converters                 | Treat untrusted archives as hostile; output can expand substantially                              |
-| EPUB              | `.epub`                                       | Core                                   | Book metadata and structured text                              | Complex styling, fixed layout, DRM, and interactive content are not preserved                     |
-| Jupyter Notebook  | `.ipynb`                                      | Core                                   | Notebook cells and content to Markdown                         | Runtime state is not reproduced; cells remain inert text during conversion                        |
-| PDF               | `.pdf`                                        | `pdf`                                  | Extracts existing text and tables                              | No built-in local OCR for scanned pages; multi-column order and complex tables require validation |
-| Word              | `.docx`                                       | `docx`                                 | Headings, lists, links, tables, images/alt text, and OMML math | Track changes, floating layout, and visual pagination are not faithfully reproduced               |
-| PowerPoint        | `.pptx`                                       | `pptx`                                 | Slide text, tables, notes, and shape ordering                  | Animations and layout fidelity are lost; image description requires an LLM client                 |
-| Excel             | `.xlsx`                                       | `xlsx`                                 | Worksheets rendered as Markdown tables                         | Formulas, charts, merged cells, and formatting require source-level validation                    |
-| Legacy Excel      | `.xls`                                        | `xls`                                  | Worksheets rendered as Markdown tables                         | Legacy parser limitations; no visual workbook fidelity                                            |
-| Outlook message   | `.msg`                                        | `outlook`                              | Message headers and body                                       | Attachments and rich formatting may need separate handling                                        |
-| Image             | `.jpg`, `.jpeg`, `.png`                       | Core                                   | Selected ExifTool metadata; optional LLM description           | Built-in converter does not locally OCR text; image may be sent to an external LLM                |
-| Audio/video-audio | `.wav`, `.mp3`, `.m4a`, `.mp4`                | `audio-transcription`                  | Metadata plus speech transcript                                | Transcription uses Google Web Speech through `SpeechRecognition`; content leaves the machine      |
+| Input | Typical extensions/source | Extra | Main behavior | Important limitations/network |
+| -- | -- | -- | -- | -- |
+| Plain text | `.txt`, `.md`, recognized text, JSON/XML text | Core | Decodes text while preserving content | JSON/XML are not guaranteed to be normalized or pretty-printed |
+| CSV | `.csv`, `text/csv` | Core | Dedicated CSV-to-Markdown table conversion | Very wide/large tables can create large Markdown |
+| HTML | `.html`, `.htm` | Core | Headings, links, lists, tables, and readable text | CSS layout, client-side rendering, and visual fidelity are not preserved |
+| RSS/Atom-like XML | feed content/URLs | Core | Feed-focused Markdown | Remote retrieval uses network if a URI is supplied |
+| Wikipedia page | Wikipedia URL | Core | Page-oriented Markdown | Network; URL-specific converter |
+| Bing result page | Bing search-result URL | Core | Search-result-oriented Markdown | Network; HTML and service behavior can change |
+| YouTube | `https://www.youtube.com/watch?...` | `youtube-transcription` for transcript | Metadata, description, and available transcript | Fetches YouTube page/transcript; captions may be absent or restricted |
+| ZIP | `.zip` | Core | Iterates members and invokes nested converters | Treat untrusted archives as hostile; output can expand substantially |
+| EPUB | `.epub` | Core | Book metadata and structured text | Complex styling, fixed layout, DRM, and interactive content are not preserved |
+| Jupyter Notebook | `.ipynb` | Core | Notebook cells and content to Markdown | Runtime state is not reproduced; cells remain inert text during conversion |
+| PDF | `.pdf` | `pdf` | Extracts existing text and tables | No built-in local OCR for scanned pages; multi-column order and complex tables require validation |
+| Word | `.docx` | `docx` | Headings, lists, links, tables, images/alt text, and OMML math | Track changes, floating layout, and visual pagination are not faithfully reproduced |
+| PowerPoint | `.pptx` | `pptx` | Slide text, tables, notes, and shape ordering | Animations and layout fidelity are lost; image description requires an LLM client |
+| Excel | `.xlsx` | `xlsx` | Worksheets rendered as Markdown tables | Formulas, charts, merged cells, and formatting require source-level validation |
+| Legacy Excel | `.xls` | `xls` | Worksheets rendered as Markdown tables | Legacy parser limitations; no visual workbook fidelity |
+| Outlook message | `.msg` | `outlook` | Message headers and body | Attachments and rich formatting may need separate handling |
+| Image | `.jpg`, `.jpeg`, `.png` | Core | Selected ExifTool metadata; optional LLM description | Built-in converter does not locally OCR text; image may be sent to an external LLM |
+| Audio/video-audio | `.wav`, `.mp3`, `.m4a`, `.mp4` | `audio-transcription` | Metadata plus speech transcript | Transcription uses Google Web Speech through `SpeechRecognition`; content leaves the machine |
 
 ### Formats commonly overstated
 

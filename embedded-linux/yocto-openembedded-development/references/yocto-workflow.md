@@ -162,24 +162,24 @@ IMAGE_INSTALL = "busybox mtd-utils"
 
 ## Package Groups
 
-| Package group                      | Contents                     |
-| ---------------------------------- | ---------------------------- |
-| `packagegroup-core-boot`           | minimal boot set             |
-| `packagegroup-core-buildessential` | on-target build tools        |
-| `packagegroup-core-tools-debug`    | `gdb`, `strace`, debug tools |
-| `packagegroup-core-tools-profile`  | `perf`, profiling tools      |
-| `packagegroup-core-nfs-client`     | NFS client                   |
+| Package group | Contents |
+| -- | -- |
+| `packagegroup-core-boot` | minimal boot set |
+| `packagegroup-core-buildessential` | on-target build tools |
+| `packagegroup-core-tools-debug` | `gdb`, `strace`, debug tools |
+| `packagegroup-core-tools-profile` | `perf`, profiling tools |
+| `packagegroup-core-nfs-client` | NFS client |
 
 ## BitBake Assignment Operators and Overrides
 
-| Operator    | Meaning                                                                     |
-| ----------- | --------------------------------------------------------------------------- |
-| `=`         | lazy assignment (RHS expanded when used)                                    |
-| `:=`        | immediate assignment (RHS expanded at parse time)                           |
-| `?=`        | weak default: sets only if undefined; among several, the **first** wins     |
-| `??=`       | weakest default: lower priority than `?=`; among several, the **last** wins |
-| `+=` / `=+` | append / prepend with a space                                               |
-| `.=` / `=.` | append / prepend without a space                                            |
+| Operator | Meaning |
+| -- | -- |
+| `=` | lazy assignment (RHS expanded when used) |
+| `:=` | immediate assignment (RHS expanded at parse time) |
+| `?=` | weak default: sets only if undefined; among several, the **first** wins |
+| `??=` | weakest default: lower priority than `?=`; among several, the **last** wins |
+| `+=` / `=+` | append / prepend with a space |
+| `.=` / `=.` | append / prepend without a space |
 
 `:append`, `:prepend`, and `:remove` (the `_append`/`_prepend`/`_remove` forms before Honister) are applied at
 variable-expansion time, after parsing. You control all spacing yourself. Application order is `:append`, then
@@ -201,16 +201,16 @@ OE's own examples use it; do not rewrite working `+=` lines without a reassignme
 
 ## BitBake Task Lifecycle
 
-| Task           | Purpose                                  |
-| -------------- | ---------------------------------------- |
-| `do_fetch`     | download `SRC_URI`                       |
-| `do_unpack`    | extract archives                         |
-| `do_patch`     | apply `.patch` files from `SRC_URI`      |
-| `do_configure` | autoconf / cmake / meson configure       |
-| `do_compile`   | build                                    |
-| `do_install`   | install into `${D}`                      |
-| `do_package`   | split `${D}` into packages               |
-| `do_rootfs`    | assemble the rootfs (image recipes only) |
+| Task | Purpose |
+| -- | -- |
+| `do_fetch` | download `SRC_URI` |
+| `do_unpack` | extract archives |
+| `do_patch` | apply `.patch` files from `SRC_URI` |
+| `do_configure` | autoconf / cmake / meson configure |
+| `do_compile` | build |
+| `do_install` | install into `${D}` |
+| `do_package` | split `${D}` into packages |
+| `do_rootfs` | assemble the rootfs (image recipes only) |
 
 ```bash
 bitbake -c compile -v <recipe>     # run one task, verbose
@@ -240,11 +240,11 @@ rather than deferring it to the board.
 
 Three different mechanisms, worth separating before editing a recipe:
 
-| Need                                      | Mechanism                   | Declared by                                           |
-| ----------------------------------------- | --------------------------- | ----------------------------------------------------- |
-| A library/header to *build* against       | `DEPENDS`                   | you, explicitly                                       |
+| Need | Mechanism | Declared by |
+| -- | -- | -- |
+| A library/header to *build* against | `DEPENDS` | you, explicitly |
 | A shared library the binary links against | generated from ELF `NEEDED` | the build, automatically; usually needs no `RDEPENDS` |
-| Anything with no link-time trace          | `RDEPENDS:${PN}`            | you, explicitly; nothing can infer it                 |
+| Anything with no link-time trace | `RDEPENDS:${PN}` | you, explicitly; nothing can infer it |
 
 The third row is where an explicit `RDEPENDS` genuinely earns its place: an interpreter for a shipped script
 (`#!/usr/bin/env python3`), a `dlopen`'d plugin, a command the program shells out to, or a data/config package. None of
@@ -404,11 +404,11 @@ speed. (Sharing sstate across machines and pruning it: `yocto-best-practices.md`
 
 ### Three things that are easy to conflate
 
-| Thing              | What it is                                                    | Where it lives           |
-| ------------------ | ------------------------------------------------------------- | ------------------------ |
-| **Stamp**          | a marker that this task already ran *in this build directory* | `tmp/stamps/`            |
-| **Task hash**      | a checksum over the task's inputs; the sstate lookup key      | in the signature/stamp   |
-| **sstate archive** | the reusable output tarball itself                            | `${SSTATE_DIR}`, mirrors |
+| Thing | What it is | Where it lives |
+| -- | -- | -- |
+| **Stamp** | a marker that this task already ran *in this build directory* | `tmp/stamps/` |
+| **Task hash** | a checksum over the task's inputs; the sstate lookup key | in the signature/stamp |
+| **sstate archive** | the reusable output tarball itself | `${SSTATE_DIR}`, mirrors |
 
 A task hash is an **integrity/lookup key, not a publisher signature.** It answers "were the inputs the same?", never
 "who produced this and do I trust them?"

@@ -52,13 +52,13 @@ licensed.
 
 ## Layout
 
-| Path                        | Holds                                                                          |
-| --------------------------- | ------------------------------------------------------------------------------ |
-| `<domain>/<skill>/`         | Skills grouped by subject, such as `engineering`, `review` or `embedded-linux` |
-| `<domain>/<group>/<skill>/` | A closely related set within a domain, such as `development/python`            |
-| `checks/`                   | The checks behind `just check` and their tests                                 |
-| `tests/`                    | Tests for scripts bundled inside skills                                        |
-| `docs/`                     | Evaluation records, findings, and plans                                        |
+| Path | Holds |
+| -- | -- |
+| `<domain>/<skill>/` | Skills grouped by subject, such as `engineering`, `review` or `embedded-linux` |
+| `<domain>/<group>/<skill>/` | A closely related set within a domain, such as `development/python` |
+| `checks/` | The checks behind `just check` and their tests |
+| `tests/` | Tests for scripts bundled inside skills |
+| `docs/` | Evaluation records, findings, and plans |
 
 ## Licensing
 

@@ -74,14 +74,14 @@ Read that list downward and it answers both questions at once: which file owns a
 which. Anything a machine or distro conf assigns is beyond `local.conf`'s reach with `=` or `+=`, so a setting you want
 to survive belongs at or below the level that owns it, or must use `:append`, applied after every file is parsed.
 
-| Level in the parse order     | Owns                             | Observable examples                                                                                     |
-| ---------------------------- | -------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| 1 `site.conf`                | this build host                  | proxy settings, `SSTATE_MIRRORS`, shared `DL_DIR`/`SSTATE_DIR` paths                                    |
-| 2 `auto.conf`                | whatever your tooling generates  | CI-injected values; hand-editing it loses the next time the generator runs                              |
-| 3 `local.conf`               | this build directory, disposably | `BB_NUMBER_THREADS`, `PARALLEL_MAKE`, `EXTRA_IMAGE_FEATURES` debug tweaks                               |
-| 5 `conf/machine/<name>.conf` | one board                        | `KERNEL_IMAGETYPE`, `PREFERRED_PROVIDER_virtual/bootloader`, `SERIAL_CONSOLES`, `IMAGE_FSTYPES`         |
-| 6 `conf/distro/<name>.conf`  | policy across every board        | `DISTRO_FEATURES`, `INIT_MANAGER`, `PACKAGE_CLASSES`, `PREFERRED_VERSION_*`, `TCLIBCAPPEND`, SDK naming |
-| — an image recipe (`.bb`)    | what lands in one image          | `IMAGE_INSTALL`, `IMAGE_FEATURES`                                                                       |
+| Level in the parse order | Owns | Observable examples |
+| -- | -- | -- |
+| 1 `site.conf` | this build host | proxy settings, `SSTATE_MIRRORS`, shared `DL_DIR`/`SSTATE_DIR` paths |
+| 2 `auto.conf` | whatever your tooling generates | CI-injected values; hand-editing it loses the next time the generator runs |
+| 3 `local.conf` | this build directory, disposably | `BB_NUMBER_THREADS`, `PARALLEL_MAKE`, `EXTRA_IMAGE_FEATURES` debug tweaks |
+| 5 `conf/machine/<name>.conf` | one board | `KERNEL_IMAGETYPE`, `PREFERRED_PROVIDER_virtual/bootloader`, `SERIAL_CONSOLES`, `IMAGE_FSTYPES` |
+| 6 `conf/distro/<name>.conf` | policy across every board | `DISTRO_FEATURES`, `INIT_MANAGER`, `PACKAGE_CLASSES`, `PREFERRED_VERSION_*`, `TCLIBCAPPEND`, SDK naming |
+| — an image recipe (`.bb`) | what lands in one image | `IMAGE_INSTALL`, `IMAGE_FEATURES` |
 
 **Resolve the distro row against the build in front of you, not against Poky.** The file included is
 `conf/distro/${DISTRO}.conf` from whichever layer provides it, so on a product build it is your own distro layer, and
@@ -280,13 +280,13 @@ dd if=my-image.wic of=/dev/sdX bs=4M conv=fsync status=progress   # fallback
 
 ## Common Traps
 
-| Trap                                                                   | Fix                                                                                                                   |
-| ---------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| `DEPENDS` used for a runtime dep                                       | use `RDEPENDS:${PN}`, but a linked shared library needs neither; it is detected from ELF `NEEDED`                     |
-| missing `LIC_FILES_CHKSUM`                                             | add it (or `LICENSE = "CLOSED"`); see compliance ref                                                                  |
-| `def` block in a `.conf` fails to parse                                | move it to a `.inc`; only BBHandler (`.bb`/`.bbclass`/`.inc`) accepts `def`, ConfHandler owns `.conf`                 |
-| `#CONFIG_X is not set` in a kernel `.cfg` is ignored                   | needs the space: `# CONFIG_X is not set`; without it Kconfig reads a comment and the option keeps its defconfig value |
-| distro identity set before `require conf/distro/poky.conf` is lost     | poky assigns `DISTRO`/`DISTRO_NAME`/`DISTRO_VERSION` with hard `=`; set yours after the require                       |
-| `kernel-module-*` in `IMAGE_INSTALL` breaks when the symbol turns `=y` | built-in emits no module, so the package stops existing; drop it in the same change                                   |
-| dlopen'd plugin absent at runtime though its provider is installed     | plugins create no shared-library dependency, so nothing pulls them in; name the package explicitly                    |
-| `UNPACKDIR` undefined on Scarthgap and older                           | use `${WORKDIR}` for `file://` sources                                                                                |
+| Trap | Fix |
+| -- | -- |
+| `DEPENDS` used for a runtime dep | use `RDEPENDS:${PN}`, but a linked shared library needs neither; it is detected from ELF `NEEDED` |
+| missing `LIC_FILES_CHKSUM` | add it (or `LICENSE = "CLOSED"`); see compliance ref |
+| `def` block in a `.conf` fails to parse | move it to a `.inc`; only BBHandler (`.bb`/`.bbclass`/`.inc`) accepts `def`, ConfHandler owns `.conf` |
+| `#CONFIG_X is not set` in a kernel `.cfg` is ignored | needs the space: `# CONFIG_X is not set`; without it Kconfig reads a comment and the option keeps its defconfig value |
+| distro identity set before `require conf/distro/poky.conf` is lost | poky assigns `DISTRO`/`DISTRO_NAME`/`DISTRO_VERSION` with hard `=`; set yours after the require |
+| `kernel-module-*` in `IMAGE_INSTALL` breaks when the symbol turns `=y` | built-in emits no module, so the package stops existing; drop it in the same change |
+| dlopen'd plugin absent at runtime though its provider is installed | plugins create no shared-library dependency, so nothing pulls them in; name the package explicitly |
+| `UNPACKDIR` undefined on Scarthgap and older | use `${WORKDIR}` for `file://` sources |

@@ -76,12 +76,12 @@ the local source tree. `gdbserver` has no security of its own, so keep it off un
 Code in flash takes only hardware breakpoints, and an MCU has few: the Arm TRMs give ranges, and the chip vendor
 chooses the count.
 
-| Core          | Hardware breakpoints | Watchpoints |
-| ------------- | -------------------- | ----------- |
-| Cortex-M0/M0+ | 1 to 4               | 1 or 2      |
-| Cortex-M3/M4  | 2 or 6               | 1 or 4      |
-| Cortex-M7     | 4 or 8               | 2 or 4      |
-| Cortex-M33    | 4 or 8               | 2 or 4      |
+| Core | Hardware breakpoints | Watchpoints |
+| -- | -- | -- |
+| Cortex-M0/M0+ | 1 to 4 | 1 or 2 |
+| Cortex-M3/M4 | 2 or 6 | 1 or 4 |
+| Cortex-M7 | 4 or 8 | 2 or 4 |
+| Cortex-M33 | 4 or 8 | 2 or 4 |
 
 - Use `hbreak` for code in flash, or rely on `set breakpoint auto-hw on` (the default), which picks hardware
   breakpoints when the server reports a memory map.

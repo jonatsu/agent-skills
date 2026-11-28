@@ -74,9 +74,9 @@ Acceptance: after a delete and a restore, the log shows two entries naming the s
 
 ## Revision history
 
-| Revision | Date       | Change                                             |
-| -------- | ---------- | -------------------------------------------------- |
-| 4        | 2026-10-09 | Added holds (RR-5) and the activity record (RR-7). |
-| 3        | 2026-09-22 | Added earlier versions (RR-6).                     |
-| 2        | 2026-09-08 | Added early permanent deletion (RR-4).             |
-| 1        | 2026-08-25 | First accepted revision.                           |
+| Revision | Date | Change |
+| -- | -- | -- |
+| 4 | 2026-10-09 | Added holds (RR-5) and the activity record (RR-7). |
+| 3 | 2026-09-22 | Added earlier versions (RR-6). |
+| 2 | 2026-09-08 | Added early permanent deletion (RR-4). |
+| 1 | 2026-08-25 | First accepted revision. |

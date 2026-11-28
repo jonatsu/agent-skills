@@ -27,14 +27,14 @@ Browse URL:
 https://github.com/jdx/mise/tree/main/schema
 ```
 
-| File                      | Applies to                                           | Purpose                                                                                                                                                                                     |
-| ------------------------- | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `mise.json`               | `mise.toml`, `mise.local.toml`, `mise.<env>.toml`    | Main project config: `[tools]`, `[env]`, `[tasks]`, `[settings]`, hooks, aliases. This is the schema consulted most often.                                                                  |
-| `miserc.json`             | `.miserc.toml`                                       | Early-init settings loaded before normal config layers: `env`, `auto_env`, `ceiling_paths`, ignored paths. Limited context; see `references/templating-and-early-init.md`.                  |
-| `mise-settings.json`      | global `settings.toml` / `[settings]` block          | Mise runtime settings: install behavior, trust, shims, lockfile mode, telemetry, and other operational toggles.                                                                             |
-| `mise-task.json`          | `[tasks.<name>]` blocks and `mise-tasks/` file tasks | Task definition fields: `run`, `depends`, `sources`, `outputs`, `description`, `alias`, `dir`, `env`, `tools`, `hide`, `raw`, `file`. Docs: <https://mise.en.dev/tasks/#task-configuration> |
-| `mise.plugin.json`        | `mise.plugin.toml` in plugin repos                   | Config file shipped inside a mise plugin repository. Rarely needed for end-user setups.                                                                                                     |
-| `mise-registry-tool.json` | per-tool files in the mise registry                  | Schema for tool definitions in the official mise registry. Only relevant when authoring or reviewing a registry tool entry, not for normal project config.                                  |
+| File | Applies to | Purpose |
+| -- | -- | -- |
+| `mise.json` | `mise.toml`, `mise.local.toml`, `mise.<env>.toml` | Main project config: `[tools]`, `[env]`, `[tasks]`, `[settings]`, hooks, aliases. This is the schema consulted most often. |
+| `miserc.json` | `.miserc.toml` | Early-init settings loaded before normal config layers: `env`, `auto_env`, `ceiling_paths`, ignored paths. Limited context; see `references/templating-and-early-init.md`. |
+| `mise-settings.json` | global `settings.toml` / `[settings]` block | Mise runtime settings: install behavior, trust, shims, lockfile mode, telemetry, and other operational toggles. |
+| `mise-task.json` | `[tasks.<name>]` blocks and `mise-tasks/` file tasks | Task definition fields: `run`, `depends`, `sources`, `outputs`, `description`, `alias`, `dir`, `env`, `tools`, `hide`, `raw`, `file`. Docs: <https://mise.en.dev/tasks/#task-configuration> |
+| `mise.plugin.json` | `mise.plugin.toml` in plugin repos | Config file shipped inside a mise plugin repository. Rarely needed for end-user setups. |
+| `mise-registry-tool.json` | per-tool files in the mise registry | Schema for tool definitions in the official mise registry. Only relevant when authoring or reviewing a registry tool entry, not for normal project config. |
 
 ## How to fetch a schema
 

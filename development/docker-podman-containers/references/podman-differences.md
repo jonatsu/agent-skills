@@ -43,11 +43,11 @@ command or default carries over.
 Three paths, all pointing at the Podman socket
 (`unix:///run/user/$UID/podman/podman.sock` rootless, `unix:///run/podman/podman.sock` rootful):
 
-| Path                             | What it is                                                             |
-| -------------------------------- | ---------------------------------------------------------------------- |
-| `podman compose`                 | thin wrapper that execs an external provider against the Podman socket |
-| `podman-compose`                 | a separate Python implementation of the Compose spec                   |
-| Docker Compose via `DOCKER_HOST` | stock `docker compose` pointed at the Podman socket                    |
+| Path | What it is |
+| -- | -- |
+| `podman compose` | thin wrapper that execs an external provider against the Podman socket |
+| `podman-compose` | a separate Python implementation of the Compose spec |
+| Docker Compose via `DOCKER_HOST` | stock `docker compose` pointed at the Podman socket |
 
 `podman compose` prefers `docker-compose` over `podman-compose` when both are installed; override with
 `compose_providers` in `containers.conf` or `PODMAN_COMPOSE_PROVIDER`. The official docs state this precedence

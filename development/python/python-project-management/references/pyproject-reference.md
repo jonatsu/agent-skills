@@ -73,10 +73,10 @@ apply.
 
 ### `[project.optional-dependencies]` versus `[dependency-groups]`
 
-|                                   | Installed by a consumer               | Use for                                      |
-| --------------------------------- | ------------------------------------- | -------------------------------------------- |
-| `[project.optional-dependencies]` | Yes, via `uv add myproject[postgres]` | Optional runtime features                    |
-| `[dependency-groups]`             | No                                    | Development, test, lint, audit, docs tooling |
+|  | Installed by a consumer | Use for |
+| -- | -- | -- |
+| `[project.optional-dependencies]` | Yes, via `uv add myproject[postgres]` | Optional runtime features |
+| `[dependency-groups]` | No | Development, test, lint, audit, docs tooling |
 
 Putting development tools in optional-dependencies publishes them in the package metadata, where consumers
 see them and resolvers may consider them.

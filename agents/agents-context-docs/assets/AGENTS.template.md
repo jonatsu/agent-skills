@@ -124,6 +124,6 @@ description of automatic loading.
 \<Delete if nothing here drifts against a source. Otherwise: freshness is part of done-ness, so when the left
 changes, update the right in the same change.>
 
-| When this changes   | Update                           |
-| ------------------- | -------------------------------- |
+| When this changes | Update |
+| -- | -- |
 | `<source of truth>` | `<doc or file that must resync>` |

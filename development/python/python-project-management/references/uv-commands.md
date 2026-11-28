@@ -2,36 +2,36 @@
 
 ## Projects
 
-| Command                    | Effect                                                     |
-| -------------------------- | ---------------------------------------------------------- |
-| `uv init <name>`           | New application project                                    |
-| `uv init --package <name>` | New distributable package with a `src/` layout             |
-| `uv init --lib <name>`     | New library package                                        |
-| `uv init --bare`           | `pyproject.toml` only, for adopting uv in an existing tree |
-| `uv init --script file.py` | New single file with PEP 723 metadata                      |
+| Command | Effect |
+| -- | -- |
+| `uv init <name>` | New application project |
+| `uv init --package <name>` | New distributable package with a `src/` layout |
+| `uv init --lib <name>` | New library package |
+| `uv init --bare` | `pyproject.toml` only, for adopting uv in an existing tree |
+| `uv init --script file.py` | New single file with PEP 723 metadata |
 
 ## Dependencies
 
-| Command                            | Effect                                       |
-| ---------------------------------- | -------------------------------------------- |
-| `uv add <pkg>`                     | Add a runtime dependency and update the lock |
-| `uv add --group dev <pkg>`         | Add to a dependency group                    |
-| `uv add --optional postgres <pkg>` | Add to an optional runtime extra             |
-| `uv remove <pkg>`                  | Remove a dependency and update the lock      |
-| `uv lock`                          | Re-resolve the lock without installing       |
-| `uv lock --check`                  | Fail if the lock is stale, for CI            |
+| Command | Effect |
+| -- | -- |
+| `uv add <pkg>` | Add a runtime dependency and update the lock |
+| `uv add --group dev <pkg>` | Add to a dependency group |
+| `uv add --optional postgres <pkg>` | Add to an optional runtime extra |
+| `uv remove <pkg>` | Remove a dependency and update the lock |
+| `uv lock` | Re-resolve the lock without installing |
+| `uv lock --check` | Fail if the lock is stale, for CI |
 
 ## Environments
 
 uv project commands create the environment as needed; a separate `uv venv` step is normally unnecessary.
 
-| Command                | Effect                                                 |
-| ---------------------- | ------------------------------------------------------ |
-| `uv sync`              | Install what the lock describes, plus `default-groups` |
-| `uv sync --all-groups` | Install every dependency group                         |
-| `uv sync --group test` | Install one named group                                |
-| `uv sync --frozen`     | Install from the lock without updating it              |
-| `uv sync --locked`     | Assert the lock is current, and fail if it is not      |
+| Command | Effect |
+| -- | -- |
+| `uv sync` | Install what the lock describes, plus `default-groups` |
+| `uv sync --all-groups` | Install every dependency group |
+| `uv sync --group test` | Install one named group |
+| `uv sync --frozen` | Install from the lock without updating it |
+| `uv sync --locked` | Assert the lock is current, and fail if it is not |
 
 **`--locked` is the CI form, not `--frozen`.** They sound alike and do different things. Verified against uv
 0.12.5: after hand-editing `pyproject.toml` so the lock no longer matches, `uv sync --frozen` **exits 0** and
@@ -40,11 +40,11 @@ be a problem.
 
 ## Running
 
-| Command                      | Effect                                       |
-| ---------------------------- | -------------------------------------------- |
-| `uv run <cmd>`               | Run in the project environment               |
-| `uv run --with <pkg> <cmd>`  | Run with an extra package not in the project |
-| `uv run --python 3.11 <cmd>` | Run under a specific interpreter             |
+| Command | Effect |
+| -- | -- |
+| `uv run <cmd>` | Run in the project environment |
+| `uv run --with <pkg> <cmd>` | Run with an extra package not in the project |
+| `uv run --python 3.11 <cmd>` | Run under a specific interpreter |
 
 `--with` is for one-off use: trying a library, a throwaway script, a tool that is not a project dependency.
 `uv add` is for anything the project actually needs.
@@ -80,24 +80,24 @@ Script commands (`uv init --script`, `uv add --script`, `uv lock --script`) are 
 
 ## Building and Publishing
 
-| Command                     | Effect                             |
-| --------------------------- | ---------------------------------- |
-| `uv build`                  | Build wheel and sdist into `dist/` |
-| `uv build --wheel`          | Wheel only                         |
-| `uv publish`                | Upload to PyPI                     |
-| `uv publish --token $TOKEN` | Upload with an API token           |
+| Command | Effect |
+| -- | -- |
+| `uv build` | Build wheel and sdist into `dist/` |
+| `uv build --wheel` | Wheel only |
+| `uv publish` | Upload to PyPI |
+| `uv publish --token $TOKEN` | Upload with an API token |
 
 Release sequencing is in [dependency-maintenance.md](dependency-maintenance.md).
 
 ## Environment Variables
 
-| Variable                 | Effect                                  |
-| ------------------------ | --------------------------------------- |
-| `UV_CACHE_DIR`           | Cache location                          |
-| `UV_NO_CACHE`            | Disable caching                         |
-| `UV_PYTHON`              | Explicit interpreter request, see below |
+| Variable | Effect |
+| -- | -- |
+| `UV_CACHE_DIR` | Cache location |
+| `UV_NO_CACHE` | Disable caching |
+| `UV_PYTHON` | Explicit interpreter request, see below |
 | `UV_PROJECT_ENVIRONMENT` | Use a non-default environment directory |
-| `UV_SYSTEM_PYTHON`       | Use the system interpreter              |
+| `UV_SYSTEM_PYTHON` | Use the system interpreter |
 
 `UV_PROJECT_ENVIRONMENT` solves one specific problem: developing on a host while also building in a
 container. Point the host at `.venv-dev` and the container keeps `.venv`, so switching context does not

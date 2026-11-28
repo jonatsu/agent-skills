@@ -5,15 +5,15 @@ Source: `direnv.toml(1)`, `direnv(1)`. Config file: `$XDG_CONFIG_HOME/direnv/dir
 
 ## `[global]`
 
-| Option                      | Semantics                                                                                                                                                                                                         |
-| --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `warn_timeout`              | Duration string (default `"5s"`) before warning that `.envrc` is slow. **Set `0` (or any ≤0) to disable**; reasonable for cold Nix evals that legitimately take seconds. Runtime override: `DIRENV_WARN_TIMEOUT`. |
-| `hide_env_diff`             | _direnv ≥ 2.34.0._ `true` hides the +/- env diff printed on load. The direnv wiki recommends it **specifically for Nix**, which sets a large number of env vars on activation. Default `false`.                   |
-| `load_dotenv`               | _direnv ≥ 2.31.0._ Also load `.env` on top of `.envrc` (`.envrc` wins on conflicts).                                                                                                                              |
-| `strict_env`                | Load `.envrc` under `set -euo pipefail`. Docs note this "will be the default in the future."                                                                                                                      |
-| `bash_path`                 | Hard-code the `bash` location; avoids failures when `PATH` is being mutated.                                                                                                                                      |
-| `disable_stdin`             | Redirect stdin to `/dev/null` during `.envrc` eval; reduces attack surface.                                                                                                                                       |
-| `log_format` / `log_filter` | _direnv ≥ 2.36.0._ Log output format / regexp filter; `log_format = "-"` disables normal logging (the TOML equivalent of `DIRENV_LOG_FORMAT=`).                                                                   |
+| Option | Semantics |
+| -- | -- |
+| `warn_timeout` | Duration string (default `"5s"`) before warning that `.envrc` is slow. **Set `0` (or any ≤0) to disable**; reasonable for cold Nix evals that legitimately take seconds. Runtime override: `DIRENV_WARN_TIMEOUT`. |
+| `hide_env_diff` | _direnv ≥ 2.34.0._ `true` hides the +/- env diff printed on load. The direnv wiki recommends it **specifically for Nix**, which sets a large number of env vars on activation. Default `false`. |
+| `load_dotenv` | _direnv ≥ 2.31.0._ Also load `.env` on top of `.envrc` (`.envrc` wins on conflicts). |
+| `strict_env` | Load `.envrc` under `set -euo pipefail`. Docs note this "will be the default in the future." |
+| `bash_path` | Hard-code the `bash` location; avoids failures when `PATH` is being mutated. |
+| `disable_stdin` | Redirect stdin to `/dev/null` during `.envrc` eval; reduces attack surface. |
+| `log_format` / `log_filter` | _direnv ≥ 2.36.0._ Log output format / regexp filter; `log_format = "-"` disables normal logging (the TOML equivalent of `DIRENV_LOG_FORMAT=`). |
 
 ## `[whitelist]`: pre-trust directory trees (use with care)
 

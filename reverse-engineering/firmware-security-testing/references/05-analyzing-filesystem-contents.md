@@ -33,15 +33,15 @@ After the boot-process pass, sweep the rest of the filesystem for anything not r
 misconfigured servers, hardcoded or weakly stored credentials, default API services, update functionality, source and\
 startup scripts, compiled executables. Priority locations:
 
-| Path                                                                          | What it holds                           |
-| ----------------------------------------------------------------------------- | --------------------------------------- |
-| `/etc/passwd`, `/etc/shadow`, `/etc/group`                                    | Users, password hashes, groups          |
-| `/etc/fstab`                                                                  | Mounted volumes and their configuration |
-| `/etc/init.d`, `/etc/runlevels`, `/etc/inittab`                               | Startup scripts, if not already covered |
-| `/bin`, `/sbin`, `/usr/bin`, `/usr/sbin`, `/usr/local/bin`, `/usr/local/sbin` | Executables and tools                   |
-| `/etc`                                                                        | Remaining configuration                 |
-| `/var/log`                                                                    | Logs                                    |
-| `/root`, `/home`                                                              | User home directories                   |
+| Path | What it holds |
+| -- | -- |
+| `/etc/passwd`, `/etc/shadow`, `/etc/group` | Users, password hashes, groups |
+| `/etc/fstab` | Mounted volumes and their configuration |
+| `/etc/init.d`, `/etc/runlevels`, `/etc/inittab` | Startup scripts, if not already covered |
+| `/bin`, `/sbin`, `/usr/bin`, `/usr/sbin`, `/usr/local/bin`, `/usr/local/sbin` | Executables and tools |
+| `/etc` | Remaining configuration |
+| `/var/log` | Logs |
+| `/root`, `/home` | User home directories |
 
 `find` automates the rest by pattern: `.pem`/`.crt` for keys and certificates, `.conf` for configuration, `.sh` for\
 scripts, executable-permission files, unlabeled `.bin` binaries, known web servers (`nginx`, `apache`), and\

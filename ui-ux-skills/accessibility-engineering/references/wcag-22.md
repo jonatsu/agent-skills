@@ -9,17 +9,17 @@ and WCAG 2.0 is ISO/IEC 40500:2012.
 
 Nine criteria are new:
 
-| Criterion                                  | Level |
-| ------------------------------------------ | ----- |
-| 2.4.11 Focus Not Obscured (Minimum)        | AA    |
-| 2.4.12 Focus Not Obscured (Enhanced)       | AAA   |
-| 2.4.13 Focus Appearance                    | AAA   |
-| 2.5.7 Dragging Movements                   | AA    |
-| 2.5.8 Target Size (Minimum)                | AA    |
-| 3.2.6 Consistent Help                      | A     |
-| 3.3.7 Redundant Entry                      | A     |
-| 3.3.8 Accessible Authentication (Minimum)  | AA    |
-| 3.3.9 Accessible Authentication (Enhanced) | AAA   |
+| Criterion | Level |
+| -- | -- |
+| 2.4.11 Focus Not Obscured (Minimum) | AA |
+| 2.4.12 Focus Not Obscured (Enhanced) | AAA |
+| 2.4.13 Focus Appearance | AAA |
+| 2.5.7 Dragging Movements | AA |
+| 2.5.8 Target Size (Minimum) | AA |
+| 3.2.6 Consistent Help | A |
+| 3.3.7 Redundant Entry | A |
+| 3.3.8 Accessible Authentication (Minimum) | AA |
+| 3.3.9 Accessible Authentication (Enhanced) | AAA |
 
 4.1.1 Parsing was removed, because assistive technology no longer parses HTML directly. Do not report
 duplicate IDs or invalid markup under 4.1.1 for a WCAG 2.2 target. A policy that requires WCAG 2.0 or 2.1 may

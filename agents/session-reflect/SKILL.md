@@ -22,12 +22,12 @@ sweep is the failure this law exists to stop.
 Identify the agent you are running in, then read its reference before anything else. It names where that agent
 keeps memory, user and project instructions, and session logs, and any step only that agent has.
 
-| Agent              | Reference                                              |
-| ------------------ | ------------------------------------------------------ |
-| Claude Code        | [references/claude-code.md](references/claude-code.md) |
-| Codex CLI          | [references/codex.md](references/codex.md)             |
+| Agent | Reference |
+| -- | -- |
+| Claude Code | [references/claude-code.md](references/claude-code.md) |
+| Codex CLI | [references/codex.md](references/codex.md) |
 | GitHub Copilot CLI | [references/copilot-cli.md](references/copilot-cli.md) |
-| Oh-My-Pi           | [references/oh-my-pi.md](references/oh-my-pi.md)       |
+| Oh-My-Pi | [references/oh-my-pi.md](references/oh-my-pi.md) |
 
 For any other agent, find the same facts in its own documentation, and say in the report which ones you could
 not establish.
@@ -60,19 +60,19 @@ Look for each signal:
 
 ## 2. Route each candidate
 
-| Candidate                                        | Destination                                                               |
-| ------------------------------------------------ | ------------------------------------------------------------------------- |
-| Preference or correction that spans repositories | The agent's memory, at user scope where it has one                        |
-| Standing behavioral rule                         | The agent's user-level instructions, or the source that deploys them      |
-| Repo-specific operational fact                   | The repository's instruction file                                         |
-| Mistake a tool could have caught                 | The repository's automated checks: a lint rule, a test, a hook, a CI job  |
-| Mistake that needs judgement to catch            | The standards the repository's code review reads                          |
-| Slow navigation                                  | A pointer from a file the agent already reads to where the answer lives   |
-| Expensive or noisy tool call                     | A leaner command, filter, or flag, named where the agent will look for it |
-| Missing information                              | Wider read access: a log teed to a file, a read-only view of the service  |
-| Repeated command sequence                        | An in-repo script or task-runner recipe                                   |
-| Reusable method or role                          | The source that owns the user's skills or agents, or the repository's own |
-| Anything deferred                                | The repository's ledger (its TODO, backlog, or roadmap)                   |
+| Candidate | Destination |
+| -- | -- |
+| Preference or correction that spans repositories | The agent's memory, at user scope where it has one |
+| Standing behavioral rule | The agent's user-level instructions, or the source that deploys them |
+| Repo-specific operational fact | The repository's instruction file |
+| Mistake a tool could have caught | The repository's automated checks: a lint rule, a test, a hook, a CI job |
+| Mistake that needs judgement to catch | The standards the repository's code review reads |
+| Slow navigation | A pointer from a file the agent already reads to where the answer lives |
+| Expensive or noisy tool call | A leaner command, filter, or flag, named where the agent will look for it |
+| Missing information | Wider read access: a log teed to a file, a read-only view of the service |
+| Repeated command sequence | An in-repo script or task-runner recipe |
+| Reusable method or role | The source that owns the user's skills or agents, or the repository's own |
+| Anything deferred | The repository's ledger (its TODO, backlog, or roadmap) |
 
 Route each candidate to its own scope: a repo-specific fact stays in the repository, and a preference that spans
 repositories goes to memory or user instructions, wherever it happened to surface. A preference about how the

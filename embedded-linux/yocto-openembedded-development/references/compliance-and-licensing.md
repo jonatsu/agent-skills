@@ -21,10 +21,10 @@ and have their own release discontinuity; they belong to **yocto-vulnerability-m
 
 Two independent outputs here, each driven by recipe metadata:
 
-| Gate             | Question it answers               | Driver                         |
-| ---------------- | --------------------------------- | ------------------------------ |
-| License manifest | what licenses are on the image?   | `LICENSE` + `LIC_FILES_CHKSUM` |
-| Source archive   | can I hand over copyleft sources? | `archiver` class               |
+| Gate | Question it answers | Driver |
+| -- | -- | -- |
+| License manifest | what licenses are on the image? | `LICENSE` + `LIC_FILES_CHKSUM` |
+| Source archive | can I hand over copyleft sources? | `archiver` class |
 
 Both read the same declarative recipe metadata as the SBOM and the CVE report, so a wrong or missing
 `LICENSE`/`SRC_URI` silently degrades every downstream artifact, here and in vulnerability management alike. Fix the

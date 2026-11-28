@@ -118,14 +118,14 @@ against the boundary's contract. Simple scalar checks and ordinary mappings need
 
 Use a built-in when one fits. A caller already knows what `ValueError` means.
 
-| Situation                                    | Raise                           |
-| -------------------------------------------- | ------------------------------- |
-| A value is the right type but unusable       | `ValueError`                    |
-| A value is the wrong type                    | `TypeError`                     |
-| A required key or item is absent             | `KeyError`, `IndexError`        |
-| An operation is invalid in the current state | `RuntimeError`                  |
-| Something is not implemented for this input  | `NotImplementedError`           |
-| A file, permission, or network problem       | The relevant `OSError` subclass |
+| Situation | Raise |
+| -- | -- |
+| A value is the right type but unusable | `ValueError` |
+| A value is the wrong type | `TypeError` |
+| A required key or item is absent | `KeyError`, `IndexError` |
+| An operation is invalid in the current state | `RuntimeError` |
+| Something is not implemented for this input | `NotImplementedError` |
+| A file, permission, or network problem | The relevant `OSError` subclass |
 
 Define your own when callers need to catch **your** failure specifically, without catching an unrelated
 `ValueError` from a library three frames down. Give the package one base so a caller can opt into all of it:
@@ -151,11 +151,11 @@ layer when a caller genuinely needs to catch it.
 
 Measured on CPython 3.13.15:
 
-| Form                          | `__cause__`  | `__context__` | Traceback says                                             |
-| ----------------------------- | ------------ | ------------- | ---------------------------------------------------------- |
-| `raise New()` inside `except` | `None`       | The original  | "During handling of the above exception, another occurred" |
-| `raise New() from exc`        | The original | The original  | "The above exception was the direct cause"                 |
-| `raise New() from None`       | `None`       | The original  | Nothing about the original                                 |
+| Form | `__cause__` | `__context__` | Traceback says |
+| -- | -- | -- | -- |
+| `raise New()` inside `except` | `None` | The original | "During handling of the above exception, another occurred" |
+| `raise New() from exc` | The original | The original | "The above exception was the direct cause" |
+| `raise New() from None` | `None` | The original | Nothing about the original |
 
 So the original is **never lost** by omitting `from`; Python records it as `__context__` either way. What
 `from exc` changes is the claim: it says this failure was caused by that one, rather than merely happening

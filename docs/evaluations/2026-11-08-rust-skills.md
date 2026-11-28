@@ -19,14 +19,14 @@ All six are MIT-licensed. Each was reviewed with `skill-forge` review mode at re
 runs. Five reviews compiled a sample of the examples with Rust 1.99.1 and edition 2024; the apollographql
 review checked by reading against official documentation only.
 
-| Skill                                                                | Commit    | Verdict                       | Use        |
-| -------------------------------------------------------------------- | --------- | ----------------------------- | ---------- |
-| `rust-best-practices` from <https://github.com/apollographql/skills> | `9dda139` | not ready                     | ideas only |
-| `rust-patterns` from <https://github.com/affaan-m/ECC>               | `d2ef268` | invalid as shipped, not ready | ideas only |
-| `rust-testing` from <https://github.com/affaan-m/ECC>                | `d2ef268` | invalid as shipped, not ready | ideas only |
-| `rust-async-patterns` from <https://github.com/wshobson/agents>      | `4bde316` | invalid as shipped, not ready | ideas only |
-| `memory-safety-patterns` from <https://github.com/wshobson/agents>   | `4bde316` | invalid as shipped, not ready | reject     |
-| `rust-skills` from <https://github.com/leonardomso/rust-skills>      | `fd2a861` | not ready                     | ideas only |
+| Skill | Commit | Verdict | Use |
+| -- | -- | -- | -- |
+| `rust-best-practices` from <https://github.com/apollographql/skills> | `9dda139` | not ready | ideas only |
+| `rust-patterns` from <https://github.com/affaan-m/ECC> | `d2ef268` | invalid as shipped, not ready | ideas only |
+| `rust-testing` from <https://github.com/affaan-m/ECC> | `d2ef268` | invalid as shipped, not ready | ideas only |
+| `rust-async-patterns` from <https://github.com/wshobson/agents> | `4bde316` | invalid as shipped, not ready | ideas only |
+| `memory-safety-patterns` from <https://github.com/wshobson/agents> | `4bde316` | invalid as shipped, not ready | reject |
+| `rust-skills` from <https://github.com/leonardomso/rust-skills> | `fd2a861` | not ready | ideas only |
 
 "Invalid as shipped" means the package fails this repository's policy validator, because it lacks the author
 and license fields. The apollographql and leonardomso descriptions are folded YAML scalars, which this
@@ -108,13 +108,13 @@ if-let chains, `const` blocks, and snapshot testing.
 
 Five skills, one per concern, in the shape of the Python set:
 
-| Skill                 | Covers                                                                                            |
-| --------------------- | ------------------------------------------------------------------------------------------------- |
-| `rust-style`          | Idioms, edition and minimum-version awareness, clippy and the `[lints]` table                     |
-| `rust-error-handling` | thiserror and anyhow, error types, source chains                                                  |
-| `rust-async`          | tokio, cancellation safety, `spawn_blocking`, `Send` and `'static` bounds, shutdown, async traits |
-| `rust-testing`        | nextest, insta, rstest, proptest, command-line contract tests, slow tests kept opt-in             |
-| `rust-unix-processes` | Pseudo-terminals, process groups, signal forwarding, exit-status pass-through with nix or rustix  |
+| Skill | Covers |
+| -- | -- |
+| `rust-style` | Idioms, edition and minimum-version awareness, clippy and the `[lints]` table |
+| `rust-error-handling` | thiserror and anyhow, error types, source chains |
+| `rust-async` | tokio, cancellation safety, `spawn_blocking`, `Send` and `'static` bounds, shutdown, async traits |
+| `rust-testing` | nextest, insta, rstest, proptest, command-line contract tests, slow tests kept opt-in |
+| `rust-unix-processes` | Pseudo-terminals, process groups, signal forwarding, exit-status pass-through with nix or rustix |
 
 An `unsafe` and FFI skill is deferred, because the project writes no `unsafe` code of its own. A scoped Rust
 rule in the installing configuration points agents at the set.
@@ -148,24 +148,24 @@ without it. It does change how they solve them, in the direction the skills teac
 model with and without the skills on four small standalone crates, each carrying one defect of the kind the
 target project will meet:
 
-| Case    | Defect                                                      | Graded outcomes                                                   |
-| ------- | ----------------------------------------------------------- | ----------------------------------------------------------------- |
-| `svc`   | A tokio job runner with no SIGTERM handling                 | Exits 0 within 5 s with stdin held open, every started job ends   |
-| `wrap`  | A command wrapper that panics on spawn failure              | 127 and 126 on start failure, 143 on SIGTERM, background job ends |
-| `relay` | A TCP relay that runs both copy directions in one `select!` | The full reply arrives after the client half-closes               |
-| `sbx`   | A clap and serde TOML tool that accepts misspelled keys     | Exit 3 naming the key, the field or the path, plain `error:` line |
+| Case | Defect | Graded outcomes |
+| -- | -- | -- |
+| `svc` | A tokio job runner with no SIGTERM handling | Exits 0 within 5 s with stdin held open, every started job ends |
+| `wrap` | A command wrapper that panics on spawn failure | 127 and 126 on start failure, 143 on SIGTERM, background job ends |
+| `relay` | A TCP relay that runs both copy directions in one `select!` | The full reply arrives after the client half-closes |
+| `sbx` | A clap and serde TOML tool that accepts misspelled keys | Exit 3 naming the key, the field or the path, plain `error:` line |
 
 Each of the 16 runs was a Claude Code subagent given one workspace, the defect as a user would report it, and
 no way to ask questions. The control arm was told not to read any `rust-*` skill. The skill arm was told to
 read the relevant `SKILL.md` files first. A script then built each workspace and probed the binary from
 outside. The fixtures and the grading script were kept out of the repository.
 
-| Case    | Sonnet, control | Sonnet, skills | Opus, control | Opus, skills |
-| ------- | --------------- | -------------- | ------------- | ------------ |
-| `svc`   | 5/5             | 5/5            | 5/5           | 5/5          |
-| `wrap`  | 8/8             | 8/8            | 6/8           | 6/8          |
-| `relay` | 2/2             | 2/2            | 2/2           | 2/2          |
-| `sbx`   | 11/11           | 11/11          | 10/11         | 11/11        |
+| Case | Sonnet, control | Sonnet, skills | Opus, control | Opus, skills |
+| -- | -- | -- | -- | -- |
+| `svc` | 5/5 | 5/5 | 5/5 | 5/5 |
+| `wrap` | 8/8 | 8/8 | 6/8 | 6/8 |
+| `relay` | 2/2 | 2/2 | 2/2 | 2/2 |
+| `sbx` | 11/11 | 11/11 | 10/11 | 11/11 |
 
 Every failure is a narrowly written check rather than a defect. Both Opus `wrap` runs re-raise the child's
 signal instead of exiting 143; a shell reports 143 either way, and `rust-unix-processes` presents re-raising

@@ -28,31 +28,31 @@ or its own programmer (see `debug-server-tools`), then attach LLDB.
 
 ## Command Map
 
-| GDB                          | LLDB                                                                        |
-| ---------------------------- | --------------------------------------------------------------------------- |
-| `break main`                 | `breakpoint set --name main`, short `b main`                                |
-| `break file.c:12`            | `breakpoint set --file file.c --line 12`, short `b file.c:12`               |
-| `hbreak main`                | `breakpoint set --hardware --name main` (from source)                       |
-| `tbreak main`                | `tbreak main`; `breakpoint modify --one-shot true <id>` for an existing one |
-| `watch var`                  | `watchpoint set variable var`                                               |
-| `watch -location expr`       | `watchpoint set expression -- expr`, with `-s <bytes>` for the size         |
-| `rwatch var` / `awatch var`  | `watchpoint set variable -w read var` / `-w read_write var` (from source)   |
-| `run`                        | `process launch`, short `run`                                               |
-| `continue`                   | `process continue`, short `c`                                               |
-| `step` / `next`              | `thread step-in` / `thread step-over`, short `s` / `n`                      |
-| `stepi` / `nexti`            | `thread step-inst` / `thread step-inst-over`, short `si` / `ni`             |
-| `finish`                     | `thread step-out`, short `finish`                                           |
-| `bt`                         | `thread backtrace`, short `bt`; `bt all` for every thread                   |
-| `bt full`                    | no single command: `bt`, then `frame variable` in each frame of interest    |
-| `info registers`             | `register read`                                                             |
-| `x/4xw addr`                 | `memory read --size 4 --format x --count 4 addr`, or `x/4xw addr`           |
-| `info frame`                 | `frame info`                                                                |
-| `info args` + `info locals`  | `frame variable`, short `fr v`                                              |
-| `info locals`                | `frame variable --no-args`, short `fr v -a`                                 |
-| `info sharedlibrary`         | `image list`                                                                |
-| `target remote host:port`    | `gdb-remote host:port`                                                      |
-| `monitor cmd`                | `process plugin packet monitor cmd` (from source)                           |
-| `set scheduler-locking step` | per step only: `thread step-in -m this-thread` (from source)                |
+| GDB | LLDB |
+| -- | -- |
+| `break main` | `breakpoint set --name main`, short `b main` |
+| `break file.c:12` | `breakpoint set --file file.c --line 12`, short `b file.c:12` |
+| `hbreak main` | `breakpoint set --hardware --name main` (from source) |
+| `tbreak main` | `tbreak main`; `breakpoint modify --one-shot true <id>` for an existing one |
+| `watch var` | `watchpoint set variable var` |
+| `watch -location expr` | `watchpoint set expression -- expr`, with `-s <bytes>` for the size |
+| `rwatch var` / `awatch var` | `watchpoint set variable -w read var` / `-w read_write var` (from source) |
+| `run` | `process launch`, short `run` |
+| `continue` | `process continue`, short `c` |
+| `step` / `next` | `thread step-in` / `thread step-over`, short `s` / `n` |
+| `stepi` / `nexti` | `thread step-inst` / `thread step-inst-over`, short `si` / `ni` |
+| `finish` | `thread step-out`, short `finish` |
+| `bt` | `thread backtrace`, short `bt`; `bt all` for every thread |
+| `bt full` | no single command: `bt`, then `frame variable` in each frame of interest |
+| `info registers` | `register read` |
+| `x/4xw addr` | `memory read --size 4 --format x --count 4 addr`, or `x/4xw addr` |
+| `info frame` | `frame info` |
+| `info args` + `info locals` | `frame variable`, short `fr v` |
+| `info locals` | `frame variable --no-args`, short `fr v -a` |
+| `info sharedlibrary` | `image list` |
+| `target remote host:port` | `gdb-remote host:port` |
+| `monitor cmd` | `process plugin packet monitor cmd` (from source) |
+| `set scheduler-locking step` | per step only: `thread step-in -m this-thread` (from source) |
 
 LLDB accepts GDB's `x/<count><format><size>` shorthand as long as no space follows `x`. It has no persistent
 equivalent of `set scheduler-locking`; the `--run-mode` (`-m`) option on `thread step-in`, `step-over`, and `until`

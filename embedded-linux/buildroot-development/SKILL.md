@@ -47,12 +47,12 @@ files do not need a second approval because they live outside the output directo
 
 ## Select the Reference
 
-| Task                                                                                                   | Reference                                                        |
-| ------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------- |
-| Package infrastructure, fetch inputs, dependencies, rebuilds, hardening and compiler flags             | [Package infrastructure](references/buildroot-packages.md)       |
-| Board configuration, overlays, hooks, image assembly/capacity, provenance, kernel config persistence   | [Board support](references/buildroot-board-support.md)           |
-| External trees, external toolchains, out-of-tree application builds, SDKs, legal-info, reproducibility | [Advanced topics](references/buildroot-advanced.md)              |
-| Hidden symbols, unmet dependencies, conditional selection, configuration cycles                        | [Kconfig troubleshooting](references/kconfig-troubleshooting.md) |
+| Task | Reference |
+| -- | -- |
+| Package infrastructure, fetch inputs, dependencies, rebuilds, hardening and compiler flags | [Package infrastructure](references/buildroot-packages.md) |
+| Board configuration, overlays, hooks, image assembly/capacity, provenance, kernel config persistence | [Board support](references/buildroot-board-support.md) |
+| External trees, external toolchains, out-of-tree application builds, SDKs, legal-info, reproducibility | [Advanced topics](references/buildroot-advanced.md) |
+| Hidden symbols, unmet dependencies, conditional selection, configuration cycles | [Kconfig troubleshooting](references/kconfig-troubleshooting.md) |
 
 Keep Buildroot's integration of the kernel and bootloader here: version selection, configuration, and deployment.
 Route runtime driver and device-tree work to `embedded-linux-bringup`, and bootloader implementation and console

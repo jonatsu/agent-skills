@@ -19,12 +19,12 @@ the SoC's security block exposes no Trusted Keys backend, you get "naked" crypts
 plaintext somewhere at unlock time), and the compromised-root threat is not addressed however the rest is
 configured. Establish which of the following the target has before designing:
 
-| Key store                                             | Trusted Keys backend                | Consequence                                                          |
-| ----------------------------------------------------- | ----------------------------------- | -------------------------------------------------------------------- |
-| Discrete or firmware TPM 2.0                          | `trusted` (TPM 2.0)                 | Sealing to PCRs is available; the reference case                     |
-| OP-TEE / TEE-backed                                   | `trusted` (CAAM/TEE, SoC-dependent) | Check the vendor's kernel; support varies by part                    |
-| SoC security block, no NVM or no Trusted Keys support | none                                | Naked cryptsetup only: state the limit rather than working around it |
-| None                                                  | none                                | Encryption is a compliance gesture; do not present it as a control   |
+| Key store | Trusted Keys backend | Consequence |
+| -- | -- | -- |
+| Discrete or firmware TPM 2.0 | `trusted` (TPM 2.0) | Sealing to PCRs is available; the reference case |
+| OP-TEE / TEE-backed | `trusted` (CAAM/TEE, SoC-dependent) | Check the vendor's kernel; support varies by part |
+| SoC security block, no NVM or no Trusted Keys support | none | Naked cryptsetup only: state the limit rather than working around it |
+| None | none | Encryption is a compliance gesture; do not present it as a control |
 
 Check on the target, not in the datasheet:
 

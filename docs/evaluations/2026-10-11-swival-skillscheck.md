@@ -38,15 +38,15 @@ configuration file, path exclusion, or per-finding suppression.
 
 ## Coverage of This Repository's Checks
 
-| Hook                                                                                                                              | Coverage                                                                                                                                                          |
-| --------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `skill-spec` (vendored `skills-ref`)                                                                                              | Mostly covered: the same frontmatter and name rules.                                                                                                              |
-| `skill-names` (unique across every group)                                                                                         | Covered only by a whole-tree run, which also scans `archived/` and the test fixtures; nothing excludes them.                                                      |
-| `skill-references` (nothing leaves the package)                                                                                   | Partial. An escaping link in a reference file is flagged, but a `SKILL.md` link to an existing file outside the package passes, and script paths are not checked. |
-| `skill-descriptions` (one inline scalar, character budget)                                                                        | Length only. A folded `>-` description, which Kasetto records as its marker character, passes.                                                                    |
-| `skill-policy` (`quick_validate`: author, license field, scope, scaffold placeholders, `LICENSE.upstream` with `ATTRIBUTIONS.md`) | Not covered.                                                                                                                                                      |
-| `skill-attributions` (the provenance scheme)                                                                                      | Not covered.                                                                                                                                                      |
-| `commit-identity`, `pushed-identity`                                                                                              | Outside its purpose.                                                                                                                                              |
+| Hook | Coverage |
+| -- | -- |
+| `skill-spec` (vendored `skills-ref`) | Mostly covered: the same frontmatter and name rules. |
+| `skill-names` (unique across every group) | Covered only by a whole-tree run, which also scans `archived/` and the test fixtures; nothing excludes them. |
+| `skill-references` (nothing leaves the package) | Partial. An escaping link in a reference file is flagged, but a `SKILL.md` link to an existing file outside the package passes, and script paths are not checked. |
+| `skill-descriptions` (one inline scalar, character budget) | Length only. A folded `>-` description, which Kasetto records as its marker character, passes. |
+| `skill-policy` (`quick_validate`: author, license field, scope, scaffold placeholders, `LICENSE.upstream` with `ATTRIBUTIONS.md`) | Not covered. |
+| `skill-attributions` (the provenance scheme) | Not covered. |
+| `commit-identity`, `pushed-identity` | Outside its purpose. |
 
 The two partial rows were confirmed with probe skills: a folded description and a `SKILL.md` link to an existing
 sibling package both produced no finding.

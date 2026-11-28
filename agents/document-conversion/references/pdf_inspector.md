@@ -14,12 +14,12 @@ results. One PDF path is complete; running both repeats the PDF parse.
 
 ## Choose an Interface
 
-| Need                                                               | Interface                            |
-| ------------------------------------------------------------------ | ------------------------------------ |
-| Shell extraction or classification with prebuilt binaries          | Node CLI, `pdf-inspector`            |
-| Detailed CLI JSON, positioned items, compact output, or local OCR  | Rust CLIs, `pdf2md` and `detect-pdf` |
-| Bytes, regions, coordinates, application integration, or local OCR | Python, Node, or Rust library        |
-| Browser extraction without OCR                                     | WebAssembly                          |
+| Need | Interface |
+| -- | -- |
+| Shell extraction or classification with prebuilt binaries | Node CLI, `pdf-inspector` |
+| Detailed CLI JSON, positioned items, compact output, or local OCR | Rust CLIs, `pdf2md` and `detect-pdf` |
+| Bytes, regions, coordinates, application integration, or local OCR | Python, Node, or Rust library |
+| Browser extraction without OCR | WebAssembly |
 
 The packages share a Rust core, but the command names and exposed options differ. Consult the selected binding's
 reference for its complete API.
@@ -65,13 +65,13 @@ exact mixed-document decision matters.
 
 Page numbering varies by API and result type:
 
-| Result or input                                                       | Index base |
-| --------------------------------------------------------------------- | ---------- |
-| Python `PdfResult.pages_needing_ocr` and OCR result pages             | 1-indexed  |
-| Python and Node lightweight `PdfClassification.pages_needing_ocr`     | 0-indexed  |
-| Python `extract_pages_markdown(..., pages=...)` and returned page IDs | 0-indexed  |
-| CLI selectors and positioned `TextItem.page`                          | 1-indexed  |
-| Region APIs                                                           | 0-indexed  |
+| Result or input | Index base |
+| -- | -- |
+| Python `PdfResult.pages_needing_ocr` and OCR result pages | 1-indexed |
+| Python and Node lightweight `PdfClassification.pages_needing_ocr` | 0-indexed |
+| Python `extract_pages_markdown(..., pages=...)` and returned page IDs | 0-indexed |
+| CLI selectors and positioned `TextItem.page` | 1-indexed |
+| Region APIs | 0-indexed |
 
 Check the source result contract before passing a page list into another API.
 

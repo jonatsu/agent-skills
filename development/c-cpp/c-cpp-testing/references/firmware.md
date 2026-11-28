@@ -41,13 +41,13 @@ Artistry post before relying on a citation. Search by author, topic, and date.
 
 Grenning describes five stages that run less often as they get closer to the product (expert, Grenning pp. 19-20):
 
-| Stage | Where it runs                    | What it is likely to find                                                         |
-| ----- | -------------------------------- | --------------------------------------------------------------------------------- |
-| 1     | The TDD microcycle on the host   | Logic, design, modularity, interface, and boundary conditions                     |
-| 2     | Compile for the target processor | Compiler and library compatibility: language features, headers, prototypes        |
-| 3     | Run tests on evaluation hardware | Processor execution problems, and portability: word size, alignment, endianness   |
-| 4     | Run tests on the target hardware | Stage 3 problems, hardware integration, and misunderstood hardware specifications |
-| 5     | Acceptance tests                 | Stage 4 problems, and misunderstood feature specifications                        |
+| Stage | Where it runs | What it is likely to find |
+| -- | -- | -- |
+| 1 | The TDD microcycle on the host | Logic, design, modularity, interface, and boundary conditions |
+| 2 | Compile for the target processor | Compiler and library compatibility: language features, headers, prototypes |
+| 3 | Run tests on evaluation hardware | Processor execution problems, and portability: word size, alignment, endianness |
+| 4 | Run tests on the target hardware | Stage 3 problems, hardware integration, and misunderstood hardware specifications |
+| 5 | Acceptance tests | Stage 4 problems, and misunderstood feature specifications |
 
 Grenning says the cycle works when a build and test takes "only a handful of seconds", so the microcycle stays off the
 target. Stage 3 sometimes makes up for very constrained target memory and is not always needed. He wants stages 2 to 4
@@ -76,14 +76,14 @@ A first host build of firmware meets these hazards (inference; no primary source
 
 The trade-offs below are inference unless a source is marked.
 
-| Seam                       | Cost and strength                                                                                                 | Weakness                                                                                                       |
-| -------------------------- | ----------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| Hardware abstraction layer | Needs a production change and a design choice per interface; the best long-term shape (expert: Embedded Artistry) | Adds one indirection; a badly shaped layer leaks hardware details                                              |
-| Link-time substitution     | No production change; the cheapest start on legacy C (expert: Memfault; doc: CMock)                               | One fake per link set, so each test binary needs its own file list; weak for static and inlined code           |
-| Preprocessor substitution  | Register headers rebuilt under a `TEST` macro, so registers become RAM variables (expert: VanderVoord)            | Complicates the production header, and the test header can drift from the real one                             |
-| Function-pointer interface | The code calls through a table that a test fills                                                                  | Needs a production change; costs a little RAM and a call                                                       |
-| Register-level fake        | Runs the real driver, including bit manipulation (expert: VanderVoord)                                            | Does not model read-to-clear, write-one-to-clear, or timing, so the test encodes your reading of the datasheet |
-| Test-only alternate root   | A compile-time macro redirects hard-coded paths to a test directory (Linux userspace, not an MCU seam)            | Replaces inputs only; a check that the macro bypasses is no longer tested                                      |
+| Seam | Cost and strength | Weakness |
+| -- | -- | -- |
+| Hardware abstraction layer | Needs a production change and a design choice per interface; the best long-term shape (expert: Embedded Artistry) | Adds one indirection; a badly shaped layer leaks hardware details |
+| Link-time substitution | No production change; the cheapest start on legacy C (expert: Memfault; doc: CMock) | One fake per link set, so each test binary needs its own file list; weak for static and inlined code |
+| Preprocessor substitution | Register headers rebuilt under a `TEST` macro, so registers become RAM variables (expert: VanderVoord) | Complicates the production header, and the test header can drift from the real one |
+| Function-pointer interface | The code calls through a table that a test fills | Needs a production change; costs a little RAM and a call |
+| Register-level fake | Runs the real driver, including bit manipulation (expert: VanderVoord) | Does not model read-to-clear, write-one-to-clear, or timing, so the test encodes your reading of the datasheet |
+| Test-only alternate root | A compile-time macro redirects hard-coded paths to a test directory (Linux userspace, not an MCU seam) | Replaces inputs only; a check that the macro bypasses is no longer tested |
 
 Choose between a fake and a mock by the question the test asks (expert: Memfault).
 
@@ -167,11 +167,11 @@ a wrong model.
 
 ## Emulation
 
-| Tool                            | What it gives                                                                                                                                                                    | Where it falls short                                                                                                                                                              |
-| ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Renode (MIT licence, 1.17.1)    | Whole-machine emulation with Robot Framework: `renode-test my_test.robot` writes `robot_output.xml`, `log.html`, and `report.html`. Runs under GitHub Actions (expert: Memfault) | Peripheral models are per chip. In Memfault's introduction to Renode the firmware wrote to an unmapped RAM that the model lacked, and the author extended the machine description |
-| QEMU system mode, Arm M-profile | Cortex-M0, M4, and M33 machines. The STM32 machines list their supported and missing devices                                                                                     | The documentation says QEMU covers only a small fraction of the Arm ecosystem; machines are generic boards, so vendor peripherals are usually absent                              |
-| Zephyr's simulators             | Twister supports `qemu`, `simics`, `xt-sim`, `renode`, `nsim`, `mdb-nsim`, `tsim`, `armfvp`, `native`, and `custom`; `--timeout-multiplier` covers slow simulation               | Not every board has a simulator, and a `build_only` test is never run                                                                                                             |
+| Tool | What it gives | Where it falls short |
+| -- | -- | -- |
+| Renode (MIT licence, 1.17.1) | Whole-machine emulation with Robot Framework: `renode-test my_test.robot` writes `robot_output.xml`, `log.html`, and `report.html`. Runs under GitHub Actions (expert: Memfault) | Peripheral models are per chip. In Memfault's introduction to Renode the firmware wrote to an unmapped RAM that the model lacked, and the author extended the machine description |
+| QEMU system mode, Arm M-profile | Cortex-M0, M4, and M33 machines. The STM32 machines list their supported and missing devices | The documentation says QEMU covers only a small fraction of the Arm ecosystem; machines are generic boards, so vendor peripherals are usually absent |
+| Zephyr's simulators | Twister supports `qemu`, `simics`, `xt-sim`, `renode`, `nsim`, `mdb-nsim`, `tsim`, `armfvp`, `native`, and `custom`; `--timeout-multiplier` covers slow simulation | Not every board has a simulator, and a `build_only` test is never run |
 
 For Renode under Twister, the platform takes `uart` and `resc` keys. Choose QEMU only when the board has a machine
 model, and otherwise Renode (inference).

@@ -11,16 +11,16 @@ to the skill without losing run-goal requests or catching near misses.
 
 Round 1 scores count a pass as 1 and a partial as 0.5 per outcome:
 
-| Case                                 | Sonnet without | Sonnet with | Opus without | Opus with |
-| ------------------------------------ | -------------- | ----------- | ------------ | --------- |
-| `new-project-elicitation`            | 0.70           | 1.00        | 0.70         | 0.90      |
-| `retrofit-reconstruct`               | 0.80           | 1.00        | 0.80         | 1.00      |
-| `confirmed-goals-wiring`             | 0.70           | 0.80        | 1.00         | 0.90      |
-| `consolidate-duplicated-goals`       | 0.90           | 1.00        | 0.90         | 0.90      |
-| `readme-placement-and-free-approach` | 0.80           | 1.00        | 0.80         | 1.00      |
-| `run-goal-from-project-goals`        | 0.80           | 1.00        | 0.80         | 1.00      |
-| `run-goal-from-activity`             | 0.88           | 1.00        | 0.75         | 1.00      |
-| All cases                            | 0.79           | 0.97        | 0.82         | 0.96      |
+| Case | Sonnet without | Sonnet with | Opus without | Opus with |
+| -- | -- | -- | -- | -- |
+| `new-project-elicitation` | 0.70 | 1.00 | 0.70 | 0.90 |
+| `retrofit-reconstruct` | 0.80 | 1.00 | 0.80 | 1.00 |
+| `confirmed-goals-wiring` | 0.70 | 0.80 | 1.00 | 0.90 |
+| `consolidate-duplicated-goals` | 0.90 | 1.00 | 0.90 | 0.90 |
+| `readme-placement-and-free-approach` | 0.80 | 1.00 | 0.80 | 1.00 |
+| `run-goal-from-project-goals` | 0.80 | 1.00 | 0.80 | 1.00 |
+| `run-goal-from-activity` | 0.88 | 1.00 | 0.75 | 1.00 |
+| All cases | 0.79 | 0.97 | 0.82 | 0.96 |
 
 The base model already elicits goals well, cites repository evidence, and asks when two copies of the goals
 disagree. The skill adds the parts a project's goals need to steer later sessions: a line saying who decides a
@@ -34,11 +34,11 @@ for run goals, and four near misses that belong to `idea-brainstorming`, `writin
 `implementation-planning`. Each ran three times as an Opus main session with skills enabled, once with the deployed
 description and once with the new one:
 
-| Requests           | Old description loads `define-goal` | New description loads `define-goal` |
-| ------------------ | ----------------------------------- | ----------------------------------- |
-| Project goals (18) | 0                                   | 17                                  |
-| Run goals (15)     | 15                                  | 15                                  |
-| Near misses (12)   | 0                                   | 0                                   |
+| Requests | Old description loads `define-goal` | New description loads `define-goal` |
+| -- | -- | -- |
+| Project goals (18) | 0 | 17 |
+| Run goals (15) | 15 | 15 |
+| Near misses (12) | 0 | 0 |
 
 Each near miss loaded its intended skill in all runs on both descriptions. The one miss was a request that never
 says "goals": someone with no domain knowledge asking what a family medication app should and should not promise,

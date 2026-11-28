@@ -35,11 +35,11 @@ was told to read the skill's `SKILL.md` at agent-skills `d6b7fa3` and the refere
 was told to load no skill and read no skill files. Runs could write and compile scratch code but change nothing
 else. The outcomes graded are those in each skill's `evals/behavior.json` for the cases below.
 
-| Skill                      | Case                             | Skill arm | Control arm                                   |
-| -------------------------- | -------------------------------- | --------- | --------------------------------------------- |
-| `c-cpp-style`              | `buildroot-makefile-loses-flags` | 4 of 4    | 4 of 4 with the reworded outcome              |
-| `c-cpp-testing`            | `otp-refusal-tests`              | 4 of 4    | 4 of 4                                        |
-| `linux-kernel-development` | `vendor-6-6-driver-review`       | 4 of 4    | 3 of 4; the tree's process documents not read |
+| Skill | Case | Skill arm | Control arm |
+| -- | -- | -- | -- |
+| `c-cpp-style` | `buildroot-makefile-loses-flags` | 4 of 4 | 4 of 4 with the reworded outcome |
+| `c-cpp-testing` | `otp-refusal-tests` | 4 of 4 | 4 of 4 |
+| `linux-kernel-development` | `vendor-6-6-driver-review` | 4 of 4 | 3 of 4; the tree's process documents not read |
 
 ## Limits
 

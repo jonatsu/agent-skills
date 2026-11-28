@@ -71,19 +71,19 @@ Before drafting, rewriting, or critiquing a file, read its reference:
 Each file answers one visitor question. Add a file when its question will be asked; a file nobody needs is one
 more to keep true.
 
-| File                             | Visitor question                           | Add it when                                       |
-| -------------------------------- | ------------------------------------------ | ------------------------------------------------- |
-| `README.md`                      | What is this, and is it for me?            | Always                                            |
-| `LICENSE`                        | May I use this?                            | The user has chosen a licence                     |
-| `CONTRIBUTING.md`                | How do I get a change accepted?            | Outsiders may send changes                        |
-| `SECURITY.md`                    | How do I report a vulnerability privately? | The project is public                             |
-| `CODE_OF_CONDUCT.md`             | How will I be treated, and whom do I tell? | People other than the maintainer interact         |
-| Issue and pull request templates | What do the maintainers need from me?      | Outsiders open issues or pull requests            |
-| `CHANGELOG.md`                   | What changed for me since my version?      | Users upgrade between versions or dated states    |
-| `ROADMAP.md`                     | Where is this going, and is my need on it? | Users plan around the project's direction         |
-| `SUPPORT.md`                     | Where do I get help?                       | Help requests arrive in the wrong channel         |
-| `GOVERNANCE.md`                  | Who decides, and how?                      | More than one person holds merge or release power |
-| `FUNDING.yml`                    | How do I pay for this?                     | The maintainers accept money                      |
+| File | Visitor question | Add it when |
+| -- | -- | -- |
+| `README.md` | What is this, and is it for me? | Always |
+| `LICENSE` | May I use this? | The user has chosen a licence |
+| `CONTRIBUTING.md` | How do I get a change accepted? | Outsiders may send changes |
+| `SECURITY.md` | How do I report a vulnerability privately? | The project is public |
+| `CODE_OF_CONDUCT.md` | How will I be treated, and whom do I tell? | People other than the maintainer interact |
+| Issue and pull request templates | What do the maintainers need from me? | Outsiders open issues or pull requests |
+| `CHANGELOG.md` | What changed for me since my version? | Users upgrade between versions or dated states |
+| `ROADMAP.md` | Where is this going, and is my need on it? | Users plan around the project's direction |
+| `SUPPORT.md` | Where do I get help? | Help requests arrive in the wrong channel |
+| `GOVERNANCE.md` | Who decides, and how? | More than one person holds merge or release power |
+| `FUNDING.yml` | How do I pay for this? | The maintainers accept money |
 
 Each file's template sits in `assets/` under the file's name, such as `assets/SECURITY.template.md`. The issue
 templates are in `assets/ISSUE_TEMPLATE/`, and the pull request template is `assets/PULL_REQUEST_TEMPLATE.md`. The

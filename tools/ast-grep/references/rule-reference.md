@@ -12,21 +12,21 @@ present. A node matches a rule object when it satisfies **every** field in it (a
 metavariable captured by one field is used by another, wrap the fields in an explicit `all` so the matching
 order is guaranteed.
 
-| Property   | Type                     | Category   | Purpose                                          |
-| ---------- | ------------------------ | ---------- | ------------------------------------------------ |
-| `pattern`  | string or object         | atomic     | Match a node by code pattern                     |
-| `kind`     | string                   | atomic     | Match a node by its tree-sitter kind name        |
-| `regex`    | string                   | atomic     | Match a node's text by Rust regex                |
-| `nthChild` | number, string or object | atomic     | Match by index among the parent's children       |
-| `range`    | range object             | atomic     | Match by character position                      |
-| `inside`   | object                   | relational | Node is inside a node matching the sub-rule      |
-| `has`      | object                   | relational | Node has a descendant matching the sub-rule      |
-| `precedes` | object                   | relational | Node appears before a node matching the sub-rule |
-| `follows`  | object                   | relational | Node appears after a node matching the sub-rule  |
-| `all`      | list of rules            | composite  | Every sub-rule matches                           |
-| `any`      | list of rules            | composite  | Some sub-rule matches                            |
-| `not`      | object                   | composite  | The sub-rule does not match                      |
-| `matches`  | string                   | composite  | A named utility rule matches                     |
+| Property | Type | Category | Purpose |
+| -- | -- | -- | -- |
+| `pattern` | string or object | atomic | Match a node by code pattern |
+| `kind` | string | atomic | Match a node by its tree-sitter kind name |
+| `regex` | string | atomic | Match a node's text by Rust regex |
+| `nthChild` | number, string or object | atomic | Match by index among the parent's children |
+| `range` | range object | atomic | Match by character position |
+| `inside` | object | relational | Node is inside a node matching the sub-rule |
+| `has` | object | relational | Node has a descendant matching the sub-rule |
+| `precedes` | object | relational | Node appears before a node matching the sub-rule |
+| `follows` | object | relational | Node appears after a node matching the sub-rule |
+| `all` | list of rules | composite | Every sub-rule matches |
+| `any` | list of rules | composite | Some sub-rule matches |
+| `not` | object | composite | The sub-rule does not match |
+| `matches` | string | composite | A named utility rule matches |
 
 ## Atomic Rules
 
@@ -128,12 +128,12 @@ are written.
 
 ## Metavariables
 
-| Form     | Captures                                  |
-| -------- | ----------------------------------------- |
-| `$VAR`   | one **named** node                        |
-| `$$VAR`  | one **unnamed** node, such as an operator |
-| `$$$VAR` | zero or more nodes, non-greedy            |
-| `$_VAR`  | matches but does not capture              |
+| Form | Captures |
+| -- | -- |
+| `$VAR` | one **named** node |
+| `$$VAR` | one **unnamed** node, such as an operator |
+| `$$$VAR` | zero or more nodes, non-greedy |
+| `$_VAR` | matches but does not capture |
 
 Names must be uppercase letters, digits and underscores: `$META`, `$META_VAR` and `$_` are valid; `$invalid`,
 `$123` and `$KEBAB-CASE` are not.

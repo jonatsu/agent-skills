@@ -95,11 +95,11 @@ compiler that built the product is then not described by the metadata. Say so wh
 
 The controls above are the ones a release process, not a developer, has to own:
 
-| Question at release time                         | Evidence, not a setting                                                                     |
-| ------------------------------------------------ | ------------------------------------------------------------------------------------------- |
-| Did every artefact come from a build we control? | sstate signing verified with a deliberate bad-key rejection                                 |
-| Can we rebuild this exact image?                 | a passing reproducibility run, plus pinned `SRCREV`s and archived `DL_DIR`                  |
-| Did we disclose the composition to anyone?       | the mirror and monitoring-service configuration, decided explicitly                         |
+| Question at release time | Evidence, not a setting |
+| -- | -- |
+| Did every artefact come from a build we control? | sstate signing verified with a deliberate bad-key rejection |
+| Can we rebuild this exact image? | a passing reproducibility run, plus pinned `SRCREV`s and archived `DL_DIR` |
+| Did we disclose the composition to anyone? | the mirror and monitoring-service configuration, decided explicitly |
 | Are the sources we must offer actually captured? | `archiver` output: mechanics and licence obligations are `yocto-openembedded-development`'s |
 
 CVE reporting, SBOM generation and the evidence package handed to a customer belong to vulnerability

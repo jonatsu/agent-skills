@@ -17,27 +17,27 @@ A feature is usable when the crate's `rust-version` is at least the version list
 `incompatible_msrv` lint flags the library functions and types in this table, but not the language features
 and not the `cfg_select!` macro, so check those here before using them.
 
-| Feature                                                         | Kind     | Stable in           |
-| --------------------------------------------------------------- | -------- | ------------------- |
-| `let ... else`                                                  | Language | 1.65                |
-| `std::hint::black_box`                                          | Library  | 1.66                |
-| `std::sync::OnceLock`                                           | Library  | 1.70                |
-| `async fn` and return-position `impl Trait` in traits           | Language | 1.75                |
-| `Result::inspect_err`, `Option::inspect`                        | Library  | 1.76                |
-| `std::sync::LazyLock`, `std::cell::LazyCell`, `Option::take_if` | Library  | 1.80                |
-| `#[expect(lint, reason = "...")]`                               | Language | 1.81                |
-| `core::error::Error`                                            | Library  | 1.81                |
-| `use<..>` precise-capturing bounds on `impl Trait`              | Language | 1.82 (traits: 1.87) |
-| `&raw const` and `&raw mut`                                     | Language | 1.82                |
-| `Option::is_none_or`, `std::iter::repeat_n`                     | Library  | 1.82                |
-| Edition 2024, async closures, `AsyncFn` traits in every prelude | Language | 1.85                |
-| Trait object upcasting to a supertrait                          | Language | 1.86                |
-| `Vec::pop_if`, slice and `HashMap` `get_disjoint_mut`           | Library  | 1.86                |
-| `Vec::extract_if`, `std::io::pipe`                              | Library  | 1.87                |
-| Let chains (`if let A = a && let B = b`), edition 2024 only     | Language | 1.88                |
-| `mismatched_lifetime_syntaxes` warning                          | Lint     | 1.89                |
-| `if let` guards on match arms                                   | Language | 1.95                |
-| `cfg_select!`                                                   | Macro    | 1.95                |
+| Feature | Kind | Stable in |
+| -- | -- | -- |
+| `let ... else` | Language | 1.65 |
+| `std::hint::black_box` | Library | 1.66 |
+| `std::sync::OnceLock` | Library | 1.70 |
+| `async fn` and return-position `impl Trait` in traits | Language | 1.75 |
+| `Result::inspect_err`, `Option::inspect` | Library | 1.76 |
+| `std::sync::LazyLock`, `std::cell::LazyCell`, `Option::take_if` | Library | 1.80 |
+| `#[expect(lint, reason = "...")]` | Language | 1.81 |
+| `core::error::Error` | Library | 1.81 |
+| `use<..>` precise-capturing bounds on `impl Trait` | Language | 1.82 (traits: 1.87) |
+| `&raw const` and `&raw mut` | Language | 1.82 |
+| `Option::is_none_or`, `std::iter::repeat_n` | Library | 1.82 |
+| Edition 2024, async closures, `AsyncFn` traits in every prelude | Language | 1.85 |
+| Trait object upcasting to a supertrait | Language | 1.86 |
+| `Vec::pop_if`, slice and `HashMap` `get_disjoint_mut` | Library | 1.86 |
+| `Vec::extract_if`, `std::io::pipe` | Library | 1.87 |
+| Let chains (`if let A = a && let B = b`), edition 2024 only | Language | 1.88 |
+| `mismatched_lifetime_syntaxes` warning | Lint | 1.89 |
+| `if let` guards on match arms | Language | 1.95 |
+| `cfg_select!` | Macro | 1.95 |
 
 For anything not listed, search the release notes for the item's name; the first version that lists it is the
 one it became stable in.

@@ -2,11 +2,11 @@
 
 Ansible playbooks for the machines on my home network.
 
-| Host     | Role                                |
-| -------- | ----------------------------------- |
-| `nas`    | File server for the family; backups |
+| Host | Role |
+| -- | -- |
+| `nas` | File server for the family; backups |
 | `pi-dns` | DNS for the house, with ad blocking |
-| `media`  | Jellyfin media server for the TV    |
+| `media` | Jellyfin media server for the TV |
 
 ## Layout
 

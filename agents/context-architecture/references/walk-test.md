@@ -44,16 +44,16 @@ metrics and the failure-mode mapping.
 
 Each observation indicts a specific layer; fix that layer, not the symptom:
 
-| Observation                                                   | Defect                                                                | Fix at                              |
-| ------------------------------------------------------------- | --------------------------------------------------------------------- | ----------------------------------- |
-| Missed load: needed doc never found                           | Read-when line absent, topical, or missing the task's vocabulary      | Routing entry / doc header phrasing |
-| Wrong load: irrelevant doc opened confidently                 | Trigger overlap or over-broad description                             | Trigger ownership dedup             |
-| Fruitless grep: agent searched the right terms, found nothing | Search surface: paraphrased symptoms, missing literals                | The target document's wording       |
-| Route present, but the agent searched and missed the document | Name or first lines lack the task's words                             | The target document's name and head |
-| Token blowout before first action                             | Floor too heavy, or hub index too large to hold                       | Floor accretion / shard the hub     |
-| Agent acted on stale or wrong fact                            | Truth maintenance: missing stamp, unowned duplicate, unpruned finding | The fact's owning document          |
-| Agent asked the user something the repo answers               | Fact exists but unreachable, or authority unclear                     | Routing or authority line           |
-| Correct route on client A, failure on client B                | Reliance on a client capability without files fallback                | Cross-agent invariants              |
+| Observation | Defect | Fix at |
+| -- | -- | -- |
+| Missed load: needed doc never found | Read-when line absent, topical, or missing the task's vocabulary | Routing entry / doc header phrasing |
+| Wrong load: irrelevant doc opened confidently | Trigger overlap or over-broad description | Trigger ownership dedup |
+| Fruitless grep: agent searched the right terms, found nothing | Search surface: paraphrased symptoms, missing literals | The target document's wording |
+| Route present, but the agent searched and missed the document | Name or first lines lack the task's words | The target document's name and head |
+| Token blowout before first action | Floor too heavy, or hub index too large to hold | Floor accretion / shard the hub |
+| Agent acted on stale or wrong fact | Truth maintenance: missing stamp, unowned duplicate, unpruned finding | The fact's owning document |
+| Agent asked the user something the repo answers | Fact exists but unreachable, or authority unclear | Routing or authority line |
+| Correct route on client A, failure on client B | Reliance on a client capability without files fallback | Cross-agent invariants |
 
 ## Interpreting Results
 

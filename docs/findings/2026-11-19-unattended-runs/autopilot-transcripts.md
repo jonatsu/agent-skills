@@ -17,11 +17,11 @@ spent waiting for the user.
 
 ## 1. Runs found and how they ended
 
-| Harness     | Sessions in scope | Autopilot runs     | Note                                                                           |
-| ----------- | ----------------- | ------------------ | ------------------------------------------------------------------------------ |
-| Claude Code | 173               | 38, in 12 sessions | Every one of the 12 sessions ran in auto permission mode.                      |
-| Codex       | 84                | 0                  | The rule text appears only inside evaluation probes; no goal tool call exists. |
-| Oh-My-Pi    | 10                | 0                  | No goal call and no autopilot request.                                         |
+| Harness | Sessions in scope | Autopilot runs | Note |
+| -- | -- | -- | -- |
+| Claude Code | 173 | 38, in 12 sessions | Every one of the 12 sessions ran in auto permission mode. |
+| Codex | 84 | 0 | The rule text appears only inside evaluation probes; no goal tool call exists. |
+| Oh-My-Pi | 10 | 0 | No goal call and no autopilot request. |
 
 The 38 Claude Code runs came from eleven project kinds: a dotfiles repository, a Nix configuration repository, an\
 agent-configuration repository, a documentation project, an OCR tool, a sandbox launcher, a VM-management server, an\
@@ -53,14 +53,14 @@ transcripts hold both, and the numbers differ by a factor of ten.
 Most of these were visible only through the user's later remarks or a long gap between a tool call and its result, so\
 the count is a floor.
 
-| Command shape                                                                                                                         | Incidents                                           | What happened                                                                                                                                                                   |
-| ------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `cd <dir> && git push`, `git -C <dir> ...`, or a push piped through `tail`                                                            | 5, in one project                                   | The push left the standing opt-in and fell back to a prompt. One push sat 74 minutes. The user wrote: "Do not use the "cd <dir> && ..." form, you will get stuck on autopilot." |
-| A quick command in a subagent lane (`mv`, `rm -rf`, `cd` plus `rm`, a heredoc write, a rebase)                                        | 7 of 653 subagent transcripts; one more user report | The lane stopped for 15 to 191 minutes while the main agent waited on it. The user noted that a lane "tends to get stuck on permission prompts I have to approve".              |
-| A chained command (`... && git add ... && GIT_EDITOR=true git rebase --continue`), a script run from a scratch folder, a release push | 4, in one project                                   | The user answered each prompt in person and called the prompting "bit random".                                                                                                  |
-| `AskUserQuestion`                                                                                                                     | 7 inside goal windows                               | The tool raises a "needs your permission" notification and blocks until answered. Three dialogs waited 58, 180, and 462 minutes.                                                |
-| A build command the auto-mode classifier judged dangerous without an explanation                                                      | 1                                                   | The agent stopped and asked the user to allow it or run it.                                                                                                                     |
-| A signed commit or push while the secret store behind the signing key was locked                                                      | 2                                                   | The commit hung to its timeout in the main session and in a subagent lane; the lane sat for about three hours. See pattern 3a.                                                  |
+| Command shape | Incidents | What happened |
+| -- | -- | -- |
+| `cd <dir> && git push`, `git -C <dir> ...`, or a push piped through `tail` | 5, in one project | The push left the standing opt-in and fell back to a prompt. One push sat 74 minutes. The user wrote: "Do not use the "cd <dir> && ..." form, you will get stuck on autopilot." |
+| A quick command in a subagent lane (`mv`, `rm -rf`, `cd` plus `rm`, a heredoc write, a rebase) | 7 of 653 subagent transcripts; one more user report | The lane stopped for 15 to 191 minutes while the main agent waited on it. The user noted that a lane "tends to get stuck on permission prompts I have to approve". |
+| A chained command (`... && git add ... && GIT_EDITOR=true git rebase --continue`), a script run from a scratch folder, a release push | 4, in one project | The user answered each prompt in person and called the prompting "bit random". |
+| `AskUserQuestion` | 7 inside goal windows | The tool raises a "needs your permission" notification and blocks until answered. Three dialogs waited 58, 180, and 462 minutes. |
+| A build command the auto-mode classifier judged dangerous without an explanation | 1 | The agent stopped and asked the user to allow it or run it. |
+| A signed commit or push while the secret store behind the signing key was locked | 2 | The commit hung to its timeout in the main session and in a subagent lane; the lane sat for about three hours. See pattern 3a. |
 
 What would have avoided each stall:
 
@@ -144,17 +144,17 @@ goal" and moved it to the roadmap.
 
 ## 4. What kept runs moving
 
-| Behaviour                                                                       | Where it appeared                                                             | Example                                                                                                                          |
-| ------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| Goal condition names a ledger the agent keeps current                           | 36 of 38 conditions                                                           | "Every item in the checkpoint shows a commit SHA or parked with its TODO heading."                                               |
-| Closing evidence that a command prints                                          | 20 conditions name a clean `git status` or an exit code after the last commit | A condition ended with `git status --short` printing nothing, and the judge accepted on that evidence.                           |
-| Explicit stop clause                                                            | 33 conditions; 4 runs accepted through it                                     | "Or stop and report when every remaining step waits on a parked question."                                                       |
-| Parking a question with options and a recommendation, then taking the next item | 9 of 12 sessions                                                              | "Now I will park the six design questions in `TODO.md`, each with a recommendation and an alternative, for the owner to answer." |
-| Recording each judgement call with how to undo it                               | 4 sessions                                                                    | "Each of these calls is recorded in the decision record's implementation notes, with how to undo it."                            |
-| Write-back at each slice boundary                                               | 10 of 12 sessions                                                             | The agent committed a ledger update after every landed item, and the next verdict could cite it.                                 |
-| A standing boundary list inside the goal                                        | 24 conditions: no push, no deploy, no secrets                                 | "Never push, publish, or use real agent or MCP logins; park those steps ... and continue."                                       |
-| Separate review lanes while the agent waited                                    | most runs of three hours or more                                              | Code, security, and conformance reviews ran in parallel lanes, and the agent merged their findings.                              |
-| Closing runs after the last commit                                              | 11 runs passed with no rejection                                              | The agent reran its checks after the final edit instead of citing earlier ones.                                                  |
+| Behaviour | Where it appeared | Example |
+| -- | -- | -- |
+| Goal condition names a ledger the agent keeps current | 36 of 38 conditions | "Every item in the checkpoint shows a commit SHA or parked with its TODO heading." |
+| Closing evidence that a command prints | 20 conditions name a clean `git status` or an exit code after the last commit | A condition ended with `git status --short` printing nothing, and the judge accepted on that evidence. |
+| Explicit stop clause | 33 conditions; 4 runs accepted through it | "Or stop and report when every remaining step waits on a parked question." |
+| Parking a question with options and a recommendation, then taking the next item | 9 of 12 sessions | "Now I will park the six design questions in `TODO.md`, each with a recommendation and an alternative, for the owner to answer." |
+| Recording each judgement call with how to undo it | 4 sessions | "Each of these calls is recorded in the decision record's implementation notes, with how to undo it." |
+| Write-back at each slice boundary | 10 of 12 sessions | The agent committed a ledger update after every landed item, and the next verdict could cite it. |
+| A standing boundary list inside the goal | 24 conditions: no push, no deploy, no secrets | "Never push, publish, or use real agent or MCP logins; park those steps ... and continue." |
+| Separate review lanes while the agent waited | most runs of three hours or more | Code, security, and conformance reviews ran in parallel lanes, and the agent merged their findings. |
+| Closing runs after the last commit | 11 runs passed with no rejection | The agent reran its checks after the final edit instead of citing earlier ones. |
 
 Two of the longest runs show the pattern at its best. One ran ten hours with two rejections and landed four slices.\
 Another ran 13 hours with none and ended when the user wound it down. Both had a parked-question rule in the goal text\

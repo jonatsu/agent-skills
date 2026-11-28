@@ -8,12 +8,12 @@ of the OWASP FSTM series).
 
 ## Converting a dump to raw binary
 
-| Format                   | Marker                           | Converts with                         |
-| ------------------------ | -------------------------------- | ------------------------------------- |
-| Intel HEX                | line starts with `:`             | `Intel_Hex2Bin`, `SRecord`            |
-| SREC / Motorola S-record | line starts with `S`             | `SRecord`                             |
-| Hexdump / hex string     | address, hex-byte, ASCII columns | `xxd -r`                              |
-| Base64                   | printable-only encoding          | a scripting language's base64 library |
+| Format | Marker | Converts with |
+| -- | -- | -- |
+| Intel HEX | line starts with `:` | `Intel_Hex2Bin`, `SRecord` |
+| SREC / Motorola S-record | line starts with `S` | `SRecord` |
+| Hexdump / hex string | address, hex-byte, ASCII columns | `xxd -r` |
+| Base64 | printable-only encoding | a scripting language's base64 library |
 
 ## Screening out-of-band and parity data
 

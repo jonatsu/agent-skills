@@ -167,10 +167,10 @@ GCC.
 
 ### Yocto
 
-| Recipe type                     | Database                                                                                            |
-| ------------------------------- | --------------------------------------------------------------------------------------------------- |
-| Inherits `cmake`                | The class always passes `-DCMAKE_EXPORT_COMPILE_COMMANDS:BOOL=ON`; the file lands in `B`.           |
-| Inherits `meson`                | Meson writes it by default.                                                                         |
+| Recipe type | Database |
+| -- | -- |
+| Inherits `cmake` | The class always passes `-DCMAKE_EXPORT_COMPILE_COMMANDS:BOOL=ON`; the file lands in `B`. |
+| Inherits `meson` | Meson writes it by default. |
 | Kernel, `cml1`, or `u-boot.inc` | No support in OE-core. Run the in-tree make target or script against `B` after a build (inference). |
 
 Find `B` with `bitbake-getvar -r <recipe> B` or `bitbake -e <recipe>` (standard BitBake commands, not checked against
@@ -227,12 +227,12 @@ so rebuild it then.
 
 ### MCU SDKs
 
-| SDK         | Database                                                                                                       |
-| ----------- | -------------------------------------------------------------------------------------------------------------- |
-| Zephyr      | `west build -p auto -b <board> <app>` always writes `build/compile_commands.json`.                             |
-| ESP-IDF     | `idf.py set-target <chip> && idf.py reconfigure` writes `build/compile_commands.json`.                         |
-| Pico SDK    | Put `set(CMAKE_EXPORT_COMPILE_COMMANDS ON)` near the top of `CMakeLists.txt`; configure writes it to `build/`. |
-| STM32CubeMX | Configure with `-DCMAKE_EXPORT_COMPILE_COMMANDS=ON` and CubeMX's `gcc-arm-none-eabi.cmake` toolchain file.     |
+| SDK | Database |
+| -- | -- |
+| Zephyr | `west build -p auto -b <board> <app>` always writes `build/compile_commands.json`. |
+| ESP-IDF | `idf.py set-target <chip> && idf.py reconfigure` writes `build/compile_commands.json`. |
+| Pico SDK | Put `set(CMAKE_EXPORT_COMPILE_COMMANDS ON)` near the top of `CMakeLists.txt`; configure writes it to `build/`. |
+| STM32CubeMX | Configure with `-DCMAKE_EXPORT_COMPILE_COMMANDS=ON` and CubeMX's `gcc-arm-none-eabi.cmake` toolchain file. |
 
 The Pico entry rests on a maintainer reply in a VS Code extension issue, and the CubeMX entry on a forum log, not on
 the vendors' documentation. CubeMX owns the generated `CMakeLists.txt`, so pass the option on the command line

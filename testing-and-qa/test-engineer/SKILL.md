@@ -87,15 +87,15 @@ import, a bad config, or an absent binary is an environment failure. Report it a
 diagnostic, not as a failing suite. Decide this before any verdict, because the exit-status rule alone would
 score a missing package as broken code.
 
-| Claim                          | What proves it                    | What does not prove it        |
-| ------------------------------ | --------------------------------- | ----------------------------- |
-| Tests pass                     | This run's output, 0 failures     | An earlier run, "should pass" |
-| Bug is fixed                   | The original symptom, retested    | The code changed              |
-| Regression test works          | Seen red before green             | It passes now                 |
-| Coverage is adequate           | Named risks mapped to named tests | A percentage                  |
-| Suite is green                 | Exit status read, skips counted   | Nothing scrolled past in red  |
-| Tests would catch a regression | Mutants introduced and killed     | The suite passing             |
-| New tool works                 | A run on its real target          | Its fixture suite passing     |
+| Claim | What proves it | What does not prove it |
+| -- | -- | -- |
+| Tests pass | This run's output, 0 failures | An earlier run, "should pass" |
+| Bug is fixed | The original symptom, retested | The code changed |
+| Regression test works | Seen red before green | It passes now |
+| Coverage is adequate | Named risks mapped to named tests | A percentage |
+| Suite is green | Exit status read, skips counted | Nothing scrolled past in red |
+| Tests would catch a regression | Mutants introduced and killed | The suite passing |
+| New tool works | A run on its real target | Its fixture suite passing |
 
 Run a new tool against the real target it was built for, as its own gate after the suite is green. Fixtures
 encode the author's model of the input. Where the target is read-only or someone else's, run the read-only

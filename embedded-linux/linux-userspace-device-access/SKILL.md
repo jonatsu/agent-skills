@@ -61,18 +61,18 @@ versions. Version-dependent facts follow:
 
 ## Choose the Interface
 
-| Device                | Use                                                                      | Avoid                                         |
-| --------------------- | ------------------------------------------------------------------------ | --------------------------------------------- |
-| GPIO line             | `/dev/gpiochipN` through libgpiod                                        | `/sys/class/gpio` where the chardev exists    |
-| I2C chip              | `/dev/i2c-N` with `I2C_RDWR`, or the `libi2c` SMBus helpers              | `I2C_SLAVE_FORCE` on a driver-owned address   |
-| SPI chip              | `/dev/spidevB.C` with `SPI_IOC_MESSAGE`                                  | `compatible = "spidev"` in a device tree      |
-| Memory-mapped block   | UIO with a small kernel part; VFIO for PCI behind an IOMMU               | `/dev/mem` in anything that ships             |
-| Serial or RS-485 port | termios in raw mode, `TIOCSRS485` for RS-485                             | Canonical mode for binary protocols           |
-| Buttons, touch, keys  | evdev, `/dev/input/eventN`                                               | Polling GPIO for a button `gpio-keys` handles |
-| LED and backlight     | `/sys/class/leds/` and `/sys/class/backlight/`, `brightness`             | Toggling the LED's GPIO line                  |
-| Sensors               | hwmon or IIO attributes and buffers                                      | Raw bus access to a chip with a driver        |
-| Watchdog              | systemd's `RuntimeWatchdogSec=` and `WatchdogSec=`; else `/dev/watchdog` | Two programs opening the device               |
-| Device arrival        | sd-device or libudev monitors, filtered by subsystem                     | Polling `/dev` for a node                     |
+| Device | Use | Avoid |
+| -- | -- | -- |
+| GPIO line | `/dev/gpiochipN` through libgpiod | `/sys/class/gpio` where the chardev exists |
+| I2C chip | `/dev/i2c-N` with `I2C_RDWR`, or the `libi2c` SMBus helpers | `I2C_SLAVE_FORCE` on a driver-owned address |
+| SPI chip | `/dev/spidevB.C` with `SPI_IOC_MESSAGE` | `compatible = "spidev"` in a device tree |
+| Memory-mapped block | UIO with a small kernel part; VFIO for PCI behind an IOMMU | `/dev/mem` in anything that ships |
+| Serial or RS-485 port | termios in raw mode, `TIOCSRS485` for RS-485 | Canonical mode for binary protocols |
+| Buttons, touch, keys | evdev, `/dev/input/eventN` | Polling GPIO for a button `gpio-keys` handles |
+| LED and backlight | `/sys/class/leds/` and `/sys/class/backlight/`, `brightness` | Toggling the LED's GPIO line |
+| Sensors | hwmon or IIO attributes and buffers | Raw bus access to a chip with a driver |
+| Watchdog | systemd's `RuntimeWatchdogSec=` and `WatchdogSec=`; else `/dev/watchdog` | Two programs opening the device |
+| Device arrival | sd-device or libudev monitors, filtered by subsystem | Polling `/dev` for a node |
 
 This step is done when each device the code touches has its interface named, and that interface exists in the
 target kernel. For each bus interface, its traps, and `/dev/mem`, read [references/buses.md](references/buses.md).

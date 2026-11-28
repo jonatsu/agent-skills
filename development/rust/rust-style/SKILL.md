@@ -13,12 +13,12 @@ Everyday Rust defaults for code whose conventions are not already settled. This 
 need judgment in ordinary code and hands each detailed subject to its specialist. Load the specialist when the
 task reaches its subject:
 
-| Subject                                                       | Skill                 |
-| ------------------------------------------------------------- | --------------------- |
-| Error types, `Result` boundaries, thiserror and anyhow        | `rust-error-handling` |
-| tokio, tasks, cancellation, shutdown, and async traits        | `rust-async`          |
+| Subject | Skill |
+| -- | -- |
+| Error types, `Result` boundaries, thiserror and anyhow | `rust-error-handling` |
+| tokio, tasks, cancellation, shutdown, and async traits | `rust-async` |
 | Child processes, pseudo-terminals, signals, and exit statuses | `rust-unix-processes` |
-| Unit, integration, snapshot, property, and command-line tests | `rust-testing`        |
+| Unit, integration, snapshot, property, and command-line tests | `rust-testing` |
 
 Current known: Rust 1.99.1, checked on 2026-11-08 against the Rust release notes, the Edition Guide, the Cargo
 book, and clippy's own output. Confirm a version fact with `rustc --version` and the release notes at

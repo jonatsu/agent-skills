@@ -17,10 +17,10 @@ In `pyproject.toml` the table is `[tool.pytest.ini_options]`.
 **`[tool.pytest]` is ignored by pytest 8 and earlier.** Measured 2026-09-04 with identical settings containing
 a deliberately invalid flag in `addopts`:
 
-| pytest | Behavior with a bare `[tool.pytest]` table  |
-| ------ | ------------------------------------------- |
-| 8.3.5  | Ignored the table entirely; the run passed  |
-| 9.1.1  | Read the table; errored on the invalid flag |
+| pytest | Behavior with a bare `[tool.pytest]` table |
+| -- | -- |
+| 8.3.5 | Ignored the table entirely; the run passed |
+| 9.1.1 | Read the table; errored on the invalid flag |
 
 The consequence is worse than a missing setting: `--cov-fail-under=80` written under `[tool.pytest]` on
 pytest 8 produces a green run with no coverage gate at all. Use `[tool.pytest.ini_options]`, which is correct
@@ -47,13 +47,13 @@ markers = [
 filterwarnings = ["error"]
 ```
 
-| Setting                      | Why                                                                       |
-| ---------------------------- | ------------------------------------------------------------------------- |
-| `testpaths`                  | A bare `pytest` collects only there, so the run is fast and predictable   |
-| `pythonpath`                 | Makes a `src/` layout importable without installing                       |
-| `--strict-markers`           | An unregistered marker becomes an error instead of a silent no-op         |
-| `--strict-config`            | An unknown config key becomes an error                                    |
-| `--import-mode=importlib`    | Avoids the `sys.path` manipulation of the legacy prepend mode             |
+| Setting | Why |
+| -- | -- |
+| `testpaths` | A bare `pytest` collects only there, so the run is fast and predictable |
+| `pythonpath` | Makes a `src/` layout importable without installing |
+| `--strict-markers` | An unregistered marker becomes an error instead of a silent no-op |
+| `--strict-config` | An unknown config key becomes an error |
+| `--import-mode=importlib` | Avoids the `sys.path` manipulation of the legacy prepend mode |
 | `filterwarnings = ["error"]` | Turns a deprecation warning into a failure while it is still cheap to fix |
 
 `filterwarnings = ["error"]` is the one to adopt deliberately. It is the difference between finding out about

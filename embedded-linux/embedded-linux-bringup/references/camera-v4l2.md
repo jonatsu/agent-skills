@@ -106,14 +106,14 @@ A clean result narrows the investigation only for the exercised cases.
 
 ## Common Failure Buckets
 
-| Symptom                               | Likely cause                                                                                |
-| ------------------------------------- | ------------------------------------------------------------------------------------------- |
-| No device match / probe not attempted | DTS `compatible` wrong, Kconfig disabled, missing module, wrong bus number                  |
-| Probe resource failure                | Clock, regulator, GPIO, reset timing, or incomplete endpoint graph                          |
-| Chip-ID failure                       | Wrong bus address, power-up sequence, clock/reset not deasserted, register timing           |
-| No `/dev/video*`                      | Registration or media graph failure, node management, numbering, namespace or device policy |
-| Stream failure / no frames            | Format mismatch, CSI lane config wrong, DMA/buffer issue, unsupported mode                  |
-| Bad image / garbled colours           | Bayer order wrong, colorspace mismatch, wrong stride, crop region, sensor-mode mismatch     |
+| Symptom | Likely cause |
+| -- | -- |
+| No device match / probe not attempted | DTS `compatible` wrong, Kconfig disabled, missing module, wrong bus number |
+| Probe resource failure | Clock, regulator, GPIO, reset timing, or incomplete endpoint graph |
+| Chip-ID failure | Wrong bus address, power-up sequence, clock/reset not deasserted, register timing |
+| No `/dev/video*` | Registration or media graph failure, node management, numbering, namespace or device policy |
+| Stream failure / no frames | Format mismatch, CSI lane config wrong, DMA/buffer issue, unsupported mode |
+| Bad image / garbled colours | Bayer order wrong, colorspace mismatch, wrong stride, crop region, sensor-mode mismatch |
 
 ## Single-Frame Capture (Testing)
 
@@ -173,12 +173,12 @@ v4l2-ctl -d /dev/video0 --stream-mmap=4 --stream-count=200 --stream-to=/dev/null
 yavta -f UYVY -s 640x480 -c200 -n4 /dev/video0
 ```
 
-| Minimal capture   | Application              | Where the problem is                                                               |
-| ----------------- | ------------------------ | ---------------------------------------------------------------------------------- |
-| Already expensive | —                        | Shared capture path: inspect both the minimal tool's userspace and kernel/DMA cost |
-| Cheap             | Expensive                | Userspace: `memcpy`, format conversion, event-loop structure                       |
-| Cheap             | Cheap, FPS still low     | Sensor mode, bus format and lane count, host throughput ceiling                    |
-| Fine at first     | Degrades over a long run | Buffer leaks, queue starvation, logging left enabled, thermal or scheduler effects |
+| Minimal capture | Application | Where the problem is |
+| -- | -- | -- |
+| Already expensive | — | Shared capture path: inspect both the minimal tool's userspace and kernel/DMA cost |
+| Cheap | Expensive | Userspace: `memcpy`, format conversion, event-loop structure |
+| Cheap | Cheap, FPS still low | Sensor mode, bus format and lane count, host throughput ceiling |
+| Fine at first | Degrades over a long run | Buffer leaks, queue starvation, logging left enabled, thermal or scheduler effects |
 
 Change one thing at a time and keep a before/after metric table. Prove in `perf` or `ftrace` that the wakeup path is
 the bottleneck before restructuring it; edge-triggered `epoll` removes redundant wakeups only where the loop drains

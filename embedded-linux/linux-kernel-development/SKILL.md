@@ -74,16 +74,16 @@ personal formatter profile over a kernel file; it rewrites most of the file.
 
 Match the checks to the change. Each row lists what must pass before the change is ready:
 
-| Change                        | Checks                                                                                                  |
-| ----------------------------- | ------------------------------------------------------------------------------------------------------- |
-| Any C change                  | The tree's `checkpatch.pl --strict` on the patch; a build with `W=1` adding no new warnings             |
-| A Kconfig-guarded change      | Builds with the option on and off, and on each architecture the code supports                           |
-| Pointer annotations or casts  | Sparse: `make C=1` for the files rebuilt, `C=2` for all                                                 |
-| A pattern change across files | `make coccicheck MODE=report` on the affected directories                                               |
-| Device-tree source            | `make CHECK_DTBS=y <vendor>/<board>.dtb`; a plain `make <board>.dtb` runs no schema validation          |
-| Device-tree binding schema    | `make dt_binding_check DT_SCHEMA_FILES=<binding>.yaml`                                                  |
-| A patch series                | Each commit builds on its own: `git rebase -x 'make -j"$(nproc)" <affected-dir>/' <base>`               |
-| Runtime behaviour             | KASAN, UBSAN, and lockdep in one debug build; KCSAN in a second build, because it excludes KASAN; KUnit |
+| Change | Checks |
+| -- | -- |
+| Any C change | The tree's `checkpatch.pl --strict` on the patch; a build with `W=1` adding no new warnings |
+| A Kconfig-guarded change | Builds with the option on and off, and on each architecture the code supports |
+| Pointer annotations or casts | Sparse: `make C=1` for the files rebuilt, `C=2` for all |
+| A pattern change across files | `make coccicheck MODE=report` on the affected directories |
+| Device-tree source | `make CHECK_DTBS=y <vendor>/<board>.dtb`; a plain `make <board>.dtb` runs no schema validation |
+| Device-tree binding schema | `make dt_binding_check DT_SCHEMA_FILES=<binding>.yaml` |
+| A patch series | Each commit builds on its own: `git rebase -x 'make -j"$(nproc)" <affected-dir>/' <base>` |
+| Runtime behaviour | KASAN, UBSAN, and lockdep in one debug build; KCSAN in a second build, because it excludes KASAN; KUnit |
 
 For a debug build, merge the tree's `kernel/configs/debug.config` where it exists:
 `make ARCH=<arch> <defconfig> debug.config`.

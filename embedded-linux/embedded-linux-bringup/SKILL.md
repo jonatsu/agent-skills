@@ -33,18 +33,18 @@ clarification when the next action exceeds the established scope. Report missing
 
 Read a reference when its branch applies.
 
-| Task                                                             | Reference                                                           |
-| ---------------------------------------------------------------- | ------------------------------------------------------------------- |
-| Driver probe, resources, I2C/SPI/UART/MMC/GPIO, calibration      | [Device tree and drivers](references/device-tree-driver-bringup.md) |
-| Compile, validate, compare, or apply a DTB/overlay               | [Device tree tools](references/device-tree-tooling.md)              |
-| Boot handoff, console, root mount, init, missing device nodes    | [Board bring-up](references/board-bringup-checklist.md)             |
-| Toolchain, SDK, sysroot, cross-build, ELF/ABI mismatch           | [Cross-compilation](references/cross-compilation.md)                |
-| Userspace/kernel debugging, tracing, profiling, crash analysis   | The `embedded-linux-debugging` skill                                |
-| Capturing boot logs, console port and baud, interrupting U-Boot  | The `serial-console-debugging` skill                                |
-| Sensor/media graph, video registration, capture, performance     | [Camera and V4L2](references/camera-v4l2.md)                        |
-| Artifact identity and compatible QEMU iteration                  | [Deploy and iterate](references/deploy-and-iterate.md)              |
-| Update installation, boot confirmation, rollback/recovery faults | [Update diagnostics](references/ota-updates.md)                     |
-| dm-verity mapping, root hash, verified-rootfs boot faults        | [Rootfs integrity](references/rootfs-integrity.md)                  |
+| Task | Reference |
+| -- | -- |
+| Driver probe, resources, I2C/SPI/UART/MMC/GPIO, calibration | [Device tree and drivers](references/device-tree-driver-bringup.md) |
+| Compile, validate, compare, or apply a DTB/overlay | [Device tree tools](references/device-tree-tooling.md) |
+| Boot handoff, console, root mount, init, missing device nodes | [Board bring-up](references/board-bringup-checklist.md) |
+| Toolchain, SDK, sysroot, cross-build, ELF/ABI mismatch | [Cross-compilation](references/cross-compilation.md) |
+| Userspace/kernel debugging, tracing, profiling, crash analysis | The `embedded-linux-debugging` skill |
+| Capturing boot logs, console port and baud, interrupting U-Boot | The `serial-console-debugging` skill |
+| Sensor/media graph, video registration, capture, performance | [Camera and V4L2](references/camera-v4l2.md) |
+| Artifact identity and compatible QEMU iteration | [Deploy and iterate](references/deploy-and-iterate.md) |
+| Update installation, boot confirmation, rollback/recovery faults | [Update diagnostics](references/ota-updates.md) |
+| dm-verity mapping, root hash, verified-rootfs boot faults | [Rootfs integrity](references/rootfs-integrity.md) |
 
 Build-system integration belongs to **buildroot-development** or **yocto-openembedded-development**;
 multi-repository build orchestration belongs to **kas-build-orchestration**.

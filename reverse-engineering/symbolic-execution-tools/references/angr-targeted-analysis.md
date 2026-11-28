@@ -9,12 +9,12 @@ explicit handling; turning off shared-library loading does not implement their s
 
 Select the constructor deliberately:
 
-| Constructor       | Intended boundary          | Required justification                                                   |
-| ----------------- | -------------------------- | ------------------------------------------------------------------------ |
-| `entry_state`     | Main binary entry          | Arguments, environment, stdin/files, and loader expectations             |
-| `full_init_state` | Initializers before entry  | Supported initialization and environment model                           |
-| `call_state`      | One function call          | Prototype, calling convention, arguments, pointed-to memory, globals     |
-| `blank_state`     | Arbitrary machine location | Every consumed register, memory range, stack effect, and path assumption |
+| Constructor | Intended boundary | Required justification |
+| -- | -- | -- |
+| `entry_state` | Main binary entry | Arguments, environment, stdin/files, and loader expectations |
+| `full_init_state` | Initializers before entry | Supported initialization and environment model |
+| `call_state` | One function call | Prototype, calling convention, arguments, pointed-to memory, globals |
+| `blank_state` | Arbitrary machine location | Every consumed register, memory range, stack effect, and path assumption |
 
 Inspect warnings about unconstrained state. Determine whether those bytes/registers are legitimate inputs or missing\
 setup. Do not use blanket unconstrained-state suppression as evidence that initialization is correct. For a function,\

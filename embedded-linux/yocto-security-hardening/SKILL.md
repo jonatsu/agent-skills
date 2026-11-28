@@ -33,47 +33,47 @@ debugging; the table below names the owner of each. MAC policy authoring is a st
 
 ### Route to a sibling skill
 
-| Task                                                                                        | Skill                              |
-| ------------------------------------------------------------------------------------------- | ---------------------------------- |
-| Auditing a built image, running an auditor or an oeqa suite, reading a result, gating in CI | **yocto-security-audit**           |
-| CVEs affecting an image, SBOM generation, VEX, a CVE release gate                           | **yocto-vulnerability-management** |
-| BitBake mechanics, recipes, `.bbappend`, sstate mechanics, licence obligations              | **yocto-openembedded-development** |
-| U-Boot verified boot, FIT verification, console lockdown, boot scripts                      | **u-boot-development**             |
-| Runtime kernel, driver, verity or OTA behaviour on a booted board                           | **embedded-linux-bringup**         |
-| `.kas.yml` orchestration                                                                    | **kas-build-orchestration**        |
-| Buildroot equivalents                                                                       | **buildroot-development**          |
+| Task | Skill |
+| -- | -- |
+| Auditing a built image, running an auditor or an oeqa suite, reading a result, gating in CI | **yocto-security-audit** |
+| CVEs affecting an image, SBOM generation, VEX, a CVE release gate | **yocto-vulnerability-management** |
+| BitBake mechanics, recipes, `.bbappend`, sstate mechanics, licence obligations | **yocto-openembedded-development** |
+| U-Boot verified boot, FIT verification, console lockdown, boot scripts | **u-boot-development** |
+| Runtime kernel, driver, verity or OTA behaviour on a booted board | **embedded-linux-bringup** |
+| `.kas.yml` orchestration | **kas-build-orchestration** |
+| Buildroot equivalents | **buildroot-development** |
 
 ### Route the task to a reference
 
-| Task or symptom                                                                                       | Reference                                     |
-| ----------------------------------------------------------------------------------------------------- | --------------------------------------------- |
-| A setting's name does not match its effect; "I set this, why is it not doing that"                    | `references/misleading-controls.md`           |
-| Feature and package reduction, root credentials, read-only rootfs, `/etc` overlays, service privilege | `references/image-attack-surface.md`          |
-| `security_flags.inc`, FORTIFY/RELRO/PIE/stack protector, `checksec`, packaging QA checks              | `references/compiler-and-binary-hardening.md` |
-| Kernel config fragments, `kernel_configcheck` audit levels, `kernel-hardening-checker`, MAC packaging | `references/kernel-hardening.md`              |
-| Signed FIT, dm-verity, initramfs bundling, IMA/EVM wiring, key handling                               | `references/chain-of-trust-wiring.md`         |
-| sstate and mirror trust, `SRC_URI` checksums, `AUTOREV`, reproducibility, release gates               | `references/build-and-supply-chain-trust.md`  |
-| LUKS/dm-crypt, fscrypt, TPM2 key sealing, and which threat a design actually covers                   | `references/storage-encryption.md`            |
-| What is listening, firewalling it, the legacy-vs-nft split, ssh exposure                              | `references/network-and-services.md`          |
-| Choosing and wiring AppArmor, SELinux or SMACK, and confirming one is enforcing                       | `references/mac-frameworks.md`                |
-| How to check something host-side or on target; writing an oeqa assertion; the three-image pattern     | `references/verification-workflows.md`        |
-| What `meta-security` provides; judging a third-party security layer                                   | `references/meta-security-layer-map.md`       |
+| Task or symptom | Reference |
+| -- | -- |
+| A setting's name does not match its effect; "I set this, why is it not doing that" | `references/misleading-controls.md` |
+| Feature and package reduction, root credentials, read-only rootfs, `/etc` overlays, service privilege | `references/image-attack-surface.md` |
+| `security_flags.inc`, FORTIFY/RELRO/PIE/stack protector, `checksec`, packaging QA checks | `references/compiler-and-binary-hardening.md` |
+| Kernel config fragments, `kernel_configcheck` audit levels, `kernel-hardening-checker`, MAC packaging | `references/kernel-hardening.md` |
+| Signed FIT, dm-verity, initramfs bundling, IMA/EVM wiring, key handling | `references/chain-of-trust-wiring.md` |
+| sstate and mirror trust, `SRC_URI` checksums, `AUTOREV`, reproducibility, release gates | `references/build-and-supply-chain-trust.md` |
+| LUKS/dm-crypt, fscrypt, TPM2 key sealing, and which threat a design actually covers | `references/storage-encryption.md` |
+| What is listening, firewalling it, the legacy-vs-nft split, ssh exposure | `references/network-and-services.md` |
+| Choosing and wiring AppArmor, SELinux or SMACK, and confirming one is enforcing | `references/mac-frameworks.md` |
+| How to check something host-side or on target; writing an oeqa assertion; the three-image pattern | `references/verification-workflows.md` |
+| What `meta-security` provides; judging a third-party security layer | `references/meta-security-layer-map.md` |
 
 ## Controls whose names misdescribe their effect
 
 Know these exist before reading any configuration. Full mechanism and verification in
 `references/misleading-controls.md`.
 
-| Setting                              | What it actually does                                                                   |
-| ------------------------------------ | --------------------------------------------------------------------------------------- |
-| `empty-root-password`                | **Permits**; the zap step runs when the feature is *absent*, and only rewrites `root::` |
-| `serial-autologin-root`              | Inert alone; the gate needs `empty-root-password` **as well**                           |
-| `read-only-rootfs-delayed-postinsts` | **Disables** the check that would fail the build; defers writes to first boot           |
-| `read-only-rootfs`                   | Edits `/etc/fstab` lines matching `/dev/root`; the kernel command line still decides    |
-| the `security` `DISTRO_FEATURE`      | Adds **nothing** alone; gates four further feature conditions                           |
-| `IMAGE_INSTALL:remove`               | Metadata edit: a no-op against transitively pulled packages; use `PACKAGE_EXCLUDE`      |
-| `BB_SIGNATURE_HANDLER`               | A task-hash handler, not a signer; falls back to `noop` on a typo                       |
-| `CONFIG_FIT_SIGNATURE`               | Enables verification; *requiring* it is `mkimage -r` plus `UBOOT_SIGN_ENABLE = "1"`     |
+| Setting | What it actually does |
+| -- | -- |
+| `empty-root-password` | **Permits**; the zap step runs when the feature is *absent*, and only rewrites `root::` |
+| `serial-autologin-root` | Inert alone; the gate needs `empty-root-password` **as well** |
+| `read-only-rootfs-delayed-postinsts` | **Disables** the check that would fail the build; defers writes to first boot |
+| `read-only-rootfs` | Edits `/etc/fstab` lines matching `/dev/root`; the kernel command line still decides |
+| the `security` `DISTRO_FEATURE` | Adds **nothing** alone; gates four further feature conditions |
+| `IMAGE_INSTALL:remove` | Metadata edit: a no-op against transitively pulled packages; use `PACKAGE_EXCLUDE` |
+| `BB_SIGNATURE_HANDLER` | A task-hash handler, not a signer; falls back to `noop` on a typo |
+| `CONFIG_FIT_SIGNATURE` | Enables verification; *requiring* it is `mkimage -r` plus `UBOOT_SIGN_ENABLE = "1"` |
 
 ## Release gate
 
@@ -84,15 +84,15 @@ feature validity all move.
 
 Guidance here is release-general with deltas named inline. The deltas that change a security answer:
 
-| Change                                                                                 | Release                                                                 |
-| -------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
-| `textrel` and `buildpaths` QA checks become `ERROR_QA`                                 | 5.1 Styhead                                                             |
-| `debug-tweaks` removed; four standalone features remain                                | 5.2 Walnascar                                                           |
-| `kernel-fitimage.bbclass` removed; the `linux-yocto-fitimage` recipe builds FIT images | 5.3 Whinlatter                                                          |
-| `defaultsetup.conf` requires `security_flags.inc` for every build                      | 6.0 Wrynose; before that only `poky.conf` requires it                   |
-| `INIT_MANAGER` default `none` → `systemd`                                              | 6.0 Wrynose                                                             |
-| `cve-check` removed, replaced by out-of-build checking                                 | 6.0 Wrynose; present through 5.3                                        |
-| Security chapter moved to `security-manual/`                                           | 6.0 Wrynose; the unversioned `dev-manual/vulnerabilities.html` is a 404 |
+| Change | Release |
+| -- | -- |
+| `textrel` and `buildpaths` QA checks become `ERROR_QA` | 5.1 Styhead |
+| `debug-tweaks` removed; four standalone features remain | 5.2 Walnascar |
+| `kernel-fitimage.bbclass` removed; the `linux-yocto-fitimage` recipe builds FIT images | 5.3 Whinlatter |
+| `defaultsetup.conf` requires `security_flags.inc` for every build | 6.0 Wrynose; before that only `poky.conf` requires it |
+| `INIT_MANAGER` default `none` → `systemd` | 6.0 Wrynose |
+| `cve-check` removed, replaced by out-of-build checking | 6.0 Wrynose; present through 5.3 |
+| Security chapter moved to `security-manual/` | 6.0 Wrynose; the unversioned `dev-manual/vulnerabilities.html` is a 404 |
 
 ## Knowledge-refresh gate
 
@@ -100,14 +100,14 @@ Guidance here is release-general with deltas named inline. The deltas that chang
 refresh from it before answering.** Assuming the model already knows a security fact assumes its training data
 is current, which for security guidance is unsafe.
 
-| Subject                                  | Refresh from                                                                      |
-| ---------------------------------------- | --------------------------------------------------------------------------------- |
-| A variable, class or feature's behaviour | the class source at the reader's ref, then the release-matched reference manual   |
-| Which kernel symbols to set              | the kernel's `Documentation/security/self-protection.rst` for that kernel version |
-| A layer's release coverage or licence    | that layer's `layer.conf` **on the branch in use**, and its own `LICENSE` file    |
-| Documentation location                   | `docs.yoctoproject.org/<codename>/…`; the chapter moved between releases          |
-| A tool's options or output format        | the version the recipe pins, not the tool's current README                        |
-| A removed feature or a moved default     | the Migration Guide for that release, under `docs.yoctoproject.org/<codename>/`   |
+| Subject | Refresh from |
+| -- | -- |
+| A variable, class or feature's behaviour | the class source at the reader's ref, then the release-matched reference manual |
+| Which kernel symbols to set | the kernel's `Documentation/security/self-protection.rst` for that kernel version |
+| A layer's release coverage or licence | that layer's `layer.conf` **on the branch in use**, and its own `LICENSE` file |
+| Documentation location | `docs.yoctoproject.org/<codename>/…`; the chapter moved between releases |
+| A tool's options or output format | the version the recipe pins, not the tool's current README |
+| A removed feature or a moved default | the Migration Guide for that release, under `docs.yoctoproject.org/<codename>/` |
 
 Probe upstream at `git.openembedded.org/openembedded-core` (codename branches) and
 `git.openembedded.org/bitbake` (`yocto-5.3`-style tags). As of 2026-11-18, **`poky` is being wound down**: its

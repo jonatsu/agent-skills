@@ -6,18 +6,18 @@ EN 301 549 V4.1.1 (2026-09), "Accessibility requirements for ICT products and se
 harmonised standard from ETSI, CEN, and CENELEC. It is based on WCAG 2.2. Its text may not be copied, so cite it
 by clause number and title only.
 
-| Clause | Covers                                                                                                                                    |
-| ------ | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| 4      | Functional performance criteria: use without vision, with limited vision, without hearing, with limited manipulation or reach, and others |
-| 5      | Generic requirements, including closed functionality, biometrics, and tactile operable parts                                              |
-| 6      | Real-time two-way communication: voice, real-time text, video                                                                             |
-| 7      | Video: subtitles, audio description, user controls                                                                                        |
-| 8      | Hardware: speech output, reach and display location of stationary ICT, operable parts, colour                                             |
-| 9      | Web content: WCAG 2.2, criterion by criterion, plus user preferences                                                                      |
-| 10     | Non-web documents                                                                                                                         |
-| 11     | Non-web software, including mobile apps                                                                                                   |
-| 12     | Documentation and support services                                                                                                        |
-| 13     | Relay and emergency services                                                                                                              |
+| Clause | Covers |
+| -- | -- |
+| 4 | Functional performance criteria: use without vision, with limited vision, without hearing, with limited manipulation or reach, and others |
+| 5 | Generic requirements, including closed functionality, biometrics, and tactile operable parts |
+| 6 | Real-time two-way communication: voice, real-time text, video |
+| 7 | Video: subtitles, audio description, user controls |
+| 8 | Hardware: speech output, reach and display location of stationary ICT, operable parts, colour |
+| 9 | Web content: WCAG 2.2, criterion by criterion, plus user preferences |
+| 10 | Non-web documents |
+| 11 | Non-web software, including mobile apps |
+| 12 | Documentation and support services |
+| 13 | Relay and emergency services |
 
 Each requirement starts with a condition, "Where ICT …", and applies only when the condition holds. Meeting
 clauses 9.1 to 9.4 and 9.6 equals WCAG 2.2 Level AA. Clause 9 also holds 9.7, which WCAG does not contain. A web
@@ -61,14 +61,14 @@ Laws often cite an older WCAG version than 2.2. Design to 2.2, which also meets 
 the version the user's law names. These facts were checked on 2026-11-16 and change; recheck a date before
 relying on it.
 
-| Instrument                                                                      | Cites                                                                                   |
-| ------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
-| EU Web Accessibility Directive (2016/2102), public sector sites and apps        | EN 301 549 V3.2.1, based on WCAG 2.1 AA, through Implementing Decision 2021/1339        |
+| Instrument | Cites |
+| -- | -- |
+| EU Web Accessibility Directive (2016/2102), public sector sites and apps | EN 301 549 V3.2.1, based on WCAG 2.1 AA, through Implementing Decision 2021/1339 |
 | European Accessibility Act (2019/882), products and services since 28 June 2025 | No harmonised standard cited yet; V4.1.1 (WCAG 2.2) is written for it but not yet cited |
-| US Section 508 (36 CFR 1194)                                                    | WCAG 2.0 A and AA                                                                       |
-| US ADA Title II rule (28 CFR 35.200)                                            | WCAG 2.1 A and AA; compliance from 26 April 2027 or 26 April 2028 by entity size        |
-| US HHS Section 504 rule (45 CFR 84.84)                                          | WCAG 2.1 A and AA                                                                       |
-| UK public sector (GOV.UK Service Manual)                                        | WCAG 2.2 AA as the minimum                                                              |
+| US Section 508 (36 CFR 1194) | WCAG 2.0 A and AA |
+| US ADA Title II rule (28 CFR 35.200) | WCAG 2.1 A and AA; compliance from 26 April 2027 or 26 April 2028 by entity size |
+| US HHS Section 504 rule (45 CFR 84.84) | WCAG 2.1 A and AA |
+| UK public sector (GOV.UK Service Manual) | WCAG 2.2 AA as the minimum |
 
 These are pointers, not legal advice. Tell the user to confirm a legal obligation with the regulation's own text
 or a lawyer.

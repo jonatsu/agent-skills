@@ -52,13 +52,13 @@ Then run `direnv allow`. `flake.nix`, `flake.lock`, `.envrc`, and the direnvrc f
 
 Extra arguments after the flake expression forward to `nix print-dev-env`:
 
-| Need                                             | Line                                |
-| ------------------------------------------------ | ----------------------------------- |
-| Select an output                                 | `use flake .#myShell`               |
-| External flake                                   | `use flake ~/flakes#project`        |
-| Auto-accept the flake's `nixConfig`              | `use flake . --accept-flake-config` |
-| Impure eval (flake reads ambient env/paths)      | `use flake . --impure`              |
-| Watch an extra input (call _before_ `use flake`) | `watch_file ./nix/foo.nix`          |
+| Need | Line |
+| -- | -- |
+| Select an output | `use flake .#myShell` |
+| External flake | `use flake ~/flakes#project` |
+| Auto-accept the flake's `nixConfig` | `use flake . --accept-flake-config` |
+| Impure eval (flake reads ambient env/paths) | `use flake . --impure` |
+| Watch an extra input (call _before_ `use flake`) | `watch_file ./nix/foo.nix` |
 
 `--impure` is a reproducibility smell; add it only if the flake genuinely needs it. The first argument must be the
 flake expression; a leading flag is an error.

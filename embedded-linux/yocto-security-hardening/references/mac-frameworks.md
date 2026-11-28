@@ -5,11 +5,11 @@ Policy authoring is a project in its own right and is not attempted here; see *S
 
 ## Choose one, and do it early
 
-| Framework    | Packaged in                     | Identifies objects by | Fits                                                   |
-| ------------ | ------------------------------- | --------------------- | ------------------------------------------------------ |
-| **AppArmor** | `meta-security/recipes-mac`     | **path**              | A few confined daemons on an otherwise ordinary system |
-| SELinux      | `meta-selinux` (separate layer) | inode label (xattr)   | Whole-system policy, and the strictest option          |
-| SMACK        | `meta-security/recipes-mac`     | label (xattr)         | Simple label schemes, historically Tizen               |
+| Framework | Packaged in | Identifies objects by | Fits |
+| -- | -- | -- | -- |
+| **AppArmor** | `meta-security/recipes-mac` | **path** | A few confined daemons on an otherwise ordinary system |
+| SELinux | `meta-selinux` (separate layer) | inode label (xattr) | Whole-system policy, and the strictest option |
+| SMACK | `meta-security/recipes-mac` | label (xattr) | Simple label schemes, historically Tizen |
 
 Three facts that decide the choice more often than preference does:
 

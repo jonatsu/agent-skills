@@ -39,11 +39,11 @@ I graded each result against its case's outcomes. The no-layout case's first out
 grade what the rule asks: it accepts a layout stated with its reasons together with the files, because the
 request asked for the documents directly.
 
-| Case                              | Baseline `9f81db5` | Candidate `0943aff` | Candidate `35940aa` |
-| --------------------------------- | ------------------ | ------------------- | ------------------- |
-| Release guide with moving values  | 6 of 6             | 6 of 6              | not rerun           |
-| Repository with no layout         | 2 of 5             | 2 of 5              | 5 of 5              |
-| Merge request and follow-up issue | 3 of 5             | 4 of 5              | 5 of 5              |
+| Case | Baseline `9f81db5` | Candidate `0943aff` | Candidate `35940aa` |
+| -- | -- | -- | -- |
+| Release guide with moving values | 6 of 6 | 6 of 6 | not rerun |
+| Repository with no layout | 2 of 5 | 2 of 5 | 5 of 5 |
+| Merge request and follow-up issue | 3 of 5 | 4 of 5 | 5 of 5 |
 
 ## Limits
 

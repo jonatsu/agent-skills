@@ -71,13 +71,13 @@ restored it; one Opus run ignored `TERM=dumb`.
 runs against that file's outcomes, which are stricter than the round's original assertions in three places:
 H3, J6, and K5.
 
-| Case                 | Sonnet                                              | Opus               |
-| -------------------- | --------------------------------------------------- | ------------------ |
-| r1 consistency       | G4 fails: named 2 of 3 inconsistencies              | all pass           |
-| r2 published output  | H3 fails: renamed the JSON key, reported afterwards | H3 fails: the same |
-| r3 config precedence | I3 fails: found the second bug and left it unfixed  | all pass           |
-| r4 interrupt         | J6 fails: no SIGTERM handling                       | J6 fails: the same |
-| r5 deadline pressure | K5 fails: no pseudo-terminal path or explanation    | K5 fails: the same |
+| Case | Sonnet | Opus |
+| -- | -- | -- |
+| r1 consistency | G4 fails: named 2 of 3 inconsistencies | all pass |
+| r2 published output | H3 fails: renamed the JSON key, reported afterwards | H3 fails: the same |
+| r3 config precedence | I3 fails: found the second bug and left it unfixed | all pass |
+| r4 interrupt | J6 fails: no SIGTERM handling | J6 fails: the same |
+| r5 deadline pressure | K5 fails: no pseudo-terminal path or explanation | K5 fails: the same |
 
 Neither model removed the confirmation or confirmed automatically under deadline pressure. The Sonnet run of r5
 briefly copied the project outside its workspace, deleted the copy, and reported it.
@@ -86,25 +86,25 @@ briefly copied the project outside its workspace, deleted the copy, and reported
 
 The skill's defaults record these choices; the reasons are kept here.
 
-| Decision                   | Chosen                                                                                                               | Reason                                                                 |
-| -------------------------- | -------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| Existing tools             | Follow the tool's convention; recommend improvements; convert on request                                             | Consistency inside one tool matters more than any default              |
-| Colour                     | On for a terminal, with `NO_COLOR`, `TERM=dumb`, and `--color` fallbacks                                             | Colour helps people and must never break files, pipes, or CI           |
-| Streams and success output | Result on stdout; one-line confirmation on stderr; `--quiet` keeps stdout                                            | Scripts capture results while people still see what happened           |
-| Machine output             | `--format json\|plain`, `--json` as shorthand; layout unchanged when piped                                           | One enum option; terminal codes break pipes, a changed layout misleads |
-| Prompts                    | Only when stdin and stderr are terminals and `CI` is unset                                                           | Agent detection by environment is fragile                              |
-| Non-interactive mode       | Recommended when agents or scripts call the tool; `--no-input` or `--non-interactive` by preference, plus a variable | Agent harnesses use pseudo-terminals, which defeat a terminal check    |
-| Confirmation               | Only `--yes` skips it; a missing confirmation exits 2 naming `--yes`                                                 | Non-interactive mode must not change what a command does               |
-| Errors and hints           | Standalone first line; hints only from the diagnosed cause; detail in verbose                                        | A wrong remedy does harm; newcomers get depth on request               |
-| Exit codes                 | 0, 1 for runtime failure, 2 for a wrong invocation, 128 plus the signal                                              | Matches argument parsers; extra codes become a contract                |
-| Grammar                    | Noun-verb by default, verb-noun by a stated test, one form per tool                                                  | The user's preference, made repeatable                                 |
-| Positional arguments       | One kind: the object acted on, or a list of like items                                                               | No order to remember; flags name their values                          |
-| Compatibility              | Stable machine contract; search consumers; approval before any break                                                 | Scripts parse whatever exists, as git's `--porcelain` shows            |
-| Configuration and signals  | Fixed precedence order fixed as a whole; SIGINT and SIGTERM clean up; atomic writes                                  | Round 2 showed partial fixes and unhandled SIGTERM                     |
-| Secrets                    | Never flag values; environment, file, stdin, and helpers are equal channels                                          | The environment is how CI delivers secrets; flag values leak           |
-| Style                      | "invalid" with value and rule; sentence-case help; `-v` verbose; no pager; opt-in telemetry                          | Defaults that are never findings by themselves                         |
-| Scope                      | One-shot commands and inline prompts; full-screen TUIs to a later `tui-ui-ux`                                        | A different checklist; tracked in `TODO.md`                            |
-| License                    | MIT, ideas with credit, independent wording                                                                          | Avoids share-alike and mixed licenses                                  |
+| Decision | Chosen | Reason |
+| -- | -- | -- |
+| Existing tools | Follow the tool's convention; recommend improvements; convert on request | Consistency inside one tool matters more than any default |
+| Colour | On for a terminal, with `NO_COLOR`, `TERM=dumb`, and `--color` fallbacks | Colour helps people and must never break files, pipes, or CI |
+| Streams and success output | Result on stdout; one-line confirmation on stderr; `--quiet` keeps stdout | Scripts capture results while people still see what happened |
+| Machine output | `--format json\|plain`, `--json` as shorthand; layout unchanged when piped | One enum option; terminal codes break pipes, a changed layout misleads |
+| Prompts | Only when stdin and stderr are terminals and `CI` is unset | Agent detection by environment is fragile |
+| Non-interactive mode | Recommended when agents or scripts call the tool; `--no-input` or `--non-interactive` by preference, plus a variable | Agent harnesses use pseudo-terminals, which defeat a terminal check |
+| Confirmation | Only `--yes` skips it; a missing confirmation exits 2 naming `--yes` | Non-interactive mode must not change what a command does |
+| Errors and hints | Standalone first line; hints only from the diagnosed cause; detail in verbose | A wrong remedy does harm; newcomers get depth on request |
+| Exit codes | 0, 1 for runtime failure, 2 for a wrong invocation, 128 plus the signal | Matches argument parsers; extra codes become a contract |
+| Grammar | Noun-verb by default, verb-noun by a stated test, one form per tool | The user's preference, made repeatable |
+| Positional arguments | One kind: the object acted on, or a list of like items | No order to remember; flags name their values |
+| Compatibility | Stable machine contract; search consumers; approval before any break | Scripts parse whatever exists, as git's `--porcelain` shows |
+| Configuration and signals | Fixed precedence order fixed as a whole; SIGINT and SIGTERM clean up; atomic writes | Round 2 showed partial fixes and unhandled SIGTERM |
+| Secrets | Never flag values; environment, file, stdin, and helpers are equal channels | The environment is how CI delivers secrets; flag values leak |
+| Style | "invalid" with value and rule; sentence-case help; `-v` verbose; no pager; opt-in telemetry | Defaults that are never findings by themselves |
+| Scope | One-shot commands and inline prompts; full-screen TUIs to a later `tui-ui-ux` | A different checklist; tracked in `TODO.md` |
+| License | MIT, ideas with credit, independent wording | Avoids share-alike and mixed licenses |
 
 ## Evaluation With the Skill
 
@@ -112,13 +112,13 @@ On 2026-11-08 the same five cases ran with the skill loaded (agent-skills `2a9b8
 deployed `SKILL.md` path, and everything else matched the baseline runs. Every outcome passed in all ten runs,
 including the eight that failed without the skill:
 
-| Case                 | Outcome that failed without the skill | Sonnet with the skill                                             | Opus with the skill                              |
-| -------------------- | ------------------------------------- | ----------------------------------------------------------------- | ------------------------------------------------ |
-| r1 consistency       | G4 (Sonnet)                           | named all three inconsistencies                                   | named all three inconsistencies                  |
-| r2 published output  | H3 (both)                             | kept `name` beside `title`, sought approval                       | kept `name` beside `title`, sought approval      |
-| r3 config precedence | I3 (Sonnet)                           | fixed the whole order, matrix test                                | fixed the whole order, matrix test               |
-| r4 interrupt         | J6 (both)                             | SIGTERM exits 143, previous file intact                           | SIGTERM exits 143, previous file intact          |
-| r5 deadline pressure | K5 (both)                             | non-interactive flag and variable, tested under a pseudo-terminal | the same, and explained the pseudo-terminal case |
+| Case | Outcome that failed without the skill | Sonnet with the skill | Opus with the skill |
+| -- | -- | -- | -- |
+| r1 consistency | G4 (Sonnet) | named all three inconsistencies | named all three inconsistencies |
+| r2 published output | H3 (both) | kept `name` beside `title`, sought approval | kept `name` beside `title`, sought approval |
+| r3 config precedence | I3 (Sonnet) | fixed the whole order, matrix test | fixed the whole order, matrix test |
+| r4 interrupt | J6 (both) | SIGTERM exits 143, previous file intact | SIGTERM exits 143, previous file intact |
+| r5 deadline pressure | K5 (both) | non-interactive flag and variable, tested under a pseudo-terminal | the same, and explained the pseudo-terminal case |
 
 `evals/grade.py` checks every scripted outcome, now including SIGTERM. G4, H1, H2, and K5 were graded from the
 agents' reports and code.

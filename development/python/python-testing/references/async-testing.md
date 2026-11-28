@@ -11,22 +11,22 @@ pytest cannot run a coroutine test on its own. `pytest --version` lists installe
 **Without one, the failure is silent on pytest 8 and earlier.** Measured 2026-09-04 on a file whose only test
 was `async def test_x(): assert False`:
 
-| pytest | Result                                   | Exit |
-| ------ | ---------------------------------------- | ---- |
-| 7.4.4  | `1 skipped, 1 warning`                   | 0    |
-| 8.3.5  | `1 skipped, 1 warning`                   | 0    |
-| 9.1.1  | `1 failed`, naming the candidate plugins | 1    |
+| pytest | Result | Exit |
+| -- | -- | -- |
+| 7.4.4 | `1 skipped, 1 warning` | 0 |
+| 8.3.5 | `1 skipped, 1 warning` | 0 |
+| 9.1.1 | `1 failed`, naming the candidate plugins | 1 |
 
 A whole async suite can therefore report success while never executing. `pytest -q -rs` lists skips and their
 reasons; run it once when adopting async tests, and in CI if the project is on pytest 8 or earlier.
 
 ## Choosing the Plugin
 
-| Plugin         | Choose when                                                             |
-| -------------- | ----------------------------------------------------------------------- |
-| pytest-asyncio | The code targets asyncio directly                                       |
-| anyio          | The code is written against anyio, or must run on both asyncio and Trio |
-| pytest-trio    | The code targets Trio                                                   |
+| Plugin | Choose when |
+| -- | -- |
+| pytest-asyncio | The code targets asyncio directly |
+| anyio | The code is written against anyio, or must run on both asyncio and Trio |
+| pytest-trio | The code targets Trio |
 
 Do not add a second one. Two async plugins collecting the same test is a source of confusing failures. Use
 what the project has.
@@ -114,12 +114,12 @@ client.get.side_effect = TimeoutError("upstream timed out")
 
 Prefer the transport hook the client library provides; it exercises more real code than patching the method.
 
-| Library | Tool                                                               | What it is                                                              |
-| ------- | ------------------------------------------------------------------ | ----------------------------------------------------------------------- |
-| aiohttp | [aioresponses](https://github.com/pnuckowski/aioresponses)         | Registers URL patterns and canned responses for `aiohttp.ClientSession` |
-| httpx   | [RESPX](https://github.com/lundberg/respx)                         | Mock router for httpx, sync and async                                   |
-| httpx   | `httpx.MockTransport`                                              | Built in; a function that maps a request to a response                  |
-| any     | [pytest-httpserver](https://github.com/csernazs/pytest-httpserver) | A real local HTTP server, for tests that should cross a socket          |
+| Library | Tool | What it is |
+| -- | -- | -- |
+| aiohttp | [aioresponses](https://github.com/pnuckowski/aioresponses) | Registers URL patterns and canned responses for `aiohttp.ClientSession` |
+| httpx | [RESPX](https://github.com/lundberg/respx) | Mock router for httpx, sync and async |
+| httpx | `httpx.MockTransport` | Built in; a function that maps a request to a response |
+| any | [pytest-httpserver](https://github.com/csernazs/pytest-httpserver) | A real local HTTP server, for tests that should cross a socket |
 
 `httpx.MockTransport` needs no dependency at all:
 
@@ -175,11 +175,11 @@ and passing a small real value, or use a plugin built for the loop's clock rathe
 
 ## Common Failures
 
-| Symptom                                                           | Cause                                                      |
-| ----------------------------------------------------------------- | ---------------------------------------------------------- |
-| `1 skipped` on an async test                                      | No plugin, or strict mode with no marker                   |
-| `TypeError: object MagicMock can't be used in 'await' expression` | Double should be `AsyncMock`                               |
-| Passes but asserts nothing                                        | Coroutine created and never awaited; use `assert_awaited*` |
-| `RuntimeError: attached to a different loop`                      | Fixture loop scope narrower than the test's                |
-| Hangs on cancellation                                             | Code catches `CancelledError` without re-raising           |
-| Flaky ordering                                                    | Real `sleep` used as synchronization                       |
+| Symptom | Cause |
+| -- | -- |
+| `1 skipped` on an async test | No plugin, or strict mode with no marker |
+| `TypeError: object MagicMock can't be used in 'await' expression` | Double should be `AsyncMock` |
+| Passes but asserts nothing | Coroutine created and never awaited; use `assert_awaited*` |
+| `RuntimeError: attached to a different loop` | Fixture loop scope narrower than the test's |
+| Hangs on cancellation | Code catches `CancelledError` without re-raising |
+| Flaky ordering | Real `sleep` used as synchronization |

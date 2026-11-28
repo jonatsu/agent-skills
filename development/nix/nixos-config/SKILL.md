@@ -129,11 +129,11 @@ generation management, and rollback.
 Load a reference when its trigger fires; the body covers adding a service, a package, or an option to a working
 host.
 
-| Reference                                                 | Load when                                                                                                |
-| --------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| [hardware-and-boot.md](references/hardware-and-boot.md)   | Standing up a NEW host, or changing bootloader, disk layout, or hardware config                          |
-| [operations.md](references/operations.md)                 | Deploying, rolling back, a failing build, an unbootable system, or a downloaded binary that will not run |
-| `../home-manager/references/settings-trees-and-merges.md` | Writing or gating a nested `settings` tree that a generator renders to a file, in either module system   |
+| Reference | Load when |
+| -- | -- |
+| [hardware-and-boot.md](references/hardware-and-boot.md) | Standing up a NEW host, or changing bootloader, disk layout, or hardware config |
+| [operations.md](references/operations.md) | Deploying, rolling back, a failing build, an unbootable system, or a downloaded binary that will not run |
+| `../home-manager/references/settings-trees-and-merges.md` | Writing or gating a nested `settings` tree that a generator renders to a file, in either module system |
 
 The last row lives in the companion `home-manager` skill and resolves only when both are deployed side by
 side; if it is missing, its core is: nested attrsets in `settings`-style options shallow-merge per module;

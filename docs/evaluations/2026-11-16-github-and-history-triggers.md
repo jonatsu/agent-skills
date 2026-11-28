@@ -19,16 +19,16 @@ Claude Code `general-purpose` subagents on Opus ran each request three times, ea
 repository and GitHub read-only. No brief mentioned skills. A run counted as a trigger when its transcript holds
 a `Skill` tool call for the skill. The deployed descriptions were those of agent-skills `44a9050`.
 
-| Request                                                               | Expected skill              | Loaded                             |
-| --------------------------------------------------------------------- | --------------------------- | ---------------------------------- |
-| Did the latest GitHub Actions run pass, and why not?                  | `github-ops`                | 0 of 3                             |
-| Which branch protection or rulesets apply to `main`?                  | `github-ops`                | 2 of 3                             |
-| Review two weeks of Actions runs and diagnose each failure            | `github-ops`                | 1 of 3                             |
-| Write a CONTRIBUTING paragraph about pull requests and CI (near miss) | none                        | none, 3 of 3                       |
-| Who added an `AGENTS.md` rule, in which commit, and was it changed?   | `git-history-investigation` | 0 of 3                             |
-| Which commit removed a skill from `main`, and where did its files go? | `git-history-investigation` | 0 of 3                             |
-| How do I squash two unpushed commits safely? (near miss)              | `git-commits-and-recovery`  | `git-commits-and-recovery`, 3 of 3 |
-| Review a Bash loop for quoting bugs (control)                         | `bash-shell`                | 0 of 3                             |
+| Request | Expected skill | Loaded |
+| -- | -- | -- |
+| Did the latest GitHub Actions run pass, and why not? | `github-ops` | 0 of 3 |
+| Which branch protection or rulesets apply to `main`? | `github-ops` | 2 of 3 |
+| Review two weeks of Actions runs and diagnose each failure | `github-ops` | 1 of 3 |
+| Write a CONTRIBUTING paragraph about pull requests and CI (near miss) | none | none, 3 of 3 |
+| Who added an `AGENTS.md` rule, in which commit, and was it changed? | `git-history-investigation` | 0 of 3 |
+| Which commit removed a skill from `main`, and where did its files go? | `git-history-investigation` | 0 of 3 |
+| How do I squash two unpushed commits safely? (near miss) | `git-commits-and-recovery` | `git-commits-and-recovery`, 3 of 3 |
+| Review a Bash loop for quoting bugs (control) | `bash-shell` | 0 of 3 |
 
 ## Follow-Up: Main Sessions and a Revised `github-ops` Description
 
@@ -40,13 +40,13 @@ the workflow file). Each request ran three times as a headless Claude Code main 
 (`claude -p --no-session-persistence`, read-only tools). The candidate arm temporarily replaced the deployed
 description and restored it afterwards.
 
-| Requests                        | Current description  | Candidate description |
-| ------------------------------- | -------------------- | --------------------- |
-| Six held-out GitHub requests    | 18 of 18             | 18 of 18              |
-| Three near misses               | no `github-ops` load | no `github-ops` load  |
-| First round: latest run passed? | 0 of 3               | 1 of 3                |
-| First round: branch protection  | 3 of 3               | 2 of 3                |
-| First round: two weeks of CI    | 3 of 3               | 3 of 3                |
+| Requests | Current description | Candidate description |
+| -- | -- | -- |
+| Six held-out GitHub requests | 18 of 18 | 18 of 18 |
+| Three near misses | no `github-ops` load | no `github-ops` load |
+| First round: latest run passed? | 0 of 3 | 1 of 3 |
+| First round: branch protection | 3 of 3 | 2 of 3 |
+| First round: two weeks of CI | 3 of 3 | 3 of 3 |
 
 The candidate did no better, so the description stays. The low first-round rate came mostly from the subagent
 context: the same three original requests loaded the skill on 6 of 9 runs as main sessions against 3 of 9 as

@@ -148,11 +148,11 @@ checks, what automated tools can and cannot find, and how to involve users.
 
 Rate each finding by who it blocks and how badly, and state that consequence in words:
 
-| Severity | Meaning                                                     |
-| -------- | ----------------------------------------------------------- |
-| Blocker  | Some users cannot complete the task at all                  |
-| Major    | The task is possible only with great effort or outside help |
-| Minor    | The task works, with avoidable difficulty                   |
+| Severity | Meaning |
+| -- | -- |
+| Blocker | Some users cannot complete the task at all |
+| Major | The task is possible only with great effort or outside help |
+| Minor | The task works, with avoidable difficulty |
 
 The criterion's level states the requirement, and the severity states its consequence; report both. Use words,
 not a score, a grade, or a percentage of criteria met, because those claim a measurement nobody made.

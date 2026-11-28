@@ -17,14 +17,14 @@ skill keeps the search sequences and interpretation rules that no single manual 
 
 ## Pick the Cheapest Tool That Can Answer It
 
-| The question                                    | Reach for      |
-| ----------------------------------------------- | -------------- |
-| When did this exact string appear or disappear? | `git log -S`   |
-| Which commits touched lines matching a pattern? | `git log -G`   |
-| Who last changed these lines?                   | `git blame -L` |
-| What did this commit actually do?               | `git show`     |
-| Which commit first broke a deterministic check? | `git bisect`   |
-| Where has my local HEAD been?                   | `git reflog`   |
+| The question | Reach for |
+| -- | -- |
+| When did this exact string appear or disappear? | `git log -S` |
+| Which commits touched lines matching a pattern? | `git log -G` |
+| Who last changed these lines? | `git blame -L` |
+| What did this commit actually do? | `git show` |
+| Which commit first broke a deterministic check? | `git bisect` |
+| Where has my local HEAD been? | `git reflog` |
 
 `bisect` costs one build or test run per step, and `log -S` often answers the same question in one command.
 Reach for `bisect` when you have a deterministic check and no idea where to look.
@@ -100,11 +100,11 @@ claim.
 `-S` counts occurrences **per file pair**, so a commit that only moves code changes no count anywhere and does
 not match. Measured on git 2.43.0, 2026-08-26, on a commit that moved `loadConfig` from `a.c` to `b.c`:
 
-| Command                                 | Finds the move commit? |
-| --------------------------------------- | ---------------------- |
-| `git log -S "loadConfig"`               | **No**                 |
-| `git log -S "loadConfig" --pickaxe-all` | **No**                 |
-| `git log -S "loadConfig" --no-renames`  | **Yes**                |
+| Command | Finds the move commit? |
+| -- | -- |
+| `git log -S "loadConfig"` | **No** |
+| `git log -S "loadConfig" --pickaxe-all` | **No** |
+| `git log -S "loadConfig" --no-renames` | **Yes** |
 
 The default rename detection records the change as `R100 a.c b.c`, one pair with no content change.
 `--no-renames` splits it into `D a.c` + `A b.c`, two pairs that each change a count, and the pickaxe then

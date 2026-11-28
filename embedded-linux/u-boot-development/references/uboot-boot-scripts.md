@@ -96,12 +96,12 @@ Use an enforcing authenticated path where the threat model requires it.
 
 ## Image commands
 
-| Command   | Select only with these prerequisites                                                                                                          |
-| --------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| `booti`   | Supported architecture's Image; configured compressed formats also need `kernel_comp_addr_r`, `kernel_comp_size` and safe decompression space |
-| `bootz`   | Supported zImage and architecture and build support                                                                                           |
-| `bootm`   | Supported FIT or enabled legacy uImage; named FIT configuration uses `address#configuration`                                                  |
-| `bootefi` | Supported EFI application or stub, enabled loader and compatible architecture and DT                                                          |
+| Command | Select only with these prerequisites |
+| -- | -- |
+| `booti` | Supported architecture's Image; configured compressed formats also need `kernel_comp_addr_r`, `kernel_comp_size` and safe decompression space |
+| `bootz` | Supported zImage and architecture and build support |
+| `bootm` | Supported FIT or enabled legacy uImage; named FIT configuration uses `address#configuration` |
+| `bootefi` | Supported EFI application or stub, enabled loader and compatible architecture and DT |
 
 Use `<ramdisk-address>:<captured-ramdisk-size>` where a raw ramdisk size is required, or `-` for none. Confirm syntax
 with release-matched command help. The [booti contract](https://docs.u-boot.org/en/v2025.10/usage/cmd/booti.html) includes

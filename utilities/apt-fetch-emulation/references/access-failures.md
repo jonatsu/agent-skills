@@ -15,14 +15,14 @@ done
 For a flat repository, probe `$BASE/$DIR/InRelease` and `$BASE/$DIR/Packages$ext` instead. Use a GET rather
 than `curl -I`, because some object stores answer HEAD and GET under different rules.
 
-| Result                               | Meaning                                                                    |
-| ------------------------------------ | -------------------------------------------------------------------------- |
-| 404 on InRelease and Release         | Wrong base URL or suite; compare with the publisher's `sources.list` line  |
-| 200 on InRelease, 404 on every index | Architecture or component not published; read `Architectures:` in Release  |
-| 200 on InRelease, 403 on every index | The repository exists, but its indexes are access-controlled               |
-| 403 on `.xz`, 200 on `.gz`           | Per-object permissions; the script falls through to the format that serves |
-| 200 with zero bytes                  | An empty placeholder index; no packages for that architecture              |
-| 403 on every path                    | Server-wide policy, such as an IP allowlist or required credentials        |
+| Result | Meaning |
+| -- | -- |
+| 404 on InRelease and Release | Wrong base URL or suite; compare with the publisher's `sources.list` line |
+| 200 on InRelease, 404 on every index | Architecture or component not published; read `Architectures:` in Release |
+| 200 on InRelease, 403 on every index | The repository exists, but its indexes are access-controlled |
+| 403 on `.xz`, 200 on `.gz` | Per-object permissions; the script falls through to the format that serves |
+| 200 with zero bytes | An empty placeholder index; no packages for that architecture |
+| 403 on every path | Server-wide policy, such as an IP allowlist or required credentials |
 
 ## Object-Store Hosting
 

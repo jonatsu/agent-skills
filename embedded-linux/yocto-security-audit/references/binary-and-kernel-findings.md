@@ -36,12 +36,12 @@ Two traps:
 
 Map each column back to what sets it, and compare against the exemptions before reporting:
 
-| Column       | Set by                         | Expect                                                                                                                      |
-| ------------ | ------------------------------ | --------------------------------------------------------------------------------------------------------------------------- |
-| RELRO        | `SECURITY_LDFLAGS`             | Full; **Partial** on `xserver-xorg` by design                                                                               |
-| STACK CANARY | `SECURITY_STACK_PROTECTOR`     | Canary found; absent on the exempted recipes                                                                                |
-| PIE          | `GCCPIE`/`SECURITY_PIE_CFLAGS` | PIE enabled; absent on powerpc                                                                                              |
-| FORTIFY      | `lcl_maybe_fortify`            | "yes" when any `*_chk` symbol is imported; "no" also covers `-O0`, exempted recipes, and binaries with no fortifiable calls |
+| Column | Set by | Expect |
+| -- | -- | -- |
+| RELRO | `SECURITY_LDFLAGS` | Full; **Partial** on `xserver-xorg` by design |
+| STACK CANARY | `SECURITY_STACK_PROTECTOR` | Canary found; absent on the exempted recipes |
+| PIE | `GCCPIE`/`SECURITY_PIE_CFLAGS` | PIE enabled; absent on powerpc |
+| FORTIFY | `lcl_maybe_fortify` | "yes" when any `*_chk` symbol is imported; "no" also covers `-O0`, exempted recipes, and binaries with no fortifiable calls |
 
 The `fortified` and `fortify-able` counts compare against the host's libc, not the target's. Read them as
 approximate on a cross-built rootfs, and on a musl target treat them as meaningless.

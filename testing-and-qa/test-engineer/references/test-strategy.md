@@ -17,11 +17,11 @@ The method behind `TEST-STRATEGY` mode. Load it when the deliverable is a plan r
 
 Three starting points, and they diverge immediately. Identify which one before step 1.
 
-| Starting point          | First move                                                                | Failure mode to avoid                                               |
-| ----------------------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| A change or feature     | Diff the behavior, not the code: what can a user now do, or no longer do? | Planning coverage for the whole subsystem the diff touched          |
-| A bug                   | Ask what class the bug belongs to, then plan for the class                | One regression test for the one reported input                      |
-| A system or legacy tree | Find the highest-risk seam that is testable today; plan outward from it   | A grand plan nobody executes, or a rewrite disguised as a test plan |
+| Starting point | First move | Failure mode to avoid |
+| -- | -- | -- |
+| A change or feature | Diff the behavior, not the code: what can a user now do, or no longer do? | Planning coverage for the whole subsystem the diff touched |
+| A bug | Ask what class the bug belongs to, then plan for the class | One regression test for the one reported input |
+| A system or legacy tree | Find the highest-risk seam that is testable today; plan outward from it | A grand plan nobody executes, or a rewrite disguised as a test plan |
 
 For a legacy tree with no tests, characterization tests come first: pin current behavior as-is, bugs included,
 so a refactor has a baseline. Label them as characterization, not as specifications: they encode what the
@@ -60,14 +60,14 @@ gets truncated arbitrarily at whatever point the team ran out of time.
 For each behavior, the deciding question is: **what would this level catch that the cheaper level below it
 cannot?** No answer means the behavior does not belong at that level.
 
-| Level                 | Buys                                                             | Costs                                 | Use when                                                                    |
-| --------------------- | ---------------------------------------------------------------- | ------------------------------------- | --------------------------------------------------------------------------- |
-| Unit                  | Fast, precise localization, exhaustive input coverage            | Proves nothing about wiring           | Logic with real branching, algorithms, parsers, calculations                |
-| Integration           | Real collaborator behavior: schema, transaction, serialization   | Slower, needs setup                   | Anything crossing a persistence, network, or process boundary               |
-| Contract              | Both sides of an interface stay compatible, tested independently | Needs a shared artifact               | Services or teams that deploy separately                                    |
-| End-to-end            | The assembled system actually starts and serves                  | Slowest, flakiest, worst localization | A handful of critical user journeys, and the smoke path                     |
-| Property-based        | Whole input classes at once; finds inputs nobody imagined        | Needs an invariant worth stating      | Round-trips, encoders, sorting, idempotency, anything with an algebraic law |
-| Manual or exploratory | Judgment, aesthetics, and the unknown-unknowns                   | Not repeatable, not a gate            | Usability, visual output, first pass on a novel area                        |
+| Level | Buys | Costs | Use when |
+| -- | -- | -- | -- |
+| Unit | Fast, precise localization, exhaustive input coverage | Proves nothing about wiring | Logic with real branching, algorithms, parsers, calculations |
+| Integration | Real collaborator behavior: schema, transaction, serialization | Slower, needs setup | Anything crossing a persistence, network, or process boundary |
+| Contract | Both sides of an interface stay compatible, tested independently | Needs a shared artifact | Services or teams that deploy separately |
+| End-to-end | The assembled system actually starts and serves | Slowest, flakiest, worst localization | A handful of critical user journeys, and the smoke path |
+| Property-based | Whole input classes at once; finds inputs nobody imagined | Needs an invariant worth stating | Round-trips, encoders, sorting, idempotency, anything with an algebraic law |
+| Manual or exploratory | Judgment, aesthetics, and the unknown-unknowns | Not repeatable, not a gate | Usability, visual output, first pass on a novel area |
 
 **Size is a second axis, and it is not the same question as level.** Level asks how much of the system is
 exercised. Size asks what the test is allowed to *touch*: small (one process, no network, no disk, no
@@ -110,14 +110,14 @@ change.
 The oracle is how a wrong answer is recognized. Naming scenarios without oracles is the most common way a plan
 looks complete and produces assertion-free tests.
 
-| Oracle               | Shape                                                      | Fits                                                                                   |
-| -------------------- | ---------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| Exact value          | `f(x) == expected`                                         | Small, stable, meaningful outputs                                                      |
-| Invariant / property | A law that holds for all inputs                            | Round-trips, ordering, conservation, idempotency                                       |
-| Differential         | Compare against a reference or the previous implementation | Rewrites, ports, optimizations                                                         |
-| Metamorphic          | A known relation between two runs' outputs                 | No expected value exists, but scaling or reordering the input has a predictable effect |
-| Golden file          | Diff against a reviewed, committed artifact                | Large structured output; must be human-reviewable or it is a rubber stamp              |
-| Error contract       | Specific type, code, and message shape                     | Every failure path worth naming                                                        |
+| Oracle | Shape | Fits |
+| -- | -- | -- |
+| Exact value | `f(x) == expected` | Small, stable, meaningful outputs |
+| Invariant / property | A law that holds for all inputs | Round-trips, ordering, conservation, idempotency |
+| Differential | Compare against a reference or the previous implementation | Rewrites, ports, optimizations |
+| Metamorphic | A known relation between two runs' outputs | No expected value exists, but scaling or reordering the input has a predictable effect |
+| Golden file | Diff against a reviewed, committed artifact | Large structured output; must be human-reviewable or it is a rubber stamp |
+| Error contract | Specific type, code, and message shape | Every failure path worth naming |
 
 An oracle that only asserts "did not throw" is not an oracle, and neither is a status code. `200` says the
 request was handled, not that the payload is right. Pair it with a shape check (schema, contract, or

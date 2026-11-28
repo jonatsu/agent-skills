@@ -40,14 +40,14 @@ hardware assist). Xtensa dumps show `EXCCAUSE` and `EXCVADDR`; RISC-V ESP32 dump
 On a trap into machine mode, `mcause` holds the cause (its top bit set for an interrupt), `mepc` the address of the
 faulting instruction, and `mtval` the faulting address or instruction where the platform provides it.
 
-| `mcause` | Exception                      | `mcause`   | Exception                           |
-| -------- | ------------------------------ | ---------- | ----------------------------------- |
-| 0        | Instruction address misaligned | 6          | Store/AMO address misaligned        |
-| 1        | Instruction access fault       | 7          | Store/AMO access fault              |
-| 2        | Illegal instruction            | 8          | Environment call from U-mode        |
-| 3        | Breakpoint                     | 11         | Environment call from M-mode        |
-| 4        | Load address misaligned        | 12, 13, 15 | Instruction, load, store page fault |
-| 5        | Load access fault              |            |                                     |
+| `mcause` | Exception | `mcause` | Exception |
+| -- | -- | -- | -- |
+| 0 | Instruction address misaligned | 6 | Store/AMO address misaligned |
+| 1 | Instruction access fault | 7 | Store/AMO access fault |
+| 2 | Illegal instruction | 8 | Environment call from U-mode |
+| 3 | Breakpoint | 11 | Environment call from M-mode |
+| 4 | Load address misaligned | 12, 13, 15 | Instruction, load, store page fault |
+| 5 | Load access fault |  |  |
 
 Newer specification versions add 16 (double trap), 18 (software check), and 19 (hardware error); older cores do not
 report them.

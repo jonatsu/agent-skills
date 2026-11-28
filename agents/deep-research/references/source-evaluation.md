@@ -34,23 +34,23 @@ the question.
 Give each major claim a confidence level, and state its basis: the kind, amount, and quality of the evidence, and how
 far the sources agree.
 
-| Level    | Basis                                                                                |
-| -------- | ------------------------------------------------------------------------------------ |
-| High     | Several independent primary sources agree, and none conflicts                        |
-| Moderate | One primary source, or several secondary sources that agree, or a minor conflict     |
-| Low      | One secondary source, an unresolved conflict, or an inference from indirect evidence |
+| Level | Basis |
+| -- | -- |
+| High | Several independent primary sources agree, and none conflicts |
+| Moderate | One primary source, or several secondary sources that agree, or a minor conflict |
+| Low | One secondary source, an unresolved conflict, or an inference from indirect evidence |
 
 A well-established fact can stand without a level. Confidence describes the evidence, not a probability.
 
 When the question itself asks how likely something is, answer with these terms, and keep the confidence level in a
 separate sentence:
 
-| Term             | Probability |
-| ---------------- | ----------- |
-| Almost no chance | 1 to 5%     |
-| Very unlikely    | 5 to 20%    |
-| Unlikely         | 20 to 45%   |
-| Roughly even     | 45 to 55%   |
-| Likely           | 55 to 80%   |
-| Very likely      | 80 to 95%   |
-| Almost certain   | 95 to 99%   |
+| Term | Probability |
+| -- | -- |
+| Almost no chance | 1 to 5% |
+| Very unlikely | 5 to 20% |
+| Unlikely | 20 to 45% |
+| Roughly even | 45 to 55% |
+| Likely | 55 to 80% |
+| Very likely | 80 to 95% |
+| Almost certain | 95 to 99% |

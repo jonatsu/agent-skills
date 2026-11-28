@@ -17,13 +17,13 @@ reads one local file and reports problems without changing the source.
 
 The example's accepted requirements are:
 
-| Requirement       | Observable behavior                                                                                                                            |
-| ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| R1: Input         | Accept exactly one path to a UTF-8 file containing a JSON array.                                                                               |
-| R2: Identifiers   | Every array entry must be an object with a nonempty string `id`. Identifiers must be unique. Other properties are allowed.                     |
-| R3: Reporting     | Report all entry issues in input order as one JSON object on stdout. Exit 0 for valid entries and 1 for entry issues.                          |
+| Requirement | Observable behavior |
+| -- | -- |
+| R1: Input | Accept exactly one path to a UTF-8 file containing a JSON array. |
+| R2: Identifiers | Every array entry must be an object with a nonempty string `id`. Identifiers must be unique. Other properties are allowed. |
+| R3: Reporting | Report all entry issues in input order as one JSON object on stdout. Exit 0 for valid entries and 1 for entry issues. |
 | R4: Input failure | For invalid invocation, an unreadable file, invalid UTF-8, invalid JSON or a non-array root, exit 2 with a diagnostic on stderr and no stdout. |
-| R5: Preservation  | Never write to the input file. The tool makes no network requests.                                                                             |
+| R5: Preservation | Never write to the input file. The tool makes no network requests. |
 
 ### 1.2 Quality Goals
 
@@ -77,11 +77,11 @@ flowchart TD
     CLI --> Output[stdout or stderr]
 ```
 
-| Component     | Responsibility and interface                                                                                       |
-| ------------- | ------------------------------------------------------------------------------------------------------------------ |
-| CLI           | Validates invocation, calls the loader and checker, serializes the report, and selects streams and exit codes.     |
-| Input loader  | Reads and decodes the file, parses JSON and requires an array root. Returns entries or a classified input failure. |
-| Entry checker | Accepts an array and returns an ordered list of issues. It performs no I/O.                                        |
+| Component | Responsibility and interface |
+| -- | -- |
+| CLI | Validates invocation, calls the loader and checker, serializes the report, and selects streams and exit codes. |
+| Input loader | Reads and decodes the file, parses JSON and requires an array root. Returns entries or a classified input failure. |
+| Entry checker | Accepts an array and returns an ordered list of issues. It performs no I/O. |
 
 This separation gives the checker a deterministic input while keeping every external effect in
 the loader or CLI. Reporting remains in the CLI because stream selection and exit status form one
@@ -165,10 +165,10 @@ that needs validation tied to an immutable artifact must supply that artifact.
 
 ## 12. Glossary
 
-| Term          | Meaning                                                                                   |
-| ------------- | ----------------------------------------------------------------------------------------- |
-| Catalog       | The JSON array supplied to the validator.                                                 |
-| Entry issue   | A violation found inside a successfully parsed catalog, reported with an index and code.  |
+| Term | Meaning |
+| -- | -- |
+| Catalog | The JSON array supplied to the validator. |
+| Entry issue | A violation found inside a successfully parsed catalog, reported with an index and code. |
 | Input failure | A condition preventing the tool from obtaining a catalog, reported on stderr with exit 2. |
 
 ## Planning Handoff

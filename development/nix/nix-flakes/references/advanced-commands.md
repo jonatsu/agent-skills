@@ -74,14 +74,14 @@ nix build .#package^dev    # Build dev output only
 
 ## Key flags
 
-| Flag                             | Effect                                        |
-| -------------------------------- | --------------------------------------------- |
-| `--impure`                       | Allow mutable paths, `$NIX_PATH`              |
-| `--override-input path url`      | Override input at eval time                   |
-| `--override-flake <input> <url>` | Override flake input at eval time             |
-| `--inputs-from <flake>`          | Use another flake's lock file inputs          |
-| `--no-write-lock-file`           | Don't write lock                              |
-| `--no-update-lock-file`          | Don't update lock file even if inputs changed |
-| `--commit-lock-file`             | Auto-commit lock changes                      |
-| `--print-out-paths`              | Print resulting store paths to stdout         |
-| `-L`                             | Show full build output                        |
+| Flag | Effect |
+| -- | -- |
+| `--impure` | Allow mutable paths, `$NIX_PATH` |
+| `--override-input path url` | Override input at eval time |
+| `--override-flake <input> <url>` | Override flake input at eval time |
+| `--inputs-from <flake>` | Use another flake's lock file inputs |
+| `--no-write-lock-file` | Don't write lock |
+| `--no-update-lock-file` | Don't update lock file even if inputs changed |
+| `--commit-lock-file` | Auto-commit lock changes |
+| `--print-out-paths` | Print resulting store paths to stdout |
+| `-L` | Show full build output |

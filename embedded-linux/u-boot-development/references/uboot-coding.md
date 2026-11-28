@@ -49,13 +49,13 @@ them.
 
 Run these before posting, and fix what they report or state why a report does not apply:
 
-| Check                   | Command                                                     |
-| ----------------------- | ----------------------------------------------------------- |
-| Style                   | `scripts/checkpatch.pl` on the patch, or `b4 prep --check`  |
+| Check | Command |
+| -- | -- |
+| Style | `scripts/checkpatch.pl` on the patch, or `b4 prep --check` |
 | Extra compiler warnings | `make W=1` for the affected board; `W=2` and `W=3` add more |
-| Sparse                  | `make C=1` for the files rebuilt                            |
-| Coccinelle              | `scripts/coccicheck`                                        |
-| Many boards at once     | `tools/buildman` for the boards the change touches          |
+| Sparse | `make C=1` for the files rebuilt |
+| Coccinelle | `scripts/coccicheck` |
+| Many boards at once | `tools/buildman` for the boards the change touches |
 
 ## Test on the Sandbox
 

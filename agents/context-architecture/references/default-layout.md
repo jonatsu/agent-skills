@@ -70,11 +70,11 @@ Two rules keep it working, and both are cheap now and expensive later:
 Progressive disclosure works downward as well as outward. A subtree file is not decoration, and each kind
 answers a different question:
 
-| Give it     | When                                                                                                                                              |
-| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Give it | When |
+| -- | -- |
 | `AGENTS.md` | the subtree has a rule an agent can violate *from outside it*: a sudo boundary, a generated tree, a deploy path. Not merely because it is complex |
-| `README.md` | a reader arriving there must choose between its files and the filenames do not settle it                                                          |
-| Both        | a subsystem with its own gates and its own findings: it indexes its own evidence and stops taxing the floor                                       |
+| `README.md` | a reader arriving there must choose between its files and the filenames do not settle it |
+| Both | a subsystem with its own gates and its own findings: it indexes its own evidence and stops taxing the floor |
 
 The scoped `AGENTS.md` is the strongest instrument available, because it is a routing root, an evidence index,
 and most clients load it by location. Codex loads it only when the session's working directory lies inside the
@@ -85,21 +85,21 @@ subtree, so keep a floor route to it. A finding owned by a subtree should never 
 Each genre declares its update semantics and authority. Put a document in exactly one genre; when a document
 seems to need two, split it.
 
-| Genre                 | Update semantics                                                                                 | Authority                                            | Dies when                                               |
-| --------------------- | ------------------------------------------------------------------------------------------------ | ---------------------------------------------------- | ------------------------------------------------------- |
-| Floor (`AGENTS.md`)   | Grown from observed failures; accretion-tested                                                   | Binding rules + routing only                         | Never; it shrinks instead                               |
-| Project goals         | Changed only by the owner's decision                                                             | Binding on purpose and scope for all other genres    | Never while the project lives; revised in place         |
-| `docs/reference/`     | Resyncs to code; wrong the moment code moves without it                                          | Describes; live code outranks it                     | Subject removed → archive                               |
-| `docs/how-to/`        | Updated in place whenever the procedure changes                                                  | Describes a current procedure; live tooling outranks | Task stops recurring → archive                          |
-| `docs/specs/`         | Proposed until accepted; revisions expose affected downstream artifacts                          | Accepted intended observable behavior within scope   | Behavior retires or a successor replaces it → archive   |
-| `docs/decisions/`     | Edited in place for corrections and refinements; a reversal gets a new record that supersedes it | Records why; never blocks a new decision             | Never; a reversed one keeps its body, marked superseded |
-| `docs/plans/`         | Living while the work is unbuilt; diverges from reality after                                    | Proposal only; built code outranks it                | Work completes or is abandoned → `plans/archive/`       |
-| `docs/working-notes/` | Continuously, by the lane that owns it; states its own status up top                             | Session state; advisory to other lanes               | Lane closes → archive                                   |
-| `docs/research/`      | Added to while its question is open; each dated file frozen once written                         | Evidence behind a decision; never binding by itself  | Question settles → corpus stays, marked closed          |
-| `docs/evaluations/`   | Frozen at write time; a record, never a ledger; it tracks no status                              | Evidence; later measurements supersede               | Never                                                   |
-| `docs/findings/`      | Entries added on discovery, pruned when fixed upstream or disproven                              | Advisory; verify against current state before acting | Per-entry, at consolidation                             |
-| Scoped `AGENTS.md`    | As the subtree's conventions change                                                              | Binding within its subtree; narrower wins            | Subtree converges with root                             |
-| `docs/archive/`       | Never; a retired document keeps its text and gains a retirement banner                           | None; history only                                   | Never                                                   |
+| Genre | Update semantics | Authority | Dies when |
+| -- | -- | -- | -- |
+| Floor (`AGENTS.md`) | Grown from observed failures; accretion-tested | Binding rules + routing only | Never; it shrinks instead |
+| Project goals | Changed only by the owner's decision | Binding on purpose and scope for all other genres | Never while the project lives; revised in place |
+| `docs/reference/` | Resyncs to code; wrong the moment code moves without it | Describes; live code outranks it | Subject removed → archive |
+| `docs/how-to/` | Updated in place whenever the procedure changes | Describes a current procedure; live tooling outranks | Task stops recurring → archive |
+| `docs/specs/` | Proposed until accepted; revisions expose affected downstream artifacts | Accepted intended observable behavior within scope | Behavior retires or a successor replaces it → archive |
+| `docs/decisions/` | Edited in place for corrections and refinements; a reversal gets a new record that supersedes it | Records why; never blocks a new decision | Never; a reversed one keeps its body, marked superseded |
+| `docs/plans/` | Living while the work is unbuilt; diverges from reality after | Proposal only; built code outranks it | Work completes or is abandoned → `plans/archive/` |
+| `docs/working-notes/` | Continuously, by the lane that owns it; states its own status up top | Session state; advisory to other lanes | Lane closes → archive |
+| `docs/research/` | Added to while its question is open; each dated file frozen once written | Evidence behind a decision; never binding by itself | Question settles → corpus stays, marked closed |
+| `docs/evaluations/` | Frozen at write time; a record, never a ledger; it tracks no status | Evidence; later measurements supersede | Never |
+| `docs/findings/` | Entries added on discovery, pruned when fixed upstream or disproven | Advisory; verify against current state before acting | Per-entry, at consolidation |
+| Scoped `AGENTS.md` | As the subtree's conventions change | Binding within its subtree; narrower wins | Subtree converges with root |
+| `docs/archive/` | Never; a retired document keeps its text and gains a retirement banner | None; history only | Never |
 
 The user's current instruction outranks stored guidance. For descriptive claims, the repository is right when
 documentation disagrees with it. An accepted specification instead governs intended observable behavior within its

@@ -4,15 +4,15 @@ Dependency auditing and update policy are in [dependency-maintenance.md](depende
 
 ## What Each Tool Catches
 
-| Tool           | Catches                                               |
-| -------------- | ----------------------------------------------------- |
-| ruff           | Lint and format violations                            |
-| mypy           | Type errors                                           |
-| shellcheck     | Shell bugs: unquoted expansions, masked return values |
-| detect-secrets | Committed API keys, passwords, tokens                 |
-| actionlint     | Workflow syntax, invalid action references            |
-| zizmor         | Workflow security: excessive permissions, injection   |
-| pip-audit      | Known advisories in dependencies                      |
+| Tool | Catches |
+| -- | -- |
+| ruff | Lint and format violations |
+| mypy | Type errors |
+| shellcheck | Shell bugs: unquoted expansions, masked return values |
+| detect-secrets | Committed API keys, passwords, tokens |
+| actionlint | Workflow syntax, invalid action references |
+| zizmor | Workflow security: excessive permissions, injection |
+| pip-audit | Known advisories in dependencies |
 
 For a new project, adopt ruff and mypy. In an established project, keep the checkers it already runs.
 Add the shell and workflow tools when the repository actually contains shell scripts or GitHub Actions workflows;

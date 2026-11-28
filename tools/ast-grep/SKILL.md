@@ -27,12 +27,12 @@ Python examples and the official multi-language catalog.
 
 Choose the subcommand from the task:
 
-| Need                                                                                     | Use                                                                                           |
-| ---------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| Map a file, directory, changed-file set, symbols, imports, exports, or Markdown headings | `ast-grep outline`; read [references/outline.md](references/outline.md)                       |
-| Match or rewrite one node shape                                                          | `ast-grep run --pattern ...`                                                                  |
-| Match relations such as `inside`, `has`, `all`, `any`, or `not`                          | `ast-grep scan --rule ...`; read [references/rule-reference.md](references/rule-reference.md) |
-| Find literal text, comments, or prose content                                            | `rg`                                                                                          |
+| Need | Use |
+| -- | -- |
+| Map a file, directory, changed-file set, symbols, imports, exports, or Markdown headings | `ast-grep outline`; read [references/outline.md](references/outline.md) |
+| Match or rewrite one node shape | `ast-grep run --pattern ...` |
+| Match relations such as `inside`, `has`, `all`, `any`, or `not` | `ast-grep scan --rule ...`; read [references/rule-reference.md](references/rule-reference.md) |
+| Find literal text, comments, or prose content | `rg` |
 
 Only `outline` is useful on Markdown. Structural patterns do not expose Markdown inline syntax reliably; use
 the heading outline to choose a range, then edit that range with an ordinary text tool.

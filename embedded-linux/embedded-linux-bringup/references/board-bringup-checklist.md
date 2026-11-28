@@ -26,13 +26,13 @@ See the matching [kernel parameter reference](https://www.kernel.org/doc/html/v6
 
 For `VFS: Unable to mount root fs`, determine whether the root device was found before guessing the filesystem fault:
 
-| Evidence                                 | Next check                                                                              |
-| ---------------------------------------- | --------------------------------------------------------------------------------------- |
-| Root device absent                       | Bootargs, storage driver, firmware, pinctrl, supplies, enumeration and discovery timing |
-| Device exists but partition differs      | Actual partition table and selected medium; use stable identifiers when supported       |
-| Device exists but mount fails            | Filesystem type, driver availability, corruption and image/partition layout             |
-| Verity mapping absent or rejects reads   | [Rootfs integrity](rootfs-integrity.md): backing devices, parameters and trust          |
-| Initramfs starts but final root does not | Its scripts, required modules, root selection and mount/switch_root errors              |
+| Evidence | Next check |
+| -- | -- |
+| Root device absent | Bootargs, storage driver, firmware, pinctrl, supplies, enumeration and discovery timing |
+| Device exists but partition differs | Actual partition table and selected medium; use stable identifiers when supported |
+| Device exists but mount fails | Filesystem type, driver availability, corruption and image/partition layout |
+| Verity mapping absent or rejects reads | [Rootfs integrity](rootfs-integrity.md): backing devices, parameters and trust |
+| Initramfs starts but final root does not | Its scripts, required modules, root selection and mount/switch_root errors |
 
 `rootwait` waits for device discovery; it does not repair a missing driver, wrong device, or corrupt filesystem.
 Without an initramfs that loads modules, storage and filesystem support needed for root must be built into the kernel.

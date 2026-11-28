@@ -47,13 +47,13 @@ Threads therefore overlap **waiting**, never Python-level **computing**. Measure
 pure-Python arithmetic ran 1.01x faster on threads and 3.70x on processes, while blocking `time.sleep` calls ran
 3.99x faster on threads. The rule that falls out:
 
-| The work is                                             | Use                                          |
-| ------------------------------------------------------- | -------------------------------------------- |
-| CPU-bound Python: loops, parsing, `scipy` solves        | `ProcessPoolExecutor`                        |
-| Blocking I/O with a synchronous library                 | `ThreadPoolExecutor`                         |
-| Blocking I/O, many concurrent operations, async library | asyncio: `python-async-patterns`             |
-| CPU-bound inside native code that releases the GIL      | `ThreadPoolExecutor`; measure, do not assume |
-| Too big for one machine, or a real task graph           | Dask or Ray                                  |
+| The work is | Use |
+| -- | -- |
+| CPU-bound Python: loops, parsing, `scipy` solves | `ProcessPoolExecutor` |
+| Blocking I/O with a synchronous library | `ThreadPoolExecutor` |
+| Blocking I/O, many concurrent operations, async library | asyncio: `python-async-patterns` |
+| CPU-bound inside native code that releases the GIL | `ThreadPoolExecutor`; measure, do not assume |
+| Too big for one machine, or a real task graph | Dask or Ray |
 
 That fourth row is the one people get wrong in both directions. NumPy, SciPy and pandas release the GIL around
 large native operations, so threads can parallelize them, but only for the part that is actually inside the C
@@ -133,11 +133,11 @@ answer and needs no dependency.
 
 Before relying on any of that, read joblib's own documentation, which splits by question:
 
-| You need                                             | Read                                                                                                  |
-| ---------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| Backends, `n_jobs`, and when to use each             | [Embarrassingly parallel for loops](https://joblib.readthedocs.io/en/stable/user_guide/parallel.html) |
-| An exact `Parallel`, `delayed` or `Memory` signature | [API reference](https://joblib.readthedocs.io/en/stable/references.html)                              |
-| A worked version of an awkward case                  | [Examples gallery](https://joblib.readthedocs.io/en/stable/auto_examples/index.html)                  |
+| You need | Read |
+| -- | -- |
+| Backends, `n_jobs`, and when to use each | [Embarrassingly parallel for loops](https://joblib.readthedocs.io/en/stable/user_guide/parallel.html) |
+| An exact `Parallel`, `delayed` or `Memory` signature | [API reference](https://joblib.readthedocs.io/en/stable/references.html) |
+| A worked version of an awkward case | [Examples gallery](https://joblib.readthedocs.io/en/stable/auto_examples/index.html) |
 
 ## Failure Modes
 
@@ -151,16 +151,16 @@ messages and fixes.
 
 ## Diagnosing
 
-| Symptom                                        | Look at                                                            |
-| ---------------------------------------------- | ------------------------------------------------------------------ |
-| Parallel is slower than sequential             | Tasks too small; chunk them, or stay sequential                    |
-| Threads gave no speedup at all                 | CPU-bound work under the GIL; use processes                        |
-| `Can't get local object ...`                   | A lambda or nested function sent to a process pool                 |
-| `Can't pickle ...` on an argument or result    | An open file, connection, lock or closure in the payload           |
-| Failures vanish, results look short            | `future.result()` never called; exceptions stay in the future      |
-| Workers all produce identical "random" results | One seed inherited by every worker                                 |
-| `BrokenProcessPool`, or a hang, under `spawn`  | Pool created at import time with no `if __name__ == "__main__"`    |
-| Memory blows up with worker count              | A large argument copied per worker; memory-map it or share by path |
+| Symptom | Look at |
+| -- | -- |
+| Parallel is slower than sequential | Tasks too small; chunk them, or stay sequential |
+| Threads gave no speedup at all | CPU-bound work under the GIL; use processes |
+| `Can't get local object ...` | A lambda or nested function sent to a process pool |
+| `Can't pickle ...` on an argument or result | An open file, connection, lock or closure in the payload |
+| Failures vanish, results look short | `future.result()` never called; exceptions stay in the future |
+| Workers all produce identical "random" results | One seed inherited by every worker |
+| `BrokenProcessPool`, or a hang, under `spawn` | Pool created at import time with no `if __name__ == "__main__"` |
+| Memory blows up with worker count | A large argument copied per worker; memory-map it or share by path |
 
 ## Before Calling Parallel Code Done
 

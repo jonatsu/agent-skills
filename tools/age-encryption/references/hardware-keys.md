@@ -10,11 +10,11 @@ Current known: age-plugin-yubikey 0.5.1, age-plugin-fido2-hmac 0.5.0, and age-pl
 
 ## Choose the Route
 
-| Token                                                        | Plugin                    | Where the key lives                      |
-| ------------------------------------------------------------ | ------------------------- | ---------------------------------------- |
-| YubiKey 4 or 5                                               | `age-plugin-yubikey`      | Generated on the token; never leaves it  |
-| Nitrokey 3, or a YubiKey, holding an OpenPGP Curve25519 key  | `age-plugin-openpgp-card` | On the card                              |
-| Any FIDO2 token with `hmac-secret`, Nitrokey 3 and YubiKey 5 | `age-plugin-fido2-hmac`   | Derived on the token, copied into memory |
+| Token | Plugin | Where the key lives |
+| -- | -- | -- |
+| YubiKey 4 or 5 | `age-plugin-yubikey` | Generated on the token; never leaves it |
+| Nitrokey 3, or a YubiKey, holding an OpenPGP Curve25519 key | `age-plugin-openpgp-card` | On the card |
+| Any FIDO2 token with `hmac-secret`, Nitrokey 3 and YubiKey 5 | `age-plugin-fido2-hmac` | Derived on the token, copied into memory |
 
 The Nitrokey 3 has a PIV applet, but `age-plugin-yubikey` supports only YubiKey 4 and 5, and a user report says it
 fails on a Nitrokey 3. Treat that pairing as unsupported. Provisioning a token, its PINs, and its OpenPGP keys belongs

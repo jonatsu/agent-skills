@@ -18,13 +18,13 @@ lock, container, or cleanup details.
 
 ## Route the Task
 
-| Boundary                                                                                 | Guidance                           |
-| ---------------------------------------------------------------------------------------- | ---------------------------------- |
-| kas composition, repository resolution, generated configuration, wrapper/container setup | This skill                         |
-| Recipes, layer integration, BitBake task failures, sstate internals, SDKs                | **yocto-openembedded-development** |
-| Kernel, device tree, drivers, or board runtime                                           | **embedded-linux-bringup**         |
-| Bootloader internals, boot flow, FIT verification                                        | **u-boot-development**             |
-| Buildroot configuration or package integration                                           | **buildroot-development**          |
+| Boundary | Guidance |
+| -- | -- |
+| kas composition, repository resolution, generated configuration, wrapper/container setup | This skill |
+| Recipes, layer integration, BitBake task failures, sstate internals, SDKs | **yocto-openembedded-development** |
+| Kernel, device tree, drivers, or board runtime | **embedded-linux-bringup** |
+| Bootloader internals, boot flow, FIT verification | **u-boot-development** |
+| Buildroot configuration or package integration | **buildroot-development** |
 
 A downstream build failure can expose a wrong kas checkout. Establish the implicated inputs before handing off, without
 requiring a new checkout or a full build merely to classify an error.
@@ -53,13 +53,13 @@ requiring a new checkout or a full build merely to classify an error.
 
 ## Evidence by Boundary
 
-| Symptom                                    | Collect and compare                                                                                                       |
-| ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------- |
-| Ignored include or setting                 | Exact colon composition, repo-relative include paths, same-key replacements, each fragment's lock, relevant dump sections |
-| Wrong commit                               | Base/default selectors, `overrides.repos`, update/force flags, actual HEAD and complete Git status                        |
-| Wrong machine, distro, target, task        | File values plus relevant CLI and environment overrides; generated config and downstream variable evaluation              |
-| Wrong layers or local.conf                 | Resolved repository paths/layer entries, named header entries, actual files in the configured build directory             |
-| UID, mount, credentials, or engine failure | Wrapper versus direct image, effective UID, image/script versions, mount paths/modes and credential file scope            |
+| Symptom | Collect and compare |
+| -- | -- |
+| Ignored include or setting | Exact colon composition, repo-relative include paths, same-key replacements, each fragment's lock, relevant dump sections |
+| Wrong commit | Base/default selectors, `overrides.repos`, update/force flags, actual HEAD and complete Git status |
+| Wrong machine, distro, target, task | File values plus relevant CLI and environment overrides; generated config and downstream variable evaluation |
+| Wrong layers or local.conf | Resolved repository paths/layer entries, named header entries, actual files in the configured build directory |
+| UID, mount, credentials, or engine failure | Wrapper versus direct image, effective UID, image/script versions, mount paths/modes and credential file scope |
 
 Plain `kas dump` shows merged file inputs only; selection variables, lock resolution, and dirty checkouts need their
 own evidence. See [dump and observed build state](references/kas-tool.md#dump-and-observed-build-state).
