@@ -59,6 +59,28 @@ personas with no checkable content. Facts the skill needs that the source lacks:
 - New GitLab CI/CD variables default to Masked visibility since GitLab 18.3.
 - GitLab can key a cache on lockfiles with `cache:key:files` and fall back with `fallback_keys`.
 
+## Rework `writing-for-humans` as `plain-language-writing`
+
+Rename `writing-for-humans` to `plain-language-writing` (decided 2026-11-28), and rework its content against what
+I keep correcting in agent prose. My corrections from the 30 days before that date fall into six patterns:
+
+1. Session shorthand: labels and compressed phrases only the writer understands. Add the cold read as the
+   counterweight to cutting noise. Terse text is fine when it carries its own context.
+2. Rare words: write for a reader who is fluent in English but not a native speaker, and name the kinds of
+   words to avoid.
+3. Roundabout noun phrases: name each thing the way its reader already names it.
+4. Confusable term pairs: define a pair a reader mixes up, such as deployment and provisioning.
+5. Formatting for the destination: format for where the text is read, such as a GitLab web form or a terminal.
+6. Correct but formal: grammatically correct textbook English is still hard to read, for native speakers as
+   much as for anyone. Test each sentence two ways: would a colleague say it like this out loud, and would a
+   reader who has English as a second language understand it smoothly, without effort? Revisit the rules that
+   push the other way: the ban on contractions, here and in agent-setup's `writing.md`, joining clauses with
+   colons and semicolons, and putting conditions in subordinate clauses.
+
+Draft the content changes first. Then rename in one commit, coordinated with agent-setup's readers: `writing.md`,
+the technical-writer agent templates, and `base.yaml`. Done when the renamed skill covers all six patterns and
+every reader uses the new name.
+
 ## `writing-skill-descriptions` Misses Descriptions Inside a Larger Change
 
 The user reports that `writing-skill-descriptions` usually loads on its own, but not always. A datapoint from
