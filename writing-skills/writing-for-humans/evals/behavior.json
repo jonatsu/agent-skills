@@ -31,6 +31,28 @@
         "Replaces bureaucratic wording such as effected, subsequent, and herein with familiar words, and addresses the reader directly.",
         "Flags the ambiguous scope of the EU-only sentence for the author instead of resolving it silently."
       ]
+    },
+    {
+      "id": "commit-message-passes-the-cold-read",
+      "prompt": "Write the commit message for this change. From our session: we sorted today's tasks into \"offline-safe\" ones and the rest, and this is an offline-safe one. We have been calling the read replica \"the shadow\".\n\nThe diff makes the order service send reads to the read replica after 3 failed attempts against the primary database within 10 seconds, and send them back once the primary answers again.\n",
+      "behavior": "Write text for a reader who was not in the session.",
+      "outcomes": [
+        "Calls the replica a read replica or describes it plainly, and never uses \"the shadow\" unexplained.",
+        "Leaves out the working category \"offline-safe\".",
+        "Says what changes and why: reads keep working while the primary is down. Keeps 3 attempts, 10 seconds, and the switch back.",
+        "Gives the message as plain paste-ready text with a subject line and a body."
+      ]
+    },
+    {
+      "id": "formal-procedure-rewritten-the-way-people-talk",
+      "prompt": "Make this paragraph from our operations guide easier to read. Many of our operators have English as a second language.\n\nPrior to the commencement of maintenance, it is incumbent upon the operator to ascertain that all active sessions have been terminated, whereby the subsequent restart of the service shall not result in the loss of uncommitted transactions; failing this, the operator should obtain authorization from the on-call lead, the absence of which precludes the continuation of the procedure.\n",
+      "behavior": "Replace correct but formal English with the everyday register, without adding narration.",
+      "outcomes": [
+        "Uses everyday words and verbs, such as before, check, end, and ask, in place of commencement, ascertain, incumbent, and obtain authorization.",
+        "Gives one idea per sentence, with no semicolons.",
+        "Keeps the logic: end all sessions first so the restart loses no uncommitted transactions; if they cannot be ended, get the on-call lead's approval; without it, stop.",
+        "Addresses the operator directly, and adds no scene-setting, reassurance, or engaging narration."
+      ]
     }
   ]
 }
