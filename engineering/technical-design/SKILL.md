@@ -200,7 +200,7 @@ answer has moved into the design or the code.
 ## Write for the Reader
 
 A design is read by implementers, reviewers, and later maintainers who were not in the conversation that produced it.
-Write it with `writing-documentation`, and finish with the `writing-for-humans` reader-ready pass before the handoff.
+Write it with `writing-documentation`, and finish with the `plain-language-writing` reader-ready pass before the handoff.
 The bar has two parts. A first-time reader could re-derive the implementation from the documents alone. Once the design
 is reviewed, any working note behind it is deletable without losing anything an implementer needs.
 

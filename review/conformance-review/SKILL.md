@@ -123,7 +123,7 @@ Inside an enclosing review, use its severity vocabulary and output format. Put a
 that line materially causes or exposes it; broader drift belongs in the review summary. Dispatched as a final
 integration gate's separate conformance review, use the vocabulary the brief names and return the report to the
 dispatcher, which records it with the gate's other findings. With no enclosing review, return this report, then
-apply `writing-for-humans` and its reader-ready check:
+apply `plain-language-writing` and its reader-ready check:
 
 ```markdown
 ## Conformance Review: <implementation> against <documents>

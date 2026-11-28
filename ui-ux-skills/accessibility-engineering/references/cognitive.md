@@ -26,6 +26,6 @@ At Level A and AA, these criteria carry the binding part: 1.3.5, 2.2.1, 2.2.2, 2
 3.3.1, 3.3.2, 3.3.3, 3.3.4, 3.3.7, and 3.3.8. Report a failure only against one of them. The AAA criteria 1.3.6,
 2.2.6, 3.1.3, 3.1.4, 3.1.5, and 3.3.9 apply only when the user names Level AAA.
 
-For plain language, load the `writing-for-humans` skill. Judge text by whether its readers can find, understand,
+For plain language, load the `plain-language-writing` skill. Judge text by whether its readers can find, understand,
 and use it, not by a readability score. 3.1.5 Reading Level is AAA, so below an AAA target a score decides
 nothing.

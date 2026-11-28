@@ -1,5 +1,5 @@
 {
-  "skill_name": "writing-for-humans",
+  "skill_name": "plain-language-writing",
   "mode": "explicit behavioral evaluation",
   "run_contract": {
     "supply_candidate_skill_path": true,

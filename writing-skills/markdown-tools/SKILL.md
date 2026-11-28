@@ -1,6 +1,6 @@
 ---
 name: markdown-tools
-description: "Rewrap Markdown prose to a line limit and check Markdown files mechanically: broken relative links and heading anchors, links lost in a reference-style conversion, words lost when a document is moved, merged, or split, and code blocks altered by a prose rewrite. Use after editing Markdown when lines run past the limit or a linter reports line length, after moving files or renaming headings, to prove a restructure dropped nothing, and to prove a rewrite left code untouched. Not for wording (writing-for-humans), document structure (writing-documentation), Mermaid rendering (mermaid-diagrams), or setting up or auditing lint configuration (repo-setup, repo-audit)."
+description: "Rewrap Markdown prose to a line limit and check Markdown files mechanically: broken relative links and heading anchors, links lost in a reference-style conversion, words lost when a document is moved, merged, or split, and code blocks altered by a prose rewrite. Use after editing Markdown when lines run past the limit or a linter reports line length, after moving files or renaming headings, to prove a restructure dropped nothing, and to prove a rewrite left code untouched. Not for wording (plain-language-writing), document structure (writing-documentation), Mermaid rendering (mermaid-diagrams), or setting up or auditing lint configuration (repo-setup, repo-audit)."
 license: MIT
 metadata:
   author: Joonas Onatsu
@@ -9,7 +9,7 @@ metadata:
 # Markdown Tools
 
 Mechanical rewrites and checks for Markdown files, each one a command with a verdict. Run them after editing
-Markdown and before the repository's own hooks. Wording belongs to `writing-for-humans`, document structure to
+Markdown and before the repository's own hooks. Wording belongs to `plain-language-writing`, document structure to
 `writing-documentation`, and Mermaid blocks to `mermaid-diagrams`, which carries their render check.
 
 Run each bundled script from this skill's directory with `uv run`, which installs the Markdown parser the script

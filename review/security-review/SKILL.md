@@ -191,7 +191,7 @@ State what the review could not cover: what you did not read goes in Scope, a ch
 checks, and a question you could not settle in Unverified.
 
 Write the report for a developer who is not a security specialist. Name each vulnerability class in words at
-first use, such as server-side request forgery (SSRF). Before delivering, apply `writing-for-humans` and its
+first use, such as server-side request forgery (SSRF). Before delivering, apply `plain-language-writing` and its
 reader-ready check.
 
 ## Output Contract

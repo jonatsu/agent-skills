@@ -270,7 +270,7 @@ exposed:
   the dropped decision still holds;
 - an execution record that will identify applied guidance, reviewed revisions, results, finding dispositions, and
   unverified obligations; and
-- the `writing-for-humans` **reader-ready** pass, read as an unfamiliar implementer. The first action and what it
+- the `plain-language-writing` **reader-ready** pass, read as an unfamiliar implementer. The first action and what it
   unlocks, how each unit achieves its result, what completion looks like, and how to respond to a failed check must
   all be clear without reconstructing the spec or design conversation.
 

@@ -1,8 +1,8 @@
 """Several skills carry their own copy of the sentence limits; this keeps the copies in step.
 
-`writing-for-humans` holds the canonical procedural and descriptive limits. The other prose skills and the
-agent-facing writing skills restate them, so none depends on an agent also loading `writing-for-humans`.
-`writing-documentation` and `repo-landing-docs` are the exceptions: each requires loading `writing-for-humans`, so
+`plain-language-writing` holds the canonical procedural and descriptive limits. The other prose skills and the
+agent-facing writing skills restate them, so none depends on an agent also loading `plain-language-writing`.
+`writing-documentation` and `repo-landing-docs` are the exceptions: each requires loading `plain-language-writing`, so
 neither carries a copy.
 """
 
@@ -13,7 +13,7 @@ import unittest
 
 from skill_locator import skill_directory
 
-CANONICAL = ("writing-for-humans", "SKILL.md")
+CANONICAL = ("plain-language-writing", "SKILL.md")
 COPIES = (
     ("context-architecture", "references/writing-rules.md"),
     ("agents-context-docs", "SKILL.md"),

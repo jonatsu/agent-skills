@@ -33,7 +33,7 @@ Rules:
   glossary that permits every synonym has recorded nothing.
 - **Keep definitions tight.** One or two sentences. Define what the term *is*, not what it does.
 - **Define with words the reader already has.** The reader is a newcomer to the domain. Use plain words or other
-  glossary terms, and bold a glossary term where a definition uses it. Apply `writing-for-humans` to each
+  glossary terms, and bold a glossary term where a definition uses it. Apply `plain-language-writing` to each
   definition.
 - **Only project-specific terms.** Before adding one, ask whether it is a concept unique to this domain or a
   general programming concept. Only the former belongs, however often the latter is used.

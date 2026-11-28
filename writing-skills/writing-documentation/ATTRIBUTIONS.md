@@ -97,9 +97,9 @@ weight to the decision's blast radius. Nothing was copied.
 - License: `MIT`
 - Version: `c55ee46073ed923f86ce59a5eb3b6d895095d1b7`
 
-The skill supplied the `authority map` and `reader-ready` leading words and checkable completion criteria. It
-also supplied a `locator` leading word, which the current skill no longer uses. It formerly supplied the
-single-owner pointer from this skill to `writing-for-humans`; the current skill declares `writing-for-humans` as a required
+The skill supplied the `authority map` and `reader-ready` leading words and checkable completion criteria. It also
+supplied a `locator` leading word, which the current skill no longer uses. It formerly supplied the single-owner pointer
+from this skill to `plain-language-writing`; the current skill declares `plain-language-writing` as a required
 dependency instead. Nothing was copied.
 
 ### Eren Suner: "Agent Skill for Documentation"
@@ -153,7 +153,7 @@ risk of damage. A safety instruction puts the signal word before the command.
 
 It also informed the procedural and descriptive sentence classes with their limits, the condition before its
 command, and the six-sentence paragraph, which the skill carried until it left the sentence rules to
-`writing-for-humans`. The skill does not implement the standard, and no rule text or
+`plain-language-writing`. The skill does not implement the standard, and no rule text or
 dictionary entry was copied.
 
 ### ISO: ISO 24495-1:2023, Plain language, Part 1: Governing principles and guidelines
@@ -165,7 +165,7 @@ dictionary entry was copied.
 
 ISO holds the copyright, and the standard is not free to redistribute. The skill restated its definition of plain
 language, which the International Plain Language Federation also publishes, until it left the sentences to
-`writing-for-humans`, and it builds on the standard's four principles. Its guideline names shaped the rules on reading
+`plain-language-writing`, and it builds on the standard's four principles. Its guideline names shaped the rules on reading
 context, predictive headings, separate supplementary material, and evaluation with readers. No other text was copied.
 
 ### Thomas M. Schindler: "The Making of the International Standard for Writing in Plain Language ISO 24495-1"

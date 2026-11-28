@@ -13,7 +13,7 @@ delegating any review or readability pass to a subagent.
 3. **Re-review once, focused on what changed.** Then apply the design bar that `technical-design` sets: a first-time
    reader could re-derive the implementation from the documents alone. Delete the working note once nothing in it is
    still needed.
-4. **Run a readability pass on a draft copy.** The pass applies `writing-for-humans`' sentence rules and its
+4. **Run a readability pass on a draft copy.** The pass applies `plain-language-writing`'s sentence rules and its
    **reader-ready** pass, and writes a revised copy to
    a separate draft file rather than the tracked document. Read the word diff against the guidelines yourself.
    Correct what the pass got wrong, and commit the result as its own change.

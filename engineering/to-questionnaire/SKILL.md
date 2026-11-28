@@ -32,7 +32,7 @@ behavior.
 3. **Write the questionnaire.** Draft questions aimed at the gap from steps 1–2, following the structure below.
    Write each question so the recipient can answer it without the user's context: no internal identifiers or
    team shorthand, and every term the recipient may not know explained once, at first use. Apply
-   `writing-for-humans` and its reader-ready check to the finished document. Write it where the user says, or
+   `plain-language-writing` and its reader-ready check to the finished document. Write it where the user says, or
    to `to-questionnaire-<slug>.md` in the current directory, slug from the topic, and report the path. Done when
    the file exists, every item from step 2 is covered by a question, and the reader-ready check passes.
 

@@ -1,8 +1,8 @@
 ---
 name: writing-documentation
-description: "Design, draft, review, or restructure documentation so its reader understands or acts on the first pass. Use for tutorials, how-to guides, references, explanations, and sorting content by Diátaxis type; specs, PRDs, SRSs, and design documents alongside the skill owning their content; decision records, ADRs, release notes, runbooks, onboarding, issue and pull or merge request descriptions, and matching a docs set's house style. Not for READMEs, quickstarts, docs landing pages, or files such as CONTRIBUTING or CHANGELOG (repo-landing-docs), or sentence-level editing (writing-for-humans)."
+description: "Design, draft, review, or restructure documentation so its reader understands or acts on the first pass. Use for tutorials, how-to guides, references, explanations, and sorting content by Diátaxis type; specs, PRDs, SRSs, and design documents alongside the skill owning their content; decision records, ADRs, release notes, runbooks, onboarding, issue and pull or merge request descriptions, and matching a docs set's house style. Not for READMEs, quickstarts, docs landing pages, or files such as CONTRIBUTING or CHANGELOG (repo-landing-docs), or sentence-level editing (plain-language-writing)."
 license: MIT
-compatibility: Requires the writing-for-humans skill, which owns the sentences of every document this skill shapes.
+compatibility: Requires the plain-language-writing skill, which owns the sentences of every document this skill shapes.
 metadata:
   author: Joonas Onatsu
 ---
@@ -10,14 +10,14 @@ metadata:
 # Writing Documentation
 
 This skill owns the document: its reader, type, and content, where each concept is explained, which sources govern its
-claims, and how a reader reaches it. `writing-for-humans` owns the sentences and paragraphs. Load it before drafting or
-reviewing prose, and finish with its reader-ready pass as well as this skill's review. `repo-landing-docs` owns a
+claims, and how a reader reaches it. `plain-language-writing` owns the sentences and paragraphs. Load it before drafting
+or reviewing prose, and finish with its reader-ready pass as well as this skill's review. `repo-landing-docs` owns a
 project's front door and its other landing documents. A document is done when its intended reader understands the
 subject or completes the task on the first pass.
 
 Of ISO 24495-1:2023's four plain-language principles, this skill applies three to the document: relevance in choosing
 the reader and content, findability in structure and headings, and usability in review and reader testing.
-`writing-for-humans` applies the fourth, understandability.
+`plain-language-writing` applies the fourth, understandability.
 
 The guidance is general. Where it names commands or interfaces, apply the rule to whatever the document's
 subject actually is.
@@ -139,7 +139,7 @@ whether the reader's task gets shorter. If it gets longer, fold the material int
 A requirements specification, PRD, SRS, or technical design has its own content owner. `writing-specs` owns
 intended behavior and acceptance, and `technical-design` owns how a system realizes it. That skill decides what the
 document must contain. This skill still governs how it reads: the authority map, concepts explained where first
-relied on, document-level noise cut, and `writing-for-humans`' sentence rules and reader-ready pass.
+relied on, document-level noise cut, and `plain-language-writing`'s sentence rules and reader-ready pass.
 
 `technical-design` sets the bar a design document must meet before its handoff.
 
@@ -170,12 +170,12 @@ Continue the sequence. Surface a conflict between two schemes rather than pickin
 Repository requirements outrank the profile. The profile outranks this skill's defaults for whatever it covers with
 evidence, because consistency across a set serves the reader more than one improved page. A template is not a house
 style. When an evidenced convention makes a document harder to read, follow it and name the cost to the user. A house
-style governs structure, register, terminology, and date format, and it never relaxes `writing-for-humans`' sentence
+style governs structure, register, terminology, and date format, and it never relaxes `plain-language-writing`'s sentence
 rules.
 
 ## Cut Document-Level Noise
 
-Noise, as `writing-for-humans` defines it, gives the reader nothing new or useful where they meet it. At the document
+Noise, as `plain-language-writing` defines it, gives the reader nothing new or useful where they meet it. At the document
 level, it is content that another section, another document, or the document's type already covers, and a complex
 subject makes it costlier. Cut:
 
@@ -296,7 +296,7 @@ that states what the reader should take from it.
 
 ## Identifiers and Links
 
-Write the document so its meaning survives when an identifier changes or disappears, as `writing-for-humans` describes
+Write the document so its meaning survives when an identifier changes or disappears, as `plain-language-writing` describes
 for each sentence. A table or status list may keep identifiers for lookup, provided
 every row also states its meaning in plain language.
 
@@ -386,7 +386,7 @@ this.
 
 1. Settle the document's claims, type, examples, and organization.
 2. Check it against the list below, and report structural defects before any prose edit.
-3. Run `writing-for-humans`' reader-ready pass over the complete draft and resolve every defect it finds.
+3. Run `plain-language-writing`'s reader-ready pass over the complete draft and resolve every defect it finds.
 4. Repeat that pass after each material revision, because a revision can introduce a defect.
 
 Check that:

@@ -160,7 +160,7 @@ Use two or three descriptive kebab-case words for the fallback name. For a modul
 
 A spec is read by people who were not in the conversation that produced it: designers, testers, reviewers, and the
 customer. It fails when they cannot read it, however correct its requirements. Write it with `writing-documentation`,
-and finish with the `writing-for-humans` **reader-ready** pass before asking for acceptance.
+and finish with the `plain-language-writing` **reader-ready** pass before asking for acceptance.
 
 Explain each domain concept, actor role, and external system where the spec first relies on it, once. State scope,
 governing sources, and versions once, in the preamble. Lead each sentence with the requirement or behavior, and append
@@ -178,7 +178,7 @@ Before asking for acceptance, check that:
 - assumptions and recommendations are not disguised as decisions;
 - cross-spec dependencies and shared requirements have one owner;
 - remaining questions are explicitly nonblocking or have an owner and consequence; and
-- the complete document passes the `writing-for-humans` **reader-ready** pass.
+- the complete document passes the `plain-language-writing` **reader-ready** pass.
 
 Present the complete spec synthesis, then ask for one confirmation that it matches the intended behavior. A clear
 response accepting that synthesis is sufficient and needs no repetition. Saving a proposed draft does not make it

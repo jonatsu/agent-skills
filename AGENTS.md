@@ -77,7 +77,7 @@ first fails.
   never for correctness. When you change a shared rule, update every skill that carries it. The one exception is
   a skill that cannot do its job without a sibling and declares it: it names the sibling in `compatibility` and
   tells the agent to load it before the step that needs it. `writing-documentation` and `repo-landing-docs`
-  depend on `writing-for-humans` this way, because a document's sentences are that skill's job.
+  depend on `plain-language-writing` this way, because a document's sentences are that skill's job.
 - Label every Rust code block in a skill with what it must prove: `rust` builds and passes clippy, `rust,run`
   also runs, and `rust,compile_fail,E0277` fails with that error. For an error without a code, write
   `rust,compile_fail` and make the block's first line `// error: <the compiler's message>`. Label a `Cargo.toml` fragment

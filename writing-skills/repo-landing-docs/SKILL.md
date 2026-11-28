@@ -2,7 +2,7 @@
 name: repo-landing-docs
 description: "Write, refresh, or critique a repository's landing documents from bundled templates (README, quickstart or docs landing page, CONTRIBUTING, SECURITY, CODE_OF_CONDUCT, SUPPORT, GOVERNANCE, FUNDING.yml, CHANGELOG, ROADMAP, LICENSE, issue and pull request templates). Use when a repository needs one of these, when its README reads flat or template-filled, when its landing docs need refreshing, or when someone asks whether one is good. Not for tutorials, how-tos, references, or runbooks (writing-documentation), for checking whether their claims are still true (context-architecture), or for config files and hooks (repo-setup)."
 license: MIT
-compatibility: Requires the writing-for-humans skill, which owns the sentences of every landing document this skill writes.
+compatibility: Requires the plain-language-writing skill, which owns the sentences of every landing document this skill writes.
 metadata:
   author: Joonas Onatsu
 ---
@@ -19,14 +19,14 @@ report a vulnerability or how to get a change accepted.
   records.
 - `repo-setup` owns configuration files, hooks, and the repository bootstrap that calls this skill.
 - `context-architecture` owns the truth audit that checks a document's claims against the tree.
-- `writing-for-humans` owns the sentences. Load it before drafting prose, and finish with its reader-ready pass
+- `plain-language-writing` owns the sentences. Load it before drafting prose, and finish with its reader-ready pass
   as well as this skill's Before Delivery checks.
 - `markdown-tools` owns mechanical Markdown work. Where the repository wraps lines with trailing-backslash hard
   breaks, rewrap a finished document with its `mdwrap.py` rather than by hand.
 
 The README's five questions apply ISO 24495-1:2023's relevant and findable plain-language principles to a stranger
 who has not yet chosen the project. "Write for a Stranger" applies the understandable principle to what only a front
-door needs, and `writing-for-humans` applies it to each sentence.
+door needs, and `plain-language-writing` applies it to each sentence.
 
 A review request splits by what is being judged. "Does it read well" is this skill; "is it still true" is
 `context-architecture`'s truth audit. A thorough review wants both.
@@ -139,7 +139,7 @@ For every landing file:
 
 - Where Place the Files calls for a README pointer, does it name the path where the file lives?
 
-- Did `writing-for-humans`' reader-ready pass run over the finished file?
+- Did `plain-language-writing`'s reader-ready pass run over the finished file?
 
 - Is every term a stranger may not know explained or linked at first use?
 

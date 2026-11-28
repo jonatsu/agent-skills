@@ -47,7 +47,7 @@ exact repository, resource, and change. Otherwise, report the proposed action or
 
 Match a pull request's title to the repository's commit convention. When writing a pull-request description, issue
 body, or review reply, state what changed and why, link the issue or context that motivates it. Load
-`writing-for-humans` before drafting, and finish with its reader-ready pass.
+`plain-language-writing` before drafting, and finish with its reader-ready pass.
 
 ## Recognize Fail-Open Results
 

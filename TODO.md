@@ -31,7 +31,7 @@ The recorded passes are in this entry's table, as it stood at `e833a81`.
 
 A skill that produces documents also gets judged against the intent of the 2026-09-28 writing refresh: noise is
 judged in context, the reader does not share the writer's knowledge, and every document the skill produces goes
-through `writing-documentation` and the `writing-for-humans` reader-ready pass. An instruction to annotate
+through `writing-documentation` and the `plain-language-writing` reader-ready pass. An instruction to annotate
 sources or status "throughout" turns into per-sentence noise; carry status in the document's structure instead,
 as `writing-specs` and `technical-design` do.
 
@@ -58,28 +58,6 @@ personas with no checkable content. Facts the skill needs that the source lacks:
 - Required reviewers on environments work only in public repositories on the Free, Pro, and Team plans.
 - New GitLab CI/CD variables default to Masked visibility since GitLab 18.3.
 - GitLab can key a cache on lockfiles with `cache:key:files` and fall back with `fallback_keys`.
-
-## Rework `writing-for-humans` as `plain-language-writing`
-
-Rename `writing-for-humans` to `plain-language-writing` (decided 2026-11-28), and rework its content against what
-I keep correcting in agent prose. My corrections from the 30 days before that date fall into six patterns:
-
-1. Session shorthand: labels and compressed phrases only the writer understands. Add the cold read as the
-   counterweight to cutting noise. Terse text is fine when it carries its own context.
-2. Rare words: write for a reader who is fluent in English but not a native speaker, and name the kinds of
-   words to avoid.
-3. Roundabout noun phrases: name each thing the way its reader already names it.
-4. Confusable term pairs: define a pair a reader mixes up, such as deployment and provisioning.
-5. Formatting for the destination: format for where the text is read, such as a GitLab web form or a terminal.
-6. Correct but formal: grammatically correct textbook English is still hard to read, for native speakers as
-   much as for anyone. Test each sentence two ways: would a colleague say it like this out loud, and would a
-   reader who has English as a second language understand it smoothly, without effort? Revisit the rules that
-   push the other way: the ban on contractions, here and in agent-setup's `writing.md`, joining clauses with
-   colons and semicolons, and putting conditions in subordinate clauses.
-
-Draft the content changes first. Then rename in one commit, coordinated with agent-setup's readers: `writing.md`,
-the technical-writer agent templates, and `base.yaml`. Done when the renamed skill covers all six patterns and
-every reader uses the new name.
 
 ## Commit-Message and Comment Rules From the Writing Rework
 
@@ -408,13 +386,14 @@ example shows the format without showing the method works on a real system. When
 one behavior through risk, level, size, oracle, taxonomy sweep, and non-goal, in about 25 lines in
 `references/test-strategy.md`. Public `test-engineer` skills have no worked example to borrow either.
 
-## Recount `writing-for-humans` Loads
+## Recount `plain-language-writing` Loads
 
-The 2026-11-16 usage count (`docs/evaluations/2026-11-16-skill-usage.md`) found `writing-for-humans` loaded in
-only 5 main sessions across 1,245 transcripts, although agents write prose people read in most sessions. Its
-description now triggers before any such writing, and the writing, commit, and GitHub skills tell agents to load
-it instead of pointing to it for depth. From 2026-12-04, two weeks after that change, recount its loads with the
-same method and compare. If loads stay rare, measure the description with a trigger evaluation.
+The 2026-11-16 usage count (`docs/evaluations/2026-11-16-skill-usage.md`) found the skill, then named
+`writing-for-humans`, loaded in only 5 main sessions across 1,245 transcripts, although agents write prose people read
+in most sessions. Its description now triggers before any such writing, and the writing, commit, and GitHub skills tell
+agents to load it instead of pointing to it for depth. From 2026-12-04, two weeks after that change, recount its loads
+under both names with the same method and compare. If loads stay rare, measure the description with a trigger
+evaluation.
 
 ## Unevaluated Candidate Sources
 
