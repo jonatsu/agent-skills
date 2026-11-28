@@ -47,7 +47,6 @@ repos:
     rev: 82912cdaea4fb830f751504486a7879c70526547 # frozen: 1.0.0
     hooks:
       - id: mdformat
-        args: ["--wrap", "keep", "--number", "--no-codeformatters"]
         exclude: >-
           ^((.+/)?skill-forge/scripts/skills-ref/|(.+/)?repo-landing-docs/assets/ISSUE_TEMPLATE/|(.+/)?brooks-)
         additional_dependencies:

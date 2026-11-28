@@ -1,0 +1,7 @@
+# mdformat options live here rather than in the pre-commit hook's args, so an editor or a direct run formats
+# exactly as the hook does. Format through the hook, which also pins the plugins:
+#   uvx pre-commit run mdformat --files <paths>
+end_of_line = "lf"
+number = true
+wrap = "keep"
+codeformatters = []
