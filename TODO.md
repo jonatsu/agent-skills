@@ -356,6 +356,15 @@ reach the right document is unmeasured. Open work:
 
 Measure the skills' own sentence lengths with Vale, if that becomes wanted.
 
+## Replace `§N` Pointers With Plain Section Numbers
+
+Two skills point inside their own files with a section sign. `yocto-security-hardening` cites
+`misleading-controls.md` §3 to §7 from four reference files, and `session-reflect`'s
+`references/compaction-backlog.md` cites §1 and §2–§5 of its `SKILL.md`. The headings they point at already
+carry plain numbers, such as "## 5. The `security` `DISTRO_FEATURE` is a gate that enables other gates". Done
+when every pointer reads as plain words, "section 5" or "steps 2 to 5", followed by the heading's subject
+wherever the number alone would make the reader count, and a search for `§` outside lock files finds nothing.
+
 ## Worked Example for `test-engineer`
 
 `test-engineer` has no worked example: its strategy reference teaches by rule alone, and its deliverable template
