@@ -79,12 +79,12 @@ Five concerns, in order of leverage. Topology is deliberately last.
    task's identifiers in its first lines. Keep structural routes distinct from inline references so an
    incidental mention cannot masquerade as a usable path.
 
-3. **Genre separation with declared authority.** Each document belongs to exactly one genre, and each genre declares
-   its update semantics and its place in the override chain. Live code outranks descriptions of current behavior;
-   accepted specifications govern intended observable behavior; the user's current instruction outranks stored
-   guidance. The genre table and named default layout live in
-   [references/default-layout.md](references/default-layout.md). Mixing genres (a living reference inside a
-   frozen decision, state notes inside the floor) is the root failure behind most context rot.
+3. **Genre separation with declared authority.** Each document belongs to exactly one genre, and each genre declares its
+   update semantics and its place in the override chain. Live code outranks descriptions of current behavior; accepted
+   specifications govern intended observable behavior; the user's current instruction outranks stored guidance. The
+   genre table and named default layout live in [references/default-layout.md](references/default-layout.md). Mixing
+   genres (a living reference inside an evaluation, state notes inside the floor) is the root failure behind most
+   context rot.
 
 4. **Truth maintenance.** One owner per fact, and the owner is the file someone must touch when the fact
    changes; everywhere else carries a pointer. Generate what is derivable from code and never hand-edit the

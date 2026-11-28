@@ -30,8 +30,8 @@ marked. Every move, archival, or promotion you later propose lands in the home t
 an existing sibling of the same kind. Where the repository has no convention for a case, say so, and propose
 one consistent with its structure.
 
-Decide each document's freshness expectation from its genre before judging it. A dated investigation or a
-frozen decision record is supposed to describe the past; it is stale only when it reads as current guidance.
+Decide each document's freshness expectation from its genre before judging it. A dated investigation or a superseded
+decision record is supposed to describe the past; it is stale only when it reads as current guidance.
 
 ## 2. Map the Claims
 

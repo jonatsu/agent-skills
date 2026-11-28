@@ -25,7 +25,7 @@ docs/
   reference/           # living "how it works now" write-ups; resync to code
   how-to/              # recipes for recurring tasks; updated in place
   specs/               # accepted intended behavior and its proposed revisions
-  decisions/           # frozen, dated decision records (ADR-like); amended, never rewritten
+  decisions/           # decision records (ADR-like): edited in place, superseded on reversal
   plans/               # design and implementation plans for work not yet (fully) built
     archive/           # finished or abandoned plans, kept for their rejected alternatives
   working-notes/       # live per-lane execution state: progress, open questions, findings
@@ -85,21 +85,21 @@ subtree, so keep a floor route to it. A finding owned by a subtree should never 
 Each genre declares its update semantics and authority. Put a document in exactly one genre; when a document
 seems to need two, split it.
 
-| Genre                 | Update semantics                                                          | Authority                                            | Dies when                                             |
-| --------------------- | ------------------------------------------------------------------------- | ---------------------------------------------------- | ----------------------------------------------------- |
-| Floor (`AGENTS.md`)   | Grown from observed failures; accretion-tested                            | Binding rules + routing only                         | Never; it shrinks instead                             |
-| Project goals         | Changed only by the owner's decision                                      | Binding on purpose and scope for all other genres    | Never while the project lives; revised in place       |
-| `docs/reference/`     | Resyncs to code; wrong the moment code moves without it                   | Describes; live code outranks it                     | Subject removed → archive                             |
-| `docs/how-to/`        | Updated in place whenever the procedure changes                           | Describes a current procedure; live tooling outranks | Task stops recurring → archive                        |
-| `docs/specs/`         | Proposed until accepted; revisions expose affected downstream artifacts   | Accepted intended observable behavior within scope   | Behavior retires or a successor replaces it → archive |
-| `docs/decisions/`     | Frozen at write time; dated `## Amendments` section, body never rewritten | Records why; never blocks a new decision             | Never; superseded ones gain amendments                |
-| `docs/plans/`         | Living while the work is unbuilt; diverges from reality after             | Proposal only; built code outranks it                | Work completes or is abandoned → `plans/archive/`     |
-| `docs/working-notes/` | Continuously, by the lane that owns it; states its own status up top      | Session state; advisory to other lanes               | Lane closes → archive                                 |
-| `docs/research/`      | Added to while its question is open; each dated file frozen once written  | Evidence behind a decision; never binding by itself  | Question settles → corpus stays, marked closed        |
-| `docs/evaluations/`   | Frozen at write time; a record, never a ledger; it tracks no status       | Evidence; later measurements supersede               | Never                                                 |
-| `docs/findings/`      | Entries added on discovery, pruned when fixed upstream or disproven       | Advisory; verify against current state before acting | Per-entry, at consolidation                           |
-| Scoped `AGENTS.md`    | As the subtree's conventions change                                       | Binding within its subtree; narrower wins            | Subtree converges with root                           |
-| `docs/archive/`       | Never; a retired document keeps its text and gains a retirement banner    | None; history only                                   | Never                                                 |
+| Genre                 | Update semantics                                                                                 | Authority                                            | Dies when                                               |
+| --------------------- | ------------------------------------------------------------------------------------------------ | ---------------------------------------------------- | ------------------------------------------------------- |
+| Floor (`AGENTS.md`)   | Grown from observed failures; accretion-tested                                                   | Binding rules + routing only                         | Never; it shrinks instead                               |
+| Project goals         | Changed only by the owner's decision                                                             | Binding on purpose and scope for all other genres    | Never while the project lives; revised in place         |
+| `docs/reference/`     | Resyncs to code; wrong the moment code moves without it                                          | Describes; live code outranks it                     | Subject removed → archive                               |
+| `docs/how-to/`        | Updated in place whenever the procedure changes                                                  | Describes a current procedure; live tooling outranks | Task stops recurring → archive                          |
+| `docs/specs/`         | Proposed until accepted; revisions expose affected downstream artifacts                          | Accepted intended observable behavior within scope   | Behavior retires or a successor replaces it → archive   |
+| `docs/decisions/`     | Edited in place for corrections and refinements; a reversal gets a new record that supersedes it | Records why; never blocks a new decision             | Never; a reversed one keeps its body, marked superseded |
+| `docs/plans/`         | Living while the work is unbuilt; diverges from reality after                                    | Proposal only; built code outranks it                | Work completes or is abandoned → `plans/archive/`       |
+| `docs/working-notes/` | Continuously, by the lane that owns it; states its own status up top                             | Session state; advisory to other lanes               | Lane closes → archive                                   |
+| `docs/research/`      | Added to while its question is open; each dated file frozen once written                         | Evidence behind a decision; never binding by itself  | Question settles → corpus stays, marked closed          |
+| `docs/evaluations/`   | Frozen at write time; a record, never a ledger; it tracks no status                              | Evidence; later measurements supersede               | Never                                                   |
+| `docs/findings/`      | Entries added on discovery, pruned when fixed upstream or disproven                              | Advisory; verify against current state before acting | Per-entry, at consolidation                             |
+| Scoped `AGENTS.md`    | As the subtree's conventions change                                                              | Binding within its subtree; narrower wins            | Subtree converges with root                             |
+| `docs/archive/`       | Never; a retired document keeps its text and gains a retirement banner                           | None; history only                                   | Never                                                   |
 
 The user's current instruction outranks stored guidance. For descriptive claims, the repository is right when
 documentation disagrees with it. An accepted specification instead governs intended observable behavior within its
@@ -126,10 +126,10 @@ to write it there; the directory's own `README.md` indexes what it holds.
   with children for a large specification, and state its status (proposed or accepted) at the top.
 - **`decisions/`: what did we choose, and why?** By default a decision lives in the document it shapes, with its
   rejected alternatives. A separate record goes here only when the repository already keeps a series, the user asks for
-  one, or the decision spans several documents and none of them owns it. In a repository with no design document,
-  the README or the document closest to the decision holds it. Use zero-padded sequential files such as
-  `0007-store-reports-in-object-storage.md`. Freeze the body once written; a later change adds a dated `## Amendments`
-  entry or a new record that supersedes it.
+  one, or the decision spans several documents and none of them owns it. In a repository with no design document, the
+  README or the document closest to the decision holds it. Use zero-padded sequential files such as
+  `0007-store-reports-in-object-storage.md`. Edit the body in place for corrections and refinements; a reversal gets a
+  new record that supersedes it, and the old body stays as written.
 - **`plans/`: how will we build this?** A design or implementation plan for work not yet fully built, named
   `<name>-design.md` or `<name>-implementation-plan.md`, with its status at the top. Moving it to
   `plans/archive/` is the last step of finishing or abandoning the work. The archive keeps its rejected

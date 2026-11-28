@@ -10,13 +10,13 @@ metrics and the failure-mode mapping.
 
 ## Protocol
 
-1. **Select tasks and establish the baseline.** Three to five representative tasks that real work would
-   bring: at least one navigation question ("where/how is X wired"), one change task ("add/modify X"), and
-   one diagnosis task ("why does X fail"). The set must also include one task whose correct handling depends
-   on frozen-genre semantics (for example, amend a decision rather than rewrite it) and one whose answer spans
-   more than one genre; these may overlap the first three kinds. Run this set before restructuring and again
-   after it. If no pre-change run exists, treat the first run only as a baseline, not evidence of improvement.
-   Reuse the same task set across runs and clients so results stay comparable; version the set in the record.
+1. **Select tasks and establish the baseline.** Three to five representative tasks that real work would bring: at least
+   one navigation question ("where/how is X wired"), one change task ("add/modify X"), and one diagnosis task ("why does
+   X fail"). The set must also include one task whose correct handling depends on frozen-genre semantics (for example,
+   edit an accepted decision in place, but leave a superseded one as written) and one whose answer spans more than one
+   genre; these may overlap the first three kinds. Run this set before restructuring and again after it. If no
+   pre-change run exists, treat the first run only as a baseline, not evidence of improvement. Reuse the same task set
+   across runs and clients so results stay comparable; version the set in the record.
 2. **Cold-start per client.** For each target agent, start a fresh session with no carried context beyond
    what the client always loads. Give the task verbatim, with no hints about which documents exist.
 3. **Observe, do not steer.** Let the agent run until it takes its first materially correct action (right

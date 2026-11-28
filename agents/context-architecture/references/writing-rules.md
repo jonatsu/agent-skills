@@ -106,19 +106,17 @@ mostly in theory.
 
 ## Pointers in the Most Durable Form
 
-Mechanism > stable identity > file path > never a line number. Point at the option, command, or anchor that
-survives refactors; use a file path when nothing stabler exists; a line number is stale before it is read.
-Two exemptions: frozen genres (decisions, evaluations), where a line number is a dated snapshot coordinate;
-and a living document that explicitly pins its source within its first 15 lines.
-A source pin uses the word "pinned" with a backticked commit hash, or with `SHA-256` and a backticked full 64-digit
-hexadecimal digest of an immutable artifact. The spelling `sha256` is also accepted.
-The algorithm and digest may span a normal wrap or Markdown hard break.
-Place the declaration in prose, outside code examples, and identify the artifact and its retained source.
-The pin makes the coordinates reproducible; revalidate them when the identified source changes.
-Point only at what a cold-start reader can open: a private repository, a deleted file, or another session's
-scratch file is a dead pointer.
-State predicates, never countable inventories: "every aspect gated on the desktop capability", not "the seven
-desktop aspects": a count is wrong at the next addition and nothing flags it.
+Mechanism > stable identity > file path > never a line number. Point at the option, command, or anchor that survives
+refactors; use a file path when nothing stabler exists; a line number is stale before it is read. Two exemptions: frozen
+records (evaluations, and decision records marked superseded), where a line number is a dated snapshot coordinate; and a
+living document that explicitly pins its source within its first 15 lines. A source pin uses the word "pinned" with a
+backticked commit hash, or with `SHA-256` and a backticked full 64-digit hexadecimal digest of an immutable artifact.
+The spelling `sha256` is also accepted. The algorithm and digest may span a normal wrap or Markdown hard break. Place
+the declaration in prose, outside code examples, and identify the artifact and its retained source. The pin makes the
+coordinates reproducible; revalidate them when the identified source changes. Point only at what a cold-start reader can
+open: a private repository, a deleted file, or another session's scratch file is a dead pointer. State predicates, never
+countable inventories: "every aspect gated on the desktop capability", not "the seven desktop aspects": a count is wrong
+at the next addition and nothing flags it.
 
 ## Stamp What Facts Hold At
 
@@ -130,11 +128,10 @@ happens, move the stamp; when it cannot happen, add a dated unverified-since cav
 
 ## Declare Authority
 
-A document that could be mistaken for outranking something must say it does not. Frozen records state they are
-historical; findings state they are advisory and need re-verification; plans state that built code supersedes
-them. The two global rules (the user's current instruction outranks stored guidance, and the repository
-outranks its own documentation) hold everywhere and need not be restated per file, but nothing may contradict
-them.
+A document that could be mistaken for outranking something must say it does not. Frozen records (evaluations, superseded
+decisions) state they are historical; findings state they are advisory and need re-verification; plans state that built
+code supersedes them. The two global rules (the user's current instruction outranks stored guidance, and the repository
+outranks its own documentation) hold everywhere and need not be restated per file, but nothing may contradict them.
 
 ## Memory Is Fact Plus Rationale, Never Bare Imperative
 
