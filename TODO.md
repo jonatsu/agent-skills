@@ -81,6 +81,15 @@ Draft the content changes first. Then rename in one commit, coordinated with age
 the technical-writer agent templates, and `base.yaml`. Done when the renamed skill covers all six patterns and
 every reader uses the new name.
 
+## Commit-Message and Comment Rules From the Writing Rework
+
+The writing rework found rules that belong in two other skills. In `git-commits-and-recovery`, a commit body
+gives the reason for the change, not a retelling of the diff, and the last commit of a branch whose body becomes
+the merge request description lists every change on the branch. A body may still say "verified in `<library>`
+`<version>`" when that pin is what makes the claim checkable. In `coding-standards`, a comment states the code
+as it stands and the reason for its value, never the debugging story behind it, and carries no setting value
+that the code already holds. Done when both skills carry these rules sized to their job.
+
 ## `writing-skill-descriptions` Misses Descriptions Inside a Larger Change
 
 The user reports that `writing-skill-descriptions` usually loads on its own, but not always. A datapoint from
