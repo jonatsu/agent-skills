@@ -112,8 +112,9 @@ figure a reader can check, and alt text for every screenshot. The rule was writt
 - License: `LicenseRef-Proprietary`
 - Version: first edition, 2023-06
 
-ISO holds the copyright, and the standard is not free to redistribute. The skill restates its definition of plain
-language, which the International Plain Language Federation also publishes, and maps its rules to the principles.
+ISO holds the copyright, and the standard is not free to redistribute. The skill restated its definition of plain
+language, which the International Plain Language Federation also publishes, until it left the sentences to
+`writing-for-humans`, and maps its rules to the principles.
 No other text was copied.
 
 ### ASD: ASD-STE100 Simplified Technical English
@@ -123,7 +124,8 @@ No other text was copied.
 - Version: Issue 9, 2025-01-15
 
 ASD holds the copyright, and the standard is free to obtain but not free to redistribute. It informed the sentence
-limits and the condition before its command. The skill does not implement the standard, and no rule text was
+limits and the condition before its command, which the skill carried until it left the sentence rules to
+`writing-for-humans`. The skill does not implement the standard, and no rule text was
 copied.
 
 ### Leonardo Flores: crafting-effective-readmes skill

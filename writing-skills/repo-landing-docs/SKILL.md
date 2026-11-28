@@ -2,6 +2,7 @@
 name: repo-landing-docs
 description: "Write, refresh, or critique a repository's landing documents from bundled templates (README, quickstart or docs landing page, CONTRIBUTING, SECURITY, CODE_OF_CONDUCT, SUPPORT, GOVERNANCE, FUNDING.yml, CHANGELOG, ROADMAP, LICENSE, issue and pull request templates). Use when a repository needs one of these, when its README reads flat or template-filled, when its landing docs need refreshing, or when someone asks whether one is good. Not for tutorials, how-tos, references, or runbooks (writing-documentation), for checking whether their claims are still true (context-architecture), or for config files and hooks (repo-setup)."
 license: MIT
+compatibility: Requires the writing-for-humans skill, which owns the sentences of every landing document this skill writes.
 metadata:
   author: Joonas Onatsu
 ---
@@ -23,10 +24,9 @@ report a vulnerability or how to get a change accepted.
 - `markdown-tools` owns mechanical Markdown work. Where the repository wraps lines with trailing-backslash hard
   breaks, rewrap a finished document with its `mdwrap.py` rather than by hand.
 
-Plain language, as ISO 24495-1:2023 defines it, is wording, structure, and design so clear that the intended
-readers can easily do three things. They find what they need, understand what they find, and use that
-information. The README's five questions apply the standard's relevant and findable principles to a stranger
-who has not yet chosen the project. "Write for a Stranger" applies its understandable principle.
+The README's five questions apply ISO 24495-1:2023's relevant and findable plain-language principles to a stranger
+who has not yet chosen the project. "Write for a Stranger" applies the understandable principle to what only a front
+door needs, and `writing-for-humans` applies it to each sentence.
 
 A review request splits by what is being judged. "Does it read well" is this skill; "is it still true" is
 `context-architecture`'s truth audit. A thorough review wants both.
@@ -117,12 +117,7 @@ The reader does not share your knowledge anywhere on the page. Explain each term
 project-specific or a standard, format, or technique, once at first use. Link an unfamiliar tool or standard to
 its own documentation rather than describing it.
 
-Give each sentence one idea. Keep an instruction to one action in the imperative, within 20 words, with any
-condition before its command. Keep any other sentence within 25 words. These limits are this skill's proxies,
-adapted from ASD-STE100; ISO 24495-1 judges a text by how well its readers use it. Prefer the familiar word and
-the verb that carries the meaning, and give each concept one term.
-
-Lead each section and paragraph with its point. Bold only the one-line label above a code block or a hazard the
+Bold only the one-line label above a code block or a hazard the
 reader must not miss. Never bold the opening words of every list item. Keep every fact, number, and condition the
 project's own sources give, and state nothing they do not.
 
@@ -144,7 +139,7 @@ For every landing file:
 
 - Where Place the Files calls for a README pointer, does it name the path where the file lives?
 
-- Does every sentence carry one idea within its limit, with each condition before its command?
+- Did `writing-for-humans`' reader-ready pass run over the finished file?
 
 - Is every term a stranger may not know explained or linked at first use?
 

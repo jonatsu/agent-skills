@@ -2,7 +2,8 @@
 
 `writing-for-humans` holds the canonical procedural and descriptive limits. The other prose skills and the
 agent-facing writing skills restate them, so none depends on an agent also loading `writing-for-humans`.
-`writing-documentation` is the exception: it requires loading `writing-for-humans`, so it carries no copy.
+`writing-documentation` and `repo-landing-docs` are the exceptions: each requires loading `writing-for-humans`, so
+neither carries a copy.
 """
 
 from __future__ import annotations
@@ -14,7 +15,6 @@ from skill_locator import skill_directory
 
 CANONICAL = ("writing-for-humans", "SKILL.md")
 COPIES = (
-    ("repo-landing-docs", "SKILL.md"),
     ("context-architecture", "references/writing-rules.md"),
     ("agents-context-docs", "SKILL.md"),
     ("writing-prompts", "SKILL.md"),
