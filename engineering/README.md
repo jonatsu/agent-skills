@@ -137,7 +137,7 @@ Whichever supplies it, `change-review` holds the method a correctness reviewer a
 - `architecture-review` judges a design before it is built, or an existing architecture, against its requirements.
 - `plan-review` reviews a plan before it is built, from its basis to whether its implementer can carry it out.
 - `writing-documentation` shapes any document above for its reader.
-- `session-handoff`, `note-for-later`, `dispatching-subagents`, and `writing-prompts` carry the work across
+- `session-handoff`, `work-tracking-docs`, `dispatching-subagents`, and `writing-prompts` carry the work across
   sessions and lanes. No harness passes a goal to a subagent, so a brief restates the criteria its lane owns.
 
 ## Entry points

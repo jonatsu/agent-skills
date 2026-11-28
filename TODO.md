@@ -358,17 +358,6 @@ whose install command, `compatibility` field, and attributions point to my fork 
 the skill depends on what the fork adds. Done when a `just check` hook fails on the username anywhere in a skill
 package outside that exception.
 
-## Recheck Where the Ledger Convention Lives
-
-The ledger convention, meaning what TODO, backlog, roadmap, changelog, and plan status hold and where each lives,
-sits in `context-architecture`'s default layout. That skill is written for agents, but people read the ledgers
-as well, so it may be the wrong home. The same recheck covers the closed-decision rule: a ledger is not a place
-for closed decisions, yet `context-architecture` and `note-for-later` still let it keep a one-line pointer where
-a decision would otherwise be proposed again. Narrow that exception to the cases that need it, or remove it.
-Done when the convention sits in a skill that someone writing a ledger for human readers would load, each skill
-that mentions ledgers either points to it or carries its own copy sized to its job, and the pointer exception is
-narrowed or gone in every skill that carries it.
-
 ## Replace `§N` Pointers With Plain Section Numbers
 
 Two skills point inside their own files with a section sign. `yocto-security-hardening` cites

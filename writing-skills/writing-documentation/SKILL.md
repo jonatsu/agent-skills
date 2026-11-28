@@ -170,14 +170,14 @@ Continue the sequence. Surface a conflict between two schemes rather than pickin
 Repository requirements outrank the profile. The profile outranks this skill's defaults for whatever it covers with
 evidence, because consistency across a set serves the reader more than one improved page. A template is not a house
 style. When an evidenced convention makes a document harder to read, follow it and name the cost to the user. A house
-style governs structure, register, terminology, and date format, and it never relaxes `plain-language-writing`'s sentence
-rules.
+style governs structure, register, terminology, and date format, and it never relaxes `plain-language-writing`'s
+sentence rules.
 
 ## Cut Document-Level Noise
 
-Noise, as `plain-language-writing` defines it, gives the reader nothing new or useful where they meet it. At the document
-level, it is content that another section, another document, or the document's type already covers, and a complex
-subject makes it costlier. Cut:
+Noise, as `plain-language-writing` defines it, gives the reader nothing new or useful where they meet it. At the
+document level, it is content that another section, another document, or the document's type already covers, and a
+complex subject makes it costlier. Cut:
 
 - an announcement of what follows. State the point instead.
 - a narrated cross-reference ("as the overview describes"). The link alone does that job.
@@ -247,10 +247,9 @@ A durable document, such as a design or a reference, describes its subject as co
 It never describes what is built or not built, and never says "TBD". Each open item has one home outside the
 document, such as a ledger entry or a tracker issue. State an open point only as a pointer that stays true until
 the item closes: "the retry limit is tracked in issue #42". The change that closes the item replaces the pointer
-with the settled fact. When the set has no ledger or tracker, record the item as `context-architecture`'s
-"Ledgers" section or `note-for-later` describes. A marker the set defines as a convention, such as a "TBD"
-acceptance criterion, stays. A plan's status banner, working notes, and ledgers track work, so this rule does not
-govern them.
+with the settled fact. When the set has no ledger or tracker, record the item as `work-tracking-docs` describes.
+A marker the set defines as a convention, such as a "TBD" acceptance criterion, stays. A plan's status banner,
+working notes, and ledgers track work, so this rule does not govern them.
 
 A design comes before the build and guides it. Once the implementation exists, the implementation wins on
 detail, and the design is updated where the two drift apart. Publish a reference once there is an implementation
@@ -296,9 +295,9 @@ that states what the reader should take from it.
 
 ## Identifiers and Links
 
-Write the document so its meaning survives when an identifier changes or disappears, as `plain-language-writing` describes
-for each sentence. A table or status list may keep identifiers for lookup, provided
-every row also states its meaning in plain language.
+Write the document so its meaning survives when an identifier changes or disappears, as `plain-language-writing`
+describes for each sentence. A table or status list may keep identifiers for lookup, provided every row also states its
+meaning in plain language.
 
 Keep identifiers the reader uses directly: API fields, configuration keys, error codes, and formal traceability
 keys. Introduce each with its meaning. A numbered series may keep its key in a title that also states the
