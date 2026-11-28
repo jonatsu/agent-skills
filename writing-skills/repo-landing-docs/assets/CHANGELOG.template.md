@@ -21,6 +21,7 @@ Notable changes to this project are listed here, newest first. The format follow
 
 ### Changed
 
+- Breaking: {{CHANGE_THAT_BREAKS_AN_INTERFACE}}. {{WHAT_THE_READER_MUST_DO}}.
 - {{CHANGED_BEHAVIOR}}
 
 ### Deprecated
@@ -38,6 +39,10 @@ Notable changes to this project are listed here, newest first. The format follow
 ### Security
 
 - {{VULNERABILITY_FIXED}}
+
+<!-- A release pulled for a serious bug or vulnerability keeps its entry, with its heading marked:
+## [{{VERSION}}] - {{YYYY-MM-DD}} [YANKED]
+-->
 
 <!-- Make each version heading a link: move these definitions below this comment, one per heading, fill in each
 placeholder, and delete the comment.

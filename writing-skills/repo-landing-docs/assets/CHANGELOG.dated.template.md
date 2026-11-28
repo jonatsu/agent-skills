@@ -1,5 +1,6 @@
 <!-- CHANGELOG template for projects without versioned releases, such as a configuration repository.
-Head each entry with the date the change reached the main branch. -->
+Head each entry with the date the change reached the main branch. Group entries by the area they touch, such as a
+host, a module, or a service, and keep only the groups a date has. -->
 
 # Changelog
 
@@ -8,5 +9,10 @@ date a change reached the main branch.
 
 ## {{YYYY-MM-DD}}
 
-- {{CHANGE_SUMMARY_OR_COMMIT_SUBJECT}}
-- {{BREAKING_CHANGE_AND_WHAT_TO_DO_ABOUT_IT}}
+### Breaking
+
+- {{WHAT_STOPS_WORKING}}. {{WHAT_TO_DO_ABOUT_IT}}.
+
+### {{AREA}}
+
+- {{EFFECT_THE_READER_SEES}}

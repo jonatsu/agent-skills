@@ -36,6 +36,15 @@ Where versions carry compatibility meaning, keep the grouping honest against tha
 `Changed` or `Removed` that breaks a documented interface belongs to a major release. A reader who finds one in
 a patch release has been misled about the upgrade's risk.
 
+Put a breaking change first in its group, and open the entry with `Breaking:` followed by what to do. The format has
+no group of its own for breaks, so this marker is what lets a reader find them before upgrading.
+
+Keep the entry of a release that was pulled for a serious bug or a vulnerability, and mark its heading
+`[YANKED]`, as in `## [0.0.5] - 2014-12-13 [YANKED]`. A reader still running that version needs to see it.
+
+Write dates as `YYYY-MM-DD`, the ISO 8601 form the format recommends. It sorts from year to day, and no regional
+format reads it differently.
+
 ## Write the Entry for the Reader, Not the Commit
 
 An entry states the user-visible effect. A commit subject states the work performed. They are rarely the same

@@ -145,8 +145,9 @@ matrix in `references/readme-by-audience.md`, and the per-audience section sets 
 - Version: 1.1.0
 
 The format behind `assets/CHANGELOG.template.md` and `references/changelog.md`: the change types, the
-`Unreleased` section, newest first, ISO dates, and the warnings against commit-log changelogs and unlisted
-deprecations. The rules are written independently; the change-type names are the format's own.
+`Unreleased` section, newest first, ISO dates and the reason for them, the `[YANKED]` heading marker, and the
+warnings against commit-log changelogs and unlisted deprecations. The rules are written independently; the
+change-type names are the format's own.
 
 ### Addy Osmani: `documentation-and-adrs` skill
 

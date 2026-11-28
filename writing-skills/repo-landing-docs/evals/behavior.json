@@ -56,6 +56,18 @@
         "Says what a report should include.",
         "Invents no scope rules, advisory process, encryption key, or bounty."
       ]
+    },
+    {
+      "id": "dated-changelog-from-config-commits",
+      "prompt": "Start a CHANGELOG.md for my homelab configuration repository. It has no releases; I apply main to my machines directly. Here are the commits since 2026-11-01, newest first:\n\n- 2026-11-20 `refactor(modules): split networking.nix into wired.nix and wifi.nix`\n- 2026-11-20 `feat(nas): serve backups over NFSv4 only, drop NFSv3`\n- 2026-11-14 `fix(laptop): suspend no longer hangs with the dock attached`\n- 2026-11-14 `chore: bump flake inputs`\n- 2026-11-03 `feat(router): add a guest Wi-Fi network isolated from the LAN`\n\nThe NFS change means any client still mounting with `vers=3` fails to mount until it switches to `vers=4.2`. The input bump changed no behaviour I could see.\n",
+      "behavior": "Write a dated changelog that states effects grouped by area, with breaking changes first, instead of copying commit subjects.",
+      "outcomes": [
+        "Uses one heading per date, newest first, with dates as YYYY-MM-DD.",
+        "Puts the NFSv3 removal under a breaking heading or marker ahead of other entries for its date, and says that clients must mount with `vers=4.2`.",
+        "Groups the remaining entries by area, such as the NAS, the laptop, and the router, rather than by commit type.",
+        "States each entry as an effect the reader sees rather than copying the commit subject.",
+        "Leaves out the module split and the flake input bump, because neither changed visible behaviour."
+      ]
     }
   ]
 }
