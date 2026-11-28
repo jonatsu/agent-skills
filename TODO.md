@@ -15,7 +15,8 @@ deferred" in `archived/README.md` on the `archived` branch.
 
 Every skill gets two passes: `writing-skill-descriptions` on its description, and `writing-for-agents` over the
 whole package. These skills have no recorded pass. Give each one both passes at its next change, as `AGENTS.md`
-requires, and remove it from this list in the same commit:
+requires, and remove it from this list in the same commit. A mechanical sweep that only renames another skill
+does not count as a skill's next change.
 
 - development: `c-cpp-style`, `c-cpp-testing`, `rust-async`, `rust-error-handling`, `rust-style`, `rust-testing`,
   `rust-unix-processes`;
