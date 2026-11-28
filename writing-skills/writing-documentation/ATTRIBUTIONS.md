@@ -72,7 +72,8 @@ The skill suggested the exemplar-evidence approach behind "Match an Established 
 The skill supplied the main ideas for the decision-record section, and formerly for a changelog reference that
 now lives in the `repo-landing-docs` skill:
 
-- writing a record on a cost-to-reverse trigger;
+- writing a record on a cost-to-reverse trigger, since replaced by the rule that a record needs a precedent, a
+  request, or a need;
 - a status lifecycle with superseded records kept;
 - a rejection reason for each alternative; and
 - checking an existing series for its location and format before writing into it.
@@ -86,7 +87,8 @@ Nothing was copied.
 - Version: `959a8e9f1edc3adbe2f7e3054bb6fbefa6696260`
 
 The skill supplied two ideas. One was the three-part gate for whether a decision warrants a record: hard to
-reverse, surprising without context, and the result of a real trade-off. The other was the tiering of a record's
+reverse, surprising without context, and the result of a real trade-off. That gate was replaced by the rule that
+a record needs a precedent, a request, or a need. The other idea, still carried, is the tiering of a record's
 weight to the decision's blast radius. Nothing was copied.
 
 ### Matt Pocock: `writing-for-agents` skill

@@ -84,8 +84,9 @@ piece of content:
 | Reference    | Understanding | Work   | Someone looking one fact up mid-task    | Instruction, narrative |
 | Explanation  | Understanding | Study  | Someone stepping back to understand why | Procedure, reference   |
 
-Give each document one primary type, and keep content of another type off its main path. Where the set has a
-document of that type, move the content there and link to it. Otherwise give it its own headed section. One
+Give each document one primary type, and keep content of another type off its main path. Move it to an existing
+document of that type when that document's reader needs it there, and link to it. Otherwise keep it in its own
+headed section. One
 document that mixes types for one reader beats several thin files. Report a classification with its evidence,
 the sentences or structure that place it.
 
@@ -105,7 +106,7 @@ the sentences or structure that place it.
   [references/interface-reference.md](references/interface-reference.md).
 - **Explanation:** answer one bounded "why" question: context, constraints, alternatives, and trade-offs.
 
-Two further types fall outside the four. A **decision record** makes a decision reviewable after its conditions
+Further types fall outside the four. A **decision record** makes a decision reviewable after its conditions
 change, as "Decision and Evaluation Records" below describes. A **change note** says what changed, who is affected, the
 required action, compatibility effects, and migration or recovery. A maintained `CHANGELOG.md` file belongs to
 `repo-landing-docs`. A **work item** is an issue, a pull or merge request description, or a question for someone
@@ -167,9 +168,9 @@ For a numbered series, such as decision records, check these:
 Continue the sequence. Surface a conflict between two schemes rather than picking one.
 
 Repository requirements outrank the profile. The profile outranks this skill's defaults for whatever it covers with
-evidence, because consistency across a set serves the reader more than one improved page. A template is not a
-house style. When an evidenced convention makes a document harder to read, follow it and name the cost to the
-user. A house style governs structure, register, and terminology, and it never relaxes `writing-for-humans`' sentence
+evidence, because consistency across a set serves the reader more than one improved page. A template is not a house
+style. When an evidenced convention makes a document harder to read, follow it and name the cost to the user. A house
+style governs structure, register, terminology, and date format, and it never relaxes `writing-for-humans`' sentence
 rules.
 
 ## Cut Document-Level Noise
@@ -182,7 +183,8 @@ subject makes it costlier. Cut:
 - a narrated cross-reference ("as the overview describes"). The link alone does that job.
 - a restatement of another section. Link to the section that owns the point.
 - text about the document itself.
-- a record of work on it or its subject, such as repairs, reviews, investigations, and their dates.
+- a record of work on it or its subject, such as repairs, reviews, investigations, and their dates. A revision
+  history the set keeps is the exception.
 - a record of what was checked and found irrelevant.
 - a list of what the document leaves out, unless the reader would otherwise assume it is covered.
 - a rule that governs every document of its kind. Keep it once, in the repository's rules.
@@ -197,19 +199,19 @@ boot instead would leave the device unrecoverable, because…", not "two alterna
 A date, hash, version, or count earns its place only when the reader acts on it. Each one can go stale, and a
 reader cannot tell a stale one from a current one. History belongs in the changelog, the commit message, or Git.
 
-- **Date a statement only where the date changes its meaning,** as in a revision history, a measurement, an
-  evaluation true as of its run, or a log. Elsewhere state the status: "awaits the customer's review", not
-  "proposed on 25.09.2026". Keep a note about the past only when it changes what the reader does now, such as an
-  active workaround with the condition that ends it.
+- **Date a statement only where the date changes its meaning,** as in a revision history, an evaluation true as of its
+  run, or a log. A measurement carries its commit or version, and a date only when it has neither. Elsewhere state the
+  status: "awaits the customer's review", not "proposed on 25.09.2026". Keep a note about the past only when it changes
+  what the reader does now, such as an active workaround with the condition that ends it.
 - **Write a date as dd.mm.yyyy and a time as dd.mm.yyyy HH:MM** in the reader's local time. In a filename, a sort
   key, or a format whose standard or tool requires it, use ISO `YYYY-MM-DD`. Leave a date in a quotation, an
   identifier, or upstream material as written.
 - **Put a date in a filename only for a dated record or a log,** never for a living document. A filename names no
   milestone or plan phase either. A generated file or directory name says what it holds, and labels any hex ID.
-- **State scope, versions, and sources once, where the document opens.** A reference names its upstream source
-  and version there, not beside each fact. Stamp a non-obvious fact with what it was checked against, such as a
-  release, a schema, or a test run. That identifier, not the date, decides when the fact goes stale. When a
-  measured state has a commit or version, pin the measurement to that instead of the date.
+- **State scope, versions, and sources once, where the document opens.** The opening names the source and
+  version for the whole document, not beside each fact. Stamp a single fact only when it was checked against
+  something else, such as another release, a schema, or a test run. That identifier, not the date, decides when
+  the fact goes stale.
 - **Pin a source with an identifier that survives regeneration.** Use a release, tag, or commit, or the version
   or date the material carries. Never use the hash of a file rebuilt on each update. Keep the precision the
   evidence supports. When no pin was recorded, give the read date, because a commit derived afterwards claims an
@@ -227,25 +229,28 @@ reader cannot tell a stale one from a current one. History belongs in the change
   procedure that must record hashes says to record them in the release record at release time. Before
   committing, search the added lines for hex runs of seven or more characters, and confirm each one is fixed.
 - **Cite by stable identity or named section.** Use a key that survives reorganization, such as a requirement ID,
-  or a document plus a section heading. Never cite a section number or a line number, because both change when
-  someone edits the document.
+  or a document plus a section heading. Never cite a section number or a line number in a published document,
+  because both change when someone edits it. A working note pinned to a commit may cite a line.
 - **Skip metadata ceremony.** Add no `date:`, `scope:`, or `status:` frontmatter unless a tool reads it or the
   set keeps it. When a living document needs a date, put it on its own line before the body.
-- **Mark only the exceptions.** State known facts plainly. Mark only unverified or unknown items, inline, with no
-  legend.
-- **Bump a revision number only when the document goes out for review.** Fold internal drafts into the current
+- **Mark only the exceptions.** State known facts plainly, with no legend. Mark an unchecked fact inline once,
+  with the check that would settle it. A limit of the subject goes in a Known limitations section. A pending
+  decision or unbuilt work is an open item, as "Keep Open Work Out of the Text" describes.
+- **Keep a revision history only where the set keeps one or the document goes out for review.** Otherwise Git
+  holds it. Bump a revision number only when the document goes out for review. Fold internal drafts into the current
   revision's row. Fix a wrong path or a stale reference in the change that caused it, with no new row.
 - **Record no request history.** State the need or the instruction itself, not who asked for it or when.
 
 ## Keep Open Work Out of the Text
 
 A durable document, such as a design or a reference, describes its subject as complete, as currently understood.
-It never says what is built, not built yet, or "TBD". Each open item has one home outside the document, such as
-a ledger entry or a tracker issue. The document states the open point once, followed by that identifier: "the
-retry limit is undecided (issue #42)". Test each sentence: will it still be true when the work is done? If not,
-move the claim to the item's home and reword the sentence. When an item moves to another home, reword each
-sentence that cites it so it stays true after the work lands, rather than repointing every citation. A marker the
-set defines as a convention, such as a "TBD" acceptance criterion, stays.
+It never describes what is built or not built, and never says "TBD". Each open item has one home outside the
+document, such as a ledger entry or a tracker issue. State an open point only as a pointer that stays true until
+the item closes: "the retry limit is tracked in issue #42". The change that closes the item replaces the pointer
+with the settled fact. When the set has no ledger or tracker, record the item as `context-architecture`'s
+"Ledgers" section or `note-for-later` describes. A marker the set defines as a convention, such as a "TBD"
+acceptance criterion, stays. A plan's status banner, working notes, and ledgers track work, so this rule does not
+govern them.
 
 A design comes before the build and guides it. Once the implementation exists, the implementation wins on
 detail, and the design is updated where the two drift apart. Publish a reference once there is an implementation
@@ -311,8 +316,8 @@ Link the page a human reader can open. When a page blocks automated readers, add
 and say that it is for agents.
 
 Make claims verifiable with a Sources section, plus an inline link where one claim rests on one source, not with
-a citation on every claim. Give unknowns, unverified claims, and limits one section of their own, such as Known
-limitations, and link to it where they matter.
+a citation on every claim. Give the subject's limits a Known limitations section, and link to it where they
+matter.
 
 Cite only what the reader can open. A private repository, a deleted file, or a working note is no source for a
 published document.
@@ -397,6 +402,9 @@ Check that:
 - the document reads correctly without resolving any internal identifier elsewhere;
 - every named source is linked, and every needed document is reachable by links;
 - every pin is one the evidence recorded, and every cited source is one the reader can open;
+- the structure fits the set's place, and no record exists without a precedent, a request, or a need;
+- no date, hash, version, or count appears that the reader does not act on, and dates in prose read dd.mm.yyyy;
+- no sentence describes what is built or not built, and each open point is a pointer that stays true;
 - the procedure still works with every note deleted, and each warning or caution matches its risk; and
 - accessibility information and recovery guidance cover what the reader needs.
 

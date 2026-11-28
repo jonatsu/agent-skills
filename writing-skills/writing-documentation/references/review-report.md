@@ -15,7 +15,8 @@ Read this before reporting a review of a document. A review judges the document 
      command or claim, a step hidden in a note, a missing or late warning, caveat, or prerequisite, and a failure
      the reader will meet with no recovery.
    - **Should fix**: the reader succeeds only with effort. Examples are a leaked type, an unexplained term, a
-     heading that predicts nothing, noise, a sentence that breaks `writing-for-humans`' rules, and an accessibility gap.
+     heading that predicts nothing, noise, a sentence that breaks `writing-for-humans`' rules, an accessibility gap, a
+     copied hash or count that will go stale, a sentence saying what is not built yet, and a record nobody needed.
    - **Consider**: an optional improvement. Report at most five, and say how many you left out.
 4. **Unverified**: each claim you could not check against its governing source, with the check that would settle
    it.

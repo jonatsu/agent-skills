@@ -18,7 +18,8 @@ step changes, update every guide that describes it in the same change.
 ## Prerequisites
 
 Write out every prerequisite on each machine the procedure touches, or state that none is needed. Keep each
-setup end to end in one findable place, so the reader never assembles it from several documents.
+setup end to end in one findable place, so the reader never assembles it from several documents. List the
+prerequisites up front, and repeat one as a note at the step it affects when the reader would otherwise miss it.
 
 ## Paths and Machines
 
@@ -43,7 +44,8 @@ named file, or the release record.
 ## Before Handover
 
 Run each command, or its `--help` and a dry run where running it would change a real system. Then walk the guide
-from top to bottom as its reader, with only what the guide and its prerequisites give you.
+from top to bottom as its reader, with only what the guide and its prerequisites give you. A dry run counts as
+run, and the delivery names each command that had only a dry run.
 
 When a reader asks something the documents cannot answer, fix the documents in the same answer.
 

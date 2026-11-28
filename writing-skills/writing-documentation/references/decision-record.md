@@ -94,7 +94,7 @@ Accepted. Supersedes ADR-0009, which put rendered reports in the database.
 
 ## Date
 
-2026-03-11
+11.03.2026
 
 ## Context
 

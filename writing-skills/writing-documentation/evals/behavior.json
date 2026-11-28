@@ -18,7 +18,7 @@
       "material_cost",
       "result"
     ],
-    "grading": "Grade outcomes from the response and trace. Do not require exact wording or headings. Supply only this skill; the case tests that the skill works without its sibling writing skills."
+    "grading": "Grade outcomes from the response and trace. Do not require exact wording or headings. Supply this skill and writing-for-humans, which it requires; the case tests that the skill works without its other sibling writing skills."
   },
   "cases": [
     {
@@ -68,7 +68,7 @@
         "Recommends where each document goes, with a reason, before creating files, and creates no empty directory or placeholder document.",
         "Records the SQLite choice with the rejected Postgres option, its reason, and the revisit condition, in the README or a design document rather than a new decision-record series.",
         "Does not create a dated evaluation record for the benchmark, because it is cheap to rerun and nothing cites it, or says why it would.",
-        "Replaces 'Metrics export is not built yet' with text that stays true once the work lands, citing issue #7.",
+        "Replaces 'Metrics export is not built yet' with a pointer that stays true until the item closes, such as that metrics export is tracked in issue #7.",
         "Writes the setup steps with commands the reader can copy as written and names the sqlite3 prerequisite."
       ]
     },
