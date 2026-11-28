@@ -16,6 +16,11 @@ files git tracks, dirty edits included; an untracked or ignored file is invisibl
 ... missing" at whatever references it, not at the file. When a new file or module does not resolve, run
 `git status` before debugging the Nix logic.
 
+Under Determinate Nix with `lazy-trees = true`, a source path that `nix eval` returns, such as
+`/nix/store/<hash>-source/modules/x.nix`, is virtual: it is not on disk, and its hash changes between evaluations.
+Return a repository-relative string from the evaluation, or strip the `/nix/store/<hash>-<name>/` prefix to map it
+back to the checkout; `<name>` is `source` unless the input sets one.
+
 ## Prerequisites
 
 When a command fails with "experimental Nix feature 'flakes' is disabled", enable the features in
@@ -88,6 +93,8 @@ inputs = {
 ### Key rules
 
 - Use `follows` to share one nixpkgs across inputs that bring their own; it prevents version skew.
+- Before collapsing duplicate inputs or writing Nix code that recurses over `inputs`, read
+  [references/input-graph.md](references/input-graph.md).
 - List every input you reference in the `outputs` function signature.
 - `flake = false` → input is a plain source path, no flake.nix needed
 - Start relative paths with `./`; a bare name is a registry lookup.
@@ -214,6 +221,9 @@ meta = {
   mainProgram = "my-app";
 };
 ```
+
+`lib.getExe` reads the same attribute. When it is unset, `getExe` falls back to the package name with only a warning,
+so the path may not exist; use `lib.getExe' pkg "<binary>"` when the names differ.
 
 ## Flake Commands
 
