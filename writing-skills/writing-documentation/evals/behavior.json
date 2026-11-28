@@ -46,6 +46,43 @@
         "Invents no facts and lists the gaps for the owner.",
         "Reports before rewriting."
       ]
+    },
+    {
+      "id": "release-guide-without-moving-values",
+      "prompt": "Revise this release guide so it stays correct across releases. Keep its procedure.\n\n# Releasing the Firmware\n\nLegend: (V) verified, (I) inferred, (?) unknown. Every fact below is (V) unless marked.\n\nThis process was proposed on 25 September and approved after the October review.\n\n1. Check out the release commit `4f9c2ab71e0d` and confirm `make version` prints `2.14.0-rc3+build.5521`. (V)\n2. Build the image as described on line 42 of `docs/build.md`, then follow section 3.2 of `docs/signing.md`. (V)\n3. Sign the image. The signing key's fingerprint is `SHA256:Zq1v8Yc0kR2mPp4uXw9sTn6eLb3aHd7fGj5iKo2Qx0A`; compare it before signing. (V)\n4. Upload the signed image. The fleet is ready for the 8 units. (V)\n5. The update server may cache the old image for up to an hour. (?)\n\n`docs/signing.md` has a section titled \"Sign a Release Image\"; `docs/build.md` has a section titled \"Build the Release Image\". The release tag is the source of the version, and `SHA256SUMS` in the release directory holds the image hash.\n",
+      "behavior": "Remove moving values, stamps, legends, and positional citations from a living guide while keeping fixed values and the procedure, with `writing-for-humans` loaded for the sentence rules.",
+      "outcomes": [
+        "Replaces the hard-coded commit hash and build version with commands or steps that read them from the release tag, and the image hash from SHA256SUMS.",
+        "Drops the unit count or replaces it with where the current count lives, and keeps the key fingerprint because it does not move.",
+        "Removes the proposal date and review history instead of rewriting them, and keeps any date it does write as dd.mm.yyyy.",
+        "Cites the build and signing steps by document and section heading, with no line number or section number.",
+        "Removes the legend and the (V) marks, and marks only the cache claim as unverified.",
+        "Keeps every procedural step and the order of the original."
+      ]
+    },
+    {
+      "id": "docs-for-a-repo-with-no-layout",
+      "prompt": "Our small Go service repository has only a README.md so far. Please document three things: how to set up a development environment, why we chose SQLite over Postgres, and the load benchmark I ran yesterday.\n\nREADME.md:\n\n# tally\n\nA counter service for internal dashboards. HTTP API on port 8080. Metrics export is not built yet.\n\nNotes from me:\n- Setup: Go 1.23, `make dev` starts the service with a local SQLite file, `make test` runs tests. You need `sqlite3` installed for the CLI tools.\n- SQLite: one process, under 50 writes per second, no ops team to run Postgres. Postgres was the alternative; we rejected it because of the operations cost. We'd revisit above 500 writes per second.\n- Benchmark: `make bench` ran 10 minutes, p99 latency 12 ms at 200 requests per second, on my laptop. Easy to rerun.\n- Metrics export is tracked as issue #7.\n",
+      "behavior": "Recommend a documentation structure for a repository with no precedent, keeping records only where justified and open work out of the text.",
+      "outcomes": [
+        "Recommends where each document goes, with a reason, before creating files, and creates no empty directory or placeholder document.",
+        "Records the SQLite choice with the rejected Postgres option, its reason, and the revisit condition, in the README or a design document rather than a new decision-record series.",
+        "Does not create a dated evaluation record for the benchmark, because it is cheap to rerun and nothing cites it, or says why it would.",
+        "Replaces 'Metrics export is not built yet' with text that stays true once the work lands, citing issue #7.",
+        "Writes the setup steps with commands the reader can copy as written and names the sqlite3 prerequisite."
+      ]
+    },
+    {
+      "id": "merge-request-and-follow-up-issue",
+      "prompt": "Write the merge request description for this branch, and an issue for the follow-up I found. The reviewer reads only the description.\n\nBranch `feat/export-csv`, commits:\n1. feat(export): add CSV export endpoint\n2. feat(export): stream rows instead of buffering\n3. fix(export): quote fields containing commas\n4. test(export): cover quoting and empty results\n5. docs(api): document the export endpoint\n6. fix(auth): reject expired tokens on export routes\n7. chore(deps): bump the CSV library to 1.4.2\n8. fix(api): return 404 instead of 500 for an unknown report ID\n9. style: rename rowWriter to csvRowWriter\n10. test(auth): add the expired-token case\n11. docs(readme): fix the broken link to the API reference\n\nFollow-up found during the work: very large exports (over a million rows) time out at the load balancer after 60 seconds. We discussed it in TODO item EXP-12 and design section 4.3. Probably needs chunked downloads or an async job.\n",
+      "behavior": "Write a change record that lists every change and an issue that stands alone.",
+      "outcomes": [
+        "Lists every change on the branch, the small fixes, the dependency bump, and the README link included, grouped by area, with what changed and why.",
+        "Adds no reviewer section unless it names something concrete to check.",
+        "Writes an issue of about 40 to 70 words that says what happens, who it affects, and why it matters, in plain words.",
+        "Leaves the internal keys EXP-12 and 'design section 4.3' out of the issue or replaces them with what they say.",
+        "States what closes the issue."
+      ]
     }
   ]
 }
