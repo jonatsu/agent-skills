@@ -173,8 +173,9 @@ Keep each meaning in one authoritative place, and leave facts that a reliable li
 that source. A short, self-contained skill is complete when it contains everything its task needs.
 
 That rule stops at the package boundary. When another skill also needs a rule, each skill carries its own version, sized
-to its job. An agent often loads only one of them. A pointer to a sibling skill may add depth, never correctness. When a
-shared rule changes, update every skill that carries it.
+to its job. An agent often loads only one of them. A pointer to a sibling skill may add depth, never correctness, unless
+the skill declares that sibling as a required dependency: it names the sibling in `compatibility` and tells the agent to
+load it before the step that needs it. When a shared rule changes, update every skill that carries it.
 
 Name the skill with a qualified, multi-word name, such as `session-handoff`. Agents see every skill in one flat
 list, without its group folder, so the name alone must say what the skill does. A distinct name also lets a search

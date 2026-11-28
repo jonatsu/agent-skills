@@ -74,7 +74,10 @@ first fails.
   yourself. A script in one skill may be run by this repository's checks, never by another skill.
 - Keep every skill complete for its own job. When two skills both need a rule, each carries its own version,
   sized to that job, because an agent often loads only one of them. Point to a sibling skill for extra depth,
-  never for correctness. When you change a shared rule, update every skill that carries it.
+  never for correctness. When you change a shared rule, update every skill that carries it. The one exception is
+  a skill that cannot do its job without a sibling and declares it: it names the sibling in `compatibility` and
+  tells the agent to load it before the step that needs it. `writing-documentation` depends on
+  `writing-for-humans` this way, because a document's sentences are that skill's job.
 - Label every Rust code block in a skill with what it must prove: `rust` builds and passes clippy, `rust,run`
   also runs, and `rust,compile_fail,E0277` fails with that error. For an error without a code, write
   `rust,compile_fail` and make the block's first line `// error: <the compiler's message>`. Label a `Cargo.toml` fragment
