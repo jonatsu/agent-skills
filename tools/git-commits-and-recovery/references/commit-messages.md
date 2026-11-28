@@ -73,13 +73,16 @@ A body carries the two things a reader of history cannot recover from the diff a
   "Moves retry handling from the client into the queue, so every consumer shares one policy" is a what. A list of
   the files touched is not.
 
-Keep the body to one or two short paragraphs. Anything else is noise to a reader of history, and three forms
-recur:
+Keep the body to one or two short paragraphs. The exception is a branch's last commit when the repository pastes its
+body as the merge or pull request description: that body lists every change on the branch, small fixes included,
+grouped by area, because the reviewer reads it instead of each commit. Anything else is noise to a reader of history,
+and three forms recur:
 
 - an inventory of files or hunks, which `git show --stat` already gives and which goes stale on amend or rebase;
 - values or settings the diff shows; and
 - process residue: "tests pass", "verified with `just check`", "reviewed". A commit implies its checks ran. A
-  check that could not run belongs in the report to the user, not in history.
+  check that could not run belongs in the report to the user, not in history. A version that makes a claim
+  checkable is not residue: "`--json` exists since curl 7.82" lets a reader check it.
 
 Leave internal document keys, such as requirement or decision identifiers, out of the body unless the
 repository's convention calls for them. A reader of history often lacks the document that decodes them.
