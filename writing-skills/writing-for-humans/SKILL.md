@@ -59,13 +59,58 @@ The default style is this skill plus the repository's own conventions. It applie
 established, which is most of the time.
 
 When you edit someone else's prose, keep their register and terminology and add no personality the source lacks.
-That limits your edits; it does not protect a defect. A plain-language request asks for a new register. Replace
-formal or bureaucratic wording with the words the intended reader uses. Address that reader as "you" where the
+That limits your edits; it does not protect a defect. A plain-language request asks for the everyday register that
+"Write the Way People Talk" describes. Address that reader as "you" where the
 text tells them what happens to them or what to do. Keep only the terms whose defined meaning matters.
 
 Voice matching overrides the default only with an explicit request and at least one sample. If the sample is
 missing, ask for one. Match the sample's formality, person, terminology, and degree of personality. AI-writing
 artifacts are never voice, so removing them outranks matching.
+
+## Write for a Reader Who Was Not There
+
+Your reader saw none of the session that produced the text: not the conversation, the notes, or the files you
+read. A label you coined, a constraint you worked under, or a step you remember means nothing to them. You can't
+spot such a label by looking for terms, because to the person who coined it, it reads as plain language.
+
+Find it with a **cold read**: reread the text as someone who has only the text and ordinary knowledge of the
+field. Wherever that reader would ask "what?" or "which one?", name the thing the way they already name it, or
+explain it in one plain sentence. Look for:
+
+- a label the session coined, such as "the bench board" or "the three sticks";
+- your working constraint used as a description, such as "work that needs no board" in a commit or branch name;
+- a word whose object is missing, such as "signs it directly" (how?) or "uses a provider" (which one?);
+- a pointer where the reader needs the content, such as a status line or "see the design".
+
+Short text passes the cold read when it carries its own context. A text too short for its reader to remember
+the point three days later fails as surely as a padded one.
+
+## Write the Way People Talk
+
+Correct grammar isn't the goal. Formal written English, the language of textbooks and official documents, is
+hard to read for most people, native speakers included, and harder still for the many readers who have English
+as a second language. Test each sentence two ways:
+
+- Would a colleague say it like this, out loud, explaining it to you at your desk?
+- Would a reader with English as a second language understand it on the first pass, without effort?
+
+When either answer is no, rewrite the sentence the way that colleague would say it. The usual causes are:
+
+- a noun where people use a verb: "fix the conflict first", not "resolution of the conflict takes precedence";
+- a word from formal writing, such as "obtain", "subsequent", or "whereby", or an everyday word in an unusual
+  sense, such as "reading" for an interpretation;
+- two or three ideas packed into one sentence with nested clauses; and
+- an impersonal sentence that hides who acts.
+
+Choose the everyday word even where an educated reader would know the rarer one; most native speakers don't use
+it either. Keep a technical term the reader's field uses, and explain it on first use. Join ideas with the words
+people use for it: "so", "but", "because", "then", and "also" for an added item. Introduce a thing with "a" and
+refer back to it with "the". Contractions such as "don't" and "it's" are fine; write full forms only where the
+repository or a formal genre, such as a contract or a standard, requires them.
+
+Don't fix stiff prose by adding narration. Scene-setting openers, editorial transitions, and words chosen to
+sound engaging read like a brochure. Fix the sentence boundaries and the words, and keep every sentence carrying
+a fact.
 
 ## Classify the Passage
 
@@ -105,8 +150,8 @@ Three forms recur in drafted prose:
 - **A self-cancelling claim:** a statement followed in the same sentence by its retraction, or by a hedge that
   empties it. Write the claim at the strength the evidence supports, with its real limit stated as a condition.
 
-Filler clauses, announcements, restating closers, and most AI-writing artifacts below are noise too. Apply the
-test to each clause as well as each sentence.
+Hedges, clichés, empty promotion, prefabricated phrases, filler clauses, announcements, restating closers, and most
+AI-writing artifacts below are noise too. Apply the test to each clause as well as each sentence.
 
 ## Sentences
 
@@ -120,6 +165,15 @@ serves as the validation layer". Prefer active voice when the actor is known and
 **Name the mechanism.** "The security module releases the key only when the measurements match" beats "measured
 boot seals the key release". Test each sentence by asking whether the reader could act on it.
 
+**Name things the way their reader names them.** When a sentence states a rule between two mechanisms, name the
+mechanisms: "the USB update path takes precedence over network updates", not "a USB medium takes precedence over
+an open upload". Write a lead-in to a list or table as a plain phrase or a full sentence ("Limits set by the
+library or by request checks:"), never as a fragment that packs a classification into it ("Its limits, each a
+library option or a check in its handler:"). Put the object after its verb, not in front with a pronoun picking
+it up again: "the service can rebuild everything it keeps in memory", not "everything the service keeps in
+memory, it can rebuild". Prefer a plain phrase to a coined abstract noun: "where the key is unsealed", not "the
+unseal locus".
+
 **Keep every word the grammar needs.** Keep articles, "that", subjects, and verbs. "Rotary switch to INPUT" is
 shorter and ambiguous. Meet a limit by splitting the sentence, never by compressing its grammar.
 
@@ -132,12 +186,15 @@ or when the second is the immediate result of the first.
 **Give each concept one term.** Define a term or abbreviation on first use, never rotate synonyms, and never
 redefine an abbreviation. Prefer the precise technical term over shorthand, metaphor, or jargon. When a word has
 several meanings in the reader's domain, such as slot, key, image, or partition, name the meaning on first use: "the
-SoC's one-time-programmable key slot", not "the slot", which a reader may take for a card slot.
+SoC's one-time-programmable key slot", not "the slot", which a reader may take for a card slot. Where readers
+easily confuse two terms, such as deployment and provisioning, or template and image, define both where the text
+first uses either, and say how they differ. A reader's question about a term shows that it needs this. When a
+change replaces how something works, say in one sentence what goes, what replaces it, and what stays.
 
-**Link clauses by their real relation.** Put a cause, condition, or qualification in a subordinate clause. Give
-equal ideas parallel clauses. Join two clauses with a colon or a semicolon only where the second explains or
-turns on the first. Never chain semicolons: a sentence that needs two becomes two sentences. The exception is an
-inline list whose items contain commas.
+**Link clauses by their real relation.** Say how two ideas relate with the plain words for it ("because", "if",
+"unless", "so"), or give each idea its own sentence. Give equal ideas parallel clauses. Most readers take a
+semicolon as a pause, not as a link, so use one only between list items that contain commas. Use a colon only
+where what follows explains or lists what came before.
 
 **Prefer simple tenses.** Keep a compound tense where it carries information: "the job has finished" asserts a
 current relevance that "the job finished" drops.
@@ -158,13 +215,8 @@ supports. Omit a key the reader does not need.
 
 **State claims directly.** Write the affirmative claim rather than "not X but Y" against a claim nobody made.
 
-**Choose the familiar word.** Prefer the word the intended reader already knows: "after", not "subsequent
-to". Keep a technical term the reader's field uses, and explain it on first use. Cut hedges, clichés, empty
-promotion, and prefabricated phrases. In formal English
-documents, write full forms such as "it is" and "does not". Terse commits and error messages may contract.
-
-**Replace the em dash.** Write the version without it first: a comma, colon, semicolon, parentheses,
-conjunction, or full stop. Keep the dash only when that version loses a distinction you can state in words.
+**Replace the em dash.** Write the version without it first: a full stop, a conjunction, a comma, or
+parentheses. Keep the dash only when that version loses a distinction you can state in words.
 Never pair dashes as parentheses or use two in one paragraph. In someone else's prose, an existing dash is the
 author's: rewrite it only when the passage shows it dodged a relation. Ranges and dashes a language requires
 grammatically fall outside this rule.
