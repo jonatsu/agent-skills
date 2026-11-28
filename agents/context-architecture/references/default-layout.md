@@ -12,14 +12,15 @@ convention and the user names no place.
 - What a subtree earns, and when
 - Genre table
 - Where a new document goes
+- Ledgers
 - The floor contract
 - Lazy growth order
 - Lifecycle duties
 
 ```text
 AGENTS.md              # the floor: always-loaded rules + routing index (CLAUDE.md -> AGENTS.md symlink)
-TODO.md                # open-work ledger, incl. decisions closed on evidence so they are not re-litigated
-BACKLOG.md             # wanted work nothing depends on yet; splits off TODO.md when deferrals accumulate
+TODO.md                # open-work ledger; see "Ledgers" below
+BACKLOG.md             # wanted work nothing depends on yet, once it outgrows a TODO.md section
 docs/
   README.md            # the hub: one routing index, one entry per genre, reached from the floor
   reference/           # living "how it works now" write-ups; resync to code
@@ -152,6 +153,26 @@ to write it there; the directory's own `README.md` indexes what it holds.
   procedure per file, reached from a symptom index. Prune an entry once it is fixed upstream or disproven.
 - **`archive/`: what did we retire?** A document of any genre except plans that has left live use. Keep its
   filename and text, and add one line at the top stating when and why it was retired and what replaced it.
+
+## Ledgers
+
+A ledger tracks work; a document describes a subject. Keep the fewest ledgers the work needs, each in a tracked
+file, never in scratch space. Update them in the change that opens, moves, or closes an item.
+
+| Ledger      | Holds                                                                                        | Lives                                                                                                                 | An entry leaves when                                                                               |
+| ----------- | -------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| TODO        | Open work needed soon. Each entry stands alone: what, why, what is known, and what closes it | `TODO.md` at the root                                                                                                 | It is done, handled elsewhere, or stale. What a later reader needs moves to its durable home first |
+| Backlog     | Wanted work nothing depends on yet                                                           | A section of `TODO.md`, then `BACKLOG.md` at the root once deferrals crowd the TODO                                   | As for TODO                                                                                        |
+| Roadmap     | Goals and direction a user can see, never tasks                                              | `ROADMAP.md` at the root, only with outside users or a committed direction                                            | It ships, and the changelog records it                                                             |
+| Changelog   | Changes that reach users or the main branch, newest first                                    | `CHANGELOG.md` at the root, only when the project has releases or consumers, or commit messages stop carrying history | Never                                                                                              |
+| Plan status | Where a plan stands and its next move                                                        | A short banner at the top of the plan                                                                                 | The plan is archived                                                                               |
+
+When the project keeps open work in an issue tracker, the tracker replaces the TODO and backlog files, and a
+document cites "issue #N". A file ledger then holds only what the tracker cannot, such as the maintainer's
+private review items. A decision closed on evidence moves into the document it shapes. The ledger keeps a
+one-line pointer only where the decision would otherwise be proposed again. When multi-session work has no
+working notes, a short checkpoint at the top of `TODO.md` says where the work stands and what comes next.
+`repo-landing-docs` owns the formats of `CHANGELOG.md` and `ROADMAP.md`.
 
 ## The Floor Contract
 

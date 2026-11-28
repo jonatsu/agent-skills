@@ -60,7 +60,8 @@ information to it rather than writing a second entry, and say that you updated i
 
 When that entry is already done, handled elsewhere, or stale, it leaves the ledger instead. Move anything a
 later reader needs to its durable home, delete the entry, and say so in the confirmation. A decision closed on
-evidence stays where the ledger keeps such decisions, so it is not reopened.
+evidence moves into the document it shapes, with a one-line pointer in the ledger only where it would otherwise
+be proposed again.
 
 ## 5. Write the Entry
 
@@ -86,8 +87,8 @@ carries context.
 Commit each entry on its own, naming only the ledger file in the commit's pathspec, so it never mixes with work
 in progress, and in the repository's commit convention. When the ledger file already has changes that are not
 yours, leave the entry uncommitted and say so instead. Push only when the user authorizes it. When the
-repository uses an issue tracker and the user asks for an issue, create one there instead of a file entry;
-it publishes the item, so confirm the title and body first.
+repository keeps open work in an issue tracker, draft the issue instead of a file entry, and ask before creating
+it, because creating it publishes the item.
 
 Then confirm in one line per item: what was recorded, the ledger and section, and the commit. Resume the
 interrupted work in the same turn.
