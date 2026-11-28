@@ -34,8 +34,8 @@ number, cause, citation, opinion, or personality. Flag an unsupported assertion 
 resolving it silently. A gap stays a gap: "the sources do not say" is a complete sentence, and a plausible guess
 written after it is a fabrication.
 
-**Do the requested task only.** A review reports; it does not rewrite. Shortening removes text that carries
-nothing; it does not drop a condition or a citation. Polishing does not restructure. When the requested depth is
+**Do the requested task only.** A review reports and does not rewrite. Shortening removes text that carries
+nothing, but never a condition or a citation. Polishing does not restructure. When the requested depth is
 unclear, make the smallest edit that answers the request.
 
 **Write the relation the source supports.** Where the evidence shows only sequence or co-occurrence, write
@@ -59,9 +59,11 @@ The default style is this skill plus the repository's own conventions. It applie
 established, which is most of the time.
 
 When you edit someone else's prose, keep their register and terminology and add no personality the source lacks.
-That limits your edits; it does not protect a defect. A plain-language request asks for the everyday register that
+That limits your edits, but it doesn't protect a defect. A plain-language request asks for the everyday register that
 "Write the Way People Talk" describes. Address that reader as "you" where the
 text tells them what happens to them or what to do. Keep only the terms whose defined meaning matters.
+A message to a person, such as an email or a review comment, keeps its greeting, first person, and warmth where the
+relationship calls for them.
 
 Voice matching overrides the default only with an explicit request and at least one sample. If the sample is
 missing, ask for one. Match the sample's formality, person, terminology, and degree of personality. AI-writing
@@ -102,10 +104,10 @@ When either answer is no, rewrite the sentence the way that colleague would say 
 - two or three ideas packed into one sentence with nested clauses; and
 - an impersonal sentence that hides who acts.
 
-Choose the everyday word even where an educated reader would know the rarer one; most native speakers don't use
-it either. Keep a technical term the reader's field uses, and explain it on first use. Join ideas with the words
+Choose the everyday word even where an educated reader would know the rarer one, because most native speakers don't
+use it either. Keep a technical term the reader's field uses, and explain it on first use. Join ideas with the words
 people use for it: "so", "but", "because", "then", and "also" for an added item. Introduce a thing with "a" and
-refer back to it with "the". Contractions such as "don't" and "it's" are fine; write full forms only where the
+refer back to it with "the". Contractions such as "don't" and "it's" are fine. Write full forms only where the
 repository or a formal genre, such as a contract or a standard, requires them.
 
 Don't fix stiff prose by adding narration. Scene-setting openers, editorial transitions, and words chosen to
@@ -135,12 +137,13 @@ descriptive items in separate lists.
 
 ## Cut Noise
 
-**Noise** is any statement that gives the reader nothing new or useful at the point where they meet it. Judge a
-sentence in its context, never in isolation: ask what it adds for a reader who has read everything before it and
-reads for this text's purpose. Apply the deletion test. Remove the sentence, and if the reader loses nothing they
-need there, it was noise. A true, well-formed sentence is still noise when its context already carries it.
+**Noise** is any statement that gives the reader nothing new or useful at the point where they meet it. Judge a sentence
+in its context, never in isolation: ask what it adds for a reader who has read everything before it and reads for this
+text's purpose, and, in a commit or review, has read the diff or code it describes. Apply the deletion test. Remove the
+sentence, and if the reader loses nothing they need there, it was noise. A true, well-formed sentence is still noise
+when its context already carries it.
 
-Three forms recur in drafted prose:
+Five forms recur in drafted prose:
 
 - **Restated context:** a fact the text already established, such as repeating the version or scope its opening
   set. State scope once, where the text opens.
@@ -149,6 +152,10 @@ Three forms recur in drafted prose:
   source, name it once, in a source line or a citation.
 - **A self-cancelling claim:** a statement followed in the same sentence by its retraction, or by a hedge that
   empties it. Write the claim at the strength the evidence supports, with its real limit stated as a condition.
+- **A distinction the whole set shares:** marking one item by a property every item has, such as "the export is
+  not built yet" when nothing in the design is built. State what sets the item apart, or nothing.
+- **A clause the name already says:** "the build machine builds and signs releases" spends its verb on the name.
+  Say what the subject does beyond what its name implies.
 
 Hedges, clichés, empty promotion, prefabricated phrases, filler clauses, announcements, restating closers, and most
 AI-writing artifacts below are noise too. Apply the test to each clause as well as each sentence.
@@ -160,7 +167,9 @@ at the end of the sentence. Keep the subject near its verb and a modifier near w
 
 **Use the verb that carries the meaning.** Write "analyze the log", not "perform an analysis of the log". Use
 "is", "are", and "has" where they are the true verb: "`config.py` validates configuration", not "`config.py`
-serves as the validation layer". Prefer active voice when the actor is known and relevant.
+serves as the validation layer". Keep "serves as" where the role is temporary or conditional: "the hall serves as
+a shelter during floods" says less than "the hall is a shelter". Prefer active voice when the actor is known and
+relevant.
 
 **Name the mechanism.** "The security module releases the key only when the measurements match" beats "measured
 boot seals the key release". Test each sentence by asking whether the reader could act on it.
@@ -199,8 +208,9 @@ where what follows explains or lists what came before.
 **Prefer simple tenses.** Keep a compound tense where it carries information: "the job has finished" asserts a
 current relevance that "the job finished" drops.
 
-**Use "-ing" words as nouns only.** A participial clause hung off a comma ("…, making it easy to configure")
-becomes its own sentence. "Logging" and "the mounting bracket" are fine.
+**Use "-ing" words as nouns, or for a stated effect.** A trailing "-ing" clause that comments ("…, making it easy
+to configure") becomes its own sentence or goes. One that states a concrete effect of the main clause stays: "the
+valve closes, stopping the flow". "Logging" and "the mounting bracket" are fine.
 
 **Keep a noun cluster to three words.** Break a longer one with a preposition: "the timeout value for the
 connection pool", not "the connection pool timeout configuration value".
@@ -215,11 +225,12 @@ supports. Omit a key the reader does not need.
 
 **State claims directly.** Write the affirmative claim rather than "not X but Y" against a claim nobody made.
 
-**Replace the em dash.** Write the version without it first: a full stop, a conjunction, a comma, or
-parentheses. Keep the dash only when that version loses a distinction you can state in words.
-Never pair dashes as parentheses or use two in one paragraph. In someone else's prose, an existing dash is the
-author's: rewrite it only when the passage shows it dodged a relation. Ranges and dashes a language requires
-grammatically fall outside this rule.
+**Replace the em dash.** Write the version without it first: a full stop, a conjunction, a comma, or parentheses. Keep
+the dash only when that version loses a distinction you can state in words. No standard keyboard has a key for the em
+dash or en dash. Typing one takes a key combination, Unicode input, or a word processor's autocorrection, so people
+rarely do it, and a reader who meets several in one section concludes that a person didn't write it. Use at most one per
+section, and never a pair as parentheses. In someone else's prose, an existing dash is the author's: rewrite it only
+when the passage shows it dodged a relation. Ranges and dashes a language requires grammatically fall outside this rule.
 
 ## Paragraphs, Lists, and Emphasis
 
@@ -253,6 +264,13 @@ the heading.
 **Describe what the subject does now,** not what it replaced. Changelogs, release notes, migration guides, and
 decision records are the exceptions, because change is their subject.
 
+**Format for where the text is read.** A web form, a terminal, and a commit log show Markdown differently from a
+chat or a preview. Give text the reader will paste elsewhere as plain text in a fenced block, with plain `- ` bullets
+and no quote block, and keep its exact layout, such as a commit message's blank line and indented body. When that
+text changes, give it again in full, not just the lines to add. Use straight quotes and apostrophes in text bound
+for code, a terminal, or a plain-text field. Keep commands the reader runs in their own fence, apart from output,
+file trees, and diagrams. Judge a table or diagram in the viewer its reader uses, not in your own preview.
+
 **Follow the repository's heading and line-length conventions.** Where none exists, wrap at phrase or clause
 boundaries and use title case for English headings. Other languages usually use sentence case.
 
@@ -265,7 +283,7 @@ Shortening removes noise, as defined above. Readability is the target, never wor
 often shortens little, because most of its length is content. The remaining lever is structural, which is the
 author's decision.
 
-Besides the three recurring forms, the usual noise is a filler clause ("is documented in", "as described above",
+Besides the recurring forms, the usual noise is a filler clause ("is documented in", "as described above",
 "it is worth noting"), a closer that restates its paragraph, or a sentence announcing the next one.
 
 Split sentences while shortening, and never merge them. Merging short sentences into a semicolon chain saves
@@ -291,7 +309,12 @@ Act on one sighting of:
   objection nobody raised ("to be clear");
 - process residue reporting how the writer checked the text;
 - false agency hiding an actor the source can name;
-- unresolved placeholders ("TBD", "[insert source]") and leaked tool or citation tokens ("oaicite"); and
+- unresolved placeholders ("TBD", "[insert source]") and leaked tool or citation tokens ("oaicite");
+- vouching for the subject ("why you can trust X", "this is safe", "guaranteed"): say what it checks and where,
+  and let the reader judge;
+- the challenges arc ("despite challenges, the future looks bright"): state the problems and prospects the source
+  gives;
+- telling the reader how to feel about a fact, beyond the caveats and safety information they need; and
 - invisible characters or metadata inserted to mark AI-generated text.
 
 Rewrite the passage while keeping its claims, qualifications, normative force, and voice. Remove a confirmed
@@ -299,10 +322,10 @@ invisible mark without changing visible text, and keep legitimate accessibility,
 metadata.
 
 One dash, adverb, transition, rhetorical question, bold run, run of short fragments, word in scare quotes, word in
-capitals for emphasis, stacked qualifier, or repeated opening is a prompt to inspect the passage, not a finding.
-Several sharing a passage are a finding. A phrase that is quoted, discussed, or given as an example is mentioned,
-not used, and is never a finding. **Surface style is never evidence of
-authorship:** settle that question from draft history, revision history, or disclosed AI use.
+capitals for emphasis, stacked qualifier, repeated opening, or repeated "however" or "therefore" is a prompt to inspect
+the passage, not a finding. Several sharing a passage are a finding. A phrase that is quoted, discussed, or given as an
+example is mentioned, not used, and is never a finding. **Surface style is never evidence of authorship:** settle that
+question from draft history, revision history, or disclosed AI use.
 
 Outside English, diagnose by category and derive the signatures from the text. A model's tells in one language
 are not translations of its tells in another.
@@ -323,6 +346,8 @@ A result is **reader-ready** when one complete reading pass, as its intended rea
 - every sentence is within its limit, and none fails the deletion test;
 - every unfamiliar term or identifier has its meaning at first use, and evidence names only the identifiers
   that change the conclusion, summarizing the rest;
+- a cold read finds no label, constraint, or pointer the reader never saw;
+- each sentence passes both tests in "Write the Way People Talk";
 - every confirmed AI-writing artifact is gone; and
 - every supported claim, number, condition, qualification, scope limit, and normative requirement survived.
 
@@ -349,7 +374,8 @@ For a rewrite, return the edited text or file change with no change summary, sel
 statement unless asked. For a review, separate three groups: proposed prose edits,
 issues that need the author's input, and passages left unchanged because their evidence or intended voice is
 unclear. Name what to keep as well: specific detail that is hard to fabricate, a view the author leaves mixed or
-unresolved, and a genuine aside.
+unresolved, and a genuine aside. Report a wording finding only when a reader who knows the
+subject could misread the passage. Polishing toward perfect wording is not a finding.
 
 Clarity may override a stylistic default that would make the prose awkward, misleading, or less precise. The
 guardrails always bind.

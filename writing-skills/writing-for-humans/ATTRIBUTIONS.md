@@ -68,6 +68,17 @@ scare quotes, and capitals for emphasis. It also supplied four techniques: the m
 carve-out for mentioned phrases, the closing question about machine-written passages, and naming what to keep in a
 review. The rules were written independently; no text was copied.
 
+### Kyle Hughes: `writing-prose-like-a-human`
+
+- Source: <https://github.com/kylehughes/writing-prose-like-a-human-for-agents>, `skills/writing-prose-like-a-human/`
+- License: `CC-BY-SA-4.0`
+- Version: 1.2.0 (`6833d540ada45592d6d08e7b4743008770d00615`)
+
+The skill supplied ideas: keeping an example list partial through an edit, keeping "serves as" for a temporary
+role, keeping a trailing clause that states an effect, keeping warmth in a message, and the challenges arc and
+moralizing as AI-writing artifacts. Its licence is share-alike, so every rule here was written independently and
+nothing was copied.
+
 ### Matt Pocock: `writing-for-agents` skill
 
 - Source: <https://github.com/mattpocock/skills>, `skills/productivity/writing-for-agents/SKILL.md`

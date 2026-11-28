@@ -69,11 +69,11 @@ claim to whoever is making it, mark it as unsupported, or cut it.
 These sentences read as fine in isolation and carry nothing where they stand. Each example assumes the text has
 already stated the fact in question.
 
-| Form                  | Example                                                   | Rewrite                                           |
-| --------------------- | --------------------------------------------------------- | ------------------------------------------------- |
-| Restated context      | "In U-Boot v2026.01, the environment is stored twice."    | "The environment is stored twice."                |
-| Process residue       | "The bootcount limit is 3 (verified against the source)." | "The bootcount limit is 3."                       |
-| Self-cancelling claim | "The updater is atomic, although some steps are not."     | "The slot switch is atomic; the download is not." |
+| Form                  | Example                                                   | Rewrite                                               |
+| --------------------- | --------------------------------------------------------- | ----------------------------------------------------- |
+| Restated context      | "In U-Boot v2026.01, the environment is stored twice."    | "The environment is stored twice."                    |
+| Process residue       | "The bootcount limit is 3 (verified against the source)." | "The bootcount limit is 3."                           |
+| Self-cancelling claim | "The updater is atomic, although some steps are not."     | "The slot switch is atomic, but the download is not." |
 
 The rewrite of a self-cancelling claim states the real limit, so it often needs the author's input. When the
 evidence does not say which steps are atomic, flag the sentence rather than guessing.
@@ -111,17 +111,18 @@ announce insight, or end in a manufactured payoff instead of making the claim di
 These are the ways an edit changes a claim while appearing to change only its wording. Check an edited passage
 against its source for each one.
 
-| Distortion            | Example                                                                  |
-| --------------------- | ------------------------------------------------------------------------ |
-| Certainty inflated    | "may reduce" becomes "will reduce"                                       |
-| Scope widened         | "some teams" becomes "most teams"; "in this sample" becomes "in general" |
-| Sequence made causal  | "associated with" becomes "caused"                                       |
-| Absence made proof    | "found no evidence" becomes "proved there was none"                      |
-| Attribution detached  | "the vendor claims the export completes" becomes "the export completes"  |
-| Reported view claimed | "the user reported a hang" becomes "the feature hangs"                   |
-| Obligation softened   | "must" becomes "should"; "never" becomes "avoid"                         |
-| Negation lost         | a condition, exception, or qualifier drops out of a shortened sentence   |
-| Exact term weakened   | a term of art is replaced by a general synonym that does not carry it    |
+| Distortion             | Example                                                                  |
+| ---------------------- | ------------------------------------------------------------------------ |
+| Certainty inflated     | "may reduce" becomes "will reduce"                                       |
+| Scope widened          | "some teams" becomes "most teams"; "in this sample" becomes "in general" |
+| Sequence made causal   | "associated with" becomes "caused"                                       |
+| Absence made proof     | "found no evidence" becomes "proved there was none"                      |
+| Attribution detached   | "the vendor claims the export completes" becomes "the export completes"  |
+| Reported view claimed  | "the user reported a hang" becomes "the feature hangs"                   |
+| Obligation softened    | "must" becomes "should"; "never" becomes "avoid"                         |
+| Negation lost          | a condition, exception, or qualifier drops out of a shortened sentence   |
+| Exact term weakened    | a term of art is replaced by a general synonym that does not carry it    |
+| Examples made complete | "tools such as A and B" becomes "the tools A and B"                      |
 
 When shortening, protect every word that carries a limit, condition, exception, or qualification. Those words
 are usually the ones a length target reaches for first.

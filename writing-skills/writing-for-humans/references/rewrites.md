@@ -1,8 +1,8 @@
 # Worked Rewrites
 
 Use this reference when the target of an edit is clear but its size is not. Each pair shows how far to cut and
-what the result should look like. The passages are technical prose, because that is this skill's scope; the
-rules they demonstrate are the ones in `SKILL.md`.
+what the result should look like. The passages are technical prose, because that is this skill's scope, and
+the rules they demonstrate are the ones in `SKILL.md`.
 
 Read the note under each pair. A rewrite is only correct because something specific survived it, and the note
 names what.
@@ -42,7 +42,7 @@ produced it no longer match the settings of this run.
 After:
 
 ```text
-The checkpoint is intact; the settings that produced it no longer match this
+The checkpoint is intact, but the settings that produced it no longer match this
 run's.
 ```
 
@@ -107,7 +107,7 @@ The resolver appends a numeric suffix to the stem and retries, up to the
 configured limit.
 ```
 
-The staged candour goes with the run-up. "Honestly" inside an ordinary sentence is fine; the standalone opener
+The staged candour goes with the run-up. "Honestly" inside an ordinary sentence is fine. The standalone opener
 before a routine claim is the tell.
 
 ## An Objection Nobody Raised
@@ -131,7 +131,7 @@ into one record.
 ```
 
 Three defences of a position nobody attacked. The rejected alternative held the only real content, so it moved
-into the reason clause. An alternative a reader would genuinely weigh stays; this one was answered in the same
+into the reason clause. An alternative a reader would genuinely weigh stays, but this one was answered in the same
 breath it was raised.
 
 ## A Forced Triad
