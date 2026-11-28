@@ -23,9 +23,11 @@ separable. The full form carries five elements:
 - **Consequences in both directions:** what the decision obliges, what it lets the reader stop doing, and costs
   that arrive later, such as knowledge the team must acquire.
 
-Freeze a record once it is accepted. When the decision changes, write a new record that references and
-supersedes the old one. Never rewrite or delete the original. The original is the evidence for why the earlier choice
-was reasonable under its conditions.
+Once a record is accepted, it states the decision in force. Edit a correction, a refinement, or a fact that changed
+without reversing the decision into the body in place, so the record keeps stating the current choice and why it won;
+version control keeps the earlier text. When the decision itself is reversed, write a new record that references and
+supersedes the old one, and leave the old body as written: it is the evidence for why the earlier choice was reasonable
+under its conditions.
 
 ## Find the Existing Convention First
 
@@ -76,9 +78,8 @@ decision. Deprecated means it no longer applies and nothing replaced it. Both ke
 Record supersession from both ends: the new record names what it supersedes, and the old record's status names
 its replacement. A one-directional pointer leaves a reader who finds the old record first with no way forward.
 
-Some sets amend rather than supersede, adding dated entries beneath a frozen body for facts that changed
-without reversing the decision. Follow the set's convention where it has one, and keep the original body intact
-either way.
+Some older sets add dated amendment entries beneath a frozen body instead of editing it. Fold those entries into the
+body when the record is next edited, unless the set's owner keeps the convention on purpose.
 
 ## Worked Example
 

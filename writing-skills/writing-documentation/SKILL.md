@@ -364,7 +364,7 @@ or a later decision will cite evidence that costs real work to reproduce. Eviden
 the document that uses it, with the command that reproduces it.
 
 Before writing a decision record, read [references/decision-record.md](references/decision-record.md). It covers the
-light and full forms, freezing and supersession, numbering and file conventions, and a worked example.
+light and full forms, editing and supersession, numbering and file conventions, and a worked example.
 
 ## Improve an Existing Set in Place
 
