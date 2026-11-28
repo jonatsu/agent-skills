@@ -356,6 +356,13 @@ reach the right document is unmeasured. Open work:
 
 Measure the skills' own sentence lengths with Vale, if that becomes wanted.
 
+## Keep My GitHub Username Out of Skills
+
+A skill package should not carry my GitHub username. The one accepted exception is `serial-console-debugging`,
+whose install command, `compatibility` field, and attributions point to my fork of `serial-mcp-server`, because
+the skill depends on what the fork adds. Done when a `just check` hook fails on the username anywhere in a skill
+package outside that exception, and `idea-brainstorming`'s eval baseline names its source without the username.
+
 ## Replace `§N` Pointers With Plain Section Numbers
 
 Two skills point inside their own files with a section sign. `yocto-security-hardening` cites
