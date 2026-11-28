@@ -43,7 +43,7 @@ IMAGE_INSTALL:append = " apparmor"
 The kernel side needs `CONFIG_SECURITY_APPARMOR=y` plus AppArmor being in the active LSM stack at boot:
 `lsm=` on the kernel command line on current kernels, or `security=apparmor` / `apparmor=1` on older ones.
 `meta-security`'s `linux-yocto_security.inc` adds the AppArmor kernel feature, but only when **both**
-`security` and `apparmor` are in `DISTRO_FEATURES`; see `misleading-controls.md` §5 for why the `security`
+`security` and `apparmor` are in `DISTRO_FEATURES`; see section 5 of `misleading-controls.md` for why the `security`
 feature alone changes nothing. A vendor kernel gets none of this and needs the symbol set by a fragment:
 `kernel-hardening.md`.
 

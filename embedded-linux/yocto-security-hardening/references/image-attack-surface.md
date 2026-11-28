@@ -58,7 +58,7 @@ a 5.0 configuration to 5.2 or later means naming the ones you actually wanted.
 
 `IMAGE_INSTALL:remove` is a metadata edit and misses transitively pulled packages; `PACKAGE_EXCLUDE` and
 `BAD_RECOMMENDATIONS` act at install time, after dependency resolution. Mechanism and verification are in
-`misleading-controls.md` §6.
+section 6 of `misleading-controls.md`.
 
 Practical order: prefer not pulling the package (a narrower packagegroup, a `PACKAGECONFIG` that omits the
 feature) over excluding it. An exclusion that collides with a hard `RDEPENDS` is a build failure you then have
@@ -103,7 +103,7 @@ only `sshd_config` does not.
 ## Read-only rootfs and `/etc` overlays
 
 `IMAGE_FEATURES += "read-only-rootfs"` is cheap to enable and easy to over-trust; see
-`misleading-controls.md` §3 and §4 for the mechanism, the fstab pattern it matches and the delayed-postinsts
+sections 3 and 4 of `misleading-controls.md` for the mechanism, the fstab pattern it matches and the delayed-postinsts
 trap.
 
 Configuration that actually holds needs three parts:

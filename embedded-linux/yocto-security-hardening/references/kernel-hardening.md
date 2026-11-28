@@ -111,7 +111,7 @@ not a package exclusion, or the driver stays built into the kernel.
 ## `meta-security` and the `security` `DISTRO_FEATURE`
 
 The feature enables nothing by itself; it gates four further conditions (`apparmor`, `smack`, `lkrg`,
-`dm-verity-img`). Mechanism and verification: `misleading-controls.md` §5. Layer inventory and release
+`dm-verity-img`). Mechanism and verification: section 5 of `misleading-controls.md`. Layer inventory and release
 compatibility: `meta-security-layer-map.md`.
 
 The dm-verity kernel fragment is enabled by `IMAGE_CLASSES` containing `dm-verity-img`, not by a

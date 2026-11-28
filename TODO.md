@@ -47,12 +47,13 @@ to the new skill rather than growing into a reference manual.
 Write independently from primary sources: `netresearch/github-project-skill` uses CC-BY-SA-4.0 for prose
 despite MIT for scripts and assets, so its prose cannot be lifted into this MIT repository.
 
-[wshobson/agents `plugins/cicd-automation`](https://github.com/wshobson/agents/tree/c96b5f6552dba32e4492307493ee613581430715/plugins/cicd-automation)
-(MIT, read 2026-11-26) is usable only as a topic checklist, because its examples fail against the GitHub and
-GitLab docs. They pin actions to mutable tags, deploy with long-lived cloud keys, and gate GitLab jobs with the
-deprecated `only`/`except`. They treat a `when: manual` job as a blocking gate, though it defaults to
-`allow_failure: true`, and read `needs.<job>.outputs` without listing that job in `needs`. Its five agents are
-personas with no checkable content. Facts the skill needs that the source lacks:
+[wshobson/agents
+`plugins/cicd-automation`](https://github.com/wshobson/agents/tree/c96b5f6552dba32e4492307493ee613581430715/plugins/cicd-automation)
+(MIT, read 2026-11-26) is usable only as a topic checklist, because its examples fail against the GitHub and GitLab
+docs. They pin actions to mutable tags, deploy with long-lived cloud keys, and gate GitLab jobs with the deprecated
+`only`/`except`. They treat a `when: manual` job as a blocking gate, though it defaults to `allow_failure: true`, and
+read `needs.<job>.outputs` without listing that job in `needs`. Its five agents are personas with no checkable content.
+Facts the skill needs that the source lacks:
 
 - GitHub gives runs from untrusted triggers, such as `pull_request_target`, read-only access to default-branch
   caches unless a job declares a write-capable `cache-mode`.
@@ -195,8 +196,9 @@ skill (deferred to protect the weekly Codex allowance). When allowance and a dec
 The independently written `context-compression` replacement has durable fixtures and static validation; its
 model evaluation is deferred to protect the weekly allowance. When allowance and a decision justify it:
 
-- Run the six package cases on one client first, comparing with no skill and, where useful, the
-  [original semantic-compression skill](https://github.com/can1357/oh-my-pi/blob/a1a07fa9e13073e1f48c5422e76e2aac5b524b49/.omp/skills/semantic-compression/SKILL.md)
+- Run the six package cases on one client first, comparing with no skill and, where useful, the [original
+  semantic-compression
+  skill](https://github.com/can1357/oh-my-pi/blob/a1a07fa9e13073e1f48c5422e76e2aac5b524b49/.omp/skills/semantic-compression/SKILL.md)
   at the pinned upstream commit.
 - Treat any changed negation, authority, alternative, condition, quantity, chronology, attribution, uncertainty,
   or exact identifier as a fatal failure regardless of aggregate quality.
@@ -223,13 +225,12 @@ there, make `evals/grade.py` ignore a report that says it gives no score.
 
 ### `accessibility-engineering` Eval Gaps
 
-The `ui-ux-skills/accessibility-engineering` evaluation (`docs/evaluations/2026-11-16-accessibility-skill.md`) has no case
-for review mode, the quick check and its 300-word cap, a target the user sets at AAA, a document or
-native app under EN 301 549 clauses 10 and 11, or a clean page where the agent finds no failure and must still
-refuse to write "conforms". It ran once per model on one client. Add a case for each, such as a review of a diff
-that adds a sticky header and a 20-pixel icon button, and rerun with at least two repetitions. The description
-has no trigger for contrast, alt text, ARIA, or a procurement conformance report (VPAT); add one only if a
-trigger evaluation shows misses.
+The `ui-ux-skills/accessibility-engineering` evaluation (`docs/evaluations/2026-11-16-accessibility-skill.md`) has no
+case for review mode, the quick check and its 300-word cap, a target the user sets at AAA, a document or native app
+under EN 301 549 clauses 10 and 11, or a clean page where the agent finds no failure and must still refuse to write
+"conforms". It ran once per model on one client. Add a case for each, such as a review of a diff that adds a sticky
+header and a 20-pixel icon button, and rerun with at least two repetitions. The description has no trigger for contrast,
+alt text, ARIA, or a procurement conformance report (VPAT); add one only if a trigger evaluation shows misses.
 
 ## Compare `skill-forge` With Anthropic's `skill-creator` Plugin
 
@@ -351,15 +352,6 @@ whose install command, `compatibility` field, and attributions point to my fork 
 the skill depends on what the fork adds. Done when a `just check` hook fails on the username anywhere in a skill
 package outside that exception.
 
-## Replace `§N` Pointers With Plain Section Numbers
-
-Two skills point inside their own files with a section sign. `yocto-security-hardening` cites
-`misleading-controls.md` §3 to §7 from four reference files, and `session-reflect`'s
-`references/compaction-backlog.md` cites §1 and §2–§5 of its `SKILL.md`. The headings they point at already
-carry plain numbers, such as "## 5. The `security` `DISTRO_FEATURE` is a gate that enables other gates". Done
-when every pointer reads as plain words, "section 5" or "steps 2 to 5", followed by the heading's subject
-wherever the number alone would make the reader count, and a search for `§` outside lock files finds nothing.
-
 ## Worked Example for `test-engineer`
 
 `test-engineer` has no worked example: its strategy reference teaches by rule alone, and its deliverable template
@@ -387,16 +379,16 @@ sources, record provenance, and decide whether the source overlaps an existing s
   including agent definitions and commands Kasetto would not deploy as skills.
 - [mkobit/chezmoi-skills](https://github.com/mkobit/chezmoi-skills): compare against our
   `tools/chezmoi-dotfiles` skill for coverage gaps and better patterns worth writing independently.
-- [a5c-ai/babysitter](https://github.com/a5c-ai/babysitter): research the `graph` fields in its skills'
-  frontmatter and whether our skills should adopt something like them. The user flagged them on 2026-09-30,
-  handing over [`jtag-swd-debug`](https://github.com/a5c-ai/babysitter/tree/main/library/specializations/embedded-systems/skills/jtag-swd-debug)
+- [a5c-ai/babysitter](https://github.com/a5c-ai/babysitter): research the `graph` fields in its skills' frontmatter and
+  whether our skills should adopt something like them. The user flagged them on 2026-09-30, handing over
+  [`jtag-swd-debug`](https://github.com/a5c-ai/babysitter/tree/main/library/specializations/embedded-systems/skills/jtag-swd-debug)
   as reference material for the embedded debugging skills; that skill is the example to start from. At commit
-  `feb68abe397acc14f32b34984975c48fedba2b33` (MIT), the fields are typed edges into babysitter's "atlas"
-  knowledge graph: `graph:` lists `domains`, `specializations`, `skillAreas`, and `roles` as prefixed ids such
-  as `skill-area:rtos-programming`. `packages/atlas/scripts/generate-library-nodes.mjs` turns each into an edge
-  such as `lib_requires_skill_area`, `graph-quality.mjs` scores the result, and the target ids live under
-  `packages/atlas/graph/`. Whether anything reads the generated graph at run time is unverified; that, and
-  whether such edges could drive on-demand skill discovery in the installing setup, are the open questions.
+  `feb68abe397acc14f32b34984975c48fedba2b33` (MIT), the fields are typed edges into babysitter's "atlas" knowledge
+  graph: `graph:` lists `domains`, `specializations`, `skillAreas`, and `roles` as prefixed ids such as
+  `skill-area:rtos-programming`. `packages/atlas/scripts/generate-library-nodes.mjs` turns each into an edge such as
+  `lib_requires_skill_area`, `graph-quality.mjs` scores the result, and the target ids live under
+  `packages/atlas/graph/`. Whether anything reads the generated graph at run time is unverified; that, and whether such
+  edges could drive on-demand skill discovery in the installing setup, are the open questions.
 - [mohitmishra786/low-level-dev-skills](https://github.com/mohitmishra786/low-level-dev-skills): mine for
   inspiration on further low-level and embedded skills, noted on 2026-10-24. It is MIT-licensed and already a
   source for `gdb-debugging`, `debug-server-tools`, `arm-assembly`, `qemu-emulation`, and
@@ -486,9 +478,10 @@ SPI and CAN, RTOS patterns, low-power modes, and linker scripts. Write it from p
 family's reference manual and CMSIS/HAL headers, the FreeRTOS docs and kernel source, and the ARM architecture
 manuals.
 
-[Jeffallan/claude-skills `plugin/skills/embedded-systems`](https://github.com/Jeffallan/claude-skills/tree/bdbd3bb9179a3512b92d2b0ce593b42e4b8fd819/plugin/skills/embedded-systems)
-(MIT, read 2026-11-26) gives a topic outline for STM32F4 and FreeRTOS. About half its register code is wrong
-against ST's CMSIS headers and HAL, so take the outline only. Its errors double as the traps the skill must cover:
+[Jeffallan/claude-skills
+`plugin/skills/embedded-systems`](https://github.com/Jeffallan/claude-skills/tree/bdbd3bb9179a3512b92d2b0ce593b42e4b8fd819/plugin/skills/embedded-systems)
+(MIT, read 2026-11-26) gives a topic outline for STM32F4 and FreeRTOS. About half its register code is wrong against
+ST's CMSIS headers and HAL, so take the outline only. Its errors double as the traps the skill must cover:
 
 - timing maths against the wrong bus clock;
 - assumed LSI frequencies;
@@ -504,23 +497,21 @@ and clock gating per peripheral.
 
 ## GNU Make Skill
 
-No skill teaches GNU Make, though the kernel, U-Boot, and Buildroot skills all drive it. Write one from the GNU
-Make manual. Cover layout, pattern rules, header dependencies with `-MMD -MP`, and order-only prerequisites for
-directories. Also cover special targets such as `.DELETE_ON_ERROR`, and debugging with `-n`, `-p`, and
-`--debug`.
-[github/awesome-copilot `instructions/makefile.instructions.md`](https://github.com/github/awesome-copilot/blob/93fc8b9ee3ef56b9b5e7261e6ce92d314cb2c1cf/instructions/makefile.instructions.md)
-(MIT, read 2026-11-26) is a mostly sound outline. Its advice to order prerequisites by how often they change
-has no basis in the manual.
+No skill teaches GNU Make, though the kernel, U-Boot, and Buildroot skills all drive it. Write one from the GNU Make
+manual. Cover layout, pattern rules, header dependencies with `-MMD -MP`, and order-only prerequisites for directories.
+Also cover special targets such as `.DELETE_ON_ERROR`, and debugging with `-n`, `-p`, and `--debug`.
+[github/awesome-copilot
+`instructions/makefile.instructions.md`](https://github.com/github/awesome-copilot/blob/93fc8b9ee3ef56b9b5e7261e6ce92d314cb2c1cf/instructions/makefile.instructions.md)
+(MIT, read 2026-11-26) is a mostly sound outline. Its advice to order prerequisites by how often they change has no
+basis in the manual.
 
 ## AI-Output Verification Skill
 
-I have used awesome-copilot's `doublecheck`, and it worked well. It checks AI-generated output in
-three layers (a self-audit, verification against sources, and an adversarial review) and reports each claim with
-its source links. Read
+I have used awesome-copilot's `doublecheck`, and it worked well. It checks AI-generated output in three layers (a
+self-audit, verification against sources, and an adversarial review) and reports each claim with its source links. Read
 [`skills/doublecheck/SKILL.md`](https://github.com/github/awesome-copilot/blob/93fc8b9ee3ef56b9b5e7261e6ce92d314cb2c1cf/skills/doublecheck/SKILL.md)
-(MIT; not yet read) and its wrapper `agents/doublecheck.agent.md`. Compare them with `deep-research`,
-`librarian`, and the reviewer subagents of the installing setup, then decide whether to adapt the skill or write
-one independently.
+(MIT; not yet read) and its wrapper `agents/doublecheck.agent.md`. Compare them with `deep-research`, `librarian`, and
+the reviewer subagents of the installing setup, then decide whether to adapt the skill or write one independently.
 
 ## Pi Extension Porting Skill
 

@@ -33,7 +33,7 @@ source. The property is that the foreign archive's content was never installed. 
 archive, with no warning, means verification is off.
 
 **Related trap:** `BB_SIGNATURE_HANDLER` is not the setting that does any of this; it selects a task-hash
-generator and falls back to `noop` on an unrecognised name. See `misleading-controls.md` §7.
+generator and falls back to `noop` on an unrecognised name. See section 7 of `misleading-controls.md`.
 
 **Upstream documents no integrity or provenance model for sstate mirrors.** Two independent surveys of the 5.0
 and 6.0 reference manuals found no signature, integrity or provenance discussion in the sstate and mirror
