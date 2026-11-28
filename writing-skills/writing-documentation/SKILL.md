@@ -186,16 +186,53 @@ subject makes it costlier. Cut:
 - an argument for the document's own legitimacy; state the facts and let them stand.
 - history of how a choice was reached; the document describes the current state.
 
-State the document's scope, versions, and sources once, where it opens, and never repeat them per claim. A
-reference names its upstream source and version in that opening, not beside each fact.
-
-Date a statement only where the date changes its meaning. Such places include a revision history, a measurement,
-an evaluation true as of its run, and a record's status line. Elsewhere state the status: "awaits the customer's
-review", not "proposed on 25 September". When the measured state has a commit or version, pin the measurement to
-that instead of the date.
-
 Any document that states a decision gives each rejected option directly, with the reason it lost: "Stopping the
 boot instead would leave the device unrecoverable, because…", not "two alternatives were weighed".
+
+## Dates, Stamps, and Pins
+
+A date, hash, version, or count earns its place only when the reader acts on it. Each one can go stale, and a
+reader cannot tell a stale one from a current one. History belongs in the changelog, the commit message, or Git.
+
+- **Date a statement only where the date changes its meaning,** as in a revision history, a measurement, an
+  evaluation true as of its run, or a log. Elsewhere state the status: "awaits the customer's review", not
+  "proposed on 25.09.2026". Keep a note about the past only when it changes what the reader does now, such as an
+  active workaround with the condition that ends it.
+- **Write a date as dd.mm.yyyy and a time as dd.mm.yyyy HH:MM** in the reader's local time. In a filename, a sort
+  key, or a format whose standard or tool requires it, use ISO `YYYY-MM-DD`. Leave a date in a quotation, an
+  identifier, or upstream material as written.
+- **Put a date in a filename only for a dated record or a log,** never for a living document. A filename names no
+  milestone or plan phase either. A generated file or directory name says what it holds, and labels any hex ID.
+- **State scope, versions, and sources once, where the document opens.** A reference names its upstream source
+  and version there, not beside each fact. Stamp a non-obvious fact with what it was checked against, such as a
+  release, a schema, or a test run. That identifier, not the date, decides when the fact goes stale. When a
+  measured state has a commit or version, pin the measurement to that instead of the date.
+- **Pin a source with an identifier that survives regeneration.** Use a release, tag, or commit, or the version
+  or date the material carries. Never use the hash of a file rebuilt on each update. Keep the precision the
+  evidence supports. When no pin was recorded, give the read date, because a commit derived afterwards claims an
+  observation nobody made. A pin the reader will later update says why it is pinned, where it lives, and the
+  command that updates it.
+- **Name a moving target once.** When the document depends on something whose current value changes over time,
+  define it once, with its current value, in the glossary or the opening. Examples are the latest stable
+  release, the oldest supported version, the current API version, and a recommended setting. Refer to it by that
+  name everywhere else, so a change touches only that definition and the pins.
+- **Copy no value that changes in the system the document describes.** A guide never hard-codes a commit hash,
+  artifact hash, signature, full build version, or a count that moves. A command reads the value from where it
+  lives, such as a variable set from a tag, a checksum file, or a file an earlier step wrote. Describe a change
+  by its subject and a setting by its role. Write "retention is tuned in the logging module", not "30-day
+  retention". Values that never move may stay, such as a pinned third-party commit or a key fingerprint. A
+  procedure that must record hashes says to record them in the release record at release time. Before
+  committing, search the added lines for hex runs of seven or more characters, and confirm each one is fixed.
+- **Cite by stable identity or named section.** Use a key that survives reorganization, such as a requirement ID,
+  or a document plus a section heading. Never cite a line number, or a section number the set does not freeze.
+  Both change when someone edits the document.
+- **Skip metadata ceremony.** Add no `date:`, `scope:`, or `status:` frontmatter unless a tool reads it or the
+  set keeps it. When a living document needs a date, put it on its own line before the body.
+- **Mark only the exceptions.** State known facts plainly. Mark only unverified or unknown items, inline, with no
+  legend.
+- **Bump a revision number only when the document goes out for review.** Fold internal drafts into the current
+  revision's row. Fix a wrong path or a stale reference in the change that caused it, with no new row.
+- **Record no request history.** State the need or the instruction itself, not who asked for it or when.
 
 ## Explain Concepts Where the Reader Meets Them
 
@@ -236,10 +273,16 @@ Link every source the document names. A reader must reach every document they ne
 needs a text search to find it has hit a defect. Give every reference-link definition a use, and every label
 the body uses a definition. An undefined label renders as plain text. `markdown-tools` checks both.
 
-Pin a source with an identifier that survives regeneration. Use a release, tag, or commit, or the version or date
-the material carries. Never use the hash of a file rebuilt on each update. Keep the precision the evidence
-supports. When no pin was recorded, give the read date, because a commit derived afterwards claims an
-observation nobody made.
+Use reference-style links, with their definitions sorted by label at the foot of the file, when a document links
+one target three or more times, or links enough targets to crowd the prose. Link a target that appears once or
+twice inline. Follow the set's own convention where it has one.
+
+Link the page a human reader can open. When a page blocks automated readers, add a saved copy as a second link
+and say that it is for agents.
+
+Make claims verifiable with a Sources section, plus an inline link where one claim rests on one source, not with
+a citation on every claim. Give unknowns, unverified claims, and limits one section of their own, such as Known
+limitations, and link to it where they matter.
 
 Cite only what the reader can open. A private repository, a deleted file, or a working note is no source for a
 published document.
