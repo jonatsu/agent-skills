@@ -29,11 +29,8 @@ staff, newcomers, and end users as often as developers. A wrongly assumed reader
 skill can make. Unless something establishes otherwise, write for a capable reader who is new to this subject,
 system, and domain.
 
-The reader does not share your knowledge. Everything you learned about the subject is opaque to them until the
-document explains it, from concepts and terms to abbreviations, components, and conventions. Explain each
-non-obvious concept, term, or identifier where the document first uses it. Expand it enough for the reader to
-follow what comes next. Explain it once per document; later uses rely on that first explanation. "Explain
-Concepts Where the Reader Meets Them" below says how.
+The reader knows only what the document tells them, so explain each non-obvious concept where they meet it, as
+"Explain Concepts Where the Reader Meets Them" describes.
 
 Identify:
 
@@ -87,9 +84,10 @@ piece of content:
 | Reference    | Understanding | Work   | Someone looking one fact up mid-task    | Instruction, narrative |
 | Explanation  | Understanding | Study  | Someone stepping back to understand why | Procedure, reference   |
 
-Give each document one primary type. When content of another type appears, move it to a document of that type
-and link to it. Never blend the two. Report a classification with its evidence, the sentences or structure that
-place it.
+Give each document one primary type, and keep content of another type off its main path. Where the set has a
+document of that type, move the content there and link to it. Otherwise give it its own headed section. One
+document that mixes types for one reader beats several thin files. Report a classification with its evidence,
+the sentences or structure that place it.
 
 - **Tutorial:** build toward a usable result with visible checkpoints. Explain only what keeps progress clear.
   Show file placement when it matters.
@@ -106,23 +104,38 @@ place it.
 - **Explanation:** answer one bounded "why" question: context, constraints, alternatives, and trade-offs.
 
 Two further types fall outside the four. A **decision record** makes a decision reviewable after its conditions
-change; see Decision Records below. A **change note** says what changed, who is affected, the required action,
-compatibility effects, and migration or recovery. A maintained `CHANGELOG.md` file belongs to
+change; see Decision and Evaluation Records below. A **change note** says what changed, who is affected, the
+required action, compatibility effects, and migration or recovery. A maintained `CHANGELOG.md` file belongs to
 `repo-landing-docs`.
 
 Lead a decision record, change note, runbook notice, or executive summary with the action, result, decision, or
 state. Name the owner and deadline when they matter.
 
+## Fit the Structure to the Place
+
+Documentation lives in a repository's `docs/` tree, a wiki, a shared drive, or a single file handed to someone.
+Fit its structure to that place and to its subject. A light scheme followed strictly keeps a set organized better
+than an elaborate layout its readers find hard to use. Before adding a document, a section, or a link, check
+whether the reader's task gets shorter. If it gets longer, fold the material into what exists or leave it out.
+
+- Place a new document where the user says, then where the set's convention puts it.
+- When no precedent exists, recommend a structure before creating it: the documents, where each lives, what each
+  holds, and why. In a repository with no layout, start from `context-architecture`'s default layout and drop
+  the genres the work does not use.
+- Split a document only when its parts serve different readers, have different owners, or change at different
+  rates. When one grows too long to navigate, consolidate and prune it before splitting what remains.
+- Merge documents that cover the same subject before they drift apart. Delete a document once another holds all
+  of its content.
+- Treat a template as a starting point. Keep its consistency where that costs the reader nothing, and adapt its
+  sections, headings, or order where readability gains.
+- Create a document or directory when its first content exists, not in advance for completeness.
+
 ## Specs, PRDs, and Design Documents
 
 A requirements specification, PRD, SRS, or technical design has its own content owner. `writing-specs` owns
 intended behavior and acceptance; `technical-design` owns how a system realizes it. That skill decides what the
-document must contain. This skill still governs how it reads. Every rule here applies to it in full:
-
-- the authority map;
-- concepts explained where first relied on;
-- document-level noise cut; and
-- `writing-for-humans`' sentence rules and reader-ready pass.
+document must contain. This skill still governs how it reads: the authority map, concepts explained where first
+relied on, document-level noise cut, and `writing-for-humans`' sentence rules and reader-ready pass.
 
 `technical-design` sets the bar a design document must meet before its handoff.
 
@@ -150,14 +163,11 @@ For a numbered series, such as decision records, check these:
 
 Continue the sequence; surface a conflict between two schemes rather than picking one.
 
-Place a new document where the user says, then where the repository's convention puts its type. Where neither
-settles it, use `context-architecture`'s default layout. It puts a how-to guide or runbook in `docs/how-to/`, a
-reference or explanation of current behavior in `docs/reference/`, and a decision record in `docs/decisions/`.
-That skill's "Where a New Document Goes" section places every other type.
-
 Repository requirements outrank the profile. The profile outranks this skill's defaults for whatever it covers with
-evidence, because consistency across a set serves the reader more than one improved page. A house style governs
-structure, register, and terminology; it never relaxes `writing-for-humans`' sentence rules.
+evidence, because consistency across a set serves the reader more than one improved page. A template is not a
+house style. When an evidenced convention makes a document harder to read, follow it and name the cost to the
+user. A house style governs structure, register, and terminology; it never relaxes `writing-for-humans`' sentence
+rules.
 
 ## Cut Document-Level Noise
 
@@ -260,14 +270,16 @@ published document.
   rather than listing each change.
 - Put the fact a reader scans for, such as a license or version, first or in its own field.
 
-## Decision Records
+## Decision and Evaluation Records
 
-Write one when a decision is hard to reverse, surprising without context, and the outcome of a real trade-off.
-When any of the three is missing, skip it. Write one unprompted: a decision that clears the gate and goes
-unwritten gets argued again.
+By default, a decision lives in the document it shapes, such as its design, with each rejected alternative and
+the reason it lost. Write a separate decision record only when the set already keeps a series of them, the user
+asks for one, or no single document owns the decision. The same holds for an evaluation record, a dated record
+of a review, trial, or measurement. Write one only where the set keeps them, the user asks for one, or a later
+decision will cite evidence that costs real work to reproduce.
 
-Read [references/decision-record.md](references/decision-record.md) before writing one. It covers the light and
-full forms, freezing and supersession, numbering and file conventions, and a worked example.
+Before writing a decision record, read [references/decision-record.md](references/decision-record.md). It covers the
+light and full forms, freezing and supersession, numbering and file conventions, and a worked example.
 
 ## Notes and Safety Instructions
 
@@ -287,8 +299,7 @@ reader who stops after the first line must still have the instruction. Put it be
 
 Restructure a documentation set from the inside, one piece at a time. Pick one document or section and place it
 with the two type questions. Make the single change that serves its reader best, and repeat. A new structure
-emerges from these changes. Never create empty per-type sections or directories up front. Never split a mixed
-document into four files in one move.
+emerges from these changes. Never split a mixed document into four files in one move.
 
 When you move a topic out of a document, search the result for that topic's own terms. The move is done when
 they appear only where the document mentions the topic on purpose. A check that nothing was lost cannot show
