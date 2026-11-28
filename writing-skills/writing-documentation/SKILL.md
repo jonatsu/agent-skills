@@ -234,6 +234,23 @@ reader cannot tell a stale one from a current one. History belongs in the change
   revision's row. Fix a wrong path or a stale reference in the change that caused it, with no new row.
 - **Record no request history.** State the need or the instruction itself, not who asked for it or when.
 
+## Keep Open Work Out of the Text
+
+A durable document, such as a design or a reference, describes its subject as complete, as currently understood.
+It never says what is built, not built yet, or "TBD". Each open item has one home outside the document, such as
+a ledger entry or a tracker issue. The document states the open point once, followed by that identifier: "the
+retry limit is undecided (issue #42)". Test each sentence: will it still be true when the work is done? If not,
+move the claim to the item's home and reword the sentence. When an item moves to another home, reword each
+sentence that cites it so it stays true after the work lands, rather than repointing every citation. A marker the
+set defines as a convention, such as a "TBD" acceptance criterion, stays.
+
+A design comes before the build and guides it. Once the implementation exists, the implementation wins on
+detail, and the design is updated where the two drift apart. Publish a reference once there is an implementation
+to describe. A reference to a skeleton that the next change rewrites is wrong from the day it is published.
+
+An overview, such as an architecture map or a product summary, holds nothing that a change to the implementation
+could make wrong. It states structure and links to the documents that own the detail.
+
 ## Explain Concepts Where the Reader Meets Them
 
 On first use of a technical concept in each document, write one or two plain sentences. State what it is and what
@@ -248,6 +265,16 @@ name its own heading.
 
 When one word carries two concepts, give each its own durable name and glossary entry. A word such as
 "manifest" that means three different files in one project misleads every reader who meets it.
+
+## Show Structure, Not Only Prose
+
+- Explain what the variants of a subject share first, then give each variant its own heading. In the shared part,
+  say where the variants diverge. A reader who meets "the differences between X and Y" before learning what X
+  and Y are is lost.
+- Show a layout as a table, a diagram, or a code block, such as a C struct, rather than describing it in a
+  paragraph. Do this for every binary format, protocol frame, or repeated structure where field positions and
+  sizes matter.
+- Give every table a header row, so the reader can tell where its definitions are.
 
 Add a diagram beside the text it explains when a design or plan covers:
 
@@ -296,13 +323,6 @@ published document.
 - Make the document work when read straight through as well as when skimmed. A listener or a reader in a second
   language cannot skim, so each passage must make sense without jumping ahead.
 - Put prerequisites, irreversible effects, limits, and caveats before the reader meets them.
-- Use a realistic example where it settles a concept, decision, or task, and omit setup that does not affect it.
-- Build examples from reserved values: `example.com` for hosts and email addresses, `192.0.2.0/24`,
-  `198.51.100.0/24`, or `203.0.113.0/24` for IPv4, and `2001:db8::/32` for IPv6. Write a secret as a named
-  placeholder, such as `YOUR_API_KEY`, and never put a real credential, host, or person in an example.
-- Run every command and example the reader will run, in a sandbox or a throwaway copy, and read its output.
-  Leave a command that would change a real system unrun. Name in the delivery each one that ran and each one
-  that did not, with why. Where the set already tests its examples, such as with doctest, add each new one.
 - For a failure, state the failed condition, its known cause, and the next action. Name the invalid value,
   required form, limit, or conflicting state when known.
 - Use link text that names its target.
@@ -310,8 +330,21 @@ published document.
 - Group content by what it is, never by when or why it was gathered. Give each section a question its reader
   has.
 - Summarize to the points the reader needs rather than listing every item. Name the kind of a change in a clause
-  rather than listing each change.
+  rather than listing each change. A change record, such as a merge request description, is the exception: it
+  lists every change, grouped by area, because its reader checks the list against the diff.
 - Put the fact a reader scans for, such as a license or version, first or in its own field.
+
+### Examples and Commands
+
+Use a realistic example where it settles a concept, decision, or task, and omit setup that does not affect it.
+
+Build examples from reserved values: `example.com` for hosts and email addresses, `192.0.2.0/24`,
+`198.51.100.0/24`, or `203.0.113.0/24` for IPv4, and `2001:db8::/32` for IPv6. Write a secret as a named
+placeholder, such as `YOUR_API_KEY`, and never put a real credential, host, or person in an example.
+
+Run every command and example the reader will run, in a sandbox or a throwaway copy, and read its output. Leave
+a command that would change a real system unrun. Name in the delivery each one that ran and each one that did
+not, with why. Where the set already tests its examples, such as with doctest, add each new one.
 
 ## Decision and Evaluation Records
 
@@ -343,6 +376,13 @@ reader who stops after the first line must still have the instruction. Put it be
 Restructure a documentation set from the inside, one piece at a time. Pick one document or section and place it
 with the two type questions. Make the single change that serves its reader best, and repeat. A new structure
 emerges from these changes. Never split a mixed document into four files in one move.
+
+Land a file move as its own commit before rewriting any moved file. Move with a tool that keeps history, such as
+`git mv`, then search for links and backticked paths to the old location. A split, merge, deduplication, or prose
+pass loses and changes facts silently. Snapshot the input first. After the pass, check the result against the
+snapshot for dropped facts and against the governing source for changed facts. Confirm each finding against the
+source before applying it. A move or merge that should preserve content is proven by comparing the words before
+and after.
 
 When you move a topic out of a document, search the result for that topic's own terms. The move is done when
 they appear only where the document mentions the topic on purpose. A check that nothing was lost cannot show
