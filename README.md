@@ -46,7 +46,8 @@ just check
 
 `just check` scans the whole history for secrets, then runs every pre-commit hook over the tree and both test
 suites. `pre-commit install` also adds an identity check at commit and at push, which fails on any address other
-than the author's GitHub noreply address. In a fork, change that address in `checks/skill_checks/identity.py`.
+than the author's GitHub noreply address, and runs the secret and address scan over each commit message. In a
+fork, change that address in `checks/skill_checks/identity.py`.
 [AGENTS.md](AGENTS.md) holds the authoring rules: where a new skill goes, how it is reviewed, and how it is
 licensed.
 

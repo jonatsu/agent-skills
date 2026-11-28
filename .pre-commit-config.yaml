@@ -1,9 +1,9 @@
 # Hygiene hooks, carried over from the skills' previous home with their excludes re-based to this root. The
 # skill packages were formatted under exactly these settings, so a full run must change nothing: a hook that
 # rewrote a deployed skill would change what every agent loads.
-# `pre-commit install` wires both stages. Every hook runs at pre-commit unless it names its own stage; only the
-# pushed-identity check runs at pre-push.
-default_install_hook_types: [pre-commit, pre-push]
+# `pre-commit install` wires all three stages. Every hook runs at pre-commit unless it names its own stage: the
+# commit-message scan runs at commit-msg, and the pushed-identity check at pre-push.
+default_install_hook_types: [pre-commit, commit-msg, pre-push]
 default_stages: [pre-commit]
 
 repos:
@@ -36,6 +36,19 @@ repos:
         name: secretlint
         language: node
         entry: secretlint --no-glob
+        additional_dependencies:
+          - secretlint@13.0.7
+          - "@secretlint/secretlint-rule-no-homedir@13.0.7"
+          - "@secretlint/secretlint-rule-no-dotenv@13.0.7"
+          - "@secretlint/secretlint-rule-pattern@13.0.7"
+      # The same rules over the commit message, which no file hook sees: a private address or a home path typed
+      # into a message would be published with the commit. Secretlint skips paths inside .git, where Git writes the
+      # message, so the hook feeds the message on stdin.
+      - id: secretlint-commit-message
+        name: commit message carries no secret, home path, or private address
+        language: node
+        entry: bash -c 'secretlint --stdinFileName=COMMIT_EDITMSG < "$1"' --
+        stages: [commit-msg]
         additional_dependencies:
           - secretlint@13.0.7
           - "@secretlint/secretlint-rule-no-homedir@13.0.7"
