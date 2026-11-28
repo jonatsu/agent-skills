@@ -32,7 +32,6 @@ docs/
   research/<subject>/  # dated research corpora behind a body of work, each with its own index
   evaluations/         # dated evidence records of assessments: reviews, tests, measurements
   findings/            # symptom-indexed evidence tier: gotchas, non-obvious failure modes, recovery steps
-  archive/             # retired documents of every other genre; reference only, never resynced
 <subtree>/AGENTS.md    # scoped instructions, only where a subtree's conventions genuinely diverge
 <subtree>/README.md    # a subtree index, only when a reader must choose between its files
 ```
@@ -89,17 +88,16 @@ seems to need two, split it.
 | -- | -- | -- | -- |
 | Floor (`AGENTS.md`) | Grown from observed failures; accretion-tested | Binding rules + routing only | Never; it shrinks instead |
 | Project goals | Changed only by the owner's decision | Binding on purpose and scope for all other genres | Never while the project lives; revised in place |
-| `docs/reference/` | Resyncs to code; wrong the moment code moves without it | Describes; live code outranks it | Subject removed → archive |
-| `docs/how-to/` | Updated in place whenever the procedure changes | Describes a current procedure; live tooling outranks | Task stops recurring → archive |
-| `docs/specs/` | Proposed until accepted; revisions expose affected downstream artifacts | Accepted intended observable behavior within scope | Behavior retires or a successor replaces it → archive |
+| `docs/reference/` | Resyncs to code; wrong the moment code moves without it | Describes; live code outranks it | Subject removed → delete; Git keeps it |
+| `docs/how-to/` | Updated in place whenever the procedure changes | Describes a current procedure; live tooling outranks | Task stops recurring → delete; Git keeps it |
+| `docs/specs/` | Proposed until accepted; revisions expose affected downstream artifacts | Accepted intended observable behavior within scope | Behavior retires or a successor replaces it → delete; Git keeps it |
 | `docs/decisions/` | Edited in place for corrections and refinements; a reversal gets a new record that supersedes it | Records why; never blocks a new decision | Never; a reversed one keeps its body, marked superseded |
 | `docs/plans/` | Living while the work is unbuilt; diverges from reality after | Proposal only; built code outranks it | Work completes or is abandoned → `plans/archive/` |
-| `docs/working-notes/` | Continuously, by the lane that owns it; states its own status up top | Session state; advisory to other lanes | Lane closes → archive |
+| `docs/working-notes/` | Continuously, by the lane that owns it; states its own status up top | Session state; advisory to other lanes | Lane closes → delete, after promoting what lasts |
 | `docs/research/` | Added to while its question is open; each dated file frozen once written | Evidence behind a decision; never binding by itself | Question settles → corpus stays, marked closed |
 | `docs/evaluations/` | Frozen at write time; a record, never a ledger; it tracks no status | Evidence; later measurements supersede | Never |
 | `docs/findings/` | Entries added on discovery, pruned when fixed upstream or disproven | Advisory; verify against current state before acting | Per-entry, at consolidation |
 | Scoped `AGENTS.md` | As the subtree's conventions change | Binding within its subtree; narrower wins | Subtree converges with root |
-| `docs/archive/` | Never; a retired document keeps its text and gains a retirement banner | None; history only | Never |
 
 The user's current instruction outranks stored guidance. For descriptive claims, the repository is right when
 documentation disagrees with it. An accepted specification instead governs intended observable behavior within its
@@ -140,7 +138,7 @@ to write it there; the directory's own `README.md` indexes what it holds.
   status line at the top: active, paused, or done, and the date last updated. List each active file in
   `working-notes/README.md`, and link it from the plan it executes. Update it at every boundary: a slice
   landing, a pause, a handoff. When the work closes, promote what lasts to `findings/`, `decisions/`, or
-  `reference/`, then move the file to `archive/`. Working notes are committed; throwaway scratch output that
+  `reference/`, then delete the file; Git keeps it. Working notes are committed; throwaway scratch output that
   may vanish belongs in the repository's untracked scratch space instead.
 - **`research/<subject>/`: what did we learn before deciding?** Evidence gathered toward a question: source
   comparisons, surveys, measurements, and notes on third-party material. One directory per subject, with a
@@ -154,8 +152,12 @@ to write it there; the directory's own `README.md` indexes what it holds.
   write a new record instead. Research asks a question before a choice; an evaluation judges something that exists.
 - **`findings/`: what goes wrong, and how is it recovered?** One non-obvious failure mode, gotcha, or recovery
   procedure per file, reached from a symptom index. Prune an entry once it is fixed upstream or disproven.
-- **`archive/`: what did we retire?** A document of any genre except plans that has left live use. Keep its
-  filename and text, and add one line at the top stating when and why it was retired and what replaced it.
+- **Retiring a document:** by default, delete it once it leaves live use, and let version control keep the history. A
+  retired file left in the tree is dead text that agents still read and trust. Archive it instead when its retired text
+  still guides decisions, judged per kind of document. Finished and abandoned plans are one such kind, kept in
+  `plans/archive/` for their rejected alternatives. Keep an archived kind in an `archive/` directory beside its live
+  files. Where the documents are not under version control, deleting loses them, so archive what a later reader may
+  need.
 
 ## The Floor Contract
 
@@ -202,9 +204,7 @@ A small repository is complete with the floor alone. Add, in each case on first 
 09. An architecture map: only when "how does this fit together" questions outgrow the floor's identity
     paragraph. Give it a section index that links each section by its heading, so a citation names the section
     rather than a number.
-10. `docs/archive/`: on the first retirement of a document other than a plan. Archive rather than delete
-    anything still revivable.
-11. Scoped `AGENTS.md` files: only on genuine divergence, never as decoration.
+10. Scoped `AGENTS.md` files: only on genuine divergence, never as decoration.
 
 Conditional additions that are never part of the default: a changelog (add when change history stops being
 recoverable from commit messages alone), repository-local skills (route through `skill-forge`; add a floor
