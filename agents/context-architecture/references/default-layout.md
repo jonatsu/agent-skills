@@ -121,8 +121,8 @@ to write it there; the directory's own `README.md` indexes what it holds.
 - **`how-to/`: what are the steps to do this again?** The commands for a task that recurs, such as deploying,
   rotating a secret, restoring a backup, or releasing. Write numbered steps, each with its command and the check
   that shows it worked, and link the reference or decision that explains why. Update it in place when the
-  procedure changes. A procedure run once is not a how-to; it belongs in the working notes of the work that
-  ran it.
+  procedure changes. Write it when a procedure first works and someone other than its writer will repeat it. A
+  procedure only its writer will repeat belongs in the working notes of the work that ran it.
 - **`specs/`: what must the system do?** Accepted intended behavior. Use `<name>.md`, or `<name>/index.md`
   with children for a large specification, and state its status (proposed or accepted) at the top.
 - **`decisions/`: what did we choose, and why?** A settled choice that is expensive to reverse or likely to

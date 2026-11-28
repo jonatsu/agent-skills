@@ -1,6 +1,6 @@
 ---
 name: writing-documentation
-description: "Design, draft, review, or restructure documentation so its reader understands or acts on the first pass. Use for tutorials, how-to guides, references, explanations, and sorting content by Diátaxis type; specs, PRDs, SRSs, and design documents alongside the skill owning their content; decision records, ADRs, release notes, runbooks, onboarding, and matching a docs set's house style. Not for READMEs, quickstarts, docs landing pages, or files such as CONTRIBUTING or CHANGELOG (repo-landing-docs), or sentence-level editing (writing-for-humans)."
+description: "Design, draft, review, or restructure documentation so its reader understands or acts on the first pass. Use for tutorials, how-to guides, references, explanations, and sorting content by Diátaxis type; specs, PRDs, SRSs, and design documents alongside the skill owning their content; decision records, ADRs, release notes, runbooks, onboarding, issue and pull or merge request descriptions, and matching a docs set's house style. Not for READMEs, quickstarts, docs landing pages, or files such as CONTRIBUTING or CHANGELOG (repo-landing-docs), or sentence-level editing (writing-for-humans)."
 license: MIT
 compatibility: Requires the writing-for-humans skill, which owns the sentences of every document this skill shapes.
 metadata:
@@ -95,7 +95,8 @@ the sentences or structure that place it.
   expected results, and recovery beside the step they affect. In a runbook, put the rule that decides the run,
   such as when to rebuild, where every reader sees it. Answer the questions the operator will ask in the guide
   itself. Give commands they can copy as written, with no placeholder such as `NNNN` left to fill in, except a
-  secret or a value only the reader knows, which the prerequisites name with where to find it.
+  secret or a value only the reader knows, which the prerequisites name with where to find it. Before writing
+  or reviewing a how-to guide or runbook, read [references/procedures.md](references/procedures.md).
 - **Reference:** mirror the structure of what it describes. Cover inputs, outputs, options, defaults, limits,
   and failure cases, each stated plainly enough to look up. Describe the contract a caller relies on, not the
   implementation behind it. Before writing or reviewing a reference to an interface, such as an API, a
@@ -106,7 +107,8 @@ the sentences or structure that place it.
 Two further types fall outside the four. A **decision record** makes a decision reviewable after its conditions
 change; see Decision and Evaluation Records below. A **change note** says what changed, who is affected, the
 required action, compatibility effects, and migration or recovery. A maintained `CHANGELOG.md` file belongs to
-`repo-landing-docs`.
+`repo-landing-docs`. A **work item** is an issue, a pull or merge request description, or a question for someone
+outside the project. Before writing one, read [references/work-items.md](references/work-items.md).
 
 Lead a decision record, change note, runbook notice, or executive summary with the action, result, decision, or
 state. Name the owner and deadline when they matter.
