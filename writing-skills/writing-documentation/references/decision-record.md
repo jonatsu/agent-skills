@@ -15,7 +15,7 @@ contract. Use it too when the rejected alternatives carry most of the weight and
 separable. The full form carries five elements:
 
 - **Status and date:** proposed, accepted, superseded, or deprecated, and when. Without a status a record cannot
-  be superseded; without a date it cannot be read against the conditions that produced it.
+  be superseded. Without a date it cannot be read against the conditions that produced it.
 - **Context:** the problem, requirements, and constraints in force at the time.
 - **Decision:** what was chosen, plainly enough to act on.
 - **Alternatives, each with the reason it was rejected:** the reason is what stops the alternative being proposed
@@ -36,7 +36,7 @@ An established series outranks every default here. Before writing, look for:
 - the project's contributor or agent instructions; and
 - a template the series was generated from.
 
-Two or more existing records establish a convention; one establishes only voice. Where the evidence conflicts,
+Two or more existing records establish a convention. One establishes only voice. Where the evidence conflicts,
 say so rather than introducing a third scheme.
 
 ## Numbering and Files
@@ -71,7 +71,7 @@ where its blast radius or its alternatives require it.
 ## Status and Supersession
 
 A status is one of proposed, accepted, superseded, or deprecated. Superseded means another record replaced the
-decision; deprecated means it no longer applies and nothing replaced it. Both keep their original body.
+decision. Deprecated means it no longer applies and nothing replaced it. Both keep their original body.
 
 Record supersession from both ends: the new record names what it supersedes, and the old record's status names
 its replacement. A one-directional pointer leaves a reader who finds the old record first with no way forward.

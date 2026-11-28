@@ -55,7 +55,7 @@ A note carries information only. An instruction, requirement, limit, tolerance, 
 step it governs. Verify by deleting every note: a reader must still complete the procedure correctly. Anything
 that fails that test becomes a step.
 
-Match the signal word to the risk. A warning signals a risk of injury or death; a caution, a risk of damage to
+Match the signal word to the risk. A warning signals a risk of injury or death. A caution signals a risk of damage to
 equipment, data, or systems. Where both apply, use a warning.
 
 Order a safety instruction in three parts: signal word, command or condition, then consequence of ignoring it. A

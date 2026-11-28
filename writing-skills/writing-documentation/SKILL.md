@@ -45,7 +45,7 @@ serves the engineer running it at night before the manager who audits it later. 
 they need without reshaping the main path around them.
 
 Ask a focused question when a missing reader, outcome, or product fact would change the document's form or
-claims. Flag unsupported assertions, ambiguity, missing prerequisites, and factual gaps; never remove them
+claims. Flag unsupported assertions, ambiguity, missing prerequisites, and factual gaps. Never remove them
 silently or fill them with a plausible invention.
 
 ## Build the Authority Map
@@ -106,7 +106,7 @@ the sentences or structure that place it.
 - **Explanation:** answer one bounded "why" question: context, constraints, alternatives, and trade-offs.
 
 Two further types fall outside the four. A **decision record** makes a decision reviewable after its conditions
-change; see Decision and Evaluation Records below. A **change note** says what changed, who is affected, the
+change, as "Decision and Evaluation Records" below describes. A **change note** says what changed, who is affected, the
 required action, compatibility effects, and migration or recovery. A maintained `CHANGELOG.md` file belongs to
 `repo-landing-docs`. A **work item** is an issue, a pull or merge request description, or a question for someone
 outside the project. Before writing one, read [references/work-items.md](references/work-items.md).
@@ -136,7 +136,7 @@ whether the reader's task gets shorter. If it gets longer, fold the material int
 ## Specs, PRDs, and Design Documents
 
 A requirements specification, PRD, SRS, or technical design has its own content owner. `writing-specs` owns
-intended behavior and acceptance; `technical-design` owns how a system realizes it. That skill decides what the
+intended behavior and acceptance, and `technical-design` owns how a system realizes it. That skill decides what the
 document must contain. This skill still governs how it reads: the authority map, concepts explained where first
 relied on, document-level noise cut, and `writing-for-humans`' sentence rules and reader-ready pass.
 
@@ -147,7 +147,7 @@ relied on, document-level noise cut, and `writing-for-humans`' sentence rules an
 A document that joins an existing set is judged against that set. Infer the set's conventions from
 representative documents of the same type before drafting into it.
 
-One exemplar supports voice matching; a repeatable convention needs two or more. Record a compact style profile
+One exemplar supports voice matching, but a repeatable convention needs two or more. Record a compact style profile
 with these parts:
 
 - the covered types and audience;
@@ -164,12 +164,12 @@ For a numbered series, such as decision records, check these:
 - its numbering and filename pattern; and
 - its heading set.
 
-Continue the sequence; surface a conflict between two schemes rather than picking one.
+Continue the sequence. Surface a conflict between two schemes rather than picking one.
 
 Repository requirements outrank the profile. The profile outranks this skill's defaults for whatever it covers with
 evidence, because consistency across a set serves the reader more than one improved page. A template is not a
 house style. When an evidenced convention makes a document harder to read, follow it and name the cost to the
-user. A house style governs structure, register, and terminology; it never relaxes `writing-for-humans`' sentence
+user. A house style governs structure, register, and terminology, and it never relaxes `writing-for-humans`' sentence
 rules.
 
 ## Cut Document-Level Noise
@@ -178,16 +178,16 @@ Noise, as `writing-for-humans` defines it, gives the reader nothing new or usefu
 level, it is content that another section, another document, or the document's type already covers, and a complex
 subject makes it costlier. Cut:
 
-- an announcement of what follows; state it instead.
-- a narrated cross-reference ("as the overview describes"); the link alone does that job.
-- a restatement of another section; link to the section that owns the point.
+- an announcement of what follows. State the point instead.
+- a narrated cross-reference ("as the overview describes"). The link alone does that job.
+- a restatement of another section. Link to the section that owns the point.
 - text about the document itself.
 - a record of work on it or its subject, such as repairs, reviews, investigations, and their dates.
 - a record of what was checked and found irrelevant.
 - a list of what the document leaves out, unless the reader would otherwise assume it is covered.
-- a rule that governs every document of its kind; keep it once, in the repository's rules.
-- an argument for the document's own legitimacy; state the facts and let them stand.
-- history of how a choice was reached; the document describes the current state.
+- a rule that governs every document of its kind. Keep it once, in the repository's rules.
+- an argument for the document's own legitimacy. State the facts and let them stand.
+- history of how a choice was reached. The document describes the current state.
 
 Any document that states a decision gives each rejected option directly, with the reason it lost: "Stopping the
 boot instead would leave the device unrecoverable, because…", not "two alternatives were weighed".
@@ -258,8 +258,8 @@ could make wrong. It states structure and links to the documents that own the de
 
 On first use of a technical concept in each document, write one or two plain sentences. State what it is and what
 it does in this subject, then continue. For example: "IMA, the kernel's Integrity Measurement Architecture, hashes
-each file its policy names into a TPM PCR before the file runs, so the PCR records which software ran; the
-platform seals the disk key to that record." The last clause is what the concept does here. A glossary holds
+each file its policy names into a TPM PCR before the file runs, so the PCR records which software ran. The
+platform seals the disk key to that record." The last sentence is what the concept does here. A glossary holds
 the one-line definition, and the document adds why the concept matters here. Repeating the explanation later in
 the same document is noise.
 
@@ -299,7 +299,7 @@ Keep identifiers the reader uses directly: API fields, configuration keys, error
 keys. Introduce each with its meaning. A numbered series may keep its key in a title that also states the
 subject, as in `ADR-0014: Store rendered reports in object storage`.
 
-Link every source the document names. A reader must reach every document they need by following links; one who
+Link every source the document names. A reader must reach every document they need by following links. A reader who
 needs a text search to find it has hit a defect. Give every reference-link definition a use, and every label
 the body uses a definition. An undefined label renders as plain text. `markdown-tools` checks both.
 

@@ -4,8 +4,8 @@ Read this before reporting a review of a document. A review judges the document 
 "Review and Finish" section and changes nothing. Report:
 
 1. **Verdict**: `Ready`, `Ready after changes`, or `Not ready`, then one sentence saying whether the intended
-   reader can understand or act on the document on the first pass. Any open Must fix finding rules out `Ready`;
-   use `Not ready` when the document needs another type, another reader, or a restructure.
+   reader can understand or act on the document on the first pass. Any open Must fix finding rules out `Ready`.
+   Use `Not ready` when the document needs another type, another reader, or a restructure.
 2. **Scope**: the document and its revision, the reader and outcome judged against, the governing sources
    checked, and how: reading, running its commands, or a reader test.
 3. **Findings**, most consequential first and structural before prose within a tier, each tagged `F1`, `F2`, and

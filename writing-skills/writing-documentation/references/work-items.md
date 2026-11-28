@@ -1,7 +1,7 @@
 # Work Items
 
 Read this before writing an issue, a pull or merge request description, or a question for someone outside the
-project. `writing-for-humans` owns their sentences; this file owns what each one must carry.
+project. `writing-for-humans` owns their sentences. This file owns what each one must carry.
 
 ## Issues
 
