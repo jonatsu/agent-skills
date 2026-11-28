@@ -16,6 +16,10 @@ adapt it when an established repository already carries deliberate conventions.
 - Wire config to repo-specific ignore files only when a repo wants `.gitignore`-driven ignores, and document why.
 - Let mdformat be the only Markdown writer and keep markdownlint report-only. Use markdownlint's built-in
   frontmatter handling; a custom regex can expose the closing delimiter as a heading.
+- Put every formatter option in the tool's own configuration file, such as `.mdformat.toml`, never only in the hook's
+  `args`. An editor or a direct run reads the file and never sees the hook, so it formats differently: without
+  `--number`, mdformat renumbers a `01.` list to `1.`. A direct run also lacks the plugins the hook pins, so format
+  through the hook: `pre-commit run mdformat --files <paths>`.
 - Configure markdownlint with descriptive rule aliases such as `ul-style`; put the corresponding `MDxxx`
   identifier in the adjacent comment. Parameterized rules use an object value such as
   `"ul-style": { "style": "consistent" }`, not a bare style string.
