@@ -175,10 +175,10 @@ Each waits for allowance and a decision, and moves onto agent-setup's harness on
 
 ### `writing-documentation` Rework
 
-The rework that fits structure to its place and adds the date, stamp, ledger, procedure, and work-item rules is
-untested by model runs. Run the three newer cases in `evals/behavior.json`, the moving-values guide, the
-repository with no layout, and the merge request with its follow-up issue, against the revision before the
-rework as a baseline. Done when each case has a with-skill and a baseline run, and the outcomes the skill misses
+The rework that fits structure to its place and adds the date, stamp, procedure, and work-item rules is untested
+by model runs. Run the three newer cases in `evals/behavior.json`, the moving-values guide, the repository with
+no layout, and the merge request with its follow-up issue, against `9f81db5`, the revision before the rework, as
+a baseline. Done when each case has a with-skill and a baseline run, and the outcomes the skill misses
 are fixed or recorded here.
 
 ### `prompt-debugging`
