@@ -224,8 +224,8 @@ reader cannot tell a stale one from a current one. History belongs in the change
   procedure that must record hashes says to record them in the release record at release time. Before
   committing, search the added lines for hex runs of seven or more characters, and confirm each one is fixed.
 - **Cite by stable identity or named section.** Use a key that survives reorganization, such as a requirement ID,
-  or a document plus a section heading. Never cite a line number, or a section number the set does not freeze.
-  Both change when someone edits the document.
+  or a document plus a section heading. Never cite a section number or a line number, because both change when
+  someone edits the document.
 - **Skip metadata ceremony.** Add no `date:`, `scope:`, or `status:` frontmatter unless a tool reads it or the
   set keeps it. When a living document needs a date, put it on its own line before the body.
 - **Mark only the exceptions.** State known facts plainly. Mark only unverified or unknown items, inline, with no

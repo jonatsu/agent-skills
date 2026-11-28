@@ -194,7 +194,8 @@ A small repository is complete with the floor alone. Add, in each case on first 
 07. `docs/research/<subject>/`: when evidence gathered toward a question is worth keeping past the session.
 08. `docs/evaluations/`: on the first recorded assessment (the first walk test creates it).
 09. An architecture map: only when "how does this fit together" questions outgrow the floor's identity
-    paragraph. Give it a section index with stable anchors (`§N`, frozen forever once assigned).
+    paragraph. Give it a section index that links each section by its heading, so a citation names the section
+    rather than a number.
 10. `docs/archive/`: on the first retirement of a document other than a plan. Archive rather than delete
     anything still revivable.
 11. Scoped `AGENTS.md` files: only on genuine divergence, never as decoration.
