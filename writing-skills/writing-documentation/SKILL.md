@@ -96,7 +96,8 @@ the sentences or structure that place it.
   such as when to rebuild, where every reader sees it. Answer the questions the operator will ask in the guide
   itself. Give commands they can copy as written, with no placeholder such as `NNNN` left to fill in, except a
   secret or a value only the reader knows, which the prerequisites name with where to find it. Before writing
-  or reviewing a how-to guide or runbook, read [references/procedures.md](references/procedures.md).
+  or reviewing a how-to guide, a runbook, or any document with a note, warning, or caution, read
+  [references/procedures.md](references/procedures.md).
 - **Reference:** mirror the structure of what it describes. Cover inputs, outputs, options, defaults, limits,
   and failure cases, each stated plainly enough to look up. Describe the contract a caller relies on, not the
   implementation behind it. Before writing or reviewing a reference to an interface, such as an API, a
@@ -359,20 +360,6 @@ decision will cite evidence that costs real work to reproduce.
 Before writing a decision record, read [references/decision-record.md](references/decision-record.md). It covers the
 light and full forms, freezing and supersession, numbering and file conventions, and a worked example.
 
-## Notes and Safety Instructions
-
-A reader who misreads either one acts wrongly or gets hurt.
-
-A note carries information only. An instruction, requirement, limit, tolerance, or step result belongs in the
-step it governs. Verify by deleting every note: a reader must still complete the procedure correctly. Anything
-that fails that test becomes a step.
-
-Match the signal word to the risk. A warning signals a risk of injury or death; a caution, a risk of damage to
-equipment, data, or systems. Where both apply, use a warning.
-
-Order a safety instruction in three parts: signal word, command or condition, then consequence of ignoring it. A
-reader who stops after the first line must still have the instruction. Put it before the step it protects.
-
 ## Improve an Existing Set in Place
 
 Restructure a documentation set from the inside, one piece at a time. Pick one document or section and place it
@@ -426,36 +413,11 @@ When reviewing a high-stakes document, or delegating any review or readability p
 
 The document is complete when it is reader-ready and every remaining evidence gap is visible in the delivery.
 
-## Review Report
-
-A review judges the document against the checks in "Review and Finish" and changes nothing. Report:
-
-1. **Verdict**: `Ready`, `Ready after changes`, or `Not ready`, then one sentence saying whether the intended
-   reader can understand or act on the document on the first pass. Any open Must fix finding rules out `Ready`;
-   use `Not ready` when the document needs another type, another reader, or a restructure.
-2. **Scope**: the document and its revision, the reader and outcome judged against, the governing sources
-   checked, and how: reading, running its commands, or a reader test.
-3. **Findings**, most consequential first and structural before prose within a tier, each tagged `F1`, `F2`, and
-   so on. Give each its tier, the passage, what is wrong and what it costs the reader, the evidence, and the fix
-   as a concrete change.
-   - **Must fix**: a reader who follows the document fails, is misled, or comes to harm. Examples are a wrong
-     command or claim, a step hidden in a note, a missing or late warning, caveat, or prerequisite, and a failure
-     the reader will meet with no recovery.
-   - **Should fix**: the reader succeeds only with effort. Examples are a leaked type, an unexplained term, a
-     heading that predicts nothing, noise, a sentence that breaks `writing-for-humans`' rules, and an accessibility gap.
-   - **Consider**: an optional improvement. Report at most five, and say how many you left out.
-4. **Unverified**: each claim you could not check against its governing source, with the check that would settle
-   it.
-5. **Next checks**: the commands or reader tests still to run, and the reviews to run next.
-6. **What holds**, only when something specific should survive a rewrite: at most two sentences, with its
-   location.
-
-A clean document gets the verdict, the scope, and the next checks.
-
 ## Response Modes
 
 - **Draft:** produce the document in its selected type.
-- **Review:** report as "Review Report" describes, before suggesting edits.
+- **Review:** before reporting, read [references/review-report.md](references/review-report.md), and report before
+  suggesting edits.
 - **Condense:** remove noise and misplaced content, judging each passage by what it gives the reader rather
   than by its section's label. Keep reader-critical context, decisions, prerequisites, examples, caveats, and
   recovery.

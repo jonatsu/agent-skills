@@ -1,6 +1,7 @@
 # Procedures
 
-Read this before writing or reviewing a how-to guide, a runbook, or any procedure a reader runs. `SKILL.md` holds
+Read this before writing or reviewing a how-to guide, a runbook, any procedure a reader runs, or any document
+with a note, warning, or caution. `SKILL.md` holds
 the rules every how-to guide shares: one task per guide, prerequisites and recovery beside the step they affect,
 and commands the reader can copy as written.
 
@@ -45,3 +46,17 @@ Run each command, or its `--help` and a dry run where running it would change a 
 from top to bottom as its reader, with only what the guide and its prerequisites give you.
 
 When a reader asks something the documents cannot answer, fix the documents in the same answer.
+
+## Notes and Safety Instructions
+
+A reader who misreads either one acts wrongly or gets hurt.
+
+A note carries information only. An instruction, requirement, limit, tolerance, or step result belongs in the
+step it governs. Verify by deleting every note: a reader must still complete the procedure correctly. Anything
+that fails that test becomes a step.
+
+Match the signal word to the risk. A warning signals a risk of injury or death; a caution, a risk of damage to
+equipment, data, or systems. Where both apply, use a warning.
+
+Order a safety instruction in three parts: signal word, command or condition, then consequence of ignoring it. A
+reader who stops after the first line must still have the instruction. Put it before the step it protects.
