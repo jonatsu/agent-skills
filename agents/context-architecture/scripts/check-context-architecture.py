@@ -408,13 +408,27 @@ def _linked_target_rows(lines: list[str], start: int, target_index: int) -> int:
     return linked
 
 
+def _document_naming_rows(lines: list[str], start: int) -> int:
+    """Count rows with a cell that links a document or names one in backticks, until the table ends."""
+    naming = 0
+    for line in lines[start:]:
+        stripped = line.strip()
+        if not stripped.startswith("|"):
+            break
+        if MD_LINK.search(stripped) or MD_BACKTICK.search(stripped):
+            naming += 1
+    return naming
+
+
 def check_routing_table_headers(document_text: str, relative: str) -> list[Finding]:
     """Report likely routing tables that only one recognized header reaches.
 
     A table routes only when both headers are recognized, so either one alone is
     a near miss worth reporting at its own line rather than as unreachable
     children elsewhere. The two directions need different evidence. A trigger
-    header is distinctive enough to convict on its own. A target header is not:
+    header convicts once one row names a document, by link or in backticks:
+    `Symptom` also heads troubleshooting tables that point at no document and
+    route nothing. A target header needs more:
     `File` heads many tables that route nothing, so the missing-trigger case is
     reported only when the target cells actually carry document links, which is
     what makes a reader treat the table as a route.
@@ -439,6 +453,8 @@ def check_routing_table_headers(document_text: str, relative: str) -> list[Findi
             -1,
         )
         if trigger is not None and target_index < 0:
+            if not _document_naming_rows(lines, index + 2):
+                continue
             findings.append(
                 Finding(
                     relative,

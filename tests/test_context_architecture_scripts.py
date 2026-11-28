@@ -381,6 +381,40 @@ class CheckContextArchitectureTests(unittest.TestCase):
         )
         self.assertIn("docs/child.md: unreachable", result.stdout)
 
+    def test_troubleshooting_table_naming_no_document_is_not_a_route(self) -> None:
+        _write(
+            self.root,
+            "AGENTS.md",
+            "# Root\n\n"
+            "| Symptom | Cause | Fix |\n"
+            "| --- | --- | --- |\n"
+            "| The service fails to start | A stale lock file | Remove `/run/app.lock` |\n",
+        )
+
+        result = _run(self.root)
+
+        self.assertNotIn("routing table has trigger column", result.stdout)
+
+    def test_trigger_table_linking_documents_without_target_header_reports_the_header(self) -> None:
+        _write(
+            self.root,
+            "AGENTS.md",
+            "# Root\n\n"
+            "| Symptom | Doc |\n"
+            "| --- | --- |\n"
+            "| The build reports stale output | [Stale output](docs/stale.md) |\n",
+        )
+        _write(self.root, "docs/stale.md", "# Stale output\n")
+
+        result = _run(self.root)
+
+        self.assertEqual(result.returncode, EXIT_FINDINGS, result.stdout)
+        self.assertIn(
+            "AGENTS.md: line 3: routing table has trigger column 'Symptom' "
+            "but no recognized target column ('File' or 'Read')",
+            result.stdout,
+        )
+
     def test_reference_links_route_in_tables_lists_and_standalone_inclusions(self) -> None:
         routes = (
             "| Read when | Read |\n| --- | --- |\n| Updating child | [Child][route] |",
