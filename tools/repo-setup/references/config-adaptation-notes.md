@@ -49,7 +49,9 @@ adapt it when an established repository already carries deliberate conventions.
   file.
 - Prove any check-only hook with both controls before trusting it. One file that must fail, one that must pass,
   and then the whole tree. A pattern that never matches and a pattern that matches everything are
-  indistinguishable from a working one on a tree that happens to be clean.
+  indistinguishable from a working one on a tree that happens to be clean. Each control must fail for the reason
+  under test, so read its output, not only its exit code: a hook that errors out, such as a scanner that skips the
+  path it was given, fails the must-fail case for the wrong reason.
 - Give wrapping to one tool. The shipped profile uses mdformat `wrap = "keep"`. Markdownlint supplies the numeric
   ceiling, 120 for prose and headings, and EditorConfig deliberately leaves Markdown line length unset. Adopting the
   profile in a repository with long prose lines reports every one of them at once. Rewrap them with the `markdown-tools`
