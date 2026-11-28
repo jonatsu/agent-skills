@@ -97,8 +97,8 @@ weight to the decision's blast radius. Nothing was copied.
 
 The skill supplied the `authority map` and `reader-ready` leading words and checkable completion criteria. It
 also supplied a `locator` leading word, which the current skill no longer uses. It formerly supplied the
-single-owner pointer from this skill to `writing-for-humans`; the current skill carries its own prose rules and
-its own pointer. Nothing was copied.
+single-owner pointer from this skill to `writing-for-humans`; the current skill declares `writing-for-humans` as a required
+dependency instead. Nothing was copied.
 
 ### Eren Suner: "Agent Skill for Documentation"
 
@@ -150,7 +150,8 @@ Safety Instructions" in three rules. A note carries information only. A warning 
 risk of damage. A safety instruction puts the signal word before the command.
 
 It also informed the procedural and descriptive sentence classes with their limits, the condition before its
-command, and the six-sentence paragraph. The skill does not implement the standard, and no rule text or
+command, and the six-sentence paragraph, which the skill carried until it left the sentence rules to
+`writing-for-humans`. The skill does not implement the standard, and no rule text or
 dictionary entry was copied.
 
 ### ISO: ISO 24495-1:2023, Plain language, Part 1: Governing principles and guidelines
@@ -160,10 +161,10 @@ dictionary entry was copied.
 - License: `LicenseRef-Proprietary`
 - Version: first edition, 2023-06
 
-ISO holds the copyright, and the standard is not free to redistribute. The skill restates its definition of
-plain language, which the International Plain Language Federation also publishes, and builds on its four
-principles. Its guideline names shaped the rules on reading context, predictive headings, separate
-supplementary material, and evaluation with readers. No other text was copied.
+ISO holds the copyright, and the standard is not free to redistribute. The skill restated its definition of plain
+language, which the International Plain Language Federation also publishes, until it left the sentences to
+`writing-for-humans`, and it builds on the standard's four principles. Its guideline names shaped the rules on reading
+context, predictive headings, separate supplementary material, and evaluation with readers. No other text was copied.
 
 ### Thomas M. Schindler: "The Making of the International Standard for Writing in Plain Language ISO 24495-1"
 

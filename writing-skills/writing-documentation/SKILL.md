@@ -2,24 +2,22 @@
 name: writing-documentation
 description: "Design, draft, review, or restructure documentation so its reader understands or acts on the first pass. Use for tutorials, how-to guides, references, explanations, and sorting content by Diátaxis type; specs, PRDs, SRSs, and design documents alongside the skill owning their content; decision records, ADRs, release notes, runbooks, onboarding, and matching a docs set's house style. Not for READMEs, quickstarts, docs landing pages, or files such as CONTRIBUTING or CHANGELOG (repo-landing-docs), or sentence-level editing (writing-for-humans)."
 license: MIT
+compatibility: Requires the writing-for-humans skill, which owns the sentences of every document this skill shapes.
 metadata:
   author: Joonas Onatsu
 ---
 
 # Writing Documentation
 
-This skill owns the document. It decides the document's reader, type, and content. It also decides where each concept is
-explained, which sources govern its claims, how a reader reaches it, and how its sentences read. `repo-landing-docs`
-owns a project's front door and its other landing documents. A document is done when its intended reader understands the
+This skill owns the document: its reader, type, and content, where each concept is explained, which sources govern its
+claims, and how a reader reaches it. `writing-for-humans` owns the sentences and paragraphs. Load it before drafting or
+reviewing prose, and finish with its reader-ready pass as well as this skill's review. `repo-landing-docs` owns a
+project's front door and its other landing documents. A document is done when its intended reader understands the
 subject or completes the task on the first pass.
 
-Plain language, as ISO 24495-1:2023 defines it, is wording, structure, and design so clear that the intended
-readers can easily find what they need. They can also understand what they find and use that information. The
-standard groups its guidelines under four principles: relevant, findable, understandable, and usable. This skill
-applies all four to a document. It applies relevance in choosing the reader and content, findability in
-structure and headings, understandability in prose rules, and usability in review and reader testing.
-`writing-for-humans` owns the sentences. Load it before drafting prose, and finish with its reader-ready pass as
-well as this skill's review.
+Of ISO 24495-1:2023's four plain-language principles, this skill applies three to the document: relevance in choosing
+the reader and content, findability in structure and headings, and usability in review and reader testing.
+`writing-for-humans` applies the fourth, understandability.
 
 The guidance is general. Where it names commands or interfaces, apply the rule to whatever the document's
 subject actually is.
@@ -122,11 +120,9 @@ intended behavior and acceptance; `technical-design` owns how a system realizes 
 document must contain. This skill still governs how it reads. Every rule here applies to it in full:
 
 - the authority map;
-- one term per concept;
 - concepts explained where first relied on;
-- every sentence carrying information;
-- the understandable prose rules; and
-- the reader-ready pass.
+- document-level noise cut; and
+- `writing-for-humans`' sentence rules and reader-ready pass.
 
 `technical-design` sets the bar a design document must meet before its handoff.
 
@@ -159,16 +155,15 @@ settles it, use `context-architecture`'s default layout. It puts a how-to guide 
 reference or explanation of current behavior in `docs/reference/`, and a decision record in `docs/decisions/`.
 That skill's "Where a New Document Goes" section places every other type.
 
-Repository requirements outrank the profile. The profile outranks this skill's defaults for whatever it covers
-with evidence, because consistency across a set serves the reader more than one improved page.
+Repository requirements outrank the profile. The profile outranks this skill's defaults for whatever it covers with
+evidence, because consistency across a set serves the reader more than one improved page. A house style governs
+structure, register, and terminology; it never relaxes `writing-for-humans`' sentence rules.
 
 ## Cut Document-Level Noise
 
-**Noise** is a statement that gives the reader nothing new or useful where they meet it. Judge it in context: a
-true sentence is noise when the text before it already carries it. Apply the deletion test: remove the
-sentence, and if the reader loses nothing they need there, it was noise. A complex subject makes noise
-costlier, because each unneeded sentence makes the what, why, and how harder to follow. At the document level,
-noise is content that another section, another document, or the document's type already covers. Cut:
+Noise, as `writing-for-humans` defines it, gives the reader nothing new or useful where they meet it. At the document
+level, it is content that another section, another document, or the document's type already covers, and a complex
+subject makes it costlier. Cut:
 
 - an announcement of what follows; state it instead.
 - a narrated cross-reference ("as the overview describes"); the link alone does that job.
@@ -205,9 +200,7 @@ In a reference, say what a setting or feature is for before how it works. Give e
 name its own heading.
 
 When one word carries two concepts, give each its own durable name and glossary entry. A word such as
-"manifest" that means three different files in one project misleads every reader who meets it. When the domain
-itself overloads a word, such as slot, key, image, or partition, name the meaning on first use. For example, write
-"the SoC's one-time-programmable key slot", not "the slot".
+"manifest" that means three different files in one project misleads every reader who meets it.
 
 Add a diagram beside the text it explains when a design or plan covers:
 
@@ -219,46 +212,15 @@ a lifecycle. In Markdown, use Mermaid unless the set follows another convention.
 screenshot the reader must act on, and never rely on color alone. Give every image and diagram a text alternative
 that states what the reader should take from it.
 
-## Write Understandable Prose
-
-Apply these rules to every sentence and paragraph of the document, including one that joins a house style.
-
-Choose the word the intended reader already knows. Keep a technical term the reader's field uses, and explain it
-where first used, as the previous section describes. Give each concept one term throughout.
-
-Lead each sentence with its claim, action, or result, and put new or important information at its end. Use the
-verb that carries the meaning: "analyze the log", not "perform an analysis of the log". Prefer active voice when
-the actor is known and relevant. Keep every article, "that", subject, and verb the grammar needs.
-
-Classify each passage as procedural, telling the reader what to do, or descriptive, explaining what something is
-or does. Give a procedural sentence one imperative instruction within 20 words, with any condition before its
-command. For example: "If the build fails, read the log." Keep a descriptive sentence within 25 words. Split a
-longer sentence unless splitting makes it less clear, and never merge sentences to save words.
-
-Count a code span, identifier, or quotation as one word. These limits are this skill's proxies, adapted from
-ASD-STE100. ISO 24495-1 judges a document by how well its readers use it, not by readability formulas.
-
-Give each paragraph one topic, opened by the sentence that states it, and at most six sentences. State how
-sentences relate, such as cause, condition, or contrast, in words the reader does not have to reconstruct. Join
-two clauses with a semicolon only where the second turns on the first, and never chain two semicolons.
-
-Use prose for connected ideas and a list for discrete items in parallel grammar. Bold only the shortest span
-that carries a decision or warning, never as a lead-in or decoration. Back any meaning carried by bold, color, or
-position with words. In formal English documents, write full forms such as "it is" and "does not".
-
 ## Identifiers and Links
 
-Write the document so its meaning survives when an identifier changes or disappears. Lead with the behavior,
-decision, or consequence and append the key only for traceability: "Keep cached values for five minutes
-(decision A-003)", not "A-003 is confirmed". A table or status list may keep identifiers for lookup, provided
+Write the document so its meaning survives when an identifier changes or disappears, as `writing-for-humans` describes
+for each sentence. A table or status list may keep identifiers for lookup, provided
 every row also states its meaning in plain language.
 
 Keep identifiers the reader uses directly: API fields, configuration keys, error codes, and formal traceability
 keys. Introduce each with its meaning. A numbered series may keep its key in a title that also states the
 subject, as in `ADR-0014: Store rendered reports in object storage`.
-
-In evidence or a list of findings, cite only the identifiers whose presence changes the conclusion. Summarize
-the rest in one clause, such as "the other names agree", instead of listing them.
 
 Link every source the document names. A reader must reach every document they need by following links; one who
 needs a text search to find it has hit a defect. Give every reference-link definition a use, and every label
@@ -291,6 +253,7 @@ published document.
 - For a failure, state the failed condition, its known cause, and the next action. Name the invalid value,
   required form, limit, or conflicting state when known.
 - Use link text that names its target.
+- Back any meaning carried by bold, color, or position with words.
 - Group content by what it is, never by when or why it was gathered. Give each section a question its reader
   has.
 - Summarize to the points the reader needs rather than listing every item. Name the kind of a change in a clause
@@ -335,7 +298,7 @@ this.
 
 1. Settle the document's claims, type, examples, and organization.
 2. Check it against the list below, and report structural defects before any prose edit.
-3. Run the reader-ready pass over the complete draft and resolve every defect it finds.
+3. Run `writing-for-humans`' reader-ready pass over the complete draft and resolve every defect it finds.
 4. Repeat that pass after each material revision, because a revision can introduce a defect.
 
 Check that:
@@ -353,19 +316,6 @@ Check that:
 - every pin is one the evidence recorded, and every cited source is one the reader can open;
 - the procedure still works with every note deleted, and each warning or caution matches its risk; and
 - accessibility information and recovery guidance cover what the reader needs.
-
-A document is **reader-ready** when one complete reading pass, as its intended reader, confirms that:
-
-- the intended reader can say, after one reading, what the document wants them to know or do;
-- each section and paragraph leads with the point the reader needs;
-- explanations precede the terms, conclusions, and instructions that depend on them;
-- relationships between claims are stated rather than left for the reader to rebuild;
-- every sentence is within its limit, and none fails the deletion test;
-- every unfamiliar term or identifier has its meaning at first use; and
-- every supported claim, number, condition, qualification, and normative requirement survived.
-
-Check each replacement as well as the defect it removed. A rewrite can arrive in the passive or drop a number.
-Run `writing-for-humans`' reader-ready pass on the same draft; it carries the AI-writing diagnostics.
 
 The reader-ready pass shows that the document should work, not that its readers can use it. ISO 24495-1
 completes the usable principle by evaluating a document with its readers and in use. When a document guides
@@ -396,7 +346,7 @@ A review judges the document against the checks in "Review and Finish" and chang
      command or claim, a step hidden in a note, a missing or late warning, caveat, or prerequisite, and a failure
      the reader will meet with no recovery.
    - **Should fix**: the reader succeeds only with effort. Examples are a leaked type, an unexplained term, a
-     heading that predicts nothing, noise, a sentence that breaks the prose rules, and an accessibility gap.
+     heading that predicts nothing, noise, a sentence that breaks `writing-for-humans`' rules, and an accessibility gap.
    - **Consider**: an optional improvement. Report at most five, and say how many you left out.
 4. **Unverified**: each claim you could not check against its governing source, with the check that would settle
    it.
