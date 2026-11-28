@@ -11,7 +11,7 @@
       },
       {
         "id": "archived-idea-forge",
-        "source": "https://github.com/jonatsu/agent-skills",
+        "source": "this repository, archived branch",
         "revision": "5c1be2630498ba101332173beb0477d90edeaccc",
         "skill_path": "archived/idea-forge"
       },
