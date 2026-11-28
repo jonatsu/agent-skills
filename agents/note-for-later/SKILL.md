@@ -73,6 +73,7 @@ Write for a reader who was not in this session. The entry holds:
 - what the work is, in one clear lead sentence;
 - why it matters, or what goes wrong without it;
 - what is already known: findings, decisions made, paths ruled out;
+- what closes it: the result that marks the work done;
 - every link, path, URL, command, and error text the user gave or the session established, verbatim; and
 - the date, from a time source rather than memory, and the condition for picking it up again when one exists.
 

@@ -43,7 +43,7 @@ they are named here rather than left to improvisation. A ledger under a differen
 
 ## The Good-Enough Starting Point
 
-For a repository with nothing, three genres beat nine. Everything else arrives through the growth order below.
+For a repository with nothing, a few genres beat many. Everything else arrives through the growth order below.
 
 ```text
 AGENTS.md              # floor: identity, never-miss rules, one routing index, commands
@@ -56,7 +56,6 @@ docs/
   plans/
     README.md          # lifecycle: where an active plan lives, the archive trigger, what must not be archived
     archive/
-  decisions/           # dated, frozen
 ```
 
 Two rules keep it working, and both are cheap now and expensive later:
@@ -126,9 +125,11 @@ to write it there; the directory's own `README.md` indexes what it holds.
   procedure only its writer will repeat belongs in the working notes of the work that ran it.
 - **`specs/`: what must the system do?** Accepted intended behavior. Use `<name>.md`, or `<name>/index.md`
   with children for a large specification, and state its status (proposed or accepted) at the top.
-- **`decisions/`: what did we choose, and why?** A settled choice that is expensive to reverse or likely to
-  be re-proposed. Use zero-padded sequential files such as `0007-store-reports-in-object-storage.md`. Freeze
-  the body once written; a later change adds a dated `## Amendments` entry or a new record that supersedes it.
+- **`decisions/`: what did we choose, and why?** By default a decision lives in the document it shapes, with its
+  rejected alternatives. A separate record goes here only when the repository already keeps a series, the user asks for
+  one, or no single document owns the decision. Use zero-padded sequential files such as
+  `0007-store-reports-in-object-storage.md`. Freeze the body once written; a later change adds a dated `## Amendments`
+  entry or a new record that supersedes it.
 - **`plans/`: how will we build this?** A design or implementation plan for work not yet fully built, named
   `<name>-design.md` or `<name>-implementation-plan.md`, with its status at the top. Moving it to
   `plans/archive/` is the last step of finishing or abandoning the work. The archive keeps its rejected
@@ -146,9 +147,10 @@ to write it there; the directory's own `README.md` indexes what it holds.
   `README.md` stating the question, its status, and an index of dated files. Hold our summaries and short quoted
   excerpts with citations, never vendored copies of third-party sources. The decision or plan that the research
   informs links back to it.
-- **`evaluations/`: what did an assessment show, on one day?** A dated record of a review, trial, test run,
-  or measurement, named `YYYY-MM-DD-<subject>.md`. Never rewrite one to match a newer observation; write a new
-  record instead. Research asks a question before a choice; an evaluation judges something that exists.
+- **`evaluations/`: what did an assessment show, on one day?** A dated record of a review, trial, test run, or
+  measurement, named `YYYY-MM-DD-<subject>.md`, written only where the repository keeps them, the user asks for one, or
+  a later decision will cite evidence that costs real work to reproduce. Never rewrite one to match a newer observation;
+  write a new record instead. Research asks a question before a choice; an evaluation judges something that exists.
 - **`findings/`: what goes wrong, and how is it recovered?** One non-obvious failure mode, gotcha, or recovery
   procedure per file, reached from a symptom index. Prune an entry once it is fixed upstream or disproven.
 - **`archive/`: what did we retire?** A document of any genre except plans that has left live use. Keep its
@@ -209,11 +211,13 @@ A small repository is complete with the floor alone. Add, in each case on first 
 04. `docs/findings/`: on the first non-obvious gotcha worth keeping; add a symptom → file index (in the floor
     or a dedicated index file) at the same time, because an unindexed finding is unreachable at need. This is
     the specific case of the general rule: **every directory added here gets its index in the same change.**
-05. `docs/decisions/` and `docs/plans/`: on the first design question that gets settled or scoped.
+05. `docs/plans/`: on the first design question that gets scoped. `docs/decisions/`: on the first record the
+    `decisions/` entry above allows.
 06. `docs/working-notes/`: when multi-session or multi-lane work needs durable state; add the floor rule
     from the floor contract in the same change.
 07. `docs/research/<subject>/`: when evidence gathered toward a question is worth keeping past the session.
-08. `docs/evaluations/`: on the first recorded assessment (the first walk test creates it).
+08. `docs/evaluations/`: on the first record the `evaluations/` entry above allows, such as a walk test kept
+    for later comparison.
 09. An architecture map: only when "how does this fit together" questions outgrow the floor's identity
     paragraph. Give it a section index that links each section by its heading, so a citation names the section
     rather than a number.
