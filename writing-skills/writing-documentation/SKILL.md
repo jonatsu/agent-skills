@@ -357,9 +357,11 @@ not, with why. Where the set already tests its examples, such as with doctest, a
 
 By default, a decision lives in the document it shapes, such as its design, with each rejected alternative and
 the reason it lost. Write a separate decision record only when the set already keeps a series of them, the user
-asks for one, or no single document owns the decision. The same holds for an evaluation record, a dated record
-of a review, trial, or measurement. Write one only where the set keeps them, the user asks for one, or a later
-decision will cite evidence that costs real work to reproduce.
+asks for one, or the decision spans several documents and none of them owns it. In a repository with no design
+document, the README or the document closest to the decision holds it. The same holds for an evaluation record, a
+dated record of a review, trial, or measurement. Write one only where the set keeps them, the user asks for one,
+or a later decision will cite evidence that costs real work to reproduce. Evidence that is cheap to rerun goes in
+the document that uses it, with the command that reproduces it.
 
 Before writing a decision record, read [references/decision-record.md](references/decision-record.md). It covers the
 light and full forms, freezing and supersession, numbering and file conventions, and a worked example.

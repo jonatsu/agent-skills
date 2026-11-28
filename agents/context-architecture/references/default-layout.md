@@ -126,7 +126,8 @@ to write it there; the directory's own `README.md` indexes what it holds.
   with children for a large specification, and state its status (proposed or accepted) at the top.
 - **`decisions/`: what did we choose, and why?** By default a decision lives in the document it shapes, with its
   rejected alternatives. A separate record goes here only when the repository already keeps a series, the user asks for
-  one, or no single document owns the decision. Use zero-padded sequential files such as
+  one, or the decision spans several documents and none of them owns it. In a repository with no design document,
+  the README or the document closest to the decision holds it. Use zero-padded sequential files such as
   `0007-store-reports-in-object-storage.md`. Freeze the body once written; a later change adds a dated `## Amendments`
   entry or a new record that supersedes it.
 - **`plans/`: how will we build this?** A design or implementation plan for work not yet fully built, named
@@ -148,7 +149,8 @@ to write it there; the directory's own `README.md` indexes what it holds.
   informs links back to it.
 - **`evaluations/`: what did an assessment show, on one day?** A dated record of a review, trial, test run, or
   measurement, named `YYYY-MM-DD-<subject>.md`, written only where the repository keeps them, the user asks for one, or
-  a later decision will cite evidence that costs real work to reproduce. Never rewrite one to match a newer observation;
+  a later decision will cite evidence that costs real work to reproduce. Evidence that is cheap to rerun goes in the
+  document that uses it, with the command that reproduces it. Never rewrite one to match a newer observation;
   write a new record instead. Research asks a question before a choice; an evaluation judges something that exists.
 - **`findings/`: what goes wrong, and how is it recovered?** One non-obvious failure mode, gotcha, or recovery
   procedure per file, reached from a symptom index. Prune an entry once it is fixed upstream or disproven.

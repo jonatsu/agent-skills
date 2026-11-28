@@ -11,7 +11,8 @@ instead of saying what it says is not enough, and a restated status line is too 
 about 40 to 70 words. State what closes it.
 
 Give an outside source its origin and URL. Name the project's own documents in plain words, because their paths
-move. Name commands and variables only where the issue is about that interface.
+move. Name commands and variables only where the issue is about that interface. Leave out internal keys, such as
+a ledger item's ID or a section number, and say what the item or section says instead.
 
 Use the tracker's labels where the project has them, such as a kind and an area. A commit that finishes the work
 closes the issue. Close an item rather than park it, because a parked item loses its context.
