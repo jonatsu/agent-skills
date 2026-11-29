@@ -21,7 +21,8 @@ entries, and closes and prunes them.
 
 Keep the fewest ledgers the work needs, each in a durable, shared place, never in scratch space. In a repository
 that place is a tracked file at the root, and elsewhere, such as in a wiki or a shared drive, it is a page beside
-the work it tracks, with the same jobs and exits.
+the work it tracks, with the same jobs and exits. The homes in the table are defaults: where a project keeps none of
+these ledgers yet, propose the place and agree it with the user before creating the first one.
 
 | Ledger | Holds | Lives | An entry leaves when |
 | -- | -- | -- | -- |
@@ -81,10 +82,10 @@ belongs in it, and that rule outranks the type list above.
 Choose the most specific ledger in scope: a subtree's own `TODO.md` or roadmap beats the root one for work inside
 that subtree. An idea to evaluate goes to a ledger's candidate list when one exists, and otherwise to the backlog.
 
-When the project has no ledger for the type, create the TODO or backlog as "The Ledgers" says, with a short header
-stating what belongs there and that an entry leaves once it is done, handled elsewhere, or stale. Those two are
-the only ledgers to create unasked: a roadmap item in a project without a roadmap goes to the backlog, and the
-confirmation says so.
+When the project has no ledger for the type, propose the TODO or backlog as "The Ledgers" says. Show the entry and
+the file's short header, which states what belongs there and that an entry leaves once it is done, handled
+elsewhere, or stale. Create the file once the user agrees. A roadmap item in a project without a roadmap goes to the
+backlog, and the confirmation says so.
 
 ### 4. Check for a Duplicate
 
