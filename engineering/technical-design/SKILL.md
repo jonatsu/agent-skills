@@ -233,6 +233,11 @@ Resolve the artifact path in this order:
 Use two or three descriptive kebab-case words for the fallback name. Competing conventions, a new
 directory, or an unrelated collision require user direction. Saving a design does not authorize implementation.
 
+When the design grows from a saved draft that no other document still needs, move the draft to the resolved path, with
+`git mv` in a Git repository, and rewrite it there as the design, so its history follows it. Update every link to the
+old path. A draft that also feeds other documents stays where it is until the last of them is written, and that one
+moves it.
+
 ## Confirm the Handoff
 
 Before handing the design to implementation planning, check that:

@@ -87,7 +87,9 @@ missing, and stops proposing once the user declines.
 
 **Idea draft.** `idea-brainstorming` widens the possibilities, then narrows to a direction, and saves it as a
 draft marked incomplete. It hands to `writing-specs` when user-visible behavior or acceptance needs a durable
-contract, and straight to `technical-design` when the direction is small and its behavior already clear.
+contract, and straight to `technical-design` when the direction is small and its behavior already clear. The stage
+that takes it over moves the draft into its own home and rewrites it there, so the draft's history follows the document
+it became.
 
 **Spec.** `writing-specs` turns an accepted direction into the spec described above. It is ready when a designer
 can realize it without inventing product policy.
