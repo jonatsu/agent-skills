@@ -122,6 +122,11 @@ Use `mkOutOfStoreSymlink` for hand-written config that Nix does not generate. Fo
 (`programs.*` output, templated config) the store copy is the source of truth, and a symlink breaks
 regeneration. The linked file is no longer reproducible: a deliberate trade for iteration speed.
 
+`home.preferXdgDirectories = true` moves every module that honours it to XDG paths. Before setting it, list those
+modules with `grep -rn preferXdgDirectories modules/` in the home-manager source. `programs.readline`, for example,
+then writes `$XDG_CONFIG_HOME/inputrc` and sets `INPUTRC` to it instead of writing `~/.inputrc`, so leave `INPUTRC` to
+the module.
+
 ## stateVersion and Build
 
 ```nix
@@ -170,3 +175,21 @@ resolved `homeConfigurations.<name>.config` is the fallback.
 MCP and API indexes for home-manager options are often empty or stale; an empty lookup does NOT mean the
 option is absent. Fall back to an options index site (e.g. searchix.ovh), and cross-check the hit against the
 home-manager source at the revision the user's flake pins; options move between releases.
+
+`lib.mkIf` cannot guard an option that no loaded module declares: the definition still names the path, so even
+`mkIf false` fails with `` The option `…stylix' does not exist ``. Leave the definition out unless the option is
+declared:
+
+```nix
+{ lib, options, ... }:
+lib.optionalAttrs (options ? stylix) { stylix.targets.mangohud.enable = false; }
+```
+
+`options ? stylix` is true when a loaded module declares options under `stylix`. Test `options`, never `config`: a
+module whose shape depends on `config` makes evaluation recurse infinitely.
+
+A removed option throws when read, not only when set:
+`` The option `X' can no longer be used since it's been removed ``. Code that walks
+`builtins.attrNames config.programs` and reads each `.enable` breaks on an upstream removal. Wrap each read in
+`builtins.tryEval`, and force an attrset value with `builtins.deepSeq` inside it, because `tryEval` catches only what
+evaluating the top of the value throws. A renamed option still returns its value, with a trace.
