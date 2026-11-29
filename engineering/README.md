@@ -66,7 +66,7 @@ check has only the design and plan to go on.
 Whether to write one is the user's decision. A small change whose behavior is already clear goes straight to
 design. When a design grows large, the agent proposes writing a spec first and the user decides; "large" means
 the design is fixing user-visible behavior, journeys, or acceptance that nobody has written down. The spec lives
-at `docs/specs/<name>.md` unless the repository has its own convention.
+where the repository's convention puts it; without one, the agent proposes `docs/<name>-spec.md` and asks.
 
 ## Each stage
 

@@ -134,7 +134,7 @@ Resolve a saved draft's path in this order:
 3. A governing overview's companion-document map.
 4. A documented repository convention.
 5. One clear convention established by existing plan or design documents.
-6. Otherwise, propose `docs/plans/<name>-draft.md`, its place in `context-architecture`'s default layout, and ask
+6. Otherwise, propose `docs/drafts/<name>-draft.md`, its place in `context-architecture`'s default layout, and ask
    once.
 7. Outside a repository, ask for a destination.
 
