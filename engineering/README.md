@@ -70,11 +70,11 @@ where the repository's convention puts it; without one, the agent proposes `docs
 
 ## Each stage
 
-**Project goals.** `define-goal` states, with the user, what the whole project is for: its purpose, success
-signal, what is in and out of scope, and who decides a change. They sit above the chain rather than in it: every
-later document must stay inside them, and they can be written for a new project or added to an existing one at any
-time without running the stages again. The user chooses where they live, and `AGENTS.md` points to them so every
-session loads them.
+**Project goals.** `define-goal` states, with the user, what the whole project is for: its purpose, success signals,
+what is in and out of scope, the constraints every change must respect, and who decides a change. They sit above the
+chain rather than in it: every later document must stay inside them, and they can be written for a new project or added
+to an existing one at any time without running the stages again. The user chooses where they live, and `AGENTS.md`
+points to them so every session loads them.
 
 **Work goal.** Each piece of work carries its own goals and a success signal, set with the user and sized to the
 work; "target" means the same as goal here, and "success criteria" the same as success signal. A brainstorm heading

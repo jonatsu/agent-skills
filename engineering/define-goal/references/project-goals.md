@@ -1,8 +1,9 @@
 # Project Goals
 
-Project goals say where a whole project is going: why it exists, what success looks like, and what it will and will
-not do. They bind every session's work on scope and purpose, they change only when the owner decides, and they last
-as long as the project. Read this file when a user wants to set up, state, retrofit, or tidy a project's goals.
+Project goals say where a whole project is going: why it exists, what success looks like, what it will and will not do,
+and the constraints every change must respect. They bind every session's work on scope and purpose, they change only
+when the owner decides, and they last as long as the project. Read this file when a user wants to set up, state,
+retrofit, or tidy a project's goals.
 
 Project goals are for something that lasts, such as a repository, a tool, or a component that keeps being developed.
 A task's goal, such as one autopilot run's, is a run goal; see the run-goal sections of `SKILL.md`.
@@ -10,7 +11,8 @@ A task's goal, such as one autopilot run's, is a run goal; see the run-goal sect
 ## Contents
 
 - What the goals always record
-- What they record on request
+- Constraints
+- Check that they fit together
 - Work it out with the user
 - Place the goals
 - Wire them in
@@ -22,7 +24,7 @@ Fill all three slots before anything is written:
 
 1. **Purpose.** What the project is for, in a sentence or two. When it has several goals, record whether they are
    ranked or equal. Ranked goals each get a priority and the rule for a conflict, such as "the primary goal wins".
-   Equal goals must all hold at once, so check them against each other and ask the user about any pair that conflicts.
+   Equal goals must all hold at once.
 2. **Success signal.** At least one observation that shows the project is working. Use a binary check or a named
    person's judgment when no honest metric exists. Rewrite an activity, such as "improve the tooling", as the
    outcome it serves. With several goals, give each its own signal, so a session can tell which goal a change puts at
@@ -30,12 +32,25 @@ Fill all three slots before anything is written:
 3. **Scope and authority.** What is in, what is explicitly out, and who decides a change to these goals, named as
    the user names them, such as "the user" or a maintainer's role.
 
-## What They Record on Request
+## Constraints
+
+A constraint is a limit every change must respect: a platform, a resource ceiling, a licence rule, compatibility with
+a repository the project depends on, or the tools, languages, quality bar, and ways of working the user wants fixed. A
+requirement can be a goal in one place and a constraint in another, so record each one once, under its kind, and
+point to it from elsewhere. Give each constraint the check that shows it holds and its source, such as the user, a
+platform, a contract, or another repository, because the source decides who may change it.
 
 Method, standards, and environment belong in the goals only when the user wants them fixed: the tools, languages,
 platforms, quality bar, or ways of working every session must follow. Ask whether the user wants to fix them. When
 the user leaves the approach to the agents, record that as a decision, such as "agents choose the approach and tools
 as long as the goals hold", because an empty section reads as an oversight and invites each session to guess.
+
+## Check That They Fit Together
+
+Before proposing the goals, check the whole set against itself: equal goals that pull apart, a constraint that makes a
+goal unreachable, two constraints that cannot both hold, and a sub-goal that leaves the project goals. Show each
+conflict to the user with the options and your recommendation; only the user resolves it. Run the check again whenever
+an item changes.
 
 ## Work It Out with the User
 
@@ -64,8 +79,8 @@ Goals set while the project was still an idea often need more once its design ma
 goal, or an area's sub-goals. Interview the user when they ask for it, when the goals are ambiguous, or when a design
 brings up a criterion the goals do not cover. Load the `interview-me` skill for the interview when it is available,
 with the goals as its subject; without it, keep asking one question at a time as above. The interview ends when the
-user agrees that the goals are complete and work together: equal goals do not conflict, each goal has its signal, and
-each sub-goal stays inside the project goals.
+user agrees that the set is complete and fits together: the check above finds no open conflict, each goal has its
+signal, each constraint its check, and each sub-goal stays inside the project goals.
 
 Show the proposed goals in the reply and write nothing until the user confirms their content. Then write the
 confirmed wording as it stands; a rule the user did not confirm is a new proposal for the next turn. Goals sit
@@ -102,8 +117,8 @@ Goals that no session loads do not steer the work. Propose these changes with th
 confirms:
 
 - `AGENTS.md`, or the repository's always-loaded instruction file, gets a line that points to the goals, states who
-  decides a change to them, and tells agents to stop and ask before work that would break them, so a later session
-  asks instead of quietly widening the project. Create the file when none exists and the user agrees.
+  decides a change to them, and tells agents to stop and ask before work that would break them or their constraints, so
+  a later session asks instead of quietly widening the project. Create the file when none exists and the user agrees.
 - The README opens with what the project is for, in a sentence or two, and links to the goals when they live
   elsewhere, because a reader who does not find that on the front page moves on.
 
@@ -111,6 +126,6 @@ Report each file you changed.
 
 ## Done
 
-The work is done when every always-recorded slot holds the user's decision. Each on-request item is either recorded
-or left to the agents by the user's choice. The goals live in one place, `AGENTS.md` points to them, the README
-opens with the purpose, and the user has confirmed the result.
+The work is done when every always-recorded slot holds the user's decision. Each constraint has its check and source,
+method is recorded or left to the agents by the user's choice, and no conflict is open. The goals live in one place,
+`AGENTS.md` points to them, the README opens with the purpose, and the user has confirmed the result.

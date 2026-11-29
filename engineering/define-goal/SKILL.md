@@ -1,6 +1,6 @@
 ---
 name: define-goal
-description: Define goals at two scales, a project's lasting goals (purpose, success signal, scope, who decides), set up or retrofitted, wired into README and AGENTS.md; or one run's measurable finish line, armed in the goal loop (/goal, /autopilot, create_goal). Use to set up, state, revisit, or tidy a project's goals or purpose, or to set a goal before autopilot work; not for unformed ideas (idea-brainstorming), acceptance criteria (writing-specs), implementation plans (implementation-planning), or ordinary tasks.
+description: Define goals and the constraints they must respect, at two scales, a project's lasting goals and constraints (purpose, success signals, scope, limits, who decides), set up, retrofitted, or revisited, wired into README and AGENTS.md; or one run's measurable finish line, armed in the goal loop (/goal, /autopilot, create_goal). Use to set up, state, revisit, or tidy a project's goals, constraints, or purpose, to check that they do not conflict, or to set a goal before autopilot work; not for unformed ideas (idea-brainstorming), acceptance criteria (writing-specs), implementation plans (implementation-planning), or ordinary tasks.
 license: Apache-2.0
 metadata:
   author: Joonas Onatsu
@@ -8,14 +8,16 @@ metadata:
 
 # Define Goal
 
-A goal names an outcome and the evidence that proves it. This skill writes goals at two scales, and the request
-decides which:
+A goal names an outcome and the evidence that proves it. A constraint names a limit that must keep holding, the check
+that shows it holds, and where it comes from. One requirement can be either, depending on the work: a latency target
+is the goal of a performance project and a constraint on a feature run in the same repository. This skill writes goals
+and their constraints at two scales, and the request decides which:
 
-- **Project goals** say where a whole project is going: its purpose, success signal, scope, and who decides a
-  change. They last as long as the project and bind every session. Use this mode when the user wants to set up,
-  state, retrofit, revisit, or tidy a project's goals or purpose, whether the project is new or already exists. Read
-  [references/project-goals.md](references/project-goals.md) and follow it; the rest of this file covers run
-  goals only.
+- **Project goals** say where a whole project is going: its purpose, success signals, scope, the constraints every
+  change must respect, and who decides a change. They last as long as the project and bind every session. Use this mode
+  when the user wants to set up, state, retrofit, revisit, or tidy a project's goals or purpose, whether the project is
+  new or already exists. Read [references/project-goals.md](references/project-goals.md) and follow it; the rest of this
+  file covers run goals only.
 - **Run goals** set the finish line for one task or agent run and arm it in the harness's goal loop, so work
   continues until the evidence exists. Use this mode for a goal, objective, or autopilot run, including a one-off
   task that belongs to no project. In the engineering pipeline
@@ -52,7 +54,7 @@ Write the goal in five parts:
 3. **Verification:** the exact commands, checks, or observations that prove each criterion, and what passing
    output looks like.
 4. **Boundaries:** what is in scope, what is out, and constraints that must keep holding, such as files left
-   untouched or checks that stay green.
+   untouched or checks that stay green, each with the check that proves it holds.
 5. **Stop conditions:** when to stop and ask instead of grinding, such as a decision the user owns, a criterion
    proved unreachable, or a boundary that would have to break.
 
@@ -80,6 +82,14 @@ available and ask them to confirm it.
 Strong: "Reduce checkout API p95 latency below 250 ms on the documented slow path with the smallest safe
 server-side change; verify with `npm run test:checkout` passing and the local latency benchmark showing p95
 under 250 ms in 3 consecutive runs." Weak: "Make checkout faster."
+
+## Check That They Fit Together
+
+Before arming, check the goal's criteria and boundaries against each other, and against the project goals and
+constraints: two criteria that cannot both pass, a boundary that rules out the only route to a criterion, or a project
+constraint the objective would break. Ask the user about each conflict, with the options and your recommendation,
+because resolving it is their decision: never drop or loosen an item to make the set fit. The goal is ready to arm
+when no conflict is left open.
 
 ## Carry the Closing Check
 
