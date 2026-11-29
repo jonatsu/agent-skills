@@ -101,8 +101,9 @@ project.
 ### Place the Files
 
 Follow the repository's convention first. Many repositories keep `CHANGELOG.md` and `ROADMAP.md` under `docs/`.
-Without a convention, put each file at the root. The issue templates, the pull request template, and `FUNDING.yml`
-go in `.github/` instead. GitHub reads `README.md` and the community files from `.github/`, the root, or `docs/`, in
+Without a convention, propose the root for each file, or `.github/` for the files below, alongside the draft, and
+create it once the user agrees. The issue templates, the pull request template, and `FUNDING.yml` go in `.github/`
+instead. GitHub reads `README.md` and the community files from `.github/`, the root, or `docs/`, in
 that order. The community files are `CONTRIBUTING.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md`, and `SUPPORT.md`. A
 copy in `.github/` therefore hides one at the root. `FUNDING.yml` works only in `.github/`, and `LICENSE` stays at
 the root by convention.
