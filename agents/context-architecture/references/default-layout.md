@@ -2,7 +2,8 @@
 
 One complete documentation layout, worked through for a repository that wants a full `docs/` tree. Use it when the user
 says to; otherwise propose a layout fitted to the repository, as `SKILL.md`'s Design branch describes. An existing
-repository's conventions always win, and each file or folder is created when its first content exists.
+repository's conventions always win, and each file or folder is created when its first content exists. The always-loaded
+instruction file is the `AGENTS.md` or `CLAUDE.md` an agent loads in every session.
 
 ## Contents
 
@@ -10,17 +11,17 @@ repository's conventions always win, and each file or folder is created when its
 - What a subtree earns, and when
 - Genre table
 - Where a new document goes
-- The floor contract
+- The always-loaded file contract
 - Lazy growth order
 - Lifecycle duties
 
 ```text
-AGENTS.md                  # the floor: always-loaded rules + routing index; CLAUDE.md symlinks to it, or the reverse
+AGENTS.md                  # the always-loaded file: rules + routing index; CLAUDE.md symlinks to it, or the reverse
 README.md                  # humans: purpose first, and the project goals until they outgrow a section
 TODO.md                    # open-work ledger, created once the user agrees; `work-tracking-docs` owns what it holds
 BACKLOG.md                 # wanted work nothing depends on yet, once it outgrows a TODO.md section
 docs/
-  README.md                # the hub, once the floor would route to several documents here
+  README.md                # the hub, once the always-loaded file would route to several documents here
   <subject>.md             # explanation: how it works now
   <interface>-reference.md # reference: lookup material, or generated from its source
   <task>.md                # how-to or runbook, named with a verb: managing secrets, releasing, using a tool
@@ -43,15 +44,15 @@ their names: `explanation/`, `reference/`, `how-to/`, `tutorials/`, `specs/`, `e
 note may add a date, `<work>-YYYY-MM-DD-notes.md`. `findings.md` becomes `findings/` with an index once it passes 2,000
 words. A specification with children takes `specs/<name>/index.md`.
 
-`TODO.md` and `BACKLOG.md` are root ledgers: self-justifying by name and exempt from routing, which is why
-they are named here rather than left to improvisation. A ledger under a different name needs a floor route.
+`TODO.md` and `BACKLOG.md` are root ledgers: self-justifying by name and exempt from routing, which is why they are
+named here rather than left to improvisation. A ledger under a different name needs a route from the always-loaded file.
 
 ## The Good-Enough Starting Point
 
 For a repository with nothing, a few files beat many. Everything else arrives through the growth order below.
 
 ```text
-AGENTS.md              # floor: identity, never-miss rules, routing, commands; CLAUDE.md symlinks to it
+AGENTS.md              # the always-loaded file: identity, never-miss rules, routing, commands; CLAUDE.md symlinks to it
 README.md              # humans
 ```
 
@@ -59,11 +60,11 @@ README.md              # humans
 
 Two rules keep it working, and both are cheap now and expensive later:
 
-- **A folder's index is created in the same change as the folder.** An index retrofitted once the floor
+- **A folder's index is created in the same change as the folder.** An index retrofitted once the always-loaded file
   is already over budget gets written to fit a word count rather than to route.
-- **Until the hub exists, the floor routes to each document under `docs/` directly; once it exists, the floor
+- **Until the hub exists, the always-loaded file routes to each document under `docs/` directly; once it exists, it
   routes to `docs/README.md` and to nothing beneath it**, except symptoms an agent meets while
-  already in trouble and that belong to no subtree. Those keep a direct floor route; see
+  already in trouble and that belong to no subtree. Those keep a direct route from the always-loaded file; see
   `agents-context-docs` for that split.
 
 ## What a Subtree Earns, and When
@@ -75,11 +76,11 @@ answers a different question:
 | -- | -- |
 | `AGENTS.md` | the subtree has a rule an agent can violate *from outside it*: a sudo boundary, a generated tree, a deploy path. Not merely because it is complex |
 | `README.md` | a reader arriving there must choose between its files and the filenames do not settle it, or a tool or component there has its own users: its usage lives beside it |
-| Both | a subsystem with its own gates and its own findings: it indexes its own evidence and stops taxing the floor |
+| Both | a subsystem with its own gates and its own findings: it indexes its own evidence and stops taxing the always-loaded file |
 
-The scoped `AGENTS.md` is the strongest instrument available, because it is a routing root, an evidence index,
-and most clients load it by location. Codex loads it only when the session's working directory lies inside the
-subtree, so keep a floor route to it. A finding owned by a subtree should never reach the root floor at all.
+The scoped `AGENTS.md` is the strongest instrument available, because it is a routing root, an evidence index, and most
+clients load it by location. Codex loads it only when the session's working directory lies inside the subtree, so keep a
+route to it in the always-loaded file. A finding owned by a subtree should never reach the always-loaded file at all.
 
 ## Genre Table
 
@@ -89,7 +90,7 @@ serves a different reader, or changes on its own schedule.
 
 | Genre | Update semantics | Authority | Dies when |
 | -- | -- | -- | -- |
-| Floor (`AGENTS.md`) | Grown from observed failures; accretion-tested | Binding rules + routing only | Never; it shrinks instead |
+| Always-loaded file (`AGENTS.md`) | Grown from observed failures; accretion-tested | Binding rules + routing only | Never; it shrinks instead |
 | Project goals | Changed only by the owner's decision | Binding on purpose and scope for all other genres | Never while the project lives; revised in place |
 | Explanation | Resyncs to code; wrong the moment code moves without it | Describes; live code outranks it | Subject removed → delete; Git keeps it |
 | Reference | Regenerated or resynced with the interface it lists | Describes the contract; the interface's source outranks it | Interface removed → delete |
@@ -116,7 +117,7 @@ default, and how to write it; a folder's own `README.md` indexes what it holds.
 
 - **Project goals: what is this project for, and what will it not do?** Its purpose, success signal, scope, and
   who decides a change, in one owning place: a README section, or a file of its own when the user asks or the goals
-  outgrow a section. The floor points to it and states who decides; the README opens with the purpose.
+  outgrow a section. The always-loaded file points to it and states who decides; the README opens with the purpose.
 - **Explanation, `docs/<subject>.md`: how does this work now?** A description of a component, interface, or data
   model that a reader needs to understand before changing it. One subject per file, named for the subject. Record
   what each non-obvious fact was verified against, and update the file in the same change as the code it describes.
@@ -171,7 +172,7 @@ default, and how to write it; a folder's own `README.md` indexes what it holds.
   files. Where the documents are not under version control, deleting loses them, so archive what a later reader may
   need.
 
-## The Floor Contract
+## The Always-Loaded File Contract
 
 `AGENTS.md` carries, in order: an identity paragraph (what this repository is, three to five lines), the hard
 rules (each traceable to a failure it prevents), the routing index, the commands block, and an update-triggers
@@ -187,42 +188,41 @@ same list paragraph. Routing tables
 remain supported when a compact matrix earns coupled formatting, but their exact headers are a compatibility
 contract rather than the default. [Writing rules](writing-rules.md) defines both forms.
 
-Every living document the system wants found has a structural route from this index. Give a destination a
-direct entry only when the floor reader must choose it there; route a related group through one focused index
+Every living document the system wants found has a structural route from this index. Give a destination a direct entry
+only when the reader of the always-loaded file must choose it there; route a related group through one focused index
 when separate entries would tax unrelated sessions. The trigger is a condition, not a topic.
 
-Once working notes exist, the floor carries them as a hard rule, not only a route: "Keep the state of multi-step
-work in working notes, `docs/<work>-notes.md`, or under `docs/working-notes/` once that folder exists, listed in the
-hub." An agent writes working state
-without first asking where it belongs, so a route it never follows leaves notes scattered where no later
-session, or person, can find them.
+Once working notes exist, the always-loaded file carries them as a hard rule, not only a route: "Keep the state of
+multi-step work in working notes, `docs/<work>-notes.md`, or under `docs/working-notes/` once that folder exists, listed
+in the hub." An agent writes working state without first asking where it belongs, so a route it never follows leaves
+notes scattered where no later session, or person, can find them.
 
 ## Lazy Growth Order
 
-A small repository is complete with the floor alone. Add, in each case on first need:
+A small repository is complete with the always-loaded file alone. Add, in each case on first need:
 
-01. Explanation: when a how-it-works nuance outgrows a floor line.
-02. How-to: when a recurring task's commands outgrow the floor's commands block, or a shipped tool needs usage
-    beyond its `--help`.
+01. Explanation: when a how-it-works nuance outgrows a line in the always-loaded file.
+02. How-to: when a recurring task's commands outgrow the commands block of the always-loaded file, or a shipped tool
+    needs usage beyond its `--help`.
 03. Specification: when accepted intended behavior needs a durable contract across design or implementation work.
 04. Findings: on the first non-obvious gotcha worth keeping, as `findings.md` with its symptom index, routed in the
     same change, because an unindexed finding is unreachable at need. This is the specific case of the general rule:
     **every folder added here gets its index in the same change.**
 05. Design, then implementation plan, then decision record: each on first need, the record only where its entry
     above allows one.
-06. Working notes: when multi-session or multi-lane work needs durable state; add the floor rule from the floor
+06. Working notes: when multi-session or multi-lane work needs durable state; add the rule from the always-loaded file
     contract in the same change.
 07. Evidence: on the first record its entry above allows, such as a walk test kept for later comparison.
 08. Reference: when an interface's lookup material outgrows its `--help` or source comments.
-09. An architecture map: only when "how does this fit together" questions outgrow the floor's identity
-    paragraph. Give it a section index that links each section by its heading, so a citation names the section
+09. An architecture map: only when "how does this fit together" questions outgrow the identity paragraph of the
+    always-loaded file. Give it a section index that links each section by its heading, so a citation names the section
     rather than a number.
 10. Scoped `AGENTS.md` files: only on genuine divergence, never as decoration.
 
-Conditional additions that are never part of the default: a changelog (add when change history stops being
-recoverable from commit messages alone), repository-local skills (route through `skill-forge`; add a floor
-routing entry for each), and generated documents (each needs a named generator, a regenerate command in the
-floor's commands block, and a never-hand-edit marker in its header).
+Conditional additions that are never part of the default: a changelog (add when change history stops being recoverable
+from commit messages alone), repository-local skills (route through `skill-forge`; add a routing entry in the
+always-loaded file for each), and generated documents (each needs a named generator, a regenerate command in the
+commands block of the always-loaded file, and a never-hand-edit marker in its header).
 
 ## Lifecycle Duties
 

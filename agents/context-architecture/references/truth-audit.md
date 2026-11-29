@@ -24,11 +24,11 @@ The audit is read-only. Nothing changes until the user selects items from the me
 
 ## 1. Learn the Repository's Conventions
 
-Read the floor file, the documentation index, and any style or contributing guide first. Learn where each kind
-of knowledge is filed, how documents are named and dated, and how a finished plan or an archived note is
-marked. Every move, archival, or promotion you later propose lands in the home the repository defines, next to
-an existing sibling of the same kind. Where the repository has no convention for a case, say so, and propose
-one consistent with its structure.
+Read the always-loaded instruction file (the `AGENTS.md` or `CLAUDE.md` an agent loads in every session), the
+documentation index, and any style or contributing guide first. Learn where each kind of knowledge is filed, how
+documents are named and dated, and how a finished plan or an archived note is marked. Every move, archival, or promotion
+you later propose lands in the home the repository defines, next to an existing sibling of the same kind. Where the
+repository has no convention for a case, say so, and propose one consistent with its structure.
 
 Decide each document's freshness expectation from its genre before judging it. A dated investigation or a superseded
 decision record is supposed to describe the past; it is stale only when it reads as current guidance.
@@ -104,10 +104,9 @@ Give each finding one tier by what the document does to its reader:
 - **Consider:** an optional tidy-up, such as knowledge to promote or retire, or a generic explanation. Report
   at most five, and say how many you left out.
 
-Within each tier, order findings by impact on the reader, confidence of the evidence, and cost of the fix,
-putting verified, high-impact, cheap fixes first. Weight by how often the text is loaded: a sentence in an always-loaded
-instruction file costs every session, while a page read on demand costs only its readers, so the same cut is
-worth more on the floor.
+Within each tier, order findings by impact on the reader, confidence of the evidence, and cost of the fix, putting
+verified, high-impact, cheap fixes first. Weight by how often the text is loaded: a sentence in the always-loaded file
+costs every session, while a page read on demand costs only its readers, so the same cut is worth more there.
 
 ## 6. Report and Ask
 

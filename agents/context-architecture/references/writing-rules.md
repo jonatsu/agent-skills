@@ -29,12 +29,12 @@ Cut filler, repetition, hedging, and praise for the project or its tools: a docu
 spends the reader's attention proving nothing. Every sentence carries a fact, a constraint, a consequence, or an
 action.
 
-Length is not the target: the cost of being wrong is. These documents are read deliberately, by someone who
-followed a route to get here, so they owe more detail than the floor does: the reader came for exactly what the
-floor could not afford to carry, and arriving at a summary of it is a wasted trip. Write what the reader must
-not get wrong in as much detail as getting it wrong would cost, and leave out what would merely be nice to
-know. Shorten by deleting a passage that changes nobody's decision, never by thinning a qualifier inside one
-that does.
+Length is not the target: the cost of being wrong is. These documents are read deliberately, by someone who followed a
+route to get here, so they owe more detail than the always-loaded instruction file (the `AGENTS.md` or `CLAUDE.md` an
+agent loads in every session) does: the reader came for exactly what that file could not afford to carry, and arriving
+at a summary of it is a wasted trip. Write what the reader must not get wrong in as much detail as getting it wrong
+would cost, and leave out what would merely be nice to know. Shorten by deleting a passage that changes nobody's
+decision, never by thinning a qualifier inside one that does.
 
 ## Read-When Lines Are Trigger Conditions
 
@@ -75,10 +75,10 @@ when the current document should act as a parent index for the target. Put the l
 immediately before that link, so the parent explains why the child belongs in this context. The same child may
 have more than one parent when each route serves a distinct task.
 
-An inline Markdown link cites related material; it does not make that material reachable from the floor.
+An inline Markdown link cites related material; it does not make that material reachable from the always-loaded file.
 Likewise, a backticked `.md` path outside a routing-table target cell is only an identifier. This distinction
 keeps incidental mentions from satisfying the reachability check and lets an index expose focused child
-routes without copying their contents into the floor.
+routes without copying their contents into the always-loaded file.
 
 ## Summary First, Fractally
 
@@ -88,11 +88,11 @@ should leave with a correct, if shallow, model, never a wrong one.
 
 ## Make Every Document Findable by Search
 
-A route is one way in, and search is the other; a document must work through both. In the author's measured
-sessions (2026-11), Claude Code reached 40% of the documents it found by searching, and Codex 28%. Both took a
-route straight from the floor for under a tenth. Codex followed links between documents more often than Claude
-Code. Routes stay for human readers and for link-following agents, so keep them, and write each document so a
-search for the task's own words finds it:
+A route is one way in, and search is the other; a document must work through both. In the author's measured sessions
+(2026-11), Claude Code reached 40% of the documents it found by searching, and Codex 28%. Both took a route straight
+from the always-loaded file for under a tenth. Codex followed links between documents more often than Claude Code.
+Routes stay for human readers and for link-following agents, so keep them, and write each document so a search for the
+task's own words finds it:
 
 - Name the file for its subject in the words a task would use: `restore-a-backup.md`, not `ops-notes-2.md`.
 - Put the task's vocabulary and the literal identifiers in the title and first lines: the command, option,

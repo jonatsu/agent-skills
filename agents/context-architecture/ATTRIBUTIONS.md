@@ -62,8 +62,9 @@ asks as a coverage question. Nothing was copied.
 - License: `LicenseRef-Proprietary`
 - Version: updated 2026-01-18
 
-Nothing was copied due to the license. It supplied nested progressive
-disclosure and the correction from one direct floor entry per skill to a floor-reachable intermediate index.
+Nothing was copied due to the license. It supplied nested progressive disclosure and the correction from one direct
+entry per skill in the always-loaded instruction file (the `AGENTS.md` or `CLAUDE.md` an agent loads in every session)
+to an intermediate index reachable from that file.
 
 ### IWE: "Inclusion Links"
 

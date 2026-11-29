@@ -16,11 +16,11 @@ maintenance cost of keeping that assembly correct as the repository changes.
 
 ## Scope and Ownership
 
-This skill owns the system level: which documents exist, the genre each belongs to, how the floor file routes
-to them, when to shard, whether they still tell the truth, and how the whole is measured. Instruction-file
-internals (writing and maintaining `AGENTS.md`/`CLAUDE.md` content, scoped instructions, `llms.txt`) belong
-to `agents-context-docs`; invoke it as the executor for those files. Extracting a repeated procedure into a
-skill belongs to `skill-forge`.
+This skill owns the system level: which documents exist, the genre each belongs to, how the always-loaded instruction
+file (the `AGENTS.md` or `CLAUDE.md` an agent loads in every session) routes to them, when to shard, whether they still
+tell the truth, and how the whole is measured. Instruction-file internals (writing and maintaining
+`AGENTS.md`/`CLAUDE.md` content, scoped instructions, `llms.txt`) belong to `agents-context-docs`; invoke it as the
+executor for those files. Extracting a repeated procedure into a skill belongs to `skill-forge`.
 
 Repository facts are the authority for current behavior. Accepted requirements are the authority for intended
 observable behavior within their scope. Verify each claim against its applicable authority or label it unverified. An
@@ -59,28 +59,28 @@ document in any branch.
 
 Five concerns, in order of leverage. Topology is deliberately last.
 
-1. **Floor discipline.** The always-loaded file taxes every session of every agent. It carries only never-miss
-   rules and the routing index; everything else is a pointer. Grow it from observed failures: every floor
-   rule should trace to a failure it prevents. Apply the `agents-context-docs` skill's accretion test to keep
-   the floor from becoming an incident log.
+1. **Always-loaded file discipline.** The always-loaded file taxes every session of every agent. It carries only
+   never-miss rules and the routing index; everything else is a pointer. Grow it from observed failures: every rule in
+   it should trace to a failure it prevents. Apply the `agents-context-docs` skill's accretion test to keep it from
+   becoming an incident log.
 
-   **A floor over its budget is a routing defect until routing is proven clean.** Diagnose before trimming:
-   trimming under budget pressure deletes meaning a word at a time, while moving one route block can free hundreds of
-   words and make its contents more reachable. When a section does move, the never-miss obligation stays as one
-   imperative line and its trigger, exceptions and rationale go to the hub: "archive before reporting done"
-   stays, while its trigger details leave.
+   **An always-loaded file over its budget is a routing defect until routing is proven clean.** Diagnose before
+   trimming: trimming under budget pressure deletes meaning a word at a time, while moving one route block can free
+   hundreds of words and make its contents more reachable. When a section does move, the never-miss obligation stays as
+   one imperative line and its trigger, exceptions and rationale go to the hub: "archive before reporting done" stays,
+   while its trigger details leave.
 
    Routing is the first lever but not always an available one: a ruleset loaded at user or machine scope has
    no hub to route to, because no second file loads in every session of every harness. There the register and
    the accretion test are the whole remedy: shorten by deleting what changes no decision, never by thinning a
    rule.
 
-2. **Read-when sharpness and search findability.** Every index entry, document header, and skill description
-   is a load/skip classifier. Phrase it as the trigger condition ("read before gating a change"), never the
-   topic ("verification"). Agents reach most documents by search or by links between documents, not straight
-   from the floor, so every document must also be findable by the words its task uses: a subject name, and the
-   task's identifiers in its first lines. Keep structural routes distinct from inline references so an
-   incidental mention cannot masquerade as a usable path.
+2. **Read-when sharpness and search findability.** Every index entry, document header, and skill description is a
+   load/skip classifier. Phrase it as the trigger condition ("read before gating a change"), never the topic
+   ("verification"). Agents reach most documents by search or by links between documents, not straight from the
+   always-loaded file, so every document must also be findable by the words its task uses: a subject name, and the
+   task's identifiers in its first lines. Keep structural routes distinct from inline references so an incidental
+   mention cannot masquerade as a usable path.
 
 3. **Recognizable genres with declared authority.** Types describe content, not files. A document may hold several: a
    README is often a short design overview, a how-to, and an index at once. Keep each passage that is updated on a
@@ -96,20 +96,19 @@ Five concerns, in order of leverage. Topology is deliberately last.
    output; stamp non-obvious facts with what they were verified against, not just when; gate what enters
    (no secrets, no speculation, no unverified recall); schedule consolidation and pruning, not only appending.
 
-5. **Lazy topology.** Hub-and-spoke. Put a destination directly in the floor only when the agent must choose it
-   there; route related destinations through a read-when hub before direct entries crowd the floor. Shard a hub
-   only when its own index no longer fits one comfortable read. Past four documents of one type, propose moving them
-   into a folder named for the type. Graphs emerge from evidence; never design one
-   up front.
+5. **Lazy topology.** Hub-and-spoke. Put a destination directly in the always-loaded file only when the agent must
+   choose it there; route related destinations through a read-when hub before direct entries crowd it. Shard a hub only
+   when its own index no longer fits one comfortable read. Past four documents of one type, propose moving them into a
+   folder named for the type. Graphs emerge from evidence; never design one up front.
 
 ## Cross-Agent Invariants
 
-- Durable state lives in agent-neutral files in the repository. The floor is `AGENTS.md`, with `CLAUDE.md` as
-  a symlink for clients and versions that read only that name.
-- Client capabilities (skill auto-discovery, subagents, lifecycle hooks, proprietary memory, auto-compaction)
-  are progressive enhancement. Every one of them gets a files-based fallback reachable from the floor. Put
-  a skill's trigger in the floor only when it is a floor-level choice; otherwise route the floor to a focused
-  skill or workflow index whose own read-when entries expose the trigger without taxing unrelated sessions.
+- Durable state lives in agent-neutral files in the repository. The always-loaded file is `AGENTS.md`, with `CLAUDE.md`
+  as a symlink for clients and versions that read only that name.
+- Client capabilities (skill auto-discovery, subagents, lifecycle hooks, proprietary memory, auto-compaction) are
+  progressive enhancement. Every one of them gets a files-based fallback reachable from the always-loaded file. Put a
+  skill's trigger in it only when it is a choice the agent makes from the always-loaded file; otherwise route it to a
+  focused skill or workflow index whose own read-when entries expose the trigger without taxing unrelated sessions.
 - Deterministic obligations belong to repository-run gates (pre-commit, CI, task runner), which fire whichever
   agent edits. Prose orients; gates enforce. When a rule must hold every time, propose the gate.
 
@@ -127,8 +126,8 @@ Pair it with the `agents-context-docs` skill's `check-agent-context.py` for the 
 neither substitutes for the other. Propose wiring both into the repository's gates.
 
 **Run both before calling a restructure done, because they can be made to disagree.** Moving an evidence index
-off the floor satisfies this checker and, unless the instruction file still routes to the index, orphans every
-file that index carried by the other one. The handshake is the route: the floor names the index, the index
+off the always-loaded file satisfies this checker and, unless that file still routes to the index, orphans every
+file that index carried by the other one. The handshake is the route: the always-loaded file names the index, the index
 names the evidence. Losing either end is a finding in one checker and silence in the other.
 
 One unreachable parent reports as many findings as it has children, so read a batch of unreachable files as one
@@ -142,8 +141,8 @@ efficiency claims are hypotheses.
 ## Completion
 
 - Every created or moved document keeps each passage of a differing genre recognizable, is reachable through structural
-  routes rooted in the floor, and carries its subject's search terms in its name and first lines.
-- The floor is no longer than the work found it, or the report states what was relocated and where.
+  routes rooted in the always-loaded file, and carries its subject's search terms in its name and first lines.
+- The always-loaded file is no longer than the work found it, or the report states what was relocated and where.
 - Both checkers pass, or every remaining finding is reported with a reason.
 - Structural moves, deferred decisions, and unverified claims are reported explicitly.
 - An audit's measurements sit in a dated evidence file where the repository keeps evidence or the user asked for

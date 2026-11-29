@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Report system-level context defects: unreachable docs, blank routing, rotting references.
 
-The floor file's routing entries are the contract that every agent-facing document
-can be found from a cold start. This measures that contract from the outside:
-a document no structural route reaches is invisible at need, a routing entry
-without a trigger condition cannot be a load/skip classifier, and a
-line-number reference is stale before it is read.
+The routing entries of the always-loaded instruction file (the `AGENTS.md` or `CLAUDE.md` an agent loads in
+every session) are the contract that every agent-facing document can be found from a cold start. This
+measures that contract from the outside: a document no structural route reaches is invisible at need, a
+routing entry without a trigger condition cannot be a load/skip classifier, and a line-number reference is
+stale before it is read.
 
 Instruction-file internals (size budgets, evidence indexing) belong to
 the agents-context-docs skill's check-agent-context.py; run both. Stdlib only, so the
@@ -28,7 +28,7 @@ from collections.abc import Iterator
 from pathlib import Path
 from typing import NamedTuple
 
-FLOOR_NAMES = ("AGENTS.md", "CLAUDE.md")
+INSTRUCTION_FILE_NAMES = ("AGENTS.md", "CLAUDE.md")
 DEFAULT_DOCS_DIRS = ("docs",)
 
 # Root-level files that are self-justifying and need no routing entry. The ledger
@@ -243,9 +243,9 @@ def _excluded(rel_posix: str, excludes: tuple[str, ...]) -> bool:
     return any(fnmatch.fnmatch(probe, pattern) for pattern in excludes)
 
 
-def _find_floor(root: Path) -> Path | None:
-    """Return the root floor file, or None when the repository has none."""
-    for name in FLOOR_NAMES:
+def _find_always_loaded_file(root: Path) -> Path | None:
+    """Return the always-loaded file, or None when the repository has none."""
+    for name in INSTRUCTION_FILE_NAMES:
         candidate = root / name
         if candidate.is_file():
             return candidate
@@ -273,15 +273,15 @@ def _structural_paths(text: str, base: Path, root: Path) -> set[Path]:
 
 
 def _routing_roots(root: Path, excludes: tuple[str, ...]) -> list[Path]:
-    """The root floor plus every scoped instruction file; clients load these by location."""
-    return sorted(path for path in _repository_files(root, excludes) if path.name in FLOOR_NAMES)
+    """The always-loaded file plus every scoped instruction file; clients load these by location."""
+    return sorted(path for path in _repository_files(root, excludes) if path.name in INSTRUCTION_FILE_NAMES)
 
 
 def _reachable(seeds: list[Path], root: Path) -> tuple[set[Path], list[Finding]]:
     """Walk structural routes from the routing roots to everything they reach.
 
     Args:
-        seeds: Routing roots: the floor and every scoped instruction file.
+        seeds: Routing roots: the always-loaded file and every scoped instruction file.
         root: Repository root, used to resolve root-relative route targets.
 
     Returns:
@@ -493,7 +493,7 @@ def _candidates(root: Path, docs_dirs: tuple[str, ...], excludes: tuple[str, ...
     """Yield (root-relative path, path) for every document the checks apply to.
 
     Every Markdown file under the docs directories, plus root-level Markdown
-    that is neither the floor nor self-justifying by name.
+    that is neither the always-loaded file nor self-justifying by name.
     """
     bases = [root / docs_dir for docs_dir in docs_dirs]
     found = [
@@ -502,7 +502,9 @@ def _candidates(root: Path, docs_dirs: tuple[str, ...], excludes: tuple[str, ...
         if path.suffix == ".md"
         and (
             any(base in path.parents for base in bases)
-            or (path.parent == root and path.name not in FLOOR_NAMES and path.name not in DEFAULT_ROOT_EXEMPT)
+            or (
+                path.parent == root and path.name not in INSTRUCTION_FILE_NAMES and path.name not in DEFAULT_ROOT_EXEMPT
+            )
         )
     ]
     return [(path.relative_to(root).as_posix(), path) for path in sorted(found)]
@@ -585,9 +587,11 @@ def check_route_triggers(document_text: str, relative: str) -> list[Finding]:
 
 def _scan(root: Path, docs_dirs: tuple[str, ...], excludes: tuple[str, ...]) -> list[Finding]:
     """Run every system-level check over one repository."""
-    floor = _find_floor(root)
-    if floor is None:
-        return [Finding(".", f"no floor file found (looked for {', '.join(FLOOR_NAMES)})")]
+    always_loaded_file = _find_always_loaded_file(root)
+    if always_loaded_file is None:
+        return [
+            Finding(".", f"no always-loaded instruction file found (looked for {', '.join(INSTRUCTION_FILE_NAMES)})")
+        ]
 
     routing_roots = _routing_roots(root, excludes)
     reachable, findings = _reachable(routing_roots, root)
