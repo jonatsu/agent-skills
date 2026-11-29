@@ -49,6 +49,11 @@ Match a pull request's title to the repository's commit convention. When writing
 body, or review reply, state what changed and why, link the issue or context that motivates it. Load
 `plain-language-writing` before drafting, and finish with its reader-ready pass.
 
+Before drafting an issue or pull request for another project, read its issue and pull-request templates under
+`.github/`, its CONTRIBUTING file, and whether it sends questions or ideas to Discussions. Search its open and closed
+issues and its discussions for a duplicate. Fill the template's sections in its order, and give each item it asks for,
+or say why it is missing.
+
 ## Recognize Fail-Open Results
 
 Each of these hands a script something that passes a naive check: a non-empty result, a populated field, or a
