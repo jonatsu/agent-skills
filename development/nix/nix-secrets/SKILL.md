@@ -172,6 +172,11 @@ Verified gotchas before adopting:
 - `age.rekey.storageMode` (`"local"` or `"derivation"`) has **no default**: evaluation aborts if unset.
 - The per-host key option is `age.rekey.hostPubkey` (singular, set once per host).
 - The CLI ships under the `agenix` binary name (`agenix edit|view|rekey|generate`), not `agenix-rekey`.
+- `age.rekey.masterIdentities` is merged across every host the flake gives agenix-rekey, and the merged set encrypts
+  and decrypts every source secret. Setting it per host isolates nothing: every master identity can read every secret
+  that `agenix edit` wrote. Only the per-host outputs are encrypted to that host's key alone.
+- `agenix rekey` rewrites only the per-host outputs, never the source secrets. After changing the master identities,
+  run `agenix update-masterkeys` to re-encrypt the sources; until then, a removed identity can still read them.
 
 The option surface shifts between releases; take exact option shapes from the upstream README and module
 source, not from cached tables.
