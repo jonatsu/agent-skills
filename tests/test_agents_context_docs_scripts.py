@@ -1,4 +1,7 @@
-"""Behavioral tests for the Agents Context Docs skill's bundled command-line script."""
+"""Behavioral tests for the Agents Context Docs skill's bundled command-line script.
+
+The always-loaded instruction file is the `AGENTS.md` or `CLAUDE.md` an agent loads in every session.
+"""
 
 from __future__ import annotations
 
@@ -73,7 +76,7 @@ class CheckAgentContextTests(unittest.TestCase):
         self.assertIn("lonely.md", result.stdout)
 
     def _indexed_tree(self, index_name: str = "README.md") -> None:
-        """A floor that routes to an evidence index, which indexes the evidence."""
+        """An always-loaded file that routes to an evidence index, which indexes the evidence."""
         _write(
             self.root,
             "AGENTS.md",
@@ -98,7 +101,7 @@ class CheckAgentContextTests(unittest.TestCase):
         self.assertEqual(result.returncode, EXIT_OK, result.stdout)
 
     def test_unrouted_index_grants_no_hop(self) -> None:
-        """The hop is self-correcting: drop the floor's route and it closes."""
+        """The hop is self-correcting: drop the route from the always-loaded file and it closes."""
         self._indexed_tree()
         _write(self.root, "AGENTS.md", "# Root\n\nNo route to the index.\n")
         result = _run(str(self.root))

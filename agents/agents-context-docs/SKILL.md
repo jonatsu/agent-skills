@@ -53,15 +53,16 @@ precedence, includes, nesting, reload behavior, or symlink support. Load only th
   has a problem belongs in the instruction file, as one imperative line. Evidence needed only after a symptom
   appears belongs in a separate findings file that a symptom index points to. Never delete preserved evidence
   to shorten an instruction file; relocate it.
-- The symptom index may live outside the instruction file, in the evidence directory's own `README.md`, with
-  the instruction file routing to it. That trade is real rather than free: an instruction file arrives without
-  being asked for, an index only when something follows the route. So keep on the floor the symptoms an agent
-  meets **while already in trouble**, and leave the ones it looks up deliberately to the index. A symptom
-  owned by a subtree belongs to that subtree's instruction file and should never reach the root at all.
-- Agents reach most documents by search or by links between documents, and take a floor route for a minority
-  of reads. So a route never delivers a must-follow rule: keep that rule on the floor or in a file the client
-  loads by itself. Name each routed file for its subject, and put the verbatim error or identifier a search
-  would use in its first lines.
+- The symptom index may live outside the instruction file, in the evidence directory's own `README.md`, with the
+  instruction file routing to it. That trade is real rather than free: an instruction file arrives without being asked
+  for, an index only when something follows the route. So keep in the always-loaded instruction file (the `AGENTS.md` or
+  `CLAUDE.md` an agent loads in every session) the symptoms an agent meets **while already in trouble**, and leave the
+  ones it looks up deliberately to the index. A symptom owned by a subtree belongs to that subtree's instruction file
+  and should never reach the root at all.
+- Agents reach most documents by search or by links between documents, and take a route from the always-loaded file for
+  a minority of reads. So a route never delivers a must-follow rule: keep that rule in the always-loaded file or in a
+  file the client loads by itself. Name each routed file for its subject, and put the verbatim error or identifier a
+  search would use in its first lines.
 - **Write in plain language, and size detail to consequence.** Plain language, as ISO 24495-1:2023 defines
   it, lets the intended readers easily find what they need, understand what they find, and use that
   information. An instruction file is read under load by something deciding what to do next, often a different

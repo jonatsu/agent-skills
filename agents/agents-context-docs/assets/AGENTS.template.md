@@ -84,7 +84,7 @@ findings file below rather than in every session's context. Relocate it; never d
 what belongs in a genre beneath it. `context-architecture` owns which documents exist and how they are
 organized; point here, do not enumerate genres.>
 
-- Read when you need durable documentation beyond the floor: [`docs/README.md`](docs/README.md) routes by
+- Read when you need durable documentation beyond this file: [`docs/README.md`](docs/README.md) routes by
   genre.
 
 \<Keep the next line when the repository keeps working notes, and delete it otherwise. Name the place the
@@ -112,7 +112,7 @@ Open the matching file when the symptom appears. Every rule above stands without
 
 \<Delete if the repo has no auxiliary instruction files. Otherwise: use this list to guide agents that do
 not parse includes or discover nested files. A route here is a fallback, not delivery: put a rule the agent
-must not miss in a file its client loads by itself, or on the floor. Verify the pointer behavior for each target
+must not miss in a file its client loads by itself, or in this file. Verify the pointer behavior for each target
 agent.>
 
 Open the matching file yourself before working in its area. Treat this list as the instruction rather than a

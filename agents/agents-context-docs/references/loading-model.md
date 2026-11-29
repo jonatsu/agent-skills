@@ -55,15 +55,16 @@ OpenCode and Copilot CLI documentation was last re-read on 2026-09-16; neither p
 
 ## What Loads by Itself and What Needs a Route
 
-A route in the floor is guidance the agent may ignore. Measured sessions show agents reach most documents by
-search or by links between documents, and take a floor route for a minority of reads. So deliver a rule by the
-strongest mechanism the target clients share:
+A route in the always-loaded instruction file (the `AGENTS.md` or `CLAUDE.md` an agent loads in every session) is
+guidance the agent may ignore. Measured sessions show agents reach most documents by search or by links between
+documents, and take a route from the always-loaded file for a minority of reads. So deliver a rule by the strongest
+mechanism the target clients share:
 
-- **Every session needs it:** the floor itself, as one imperative line.
-- **Work in one subtree needs it:** a nested instruction file the client loads by itself (Claude Code when it
-  touches a file there; OpenCode V2 as the agent reads into the subtree), plus a trigger-keyed floor route for
-  clients that do not descend or whose descent is unverified. Codex loads nested files only on the path from
-  the repository root to the working directory, so a session started at the root needs the route.
+- **Every session needs it:** the always-loaded file itself, as one imperative line.
+- **Work in one subtree needs it:** a nested instruction file the client loads by itself (Claude Code when it touches a
+  file there; OpenCode V2 as the agent reads into the subtree), plus a trigger-keyed route from the always-loaded file
+  for clients that do not descend or whose descent is unverified. Codex loads nested files only on the path from the
+  repository root to the working directory, so a session started at the root needs the route.
 - **Work on matching files needs it, Claude Code only:** a path-scoped rule (below), with the same route as the
   portable fallback.
 - **Evidence or reference read at need:** a routed document that is also findable by search.
@@ -135,7 +136,7 @@ verified as necessary.
 
 When include expansion or nested discovery is unknown, use a trigger-keyed route in the canonical root file
 that names the condition and target path. A route is guidance rather than guaranteed runtime loading, so
-report that limitation, and keep any rule the agent must not miss in the floor itself. Avoid unverified
+report that limitation, and keep any rule the agent must not miss in the always-loaded file itself. Avoid unverified
 path-scoping frontmatter.
 
 Nested files need their own verified adapters. For the known four-client target, place a real `AGENTS.md` and

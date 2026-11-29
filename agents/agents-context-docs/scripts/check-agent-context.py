@@ -2,9 +2,9 @@
 """Report instruction files that lost their evidence, or grew past budget.
 
 Instruction files load on every session, so their size is a recurring cost and
-their oldest rules are the first a model stops reading. Accretion is invisible
-to any per-addition test, because every passage was justified on the day it
-arrived. This measures the file rather than the edit. The size ceiling is a
+their oldest rules are the first a model stops reading. The always-loaded instruction file is the `AGENTS.md`
+or `CLAUDE.md` an agent loads in every session. Accretion is invisible to any
+per-addition test, because every passage was justified on the day it arrived. This measures the file rather than the edit. The size ceiling is a
 non-blocking advisory: instruction quality outweighs brevity, so an oversize
 file is reported as a warning and never fails the run. The evidence checks
 (dangling links, orphaned findings) are what fail it.
@@ -328,8 +328,8 @@ def follow_index_hop(config: Config, referenced: set[str]) -> list[Finding]:
     already routes to, which keeps the weakening self-correcting: delete that
     route and everything the index carried reverts to orphaned.
 
-    The floor should therefore keep symptoms an agent meets while already in
-    trouble, and leave the ones it looks up deliberately to the index.
+    The always-loaded file should therefore keep symptoms an agent meets while
+    already in trouble, and leave the ones it looks up deliberately to the index.
 
     Args:
         config: Resolved options for this run.

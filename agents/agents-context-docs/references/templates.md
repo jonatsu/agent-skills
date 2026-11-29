@@ -43,7 +43,7 @@ repository knowledge earns the recurring context cost.
 
 Route to the hub; do not inline what belongs in a genre beneath it.
 
-- Read when `<the reader needs durable documentation beyond the floor>`: [documentation hub](docs/README.md)
+- Read when `<the reader needs durable documentation beyond this file>`: [documentation hub](docs/README.md)
   routes by genre.
 
 ## Findings
@@ -68,7 +68,8 @@ When the left changes, update the right in the same change.
 | `<source of truth>` | `<doc or file that must resync>` |
 ```
 
-The floor routes to `docs/README.md` and to the findings and scoped-instruction files above; it does not
+The always-loaded instruction file (the `AGENTS.md` or `CLAUDE.md` an agent loads in every session) routes to
+`docs/README.md` and to the findings and scoped-instruction files above; it does not
 enumerate the genres beneath the hub. Which documents exist and how they are organized is the
 `context-architecture` skill's job. Its worked default layout puts findings in `docs/findings.md`, split into
 `docs/findings/` once it passes 2,000 words, and an existing repository convention wins over both.
