@@ -1,6 +1,6 @@
 ---
 name: define-goal
-description: Define goals at two scales, a project's lasting goals (purpose, success signal, scope, who decides), set up or retrofitted, wired into README and AGENTS.md; or one run's measurable finish line, armed in the goal loop (/goal, /autopilot, create_goal). Use to set up, state, or tidy a project's goals or purpose, or to set a goal before autopilot work; not for unformed ideas (idea-brainstorming), acceptance criteria (writing-specs), implementation plans (implementation-planning), or ordinary tasks.
+description: Define goals at two scales, a project's lasting goals (purpose, success signal, scope, who decides), set up or retrofitted, wired into README and AGENTS.md; or one run's measurable finish line, armed in the goal loop (/goal, /autopilot, create_goal). Use to set up, state, revisit, or tidy a project's goals or purpose, or to set a goal before autopilot work; not for unformed ideas (idea-brainstorming), acceptance criteria (writing-specs), implementation plans (implementation-planning), or ordinary tasks.
 license: Apache-2.0
 metadata:
   author: Joonas Onatsu
@@ -13,7 +13,7 @@ decides which:
 
 - **Project goals** say where a whole project is going: its purpose, success signal, scope, and who decides a
   change. They last as long as the project and bind every session. Use this mode when the user wants to set up,
-  state, retrofit, or tidy a project's goals or purpose, whether the project is new or already exists. Read
+  state, retrofit, revisit, or tidy a project's goals or purpose, whether the project is new or already exists. Read
   [references/project-goals.md](references/project-goals.md) and follow it; the rest of this file covers run
   goals only.
 - **Run goals** set the finish line for one task or agent run and arm it in the harness's goal loop, so work

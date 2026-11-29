@@ -20,11 +20,13 @@ A task's goal, such as one autopilot run's, is a run goal; see the run-goal sect
 
 Fill all three slots before anything is written:
 
-1. **Purpose.** What the project is for, in a sentence or two. When it has several goals, give each its priority and
-   the rule for a conflict between them, such as "the primary goal wins".
+1. **Purpose.** What the project is for, in a sentence or two. When it has several goals, record whether they are
+   ranked or equal. Ranked goals each get a priority and the rule for a conflict, such as "the primary goal wins".
+   Equal goals must all hold at once, so check them against each other and ask the user about any pair that conflicts.
 2. **Success signal.** At least one observation that shows the project is working. Use a binary check or a named
    person's judgment when no honest metric exists. Rewrite an activity, such as "improve the tooling", as the
-   outcome it serves.
+   outcome it serves. With several goals, give each its own signal, so a session can tell which goal a change puts at
+   risk.
 3. **Scope and authority.** What is in, what is explicitly out, and who decides a change to these goals, named as
    the user names them, such as "the user" or a maintainer's role.
 
@@ -58,6 +60,13 @@ decisions become goals. Ask one consequential question at a time, with your reco
 other open items as a short list for later turns. The user is often deciding the project's direction while
 answering, so a batch of questions gets rushed answers.
 
+Goals set while the project was still an idea often need more once its design matures: another goal, a signal per
+goal, or an area's sub-goals. Interview the user when they ask for it, when the goals are ambiguous, or when a design
+brings up a criterion the goals do not cover. Load the `interview-me` skill for the interview when it is available,
+with the goals as its subject; without it, keep asking one question at a time as above. The interview ends when the
+user agrees that the goals are complete and work together: equal goals do not conflict, each goal has its signal, and
+each sub-goal stays inside the project goals.
+
 Show the proposed goals in the reply and write nothing until the user confirms their content. Then write the
 confirmed wording as it stands; a rule the user did not confirm is a new proposal for the next turn. Goals sit
 above specs, designs, and plans; leave features, architecture, and the choice between technologies to those skills.
@@ -78,6 +87,10 @@ owner with a pointer from the other files.
 
 When the goals cover one component of a larger repository, keep them with the component, such as in its README, and
 have the repository's `AGENTS.md` point to them. The repository's own goals, where they exist, bound the component's.
+An area of the project, such as a subsystem, a domain, or a repository the project depends on, may carry sub-goals
+that work in that area must also meet. Keep them with the area, and list each one with a pointer in the project goals.
+Sub-goals stay inside the project goals. A sub-goal set by another repository is a constraint the project accepts, and
+that repository's owner decides a change to it.
 
 A spec, design, or plan keeps its own narrower goals and points to the project goals rather than restating them. When
 the work covers most of what the project is for, the shared part stays here, and the work's document adds only its
