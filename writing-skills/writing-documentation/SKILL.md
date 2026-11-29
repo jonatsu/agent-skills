@@ -122,17 +122,29 @@ Fit its structure to that place and to its subject. A light scheme followed stri
 than an elaborate layout its readers find hard to use. Before adding a document, a section, or a link, check
 whether the reader's task gets shorter. If it gets longer, fold the material into what exists or leave it out.
 
+Scale every shape this skill describes to the document. A short page, a small repository, or a single file uses the
+light form of a rule. The full forms, such as a reference's per-item fields or a separate Sources section, are for
+documents large enough that their readers need them.
+
 - Place a new document where the user says, then where the set's convention puts it.
 - When no precedent exists, recommend a structure before creating it: the documents, where each lives, what each
   holds, and why. In a repository with no layout, start from `context-architecture`'s default layout and drop
   the genres the work does not use.
 - Split a document only when its parts serve different readers, have different owners, or change at different
-  rates. When one grows too long to navigate, consolidate and prune it before splitting what remains.
+  rates.
+- Keep a document that is read straight through, such as a guide, an explanation, or a design, short enough to
+  finish in one sitting: about 2,000 words, which an adult reads in under ten minutes. Past that, cut noise and prune
+  first, then split what remains by reader, owner, or rate of change. A reference that readers look things up in,
+  rather than read through, may run longer, provided each item has its own heading and the page opens with an index
+  of them.
 - Merge documents that cover the same subject before they drift apart. Delete a document once another holds all
   of its content.
 - Treat a template as a starting point. Keep its consistency where that costs the reader nothing, and adapt its
   sections, headings, or order where readability gains.
 - Create a document or directory when its first content exists, not in advance for completeness.
+- Keep documents of one type side by side. Once a type has more than four, propose moving them into a subfolder
+  named for the type, such as `how-to/`; once the user agrees, move them and update every link to them. A subfolder
+  made earlier only lengthens every path.
 
 ## Specs, PRDs, and Design Documents
 
