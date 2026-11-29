@@ -153,6 +153,6 @@ routing roots (dated records are reached by browsing their genre directory and a
 present and non-topical (heuristically: non-empty), and no line-number references in living unpinned
 documents. It recognizes trigger-keyed list items, compatible routing-table rows, and standalone Markdown
 inclusion links as structural. Inline links and incidental backticked paths remain references. An audit
-additionally reads for cold-start violations, genre mixing, missing stamps, missing authority lines,
+additionally reads for cold-start violations, unmarked genre mixing, missing stamps, missing authority lines,
 inventory counts, paraphrased error messages, and documents whose name and first lines lack their task's
 search terms.

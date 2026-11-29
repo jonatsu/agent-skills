@@ -81,8 +81,9 @@ subtree, so keep a floor route to it. A finding owned by a subtree should never 
 
 ## Genre Table
 
-Each genre declares its update semantics and authority. Put a document in exactly one genre; when a document
-seems to need two, split it.
+Each genre declares its update semantics and authority. A document may hold several genres. Keep each passage whose
+schedule or authority differs recognizable under its own heading, and split it out only when it outgrows its host,
+serves a different reader, or changes on its own schedule.
 
 | Genre | Update semantics | Authority | Dies when |
 | -- | -- | -- | -- |

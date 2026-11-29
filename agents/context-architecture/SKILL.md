@@ -33,7 +33,7 @@ existing repository's established conventions outrank this skill's defaults.
   need, never for completeness), then hand instruction-file creation to `agents-context-docs`. The same file
   answers where a single new document goes, such as working notes, a how-to, or research, when the repository
   has no convention for it.
-- **Restructure:** an existing context system misroutes, bloats, or mixes genres. Diagnose against the model
+- **Restructure:** an existing context system misroutes, bloats, or mixes genres unmarked. Diagnose against the model
   below before moving anything; propose structural moves rather than silently applying them, and preserve
   stable anchors other documents cite.
 - **Audit:** assess navigation efficiency and coverage without assuming edits are wanted. Run the checker
@@ -79,12 +79,14 @@ Five concerns, in order of leverage. Topology is deliberately last.
    task's identifiers in its first lines. Keep structural routes distinct from inline references so an
    incidental mention cannot masquerade as a usable path.
 
-3. **Genre separation with declared authority.** Each document belongs to exactly one genre, and each genre declares its
-   update semantics and its place in the override chain. Live code outranks descriptions of current behavior; accepted
-   specifications govern intended observable behavior; the user's current instruction outranks stored guidance. The
-   genre table and named default layout live in [references/default-layout.md](references/default-layout.md). Mixing
-   genres (a living reference inside an evaluation, state notes inside the floor) is the root failure behind most
-   context rot.
+3. **Recognizable genres with declared authority.** Types describe content, not files. A document may hold several: a
+   README is often a short design overview, a how-to, and an index at once. Keep each passage that is updated on a
+   different schedule, or carries different authority, recognizable as such, under its own heading or in its own
+   document, so a reader can tell what still holds and what governs. When where something belongs is unclear, propose a
+   place and agree it with the user. Each genre declares its update semantics and its place in the override chain.
+   Live code outranks descriptions of current behavior; accepted specifications govern intended observable behavior;
+   the user's current instruction outranks stored guidance. The genre table and named default layout live in
+   [references/default-layout.md](references/default-layout.md).
 
 4. **Truth maintenance.** One owner per fact, and the owner is the file someone must touch when the fact
    changes; everywhere else carries a pointer. Generate what is derivable from code and never hand-edit the
@@ -135,8 +137,8 @@ efficiency claims are hypotheses.
 
 ## Completion
 
-- Every created or moved document sits in exactly one genre, is reachable through structural routes rooted in
-  the floor, and carries its subject's search terms in its name and first lines.
+- Every created or moved document keeps each passage of a differing genre recognizable, is reachable through structural
+  routes rooted in the floor, and carries its subject's search terms in its name and first lines.
 - The floor is no longer than the work found it, or the report states what was relocated and where.
 - Both checkers pass, or every remaining finding is reported with a reason.
 - Structural moves, deferred decisions, and unverified claims are reported explicitly.
