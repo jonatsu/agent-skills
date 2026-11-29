@@ -131,8 +131,8 @@ host.
 
 | Reference | Load when |
 | -- | -- |
-| [hardware-and-boot.md](references/hardware-and-boot.md) | Standing up a NEW host, or changing bootloader, disk layout, or hardware config |
-| [operations.md](references/operations.md) | Deploying, rolling back, a failing build, an unbootable system, or a downloaded binary that will not run |
+| [hardware-and-boot.md](references/hardware-and-boot.md) | Standing up a NEW host, a WSL host or an installer or image build, or changing bootloader, disk layout, or hardware config |
+| [operations.md](references/operations.md) | Deploying, rolling back, a failing build, an option that has no effect, an unbootable system, or a downloaded binary that will not run |
 | `../home-manager/references/settings-trees-and-merges.md` | Writing or gating a nested `settings` tree that a generator renders to a file, in either module system |
 
 The last row lives in the companion `home-manager` skill and resolves only when both are deployed side by

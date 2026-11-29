@@ -1,7 +1,7 @@
 # Operations: Deploy, Recover, Troubleshoot
 
-Load when deploying, rolling back, diagnosing a failed build, recovering an unbootable system, or running a
-downloaded binary.
+Load when deploying, rolling back, diagnosing a failed build or an option that has no effect, recovering an
+unbootable system, or running a downloaded binary.
 
 ## Activation Boundary
 
@@ -57,6 +57,22 @@ to its data directory. A database that migrated its schema on the last switch st
 When the machine will not boot, pick an older generation from the boot menu: every generation kept by
 `configurationLimit` is bootable. That is the real recovery path; rollback requires a booted system.
 
+## Settings that do not take effect
+
+A host that takes Determinate Nix only through `determinate.nixosModules.default` can boot without
+`/etc/nix/nix.conf`. The module writes the generated settings to `/etc/nix/nix.custom.conf`, which `nix.conf` includes,
+but it never runs `determinate-nixd init`, the step that writes `nix.conf` during upstream's installer. Nix ignores a
+missing `nix.conf`, so every `nix.settings` value silently stops applying. Check with `nix config show trusted-users`.
+Fix it once with `sudo determinate-nixd init --stop-after nix-configuration`, the form the installer runs.
+
+A packaged systemd unit's `[Install] WantedBy=` never applies, because NixOS skips a package's `.wants` links and
+presets every unit to `ignore`. Start it from NixOS instead. List the package in `systemd.packages` and set
+`systemd.services.<name>.wantedBy`, or `systemd.user.services` for a user unit. The default `overrideStrategy`,
+`asDropinIfExists`, then writes only a drop-in and keeps the package's unit. For a package that is only in
+`environment.systemPackages`, set `overrideStrategy = "asDropin"`. Otherwise NixOS writes a full unit of its own,
+without the package's `ExecStart`, that shadows the package's. To verify a user unit, build
+`config.environment.etc."systemd/user".source` and read the `<target>.wants` link and the `.d/overrides.conf`.
+
 ## Reading build failures
 
 | Error | Usual cause | Next step |
@@ -66,6 +82,11 @@ When the machine will not boot, pick an older generation from the boot menu: eve
 | `The option 'x' is defined multiple times` | Two modules set the same option without priority | `lib.mkForce`, `lib.mkDefault`, or merge the definitions deliberately |
 | `hash mismatch in fixed-output derivation` | Upstream source changed under a pinned hash | Update the hash, or pin the source properly |
 | `error: path ... does not exist` after adding a file | File is untracked in a git flake | `git add` it |
+| `` trace: Obsolete option `X' is used. It was renamed to `Y'. `` | Something reads the old path, often another module's option default | Find the reader; defining the option it feeds keeps that default from evaluating |
+| `` The option `X' defined in <file> has been renamed to `Y'. `` | Your configuration sets the old path | Rename it in `<file>` |
+
+A `config.<old> or <fallback>` read does not guard against removal: once a rename becomes a removed-option shim,
+reading the old path throws, and `or` catches only a missing attribute.
 
 `--show-trace` is nearly mandatory for module-system errors; without it the message names a leaf option and
 not the module that set it.

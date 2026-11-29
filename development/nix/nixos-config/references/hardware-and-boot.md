@@ -1,6 +1,7 @@
 # Hardware and Boot
 
-Load when standing up a new host, or changing bootloader, disk layout, or hardware configuration.
+Load when standing up a new host, a WSL host, or an installer or image build, or when changing bootloader, disk
+layout, or hardware configuration.
 
 ## Generating hardware configuration
 
@@ -77,6 +78,22 @@ password prompt.
 If `/` is a tmpfs or is rolled back per boot, machine identity must be persisted explicitly:
 `/etc/machine-id`, `/var/lib/nixos` (uid/gid stability), and SSH host keys. Losing `/var/lib/nixos` silently
 renumbers users on the next rebuild, which changes file ownership across the system.
+
+## Images and installer variants
+
+`nixos-rebuild build-image` and `system.build.images.<variant>` extend the host's own evaluated configuration with
+`extendModules`, so the host's assertions also apply to the image. An account only the image adds, such as the
+installer ISO's `nixos` user, which has no uid, can trip a host invariant that the installed system never does. Put
+per-variant overrides in `image.modules.<variant>`, which merges next to the format's default module. That is also
+where to set `boot.supportedFilesystems.zfs = lib.mkForce false` when `zfs-kernel` is broken against the image's
+kernel, as with the installer profiles that use the latest kernel.
+
+## NixOS-WSL
+
+`nixosModules.wsl` creates one account, `users.users.${wsl.defaultUser}`, which defaults to `nixos`, with
+`uid = mkDefault 1000`. Create no second `nixos` account by hand. `wslu` is not in nixpkgs, because its upstream is
+discontinued; use `wsl-open` to open a browser from WSL. With `wsl.tarball.configPath = inputs.self`, the tarball
+builder changes with every repository file, so its derivation path is no regression signal.
 
 ## Cross-architecture builds
 
