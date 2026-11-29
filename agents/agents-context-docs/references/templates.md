@@ -50,7 +50,7 @@ Route to the hub; do not inline what belongs in a genre beneath it.
 
 Open the matching file when the symptom appears.
 
-- Symptom `<what the agent observes going wrong>`: [`<finding>`](docs/findings/example.md) holds the evidence.
+- Symptom `<what the agent observes going wrong>`: [`<finding>`](docs/findings.md#the-symptom) holds the evidence.
 
 ## Pointers
 
@@ -69,9 +69,9 @@ When the left changes, update the right in the same change.
 ```
 
 The floor routes to `docs/README.md` and to the findings and scoped-instruction files above; it does not
-enumerate the genres beneath the hub. Which documents exist and how they are organized is owned by the named
-default layout of the `context-architecture` skill; the default findings tier is `docs/findings/`, and an
-existing repository convention wins over both.
+enumerate the genres beneath the hub. Which documents exist and how they are organized is the
+`context-architecture` skill's job. Its worked default layout puts findings in `docs/findings.md`, split into
+`docs/findings/` once it passes 2,000 words, and an existing repository convention wins over both.
 
 Delete sections that would contain a runner transcription, directory listing, generic advice, or README
 summary. The fillable version is `../assets/AGENTS.template.md`.

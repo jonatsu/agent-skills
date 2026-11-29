@@ -87,24 +87,26 @@ organized; point here, do not enumerate genres.>
 - Read when you need durable documentation beyond the floor: [`docs/README.md`](docs/README.md) routes by
   genre.
 
-\<Keep the next line when the repository has `docs/working-notes/`, and delete it otherwise. An agent writes
-working state without first asking where it belongs, so this is a rule rather than a route.>
+\<Keep the next line when the repository keeps working notes, and delete it otherwise. Name the place the
+repository uses. An agent writes working state without first asking where it belongs, so this is a rule rather
+than a route.>
 
-- Keep the state of multi-step work in `docs/working-notes/<lane>.md`, listed in
-  [`docs/working-notes/README.md`](docs/working-notes/README.md).
+- Keep the state of multi-step work in working notes, `docs/<work>-notes.md`, listed in
+  [`docs/README.md`](docs/README.md).
 
 ## Findings
 
-\<Delete unless a gotcha above has evidence worth keeping. Otherwise put one file per subject in the findings
+\<Delete unless a gotcha above has evidence worth keeping. Otherwise put one entry per subject in the findings
 tier, each holding the measurements, superseded arrangements, and reasoning behind the rules above.
 
 Index them by symptom rather than by subject. An agent that recognizes what it is looking at will open the
-file; an agent reading a list of topics has no reason to. The named default layout puts these under
-`docs/findings/`; an existing repository convention wins.>
+entry; an agent reading a list of topics has no reason to. `context-architecture`'s worked default layout puts
+these in `docs/findings.md`, split into `docs/findings/` once it passes 2,000 words; an existing repository
+convention wins.>
 
 Open the matching file when the symptom appears. Every rule above stands without it; these hold the evidence.
 
-- Symptom `<what the agent observes going wrong>`: [`<finding>`](docs/findings/example.md) holds the evidence.
+- Symptom `<what the agent observes going wrong>`: [`<finding>`](docs/findings.md#the-symptom) holds the evidence.
 
 ## Pointers
 
