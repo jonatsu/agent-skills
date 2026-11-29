@@ -127,8 +127,8 @@ documents large enough that their readers need them.
 
 - Place a new document where the user says, then where the set's convention puts it.
 - When no precedent exists, recommend a structure before creating it: the documents, where each lives, what each
-  holds, and why. In a repository with no layout, start from `context-architecture`'s default layout and drop
-  the genres the work does not use.
+  holds, and why. In a repository with no layout, draw on `context-architecture`'s default layout and agree the
+  structure with the user; apply that layout as written only when the user says to.
 - Split a document only when its parts serve different readers, have different owners, or change at different
   rates.
 - Keep a document that is read straight through, such as a guide, an explanation, or a design, short enough to
