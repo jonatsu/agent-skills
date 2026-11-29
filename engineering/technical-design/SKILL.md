@@ -100,8 +100,9 @@ change is reconciled.
 
 Present alternatives only when a real consequential choice remains. Explain the difference, benefit, cost, likely
 failure mode, and reversibility of each live option. Recommend a direction with reasons. Facts may be researched;
-product judgment and material risk acceptance remain with the user. Once decided, the document states each rejected
-alternative directly, with the reason it lost. When the recommendation departs from an existing decision, pattern, or
+product judgment and material risk acceptance remain with the user. Once decided, the document states the decision
+and each rejected alternative as plain sentences about the subject, with the reason each alternative lost, and no
+"Decided:" or "Rejected:" label. When the recommendation departs from an existing decision, pattern, or
 stack, state what the departure gains over evolving the current one. State how the transition runs while the old one
 remains in use.
 

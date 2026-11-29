@@ -202,8 +202,10 @@ complex subject makes it costlier. Cut:
 - an argument for the document's own legitimacy. State the facts and let them stand.
 - history of how a choice was reached. The document describes the current state.
 
-Any document that states a decision gives each rejected option directly, with the reason it lost: "Stopping the
-boot instead would leave the device unrecoverable, because…", not "two alternatives were weighed".
+Any document that states a decision states it as a plain fact about its subject, without a label such as
+"Decided:". It gives each rejected option in a sentence of its own, with the reason it lost: "Stopping the boot
+instead would leave the device unrecoverable, because…", not "Rejected: stopping the boot" or "two alternatives
+were weighed". A decision record's full form keeps its Rejected field.
 
 ## Dates, Stamps, and Pins
 
@@ -412,7 +414,8 @@ Check that:
   their own;
 - every consequential claim is supported by its governing source or reported as unresolved;
 - every concept is explained where first relied on, and every term names one concept;
-- the document holds no noise, and each decision gives its rejected options with reasons;
+- the document holds no noise, and each decision reads as a statement about its subject, with its rejected options
+  and reasons;
 - every example, step, interface detail, and failure path matches the subject as it is;
 - the document reads correctly without resolving any internal identifier elsewhere;
 - every named source is linked, and every needed document is reachable by links;
