@@ -245,7 +245,8 @@ reader cannot tell a stale one from a current one. History belongs in the change
 - **Skip metadata ceremony.** Add no `date:`, `scope:`, or `status:` frontmatter unless a tool reads it or the
   set keeps it. When a living document needs a date, put it on its own line before the body.
 - **Mark only the exceptions.** State known facts plainly, with no legend. Mark an unchecked fact inline once,
-  with the check that would settle it. A limit of the subject goes in a Known limitations section. A pending
+  with the check that would settle it. State a limit of the subject beside the claim it limits, and collect the
+  limits in a Known limitations section once there are several. A pending
   decision or unbuilt work is an open item, as "Keep Open Work Out of the Text" describes.
 - **Keep a revision history only where the set keeps one or the document goes out for review.** Otherwise Git
   holds it. Bump a revision number only when the document goes out for review. Fold internal drafts into the current
@@ -299,6 +300,8 @@ Add a diagram beside the text it explains when a design or plan covers:
 - more than two components; or
 - a flow whose order matters.
 
+A design for a small change whose structure fits in a sentence or two needs none.
+
 Use a flowchart for structure and decisions, a sequence diagram for ordered interactions, and a state diagram for
 a lifecycle. In Markdown, use Mermaid unless the set follows another convention. Explain any diagram or
 screenshot the reader must act on, and never rely on color alone. Give every image and diagram a text alternative
@@ -325,9 +328,9 @@ twice inline. Follow the set's own convention where it has one.
 Link the page a human reader can open. When a page blocks automated readers, add a saved copy as a second link
 and say that it is for agents.
 
-Make claims verifiable with a Sources section, plus an inline link where one claim rests on one source, not with
-a citation on every claim. Give the subject's limits a Known limitations section, and link to it where they
-matter.
+Make claims verifiable with an inline link where one claim rests on one source, and add a Sources section once
+several claims share their sources, rather than citing every claim. Where the limits have their own section, link to
+it from where each one matters.
 
 Cite only what the reader can open. A private repository, a deleted file, or a working note is no source for a
 published document.

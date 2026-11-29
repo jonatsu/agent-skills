@@ -19,6 +19,11 @@ order for every item, and say "none" where one does not apply:
 - each limit a caller can hit, such as a rate limit, with the signal it gives and the wait it expects; and
 - an example.
 
+That list is the full form, for a reference whose callers work from outside the code, such as a public API or a
+command's users. A short reference, such as a handful of options in a README, gives each item what it does, its valid
+values, and its default, in a table row or a sentence, and adds another point only where a caller would otherwise
+guess wrong.
+
 Leave out how the item works inside unless a caller depends on it, such as its cost or its ordering.
 
 ## Examples
@@ -34,5 +39,5 @@ item with the version that deprecated it, the version that removes it when one i
 migration step, because "deprecated" alone gives the reader nothing to do. Mark an unstable item as experimental
 where the reader first meets it.
 
-The reference is done when every item the interface exposes has an entry covering each point above, and each
-example has run against the version the reference names.
+The reference is done when every item the interface exposes has an entry covering each point its form calls for, and
+each example has run against the version the reference names.
