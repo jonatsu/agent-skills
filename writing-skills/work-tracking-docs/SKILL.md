@@ -76,7 +76,8 @@ Decide without asking. A question interrupts the work this branch exists to prot
 
 ### 3. Find the Ledger
 
-Read the project's floor file and the header of each candidate ledger. A ledger's header usually states what
+Read the project's always-loaded instruction file, the `AGENTS.md` or `CLAUDE.md` an agent loads in every session,
+and the header of each candidate ledger. A ledger's header usually states what
 belongs in it, and that rule outranks the type list above.
 
 Choose the most specific ledger in scope: a subtree's own `TODO.md` or roadmap beats the root one for work inside
