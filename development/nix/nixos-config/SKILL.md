@@ -148,3 +148,14 @@ Verify option paths and package names before writing them; guessing an option pa
 The `mcp-nixos` MCP server answers this directly (`uvx mcp-nixos`, or `nix run github:utensils/mcp-nixos`):
 search options, read option details, confirm package names, check binary cache coverage before committing to a
 long build. Without it, `nix repl` with `:lf .` and tab completion on the resolved config is the fallback.
+
+`lib.mkIf` cannot guard an option that no loaded module declares: the definition still names the path, so even
+`mkIf false` fails with `` The option `stylix' does not exist ``. Leave the definition out unless the option is declared:
+
+```nix
+{ lib, options, ... }:
+lib.optionalAttrs (options ? stylix) { stylix.targets.grub.enable = false; }
+```
+
+`options ? stylix` is true when a loaded module declares options under `stylix`. Test `options`, never `config`: a
+module whose shape depends on `config` makes evaluation recurse infinitely.
