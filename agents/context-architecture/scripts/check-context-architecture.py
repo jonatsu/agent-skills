@@ -54,16 +54,27 @@ DEFAULT_EXCLUDES = (
 # Frozen genres are dated snapshots: a line number there records where something
 # was at write time, which is the point, not rot. Only living documents get the
 # line-reference check.
-FROZEN_DIR_GLOBS = ("*/decisions/*", "*/evaluations/*")
+DATED_FILE_GLOB = "*/[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]-*.md"
+FROZEN_DIR_GLOBS = (
+    "*/decisions/*",
+    "*/evaluations/*",
+    "*/evidence/*",
+    "*/research/*",
+    DATED_FILE_GLOB,
+)
 
 # Dated-record genres are reached by browsing their directory when their moment
 # comes, not by per-file routing entries; requiring an entry per record is noise. The
 # orphan check binds only living, load-at-need documents.
 RECORD_DIR_GLOBS = (
     "*/decisions/*",
+    "*/drafts/*",
     "*/evaluations/*",
+    "*/evidence/*",
     "*/plans/*",
+    "*/research/*",
     "*/working-notes/*",
+    DATED_FILE_GLOB,
 )
 
 # A living document may pin the revision its line references are valid at, which

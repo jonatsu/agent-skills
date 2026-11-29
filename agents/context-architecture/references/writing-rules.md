@@ -108,7 +108,7 @@ mostly in theory.
 
 Mechanism > stable identity > file path > never a line number. Point at the option, command, or anchor that survives
 refactors; use a file path when nothing stabler exists; a line number is stale before it is read. Two exemptions: frozen
-records (evaluations, and decision records marked superseded), where a line number is a dated snapshot coordinate; and a
+records (evidence, and decision records marked superseded), where a line number is a dated snapshot coordinate; and a
 living document that explicitly pins its source within its first 15 lines. A source pin uses the word "pinned" with a
 backticked commit hash, or with `SHA-256` and a backticked full 64-digit hexadecimal digest of an immutable artifact.
 The spelling `sha256` is also accepted. The algorithm and digest may span a normal wrap or Markdown hard break. Place
@@ -128,7 +128,7 @@ happens, move the stamp; when it cannot happen, add a dated unverified-since cav
 
 ## Declare Authority
 
-A document that could be mistaken for outranking something must say it does not. Frozen records (evaluations, superseded
+A document that could be mistaken for outranking something must say it does not. Frozen records (evidence, superseded
 decisions) state they are historical; findings state they are advisory and need re-verification; plans state that built
 code supersedes them. The two global rules (the user's current instruction outranks stored guidance, and the repository
 outranks its own documentation) hold everywhere and need not be restated per file, but nothing may contradict them.
@@ -148,11 +148,10 @@ not check keep their existing status; do not silently launder them into verified
 
 ## Checkable Subset
 
-The package checker enforces: every living load-at-need document reachable through structural routes from the
-routing roots (dated records are reached by browsing their genre directory and are exempt), trigger conditions
-present and non-topical (heuristically: non-empty), and no line-number references in living unpinned
-documents. It recognizes trigger-keyed list items, compatible routing-table rows, and standalone Markdown
-inclusion links as structural. Inline links and incidental backticked paths remain references. An audit
-additionally reads for cold-start violations, unmarked genre mixing, missing stamps, missing authority lines,
-inventory counts, paraphrased error messages, and documents whose name and first lines lack their task's
-search terms.
+The package checker enforces: every living load-at-need document reachable through structural routes from the routing
+roots (dated records are reached by browsing their genre folder or by their dated name, and are exempt), trigger
+conditions present and non-topical (heuristically: non-empty), and no line-number references in living unpinned
+documents. It recognizes trigger-keyed list items, compatible routing-table rows, and standalone Markdown inclusion
+links as structural. Inline links and incidental backticked paths remain references. An audit additionally reads for
+cold-start violations, unmarked genre mixing, missing stamps, missing authority lines, inventory counts, paraphrased
+error messages, and documents whose name and first lines lack their task's search terms.

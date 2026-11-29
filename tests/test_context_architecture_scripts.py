@@ -347,6 +347,20 @@ class CheckContextArchitectureTests(unittest.TestCase):
         result = _run(self.root)
         self.assertEqual(result.returncode, EXIT_OK, result.stdout)
 
+    def test_evidence_records_need_no_route_while_undated_documents_do(self) -> None:
+        _write(self.root, "docs/evidence/cache/README.md", "# Hit rate\n")
+        _write(self.root, "docs/2026-11-29-walk-test.md", "# Walk test\n\nSee `driver.c:42`.\n")
+        _write(self.root, "docs/drafts/cache-draft.md", "# Cache draft\n")
+        _write(self.root, "docs/cache.md", "# Cache\n")
+
+        result = _run(self.root)
+
+        self.assertEqual(result.returncode, EXIT_FINDINGS, result.stdout)
+        self.assertNotIn("evidence/cache/README.md", result.stdout)
+        self.assertNotIn("walk-test.md", result.stdout)
+        self.assertNotIn("cache-draft.md", result.stdout)
+        self.assertIn("docs/cache.md: unreachable", result.stdout)
+
     def test_root_ledgers_are_exempt_without_exempting_other_root_files(self) -> None:
         _write(self.root, "BACKLOG.md", "# Backlog\n")
         _write(self.root, "NOTES.md", "# Notes\n")

@@ -1,6 +1,6 @@
 ---
 name: context-architecture
-description: "Design, restructure, or audit a repository's documentation system for agents and maintainers: document layout, genres, routing, sharding, and walk-test measurement. Also checks whether docs, from one README to the whole tree, are still true: stale claims, duplicated or unowned facts, and plans whose status misleads. Use its named default layout when a repository has none. Instruction-file internals route to agents-context-docs."
+description: "Design, restructure, or audit a repository's documentation system for agents and maintainers: document layout, genres, routing, sharding, and walk-test measurement. Also checks whether docs, from one README to the whole tree, are still true: stale claims, duplicated or unowned facts, and plans whose status misleads. When a repository has no layout, proposes one that fits. Instruction-file internals route to agents-context-docs."
 license: MIT
 metadata:
   author: Joonas Onatsu
@@ -28,11 +28,13 @@ existing repository's established conventions outrank this skill's defaults.
 
 ## Choose the Branch
 
-- **Design:** the repository has no established layout, or a new area needs one. Read
-  [references/default-layout.md](references/default-layout.md), apply it lazily (create a directory on first
-  need, never for completeness), then hand instruction-file creation to `agents-context-docs`. The same file
-  answers where a single new document goes, such as working notes, a how-to, or research, when the repository
-  has no convention for it.
+- **Design:** the repository has no established layout, or a new area needs one. Propose a layout fitted to what
+  the repository already has: the documents, where each lives, what each holds, and why. Agree it with the user
+  before creating anything. [references/default-layout.md](references/default-layout.md) holds the genre table,
+  the placement rules, and one worked layout; apply that layout as written only when the user says to. Create each
+  file or folder when its first content exists, then hand instruction-file creation to `agents-context-docs`. When
+  the repository has no convention for a single new document, such as working notes, a how-to, or evidence, the
+  same file says where it would go; propose that place the same way.
 - **Restructure:** an existing context system misroutes, bloats, or mixes genres unmarked. Diagnose against the model
   below before moving anything; propose structural moves rather than silently applying them, and preserve
   stable anchors other documents cite.
@@ -43,7 +45,8 @@ existing repository's established conventions outrank this skill's defaults.
   made (framework and dependency choices, data models, authentication strategies, anything expensive to
   reverse) against the records in its decisions genre, and report an unrecorded one as a gap. Report in the
   shape that [references/truth-audit.md](references/truth-audit.md) step 6 sets, tiering each finding by its
-  cost to navigation or coverage; record measurements as a dated file in the repository's evaluations genre.
+  cost to navigation or coverage. Record the measurements in a dated evidence file where the repository keeps
+  evidence or the user asks for one; otherwise the report carries them.
 - **Truth audit:** check whether documents still tell the truth, from one README to the whole tree: stale
   claims, duplicated or unowned facts, copies of volatile facts, misleading status, and knowledge in the wrong
   home. Read [references/truth-audit.md](references/truth-audit.md) and follow its steps; it ends in a report
@@ -85,7 +88,7 @@ Five concerns, in order of leverage. Topology is deliberately last.
    document, so a reader can tell what still holds and what governs. When where something belongs is unclear, propose a
    place and agree it with the user. Each genre declares its update semantics and its place in the override chain.
    Live code outranks descriptions of current behavior; accepted specifications govern intended observable behavior;
-   the user's current instruction outranks stored guidance. The genre table and named default layout live in
+   the user's current instruction outranks stored guidance. The genre table and a worked default layout live in
    [references/default-layout.md](references/default-layout.md).
 
 4. **Truth maintenance.** One owner per fact, and the owner is the file someone must touch when the fact
@@ -95,7 +98,8 @@ Five concerns, in order of leverage. Topology is deliberately last.
 
 5. **Lazy topology.** Hub-and-spoke. Put a destination directly in the floor only when the agent must choose it
    there; route related destinations through a read-when hub before direct entries crowd the floor. Shard a hub
-   only when its own index no longer fits one comfortable read. Graphs emerge from evidence; never design one
+   only when its own index no longer fits one comfortable read. Past four documents of one type, propose moving them
+   into a folder named for the type. Graphs emerge from evidence; never design one
    up front.
 
 ## Cross-Agent Invariants
@@ -142,4 +146,5 @@ efficiency claims are hypotheses.
 - The floor is no longer than the work found it, or the report states what was relocated and where.
 - Both checkers pass, or every remaining finding is reported with a reason.
 - Structural moves, deferred decisions, and unverified claims are reported explicitly.
-- An audit ends with a dated record in the evaluations genre, not only a conversation reply.
+- An audit's measurements sit in a dated evidence file where the repository keeps evidence or the user asked for
+  one, and otherwise in the report.
