@@ -84,11 +84,10 @@ piece of content:
 | Reference | Understanding | Work | Someone looking one fact up mid-task | Instruction, narrative |
 | Explanation | Understanding | Study | Someone stepping back to understand why | Procedure, reference |
 
-Give each document one primary type, and keep content of another type off its main path. Move it to an existing
-document of that type when that document's reader needs it there, and link to it. Otherwise keep it in its own
-headed section. One
-document that mixes types for one reader beats several thin files. Report a classification with its evidence,
-the sentences or structure that place it.
+Give each passage the shape its reader needs. A document may combine types where one reader uses them together, as a
+README does. Keep a type's material off another type's main path only when it slows that path's reader. Then move it to
+an existing document of that type when that document's reader needs it there, and link to it, or keep it in its own
+headed section. Report a classification with its evidence, the sentences or structure that place it.
 
 - **Tutorial:** build toward a usable result with visible checkpoints. Explain only what keeps progress clear.
   Show file placement when it matters.
