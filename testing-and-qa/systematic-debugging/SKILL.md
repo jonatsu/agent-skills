@@ -29,7 +29,9 @@ test, check, hook, build, or review the same way before you call it a blocker or
    variable differs between runs. After three refuted hypotheses, recheck the reproduction
    and assumptions, widen the search, or consider whether the architecture needs discussion.
 4. **Fix and verify.** When the causal chain is supported, state it. When the required behavior is settled and
-   the fix is local, reversible, and in scope, make the smallest cause-level change. Run the reproduction and
+   the fix is local, reversible, and in scope, first turn the reproduction into a focused automated test where one
+   can state the expected behavior, and watch it fail, as `test-driven-development` describes. Then make the
+   smallest cause-level change. Run the reproduction and
    relevant regression checks, read their output, and report any remaining uncertainty. Some fixes change
    accepted behavior, architecture, compatibility, data preservation, risk, cost, or scope. Put such a choice to
    the user with its options and your recommendation.
