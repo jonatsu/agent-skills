@@ -76,9 +76,9 @@ find.
   session, or your own next step, inherits whatever state a stopping point leaves.
 - **One logical change per commit.** Keep a refactor, a feature, and a config change in separate commits. A
   mixed commit hides bugs and turns a revert into an all-or-nothing choice.
-- **Flag incomplete work rather than withholding it.** When a feature needs more slices than one merge should
-  expose, merge it behind a default-off flag instead of holding a long-lived branch. Incomplete work then reaches
-  the main line without becoming user-visible.
+- **Flag incomplete work rather than withholding it.** When a feature needs more slices than one merge should expose,
+  and merging to the main line is authorized, merge it behind a default-off flag instead of holding a long-lived branch.
+  Incomplete work then reaches the main line without becoming user-visible.
 - **Build for reversibility.** Prefer additive changes; they revert cleanly. Keep a modification to existing
   code minimal and focused, and pair a schema migration with its rollback. Put a deletion and its replacement
   in separate commits, so either half reverts alone.
