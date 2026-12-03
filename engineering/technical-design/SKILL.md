@@ -200,9 +200,11 @@ For bounded changes, state the affected boundary and baseline, explain the chang
 documentation. In arc42, sections 1 and 10 reference accepted requirements rather than restating them, and they do not
 acquire product authority. Section 9 links existing decisions rather than duplicating them.
 
-A design leads implementation, then follows it: once code exists, the code wins and the design is updated to match.
-The status line says so. Open items live in one questions register and one task ledger, linked from the design, never
-as "not designed" in its text. An item leaves the register or the ledger once it is settled or done, after its
+A design leads implementation, then follows it: once code exists, the design is updated to match the implementation
+detail it left open. A change to an accepted decision, guarantee, or interface goes to the design's owner before the
+design changes, and a mismatch the code introduced is a defect to fix, not a design update. The status line says so.
+Open items live in one questions register and one task ledger, linked from the design, never as "not designed" in its
+text. An item leaves the register or the ledger once it is settled or done, after its
 answer has moved into the design or the code.
 
 ## Write for the Reader
