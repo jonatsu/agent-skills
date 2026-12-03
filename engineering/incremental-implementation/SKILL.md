@@ -64,7 +64,9 @@ which change caused it.
 
 Beyond the review stages the plan places, decide from the code's complexity and the project's size whether a
 maintainability review should join the correctness review. An example is `clean-code-reviewer` beside
-`code-reviewer`. Ask the user for a ruling when unsure. Fold its findings in before the next slice builds on
+`code-reviewer`. Ask the user for a ruling when unsure. When a slice touches authentication, authorization, secrets,
+input parsing, deserialization, or an agent's tool surface, have someone other than the implementer run
+`security-review` on it before the next slice builds on it. Fold its findings in before the next slice builds on
 the code. A correctness review alone misses the naming, placement, and comments that make the next change hard to
 find.
 

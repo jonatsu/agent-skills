@@ -190,8 +190,9 @@ The plan must state who reviews, when, how, and what evidence closes the gate. P
 units and dependency order, not just in a closing recommendation:
 
 1. **Before implementation:** the implementer checks scope, prerequisites, required practices, test seams, and failure
-   or recovery scenarios. Give sensitive or irreversible work deeper scrutiny before coding; name an early independent
-   review when a concrete risk or repository requirement warrants its cost, such as one run with `plan-review`.
+   or recovery scenarios. Give sensitive or irreversible work deeper scrutiny before coding; name an independent
+   `plan-review` run before implementation for a plan with more than one substantive unit or with sensitive or
+   irreversible work; skip it only for a smaller plan, or at the user's direction.
 2. **During implementation:** perform self-review, the applicable test loop, coding-rule checks, and proportionate
    integration validation. Record observed results; a command written in the plan is not a result.
 3. **After a substantive unit:** an independent reviewer examines the exact change and its evidence before dependent
@@ -207,6 +208,9 @@ units and dependency order, not just in a closing recommendation:
    and from the design basis. Run the separate conformance review below. Before consequential external
    actions, review the exact proposed operation and obtain only authorization not already supplied. Unit approval does
    not supply deployment or risk acceptance.
+
+When a unit touches authentication, authorization, secrets, input parsing, deserialization, or an agent's tool
+surface, add a `security-review` stage for it, run by someone other than the implementer.
 
 Whenever an accepted spec, design, or plan governs the outcome, the final integration gate includes a
 conformance review. Dispatch it separately from the code review, so the code reviewer stays focused on correctness.

@@ -271,6 +271,12 @@ decisions, find the ones a reviewer would challenge, and resolve or explicitly d
 reason, or at the user's direction. A design handed to planning un-pressure-tested is the common source of a plan
 built on an unexamined choice.
 
+Then have the design reviewed by someone other than its author: a fresh subagent, lane, or session whose brief names
+`architecture-review` and supplies the design and its requirements. Fold each Must fix finding in before the
+confirmation, and show the rest with the synthesis. Skip it only for a small change whose design fits in its design
+basis, or at the user's direction. When no independent reviewer can run, say so in the synthesis, and leave the
+waiver to the user.
+
 Then present the complete design synthesis. Ask for one confirmation that it matches the user's understanding of the
 system to be planned. Only a confirmation given after every consequential decision confirms them; earlier confirmation
 of individual choices does not. A clear response to the synthesis is the confirmation and needs no repetition. For a
