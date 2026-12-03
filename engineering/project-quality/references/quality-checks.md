@@ -108,9 +108,10 @@ handles mistakes. Interfaces include commands, an API, configuration files, outp
 - Suitability for the task: does a typical task take only the steps it needs, with defaults that fit it?
 - Self-descriptiveness: can the user tell what the interface does and what state it is in, without reading the code?
 - Conformity with expectations: does it follow its platform's and its own conventions consistently?
-- Learnability: can a first-time user succeed with the help and examples it provides?
+- Learnability: can a first-time user succeed with the help and examples it provides, and explore it safely?
 - Controllability: where an action is costly or hard to undo, can the user stop it, preview it, or undo it?
-- Use error robustness: does it prevent likely mistakes, and do its errors say what went wrong and how to fix it?
+- Use error robustness: does it prevent likely mistakes, tolerate the ones it cannot prevent, and say what went
+  wrong and how to fix it?
 - User engagement, where people choose whether to keep using it: does it give them reason to trust it and come back?
 - Reach: where the people lines include users with different abilities, languages, or setups, can they all use it?
 
@@ -145,11 +146,12 @@ The qualities are project-level readings of these sources; none of them defines 
 
 - **ISO/IEC 25010:2023**, the product quality model. Maintainability is a product's capability to be modified by its
   intended maintainers effectively and efficiently, through modularity, reusability, analysability, modifiability,
-  and testability. Flexibility is its capability to be adapted to changes in requirements, contexts of use, or
-  environment; secondary sources list its sub-characteristics as adaptability, scalability, installability, and
-  replaceability. Interaction capability covers
-  appropriateness recognizability, learnability, operability, user error protection, user engagement, inclusivity,
-  user assistance, and self-descriptiveness. Organized, Changeable, Adaptable, Usable, and Documented draw on these.
+  and testability. Flexibility is its capability to be adapted to changes in its requirements, contexts of use, or
+  system environment, through adaptability, scalability, installability, and replaceability. The standard counts
+  adaptation within maintainability's scope too; the skill separates Changeable and Adaptable by who adapts the
+  project and why. Interaction capability covers appropriateness recognizability, learnability, operability, user
+  error protection, user engagement, inclusivity, user assistance, and self-descriptiveness; Usable's reach question
+  draws on inclusivity and user assistance. Organized, Changeable, Adaptable, Usable, and Documented draw on these.
 - **ISO 9241-110:2020**, interaction principles: suitability for the user's tasks, self-descriptiveness, conformity
   with user expectations, learnability, controllability, use error robustness, and user engagement. Usable follows
   them. ISO 9241-11:2018 defines usability as an outcome for specified users, goals, and context, which is why every

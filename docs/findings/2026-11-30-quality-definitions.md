@@ -1,6 +1,7 @@
 # What "Maintainable" and "User-Friendly" Mean in Standards and Research
 
-Date: 2026-11-30. Status: `project-quality` is built on these sources. The published ISO wording remains unread.
+Date: 2026-11-30. Status: `project-quality` is built on these sources. The full ISO texts beyond their definitions
+remain unread.
 
 Neither "maintainable" nor "user-friendly" is defined for a whole project by any standard. Standards define narrower
 qualities of a software product or an interactive system, and every one of them is relative to named users, goals,
@@ -19,9 +20,9 @@ standards were read through these routes instead:
 
 | Source | Read through | What it supplied |
 | -- | -- | -- |
-| ISO/IEC 25010:2023 | The IEEE and ISO/IEC vocabulary database for maintainability and flexibility; the final draft's free preview for interaction capability; the portal iso25000.com for the flexibility sub-characteristics | The maintainability, flexibility, and interaction capability characteristics |
+| ISO/IEC 25010:2023 | The IEEE and ISO/IEC vocabulary database, for all three characteristics by clause; a free sample of the published edition, for the scope and clauses 3.1 to 3.4.4 | The maintainability, flexibility, and interaction capability characteristics |
 | ISO 9241-11:2018 | Free preview | Usability as an outcome for specified users, goals, and context; it states that usability is wider than "ease-of-use" or "user friendliness" |
-| ISO 9241-110:2020 | Free preview, without Annex A | The seven interaction principles |
+| ISO 9241-110:2020 | Free preview of clause 4 and its table of recommendation categories, without clause 5 and Annex A | The seven interaction principles |
 | IEEE Std 610.12-1990 | Full text | Separate definitions of maintainability, extendability, and flexibility |
 | SEI CMU/SEI-2020-TR-006 and CMU/SEI-2022-TR-002 | Full text of the sections used | Maintainability as the work to modify, test, and maintain; extensibility through planned extension points; scenario-based analysis paired with metrics |
 | OpenSSF Best Practices criteria | Criteria source on GitHub | Documentation criteria, including keeping docs consistent with the current version |
@@ -43,9 +44,10 @@ standards were read through these routes instead:
 - **Product, code, or project.** ISO judges a product, the SIG certification model only source code, SEI an
   architecture, and OpenSSF and CHAOSS an open-source project. No standard judges a document set or a set of agent
   instruction files.
-- **Adapt and extend.** IEEE 610.12 treats flexibility as use in other applications or environments and extendability
-  as added capacity. ISO 25010:2023 makes flexibility a top-level characteristic that includes adaptation by end
-  users. SEI makes extensibility a separate attribute about planned extension points.
+- **Adapt and extend.** IEEE 610.12 treats flexibility as use in other applications or environments and extendability as
+  added capacity. ISO 25010:2023 makes flexibility a top-level characteristic for adaptation to changed requirements,
+  contexts of use, or system environment, and its maintainability note also covers adaptation and modification by end
+  users, so the two overlap. SEI makes extensibility a separate attribute about planned extension points.
 - **Documentation.** ISO 25010 mentions documentation only in passing. OpenSSF's silver level is the only source
   found that requires documentation to stay current, and the research names out-of-date docs as a reported problem
   without measuring its cost.
@@ -55,5 +57,6 @@ standards were read through these routes instead:
 
 ## Open Question
 
-The published ISO/IEC 25010:2023 wording, its table of sub-characteristics, and ISO/IEC 25023's measures were not
-read. The skill paraphrases where only the final draft or a secondary source was seen.
+ISO/IEC 25010:2023's Annex A, the notes under each definition, and ISO/IEC 25023's measures were not read. The final
+draft and the published edition agree wherever both were read. No edition of ISO/IEC 25023 aligned to the 2023 model
+is published; its revision, ISO/IEC DIS 25000-23.2, closed its draft vote on 2026-11-06.

@@ -10,13 +10,13 @@
 - Source: <https://webstore.iec.ch/en/publication/90024>; definitions read through the IEEE Computer Society and
   ISO/IEC JTC 1/SC 7 vocabulary database, <https://pascal.computer.org/sev_display/index.action>
 - License: `LicenseRef-Proprietary`
-- Version: edition 2.0, 2023-11-15; vocabulary database read 2026-11-30
+- Version: edition 2.0, 2023-11-15; vocabulary database read 2026-11-30 and 2026-12-03
 
 The standard supplied the maintainability, flexibility, and interaction capability characteristics and their
-sub-characteristics, which the qualities read at project level. The maintainability and flexibility definitions were
-read in the vocabulary database, and the flexibility sub-characteristics in the secondary portal
-<https://iso25000.com>. The interaction capability terms were read in the final draft's free preview, so they are
-paraphrased. No text was copied.
+sub-characteristics, which the qualities read at project level. The definitions and clause numbers of
+maintainability, flexibility, and interaction capability, with their sub-characteristics, were read in the vocabulary
+database, which cites the 2023 edition by clause. The scope and clauses 3.1 to 3.4.4 were also read in a free sample
+of the published edition. The wording is paraphrased; no text was copied.
 
 ### ISO: ISO 9241-11:2018 and ISO 9241-110:2020
 
