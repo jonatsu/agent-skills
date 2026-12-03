@@ -96,8 +96,9 @@ A check that passed before a later edit proves nothing.
 
 ## End the Run
 
-The run ends when every item has landed or waits on a parked question. It also ends before a step that is
-irreversible, reaches beyond this machine, or leaves the list's scope. Park that step instead of taking it.
+The run ends when every item has landed or waits on a parked question. A step that is irreversible, reaches beyond
+this machine, or leaves the list's scope is parked, not taken, and the run continues with every item that does not
+depend on it.
 
 To end, run the closing evidence after the last commit, then mark the goal met the way the harness expects. The
 stop clause lets the harness end a fully parked run through its normal completion path, but that run stopped
