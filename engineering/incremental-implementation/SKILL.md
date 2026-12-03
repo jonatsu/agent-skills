@@ -49,13 +49,15 @@ every named skill is loaded before its slice or reported as not applying.
 
 Land one slice at a time, and finish each before starting the next:
 
-1. **Implement** the smallest slice that produces a complete, observable behavior.
-2. **Verify** it with the repository's own commands, such as tests, build, type check, and lint. Run each
-   only where a change since its last run could affect its result. Add a test when the behavior has none (see
-   `test-driven-development`).
-3. **Commit** the verified slice as one logical change, with a message describing it, where commits are
+1. **Test first** where a focused automated test can state the slice's result: write it, run it, and watch it fail
+   for the expected reason, as `test-driven-development` describes. Where no focused test can, name the check that
+   will show the result.
+2. **Implement** the smallest slice that makes that test pass and produces a complete, observable behavior.
+3. **Verify** it with the repository's own commands, such as tests, build, type check, and lint. Run each
+   only where a change since its last run could affect its result.
+4. **Commit** the verified slice as one logical change, with a message describing it, where commits are
    authorized. Otherwise leave it as one reviewable, checkpointed unit.
-4. **Carry forward** to the next slice, and revisit a landed one only with cause.
+5. **Carry forward** to the next slice, and revisit a landed one only with cause.
 
 Verify each slice before writing the next: a bug carried past its slice makes every later slice suspect and hides
 which change caused it.
