@@ -1,6 +1,6 @@
 ---
 name: writing-specs
-description: Write the spec for a product, app, tool, or feature from an accepted direction or bounded request, as a reviewable requirements specification of its actors, user journeys, observable behavior, constraints, acceptance, non-goals, and change authority. Use when writing or refining a spec, PRD, SRS, requirements, user journeys, or acceptance criteria; not for ideation, architecture, implementation planning, or repository instructions.
+description: Write the spec for a product, app, tool, or feature from an accepted direction or bounded request, as a reviewable requirements specification of its actors, user journeys, observable behavior, constraints, acceptance, non-goals, and change authority, or review an existing spec for readiness. Use when writing, refining, or reviewing a spec, PRD, SRS, requirements, user journeys, or acceptance criteria, or when checking requirements for gaps; not for ideation, structural decisions (architecture-review), checking an implementation against its spec (conformance-review), implementation planning, or repository instructions.
 license: MIT
 metadata:
   author: Joonas Onatsu
@@ -13,6 +13,11 @@ or feature must do. It states who uses it, what they do with it, the behavior th
 respect, how acceptance is judged, what is out of scope, and who may change the spec. It names no components, files,
 or tasks; the design and the plan own those. Keep it the smallest durable contract that preserves intent. The spec owns
 intended observable behavior; it does not describe current code merely because that code exists.
+
+## Review an Existing Spec
+
+When asked to judge an existing spec or its requirements, follow [Review a Spec](references/review.md).
+A review request authorizes a report only. Leave the spec untouched and end the review with the report.
 
 ## Establish the Spec Basis
 
@@ -170,9 +175,9 @@ Explain each domain concept, actor role, and external system where the spec firs
 governing sources, and versions once, in the preamble. Lead each sentence with the requirement or behavior, and append
 an identifier only where traceability needs it.
 
-## Review, Accept, and Revise
+## Spec Quality Checklist
 
-Before asking for acceptance, check that:
+Before asking for acceptance or reporting a review, check each item below.
 
 - purpose, actors, scope, non-goals, and terminology agree;
 - each requirement is observable, necessary, and implementation-neutral at the appropriate boundary;
@@ -184,6 +189,8 @@ Before asking for acceptance, check that:
 - remaining questions are explicitly nonblocking or have an owner and consequence; and
 - the complete document passes the `plain-language-writing` **reader-ready** pass.
 
+## Accept and Revise
+
 Present the complete spec synthesis, then ask for one confirmation that it matches the intended behavior. A clear
 response accepting that synthesis is sufficient and needs no repetition. Saving a proposed draft does not make it
 accepted, and accepting it does not authorize technical design or implementation unless the request already supplied
@@ -194,8 +201,7 @@ and released behavior. Mark dependent artifacts stale until their owners reconci
 or product scope to `idea-brainstorming`, and internal architecture consequences to `technical-design`.
 
 When implementation exists and the user asks whether it matches the accepted spec, route the comparison to
-`conformance-review`. This skill owns authoring and authorized revision of intended behavior; it does not judge
-implementation evidence.
+`conformance-review`.
 
 ## Handoff
 
