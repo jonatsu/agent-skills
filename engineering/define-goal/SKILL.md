@@ -135,4 +135,5 @@ Run the verification as the last step, after the last change, so the passing out
 the transcript; a check that passed before a later edit no longer proves anything, the closing review included.
 No harness passes a goal to a subagent, so restate in each brief the criteria that lane owns. When a stop
 condition fires, stop and report which one, with the evidence, rather than working around it. Declare the goal
-met only when every success criterion has its verification output in hand.
+met only when every success criterion has its verification output in hand. A run that ends on a stop condition is
+stopped, not met: report it as stopped, even where the harness records it as met.

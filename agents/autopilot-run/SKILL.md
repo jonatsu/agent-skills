@@ -28,7 +28,8 @@ alone.
    exists. At its top, write the run rules from [During the Run](#during-the-run) as five short lines. Some
    harnesses drop a loaded skill at compaction, and the ledger is what the run re-reads.
 
-2. **Write the goal condition.** Tie it to the ledger, and give it three parts:
+2. **Write the goal condition.** The `define-goal` skill owns the condition's form; write it with that skill when it
+   is available. Tie it to the ledger, and give it three parts:
 
    - the end state: every item shows a landed commit or a parked question in the ledger;
    - the closing evidence: a command whose output proves the end state, run after the last commit. For example,
@@ -38,8 +39,7 @@ alone.
 
    Add the boundaries the run keeps, such as no push, no deploy, and no real credentials. Pair them with the
    instruction "park those steps and continue". Without the stop clause, a judge keeps rejecting a run that can
-   only wait, and the agent repeats a status line for hours. The `define-goal` skill covers condition writing in
-   depth.
+   only wait, and the agent repeats a status line for hours.
 
 3. **Preflight the commands.** List the commands the run will need: tests, builds, commits, and anything a
    subagent will run. Run each one once now, in the exact shape the run will use, and watch for a prompt. When
@@ -99,8 +99,9 @@ The run ends when every item has landed or waits on a parked question. It also e
 irreversible, reaches beyond this machine, or leaves the list's scope. Park that step instead of taking it.
 
 To end, run the closing evidence after the last commit, then mark the goal met the way the harness expects. The
-stop clause makes a run whose remaining items are all parked count as met, so the normal completion path applies
-in every harness. Then end the turn with a report the returning user can act on:
+stop clause lets the harness end a fully parked run through its normal completion path, but that run stopped
+rather than finished. End the turn with a report the returning user can act on. Open it with the outcome, complete
+when every item landed or stopped when any is parked, then list:
 
 - each landed item with its commit;
 - each parked question, with its options and your recommendation;
