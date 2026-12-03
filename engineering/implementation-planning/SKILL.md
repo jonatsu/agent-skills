@@ -219,12 +219,12 @@ spec, design, and plan locations and the base and head revisions. Record its mat
 review record as the code review's. Both close before the gate does, so the conformance review adds a reviewer, not a
 parallel approval path.
 
-By default, plan one focused independent review per substantive unit, then the final integration code review and the
-conformance review for multi-unit changes. Hand each reviewer a compact brief: base and head revisions, the relevant
-diff and contracts, test evidence, and open findings. Reuse the unit reviewer and unchanged evidence across units.
-Broaden a recheck only for changed scope, new failures, or a concrete dependency impact, rather than replaying the
-session or reviewing every file or commit separately. Scale the strategy to the work instead of imposing independent
-agents or a full audit on every minor edit.
+By default, plan one focused independent review per substantive unit, then the final integration code review for
+multi-unit changes, and the conformance review whenever an accepted spec, design, or plan governs the outcome. Hand each
+reviewer a compact brief: base and head revisions, the relevant diff and contracts, test evidence, and open findings.
+Reuse the unit reviewer and unchanged evidence across units. Broaden a recheck only for changed scope, new failures, or
+a concrete dependency impact, rather than replaying the session or reviewing every file or commit separately. Scale the
+strategy to the work instead of imposing independent agents or a full audit on every minor edit.
 
 Review may be performed by a person, another agent, or a separate session where the environment and authorization allow.
 Naming a reviewer does not authorize subagent or model calls or their cost. If required independent review is
