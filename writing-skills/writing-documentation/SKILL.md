@@ -399,6 +399,10 @@ When you move a topic out of a document, search the result for that topic's own 
 they appear only where the document mentions the topic on purpose. A check that nothing was lost cannot show
 this.
 
+A docs set serves the project's newcomers and maintainers: a newcomer gets from a clean checkout to first use, a
+maintainer finds what a change needs, and every claim matches the current version. `project-quality` walks those
+scenarios across the whole project.
+
 ## Review and Finish
 
 1. Settle the document's claims, type, examples, and organization.

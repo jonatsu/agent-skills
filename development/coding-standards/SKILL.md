@@ -17,6 +17,10 @@ Preserve existing guarantees unless an authorized change requires otherwise. Kee
 scoped, and write for the next reader: clarity over cleverness. Complexity is code a reader cannot grasp
 quickly, or that invites bugs on the next change; keep every change from adding it.
 
+Code is one surface of a project its people must be able to change, extend, and adapt. Keep each change local, give
+each addition a seam once a second instance of its kind exists, and keep personal paths, hosts, and accounts out of
+code. `project-quality` judges the project as a whole.
+
 Load a reference when its concern is in play:
 
 - SOLID design, the refactoring-discipline rule, the performance checklist, and pre-commit quality gates:

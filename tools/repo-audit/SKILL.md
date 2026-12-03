@@ -22,6 +22,9 @@ Run the kind the request names, and both when it asks for a full audit. The requ
 such as one language, a category such as security, or everything. Audit only that focus, and name what you left
 out.
 
+These audits cover what the checks catch and what the repository tracks. Whether the project as a whole is easy to
+use, adapt, and maintain belongs to `project-quality`, which may bring this audit in for its hygiene surface.
+
 The audit is read-only. Every change to configuration, code, or tracked files waits for the user's decision on
 that specific finding. Enabling a rule rewrites code across the tree, and suppressing one removes protection.
 Untracking a file or rewriting history can lose data.
