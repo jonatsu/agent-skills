@@ -222,6 +222,15 @@ that adds a sticky header and a 20-pixel icon button, and rerun with at least tw
 has no trigger for contrast, alt text, ARIA, or a procurement conformance report (VPAT); add one only if a
 trigger evaluation shows misses.
 
+### `project-quality`
+
+`engineering/project-quality` shipped on static review and two read-only Codex design reviews, with no evals and its
+routing unmeasured. Add `evals/behavior.json` with fixtures for a messy existing repository (review), a fix round on
+approved findings, and a new project with no quality bar (set the bar through `define-goal` and through
+`repo-setup`'s bootstrap). Then compare routing before and after the change on five request types, three runs each:
+a repository bootstrap, a new project's goals, a direct design request, a whole-project refresh, and a request for
+one surface that belongs to a specialist. State the run count to me before starting.
+
 ## Compare `skill-forge` With Anthropic's `skill-creator` Plugin
 
 Check `skill-forge` against Anthropic's official `skill-creator` plugin, including the assets that ship beside the
