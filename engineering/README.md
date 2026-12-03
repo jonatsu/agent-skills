@@ -42,10 +42,12 @@ flowchart TD
     plan -->|attended run| code
     goal --> code[Code<br/>incremental-implementation]
     code --> report[Conformance report<br/>conformance-review]
-    report --> done([Verified, merged work])
+    report --> done([Verified work, merged when authorized])
 
     report -.->|mismatch in the code| code
-    report -.->|mismatch in a document| design
+    report -.->|requirement gap or change| spec
+    report -.->|technical gap| design
+    report -.->|evidence gap| plan
     plan -.->|design gap| design
     design -.->|purpose or scope changed| draft
 ```
