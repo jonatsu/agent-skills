@@ -115,9 +115,10 @@ Tag each material finding `F1`, `F2`, and so on, ordered by tier. For each findi
 - the evidence that would close the finding.
 
 Give each finding a tier by its consequence. **Must fix** applies when the mismatch breaks accepted behavior, a design
-guarantee, a safety boundary, or compatibility. **Should fix** applies when it adds unplanned scope, leaves a governing
-document stale, or rests on evidence too narrow to prove its claim. **Consider** covers drift with no behavioral
-consequence; report at most five, and say how many you left out.
+guarantee, a safety boundary, or compatibility, or when a check the governing documents require, such as a rollback,
+recovery, or acceptance test, has no evidence and the user has not waived it. **Should fix** applies when it adds
+unplanned scope, leaves a governing document stale, or rests on evidence too narrow to prove its claim. **Consider**
+covers drift with no behavioral consequence; report at most five, and say how many you left out.
 
 Inside an enclosing review, use its severity vocabulary and output format. Put a finding at a changed line only when
 that line materially causes or exposes it; broader drift belongs in the review summary. Dispatched as a final
