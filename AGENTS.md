@@ -14,6 +14,7 @@ Read the focused source before acting:
   record which reviews are still outstanding.
 - `TODO.md` holds the skill backlog and unevaluated candidate sources. An entry leaves it once it is done,
   handled elsewhere, or stale, after anything a later reader needs has moved to its durable home.
+- `docs/findings/README.md` indexes past findings by symptom. Open the matching note when its symptom appears.
 
 ## Commands
 
