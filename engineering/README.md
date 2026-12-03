@@ -95,25 +95,26 @@ that takes it over moves the draft into its own home and rewrites it there, so t
 it became.
 
 **Spec.** `writing-specs` turns an accepted direction into the spec described above. It is ready when a designer
-can realize it without inventing product policy.
+can realize it without inventing product policy. Its review branch judges an existing spec against the same standard.
 
-**Design.** `technical-design` decides how the system realizes the spec, or the accepted request when there is no
-spec: architecture, interfaces, data flow, failure and recovery, compatibility, migration, and rollout. Before
-it hands off, `interview-me` pressure-tests its load-bearing, hard-to-reverse decisions, and the user confirms the
-whole design once. Its "Settle System Qualities" step runs `system-design`, which turns quality targets into
-numbers, estimates capacity, and shapes components, data, and deployment around them. A sizing question on its
-own goes straight to `system-design`.
+**Design.** `technical-design` decides how the system realizes the spec, or the accepted request when there is no spec:
+architecture, interfaces, data flow, failure and recovery, compatibility, migration, and rollout. Before it hands off,
+`interview-me` pressure-tests its load-bearing, hard-to-reverse decisions, `architecture-review` reviews it
+independently, and the user confirms the whole design once. `architecture-styles` helps choose the application's
+structure. Its "Settle System Qualities" step runs `system-design`, which turns quality targets into numbers, estimates
+capacity, and shapes components, data, and deployment around them. A sizing question on its own goes straight to
+`system-design`.
 
-**Plan.** `implementation-planning` turns the accepted design into dependency-ordered units, each with its
-verification and its review stage: before implementation, after each substantive unit, after corrections, and at
-final integration. The final integration gate includes the conformance review. Its Planning Terms section defines the
-words the planning and execution skills share: roadmap item, outcome, run, implementation plan, unit, slice,
-execution record, and follow-up.
+**Plan.** `implementation-planning` turns the accepted design into dependency-ordered units, each with its verification
+and its review stage: before implementation, after each substantive unit, after corrections, and at final integration.
+The final integration gate includes the conformance review. A plan with several units or risky work gets a `plan-review`
+before it is built. Its Planning Terms section defines the words the planning and execution skills share: roadmap item,
+outcome, run, implementation plan, unit, slice, execution record, and follow-up.
 
-**Run goal.** `define-goal` turns the plan's final gate, or a bounded request's own result, into a goal: an
-objective, success criteria, the verification that proves them, boundaries, and stop conditions. It sets that goal
-in the running harness's goal loop, so an unattended run keeps working until the evidence exists. An attended run
-may skip it.
+**Run goal.** `define-goal` turns the plan's final gate, or a bounded request's own result, into a goal: an objective,
+success criteria, the verification that proves them, boundaries, and stop conditions. It sets that goal in the running
+harness's goal loop, so an unattended run keeps working until the evidence exists. An attended run may skip it. For an
+unattended run on a task list, `autopilot-run` covers the handover before the user leaves and the run itself.
 
 **Code.** `incremental-implementation` lands one verified slice at a time, test-first through
 `test-driven-development` where a focused test can state the result, keeping every commit green and reversible.
