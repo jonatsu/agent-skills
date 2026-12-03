@@ -124,7 +124,9 @@ them.
 ## Review lanes
 
 The plan names an independent review after each substantive unit and at final integration. Each harness supplies
-that reviewer in its own way, as a subagent, a separate session, or a review skill run in the main session.
+that reviewer in its own way, as a subagent or a separate session. A review skill the implementer runs in its own
+session is a self-review: it fills an independent gate only where the plan allows a documented self-review for that
+unit, as `implementation-planning` does for small, low-impact changes.
 Whichever supplies it, `change-review` holds the method a correctness reviewer applies.
 
 ## Skills used at any stage

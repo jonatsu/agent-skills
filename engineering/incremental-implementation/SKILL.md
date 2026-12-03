@@ -26,7 +26,8 @@ an unattended run, set them yourself and record each one in the ledger as a judg
 The work is done when every slice has landed green. Where a spec, technical design, or implementation plan
 governs it, done also requires a separately dispatched conformance review against those documents that finds no
 material mismatch. A plan from `implementation-planning` already schedules that review as its final gate; this
-covers the plan-less path too. Skip it only with a stated reason, or at the user's direction.
+covers the plan-less path too. Skip it only at the user's direction, and record the waiver and the documents it
+covers in the execution record.
 
 Dispatch the review after the last slice lands. Send it to a fresh subagent or review lane whose brief names
 `conformance-review` and supplies each governing document with its revision and the delivered change. The
