@@ -1,6 +1,6 @@
 ---
 name: architecture-review
-description: Review a software architecture for soundness, whether a design document, ADR, or spec before it is built, or an existing system's structure. Use when asked whether a design or architecture is sound, to review a design or ADR before committing to it, or what breaks if a structural decision is wrong. Writing a design goes to technical-design, a structural decay audit of a codebase to brooks-audit, and a code change to change-review.
+description: Review a software architecture for soundness, whether a design document, ADR, or spec before it is built, or an existing system's structure. Use when asked whether a design or architecture is sound, to review a design or ADR before committing to it, or what breaks if a structural decision is wrong. Writing a design goes to technical-design, a whole project's upkeep and usability to project-quality, and a code change to change-review.
 license: MIT
 metadata:
   author: Joonas Onatsu
@@ -20,7 +20,8 @@ requirements it claims to realize: load and data volume, growth, availability an
 compliance, and who owns each part. When the design depends on a requirement nobody stated, report the gap as a
 finding, and judge against what the documents do state.
 
-For an existing system, map its structure with `brooks-audit` when it is available. Read the code that holds each
+For an existing system, map its structure first: the top-level modules, the dependencies between them and their
+direction, any cycles, and where the domain's boundaries and terms sit in the code. Read the code that holds each
 boundary in question, and ground each dependency in its real callers with the language server's references and
 call hierarchy.
 

@@ -1,8 +1,8 @@
 # Maintainability Review
 
 Load this when reviewing a change for maintainability: whether the next engineer can read and change it without
-the author there to explain it. Correctness belongs to `change-review`, and design decay across modules to
-`brooks-review`.
+the author there to explain it. Correctness belongs to `change-review`, and structure across modules to
+`architecture-review`.
 
 ## Standards, in Order of Authority
 

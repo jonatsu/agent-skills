@@ -1,6 +1,6 @@
 ---
 name: change-review
-description: Review a code change, such as a diff, commit range, branch, or pull request, for correctness bugs, broken project rules, and performance risks before it merges. Use when asked to review a change or pull request, to find bugs in it, or whether it is ready to merge. Maintainability and coding standards go to coding-standards, design decay to brooks-review, a security audit to security-review, and checking work against its spec to conformance-review.
+description: Review a code change, such as a diff, commit range, branch, or pull request, for correctness bugs, broken project rules, and performance risks before it merges. Use when asked to review a change or pull request, to find bugs in it, or whether it is ready to merge. Maintainability and coding standards go to coding-standards, the structure it bends to architecture-review, a security audit to security-review, and checking work against its spec to conformance-review.
 license: MIT
 metadata:
   author: Joonas Onatsu
@@ -23,7 +23,7 @@ questions to their own reviews, and recommend one in the report when the change 
 - **Maintainability.** Naming, size, nesting, duplication, and comments belong to `coding-standards` and the
   language's style skill. Report one here only when it hides a bug.
 - **Design decay.** When the change spreads one decision across unrelated modules, adds a dependency against the
-  layering, or bends the domain model to fit, recommend `brooks-review`.
+  layering, or bends the domain model to fit, recommend `architecture-review` for the structure it bends.
 - **Security.** Report an exploitable defect you can see, such as unparameterized SQL, as a finding. When the
   change touches authentication, secrets, input parsing, deserialization, or an agent's tool surface, also
   recommend `security-review` for the whole boundary.

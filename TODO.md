@@ -255,17 +255,16 @@ material than to hardening's configure-and-verify lane. Decide placement as part
 Related and unfinished: post-quantum crypto has no upstream answer either; the two Yocto-native candidates
 (`meta-oqs`, `meta-quantum-safe`) are both self-described as experimental and never compared.
 
-## Compute the Brooks Health Scores in a Script
+## Re-review the Retired Brooks Skills
 
-The six `brooks-*` skills ask the model to compute scores in prose. `references/common.md` gives a base score of
-100 with per-finding deductions by strictness preset, and `brooks-health/health-guide.md` redistributes dimension
-weights, floors and rounds them, and then needs a rule that two runs must agree. That arithmetic belongs in code.
-Add a small script to each package that takes the finding counts, the preset and the skipped dimensions and prints
-the score, keep the tables as its data, and have each guide say to run it and report its number. Each package
-carries its own copy, because a skill may not run another skill's script. A prompt audit on 2026-11-18 raised it
-as two findings with no replacement text. Move two related rules into the same script: `brooks-debt`'s Pain times
-Spread priority bands, and `brooks-health`'s caps on how many findings to report, which become a documented input
-limit while the prose says to report the most severe findings.
+The six `brooks-*` skills under `code-health/` are vendored from brooks-lint and no longer deployed, while the
+pipeline's own skills are defined first; `project-quality` now owns whole-project quality. Decide for each whether to
+keep, rewrite, or archive it. Their overlaps: `brooks-health` and `project-quality` answer the same requests;
+`brooks-sweep` fixes autonomously after one consent, against `project-quality`'s approved-findings fix; and
+`brooks-audit`'s onboarding tour overlaps the newcomer walkthrough. Their reports compute 100-point health scores in
+prose, which the repository's report shape rules out. If a skill is kept, move that arithmetic into a script per
+package with the tables as its data, and move `brooks-debt`'s pain-times-spread bands and `brooks-health`'s finding
+caps into the same script.
 
 ## Bare-Metal Conventions for `arm-assembly`
 

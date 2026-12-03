@@ -136,8 +136,8 @@ Report a finding only when its evidence holds, and put every suspicion under Unv
 percentages, and health totals, because they claim a measurement nobody made; a count of findings is fine. A
 clean result is the verdict, the scope, and the next checks.
 
-The vendored brooks skills keep their upstream format. A report that is not a review, such as a diagnosis or
-research notes, is outside this shape.
+The retired brooks skills under `code-health/` keep their upstream format. A report that is not a review, such as a
+diagnosis or research notes, is outside this shape.
 
 ## Writing Documentation
 
