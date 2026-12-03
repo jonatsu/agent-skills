@@ -83,6 +83,8 @@ restructuring, and `Not ready` when they do.
 
 Always report as a finding, at the tier its consequence sets:
 
+- a root instruction file without its orientation, or one whose stack, commands, or layout no longer match the
+  repository;
 - an instruction file that has accumulated incident narrative, dated measurements, commit identifiers, or
   superseded-state history in place of imperative rules, and the always-loaded cost that imposes;
 - a file that includes another, such as through an `@path` import, and also restates, summarizes, or points

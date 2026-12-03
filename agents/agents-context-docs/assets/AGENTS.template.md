@@ -17,27 +17,35 @@
   Delete any section the repository does not justify; an empty section costs the
   same as a full one.
 
-  Fill these from the ecosystem the repo actually has: its manifest, its
-  runner, its conventions. If the repo has no ecosystem yet, delete the
-  Commands and Environment sections rather than guessing one: a greenfield repo
+  Stack, Commands, and Layout are the orientation every root file keeps, even
+  where the facts are derivable. Fill them from the ecosystem the repo actually
+  has: its manifest, its runner, its layout. If the repo has no ecosystem yet,
+  leave out Stack and Commands rather than guessing one: a greenfield repo
   should not be committed to a package manager or test runner by its
   instruction file.
 -->
 
+## Stack
+
+- `<languages and versions>`, built with `<toolchain>`; versions are pinned in `<file>`.
+
 ## Commands
 
-\<Only invocations carrying something the runner does not state. The agent can read the runner's own recipe
-list, so do not transcribe it here. Delete this section entirely if the repo has no runner yet.>
+\<One line per routine task with the exact command and its flags, using the runner's recipe name where one exists.
+Name each routine task once; the runner keeps its full recipe list.>
 
-- `<command>`: `<the constraint or reason that is not in the runner>`
+- Build: `<command>`
+- Test everything: `<command>`; one test: `<command>`
+- Lint and format: `<command>`
+- Run: `<command>`
 
-## Architecture
+## Layout
 
-<What the directory tree does not reveal. Delete this section rather than
-pasting a tree the agent can produce with one listing command.>
+\<One line per top-level area a newcomer must tell apart: what it holds, and which kind of change goes there. Not a
+file tree.>
 
-- `<dir>` owns `<responsibility>`; `<other dir>` looks similar but is `<status>`
-- `<boundary>` exists because `<reason>`
+- `<dir>/`: `<what it holds>`; `<which changes go here>`
+- `<dir>/` looks like `<other dir>/` but is `<status>`; `<boundary>` exists because `<reason>`
 
 ## Conventions
 
@@ -123,9 +131,12 @@ description of automatic loading.
 
 ## Update triggers
 
-\<Delete if nothing here drifts against a source. Otherwise: freshness is part of done-ness, so when the left
-changes, update the right in the same change.>
+\<Keep the first two rows, which hold the orientation current; delete the section only when the repo has no
+manifest or runner yet. Freshness is part of done-ness, so when the left changes, update the right in the same
+change.>
 
 | When this changes | Update |
 | -- | -- |
+| `<manifest>`, `<runner file>`, `<toolchain pin>` | Stack and Commands above |
+| A top-level directory appears or goes | Layout above |
 | `<source of truth>` | `<doc or file that must resync>` |

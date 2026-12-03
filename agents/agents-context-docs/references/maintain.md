@@ -38,7 +38,7 @@ Use these defaults where their conditions hold:
 ## Content Decisions
 
 Retain content that provides a verified constraint, rationale, ordering dependency, environment quirk, failure
-mode, or source-of-truth distinction. Remove generic advice, obvious code descriptions, runner transcriptions,
+mode, or source-of-truth distinction. Remove generic advice, obvious code descriptions, full recipe lists,
 review-date theatre, and duplicated README content. Replace a tutorial on a well-known tool with its name and
 the ways this repository differs.
 
@@ -74,6 +74,9 @@ Check the resulting file as a whole, not only the lines the edit touched.
 `../scripts/check-agent-context.py` answers the last three mechanically; the first is a judgment call and stays
 with the agent.
 
+- The orientation is present and matches the repository: the stack, a command for each routine task, and one line
+  per top-level area. When the manifest or runner changes, update Stack and Commands; when a top-level area appears
+  or goes, update Layout.
 - Runnable commands appear early enough to be found, and carry the flags and constraints their runner does not
   state.
 - Boundaries are collected rather than scattered, so an agent can find what it must never do without reading

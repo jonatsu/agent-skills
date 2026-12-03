@@ -93,6 +93,13 @@ some other repository using that tool; otherwise name the tool and keep only wha
 test** asks whether the instruction changes likely agent behavior. Retain a derivable fact only when it adds a
 reason, constraint, ordering dependency, or failure mode that the source does not show.
 
+Every root instruction file opens with a short **orientation**, even where its facts are derivable, because an agent
+without it spends its first steps rediscovering them or guesses. The orientation names the languages and toolchain,
+with where versions are pinned; the exact command for each routine task, such as build, test, a single test, lint,
+format, and run; and one line per top-level area saying what it holds and which kind of change goes there. Write one
+line per fact, and leave the runner's full recipe list in the runner and the file tree to the filesystem. The cache
+and behavior tests apply to everything beyond the orientation.
+
 A passage costs its size times how often it loads. A sentence in a root instruction file is paid by every
 session; the same sentence in a document reached by a pointer is paid only when followed. Weigh every addition
 and every cut by that product. An `@path` import moves text without saving any, because the imported file loads

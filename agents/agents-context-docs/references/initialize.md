@@ -25,10 +25,11 @@ differences, and client exposure, then ask whether to retain one or merge them.
 Inspect authoritative local sources: manifests, task runners, continuous-integration workflows, toolchain
 pins, contributor documentation, repository history, enforcement mechanisms, and the real directory structure.
 
-Write only verified facts that pass the cache and behavior tests in `SKILL.md`. Prioritize non-obvious
-constraints, reasons, ordering, silent failures, source-of-truth boundaries, and how existing enforcement
-affects agent work. Do not copy a command catalog, directory listing, README, generated output, or third-party
-guidance into context.
+Write the orientation from these sources first: the stack, the command for each routine task, and one line per
+top-level area, as `SKILL.md` describes. Beyond it, write only verified facts that pass the cache and behavior tests.
+Prioritize non-obvious constraints, reasons, ordering, silent failures, source-of-truth boundaries, and how existing
+enforcement affects agent work. Do not copy a runner's full recipe list, a file tree, a README, generated output, or
+third-party guidance into context.
 
 When ecosystems disagree or none has been chosen, ask only if the answer changes the context. Otherwise omit
 unsupported sections.

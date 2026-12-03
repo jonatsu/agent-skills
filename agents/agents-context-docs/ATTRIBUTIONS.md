@@ -54,6 +54,25 @@ No prose was copied or adapted due to the license. Independently expressed ideas
 frequency, the "true in any repository using the tool" test, self-duplication through file inclusion, tool and field
 descriptions as always-loaded text, and a rule repeated for emphasis counting as one rule.
 
+### GitHub: Adding Repository Custom Instructions for GitHub Copilot
+
+- Source: <https://docs.github.com/en/copilot/how-tos/configure-custom-instructions/add-repository-instructions>
+- License: `CC-BY-4.0`
+- Version: read 2026-12-03
+
+Independently expressed idea: an instruction file names the tech stack, the main folders, and the exact steps for each
+build and test task, which shaped the orientation's Stack, Layout, and Commands sections. No text was copied.
+
+### Gloaguen et al.: "Evaluating AGENTS.md" (ETH Zurich)
+
+- Source: <https://arxiv.org/abs/2602.11988>
+- License: `LicenseRef-Proprietary`
+- Version: v3, 2026-09-29
+
+The study found that repository overviews in context files did not help agents reach the relevant files sooner and
+that context files raised inference cost. It kept Layout to one purpose line per area instead of an overview or a
+file tree. No text was copied.
+
 ### Chad Stamm (RUMO): "How to Create Context Documents for AI Agents"
 
 - Source: <https://www.withrumo.com/blog/how-to-create-context-documents-for-ai-agents>

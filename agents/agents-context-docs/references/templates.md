@@ -13,13 +13,20 @@ repository knowledge earns the recurring context cost.
 - The project goals live in [<goals file or section>](<path>): <owner> decides any change to them; stop and ask
   before work that would break them.
 
+## Stack
+
+- `<languages and versions>`, built with `<toolchain>`; versions are pinned in `<file>`.
+
 ## Commands
 
-- `<command>`: `<constraint or reason the runner does not state>`
+- Build: `<command>`
+- Test everything: `<command>`; one test: `<command>`
+- Lint and format: `<command>`
+- Run: `<command>`
 
-## Architecture
+## Layout
 
-- `<path>` owns `<responsibility>`; `<similar path>` has `<different status>`.
+- `<dir>/`: `<what it holds>`; `<which changes go here>`
 
 ## Conventions
 
@@ -74,8 +81,9 @@ enumerate the genres beneath the hub. Which documents exist and how they are org
 `context-architecture` skill's job. Its worked default layout puts findings in `docs/findings.md`, split into
 `docs/findings/` once it passes 2,000 words, and an existing repository convention wins over both.
 
-Delete sections that would contain a runner transcription, directory listing, generic advice, or README
-summary. The fillable version is `../assets/AGENTS.template.md`.
+Keep Stack, Commands, and Layout: they are the orientation `SKILL.md` requires, one line per fact. Delete other
+sections that would contain a runner's full recipe list, a file tree, generic advice, or a README summary. The
+fillable version is `../assets/AGENTS.template.md`.
 
 Keep `Writing` by default. It sets the writing standard for every document the repository's agents produce, so
 documents written without a writing skill still follow it. Delete it only when the repository's own writing
