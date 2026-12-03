@@ -43,7 +43,8 @@ alone.
 
 3. **Preflight the commands.** List the commands the run will need: tests, builds, commits, and anything a
    subagent will run. Run each one once now, in the exact shape the run will use, and watch for a prompt. When
-   one prompts, rewrite it into a shape that does not, or ask the user to allow it. Confirm that anything the run
+   one prompts, rewrite it into a shape that does not, or ask the user to allow it. When neither works, park the
+   items that need that command, with every item that depends on them, before arming. Confirm that anything the run
    needs unlocked lasts until morning, such as a commit-signing agent or an MCP server login.
 
 4. **Name the harness settings.** Some settings make a stall end on its own. Name the ones that apply from
@@ -58,7 +59,7 @@ The handover is done when all of these hold:
 
 - the ledger holds the list and the run rules;
 - the condition has all three parts;
-- every preflight command ran without a prompt, or the user knows which one will prompt;
+- every preflight command ran without a prompt, or the items that need it are parked;
 - the user knows which harness settings apply;
 - the user has the arming command.
 
