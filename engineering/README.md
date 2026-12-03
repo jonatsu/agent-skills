@@ -10,6 +10,45 @@ direction.
 No agent loads this file. Agents reach the pipeline through each skill's description and the handoff each skill
 names. The intended reader is whoever changes a pipeline skill or reviews the pipeline as a whole.
 
+## Principles
+
+The pipeline lets an agent take work from an unformed idea to verified, landed work while the user stays in charge of
+direction, and without the user having to keep steering it. The user should not need to remind agents to set goals,
+write things down, test first, review independently, or keep the project usable and maintainable: the skills carry
+that, and each one hands to the next at the right moment. A review of the pipeline judges the skills and this document
+against these principles.
+
+01. **Direction belongs to the user; execution belongs to the agent.** The user decides goals, scope, product policy,
+    and anything hard to reverse or outward-facing. Inside a settled direction, the agent proceeds without asking for
+    approval at every step, and asks only when a decision is genuinely the user's.
+02. **Goals and constraints bound everything.** Project goals, constraints, and the quality bar sit above the chain.
+    Every later document stays inside them, and every piece of work carries goals and a success signal sized to it.
+    Goals can be several, ranked or equal, and they mature as the design does; conflicts are surfaced, never resolved
+    silently.
+03. **A chain of documents, each with one owner.** The idea draft, spec, design, plan, run goal, code, and conformance
+    report each answer one question and are written by one skill. A later stage never decides what an earlier one
+    owns; it routes back. A document is skipped when its question is already answered, never written just to fill a
+    stage.
+04. **Proportion.** A small, clear change takes the short path; a large or uncertain one gets the full chain. The
+    skills pick the lightest path that is still safe, and say when work has outgrown it.
+05. **Evidence before claims.** Done means verified by output produced after the last change: tests that went red
+    before green, checks that pass, and a conformance review against the governing documents. A run that stopped is
+    reported as stopped, never as met.
+06. **Independent review at the gates.** Correctness, plan, design, security, conformance, and whole-project quality
+    are reviewed by a reviewer other than the implementer, in one shared report shape, with no scores. Only the user
+    waives a required review.
+07. **Unattended runs end cleanly.** An autopilot run never waits on a prompt nobody will answer: it finds answers in
+    the documents, makes reversible calls and records them, parks what only the user can decide, and ends on its own
+    with a report the returning user can act on.
+08. **The result is usable and maintainable by people.** Projects the pipeline produces, often largely by agents, stay
+    easy for their people to understand, change, extend, adapt, and use. Their docs and instruction files are correct,
+    current, and orient a newcomer: what the project is, its stack, how to run each task, and where things live.
+09. **Skills are self-contained and agree with each other.** Each skill is complete for its own job and names siblings
+    for depth only. Two skills never claim the same request, every handoff names a skill and section that exist, and a
+    rule shared by several skills says the same thing in each.
+10. **Plain language throughout.** Every document, for people or agents, follows ISO 24495-1: readers find what they
+    need, understand it, and can use it.
+
 ## The document chain
 
 The pipeline is a chain of documents. Each document answers one question, is written by one skill, and is the
