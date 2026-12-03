@@ -59,7 +59,7 @@ licensed.
 | `<domain>/<group>/<skill>/` | A closely related set within a domain, such as `development/python` |
 | `checks/` | The checks behind `just check` and their tests |
 | `tests/` | Tests for scripts bundled inside skills |
-| `docs/` | Evaluation records, findings, and plans |
+| `docs/` | Evaluation records, findings, plans, and the skill conventions `AGENTS.md` routes to |
 
 ## Licensing
 

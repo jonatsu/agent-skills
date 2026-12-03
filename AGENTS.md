@@ -16,11 +16,19 @@ Read the focused source before acting:
   handled elsewhere, or stale, after anything a later reader needs has moved to its durable home.
 - `docs/findings/README.md` indexes past findings by symptom. Open the matching note when its symptom appears.
 
+## Stack
+
+- Skills are Markdown with YAML frontmatter; their bundled scripts are mostly Python and Bash.
+- The checks under `checks/` are Python 3.12, run through `uv` with the committed `uv.lock`; the Rust skills'
+  examples build with Rust and clippy. `mise.toml` pins every tool version.
+
 ## Commands
 
 ```bash
 just check                     # history secrets scan, every hook, both test suites; run before calling work done
 just skill-check <skill-dir>   # both validators over one skill
+just test                      # the checks' own tests and the bundled-script tests
+uvx pre-commit run --files <paths>    # the hooks over only the files you changed
 uv run --frozen skill-checks --help   # each single check over the whole tree, such as spec or rust-examples
 ```
 
@@ -28,6 +36,16 @@ uv run --frozen skill-checks --help   # each single check over the whole tree, s
 file that breaks every repository policy, and the policy validator does not check frontmatter shape at all.
 Report them separately; never describe one as covering the other. `just skill-check` runs both even when the
 first fails.
+
+## Layout
+
+- Each root directory named for a domain, such as `engineering/`, `review/`, or `writing-skills/`, is a skill
+  group with one folder per skill, sometimes inside a subgroup such as `development/python/`.
+- `code-health/` holds the retired brooks skills: kept for a re-review, never deployed.
+- `checks/` holds the validators and checks behind `just check`, with their tests; `tests/` holds the tests for
+  scripts bundled inside skills.
+- `docs/` holds evaluation records, findings, plans, and `docs/skill-conventions.md`.
+- Archived skills live on the `archived` branch, never on `main`.
 
 ## This Repository Is Public
 
@@ -79,19 +97,10 @@ first fails.
   a skill that cannot do its job without a sibling and declares it: it names the sibling in `compatibility` and
   tells the agent to load it before the step that needs it. `writing-documentation` and `repo-landing-docs`
   depend on `plain-language-writing` this way, because a document's sentences are that skill's job.
-- Label every Rust code block in a skill with what it must prove: `rust` builds and passes clippy, `rust,run`
-  also runs, and `rust,compile_fail,E0277` fails with that error. For an error without a code, write
-  `rust,compile_fail` and make the block's first line `// error: <the compiler's message>`. Label a `Cargo.toml` fragment
-  `toml,manifest` and a `clippy.toml` one `toml,clippy-config`. Write a snippet that should not be checked as
-  `text`; an unlabelled `toml` block in a skill with Rust examples fails the check. Examples may use only the
-  dependencies in `checks/rust_examples/Cargo.toml`.
+- Before writing or changing a review skill's report, a Rust code example, or an `ATTRIBUTIONS.md`, read the
+  matching section of `docs/skill-conventions.md`. The rust-examples check and the attributions hook fail what
+  breaks it.
 - Keep a skill's `description` one inline YAML scalar. Kasetto records a folded one as its marker character.
-- Write `ATTRIBUTIONS.md` to the scheme in `skill-forge`'s `references/provenance.md`: what the skill is based
-  on, under which license, and what each source gave it, in first-party and third-party sections. It is never a
-  work ledger; repairs, reviews, and investigations belong in Git history.
-- Keep a third-party source entry permanently, restated in the past tense once the material is replaced. The
-  revisions that carried the material stay in history, so deleting the entry hides a relationship a later
-  reader still needs. The author's own absorbed or deleted skills get no entry; no reader can inspect them.
 - Ask what a user would have to say for a proposed skill to load, before writing it. Guidance for a moment
   nobody verbalizes, such as whenever someone writes code, belongs in an agent's rules instead; a skill for
   such a moment does not activate, and no wording repairs it.
@@ -105,40 +114,6 @@ first fails.
   implementation.
 - Spend time validating or repairing an archived skill marked deferred, unless its review is explicitly
   resumed.
-
-## Review Report Shape
-
-Every skill that reviews, audits, or evaluates an artifact reports in one shape, so a reader, or a caller merging
-several reviews, meets the same parts and words everywhere. Each skill carries its own copy, sized to its job.
-Match this shape when you write or change a review skill's report, and take only content, never the report
-format, from a third-party source.
-
-1. **Verdict**: one of three words, then one sentence that answers the review's question in the domain's own
-   terms, such as "does not conform to WCAG 2.2 AA".
-   - `Ready`: no Must fix finding is open.
-   - `Ready after changes`: fixing the listed findings makes it ready, with no rework.
-   - `Not ready`: it needs rework or a decision that the findings cannot settle.
-2. **Scope**: what was examined, what it was judged against, and how: reading, a scan, or a test run.
-3. **Findings**, most consequential first, tagged `F1`, `F2`, and so on. Each gives where it is, what is wrong
-   and its consequence, the evidence, and the fix. A domain with a published rating, such as a WCAG level or a
-   security severity, adds that rating as a field.
-4. **Unverified**: suspicions the evidence does not yet support, each with the check that would settle it.
-5. **Next checks**: the tests or commands still to run, and the reviews to run next.
-6. **What holds**, only when something specific should survive a revision: at most two sentences, with its
-   location.
-
-Give each finding one of three tiers, by what the verdict needs:
-
-- **Must fix**: the verdict cannot be `Ready` while it is open.
-- **Should fix**: worth fixing now, and it may wait for a recorded follow-up.
-- **Consider**: an optional improvement. Report at most five, and say how many you left out.
-
-Report a finding only when its evidence holds, and put every suspicion under Unverified. Leave out scores, grades,
-percentages, and health totals, because they claim a measurement nobody made; a count of findings is fine. A
-clean result is the verdict, the scope, and the next checks.
-
-The retired brooks skills under `code-health/` keep their upstream format. A report that is not a review, such as a
-diagnosis or research notes, is outside this shape.
 
 ## Writing Documentation
 
@@ -167,18 +142,3 @@ A durable document describes its subject as it stands. These rules come from
 - Point to another document with one neutral sentence.
 - Use a dash only where grammar requires one; a comma, colon, semicolon, or parentheses carries most clause
   relationships.
-
-## Archive Without Losing Structure
-
-- Keep every package file byte-identical to its last version on `main`: `SKILL.md`, references, scripts,
-  attribution and upstream licence files.
-- Archived skills live on the `archived` branch, never on `main`. Copy the package there as `archived/<skill>/`,
-  then remove it from `main`. When archiving an entire domain, keep it as `archived/<domain>/<skill>/` rather
-  than flattening its packages.
-- Add `ARCHIVED.md` inside each moved package and update `archived/README.md` on that branch.
-
-## Git Safety in `git-commits-and-recovery`
-
-The skill deliberately stays model-invokable: `disable-model-invocation: true` would withhold its guidance, not
-prevent an agent from running Git commands. Safety relies on the agents' always-loaded staging rule and on
-deterministic command guards, not on the skill's confirmation gates.
