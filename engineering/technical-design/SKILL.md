@@ -139,6 +139,13 @@ and run its steps whenever the design adds or changes load, availability, latenc
 deployment structure. Its targets, estimate, decomposition, and failure pass feed every part of "Define the
 System". For a change that touches none of these, say so in one sentence in the design basis.
 
+Qualities that are not about load, such as being easy to change, extend, adapt, or use, come from the project's
+quality bar. When the design changes the project's structure, interfaces, extension points, or setup, list in the
+design basis the bar's checks it must keep passing. When the project records neither a bar nor a decision to go
+without one, load `project-quality` and propose a bar first; without it, name the qualities the design must protect
+and a check for each. The step is done when the design basis lists those checks, or says in one sentence why none
+apply.
+
 The step is done when every quality target has a measure and the load it holds at, every estimate input is
 marked measured or assumed, and every single point of failure is removed or accepted by its owner.
 

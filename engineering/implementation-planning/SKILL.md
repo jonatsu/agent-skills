@@ -40,7 +40,9 @@ sections and decision records. Derive work units from dependencies and results, 
 Planning normally requires an accepted technical design. Requirements alone are insufficient when behavior,
 architecture, interfaces, failure handling, compatibility, or migration choices remain open. A small change may use an
 existing implementation or settled repository convention as design authority when no consequential design decision
-remains. State that basis instead of manufacturing a design document.
+remains. State that basis instead of manufacturing a design document. For a new project with no quality bar and no
+decision to go without one, propose one, with `project-quality` when it is available, or record that the user
+declined.
 
 Judge acceptance from the design's substance, not its status label. A document is not accepted for planning when it
 contains consequential recommendations awaiting confirmation, unresolved behavioral or safety obligations, or
@@ -201,7 +203,8 @@ units and dependency order, not just in a closing recommendation:
    and blocking findings must be resolved before the unit closes. Record nonblocking follow-ups with an owner and
    reason in the repository's ledger. Remove each one there once it is done or no longer applies.
 5. **At final integration and operational cutover:** review cross-unit behavior, migration and recovery, packaging, and
-   the applicable qualification evidence. Run the separate conformance review below. Before consequential external
+   the applicable qualification evidence. Rerun the quality checks the work touched, from the project's quality bar
+   and from the design basis. Run the separate conformance review below. Before consequential external
    actions, review the exact proposed operation and obtain only authorization not already supplied. Unit approval does
    not supply deployment or risk acceptance.
 

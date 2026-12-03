@@ -45,6 +45,13 @@ platforms, quality bar, or ways of working every session must follow. Ask whethe
 the user leaves the approach to the agents, record that as a decision, such as "agents choose the approach and tools
 as long as the goals hold", because an empty section reads as an oversight and invites each session to guess.
 
+A quality bar names the qualities that matter most for the project, such as being easy to change, adapt, or learn,
+and the scenario check that proves each. When the goals are set or revisited and record neither a bar nor a decision
+to go without one, propose one with the other goals: load the `project-quality` skill when it is available and use
+its Set the bar mode for the proposal, and otherwise ask which qualities matter most and give each a check. Confirm and
+record the bar with the goals, as a constraint. When the user declines, record that too, so later sessions do not ask
+again.
+
 ## Check That They Fit Together
 
 Before proposing the goals, check the whole set against itself: equal goals that pull apart, a constraint that makes a
@@ -127,5 +134,6 @@ Report each file you changed.
 ## Done
 
 The work is done when every always-recorded slot holds the user's decision. Each constraint has its check and source,
-method is recorded or left to the agents by the user's choice, and no conflict is open. The goals live in one place,
-`AGENTS.md` points to them, the README opens with the purpose, and the user has confirmed the result.
+a quality bar is recorded or declined, method is recorded or left to the agents by the user's choice, and no conflict
+is open. The goals live in one place, `AGENTS.md` points to them, the README opens with the purpose, and the user has
+confirmed the result.

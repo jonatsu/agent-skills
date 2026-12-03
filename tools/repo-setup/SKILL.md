@@ -25,7 +25,10 @@ This skill owns baseline files and repository-local hygiene hooks. Neighbouring 
 - **Targeted change:** add or revise named baseline files or hooks. Inspect only the affected files, their consumers,
   and the repository's existing conventions. A request for one file is not a request for an audit.
 - **Bootstrap:** establish a baseline in a new or nearly empty repository. Load `repo-landing-docs` for its landing
-  documents. A split from an existing repository must also carry the in-flight state about the moved part. That
+  documents. When the project records neither a quality bar nor a decision to go without one, offer to set one while
+  the scope is agreed: through `define-goal` when the project's goals are being set, or with `project-quality`'s Set
+  the bar mode otherwise. Without either skill, ask which qualities matter most and record a check for each where the
+  user chooses. A split from an existing repository must also carry the in-flight state about the moved part. That
   state includes open review items, TODO and backlog entries, notes, and plans. The bootstrap is done only when all
   of it has moved or been rewritten.
 - **Refresh:** compare an established repository with the preferred baseline, then fill approved gaps and

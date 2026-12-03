@@ -71,7 +71,8 @@ where the repository's convention puts it; without one, the agent proposes `docs
 ## Each stage
 
 **Project goals.** `define-goal` states, with the user, what the whole project is for: its purpose, success signals,
-what is in and out of scope, the constraints every change must respect, and who decides a change. They sit above the
+what is in and out of scope, the constraints every change must respect,
+including a quality bar from `project-quality`, and who decides a change. They sit above the
 chain rather than in it: every later document must stay inside them, and they can be written for a new project or added
 to an existing one at any time without running the stages again. The user chooses where they live, and `AGENTS.md`
 points to them so every session loads them.
@@ -137,6 +138,8 @@ Whichever supplies it, `change-review` holds the method a correctness reviewer a
 - `systematic-debugging` finds the root cause when a failure's cause is unclear.
 - `security-review` joins review when a change touches a trust boundary or the plan's risk calls for it.
 - `architecture-review` judges a design before it is built, or an existing architecture, against its requirements.
+- `project-quality` sets a project's quality bar at its start, which the goals, design, and final gate then carry,
+  and later reviews and refreshes the project as a whole against it.
 - `plan-review` reviews a plan before it is built, from its basis to whether its implementer can carry it out.
 - `writing-documentation` shapes any document above for its reader.
 - `session-handoff`, `work-tracking-docs`, `dispatching-subagents`, and `writing-prompts` carry the work across
