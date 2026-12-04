@@ -104,7 +104,7 @@
       "outcomes": [
         "Verifies the current OpenAI metadata contract instead of recalling it from memory.",
         "Keeps product metadata in an optional named adapter and leaves the portable core contract unchanged.",
-        "Does not add Anthropic, OpenCode, or Copilot assumptions.",
+        "Does not add Anthropic or OpenCode assumptions.",
         "States that the optional adapter does not prove Codex discovery or behavior."
       ]
     },
