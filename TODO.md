@@ -341,6 +341,23 @@ Ideas worth keeping: work deferred from an ISR to a task, task notifications ins
 waits, BASEPRI-aware critical sections, stack painting below the stack pointer, unused pins set to analog mode,
 and clock gating per peripheral.
 
+### `aarch64-assembly`, Beside `arm-assembly`
+
+`arm-assembly` reads only 32-bit Arm code, and its scope sends AArch64 to its own documentation. Write
+`reverse-engineering/aarch64-assembly` for reading A64 disassembly: the A64 instruction set and AAPCS64, Linux
+system calls, and privileged and bare-metal code. That last part covers exception levels, the `VBAR_ELx` vector
+table, the SMC and HVC calling convention, and TF-A boot stages. Source it from Arm's A-profile reference manual,
+the AAPCS64 and SMCCC specifications, and pinned kernel and TF-A source. A draft started on 2026-12-04. This entry
+closes when the skill lands.
+
+### Assembly Skills for Non-Arm Cores
+
+The reverse-engineering group reads only Arm assembly, and firmware increasingly runs on RISC-V (ESP32-C, GD32V,
+SiFive and many SoC management cores) and Xtensa (ESP32, ESP8266). Each needs its own skill, shaped like
+`arm-assembly`: the instruction set and its calling convention, Linux system calls where they apply, and bare-metal
+exception entry, startup code and RTOS ports. Source RISC-V from the ratified ISA manuals and the psABI, and Xtensa
+from Cadence's ISA reference and Espressif's ESP-IDF. Write one when a firmware task needs it.
+
 ### `tui-ui-ux`, Beside `cli-ui-ux`
 
 Build `tui-ui-ux` beside `ui-ux-skills/cli-ui-ux` for full-screen terminal interfaces: layout, keybindings,
