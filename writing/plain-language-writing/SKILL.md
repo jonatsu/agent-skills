@@ -32,7 +32,8 @@ These bind every draft, edit, and review, and every other rule yields to them.
 condition, exception, qualification, scope limit, and normative requirement. Invent no fact, actor, date,
 number, cause, citation, opinion, or personality. Flag an unsupported assertion or an ambiguity rather than
 resolving it silently. A gap stays a gap: "the sources do not say" is a complete sentence, and a plausible guess
-written after it is a fabrication.
+written after it is a fabrication. An example the text marks as one is not a claim: invent it where it helps the
+reader, and keep it plausible.
 
 **Do the requested task only.** A review reports and does not rewrite. Shortening removes text that carries
 nothing, but never a condition or a citation. Polishing does not restructure. When the requested depth is
