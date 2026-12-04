@@ -84,7 +84,8 @@ once it has merged.
 Use this path only when creating a new commit without amending, rewriting, pushing, or discarding work.
 
 1. Confirm the repository with `git rev-parse --show-toplevel`. If it fails, report that no repository was found; run
-   `git init` only when the user asked to create one.
+   `git init` only when the user asked to create one. Then set up its baseline and hooks with `repo-setup`, when it is
+   available, unless the user asked for a bare repository.
 
 2. Inspect `git status --short`, the relevant worktree diff, and `git diff --cached --name-only`. A dirty
    index that you did not create is a stop condition.

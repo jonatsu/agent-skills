@@ -1,6 +1,6 @@
 ---
 name: agents-context-docs
-description: Create, maintain, and audit repo-local AGENTS.md, CLAUDE.md, scoped agent instructions, and llms.txt. Owns instruction-file internals; the documentation layout above them (which documents exist and how they are organized and routed) belongs to context-architecture, which is also the entry point for repositories with no established layout.
+description: "Create, maintain, and audit a repository's AGENTS.md, CLAUDE.md, scoped agent instructions, and llms.txt. Use for a new repository's orientation, when a change makes that guidance about the stack, shared commands, or top-level areas stale, or when asked to write, fix, or audit those files. Documentation layout and routing belong to context-architecture."
 license: Apache-2.0
 compatibility: Requires Python 3.9 or later on PATH for scripts/check-agent-context.py. Every other capability works without it.
 metadata:
@@ -31,11 +31,13 @@ only to orient the agent.
 
 ## Choose the Branch
 
-- **Initialize:** create instruction files or add support for a target agent. When the repository has no
-  established documentation layout, the layout decision comes first and belongs to `context-architecture`:
-  start there; it invokes this branch as the executor. Then read
+- **Initialize:** create instruction files or add support for a target agent. Write a root orientation directly when
+  the root instruction file is the only document in scope. When the work also needs a documentation layout or routing
+  decision, start with `context-architecture`, which invokes this branch as the executor. Then read
   [references/initialize.md](references/initialize.md), and load templates only if needed.
-- **Maintain:** make a focused or broad update, repair drift, reconcile files, or migrate topology. Read
+- **Maintain:** make a focused or broad update, repair drift, reconcile files, or migrate topology. Update the
+  affected orientation lines in the same change when the stack, shared commands, or durable top-level areas make them
+  stale or incomplete. Read
   [references/maintain.md](references/maintain.md).
 - **Audit:** assess validity, loading, usefulness, coherence, or behavioral evidence without assuming edits
   are wanted. Read [references/audit.md](references/audit.md). This branch's object is instruction files;

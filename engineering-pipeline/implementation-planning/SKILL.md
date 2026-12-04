@@ -80,8 +80,8 @@ gaps.** Resume once the design is settled. Until then, write no conditional plan
 units, and sketch no work that would follow each possible answer: that work pre-empts the decision design owns.
 
 An accepted design should reach planning already pressure-tested. Where it did not, pressure-test the open decisions
-with `clarifying-interview` before committing the plan to them. The same holds for a consequential decision that planning
-itself introduces and the design's pressure-test did not cover, such as a migration path or an ordering with a
+with `clarifying-interview` before committing the plan to them. The same holds for a consequential decision that
+planning itself introduces and the design's pressure-test did not cover, such as a migration path or an ordering with a
 hard-to-reverse step. Skip only with a stated reason, or at the user's direction.
 
 ## Establish Required Practices
@@ -192,7 +192,9 @@ units and dependency order, not just in a closing recommendation:
 1. **Before implementation:** the implementer checks scope, prerequisites, required practices, test seams, and failure
    or recovery scenarios. Give sensitive or irreversible work deeper scrutiny before coding; name an independent
    `plan-review` run before implementation for a plan with more than one substantive unit or with sensitive or
-   irreversible work; skip it only for a smaller plan, or at the user's direction.
+   irreversible work; skip it only for a smaller plan, or at the user's direction. Name `repo-setup` for a unit that
+   establishes or changes the repository baseline, and `agents-context-docs` for a unit that changes facts the root
+   instructions carry.
 2. **During implementation:** perform self-review, the applicable test loop, coding-rule checks, and proportionate
    integration validation. Record observed results; a command written in the plan is not a result.
 3. **After a substantive unit:** an independent reviewer examines the exact change and its evidence before dependent
@@ -201,8 +203,9 @@ units and dependency order, not just in a closing recommendation:
    focused checks may suffice unless repository policy requires more. State that choice and its reason.
 4. **After corrections:** the implementer owns repairs; the reviewer checks the changed findings and affected evidence.
    Track severity, location, concrete failure or violated requirement, correction, and blocking status. Required checks
-   and blocking findings must be resolved before the unit closes. Record nonblocking follow-ups with an owner and
-   reason in the repository's ledger. Remove each one there once it is done or no longer applies.
+   and blocking findings must be resolved before the unit closes. Record nonblocking follow-ups with an owner and reason
+   in the repository's ledger, with `work-tracking-docs` when it is available. Remove each one there once it is done or
+   no longer applies.
 5. **At final integration and operational cutover:** review cross-unit behavior, migration and recovery, packaging, and
    the applicable qualification evidence. Rerun the quality checks the work touched, from the project's quality bar
    and from the design basis. Run the separate conformance review below. Before consequential external

@@ -1,6 +1,6 @@
 ---
 name: work-tracking-docs
-description: "Keep a project's work-tracking documents, its TODO, backlog, roadmap, changelog, and plan status: what each holds, where it lives, in a repository or elsewhere, and how entries are added, closed, and pruned. Use when asked to note, park, or remember something for later, add it to the TODO, backlog, or roadmap, consolidate or prune those files, decide where one belongs, or on /work-tracking-docs. Not for session memory or lessons learned, steps within the current task, or a CHANGELOG or ROADMAP written for visitors (repo-landing-docs)."
+description: "Keep a project's TODO, backlog, roadmap, changelog, and plan status: what each holds, where it lives, and how entries are added, closed, and pruned. Use whenever a follow-up, deferral, or idea should outlive the current task, whether the user asks or you find it yourself; to close, consolidate, or prune entries; or to decide where one belongs. Not for an open question of an active draft or plan, session memory, or a visitor-facing CHANGELOG or ROADMAP (repo-landing-docs)."
 license: MIT
 metadata:
   author: Joonas Onatsu
@@ -14,6 +14,9 @@ session ends, so it goes into a ledger now. This skill decides what each ledger 
 entries, and closes and prunes them.
 
 - Someone asks to note, park, or add something: follow "Add an Entry".
+- You find a follow-up, deferral, or idea yourself: record it only if it must outlive the current task. Keep an open
+  question of an active draft or plan in that document. In read-only work, report it instead. Otherwise follow "Add an
+  Entry", and commit at the work's next checkpoint rather than interrupting it.
 - Someone asks to consolidate, prune, or close items, or your work closes one: follow "Close and Prune".
 - A ledger must be created or placed: read "The Ledgers".
 
@@ -47,8 +50,8 @@ visitors.
 ## Add an Entry
 
 Recording takes a minute, so it preempts the current work: an item left for the next natural break is lost when
-the break never comes. The request is the text after the invocation, or the user's words asking to note something
-for later. It may hold several items; split them and route each on its own.
+the break never comes. The request is the text after the invocation, the user's words asking to note something
+for later, or the item you found yourself. It may hold several items; split them and route each on its own.
 
 ### 1. Read the Destination Override
 

@@ -1,6 +1,6 @@
 ---
 name: repo-setup
-description: Set up a new repository, or add, refresh, or configure an existing one's baseline files and hygiene hooks (.gitignore, .editorconfig, .gitattributes, pre-commit with formatter, linter, and secret-scanning hooks). Use to set up or bootstrap a repository, handing its landing documents to repo-landing-docs, or when its hooks or baseline config are missing or out of date. Not for writing the README and other landing documents alone (repo-landing-docs), auditing or tuning an existing repository's checker rules or tracked files (repo-audit), or commits and history (git-commits-and-recovery).
+description: "Set up a repository's baseline files and hygiene hooks (.gitignore, .editorconfig, .gitattributes, pre-commit with formatter, linter, and secret-scanning hooks). Use before running git init or creating a repository, for a prototype, experiment, or drafting workspace too; when asked to set up, bootstrap, or refresh one; or to add or fix named baseline files or hooks. Not for landing documents alone (repo-landing-docs), checker audits (repo-audit), or commits (git-commits-and-recovery)."
 license: MIT
 metadata:
   author: Joonas Onatsu
@@ -22,6 +22,15 @@ This skill owns baseline files and repository-local hygiene hooks. Neighbouring 
 
 ## Choose the Task
 
+- **Start light:** a new repository for a prototype, an experiment, or drafts whose direction isn't settled. When it's
+  unclear whether the workspace should become a repository at all, ask once before creating it. Adapt the official
+  `.gitignore` to the paths the project generates. From the bundled pre-commit profile, take one credential scanner and
+  the formatter and linter hooks for the languages present, with only the companion files those hooks read, and install
+  them once Git is initialized. Write a short root `AGENTS.md` orientation of verified facts and commands, with
+  `agents-context-docs` when it is available. A request that settles this scope needs no separate plan. When someone
+  else needs to run or contribute to the project, or a release is planned, offer the documents or checks that work
+  needs. Offer the full bootstrap when the user wants a maintained baseline, `project-quality` when maintainability is
+  in scope, and `defining-goals` when the project's purpose or constraints need setting.
 - **Targeted change:** add or revise named baseline files or hooks. Inspect only the affected files, their consumers,
   and the repository's existing conventions. A request for one file is not a request for an audit.
 - **Bootstrap:** establish a baseline in a new or nearly empty repository. Load `repo-landing-docs` for its landing
@@ -30,9 +39,13 @@ This skill owns baseline files and repository-local hygiene hooks. Neighbouring 
   the bar mode otherwise. Without either skill, ask which qualities matter most and record a check for each where the
   user chooses. A split from an existing repository must also carry the in-flight state about the moved part. That
   state includes open review items, TODO and backlog entries, notes, and plans. The bootstrap is done only when all
-  of it has moved or been rewritten.
+  of it has moved or been rewritten. Write the root `AGENTS.md` with `agents-context-docs` when it is available.
 - **Refresh:** compare an established repository with the preferred baseline, then fill approved gaps and
   leave healthy files as they are.
+
+Use Bootstrap when the request calls for a full baseline, and keep changes to named files or hooks in Targeted change.
+Route a follow-up that must outlive the task to the project's existing ledger, with `work-tracking-docs` when it is
+available, or agree its home before creating the first one.
 
 ## Work Proportionately
 
@@ -105,8 +118,8 @@ trailing-backslash hard break (`\`). A soft wrap is short only in the raw file: 
 line. The backslash, rather than two trailing spaces, stays visible and survives editors that trim whitespace. Where a
 repository already soft-wraps by convention, keep its convention.
 
-Rewrap long prose with the `markdown-rewrap-and-checks` skill's `mdwrap.py`, typically right after the Markdown hooks are
-enabled on existing documents.
+Rewrap long prose with the `markdown-rewrap-and-checks` skill's `mdwrap.py`, typically right after the Markdown hooks
+are enabled on existing documents.
 
 ## Preserve Safety Boundaries
 
@@ -127,7 +140,9 @@ Check the exact files changed:
 - the official ignore templates were used when applicable;
 - configurations contain no unresolved placeholders or settings for tools the repository does not use;
 - formatting and linting configurations reach a clean second pass on representative files;
-- the pre-push hook runs, and fails on a planted lint error;
+- the selected hooks are installed, and each passes a clean file and fails a synthetic bad input; report an uninstalled
+  or unverified hook as pending;
+- where pre-push is installed, it runs and fails on a planted lint error;
 - repository checks pass without weakening existing gates.
 
 Report exact validation results and untested environments.

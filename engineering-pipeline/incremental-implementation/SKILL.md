@@ -94,4 +94,5 @@ Stop and re-slice when you notice:
 - an incomplete feature about to become user-visible because the flag is "later."
 
 The move against each is the same: shrink the slice until it verifies, commit what is green, and record anything
-out of scope as a follow-up in the ledger rather than folding it in.
+out of scope as a follow-up in the ledger, with `work-tracking-docs` when it is available, rather than folding it in.
+When a slice makes the root orientation stale, update it before verifying the slice.
