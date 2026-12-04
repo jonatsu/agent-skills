@@ -1,6 +1,6 @@
 ---
 name: mcu-firmware-debugging
-description: "Find why MCU firmware crashes, hangs, or misbehaves: Cortex-M HardFault and fault-status analysis, stack overflow, watchdog and low-power resets, ESP32 panics and RISC-V exceptions, and logging through RTT, SWO, semihosting, or defmt. Use when firmware faults, resets, locks up, or needs output without a UART, on bare metal, Zephyr, or FreeRTOS. Probe, server, and GDB mechanics belong to debug-hardware-setup, debug-server-tools, and gdb-debugging."
+description: "Find why MCU firmware crashes, hangs, or misbehaves: Cortex-M HardFault and fault-status analysis, stack overflow, watchdog and low-power resets, ESP32 panics and RISC-V exceptions, and logging through RTT, SWO, semihosting, or defmt. Use when firmware faults, resets, locks up, or needs output without a UART, on bare metal, Zephyr, or FreeRTOS. Probe, server, and GDB mechanics belong to debug-hardware-setup, debug-server-setup, and gdb-debugging."
 license: MIT
 compatibility: Needs the firmware's ELF with debug symbols and, for live analysis, a debug probe and server; the target families covered are Cortex-M, ESP32, and RISC-V MCUs.
 metadata:
@@ -10,7 +10,7 @@ metadata:
 # MCU Firmware Debugging
 
 Explain a firmware failure from the target's own state: fault registers, the stacked exception frame, reset-cause
-flags, and a log. Connecting belongs to `debug-hardware-setup` and `debug-server-tools`, and GDB commands to
+flags, and a log. Connecting belongs to `debug-hardware-setup` and `debug-server-setup`, and GDB commands to
 `gdb-debugging`; the general method of hypothesis and test is `systematic-debugging`'s.
 
 Reading registers and memory is free. Writing a fault register to clear it, or changing firmware configuration to add
@@ -62,7 +62,7 @@ The bit meanings, `EXC_RETURN` values, the FPU frame, and Armv8-M stack-limit fa
   `CFSR.STKOF` reports a stack-limit violation; otherwise use the RTOS's stack checks in
   [references/rtos.md](references/rtos.md), or fill the stack with a pattern and read its high-water mark.
 - **Lost debug connection:** the firmware entered low power, disabled the debug pins, or reset; connect under reset
-  (`debug-server-tools`).
+  (`debug-server-setup`).
 
 ## 4. Get Output Without a UART
 

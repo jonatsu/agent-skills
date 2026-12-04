@@ -1,5 +1,5 @@
 ---
-name: debug-server-tools
+name: debug-server-setup
 description: "Run and troubleshoot the server that connects a debugger to an embedded target through a probe: OpenOCD (including Espressif's fork), pyOCD, probe-rs, and SEGGER J-Link GDB Server. Use when picking a tool for a probe and target, writing OpenOCD configs, starting a GDB server, flashing through one, reading RTT, handling multi-core targets, or when the server cannot connect or halt. Wiring and probe hardware belong to debug-hardware-setup; GDB itself to gdb-debugging."
 license: MIT
 compatibility: Needs at least one of OpenOCD, pyOCD, probe-rs, or the SEGGER J-Link software installed, and a probe the host can see.
@@ -7,7 +7,7 @@ metadata:
   author: Joonas Onatsu
 ---
 
-# Debug Server Tools
+# Debug Server Setup
 
 A debug server owns the probe and exposes the target to a debugger, usually as a GDB remote port. This skill picks
 the server, starts it safely, proves the connection, and flashes through it within the permission tiers. The probe

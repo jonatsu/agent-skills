@@ -1,6 +1,6 @@
 ---
 name: debug-hardware-setup
-description: "Connect and wire debug hardware to embedded targets: SWD and JTAG probes (Raspberry Pi Debug Probe or a Pico running debugprobe, SEGGER J-Link) and USB-serial adapters. Use when choosing a probe or interface, wiring SWD, JTAG, SWO, or UART, checking voltage levels, reset, and target power, reaching a USB probe from WSL2, or when a probe cannot see its target. Debugger and server configuration belongs to debug-server-tools."
+description: "Connect and wire debug hardware to embedded targets: SWD and JTAG probes (Raspberry Pi Debug Probe or a Pico running debugprobe, SEGGER J-Link) and USB-serial adapters. Use when choosing a probe or interface, wiring SWD, JTAG, SWO, or UART, checking voltage levels, reset, and target power, reaching a USB probe from WSL2, or when a probe cannot see its target. Debugger and server configuration belongs to debug-server-setup."
 license: MIT
 compatibility: Needs physical access to the probe and target through the user. On WSL2, USB devices reach Linux only after the user attaches them with usbipd-win.
 metadata:
@@ -13,7 +13,7 @@ Get a probe or serial adapter electrically and logically connected to a target, 
 use it. The agent cannot touch the hardware: the user wires, powers, and plugs. The agent's job is to say exactly
 what to connect, check what the host can see, and find the fault when the probe cannot reach the target.
 
-Configuring OpenOCD, pyOCD, probe-rs, or the J-Link GDB Server belongs to `debug-server-tools`; driving GDB belongs
+Configuring OpenOCD, pyOCD, probe-rs, or the J-Link GDB Server belongs to `debug-server-setup`; driving GDB belongs
 to `gdb-debugging`.
 
 ## 1. Know the Permission Tiers
@@ -63,7 +63,7 @@ speak that protocol; OpenOCD, pyOCD, and probe-rs need the `usbipd` route. See
 [references/jlink-base.md](references/jlink-base.md).
 
 Once the device is visible, check permissions: a probe listed by `lsusb` but refused by the tool usually lacks a
-udev rule. Each tool ships its own rules file; `debug-server-tools` names them.
+udev rule. Each tool ships its own rules file; `debug-server-setup` names them.
 
 ## 3. Choose the Probe and Interface
 

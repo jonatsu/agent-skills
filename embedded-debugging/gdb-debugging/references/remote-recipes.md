@@ -1,7 +1,7 @@
 # Remote Recipes per Debug Server
 
 Two terminals, or the server in the background with a log: the server owns the probe, GDB connects to its port.
-Starting and troubleshooting the servers belongs to `debug-server-tools`; these are the GDB halves. `load` is in the
+Starting and troubleshooting the servers belongs to `debug-server-setup`; these are the GDB halves. `load` is in the
 flash tier.
 
 ## OpenOCD

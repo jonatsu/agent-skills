@@ -8,7 +8,7 @@ the official map lacks are marked "from source" and were read from LLDB's option
 
 LLDB has no flash `load`. `target modules load --load` writes a file's sections into target memory, which works for
 RAM but not flash, and `process load` loads a shared library into a running process. Flash through the debug server
-or its own programmer (see `debug-server-tools`), then attach LLDB.
+or its own programmer (see `debug-server-setup`), then attach LLDB.
 
 ## Connecting
 

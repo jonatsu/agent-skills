@@ -1,6 +1,6 @@
 ---
 name: gdb-debugging
-description: "Drive GDB, or LLDB where a toolchain uses it, to debug embedded and cross-compiled programs over a debug server, a gdbserver on embedded Linux, or a core dump. Use for choosing gdb-multiarch or an architecture-specific GDB, connecting and loading, hardware breakpoint and watchpoint limits, optimized code, batch runs, Rust, or LLDB equivalents. Starting the server belongs to debug-server-tools; kernel and kgdb work to embedded-linux-debugging."
+description: "Drive GDB, or LLDB where a toolchain uses it, to debug embedded and cross-compiled programs over a debug server, a gdbserver on embedded Linux, or a core dump. Use for choosing gdb-multiarch or an architecture-specific GDB, connecting and loading, hardware breakpoint and watchpoint limits, optimized code, batch runs, Rust, or LLDB equivalents. Starting the server belongs to debug-server-setup; kernel and kgdb work to embedded-linux-debugging."
 license: MIT
 compatibility: Needs a GDB (gdb-multiarch or a toolchain's own) or LLDB, the program's ELF with debug symbols, and a reachable debug server, gdbserver, or core file.
 metadata:
@@ -10,7 +10,7 @@ metadata:
 # GDB Debugging
 
 Debug a program that runs somewhere other than the host: an MCU behind a debug server, a process on an embedded
-Linux board behind `gdbserver`, or a crash captured as a core file. The server side belongs to `debug-server-tools`;
+Linux board behind `gdbserver`, or a crash captured as a core file. The server side belongs to `debug-server-setup`;
 kernel and early-boot debugging to `embedded-linux-debugging`; fault analysis on MCUs to `mcu-firmware-debugging`.
 The permission tiers from `debug-hardware-setup` apply: `load` writes flash, so it needs the task's agreement.
 

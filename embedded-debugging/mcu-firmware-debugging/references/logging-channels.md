@@ -21,7 +21,7 @@ probe-rs defaults its RTT channels to blocking when full (`probe-rs run --rtt-ch
 switch it when the firmware must keep running without a host.
 
 The host side is per tool: OpenOCD `rtt setup` and `rtt server start`, J-Link port 19021, pyOCD `pyocd rtt`, probe-rs
-`run` or `attach` (`debug-server-tools` has each). Point the search at the RAM that holds the block when
+`run` or `attach` (`debug-server-setup` has each). Point the search at the RAM that holds the block when
 auto-detection fails.
 
 ## defmt (Rust)

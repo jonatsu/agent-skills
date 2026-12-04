@@ -112,7 +112,7 @@ kgdboc=ttyS0,115200 kgdbwait     # kgdbwait must follow kgdboc, and needs the dr
 
 ## JTAG on the Application Cores
 
-Wiring and target files are in `debug-hardware-setup` and `debug-server-tools`. On the Linux side:
+Wiring and target files are in `debug-hardware-setup` and `debug-server-setup`. On the Linux side:
 
 - Boot with `nokaslr`, and load the matching `vmlinux` with debug info.
 - Add `nohlt` when a halt times out on an idle core: WFI gates the core clock that JTAG needs, and `nohlt` makes the

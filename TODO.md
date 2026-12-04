@@ -256,7 +256,6 @@ These skills break the rules in `AGENTS.md` "Naming and Placing a Skill". Decide
 keep the name because the rename costs more than the old name misleads. A rename follows that section's rule.
 
 - `cc-safety-net` uses "cc", which a newcomer cannot expand.
-- `debug-server-tools` does not say its job, setting up a debug server.
 - `plain-language-writing` puts "writing" last, unlike the other `writing-*` skills.
 - `mise-tools` does not say what the skill does with mise.
 - `vm-and-bytecode-reverse` uses "reverse" as a noun.
@@ -455,7 +454,7 @@ sources, record provenance, and decide whether the source overlaps an existing s
   whether such edges could drive on-demand skill discovery in the installing setup, are the open questions.
 - [mohitmishra786/low-level-dev-skills](https://github.com/mohitmishra786/low-level-dev-skills): mine for
   inspiration on further low-level and embedded skills, noted on 2026-10-24. It is MIT-licensed and already a
-  source for `gdb-debugging`, `debug-server-tools`, `arm-assembly`, `qemu-emulation`, and
+  source for `gdb-debugging`, `debug-server-setup`, `arm-assembly`, `qemu-emulation`, and
   `reverse-engineering-methodology`, each pinned at commit `bdc58472fa9f309ed1b3f7d985a0d8e9bd8f4608`, which
   was also upstream `HEAD` on 2026-10-24. Only the paths those packages name were read
   (`skills/debuggers/`, `skills/embedded/openocd-jtag/`, `skills/low-level-programming/assembly-arm/`,

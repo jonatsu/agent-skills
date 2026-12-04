@@ -10,7 +10,7 @@ metadata:
 # Embedded Linux Debugging
 
 Find why a Linux board fails, at whichever layer it fails: the bootloader, the kernel's early boot, a driver, or a
-userspace program. Wiring, probes, and debug servers belong to `debug-hardware-setup` and `debug-server-tools`; GDB itself
+userspace program. Wiring, probes, and debug servers belong to `debug-hardware-setup` and `debug-server-setup`; GDB itself
 to `gdb-debugging`; bring-up and device trees to `embedded-linux-bringup`.
 
 **Match the build.** Every decode, backtrace, and symbol lookup is only as good as its match with what ran: the
