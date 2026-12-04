@@ -119,7 +119,9 @@ mostly in theory.
 ## Pointers in the Most Durable Form
 
 Mechanism > stable identity > file path > never a line number. Point at the option, command, or anchor that survives
-refactors; use a file path when nothing stabler exists; a line number is stale before it is read. Two exemptions: frozen
+refactors; use a file path when nothing stabler exists; a line number is stale before it is read. A `file:line` inside a
+fenced code block is quoted output, such as a log line or a stack trace, not a pointer, and the rule ignores it. Two
+exemptions: frozen
 records (evidence, and decision records marked superseded), where a line number is a dated snapshot coordinate; and a
 living document that explicitly pins its source within its first 15 lines. A source pin uses the word "pinned" with a
 backticked commit hash, or with `SHA-256` and a backticked full 64-digit hexadecimal digest of an immutable artifact.

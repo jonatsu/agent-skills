@@ -567,7 +567,7 @@ def check_line_references(candidates: list[tuple[str, Path]]) -> list[Finding]:
                 relative,
                 f"line-number reference {match.group(0)!r} will rot; point at a stable anchor",
             )
-            for match in LINE_REF.finditer(text)
+            for match in LINE_REF.finditer(_without_fenced_code(text))
         )
     return findings
 

@@ -327,6 +327,18 @@ class CheckContextArchitectureTests(unittest.TestCase):
         self.assertEqual(result.returncode, EXIT_OK, result.stdout)
         self.assertEqual(result.stdout.strip(), "clean")
 
+    def test_line_number_inside_fenced_code_is_quoted_output(self) -> None:
+        _write(
+            self.root,
+            "docs/index.md",
+            "# Index\n\nThe daemon logged:\n\n```text\nerror @ handler.c:2174\n```\n",
+        )
+
+        result = _run(self.root)
+
+        self.assertEqual(result.returncode, EXIT_OK, result.stdout)
+        self.assertEqual(result.stdout.strip(), "clean")
+
     def test_explicit_sha256_pin_preserves_immutable_source_line_coordinates(self) -> None:
         digest = "ab" * 32
         for label in ("SHA-256", "sha256"):
