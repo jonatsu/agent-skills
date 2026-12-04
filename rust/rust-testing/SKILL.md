@@ -1,6 +1,6 @@
 ---
 name: rust-testing
-description: Write, organize, and run tests for Rust crates. Use for unit and integration test layout, testing a binary's exit codes and output with assert_cmd, async tests with #[tokio::test] and paused time, parameterized tests with rstest, property tests with proptest, snapshots with insta, keeping slow tests that need real systems opt-in, and running tests with cargo nextest. Test strategy across languages belongs to test-engineer; test-first workflow to test-driven-development.
+description: Write, organize, and run tests for Rust crates. Use for unit and integration test layout, testing a binary's exit codes and output with assert_cmd, async tests with #[tokio::test] and paused time, parameterized tests with rstest, property tests with proptest, snapshots with insta, keeping slow tests that need real systems opt-in, and running tests with cargo nextest. Test strategy across languages belongs to test-engineering; test-first workflow to test-driven-development.
 license: MIT
 compatibility: Rust 1.85 or later (edition 2024).
 metadata:
@@ -10,7 +10,7 @@ metadata:
 # Rust Testing
 
 How to lay out, write, and run tests in a Rust crate, with the crates that make each kind of test short. This
-skill covers the Rust mechanics; deciding what to test belongs to `test-engineer`, and working test-first to
+skill covers the Rust mechanics; deciding what to test belongs to `test-engineering`, and working test-first to
 `test-driven-development`. The Rust skills cover their own subjects:
 
 | Subject | Skill |

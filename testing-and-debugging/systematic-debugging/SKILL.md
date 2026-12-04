@@ -1,6 +1,6 @@
 ---
 name: systematic-debugging
-description: Investigate failures, regressions, and intermittent behavior to find and verify the root cause. Use when debugging an error, a failed command, test, build, hook, or check, tracing an unexpected result, or diagnosing why a test or process fails intermittently. For test strategy or coverage review without failure diagnosis, use test-engineer.
+description: Investigate failures, regressions, and intermittent behavior to find and verify the root cause. Use when debugging an error, a failed command, test, build, hook, or check, tracing an unexpected result, or diagnosing why a test or process fails intermittently. For test strategy or coverage review without failure diagnosis, use test-engineering.
 license: MIT
 metadata:
   author: Joonas Onatsu
@@ -57,7 +57,7 @@ test, check, hook, build, or review the same way before you call it a blocker or
 - A mitigation or a destructive experiment needs authority of its own.
 - When a branch of the work cannot proceed, keep its evidence (the command, its output, and the state) where the
   user will find it, and continue with independent authorized work.
-- Use independent test review when the task, risk, or user requests it. `test-engineer` owns test work and does
+- Use independent test review when the task, risk, or user requests it. `test-engineering` owns test work and does
   not own production changes.
 
 ## Report

@@ -1,6 +1,6 @@
 ---
 name: test-driven-development
-description: Implement a feature or bug fix test-first, with red-green-refactor proof. Use when asked for TDD, red-green-refactor, or a test-first fix or feature, or before production code when a focused automated test can state the expected result; not for test strategy, coverage, or tests-only work (test-engineer).
+description: Implement a feature or bug fix test-first, with red-green-refactor proof. Use when asked for TDD, red-green-refactor, or a test-first fix or feature, or before production code when a focused automated test can state the expected result; not for test strategy, coverage, or tests-only work (test-engineering).
 license: MIT
 metadata:
   author: Joonas Onatsu
@@ -11,7 +11,7 @@ metadata:
 Use a proportionate red-green-refactor loop for an observable feature or bug fix. Its evidence is a focused test that
 failed for the intended missing behavior, then passed after the smallest production change.
 
-`test-engineer` owns tests-only strategy, coverage, and validation work. This skill owns the implementation lifecycle
+`test-engineering` owns tests-only strategy, coverage, and validation work. This skill owns the implementation lifecycle
 when production code will change.
 
 ## Establish the Test Seam
@@ -46,7 +46,7 @@ Test pure logic directly with real inputs and outputs, and prefer externally vis
 private calls, source text, or incidental structure. Unit tests may mock only genuine side-effect boundaries, such as
 external I/O, time, randomness, or processes, and only the boundary the behavior under test needs. Integration and
 end-to-end tests use real dependencies in an isolated environment; otherwise classify them accurately. Use
-`test-engineer` when selecting a test level, oracle, or mock strategy needs deeper analysis.
+`test-engineering` when selecting a test level, oracle, or mock strategy needs deeper analysis.
 
 ## Red
 

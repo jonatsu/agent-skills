@@ -177,7 +177,7 @@ Whichever supplies it, `change-review` holds the method a correctness reviewer a
   The design stage uses it as its pressure test.
 - `domain-modeling` settles terms while a spec or design is still moving, and keeps the glossary current.
 - `to-questionnaire` turns a decision the user cannot answer alone into questions for whoever can.
-- `test-driven-development` and `test-engineer` supply the tests: the first inside each code slice, the second for
+- `test-driven-development` and `test-engineering` supply the tests: the first inside each code slice, the second for
   test strategy, regression tests, and proof that a change is really done.
 - `systematic-debugging` finds the root cause when a failure's cause is unclear.
 - `security-review` joins review when a change touches a trust boundary or the plan's risk calls for it.

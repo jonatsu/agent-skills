@@ -6,7 +6,7 @@ survives is a change no test noticed.
 
 Breaking the code by hand answers the question for one test. Use [mutmut](https://mutmut.readthedocs.io/) when
 the question covers a module or a suite. What to do with a survivor, and whether a gap matters, is
-`test-engineer`'s judgment; this reference covers running the tool and reading its output.
+`test-engineering`'s judgment; this reference covers running the tool and reading its output.
 
 ## Requirements
 

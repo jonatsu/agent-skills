@@ -77,14 +77,14 @@ realistic skill-change requests that include a description, against near misses 
 ### Skills for Work Users Rarely Name
 
 Three skills describe work a user rarely names: `systematic-debugging`, `repo-setup` (then `repo-management`), and
-`test-engineer`. The first two were among the 13 descriptions the 2026-09 audit rewrote to carry activation clauses
-(agent-setup's `docs/evaluations/skills/2026-09-07-skill-description-audit.md`). `test-engineer` and `python-testing`
+`test-engineering`. The first two were among the 13 descriptions the 2026-09 audit rewrote to carry activation clauses
+(agent-setup's `docs/evaluations/skills/2026-09-07-skill-description-audit.md`). `test-engineering` and `python-testing`
 got `Use when` clauses on 2026-09-06. That came after a session wrote pytest tests without loading either skill and
 committed four defects that their rules name (agent-setup's `docs/findings/skill-discovery-limits.md`).
 
 Usage from 2026-10-08 to 2026-11-16 (`docs/evaluations/2026-11-16-skill-usage.md`): agents loaded
 `systematic-debugging` three times, `repo-setup` five times and `python-testing` 21 times on their own. No agent
-loaded `test-engineer`; the user typed all six of its loads. Five direct-tier skills never loaded at all:
+loaded `test-engineering`; the user typed all six of its loads. Five direct-tier skills never loaded at all:
 `context-compression`, `domain-modeling`, `git-history-investigation`, `github-ops`, and `writing-specs`.
 
 Record the next session that writes or fixes tests without being told to load a skill: whether the test skills were
@@ -255,7 +255,6 @@ unmeasured. Open work:
 These skills break the rules in `AGENTS.md` "Naming and Placing a Skill". Decide each one on its own: rename it, or
 keep the name because the rename costs more than the old name misleads. A rename follows that section's rule.
 
-- `test-engineer` names a role, not a job, and shares its name with a subagent.
 - `interview-me` and `to-questionnaire` are phrases addressed to the agent.
 - `cc-safety-net` uses "cc", which a newcomer cannot expand.
 - `debug-hardware` and `debug-server-tools` lead with the job, unlike the other `*-debugging` skills.
@@ -294,9 +293,9 @@ tests are inference or come from one low-authority article. Find primary or expe
 books, vendor application notes from ST, NXP, Nordic, TI, or Microchip, RTOS test documentation, and published talks.
 Then mark each piece of the skill's advice with its source, or drop the piece that no source supports.
 
-### Worked Example for `test-engineer`
+### Worked Example for `test-engineering`
 
-`test-engineer` has no worked example: its strategy reference teaches by rule alone, and its deliverable template
+`test-engineering` has no worked example: its strategy reference teaches by rule alone, and its deliverable template
 is an empty skeleton. Take the example from a real testing engagement, never an invented one, because an invented
 example shows the format without showing the method works on a real system. When such an engagement happens, carry
 one behavior through risk, level, size, oracle, taxonomy sweep, and non-goal, in about 25 lines in

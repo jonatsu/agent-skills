@@ -29,7 +29,7 @@ questions to their own reviews, and recommend one in the report when the change 
   recommend `security-review` for the whole boundary.
 - **Conformance.** When a spec, design, or plan governs the work, recommend `conformance-review` as a separate
   review.
-- **Tests.** Name the tests the change lacks, and leave writing them to `test-engineer`.
+- **Tests.** Name the tests the change lacks, and leave writing them to `test-engineering`.
 
 An explicit rule in the project's instruction files, such as `AGENTS.md` or `CLAUDE.md`, is always yours to
 enforce.

@@ -1,6 +1,6 @@
 ---
 name: coding-standards
-description: "Write, refactor, and check code against language-agnostic standards: design principles, naming, comments, formatting, types, errors, logging, and code smells. Use before writing a new file or function, when copying or adapting code from another project, when refactoring, when applying the quality gate before a commit, or when reviewing a change for maintainability against these standards. Language-specific style belongs to that language's skill (python-style), a correctness review of a change to change-review, the structure of a system across modules to architecture-review, a whole project's upkeep and usability to project-quality, and writing tests to test-engineer."
+description: "Write, refactor, and check code against language-agnostic standards: design principles, naming, comments, formatting, types, errors, logging, and code smells. Use before writing a new file or function, when copying or adapting code from another project, when refactoring, when applying the quality gate before a commit, or when reviewing a change for maintainability against these standards. Language-specific style belongs to that language's skill (python-style), a correctness review of a change to change-review, the structure of a system across modules to architecture-review, a whole project's upkeep and usability to project-quality, and writing tests to test-engineering."
 license: MIT
 metadata:
   author: Joonas Onatsu
@@ -234,4 +234,4 @@ Write and structure tests to the standards in `references/testing-standards.md`:
 implementation, design a failure out or make it loud before testing it, then test each behavior whose failure
 would otherwise pass silently and cost something. Keep each test fast and isolated, and solve the problem rather
 than the test. For test-first implementation of a specific behavior, load `test-driven-development`; for strategy,
-coverage judgment, and adversarial validation, load `test-engineer`.
+coverage judgment, and adversarial validation, load `test-engineering`.

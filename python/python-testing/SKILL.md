@@ -1,6 +1,6 @@
 ---
 name: python-testing
-description: "Write Python tests with pytest and its ecosystem. Use when writing or fixing Python tests, choosing fixtures, parametrizing cases, faking a boundary, testing async code, configuring pytest or coverage, working out why a test does not run, mutation-testing a suite, or fuzzing a parser. Use test-engineer to decide what to test, and test-driven-development for test-first work. Triggers on: pytest, conftest.py, fixture, parametrize, monkeypatch, mutmut, atheris."
+description: "Write Python tests with pytest and its ecosystem. Use when writing or fixing Python tests, choosing fixtures, parametrizing cases, faking a boundary, testing async code, configuring pytest or coverage, working out why a test does not run, mutation-testing a suite, or fuzzing a parser. Use test-engineering to decide what to test, and test-driven-development for test-first work. Triggers on: pytest, conftest.py, fixture, parametrize, monkeypatch, mutmut, atheris."
 license: MIT
 compatibility: Assumes pytest. Plugins named here are installed per project; check what the project already has before adding one.
 metadata:
@@ -13,7 +13,7 @@ Mechanics of testing Python: pytest, its fixtures, its plugins, and the tools th
 answers "how do I express this test", not "what should we test".
 
 **Strategy belongs elsewhere.** What to test, at which level, and whether coverage is adequate is
-`test-engineer`. Writing a failing test before the code is `test-driven-development`. Project and dependency
+`test-engineering`. Writing a failing test before the code is `test-driven-development`. Project and dependency
 setup is `python-project-management`. This skill assumes the decision to write a test has been made.
 
 ## Respect Project Conventions

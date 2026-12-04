@@ -1,12 +1,12 @@
 ---
-name: test-engineer
+name: test-engineering
 description: "Design test strategies, then write and run tests with evidence they catch real failures. Use when deciding what to test for a design or change, even before its code exists; when writing regression, bug-reproduction, unit, or integration tests; when asked whether coverage is adequate or a suite would catch a bug; or when a test is flaky. Test-first implementation belongs to test-driven-development."
 license: MIT
 metadata:
   author: Joonas Onatsu
 ---
 
-# Test Engineer
+# Test Engineering
 
 ## Overview
 

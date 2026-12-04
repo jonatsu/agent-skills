@@ -175,7 +175,7 @@ when the user requested that effect.
 Review does not authorize fixes. Report implementation defects before changing code, and route an accepted repair
 through the normal implementation workflow. Route requirements ambiguity or change, including a missing spec
 the findings show is needed, to `writing-specs`, technical gaps to `technical-design`, execution and evidence gaps to
-`implementation-planning` or `test-engineer`, and security defects to `security-review`.
+`implementation-planning` or `test-engineering`, and security defects to `security-review`.
 
 A conformance review is complete when it states the compared revision of each governing document and of the
 implementation, gives every commitment in the map a disposition (conforms with cited evidence, a classified finding, or
