@@ -120,6 +120,19 @@ command parsing and process exit behavior so callers and tests can invoke it dir
 For complex internal algorithms, expose a focused internal module interface when that improves cohesion and testing.
 Keep public API for real callers; whether to test an underscore-prefixed helper directly is `python-testing`'s choice.
 
+## Share Code Between Standalone Scripts
+
+Python puts a script's own directory first on its import path, so a script imports a module beside it by name, with
+no setup. Keep scripts that share a module in that module's directory. When they must live in subdirectories, make the
+tree a package and run each script as a module from the repository root, `python -m tools.ghidra.decode_fixtures`,
+which needs an `__init__.py` in each directory and file names that are valid module names: underscores, not hyphens.
+Or move the shared code into an installed package, or a path dependency, that every script imports.
+
+Use a path shim only when a script must run by path and the layout cannot change, such as a script that Ghidra or
+another host tool launches. Insert the shared directory at the start of `sys.path` before the import, and mark that
+import `# noqa: E402` with the reason, because ruff flags an import below other code. Declare the same directory as
+an import root for the type checker, as `python-typing` describes, or the editor reports the import unresolved.
+
 ## Layer an Application, and Point Dependencies One Way
 
 For an application rather than a library, name the layers and let dependencies point inward:

@@ -114,7 +114,9 @@ otherwise resolve `import model` to whichever root comes first. Take the roots f
 the mypy invocations rather than guessing them. The configuration is done when both warning rules count zero
 across the tree and no other rule's count rose; a rule that rises means an import now resolves to the wrong
 module. A language server that has only just started still returns partial references until it finishes
-indexing, so retry before blaming the configuration.
+indexing, so retry before blaming the configuration. Check the result through the language server the editor
+runs, or a CLI run over the whole tree from the project root. A CLI run on one file has resolved an import that the
+workspace's language server reported unresolved.
 
 ## Suppressions
 
