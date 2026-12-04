@@ -8,18 +8,19 @@
 ### The Yocto Project: Yocto Project documentation
 
 - Source: <https://docs.yoctoproject.org/>, the Reference, BitBake, BSP, Kernel, and Development Tasks manuals, the
-  migration guides, and "What I wish I'd known about Yocto Project"
+  Contributor Guide's Recipe Style Guide, the migration guides, and "What I wish I'd known about Yocto Project"
 - License: `CC-BY-SA-2.0-UK`
-- Version: 5.0 (Scarthgap)
+- Version: 5.0 (Scarthgap); the Recipe Style Guide read at 5.0.12 and 6.0.3
 
 The BitBake syntax, task lifecycle, recipe anatomy, and compliance guidance is built on the manuals, and
-`references/official-doc-map.md` routes to them by problem type. Facts are restated in original words; no prose
+`references/official-doc-map.md` routes to them by problem type. The patch header fields in
+`references/yocto-best-practices.md` follow the Recipe Style Guide. Facts are restated in original words; no prose
 is copied.
 
 ### The Yocto Project: Poky, with OpenEmbedded-Core and BitBake
 
 - Source: <https://git.yoctoproject.org/poky>, chiefly `meta/conf/bitbake.conf`, `meta/lib/oe/package.py`,
-  `meta/classes-global/`, `meta-poky/conf/distro/`, and `bitbake/lib/bb/`
+  `meta/lib/oe/qa.py`, `meta/classes-global/`, `meta-poky/conf/distro/`, and `bitbake/lib/bb/`
 - License: `MIT AND GPL-2.0-only`
 - Version: `yocto-5.0.12`
 
@@ -29,13 +30,15 @@ derived from the release's own classes, configuration, and BitBake code. No code
 ### OpenEmbedded: OpenEmbedded-Core and BitBake
 
 - Source: <https://git.openembedded.org/openembedded-core> and <https://git.openembedded.org/bitbake>, chiefly
-  `meta/conf/bitbake.conf`, `meta/classes-global/insane.bbclass`, `meta/classes-global/base.bbclass`, and
-  `scripts/lib/wic/plugins/source/`
+  `meta/conf/bitbake.conf`, `meta/classes-global/insane.bbclass`, `meta/classes-global/base.bbclass`,
+  `meta/lib/oe/qa.py`, and `scripts/lib/wic/plugins/source/`
 - License: `MIT AND GPL-2.0-only`
 - Version: `yocto-6.0.3`, with the `yocto-5.1`, `yocto-5.2`, and `yocto-5.3` tags for when each change arrived
 
 The release changes in *Version awareness* come from these trees: the source-directory rule, configuration
-fragments and `toolcfg.conf` in the parse order, the wic plugin rename, and `bitbake-setup`. No code is copied.
+fragments and `toolcfg.conf` in the parse order, the wic plugin rename, and `bitbake-setup`. The patch QA guidance
+(`patch-status` and `patch-fuzz` in `insane.bbclass`, with `check_upstream_status` in `oe/qa.py`) comes from
+`yocto-5.0.12` compared with `yocto-5.1`, `yocto-5.2`, and `yocto-6.0.3`. No code is copied.
 
 ## Third-party Sources
 

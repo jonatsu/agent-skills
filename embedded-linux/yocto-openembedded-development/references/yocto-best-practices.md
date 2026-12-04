@@ -7,6 +7,7 @@ share and prune sstate. For the raw mechanics of any command named here, see `yo
 ## Contents
 
 - [Layer Hygiene](#layer-hygiene)
+- [Patches a Layer Carries](#patches-a-layer-carries)
 - [Where Does a Setting Belong?](#where-does-a-setting-belong)
 - [Poky Is a Reference, Not a Product Base](#poky-is-a-reference-not-a-product-base)
 - [Release Preparation Checklist](#release-preparation-checklist)
@@ -38,6 +39,57 @@ bitbake-layers show-layers
 bitbake-layers show-recipes <recipe>
 bitbake-layers show-appends <recipe>
 ```
+
+## Patches a Layer Carries
+
+Every patch in a recipe's `SRC_URI` carries a header, and OE-Core's patch QA checks it. The Contributor Guide's Recipe
+Style Guide defines the fields: read its "Patch Upstream Status" and "CVE patches" sections under
+`docs.yoctoproject.org/<release>/contributor-guide/recipe-style-guide.html`.
+
+The header holds:
+
+- **A description** of the bug the patch fixes, with the tracker entry or mailing-list thread when one exists.
+- **`Upstream-Status:`** with one value: `Pending`, `Submitted [where]`, `Backport [version or commit URL]`, `Denied`,
+  `Inactive-Upstream [lastcommit: when / lastrelease: when]`, or `Inappropriate [reason]`. The guide wants the reason
+  in the patch for `Pending` and `Denied`. For `Inappropriate` it accepts only `oe specific` and
+  `upstream ticket <link>`.
+- **`Signed-off-by:`** from the author. The guide's examples carry one, and whoever takes over upstreaming a patch adds
+  their own and moves the status to `Submitted`.
+- **`CVE:`** on a patch that fixes a CVE, listing every CVE it fixes, separated by spaces.
+
+```text
+frobnicator: fix integer underflow in the length check
+
+The check wraps for sizes above INT_MAX and lets the parser read past the
+buffer. See https://example.com/bugs/1234.
+
+Upstream-Status: Backport [https://example.com/frobnicator/commit/abc123]
+CVE: CVE-2025-0001
+Signed-off-by: Jane Developer <jane@example.com>
+```
+
+`do_patch` runs `do_qa_patch` from `insane.bbclass` afterwards, and it raises two checks. Run them with
+`bitbake -f -c patch <recipe>`.
+
+- **`patch-status`** fails a patch with no line matching
+  `^Upstream-Status: (Pending|Submitted|Denied|Inappropriate|Backport|Inactive-Upstream)( .+)?$`. It reports a line
+  that mentions upstream and status without matching as malformed. The match is case-sensitive, and the check ignores
+  the text in brackets, `Signed-off-by:`, and `CVE:`.
+- **`patch-fuzz`** fails when the `do_patch` log reports fuzz. Refresh the patch with `devtool modify <recipe>`, then
+  `devtool finish --force-patch-refresh <recipe> <layer_path>`, and review what devtool changed.
+
+Whether `patch-status` fails the build depends on the release:
+
+- **5.0 (read at 5.0.12).** `patch-fuzz` is in the default `ERROR_QA`, but `patch-status` joins it only through
+  `ERROR_QA:append:layer-core`. That override applies to recipes from the layer whose collection is `core`, which is
+  OE-Core. A patch in your own layer without `Upstream-Status:` builds, so add `patch-status` to `ERROR_QA` in the
+  distro configuration to enforce it.
+- **5.1 and later (read at 5.1, 5.2, and 6.0.3).** Both checks are in the default `ERROR_QA` for every layer. From 5.2
+  they sit in `CHECKLAYER_REQUIRED_TESTS`, which the class describes as required for Yocto Project Compatible status.
+
+The 6.0.3 guide has a "Patch format" section that the 5.0.12 guide lacks: run `git config --global format.signature ""`
+so `git format-patch` leaves off its trailing Git version line. Patches that `devtool` writes have none. For CVE
+status, see **yocto-vulnerability-management**.
 
 ## Where Does a Setting Belong?
 

@@ -16,7 +16,9 @@ metadata, and image generation follows the release's `Makefile`, `Config.in`, `p
 `support/download/dl-wrapper`, and `support/scripts/genimage.sh`. The Kconfig warning formats follow
 `support/kconfig/symbol.c`, the external-toolchain symbols follow `toolchain/toolchain-external/`, and the package
 checks follow `support/download/check-hash` and `utils/`. The hardening options and how they reach packages follow
-`Config.in`, `package/Makefile.in`, and `toolchain/toolchain-wrapper.mk`. No code is copied.
+`Config.in`, `package/Makefile.in`, and `toolchain/toolchain-wrapper.mk`. The patch guidance follows `docs/manual/patch-policy.adoc`,
+`docs/manual/customize-patches.adoc`, `utils/check-package`, and `utils/checkpackagelib/lib_patch.py`; the policy
+and check text are identical at 2026.05. No code is copied.
 
 ### The Buildroot developers: The Buildroot user manual
 

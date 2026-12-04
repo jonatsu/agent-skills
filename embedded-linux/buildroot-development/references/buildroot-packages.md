@@ -9,6 +9,7 @@ or a `select` that warns, see `kconfig-troubleshooting.md`.
 - [`Config.in` Structure](#configin-structure)
 - [Key Package Variables](#key-package-variables)
 - [Hashes and Package Checks](#hashes-and-package-checks)
+- [Patches](#patches)
 - [Fetch Methods](#fetch-methods)
 - [Package Rebuild Commands](#package-rebuild-commands)
 - [Local Source Iteration](#local-source-iteration)
@@ -210,6 +211,62 @@ Give every downloaded source a `package/<pkg>/<pkg>.hash` file with its SHA-256 
 Buildroot only warns when the file is missing, unless `BR2_DOWNLOAD_FORCE_CHECK_HASHES` is set. Lint new or changed
 files with `./utils/check-package package/<pkg>/*`. Build the package across toolchains with `utils/test-pkg` and a
 config snippet. For a PyPI package, generate the first draft with `utils/scanpypi`.
+
+## Patches
+
+The manual's "Patching a package" chapter sets the rules; `utils/check-package` enforces the header and name parts.
+
+**Where patches live.** Buildroot applies patches from three places, in this order:
+
+1. `<PKG>_PATCH`, for patches or a patch tarball downloaded from a URL. Add a hash for each in `<pkg>.hash`.
+2. The package directory, and its `<packageversion>` subdirectory when one exists.
+3. Each directory in `BR2_GLOBAL_PATCH_DIR`, a space-separated list in the configuration. Buildroot reads
+   `<global-patch-dir>/<packagename>/<packageversion>/` when it exists, otherwise `<global-patch-dir>/<packagename>`.
+
+Put a project's patches for a package it does not own in `BR2_GLOBAL_PATCH_DIR`; the manual prefers it to the
+per-package custom patch options of U-Boot and Barebox. The exception is a kernel patch available at a URL: use
+`BR2_LINUX_KERNEL_PATCH`, which applies after the global directories.
+
+**Name.** Use `<number>-<description>.patch`. The number is the apply order, starts at 1, and is preferably padded to
+four digits as `git format-patch` does, for example `0001-fix-cross-compile-detection.patch`. Patches apply in
+alphabetical order. Leave the package name and version out of the file name, and add no `series` file (deprecated).
+Generate patches with `git format-patch -N`, so the subject reads `[PATCH]` and not `[PATCH 1/3]`.
+
+**Header.** The patch header holds the following.
+
+- A message that says what the patch does and why it is needed.
+- A `Signed-off-by:` line. When you update an existing patch, keep its `From` header and `Signed-off-by:` tags.
+- An `Upstream:` trailer: the commit URL for a backport, the submission or merge-request URL for a patch sent
+  upstream, or `Upstream: N/A <why the patch is Buildroot-specific>`. For a patch upstream denied, say so in the
+  header and say why Buildroot still carries it.
+- A `CVE: <identifier>` trailer, one line per vulnerability the patch fixes, repeated in every patch that fixes the
+  same one.
+
+```text
+From: Jane Developer <jane@example.com>
+Subject: [PATCH] frobnicator: fix cross-compile detection
+
+The configure script runs the target compiler on the build host. Test the
+compiler with a link-only check instead.
+
+Upstream: https://example.com/frobnicator/commit/abc123
+Signed-off-by: Jane Developer <jane@example.com>
+---
+```
+
+**Check.** `utils/check-package` runs these checks on each `.patch` file: the name starts with one to four digits and
+a hyphen, a `git format-patch` subject carries no `n/m` numbering, the file has a `Signed-off-by:` line, and it has an
+`Upstream:` line. It also checks the final newline and that the file is not executable. It does not check `CVE:` or
+what follows `Upstream:`. The build tests whether the patch applies, so run `make <pkg>-dirclean <pkg>-patch` for that.
+
+By default `check-package` silently ignores any path outside Buildroot's own directories. Pass `-b` for a patch in a
+`BR2_EXTERNAL` tree or `BR2_GLOBAL_PATCH_DIR`:
+
+```bash
+./utils/check-package -b /absolute/path/to/external-tree/patches/frobnicator/0001-fix-cross-compile-detection.patch
+```
+
+The script's own dependencies are `python-magic` and `flake8`.
 
 ## Fetch Methods
 

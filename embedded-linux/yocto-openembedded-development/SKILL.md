@@ -32,7 +32,7 @@ assumption.
 | Task / symptom | Reference |
 | -- | -- |
 | Layer model, BitBake operators, task lifecycle, recipe anatomy, packaging (`PACKAGES`/`FILES`, `PACKAGECONFIG`), `.bbappend`, sstate mechanics, devtool, SDK, wic, offline builds, debugging a task | `references/yocto-workflow.md` |
-| Where a setting belongs, layer hygiene, release checklist, sstate sharing, CI, common traps | `references/yocto-best-practices.md` |
+| Where a setting belongs, layer hygiene, patch headers (`Upstream-Status:`, `CVE:`), release checklist, sstate sharing, CI, common traps | `references/yocto-best-practices.md` |
 | `LIC_FILES_CHKSUM`, licence manifest, on-target licence texts, archiver / copyleft source release | `references/compliance-and-licensing.md` |
 | "Which manual, which section?" keyed to the release | `references/official-doc-map.md` |
 
@@ -144,6 +144,8 @@ These release changes decide answers most often. Read the release's migration gu
 - **Image features, 5.2.** `debug-tweaks` is gone; name the features it implied (`references/yocto-workflow.md`).
 - **wic, 5.3.** Source plugin names use underscores, so `bootimg-partition` becomes `bootimg_partition`.
 - **Setup, 5.3.** `bitbake-setup` exists from 5.3; older trees use `oe-init-build-env` or kas.
+- **Patch status QA, 5.1.** At 5.0 only OE-Core recipes fail on a patch without `Upstream-Status:`. From 5.1
+  every layer does (`references/yocto-best-practices.md`).
 - **Classes** move between `classes/`, `classes-recipe/`, and `classes-global/`, and some are renamed or removed.
   Check the release's Classes chapter before naming an `inherit`.
 
