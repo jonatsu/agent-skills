@@ -1,5 +1,5 @@
 ---
-name: apt-fetch-emulation
+name: apt-package-download
 description: Download, list, and verify .deb packages from a Debian or Ubuntu APT repository without adding it to the host's sources, checking the repository signature and checksums over plain HTTP. Use to fetch packages for offline installation or inspection, including on a non-Debian host or for another architecture, to see what a repository publishes, or to diagnose why one answers 403 or lacks indexes. Not for managing the host's own APT sources or installing packages.
 license: MIT
 compatibility: Requires a POSIX shell, curl, awk, and sha256sum or shasum; gpgv to verify signatures; xz, gzip, or bzip2 for the index compression a repository publishes. The dependency-resolving route requires apt-get.
@@ -7,7 +7,7 @@ metadata:
   author: Joonas Onatsu
 ---
 
-# APT Fetch Emulation
+# APT Package Download
 
 Fetch what APT would fetch from a repository, without registering the repository on the host or running its
 package manager against the host's state. The bundled `scripts/apt-fetch.sh` follows APT's own sequence over

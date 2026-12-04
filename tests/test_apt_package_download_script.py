@@ -1,4 +1,4 @@
-"""Behavioral tests for apt-fetch-emulation's apt-fetch.sh against a local, signed APT repository fixture."""
+"""Behavioral tests for apt-package-download's apt-fetch.sh against a local, signed APT repository fixture."""
 
 from __future__ import annotations
 
@@ -19,7 +19,7 @@ from typing import override
 
 from skill_locator import skill_directory
 
-SCRIPT = skill_directory("apt-fetch-emulation") / "scripts" / "apt-fetch.sh"
+SCRIPT = skill_directory("apt-package-download") / "scripts" / "apt-fetch.sh"
 
 EXIT_FAILED = 1
 EXIT_USAGE = 2
