@@ -125,6 +125,32 @@ class CheckAgentContextTests(unittest.TestCase):
         result = _run(str(self.root))
         self.assertEqual(result.returncode, EXIT_OK, result.stdout)
 
+    def test_an_index_reached_only_through_another_index_grants_no_hop(self) -> None:
+        """The one hop starts at an index an instruction file names, never at one an index names."""
+        _write(self.root, "AGENTS.md", "# Root\n\nThe index is `docs/findings/README.md`.\n")
+        _write(self.root, "docs/findings/README.md", "# Findings\n\n- [More](index.md)\n")
+        _write(self.root, "docs/findings/index.md", "# Index\n\n- [lonely.md](lonely.md)\n")
+        _write(self.root, "docs/findings/lonely.md", "# Lonely\n")
+        result = _run(str(self.root))
+        self.assertEqual(result.returncode, EXIT_FINDINGS, result.stdout)
+        self.assertIn("docs/findings/lonely.md", result.stdout)
+
+    def test_a_markdown_link_in_the_index_resolves_only_from_the_index(self) -> None:
+        """A rendered link that is broken where it is written is dangling, even if the root-relative path exists."""
+        self._indexed_tree()
+        _write(self.root, "docs/findings/README.md", "# Findings\n\n- [thing](docs/findings/thing.md)\n")
+        result = _run(str(self.root))
+        self.assertEqual(result.returncode, EXIT_FINDINGS, result.stdout)
+        self.assertIn("dangling", result.stdout)
+
+    def test_a_single_file_findings_route_that_does_not_resolve_is_dangling(self) -> None:
+        _write(self.root, "AGENTS.md", "# Root\n\n- Symptom: [the finding](docs/findings.md#the-symptom) holds it.\n")
+        result = _run(str(self.root))
+        self.assertEqual(result.returncode, EXIT_FINDINGS, result.stdout)
+        self.assertIn("dangling", result.stdout)
+        _write(self.root, "docs/findings.md", "# Findings\n\n## The symptom\n")
+        self.assertEqual(_run(str(self.root)).returncode, EXIT_OK)
+
     def test_hop_is_one_level_only(self) -> None:
         """An indexed finding citing a sibling does not thereby index it."""
         self._indexed_tree()

@@ -210,9 +210,11 @@ def evidence_links(text: str, evidence_dir: str) -> list[str]:
 
     Matches prose links and index-table cells alike, because both break the same
     way. A leading `../` run is kept so the reference resolves against the
-    referring file's own directory.
+    referring file's own directory. The single-file form, such as
+    `docs/findings.md` beside a `docs/findings/` default, counts too, because the
+    templates route to it before the evidence outgrows one file.
     """
-    pattern = re.compile(rf"((?:\.\./)*{re.escape(evidence_dir)}/[\w.\-]+\.md)")
+    pattern = re.compile(rf"((?:\.\./)*{re.escape(evidence_dir)}(?:/[\w.\-]+\.md|\.md(?![\w-])))")
     seen: dict[str, None] = {}
     for match in pattern.findall(_routing_text(text)):
         seen.setdefault(match, None)
@@ -309,31 +311,32 @@ def check_areas(relative: str, text: str, config: Config) -> list[Finding]:
     return findings
 
 
-def index_links(text: str) -> list[str]:
-    """Return each distinct Markdown reference in an index, in source order.
+def index_links(text: str) -> list[tuple[str, bool]]:
+    """Return each distinct reference in an index, in source order, marked literal or not.
 
     An index sits beside what it lists, so it names its entries relatively:
     `[thing.md](thing.md)` rather than the full root-relative path an instruction
     file must use. Markdown links and backticked paths are collected alike,
-    because an index table commonly uses either; the caller resolves them.
+    because an index table commonly uses either; the flag says which it was.
     """
     pattern = re.compile(r"\[[^\]]*\]\(([^)#\s]+\.md)(?:#[^)]*)?\)|`([^`\s]+\.md)`")
-    seen: dict[str, None] = {}
+    seen: dict[tuple[str, bool], None] = {}
     for link, literal in pattern.findall(_routing_text(text)):
-        seen.setdefault(link or literal, None)
+        seen.setdefault((link, False) if link else (literal, True), None)
     return list(seen)
 
 
-def resolve_index_reference(reference: str, path: Path, config: Config) -> Path:
-    """Resolve one index entry, accepting either spelling an author might use.
+def resolve_index_reference(reference: str, literal: bool, path: Path, config: Config) -> Path:
+    """Resolve one index entry the way its reader would.
 
-    An index beside its entries names them relatively, but writing the
-    root-relative path is the obvious alternative and means the same file. The
-    index-relative reading wins, and is what a dangling report names, so an
-    unresolvable entry is reported as written.
+    A Markdown link resolves from the index, as it renders, so a link that only
+    works from the root is broken and reported. A backticked path is not a link,
+    and writing the root-relative path there is the obvious alternative, so it
+    may resolve from either place. The index-relative reading wins, and is what a
+    dangling report names.
     """
     candidate = (path.parent / reference).resolve()
-    if candidate.is_file():
+    if candidate.is_file() or not literal:
         return candidate
     fallback = (config.root / reference).resolve()
     return fallback if fallback.is_file() else candidate
@@ -347,8 +350,8 @@ def check_index(relative: str, path: Path, text: str, config: Config, referenced
     """
     findings: list[Finding] = []
     evidence_root = (config.root / config.evidence_dir).resolve()
-    for reference in index_links(text):
-        target = resolve_index_reference(reference, path, config)
+    for reference, literal in index_links(text):
+        target = resolve_index_reference(reference, literal, path, config)
         if _inside_nested_repository(target, config.root):
             continue
         if evidence_root not in target.parents:
@@ -391,8 +394,11 @@ def follow_index_hop(config: Config, referenced: set[str]) -> list[Finding]:
         Findings raised by the index's own links, attributed to the index.
     """
     findings: list[Finding] = []
+    # Snapshot the instruction files' own routes, so an index another index
+    # names never becomes a second hop.
+    routed = frozenset(referenced)
     for relative, path in iter_index_files(config):
-        if relative not in referenced:
+        if relative not in routed:
             continue
         try:
             text = path.read_text(encoding="utf-8")
