@@ -11,9 +11,10 @@ metadata:
 
 Recover behavior from AArch32 instructions and evidence, then improve names, types, and reconstructed logic. This skill\
 covers ARMv7 ARM/Thumb, including ARMv7-A system code. It also covers bare-metal and RTOS firmware for the M profile\
-(ARMv6-M, ARMv7-M, and ARMv8-M Baseline and Mainline with the Security Extension) and the R profile (ARMv7-R and ARMv8-R\
-AArch32). Its calling conventions are base AAPCS32 and its variants. Its system interfaces are Linux userspace,\
-semihosting, and the service calls of common RTOSes. AArch64 conventions need their own documentation.
+(ARMv6-M, ARMv7-M, and ARMv8-M Baseline and Mainline, with or without the Security Extension) and the R profile\
+(ARMv7-R and ARMv8-R AArch32). Its calling conventions are base AAPCS32 and its variants. Its system interfaces are\
+Linux userspace, semihosting, and the service calls of common RTOSes. AArch64 conventions need their own\
+documentation.
 
 ## Establish the interpretation
 
@@ -85,8 +86,9 @@ syscall number in `r7`, up to six argument words in `r0`–`r5`, and the result 
 32-bit ARM and arm64 kernels. Legacy OABI binaries encode the number in the instruction instead. A decompiler that\
 models the trap by its immediate alone renders every EABI site as the same opaque call, so recover each site from its\
 registers. The [runtime-helper and ABI-variant reference](references/runtime-helpers-and-abi-variants.md) separates\
-the cases by ABI, kernel architecture, and kernel version. An `svc` or `bkpt` in firmware with no Linux kernel is a\
-semihosting trap or an RTOS call, which the bare-metal reference decodes.
+the cases by ABI, kernel architecture, and kernel version. In firmware with no Linux kernel, an `svc` or `bkpt` can be\
+a semihosting trap, an RTOS call, or, for `bkpt`, an ordinary debug event. The bare-metal reference decodes the\
+semihosting traps; identify any other `svc` number from its handler.
 
 ## Corroborate reconstructed behavior
 

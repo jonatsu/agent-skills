@@ -30,8 +30,10 @@ therefore a Thumb address. There are no processor modes with banked registers. T
 mode, and the system registers are memory mapped, so the coprocessor-tuple decoding of the ARMv7-A reference does not\
 apply.
 
-A raw flash dump has no headers or symbols. The vector table at its start gives the entry points and the RAM top, which\
-fixes the load address and the memory layout.
+A raw flash dump has no headers or symbols. A vector table in it gives candidate absolute addresses for the entry\
+points and the RAM top, not the file's load address. Place the file at each candidate base and keep the one where the\
+handler addresses land on function prologues. Allow for relocation (a table copied to RAM, or a second table) and for\
+boot aliases (flash also visible at address zero), which show the same code at two addresses.
 
 Tell the profile from the binary before applying a section. These signs separate the three:
 
@@ -170,8 +172,9 @@ only when the new value raises the level. RTOS critical sections use `basepri`.
 ## Startup code
 
 On reset the hardware loads the main stack pointer from vector word zero and branches to the address in word one, in\
-Thread mode with `lr` set to `0xFFFFFFFF`. From the core's view, nothing runs before the reset handler. Its first job\
-is to make C code safe to run.
+Thread mode. On a core with the Main Extension (ARMv7-M and ARMv8-M Mainline) `lr` is `0xFFFFFFFF`. ARMv6-M and\
+ARMv8-M Baseline leave `lr` unknown, so any `lr` value a reset handler uses there comes from its own code. From the\
+core's view, nothing runs before the reset handler. Its first job is to make C code safe to run.
 
 A CMSIS device template writes the reset handler in C. It sets `psp` to the initial stack pointer, calls `SystemInit`,\
 and then calls the program start routine. The default start routine reads a copy table and a zero table from the linker\
@@ -222,7 +225,8 @@ ARMv6-M Architecture Reference Manual (DDI 0419E) and the Cortex-M0 and Cortex-M
 ARMv8-M Baseline. The NVIC priority registers at `0xE000E400` to `0xE000E41C` are eight words, which limits the core to\
 32 external interrupts. The Cortex-M0 table is fixed at `0x00000000`. The Cortex-M0+ starts at `0x00000000` and has an\
 optional VTOR at `0xE000ED08`. Without it VTOR reads zero and ignores writes, so a write to VTOR relocates nothing\
-until the core is known to implement it. The table is at least 128 bytes (32 words) aligned.
+until the core is known to implement it. The table is at least 128 bytes (32 words) aligned. A relocatable table for\
+17 to 32 external interrupts has 33 to 48 entries, so it needs 256-byte alignment to stay naturally aligned.
 
 **Exceptions.** MemManage, BusFault, UsageFault, and DebugMonitor do not exist. Every fault is a HardFault, and there\
 are no fault status or address registers (`CFSR`, `HFSR`, `MMFAR`, `BFAR`) apart from the debug fault status register.\
@@ -290,26 +294,32 @@ the stack top, written by `__TZ_set_STACKSEAL_S` in CMSIS_6 v6.4.0 and as `STACK
 code then programs the security attribution unit (`SAU_CTRL` at `0xE000EDD0`), the interrupt targets, and `AIRCR` at\
 `0xE000ED0C` (the FreeRTOS Secure init writes `0x05FA` in the top half and sets `PRIS`, bit 14, to deprioritise\
 Non-secure interrupts). Finally it gives the Non-secure side its vector table and stack, and jumps. TF-M v2.3.1 writes\
-`SCB_NS->VTOR`, calls the CMSIS intrinsic `__TZ_set_MSP_NS`, and then, in `ns_agent_tz_main`, executes\
-`clrm {r1-r12, r14, apsr}`, `bic r0, r0, #1`, and `bxns r0`, with the entry address in `r0`. Clearing bit 0 is what\
-makes the branch leave Secure state.
+`SCB_NS->VTOR`, calls the CMSIS intrinsic `__TZ_set_MSP_NS`, and then, in `ns_agent_tz_main`, takes the Non-secure entry\
+address in `r0`. It clears the general registers and the flags with one register-clearing instruction (`clrm`), clears\
+bit 0 of the address, and branches with `bxns`. The Armv8.0-M build has no `clrm`, so it overwrites the other registers\
+with copies of the cleared address before the `bxns`. Clearing bit 0 is what makes the branch leave Secure state.
 
 ### Crossing between the states
 
 An `sg` instruction marks the entry points that Non-secure code may call. Its encoding is the two halfwords `0xE97F`,\
 `0xE97F`, so a dump holds the bytes `7F E9 7F E9`. The Secure linker places `sg` followed by a `b.w` to the real\
 function in a Non-secure-callable (NSC) region, and the Non-secure image calls the `sg` address as an ordinary function.\
-A run of eight-byte `sg`, `b.w` pairs in an otherwise empty region is a veneer table, which Arm's CMSE specification\
-aligns to 32 bytes. `sg` also clears bit 0 of `lr`, which marks the return as a Secure-to-Non-secure transition.
+A run of eight-byte `sg`, `b.w` pairs in an otherwise empty region is a veneer table. The CMSE specification aligns the\
+table to 32 bytes and pads it with zero bytes to a 32-byte boundary, so the zeros after the last pair end the table.\
+`sg` also clears bit 0 of `lr`, which marks the return as a Secure-to-Non-secure transition.
 
 The compiler marks the target. A function declared `__attribute__((cmse_nonsecure_entry))` carries two symbols, its own\
-name and `__acle_se_<name>`. The linker generates the veneer from them, and the veneer takes the plain name. The\
-function body itself has no `sg`. Its tail clears every caller-saved register that is not the result and ends with\
-`bxns lr`. A call through a function pointer declared `__attribute__((cmse_nonsecure_call))` clears bit 0 of the target\
-(TF-M uses `bic r0, r0, #1`), clears registers that may hold secrets, and uses `blxns rN`. The ACLE CMSE specification\
-(version 1.4, tag `r2026Q1`) states these rules. Their encodings, computed from the bit layout, are `bxns lr` as\
-`0x4774`, `bx lr` as `0x4770`, and `blxns rN` as `0x4784` plus `N` shifted left by 3. Both `bxns` and `blxns` are\
-undefined in Non-secure state, so either one marks Secure code.
+name and `__acle_se_<name>`. The plain name labels the function's inline `sg` if it has one, and otherwise its first\
+instruction. The `__acle_se_` name labels the first instruction after any `sg`. The linker tests the two addresses. If\
+they are equal, the function has no gateway of its own, so the linker generates a veneer that takes the plain name. If\
+they differ, the function already starts with an inline `sg`, and the linker generates no veneer. Check for an `sg` at\
+the plain-name address, and for a veneer, before concluding that a function is not an entry point. The function body's\
+tail clears every caller-saved register that is not the result and ends with `bxns lr`. A call through a function\
+pointer declared `__attribute__((cmse_nonsecure_call))` clears bit 0 of the target (TF-M does it with a `bic` on the\
+target register), clears registers that may hold secrets, and uses `blxns rN`. The ACLE CMSE specification (version\
+1.4, tag `r2026Q1`) states these rules. Their encodings, computed from the bit layout, are `bxns lr` as `0x4774`,\
+`bx lr` as `0x4770`, and `blxns rN` as `0x4784` plus `N` shifted left by 3. Both `bxns` and `blxns` are undefined in\
+Non-secure state, so either one marks Secure code.
 
 `blxns` puts `FNC_RETURN` into `lr` before the Non-secure code runs. Its payload is `0xFE` in bits 31 to 24, ones in\
 bits 23 to 1, and a Secure flag in bit 0, so it reads `0xFEFFFFFF` (computed). When the Non-secure function returns to\
@@ -317,28 +327,42 @@ it with `bx lr`, the hardware resumes the Secure caller, and the architecture ig
 
 ### EXC_RETURN and the stack frame
 
-The ARMv8-M `EXC_RETURN` keeps `0xFF` in bits 31 to 24 and ones in bits 23 to 7. Bit 6 `S` says which stack the frame\
-sits on (1 Secure), bit 5 `DCRS` is the default-callee-register-stacking flag, bit 4 `FType` is 1 for a standard\
-frame and 0 for an extended one, bit 3 `Mode` is 1 for Thread mode, bit 2 `SPSEL` is 1 for the process stack, bit 1\
-is zero, and bit 0 `ES` says which state the exception was taken to. The values below are computed from those fields.\
-Each row lists Handler mode with MSP, Thread mode with MSP, and Thread mode with PSP, in that order.
+The ARMv8-M `EXC_RETURN` keeps `0xFF` in bits 31 to 24 and ones in bits 23 to 7. Bit 6 `S` says which Security state's\
+stack holds the frame (1 Secure), bit 5 `DCRS` is the default-callee-register-stacking flag, bit 4 `FType` is 1 for a\
+standard frame and 0 for an extended one, bit 3 `Mode` is 1 for Thread mode, and bit 2 `SPSEL` is the `CONTROL.SPSEL`\
+value of the state that took the exception (1 for the process stack). Bit 1 is zero, and bit 0 `ES` says which state\
+took the exception (1 Secure). The values below are computed from those fields. Each row lists Handler mode, Thread\
+mode with bit 2 clear, and Thread mode with bit 2 set, in that order. Extended-frame values exist only on a core with\
+the Floating-point Extension or MVE; on any other core `FType` is 1.
 
 | Values (standard frame) | Extended frame | Meaning |
 | -- | -- | -- |
-| `0xFFFFFFB0`, `B8`, `BC` | `0xFFFFFFA0`, `A8`, `AC` | Non-secure code; also every ARMv8-M core without the Security Extension |
+| `0xFFFFFFB0`, `B8`, `BC` | `0xFFFFFFA0`, `A8`, `AC` | Non-secure code and a Non-secure exception; also every ARMv8-M core without the Security Extension |
+| `0xFFFFFFB1`, `B9`, `BD` | `0xFFFFFFA1`, `A9`, `AD` | Non-secure code interrupted by a Secure exception (`S` 0, `ES` 1, `DCRS` 1) |
 | `0xFFFFFFF1`, `F9`, `FD` | `0xFFFFFFE1`, `E9`, `ED` | Secure code and a Secure exception; the same values as ARMv7-M |
 | `0xFFFFFFF0`, `F8`, `FC` | `0xFFFFFFE0`, `E8`, `EC` | Secure code interrupted by a Non-secure exception |
 | `0xFFFFFFD1`, `D9`, `DD` | `0xFFFFFFC1`, `C9`, `CD` | A Secure exception whose frame carries the additional state context (`DCRS` clear) |
+
+Bit 2 locates the frame only when `S` equals `ES`. When they differ, as in the second and fourth rows, bit 2 belongs to\
+the state that took the exception. The frame sits on a stack of state `S`, and that state's own `CONTROL.SPSEL` picks\
+between its main and process stacks, so read that bank to find the frame. For example, `0xFFFFFFB9` returns to\
+Non-secure Thread mode with bit 2 clear, and the Non-secure code can still be running on its process stack (computed\
+from DDI 0553B.z, B3.22).
 
 `DCRS` clear is valid only with `ES` set. Software tests `DCRS` to learn whether the callee registers are already on the\
 stack: TF-M v2.3.1 saves `r4` to `r11` itself in its context switch when `DCRS` is set. A FreeRTOS port for a core with\
 no Security Extension starts tasks with `0xFFFFFFBC`, not `0xFFFFFFFD`, and the TrustZone ports start Non-secure tasks\
 the same way. A `0xFFFFFFFD` in task setup on an ARMv8-M port therefore means a task that runs in Secure state.
 
-The State context is the eight words of the ARMv7-M frame. When the interrupted code is in Secure state, the hardware\
-also stacks an Additional state context below it, which holds the callee registers. An implementation may skip that\
-step for a Secure exception taken from Secure code, and it sets `DCRS` when it does. From the new stack pointer\
-(offsets computed from the architecture's frame figure and pseudocode) the full frame is:
+The State context is the eight words of the ARMv7-M frame. A frame holds an Additional state context below it, with\
+the callee registers, when `S` is 1 and either `ES` is 0 or `DCRS` is 0, because that is the condition under which the\
+return unstacks it. `DCRS` alone is not a frame test: a Secure frame with `ES` clear holds the context while `DCRS` is\
+set. The hardware stacks the context when Secure code takes a Non-secure exception. For a Secure exception taken from\
+Secure code, an implementation may skip the step and set `DCRS`, or stack the context and clear it (B3.19). The entry\
+pseudocode of the same manual clears `DCRS` only when a Secure exception is tail-chained after a Non-secure one, so the\
+prose and the pseudocode disagree for direct Secure-to-Secure entry. Decode a frame from the return rule above, not\
+from entry behaviour. From the new stack pointer (offsets computed from the architecture's frame figure and\
+pseudocode) the full frame is:
 
 | Offset | Word |
 | -- | -- |
@@ -346,11 +370,13 @@ step for a Secure exception taken from Secure code, and it sets `DCRS` when it d
 | 0x04 | Reserved |
 | 0x08 to 0x24 | `r4` to `r11` |
 | 0x28 to 0x44 | The State context: `r0` to `r3`, `r12`, `lr`, return address, `xPSR` |
-| 0x48 and up | Floating-point context, when present: `s0` to `s15`, `FPSCR`, `VPR`, then `s16` to `s31` |
+| 0x48 and up | Floating-point context, when present: `s0` to `s15`, `FPSCR`, the `VPR` word, then `s16` to `s31` |
 
 When the Additional state context is absent, every later section moves down by 0x28, so the State context starts at the\
-stack pointer and `FPSCR` is at 0x60, as in ARMv7-M. `VPR` takes the word after `FPSCR` that ARMv7-M reserves. Returning\
-to Secure state checks the signature, and a mismatch raises a Secure fault (`INVIS`). The signature is an execute-never\
+stack pointer and `FPSCR` is at 0x60, as in ARMv7-M. The `VPR` word is the one after `FPSCR` that ARMv7-M reserves, and\
+it holds `VPR` only on a core with MVE. The words `s16` to `s31` are in the frame only when the frame is Secure, the\
+floating-point context is active, and `FPCCR_S.TS` is 1; otherwise the frame ends after the `VPR` word. Returning to\
+Secure state checks the signature, and a mismatch raises a Secure fault (`INVIS`). The signature is an execute-never\
 address. It and the stack seal `0xFEF5EDA5` are fingerprints to search for in a RAM dump of a TrustZone image.
 
 ### Helium and pointer authentication
@@ -360,12 +386,13 @@ opened by `vpt` or `vpst` (up to four instructions, masked by `VPR.P0`) and `vpn
 `dls`, `wls`, and `le` (tail-predicated `dlstp`, `wlstp`, `letp`). The Cortex-M55 and M85 manuals list MVE. TF-M's jump\
 to Non-secure code clears the vector state with `vscclrm {s0-s31, vpr}`.
 
-The PACBTI Extension is an optional feature of the Cortex-M85, and the Cortex-M55 manual does not mention it. Its\
-instructions are hints that older cores execute as no-ops: `pac r12, lr, sp` signs the return address into `r12`,\
-`aut r12, lr, sp` checks it, `bxaut` checks and branches, `pacbti r12, lr, sp` signs and also acts as a landing pad,\
-and `bti` marks a valid indirect-branch landing pad. Expect a compiler to store `r12` beside `lr` across a call and to\
-check it on return. That placement is inference; the manual only says `pac` writes `r12`. A failed check raises an\
-INVSTATE UsageFault. The encodings,\
+The PACBTI Extension is an optional feature of the Cortex-M85, and the Cortex-M55 manual does not mention it. Four of\
+its instructions use hint encodings that older cores execute as no-ops: `pac r12, lr, sp` signs the return address into\
+`r12`, `aut r12, lr, sp` checks it, `pacbti r12, lr, sp` signs and also acts as a landing pad, and `bti` marks a valid\
+indirect-branch landing pad. `bxaut` checks and branches, and it is not a hint: it has its own 32-bit encoding, which a\
+core without PACBTI does not run as a no-op (the manual calls it not backwards compatible). Expect a compiler to store\
+`r12` beside `lr` across a call and to check it on return. That placement is inference; the manual only says `pac`\
+writes `r12`. A failed check raises an INVSTATE UsageFault. The encodings of the four hints,\
 computed from the bit layouts with the should-be-zero bits taken as zero, are `0xF3AF 0x800F` for `bti`, `0x801D` for\
 `pac`, `0x800D` for `pacbti`, and `0x802D` for `aut` (second halfword shown). The `CONTROL` register enables the\
 features with `BTI_EN` (bit 4), `UBTI_EN` (5), `PAC_EN` (6), and `UPAC_EN` (7), and the key registers are the four\
@@ -495,9 +522,14 @@ sits on the Secure stack, and skips the Non-secure register save if it does. Oth
 4 is clear and `r4` to `r11`. It then stores `xSecureContext`, `PSPLIM`, and EXC_RETURN, raises `basepri`, and calls\
 `vTaskSwitchContext`. The restore reverses the sequence, writes `psplim` and `psp`, and ends with `bx lr`. The\
 `ARM_CM23` PendSV follows the same plan with `stmia` and low-register moves for `r8` to `r11`, masks with `cpsid i`,\
-and stores zero in the `PSPLIM` slot. A new task's stack holds, from the lowest address, the `xSecureContext` slot, the\
-`PSPLIM` slot (the stack end), EXC_RETURN `0xFFFFFFBC`, space for `r4` to `r11`, and the hardware frame. With\
-`configENABLE_PAC` the four PAC key words come first. The `secure` directory supplies the Secure half as\
+and stores zero in the `PSPLIM` slot. The initial task context depends on the configuration. Without the MPU wrappers\
+(`configENABLE_MPU` 0), a new task's stack holds, from the lowest address, the `xSecureContext` slot (present only when\
+`configENABLE_TRUSTZONE` is 1), the `PSPLIM` slot (the stack end), EXC_RETURN `0xFFFFFFBC`, space for `r4` to `r11`, and\
+the hardware frame. With `configENABLE_PAC` the four PAC key words sit below all of these. With the MPU wrappers\
+(`configENABLE_MPU` 1), the port builds no frame on the task stack. It fills the `ulContext` array of the task's MPU\
+settings, in the task control block, with `r4` to `r11`, `r0` to `r3`, `r12`, `lr`, the entry address, `xPSR`, the\
+`xSecureContext` slot when TrustZone is on, `PSP` (the stack top less eight words), `PSPLIM`, `CONTROL`, and EXC_RETURN,\
+then the PAC keys. The `secure` directory supplies the Secure half as\
 `cmse_nonsecure_entry` functions (`SecureContext_Init`, `SecureContext_AllocateContext`, `SecureContext_FreeContext`,\
 `SecureContext_LoadContext`, and `SecureContext_SaveContext`), so the Non-secure port calls them through `sg` veneers.\
 The Secure load routine skips its work in Thread mode (`mrs r1, ipsr` and `cbz`), then writes `psplim` and `psp` from\
@@ -508,15 +540,21 @@ the context.
 Read from Trusted Firmware-M tag TF-Mv2.3.1 (`secure_fw/spm/core`, `secure_fw/partitions/ns_agent_tz`, and\
 `secure_fw/spm/include/interface/svc_num.h`). TF-M is the Secure firmware of an ARMv8-M part. Non-secure clients reach\
 it through `sg` veneers named `tfm_psa_*_veneer`, and its own partitions reach it through `svc`. Each veneer is\
-declared `cmse_nonsecure_entry` and `naked`. In the build that checks the stack seal, it first compares the word at\
-`[sp]` with `0xFEF5EDA5` as a re-entry check and calls `psa_panic` on a mismatch. It then calls the PSA function, calls\
-`clear_caller_context`, and ends with `bxns lr`.
+declared `cmse_nonsecure_entry`, and the build path decides its shape. The Armv8.0-M build\
+(`psa_api_veneers_v80m.c`) writes the veneers as `naked` assembly, because hardware re-entry detection starts with\
+Armv8.1-M. Each one first compares the word at `[sp]` with `0xFEF5EDA5` as a re-entry check and calls `psa_panic` on a\
+mismatch. The `psa_call` veneer pushes `r2` and `r3` first, so it reads the seal at `[sp, #8]`. It then pushes `r4` and\
+`lr`, calls the PSA function (`tfm_psa_call_pack` for `psa_call`), calls `clear_caller_context`, restores both\
+registers, and ends with `bxns lr`. With `TFM_TZ_REENTRANCY_CHECK` set, the seal compare gives way to a call to a\
+flag-test routine. Other architectures use ordinary C veneers (`psa_api_veneers.c`), so the compiler writes their\
+prologue and return, and no seal compare appears in them.
 
 The SVC number is a bit field: bit 7 marks a platform call, bit 6 marks a call from Handler mode, bit 5 marks a PSA API\
 call, and bits 4 to 0 are the index. The PSA numbers are therefore `0x20` plus the index (computed): `0x20` is\
 `psa_framework_version`, `0x21` is `psa_version`, `0x22` is `psa_call`, `0x23` is connect, `0x24` is close, `0x25` is\
-`psa_wait`, `0x26` is `psa_get`, `0x28` is `psa_read`, `0x29` is `psa_skip`, `0x2A` is `psa_write`, and `0x2B` is\
-`psa_reply`. SPM-internal calls use `0` to `4` and, from Handler mode, `0x40`. Each user-side wrapper is `svc N`\
+`psa_wait`, `0x26` is `psa_get`, `0x27` is `psa_set_rhandle`, `0x28` is `psa_read`, `0x29` is `psa_skip`, `0x2A` is\
+`psa_write`, and `0x2B` is `psa_reply`. The remaining PSA numbers continue in the order of `svc_num.h`, up to `0x3A`.\
+SPM-internal calls use `0` to `4` and, from Handler mode, `0x40`. Each user-side wrapper is `svc N`\
 followed by `bx lr`. `SVC_Handler` is a naked function that passes MSP in `r0`, pushes EXC_RETURN, PSP, and `PSPLIM`,\
 and calls `spm_svc_handler`, which reads the number from the byte two before the stacked return address. The IPC\
 backend's PendSV calls `ipc_schedule`, checks `DCRS`, saves `r4` to `r11` and subtracts 8 for the reserved word and the\
@@ -569,10 +607,13 @@ by 3 (`mov r0, lr`, `lsrs r0, r0, #3`, `bcc`), so bit 2 lands in the carry flag.
 `ldr r1, [r0, #24]`, `subs r1, r1, #2`, `ldrb r1, [r1]`, and call the service with `blx r7`. The user table call goes\
 through `r12`. The ARMv6-M switch saves `r4` to `r11` below the hardware frame and always returns with EXC_RETURN built\
 as `movs r0, #2` and `mvns r0, r0`, which is `0xFFFFFFFD`. The Mainline file (`irq_armv8mml.S`) keeps `tst lr, #4`,\
-`ldrb r1, [r1, #-2]`, and `blx r12`. On ARMv8-M both files store the low byte of EXC_RETURN in the thread control block\
-(`strb lr, [r1, #34]`) and rebuild it with a sign-extending load (`ldrsb lr, [r4, #34]`), write `psplim` from the\
-thread's stack base on every switch, and call `TZ_StoreContext_S` and `TZ_LoadContext_S` for a thread with a Secure\
-context when built with `RTX_TZ_CONTEXT`. Those two names mark an RTX image that uses TrustZone.
+`ldrb r1, [r1, #-2]`, and `blx r12`. On ARMv8-M both files store the low byte of EXC_RETURN at offset 34 of the thread\
+control block and rebuild it with a sign-extending load, write `psplim` from the thread's stack base on every switch,\
+and call `TZ_StoreContext_S` and `TZ_LoadContext_S` for a thread with a Secure context when built with\
+`RTX_TZ_CONTEXT`. The two files differ in how they reach the byte. The Mainline file uses `strb lr, [r1, #34]` and\
+`ldrsb lr, [r4, #34]`. The Baseline file puts 34 in `r0` with `movs`, then uses register-offset accesses\
+(`strb r3, [r1, r0]` and `ldrsb r3, [r4, r0]`) and moves the value between `r3` and `lr` with `mov`. Those two\
+TrustZone routine names mark an RTX image that uses TrustZone.
 
 ### Recognising an unknown kernel
 

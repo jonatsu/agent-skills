@@ -62,7 +62,8 @@ artwork were copied or adapted.
 - Version: DDI 0403E.e (ID021621)
 
 Grounded the independently expressed ARMv7-M exception-model guidance: the vector table layout, the stacked frames, the\
-EXC_RETURN values, the stack pointers, the exception return addresses, and the system register addresses. The manual\
+EXC_RETURN values, the stack pointers, the exception return addresses, the `BKPT` debug-event behaviour, and the system\
+register addresses. The manual\
 requires prior written permission for reproduction; no prose, tables, or pseudocode are carried.
 
 ### Arm: Armv6-M Architecture Reference Manual
@@ -71,9 +72,10 @@ requires prior written permission for reproduction; no prose, tables, or pseudoc
 - License: `LicenseRef-Proprietary`
 - Version: DDI 0419E (ID070218)
 
-Grounded the independently expressed ARMv6-M guidance: the exception numbers and vector table, the optional VTOR, the\
-absent fault handlers and status registers, the `EXC_RETURN` values and return instructions, the stack alignment, the\
-Thumb subset, the special registers, and the system register addresses. The manual requires prior written permission\
+Grounded the independently expressed ARMv6-M guidance: the exception numbers and vector table, the table alignment, the\
+optional VTOR, the reset state of `lr`, the absent fault handlers and status registers, the `EXC_RETURN` values and\
+return instructions, the stack alignment, the Thumb subset, the special registers, and the system register addresses.\
+The manual requires prior written permission\
 for reproduction; no prose, tables, or pseudocode are carried.
 
 ### Arm: Armv8-M Architecture Reference Manual
@@ -83,8 +85,9 @@ for reproduction; no prose, tables, or pseudocode are carried.
 - Version: DDI 0553B.z (ID06022026)
 
 Grounded the independently expressed ARMv8-M guidance: the Baseline and Mainline differences, the exception numbers and\
-the two vector tables, the `EXC_RETURN` and `FNC_RETURN` payload fields, the stacked frame and the Additional state\
-context with its integrity signature, the stack-limit and `_NS` special-register encodings, the `SG`, `BXNS`, and\
+the two vector tables, the `EXC_RETURN` and `FNC_RETURN` payload fields, the exception-return stack selection and\
+unstacking rules, the stacked frame and the Additional state context with its integrity signature, the stack-limit and\
+`_NS` special-register encodings, the `SG`, `BXNS`, and\
 `BLXNS` encodings, and the PACBTI and low-overhead-loop instruction names and encodings. The manual requires prior\
 written permission for reproduction; no prose, tables, or pseudocode are carried.
 
@@ -137,7 +140,8 @@ carried.
 - Version: 100026 issue 01 (100026_0104_01_en)
 
 Grounded the independently expressed Cortex-R52 guidance: the Hyp-mode boot and the entry to EL1, the `RVBAR` and\
-`CFGVECTABLE` reset address, the TCM region registers, the TCM ECC initialisation rules, and the DCLS configuration. The\
+`CFGVECTABLE` reset address, the EL1 and EL2 memory-attribute and direct MPU region registers with their encodings, the\
+`HPRENR` enable bits, the TCM region registers, the TCM ECC initialisation rules, and the DCLS configuration. The\
 manual requires prior written permission for reproduction; no prose, tables, or figures are carried.
 
 ### Arm: Arm C Language Extensions, Armv8-M Security Extensions (CMSE)
@@ -146,8 +150,9 @@ manual requires prior written permission for reproduction; no prose, tables, or 
 - License: `CC-BY-SA-4.0 AND LicenseRef-Arm-Patent-License`
 - Version: document version 1.4, tag `r2026Q1`, commit `c218a6b499897e70d88ceab7c6148d692541929f`
 
-Informed the independently expressed description of entry functions and their two symbols, secure gateway veneers, the\
-return and non-secure call sequences, and the import library. The source adds a patent grant with defensive\
+Informed the independently expressed description of entry functions and their two symbols, the address test that\
+separates a generated veneer from an inline gateway, secure gateway veneers and their vector padding, the return and\
+non-secure call sequences, and the import library. The source adds a patent grant with defensive\
 termination. No prose, tables, or code were copied.
 
 ### Arm: Cortex-M4 Devices Generic User Guide
@@ -203,8 +208,8 @@ the thread control block. No code or prose is copied.
 
 Informed the independently expressed description of the FreeRTOS Cortex-M scheduler start, SVC, PendSV, and SysTick\
 code, the initial task stack frame, and the MPU port's SVC numbers. For the ARMv6-M, ARMv8-M, and Cortex-R ports it\
-informed the SVC numbers, the saved `EXC_RETURN` and stack-limit words, the secure context calls, and the interrupt\
-controller context save and restore. No code or prose is copied.
+informed the SVC numbers, the saved `EXC_RETURN` and stack-limit words, the per-configuration initial task contexts,\
+the secure context calls, and the interrupt controller context save and restore. No code or prose is copied.
 
 ### Zephyr Project: Zephyr
 
@@ -226,8 +231,9 @@ No code or prose is copied.
 - Version: tag `TF-Mv2.3.1`, commit `0b40d7806136baadf489febf8e2f91bf87aca63d`
 
 Informed the independently expressed description of the Secure firmware of an ARMv8-M part: the SVC number bit field\
-and the PSA call numbers, the veneers that check the stack seal, the context switch that saves `r4` to `r11`, and the\
-jump into Non-secure code. No code or prose is copied.
+and the PSA call numbers, the Armv8.0-M assembly veneers that check the stack seal and the C veneers of later\
+architectures, the context switch that saves `r4` to `r11`, and the jump into Non-secure code. No code or prose is\
+copied.
 
 ### Linux kernel: ARM system-call entry
 

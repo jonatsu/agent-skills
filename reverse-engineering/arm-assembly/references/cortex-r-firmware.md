@@ -66,8 +66,11 @@ handler lies on a 32-byte boundary. The same input sets the out-of-reset value o
 Each slot holds one instruction, not an address. The Zephyr v4.5.0 Cortex-R table (`arch/arm/core/cortex_a_r/`) and the\
 AMD standalone BSP (`lib/bsp/standalone/src/arm/cortexr5/gcc/asm_vectors.S`, tag `xilinx_v2026.2`) both use\
 `ldr pc, =handler` in each slot and `nop` at 0x14, so the table is eight instruction words followed by a literal pool.\
-A table that routes slot 0x00 to a reset routine and slot 0x14 to a no-op is the ARMv7-R shape. On the Cortex-R5 the\
-ATCM or BTCM usually backs address 0, so the table lives in TCM; see "TCMs".
+The shape of the table does not tell the profile. A table that routes slot 0x00 to a reset routine and slot 0x14 to a\
+no-op also appears in Zephyr's ARMv8-R builds, which keep it and start the core at an `RVBAR`-aligned reset routine.\
+Identify the profile from the boot entry (a Hyp-mode check and `eret`, or a 32-byte-aligned entry point) and from how\
+the vector base is programmed (`SCTLR.V`, or writes to `VBAR` and `HVBAR`). On the Cortex-R5 the ATCM or BTCM usually\
+backs address 0, so the table lives in TCM; see "TCMs".
 
 Where a VIC is attached, `SCTLR.VE` (bit 24) bypasses slot 0x18. With the bit set, the core handshakes with the VIC\
 over its VIC port, receives the address of the handler for the highest-priority interrupt, masks that interrupt, and\
@@ -83,7 +86,7 @@ return address plus an offset, so the instruction that returns shows which excep
 
 | Exception | `lr` offset, ARM state | Typical return |
 | -- | -- | -- |
-| Undefined Instruction | +4 (+2 in Thumb) | `movs pc, lr` skips the instruction, `subs pc, lr, #4` retries it |
+| Undefined Instruction | +4 (+2 in Thumb) | In ARM state, `movs pc, lr` skips the instruction and `subs pc, lr, #4` retries it. In Thumb state, `subs pc, lr, #2` retries it, and `movs pc, lr` skips only two bytes, so a 32-bit Thumb instruction needs two more |
 | Supervisor Call | none | `movs pc, lr` |
 | Prefetch Abort | +4 | `subs pc, lr, #4` |
 | Data Abort | +8 | `subs pc, lr, #8` |
@@ -115,8 +118,11 @@ routine therefore shows a loop or an unrolled run of `RGNR`, base, access, size 
 `SCTLR` that sets `M` (bit 0). `SCTLR.BR` (bit 17) lets privileged code use the default memory map where no region\
 matches. Decode the base and size words to recover the flash, RAM, TCM, and peripheral ranges the firmware expects.
 
-**ARMv8-R AArch32 (PMSAv8-32).** Regions are base and limit pairs on a 64-byte granule, with attributes picked from\
-`MAIR0` and `MAIR1` (`c10, c2, 0` and `c10, c2, 1`). Software selects a region in `PRSELR`, then writes both words:
+**ARMv8-R AArch32 (PMSAv8-32).** Regions are base and limit pairs on a 64-byte granule. The `AttrIndx` field of the\
+limit register picks an attribute byte, from `MAIR0` and `MAIR1` (`mcr p15, 0, rN, c10, c2, 0` and `c10, c2, 1`) for an\
+EL1 region and from `HMAIR0` and `HMAIR1` (`mcr p15, 4, rN, c10, c2, 0` and `c10, c2, 1`) for an EL2 region. Decode\
+the attribute against the bank that matches the region's level. Software selects a region in `PRSELR`, then writes both\
+words:
 
 | Register | EL1 encoding | EL2 encoding | Content |
 | -- | -- | -- | -- |
@@ -125,10 +131,15 @@ matches. Decode the base and size words to recover the flash, RAM, TCM, and peri
 | `PRLAR`, `HPRLAR` | `p15, 0, c6, c3, 1` | `p15, 4, c6, c3, 1` | Limit in bits 31 to 6, `AttrIndx` in 3 to 1, `EN` in 0 |
 | `MPUIR`, `HMPUIR` | `p15, 0, c0, c0, 4` | `p15, 4, c0, c0, 4` | Region count, read only |
 
-The limit is bits 31 to 6 with `0x3F` appended, so it is inclusive. `HPRENR` (`p15, 4, c6, c1, 1`) gives direct access\
-to the `EN` bits of EL2 regions 0 to 31. The MPU on the Cortex-R52 must have one active region before `SCTLR.M` or\
-`HSCTLR.M` is set, and the regions must cover the TCMs before code uses them. An EL2 stub that programs the EL2 MPU and\
-then enters EL1 is typical.
+The limit is bits 31 to 6 with `0x3F` appended, so it is inclusive. A region can also be written directly, with no\
+`PRSELR` or `HPRSELR` write before it. The direct registers `PRBAR<n>` and `PRLAR<n>` sit in `c6`, with `CRm` equal to\
+`c8` plus `(n mod 16) / 2` and `opc2` 0 (base) or 1 (limit) for even `n`, 4 or 5 for odd `n`. `opc1` is 0 for regions 0\
+to 15 and 1 for regions 16 to 23; the EL2 forms `HPRBAR<n>` and `HPRLAR<n>` use `opc1` 4 and 5. A startup routine that\
+writes these registers shows no selector write, so do not look for one. `HPRENR` (`p15, 4, c6, c1, 1`) gives direct\
+access to the `EN` bits of the EL2 regions, one bit per implemented region, and the bits above the implemented count\
+read as zero. The Cortex-R52 manual describes builds with 16, 20, and 24 EL2 regions, so read the count from `HMPUIR`.\
+The MPU on the Cortex-R52 must have one active region before `SCTLR.M` or `HSCTLR.M` is set, and the regions must cover\
+the TCMs before code uses them. An EL2 stub that programs the EL2 MPU and then enters EL1 is typical.
 
 ## TCMs
 
@@ -222,7 +233,9 @@ run in System mode on their own stacks. The saved context is the key to the port
 - The new-task stack mirrors that layout. From the top it holds three zero words, the initial status `0x1F` (System\
   mode, ARM state, IRQ and FIQ enabled, with bit 5 added for a Thumb entry address), the entry address, `r14` as the\
   task-exit routine, `r12` to `r1` as `0x12121212` down to `0x01010101`, the argument as `r0`, a zero nesting count,\
-  and an FPU flag of zero.
+  and then the FPU state, which `configUSE_TASK_FPU_SUPPORT` sets. Value 0 (a build without `__ARM_FP`) adds no flag.\
+  Value 1 adds a flag of zero, so the task starts without an FPU context. Value 2 adds 33 zeroed words for `FPSCR` and\
+  `d0` to `d15`, then a flag of 1, so the task starts with one. The saved-register offsets differ between these three.
 
 `FreeRTOS_SWI_Handler` runs `portSAVE_CONTEXT`, aligns `sp` to eight bytes, calls `vTaskSwitchContext`, and runs\
 `portRESTORE_CONTEXT`, so every `swi` in this port is a yield. `FreeRTOS_IRQ_Handler` subtracts 4 from `lr`, pushes it\
@@ -232,8 +245,12 @@ writes the acknowledged value to `ICCEOIR`, restores the nesting count, and retu
 is due. If `ulPortYieldRequired` is set at nesting zero, it clears the flag, unwinds to IRQ mode, and runs\
 `portSAVE_CONTEXT` for the switch. The tick routine `FreeRTOS_Tick_Handler` raises the GIC mask to the API-call\
 ceiling, calls `xTaskIncrementTick`, and sets `ulPortYieldRequired` when that returns true. The `ARM_CRx_No_GIC`\
-variant keeps the save and restore code but does not read `ICCIAR` before it calls `vApplicationIRQHandler`; it still\
-writes `ulICCEOIR` afterwards. Its `FreeRTOS_SVC_Handler` reads the SVC number from the instruction (testing the SPSR\
+variant keeps the save and restore shape with three differences. Its IRQ handler does not read `ICCIAR` before it calls\
+`vApplicationIRQHandler`; afterwards it loads the EOI register address from the `ulICCEOIR` variable and writes to that\
+address. Its save macro always pushes the FPU flag, with no `__ARM_FP` condition. When the task has an FPU context, the\
+macro pushes `d0` to `d15`, then `d16` to `d31` if `configFPU_D32` is 1, and `FPSCR` last, so `FPSCR` sits at the lowest\
+address of the block, where `ARM_CR5` puts it highest. Its `FreeRTOS_SVC_Handler` reads the SVC number from the\
+instruction (testing the SPSR\
 Thumb bit as above): 0 yields, and any other number calls `vApplicationSVCHandler`. The MPU variant `ARM_CRx_MPU` was\
 not read.
 
