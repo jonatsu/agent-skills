@@ -25,6 +25,26 @@ fix outside the workspace the agent sees.
 5. Keep each run's transcript with its result, then read the code as well as the grades.
 6. Delete every workspace when the record is written.
 
+## Comparing Routing Between Skill Sets
+
+To see which skill a request loads with one skill set against another, run headless Claude Code sessions that see
+only the set under test:
+
+1. Build one plugin directory per set: `.claude-plugin/plugin.json` holding `{"name": "skills", "version": "0.0.0"}`,
+   and `skills/` holding every skill folder from `git archive <revision>`, without their `evals/` folders.
+
+2. Copy the case's fixture into a fresh workspace whose path does not name the evaluation, and run this in it.
+   `--setting-sources project` keeps the user's deployed skills and instruction files out of the session.
+
+   ```sh
+   claude -p --no-session-persistence --setting-sources project --plugin-dir <set> \
+     --output-format stream-json --verbose --max-turns 8 \
+     --allowedTools Read Glob Grep Skill --disallowedTools Write Edit Bash -- "<request>"
+   ```
+
+3. Record the `skill` input of every `Skill` tool call in the trace. Before trusting a run that loaded nothing,
+   confirm that the same setup loads skills for other requests.
+
 ## Designing Cases That Separate the Arms
 
 A case with one well-known defect measures what the model already knows: both arms pass, and only reading the
