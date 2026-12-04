@@ -89,8 +89,16 @@ With `home-manager.useGlobalPkgs = true`, define overlays in a NixOS module. Hom
 }
 ```
 
-The `home-manager-config` skill has the full overlay-scope table for both `useGlobalPkgs` settings and what
-`useUserPackages` changes.
+Where an overlay takes effect depends on that setting:
+
+| `useGlobalPkgs` | Overlay defined in | Effect |
+| -- | -- | -- |
+| `true` | NixOS `nixpkgs.overlays` | System and home-manager packages |
+| `true` | home-manager `nixpkgs.overlays` | Nothing, silently ignored |
+| `false` | home-manager `nixpkgs.overlays` | home-manager packages only |
+| `false` | NixOS `nixpkgs.overlays` | System packages only |
+
+The `home-manager-config` skill covers the user side in more depth, including what `useUserPackages` changes.
 
 Put each package in one place: `environment.systemPackages` when it must exist before login or for system
 services, `home.packages` otherwise. A package in both lands on `PATH` twice with ambiguous precedence.
@@ -124,6 +132,13 @@ The step is done when the build succeeds and the activated host passes the post-
 [references/operations.md](references/operations.md), which also covers deployment variants, remote deploys,
 generation management, and rollback.
 
+## Settings Trees
+
+In a nested `settings` tree that a generator renders to a file, in either module system, nested attrsets in
+`settings`-style options shallow-merge per module; they do not deep-merge, so a shared name is replaced wholesale.
+The same holds for `//` on any two config trees: combine them with `lib.recursiveUpdate`, or `mkIf` when the value is
+an option. The `home-manager-config` skill covers settings trees in more depth.
+
 ## References
 
 Load a reference when its trigger fires; the body covers adding a service, a package, or an option to a working
@@ -133,12 +148,6 @@ host.
 | -- | -- |
 | [hardware-and-boot.md](references/hardware-and-boot.md) | Standing up a NEW host, a WSL host or an installer or image build, or changing bootloader, disk layout, or hardware config |
 | [operations.md](references/operations.md) | Deploying, rolling back, a failing build, an option that has no effect, an unbootable system, or a downloaded binary that will not run |
-| `../home-manager-config/references/settings-trees-and-merges.md` | Writing or gating a nested `settings` tree that a generator renders to a file, in either module system |
-
-The last row lives in the companion `home-manager-config` skill and resolves only when both are deployed side by
-side; if it is missing, its core is: nested attrsets in `settings`-style options shallow-merge per module;
-they do not deep-merge, so a shared name is replaced wholesale. The same holds for `//` on any two config trees:
-combine them with `lib.recursiveUpdate`, or `mkIf` when the value is an option.
 
 ## Verifying Options Exist
 
