@@ -134,10 +134,11 @@ generation management, and rollback.
 
 ## Settings Trees
 
-In a nested `settings` tree that a generator renders to a file, in either module system, nested attrsets in
-`settings`-style options shallow-merge per module; they do not deep-merge, so a shared name is replaced wholesale.
-The same holds for `//` on any two config trees: combine them with `lib.recursiveUpdate`, or `mkIf` when the value is
-an option. The `home-manager-config` skill covers settings trees in more depth.
+A nested `settings` tree that a generator renders to a file merges by its option's type, in either module system:
+definitions of a `pkgs.formats` or `attrsOf` setting from two modules combine at every depth. `//` on two plain
+attrsets does not. It is shallow, so the right-hand side replaces a shared name wholesale and silently drops its
+siblings. Combine plain trees with `lib.recursiveUpdate`, and gate part of an option's value with `lib.mkIf`. The
+`home-manager-config` skill covers settings trees in more depth.
 
 ## References
 
