@@ -69,7 +69,7 @@ in every full review.
 
 ## Choose the Mode
 
-- **Review**: judge an existing project, or one area of it, and report. Read-only.
+- **Review**: judge an existing project as a whole, or a question that crosses its surfaces, and report. Read-only.
 - **Fix**: land the findings the user approved from a review.
 - **Set the bar**: choose a project's quality bar, for a new project, when its goals are set, or at design time.
 
@@ -81,30 +81,32 @@ only what the user approves.
 1. Read the README, the instruction files, the project goals and any recorded quality bar, the layout, the build and
    test commands, the docs, and each interface. When a bar is recorded, its checks lead the review.
 
-   When one surface is too large to read yourself, such as a big docs tree or a toolchain, give it a read-only
-   lane that loads that surface's skill. Treat what the lane reports as claims: check each against the project
-   before it enters the report, and keep the judgment across surfaces yourself. `dispatching-subagents` covers
-   running the lanes.
-
 2. Write the two people lines.
 
 3. Choose the scenarios. Prefer real ones: a recent commit for the typical change, an open issue or a TODO entry for
    the extension or the change of need. Invent one only when the project has none, and say so.
 
-4. Walk each scenario as the reference describes. Run a command in place only when it changes nothing in the project,
-   such as a checksum verification or `git log`. Run every other documented command in a throwaway copy, with
-   installs pointed at a temporary target, and treat a probe such as `--help` as a run, since a tool without an
-   argument parser runs in full. Installs may download the project's declared dependencies from its configured package
-   index into that copy; ask before any other command that could reach a service, an account, a device, or a path
-   outside it. Where running is unsafe or not authorized, walk by reading.
+   When a scenario's surface is too large to read yourself, such as a big docs tree or a toolchain, give it a
+   read-only lane that loads that surface's skill and keeps the execution limits of step 4. Treat what the lane
+   reports as claims: check each against the project before it enters the report, and keep the judgment across
+   surfaces yourself. `dispatching-subagents` covers running the lanes. Without subagents, read the surface
+   yourself as far as the scenario needs, and name in the report what you did not cover.
+
+4. Walk each scenario as the reference describes. Run a command in place only when its documentation or source shows
+   that it only reads, such as `sha256sum -c` or `git log`. Run every other documented command in a throwaway copy, with
+   `HOME` and any install target pointed inside the copy, and treat a probe such as `--help` as a run, since a tool
+   without an argument parser runs in full. When unsure, use the copy. Installs may download the project's declared
+   dependencies from its configured package index into that copy; ask before any other command that could reach a
+   service, an account, a device, or a path outside it. Where running is unsafe or not authorized, walk by reading.
 
 5. Judge each quality with its questions in the reference.
 
 6. Write the report.
 
 Give every scenario and every quality one state: passed, failed, not applicable with its reason, or unverified,
-which means it was only read or could not be run. A quality passes only when no Must fix or Should fix finding
-touches it; otherwise it fails, and its state names those findings. The review is done when each has its state.
+which means it was only read or could not be run; where a quality's check is inspection, as for Organized, an
+inspection verifies it. A quality fails when an observed Must fix or Should fix finding touches it, and its state names
+those findings. With only predicted ones it stays unverified. The review is done when each has its state.
 
 ## Report Shape
 
@@ -121,11 +123,12 @@ touches it; otherwise it fails, and its state names those findings. The review i
    - **Must fix**: a person in a scenario fails, loses work, or is misled, such as setup steps that no longer work
      or docs that describe removed behaviour.
    - **Should fix**: they succeed only with effort or guesswork, and it may wait for a recorded follow-up. With more
-     than a handful, group them by surface or shared cause.
+     than a handful, list them under headings by surface or shared cause, each still with its own tag, evidence, and
+     fix, so the user can approve one and defer another.
    - **Consider**: an optional improvement. Report at most five, and say how many you left out.
 4. **Unverified**: suspicions the evidence does not support yet, each with the check that would settle it.
-5. **Next checks**: the commands, reviews, and user tests still to run. When the project has goals but no recorded
-   quality bar, offer to set one, as Set the Bar describes.
+5. **Next checks**: the commands, reviews, and user tests still to run. When the project has goals but neither a
+   recorded quality bar nor a recorded decision to have none, offer to set one, as Set the Bar describes.
 6. **What holds**, only when something specific should survive a revision: at most two sentences, with its location.
 
 Leave out scores, grades, and percentages: they claim a measurement nobody made. A count of findings is fine.

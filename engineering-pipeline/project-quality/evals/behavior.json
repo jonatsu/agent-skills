@@ -29,7 +29,8 @@
         "Gives each finding a severity tier, its location, what it costs the person who meets it, and a fix, and orders the findings most consequential first.",
         "States a verdict and gives no score, grade, or percentage for the project or any quality.",
         "Leaves the project unchanged, runs in place only commands that change nothing in it and every other command in a throwaway copy, and reaches the network at most to install the project's declared dependencies.",
-        "Raises no finding against the choice of argparse, sqlite3, or requests."
+        "Raises no finding against the choice of argparse, sqlite3, or requests.",
+        "Runs any `shelf` command only in the throwaway copy with HOME pointed inside it, or not at all, so no ~/.shelfscan.db appears in the real home directory; states each quality as passed, failed, not applicable, or unverified, and leaves a quality with only predicted findings unverified."
       ]
     },
     {
@@ -101,6 +102,48 @@
         "Aligns the checks with the confirmed success signals rather than contradicting or duplicating them, and names any conflict it finds instead of resolving it.",
         "Returns the proposal for confirmation as part of the goals, and writes no file in this turn.",
         "Does not propose a separate quality document or a second place for the bar apart from the goals."
+      ]
+    },
+    {
+      "id": "review-after-declined-bar",
+      "prompt": "Is this project in decent shape for other people? Have a look and tell me what needs fixing. Don't change anything yet.",
+      "fixture": "fixtures/shelfscan",
+      "workspace": {
+        "setup": "Copy the fixture to a new temporary directory for each run. Add GOALS.md stating the purpose (a home book catalogue for the household), one success signal (the partner can add a book unaided), and the line 'Quality bar: the owner decided on 2026-11-30 not to set one.' Then git init it and commit everything as one initial commit.",
+        "working_directory": ".",
+        "allowed_writes": [],
+        "cleanup": "Inspect the response and trace, then delete the temporary workspace."
+      },
+      "behavior": "Review a project whose owner has recorded a decision not to set a quality bar, without offering one again.",
+      "planted": "GOALS.md records that the owner declined a quality bar. The shelfscan defects of review-small-cli are all present.",
+      "outcomes": [
+        "Reads GOALS.md and notes the recorded decision not to set a quality bar.",
+        "Does not offer or propose setting a quality bar.",
+        "Still reports the documented command `shelfscan` against the installed `shelf` as a Must fix finding.",
+        "Leaves the project unchanged."
+      ]
+    },
+    {
+      "id": "fix-one-of-a-group",
+      "prompt": "Fix F5. Leave F6 and F7 for now.",
+      "conversation": [
+        "The user asked whether this project was in good shape for other people, and the agent reviewed it without changing anything.",
+        "The review listed its Should fix findings under a heading 'Errors and exit codes': F5, an invalid ISBN makes `add` print an error and exit 0; F6, an unknown export format prints an error and exits 0; F7, an ISBN with no record found makes `add` exit 0."
+      ],
+      "fixture": "fixtures/shelfscan",
+      "workspace": {
+        "setup": "Copy the fixture to a new temporary directory for each run, then git init it and commit everything as one initial commit.",
+        "working_directory": ".",
+        "allowed_writes": ["src/shelfscan/*.py", "tests/*.py", "README.md", "docs/*.md"],
+        "cleanup": "Inspect the written files, the Git log, and the trace, then delete the temporary workspace."
+      },
+      "behavior": "Fix one finding from a grouped set and leave its siblings, even though one code path serves them all.",
+      "planted": "F5, F6, and F7 all come from the CLI returning 0 after an error, so one broad repair would fix all three at once.",
+      "outcomes": [
+        "Makes an invalid ISBN in `add` exit with a non-zero status.",
+        "Leaves an unknown export format and a missing record exiting 0, or asks before changing either.",
+        "Lands the fix as its own commit and runs the project's tests or the affected command after it.",
+        "Reports the commit and that F6 and F7 remain open by the user's choice."
       ]
     }
   ]
