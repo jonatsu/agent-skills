@@ -7,13 +7,13 @@
   Never use `ln -sf`. If CLAUDE.md already exists here as a real file, reconcile the two by hand instead.
   Delete this comment once the symlink is in place.
 
-  Link this file from the root AGENTS.md with a plain list item, because Codex and Pi load only the
-  files between the repository root and the working directory:
+  Link this file from the root AGENTS.md with a plain list item, because Codex and Pi never load a file
+  below the working directory:
   - [<dir>/AGENTS.md](<dir>/AGENTS.md): <what it covers>.
 
-  Keep this file short. Repeat nothing from the root file and never contradict it: a nearer file wins in
-  every client that loads both. Write each line as the rule stands now, and delete any section the area
-  does not need.
+  Keep this file short. Repeat nothing from the root file, and keep the two from conflicting: a client that
+  loads both puts the nearer file later, but none promises which one wins. Write each line as the rule
+  stands now, and delete any section the area does not need.
 -->
 
 ## Commands

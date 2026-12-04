@@ -82,7 +82,8 @@ usually need one owner and two pointers, not three edits.
 - **Area content in the root file:** a passage in the root file that applies to one area is a Should fix finding.
   Its fix is always the move: put the passage in that area's `AGENTS.md`, creating it with a `CLAUDE.md` symlink when
   it is missing, and replace it at the root with a link line. Give the exact move in the finding, and offer to apply
-  every such move once the report is read.
+  every such move once the report is read. A one-line rule an agent can break from outside the area stays at the
+  root.
 - **No update path:** nothing tells whoever changes the underlying truth to change this document. Propose a
   change-time note beside the source, such as "update the setup guide when changing this file", rather than a
   one-off correction.

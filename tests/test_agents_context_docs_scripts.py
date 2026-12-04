@@ -252,9 +252,22 @@ class CheckAgentContextTests(unittest.TestCase):
         self.assertEqual(result.returncode, EXIT_OK, result.stdout)
         self.assertNotIn("is described in", result.stdout)
 
-    def test_area_with_its_own_instruction_file_does_not_warn_while_the_root_keeps_the_lines(self) -> None:
+    def test_area_with_its_own_instruction_file_still_warns_while_the_root_keeps_the_lines(self) -> None:
         self._root_describing_tests(4)
         _write(self.root, "tests/AGENTS.md", "# Tests\n")
+        result = _run(str(self.root))
+        self.assertIn(
+            "`tests/` is described in 4 lines of AGENTS.md; move them into tests/AGENTS.md, and link it from the root.",
+            result.stdout,
+        )
+
+    def test_lines_that_only_link_instruction_files_do_not_count(self) -> None:
+        links = "".join(
+            f"- [tests/{part}/AGENTS.md](tests/{part}/AGENTS.md): {part} tests.\n" for part in ("a", "b", "c")
+        )
+        _write(self.root, "AGENTS.md", f"# Root\n\n{links}")
+        for part in ("a", "b", "c"):
+            _write(self.root, f"tests/{part}/AGENTS.md", f"# {part}\n")
         result = _run(str(self.root))
         self.assertNotIn("is described in", result.stdout)
 

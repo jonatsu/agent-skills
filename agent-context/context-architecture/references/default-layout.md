@@ -74,15 +74,15 @@ answers a different question:
 
 | Give it | When |
 | -- | -- |
-| `AGENTS.md`, with a `CLAUDE.md` symlink beside it | the subtree has instructions that matter only to work inside it: its own commands, conventions, generated files, or traps, or a rule an agent can break from outside it. Move that text out of the root file; a rule that holds everywhere stays at the root |
+| `AGENTS.md`, with a `CLAUDE.md` symlink beside it | the subtree has instructions that matter only to work inside it: its own commands, conventions, generated files, or traps, or a rule an agent can break from outside it, whose one line stays at the root. Move that text out of the root file; a rule that holds everywhere stays at the root |
 | `README.md` | a reader arriving there must choose between its files and the filenames do not settle it, or a tool or component there has its own users: its usage lives beside it |
 | Both | a subsystem with its own gates and its own findings: it indexes its own evidence and stops taxing the always-loaded file |
 
 The scoped `AGENTS.md` is the normal way to keep the always-loaded file small, because it is a routing root, an evidence
-index, and most clients load it by location. Codex and Pi load only the files between the repository root and the
-working directory, so the always-loaded file links every nested file with a plain list item. Claude Code and OpenCode
-load a nested file once the agent reads a file in its subtree, and Oh My Pi lists nested files in its prompt. A finding
-owned by a subtree should never reach the always-loaded file at all.
+index, and most clients load it by location. Codex and Pi never load a file below the working directory, so the
+always-loaded file links every nested file with a plain list item. Claude Code and OpenCode load a nested file once the
+agent reads a file in its subtree, and Oh My Pi lists nested files in its prompt. A finding owned by a subtree should
+never reach the always-loaded file at all.
 
 ## Genre Table
 

@@ -146,8 +146,10 @@ efficiency claims are hypotheses.
 - Every created or moved document keeps each passage of a differing genre recognizable, is reachable through structural
   routes rooted in the always-loaded file, and carries its subject's search terms in its name and first lines.
 - The always-loaded file is no longer than the work found it, or the report states what was relocated and where.
-- Both checkers pass, or every remaining finding is reported with a reason. Resolve every `area` warning from
-  `check-agent-context.py` by making the move, or state why those lines are orientation.
+- Both checkers pass, or every remaining finding is reported with a reason.
+- Every passage in the root file that applies to one area has moved into that area's `AGENTS.md`, or the report
+  states why it is orientation. The `agents-context-docs` skill's `check-agent-context.py` reports them as `area`
+  warnings where it is installed.
 - Structural moves, deferred decisions, and unverified claims are reported explicitly.
 - An audit's measurements sit in a dated evidence file where the repository keeps evidence or the user asked for
   one, and otherwise in the report.

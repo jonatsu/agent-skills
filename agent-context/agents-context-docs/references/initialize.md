@@ -45,7 +45,8 @@ and placeholder.
 Create the canonical file without replacing existing content. Create symlinks without force, one `CLAUDE.md` beside
 the root file and one beside every nested file. Keep hand-maintained text outside marked generated regions. Link every
 nested file from the root with a plain list item, `- [<dir>/AGENTS.md](<dir>/AGENTS.md): <what it covers>.`, because
-Codex and Pi load only the files between the repository root and the working directory.
+Codex and Pi never load a file below the working directory. Keep a must-follow rule that an agent can break from
+outside its subtree as one line in the root file, and put its detail in the nested file.
 
 Do not create `.claude/rules` or any comparable client-specific surface unless a target-client requirement and
 repository need justify it. Prefer a nested `AGENTS.md` for a rule tied to a subtree. A rule tied to a file type rather
@@ -61,7 +62,7 @@ Verify that:
 - every intended client reaches the appropriate context through a documented or observed path;
 - every symlink resolves and remains inside the intended repository boundary;
 - all referenced commands and paths exist;
-- the root links every nested file with a list item, because Codex and Pi do not descend;
+- the root links every nested file with a list item, because Codex and Pi never load a file below the working directory;
 - no conflicting instructions or placeholders remain; and
 - `llms.txt`, when requested, contains only resolving documentation links.
 

@@ -30,9 +30,11 @@ Use these defaults where their conditions hold:
 - Never auto-resolve divergent real files. Present retain-A, retain-B, and merge options with their content
   consequences.
 - Keep agent-agnostic scoped guidance in a vendor-neutral location when practical.
-- Deliver a must-follow scoped rule through a nested `AGENTS.md`, with its `CLAUDE.md` symlink, and link that file from
-  the root with a plain list item, `- [<dir>/AGENTS.md](<dir>/AGENTS.md): <what it covers>.`, because Codex and Pi load
-  only the files between the repository root and the working directory.
+- Keep a must-follow rule that an agent can break from outside its subtree as one line in the root file, such as "Never
+  edit `src/generated/`; regenerate it", and put its detail in that subtree's `AGENTS.md`. Codex and Pi never load a
+  file below the working directory, so a link alone does not deliver the rule.
+- Link every nested file from the root with a plain list item,
+  `- [<dir>/AGENTS.md](<dir>/AGENTS.md): <what it covers>.`, and give it a `CLAUDE.md` symlink.
 - Move text that applies to one area out of the root file into that area's `AGENTS.md`, leaving a link line behind.
 - Keep shared centralized rules only when several directories genuinely own them; avoid link-to-link chains.
 - Separate generated blocks from hand-maintained knowledge before regeneration.

@@ -89,7 +89,8 @@ Always report as a finding, at the tier its consequence sets:
 - **Area content in the root file:** a passage in the root file that applies to one area is a Should fix finding.
   Its fix is always the move: put the passage in that area's `AGENTS.md`, creating it with a `CLAUDE.md` symlink when
   it is missing, and replace it at the root with a link line. Give the exact move in the finding, and offer to apply
-  every such move once the report is read;
+  every such move once the report is read. A one-line rule an agent can break from outside the area stays at the
+  root;
 - an instruction file that has accumulated incident narrative, dated measurements, commit identifiers, or
   superseded-state history in place of imperative rules, and the always-loaded cost that imposes;
 - a file that includes another, such as through an `@path` import, and also restates, summarizes, or points

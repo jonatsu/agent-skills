@@ -41,7 +41,7 @@ For repositories targeting Claude Code, Codex, OpenCode, Pi, and Oh My Pi on a f
 | `AGENTS.md` only | read since 2.1.277 *(documented)* | read *(documented)* | read *(documented)* | read *(source)* | read *(documented)* |
 | `CLAUDE.md` only | read *(documented)* | not read unless configured | fallback when `AGENTS.md` is absent *(documented)* | read *(source)* | read *(documented)* |
 | Both real and divergent | `CLAUDE.md` only | `AGENTS.md` | `AGENTS.md` | `AGENTS.md` *(source)* | one of them *(unverified which)* |
-| One real and one symlink | same content | same content | same content | same content | same content |
+| One real and one symlink | same content | same content | same content | same content | same content *(unverified)* |
 
 Keep the symlink even though current Claude Code reads `AGENTS.md` alone. Claude Code reads `CLAUDE.md` only on
 versions before 2.1.277, in some first sessions after an upgrade, and when its `AGENTS.md` plugin is disabled.
@@ -66,8 +66,8 @@ mechanism the target clients share:
 - **Work in one subtree needs it:** a nested `AGENTS.md` with its `CLAUDE.md` symlink, plus a plain list link to it
   from the always-loaded file. Claude Code and OpenCode load a nested file once the agent reads a file in its subtree.
   Oh My Pi lists nested `AGENTS.md` paths to a depth of four in its prompt and tells the agent to read them before
-  changes there. Codex and Pi load only the files between the repository root and the working directory, so a session
-  started at the root needs the link.
+  changes there, when `includeWorkspaceTree` is on, and never for subagents. Codex and Pi never load a file below the
+  working directory, so a session started at the root needs the link.
 - **Work on matching files needs it, Claude Code only:** a path-scoped rule (below), with the same link as the
   portable fallback.
 - **Evidence or reference read at need:** a routed document that is also findable by search.

@@ -269,8 +269,10 @@ def check_areas(relative: str, text: str, config: Config) -> list[Finding]:
 
     Text about one area belongs in that area's own instruction file, which the
     root only links. A directory counts when it exists, is not excluded or
-    hidden, has no instruction file of its own, and at least
-    `AREA_LINE_THRESHOLD` lines of the root file name a path inside it. Only
+    hidden, and at least `AREA_LINE_THRESHOLD` lines of the root file name a
+    path inside it. A path to an instruction file is a link, not area text, so
+    it does not count. The area's own instruction file does not silence the
+    warning: the lines still cost every session until they move into it. Only
     the root file is measured: a nested file naming paths is already scoped.
 
     Args:
@@ -280,9 +282,10 @@ def check_areas(relative: str, text: str, config: Config) -> list[Finding]:
     """
     if "/" in relative:
         return []
+    instruction_path = re.compile(r"[\w./-]*/(?:" + "|".join(re.escape(name) for name in config.names) + r")(?![\w.-])")
     lines_per_area: dict[str, int] = {}
     for line in text.splitlines():
-        for area in set(AREA_PATH.findall(line)):
+        for area in set(AREA_PATH.findall(instruction_path.sub(" ", line))):
             lines_per_area[area] = lines_per_area.get(area, 0) + 1
     findings: list[Finding] = []
     for area, count in lines_per_area.items():
@@ -292,13 +295,14 @@ def check_areas(relative: str, text: str, config: Config) -> list[Finding]:
         if any(fnmatch.fnmatch(f"/{area}/", pattern) for pattern in config.excludes):
             continue
         if any(os.path.lexists(directory / name) for name in config.names):
-            continue
+            move = f"move them into {area}/AGENTS.md"
+        else:
+            move = f"move them to {area}/AGENTS.md with a CLAUDE.md symlink"
         findings.append(
             Finding(
                 "area",
                 relative,
-                f"`{area}/` is described in {count} lines of {relative}; "
-                f"move them to {area}/AGENTS.md with a CLAUDE.md symlink, and link it from the root.",
+                f"`{area}/` is described in {count} lines of {relative}; {move}, and link it from the root.",
             )
         )
     return findings
@@ -469,7 +473,7 @@ def build_parser() -> argparse.ArgumentParser:
             f"{' or '.join(INDEX_NAMES)} in the evidence directory does and an "
             "instruction file names that index. Oversize files, dated lines, and "
             f"area text in the root file (area: {AREA_LINE_THRESHOLD} or more lines naming paths "
-            "inside a top-level directory that has no instruction file of its own) "
+            "inside one top-level directory, links to instruction files excluded) "
             "are reported as warnings and never fail the run. "
             f"{DATED_HINT} "
             "Exit 0 clean, 1 findings, 2 bad invocation. "

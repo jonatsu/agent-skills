@@ -9,10 +9,10 @@ repository knowledge earns the recurring context cost.
   needs; the commands for repository-wide work; and a linked list of the nested files and documents, each with what it
   covers. Nothing that applies to one area.
 - **Nested `AGENTS.md`:** one line saying which work it covers, then that area's commands, conventions, and traps, and
-  links to its own documents. Keep it short, repeat nothing from the root, and never contradict it: a nearer file wins
-  in every client that loads both. Example: the root says "Tests use pytest; run them with `just test`", and
-  `tests/AGENTS.md` says how the suite is laid out, how to run one test, which fixtures exist, and what a new test
-  needs.
+  links to its own documents. Keep it short, repeat nothing from the root, and keep the two from conflicting: a client
+  that loads both puts the nearer file later, but none promises which one wins. Example: the root says "Tests use
+  pytest; run them with `just test`", and `tests/AGENTS.md` says how the suite is laid out, how to run one test, which
+  fixtures exist, and what a new test needs.
 - **`CLAUDE.md`:** a symlink to the `AGENTS.md` beside it, at the root and in every nested directory.
 
 Examples of the split, each a line in the root and the detail in the area's own file:
@@ -93,8 +93,8 @@ Open the matching file when the symptom appears.
 
 ## Pointers
 
-Link every nested file that Layout does not already link, so a client that loads only the files from the root down to
-the working directory still finds it.
+Link every nested file that Layout does not already link, so Codex and Pi, which never load a file below the working
+directory, still find it.
 
 - [`<dir>/<subdir>/AGENTS.md`](<dir>/<subdir>/AGENTS.md): `<what it covers>`.
 - Before `<task>`: load the `<skill-name>` skill.

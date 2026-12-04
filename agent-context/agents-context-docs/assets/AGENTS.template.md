@@ -123,8 +123,8 @@ Open the matching file when the symptom appears. Every rule above stands without
 ## Pointers
 
 \<Delete if the repo has no nested instruction files beyond the ones Layout links, and no skills. Otherwise link
-each remaining nested file with a plain list item, because Codex and Pi load only the files between the repository
-root and the working directory. A link here is a fallback, not delivery: put a rule the agent must not miss in a file
+each remaining nested file with a plain list item, because Codex and Pi never load a file below the working
+directory. A link here is a fallback, not delivery: put a rule the agent must not miss in a file
 its client loads by itself, or in this file.>
 
 - \[`<dir>/<subdir>/AGENTS.md`\](<dir>/<subdir>/AGENTS.md): `<what it covers>`.
