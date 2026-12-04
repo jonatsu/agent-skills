@@ -42,3 +42,8 @@ docker run --rm --platform linux/arm64 <image> uname -m    # aarch64
 
 Every package install and source build runs emulated and several times slower. A Python requirement without a
 prebuilt wheel for the target costs the most; `image-probing.md` shows how to find those before the build.
+
+When the compiler can target another platform itself, as Go and Rust can, pin the build stage with
+`FROM --platform=$BUILDPLATFORM`, redeclare `ARG TARGETOS` and `ARG TARGETARCH` inside it, and pass them to the
+compiler. The stage then runs natively, and only the final stage takes the target platform. This doesn't help a build
+that needs the target's C libraries or runs target binaries.

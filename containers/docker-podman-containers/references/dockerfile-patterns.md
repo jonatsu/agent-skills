@@ -19,7 +19,8 @@ files, such as a prebuilt binary and a script, ignore everything with `*` and re
 
 Read `build-cache.md` for step ordering, cache mounts, and external cache. Without a cache mount, keep a
 package-index refresh, package installation, and cache cleanup in the same `RUN` instruction, because a later
-deletion leaves the removed bytes in an earlier layer. With a cache mount, leave the cleanup out, because it
+deletion leaves the removed bytes in an earlier layer. The package lists live in `/var/lib/apt/lists`; deleting
+`/var/cache/apt` alone leaves them in the layer. With a cache mount, leave the cleanup out, because it
 discards the cache and saves no image space. Keep unrelated commands separate when combining them would obscure
 failures or waste cache reuse; layer count alone is not an optimization target.
 
@@ -28,6 +29,11 @@ failures or waste cache reuse; layer count alone is not an optimization target.
 Use multiple stages when compilers, package managers, source, or development dependencies are unnecessary at runtime.
 Copy only the runtime artifacts and required libraries into the final stage. Multi-stage builds are optional for images
 that already contain only the required runtime material.
+
+When a release pipeline already builds the binaries, give the image a runtime-only Dockerfile: declare
+`ARG TARGETPLATFORM` and `COPY ${TARGETPLATFORM}/<binary> /usr/local/bin/<binary>`, with the pipeline staging one
+directory per platform in the context. The image then holds exactly the binary that was tested and released. Keep a
+separate multi-stage Dockerfile for building from source, so development and tests don't need the pipeline.
 
 When the deliverable is a file rather than an image, such as a release archive or a binary, end with a
 `FROM scratch` stage that copies in only those files, and build it with `--output type=local,dest=<dir>`. The
@@ -51,6 +57,9 @@ Find where the size comes from before changing anything; `image-probing.md` has 
   workload uses. Take pure-Python modules from the full package with `apt-get download` and `dpkg-deb -x`; dpkg then
   records no owner for the copied files. A library's own hard dependency can still pull a few toolkit libraries.
 - **Recommended packages**, which can also carry required plugins; check them before dropping them.
+
+To ship a slim and a debuggable variant from one Dockerfile, put `ARG VARIANT=slim` before the first `FROM`, name one
+stage per variant, and end with `FROM final-${VARIANT}`. BuildKit builds only the chosen branch.
 
 Pick the base release by the binary interface its packages share with pip. A distribution Python extension built
 against an older major version of a library that pip pins, such as numpy 1.x under numpy 2.x, risks a binary
@@ -137,3 +146,7 @@ a generic health-check rule.
 Use the project's configured Dockerfile linter when present. Build the required platforms and exercise the resulting
 image with representative configuration. Inspect the final image configuration, layers, user, entrypoint, environment,
 and labels. Confirm that build-only files and secrets are absent from both the filesystem and build history.
+
+Set the OCI labels `org.opencontainers.image.version`, `.revision`, `.source`, and `.created` from build arguments or
+the build tool's `--label` or `--annotation` option, never as fixed values. Put a `LABEL` that takes a changing `ARG`
+late in the file, because the changed `ARG` misses the cache from its first use onwards.
