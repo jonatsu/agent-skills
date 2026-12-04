@@ -14,7 +14,7 @@ running a project's server.
 Set `SERIAL_MCP_TOOL_SEPARATOR=_`. The server's tool names contain dots by default (`serial.open`), which Claude's and
 OpenAI's tool-name rules reject; with `_` they become `serial_open` and so on.
 
-**Claude Code and Copilot CLI** both read `.mcp.json` at the repository root:
+**Claude Code** reads `.mcp.json` at the repository root:
 
 ```json
 {
@@ -29,11 +29,8 @@ OpenAI's tool-name rules reject; with `_` they become `serial_open` and so on.
 }
 ```
 
-- Claude Code prompts for approval before using a project server; until then `claude mcp list` shows it as pending.
-  `claude mcp add --scope project serial -- serial_mcp` writes the same file.
-- Copilot CLI loads it only after the user trusts the folder, and reads `.github/mcp.json` too; `.mcp.json` wins when
-  both exist. Its documentation's example adds `"tools": ["*"]`; add that field if Copilot does not list the tools.
-  `copilot mcp add` writes the user's global file, so edit `.mcp.json` by hand instead.
+Claude Code prompts for approval before using a project server; until then `claude mcp list` shows it as pending.
+`claude mcp add --scope project serial -- serial_mcp` writes the same file.
 
 **Codex** reads `.codex/config.toml` in the project, for trusted projects only:
 
