@@ -1,5 +1,5 @@
 ---
-name: vm-and-bytecode-reverse
+name: bytecode-vm-reverse-engineering
 description: Recover custom virtual-machine instruction sets and bytecode behavior from interpreters or protected binaries. Use to identify dispatchers, reconstruct virtual state and opcode semantics, extract encoded bytecode, build a disassembler or interpreter, or validate devirtualized logic against execution traces.
 license: MIT
 compatibility: Requires a disassembler or decompiler for the native interpreter. Dynamic tracing, emulation, SMT solvers, and Ghidra processor modules are optional branches with their own architecture and runtime requirements.

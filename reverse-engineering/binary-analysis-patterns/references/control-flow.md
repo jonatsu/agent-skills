@@ -32,7 +32,7 @@ For a switch candidate, establish:
 
 A large indirect-dispatch loop might be flattening or a bytecode interpreter. Confirm state updates and context\
 accesses before assigning that interpretation. Recover simple native edges locally; detailed virtual ISA recovery can\
-use `vm-and-bytecode-reverse` when available.
+use `bytecode-vm-reverse-engineering` when available.
 
 ## Interpret Arithmetic at Its Actual Width
 

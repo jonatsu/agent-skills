@@ -56,7 +56,7 @@ recovered semantics before attempting whole-program lifting.
 
 An interpreter candidate has a virtual instruction pointer, decode/dispatch behavior, and virtual state updated by\
 handlers. Recover one observed fetch/decode/handler cycle and distinguish context fields from native temporaries.\
-Record bytecode range and handler evidence. Detailed virtual ISA recovery can use `vm-and-bytecode-reverse` when\
+Record bytecode range and handler evidence. Detailed virtual ISA recovery can use `bytecode-vm-reverse-engineering` when\
 available. This recognition step remains useful independently and does not require guessing a protector version.
 
 ## Preserve the Analysis

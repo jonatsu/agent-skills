@@ -64,6 +64,6 @@ recovered artifacts with mappings and hashes, original-versus-modified behavior,
 annotations and verify that they persist. Completion requires reaching the requested analysis region or precisely\
 explaining the remaining obstacle; report a partial result as partial.
 
-Custom bytecode interpreter recovery can use `vm-and-bytecode-reverse`; bounded solver model construction can use\
+Custom bytecode interpreter recovery can use `bytecode-vm-reverse-engineering`; bounded solver model construction can use\
 `symbolic-execution-tools`. Recognizing these obstacles and documenting a local next step remains possible here without\
 either package installed.

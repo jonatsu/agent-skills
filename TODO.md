@@ -257,7 +257,6 @@ keep the name because the rename costs more than the old name misleads. A rename
 
 - `cc-safety-net` uses "cc", which a newcomer cannot expand.
 - `plain-language-writing` puts "writing" last, unlike the other `writing-*` skills.
-- `vm-and-bytecode-reverse` uses "reverse" as a noun.
 
 An item leaves this list once it is renamed or its name is kept on purpose.
 
