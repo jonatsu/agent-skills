@@ -60,7 +60,11 @@ personas with no checkable content. Facts the skill needs that the source lacks:
 - New GitLab CI/CD variables default to Masked visibility since GitLab 18.3.
 - GitLab can key a cache on lockfiles with `cache:key:files` and fall back with `fallback_keys`.
 
-## `writing-skill-descriptions` Misses Descriptions Inside a Larger Change
+## Skills That Do Not Load When Needed
+
+Some skills stay unloaded on work they cover. Each part below has its own measurement or fix.
+
+### `writing-skill-descriptions` Misses Descriptions Inside a Larger Change
 
 The user reports that `writing-skill-descriptions` usually loads on its own, but not always. A datapoint from
 2026-11-16: while proposing a change to `cli-ui-ux` that included a broader description, the agent drafted the
@@ -70,7 +74,7 @@ description names drafting and revising a description, but not a description cha
 skill edit or proposal. Tune the wording for that branch, then measure it with the skill's own trigger method:
 realistic skill-change requests that include a description, against near misses such as editing a skill body.
 
-## Description Activation Is Unmeasured
+### Skills for Work Users Rarely Name
 
 Three skills describe work a user rarely names: `systematic-debugging`, `repo-setup` (then `repo-management`), and
 `test-engineer`. The first two were among the 13 descriptions the 2026-09 audit rewrote to carry activation clauses
@@ -94,6 +98,15 @@ The user moved `context-compression`, `domain-modeling`, `writing-specs` (agent-
 description unchanged: in headless main sessions it loads on every substantive GitHub request, and a revised
 description scored no better (`docs/evaluations/2026-11-16-github-and-history-triggers.md`). Short questions such
 as "did the latest run pass?" still rarely load it.
+
+### Recount `plain-language-writing` Loads
+
+The 2026-11-16 usage count (`docs/evaluations/2026-11-16-skill-usage.md`) found the skill, then named
+`writing-for-humans`, loaded in only 5 main sessions across 1,245 transcripts, although agents write prose people read
+in most sessions. Its description now triggers before any such writing, and the writing, commit, and GitHub skills tell
+agents to load it instead of pointing to it for depth. From 2026-12-04, two weeks after that change, recount its loads
+under both names with the same method and compare. If loads stay rare, measure the description with a trigger
+evaluation.
 
 ## Pre-commit Stash Wipes Parallel Subagents' Edits
 
@@ -153,7 +166,27 @@ third-party skills from upstream, and a frontmatter change to one of those is ov
 
 Open sub-question: whether tightening `allowed-tools` rides along with this or stays separate.
 
-## Check the agent-setup Evaluation Harness
+## Risk Scan for Third-Party Skills
+
+Vet an upstream skill for risky code before adopting, adapting or re-pinning it. Raised 2026-10-10 by a
+session that evaluated [Skills-Manager](https://github.com/jiweiyeah/Skills-Manager) (v2.2.0, commit
+`bc3c8bd`, MIT) and rejected it as a tool: it has no lockfile, deploys symlinks and hard-codes Claude Code's
+skills path. Its pre-install risk scan, in `crates/core/src/services/risk/`, is the pattern worth keeping:
+
+- It parses the code blocks out of a skill's Markdown and its scripts.
+- It matches them against rules such as `curl | sh`, remote fetches and credential reads.
+- When the rules find nothing but the skill does contain code, it sends the skill to an LLM for a second
+  review.
+- It caches each result per skill revision.
+
+Here it would run on an upstream skill before its material is adapted into this repository. The same scan
+would also serve the pin-time gate in agent-setup, which deploys third-party skills pinned by commit.
+
+Write an independent implementation with rules that fit our own sources. MIT would allow copying the upstream
+rules, but the set is small, and borrowing the pattern avoids the dependency. Keep the LLM step out of
+`just check`, because each run costs a model call.
+
+## Model Evaluations
 
 agent-setup builds the evaluation harness, `agent-eval-tool` in `src/tools/agent-eval-tool/`, that will run this
 repository's eval cases. Check its progress whenever
@@ -161,9 +194,7 @@ evaluation work starts here, and at least monthly, in the status line of
 `docs/plans/evaluation/skill-evaluation-redesign.md` there. Once the harness runs, move this repository's
 evaluations onto it and stop running them by hand.
 
-## Deferred Model Evaluations
-
-Each waits for allowance and a decision, and moves onto agent-setup's harness once that runs.
+Each evaluation below waits for allowance and a decision, and moves onto that harness once it runs.
 
 ### `prompt-debugging`
 
@@ -205,6 +236,14 @@ model evaluation is deferred to protect the weekly allowance. When allowance and
 only, and its plan closed with the model runs still deferred. The 2026-09-04 refresh left it `Ready` on static
 review, with its model behavior unmeasured: no baseline or candidate run.
 
+Also check `skill-forge` against Anthropic's official `skill-creator` plugin, including the assets that ship beside
+the skill: its agents and its evaluation pipeline, which could improve this repository's authoring and evaluation
+setup. Source: <https://github.com/anthropics/claude-plugins-official/tree/main/plugins/skill-creator/skills/skill-creator>.
+`skill-forge`'s `ATTRIBUTIONS.md` already credits the plugin's skill at `fa59bc9037741ecfa131aa27938272605710d7b2`
+for ideas only; the agents and the pipeline have not been evaluated. Weigh the pipeline against agent-setup's
+evaluation harness (above). The plugin is `Apache-2.0`, so adapting material brings that license's obligations.
+Raised 2026-10-11.
+
 ### `usability-engineering` Eval Gaps
 
 The `ui-ux-skills/usability-engineering` evaluation (`docs/evaluations/2026-11-16-usability-skill.md`) has no case for
@@ -222,39 +261,6 @@ that adds a sticky header and a 20-pixel icon button, and rerun with at least tw
 has no trigger for contrast, alt text, ARIA, or a procurement conformance report (VPAT); add one only if a
 trigger evaluation shows misses.
 
-## Compare `skill-forge` With Anthropic's `skill-creator` Plugin
-
-Check `skill-forge` against Anthropic's official `skill-creator` plugin, including the assets that ship beside the
-skill: its agents and its evaluation pipeline, which could improve this repository's authoring and evaluation setup.
-Source: <https://github.com/anthropics/claude-plugins-official/tree/main/plugins/skill-creator/skills/skill-creator>.
-`skill-forge`'s `ATTRIBUTIONS.md` already credits the plugin's skill at `fa59bc9037741ecfa131aa27938272605710d7b2`
-for ideas only; the agents and the pipeline have not been evaluated. Weigh the pipeline against agent-setup's
-evaluation harness (see "Check the agent-setup Evaluation Harness" above). The plugin is `Apache-2.0`, so adapting
-material brings that license's obligations. Raised 2026-10-11.
-
-## Deferred Engineering Pipeline Designs
-
-The planning and design skills refactor deferred two companions until the pipeline's artifacts stabilized:
-
-- **A visual-plan companion** that renders a canonical Markdown plan for human review, portable across agents.
-- **Document governance**: a lifecycle and maintenance workflow for design records, with the useful parts of the
-  archived `design-forge` corpus contract. Start it only with evidence that the job is needed.
-
-## Crypto and FIPS Depth for the Yocto Security Set
-
-`yocto-security-hardening` routes to `meta-wolfssl` as the FIPS-capable option and states its GPL-2.0/commercial
-split, but **it cannot answer "how do I ship FIPS-validated crypto"** beyond that pointer. A real treatment
-needs the certificate scope, the validated module versions the layer targets, and the module boundary a
-compliance-evidence package must reflect — all unverified. This is the only substantive gap left in the
-three-skill set (otherwise complete as of 2026-09-08).
-
-Placement leans toward `yocto-vulnerability-management`, which now carries the CRA provisions (Annex I SBOM,
-support period), so a validated module's certificate and boundary sit closer to its compliance-evidence
-material than to hardening's configure-and-verify lane. Decide placement as part of the research pass.
-
-Related and unfinished: post-quantum crypto has no upstream answer either; the two Yocto-native candidates
-(`meta-oqs`, `meta-quantum-safe`) are both self-described as experimental and never compared.
-
 ## Re-review the Retired Brooks Skills
 
 The six `brooks-*` skills under `code-health/` are vendored from brooks-lint and no longer deployed, while the
@@ -265,54 +271,6 @@ keep, rewrite, or archive it. Their overlaps: `brooks-health` and `project-quali
 prose, which the repository's report shape rules out. If a skill is kept, move that arithmetic into a script per
 package with the tables as its data, and move `brooks-debt`'s pain-times-spread bands and `brooks-health`'s finding
 caps into the same script.
-
-## Bare-Metal Conventions for `arm-assembly`
-
-`arm-assembly` covers base AAPCS32 and its variants, Linux userspace system calls, and ARMv7-A privileged code, and
-its `SKILL.md` states that bare-metal and RTOS conventions are outside that scope. Add a reference for reading
-bare-metal AArch32 code. Cover the ARMv7-M exception model (hardware-stacked frame, `EXC_RETURN` values, vector
-table layout), semihosting calls, startup code that copies `.data` and zeroes `.bss`, and the service-call conventions
-of common RTOSes. Ground it in the ARMv7-M Architecture Reference Manual, Arm's semihosting specification, and each
-RTOS's own port sources, then remove the exclusion from the skill's scope statement.
-
-## Better Sources for Testing Timing and Interrupts in MCU Firmware
-
-The C and C++ testing skill's advice on testing MCU timing, interrupt handlers, and concurrency rests on thin
-evidence. Section 6.4 of `docs/evaluations/2026-11-23-c-cpp-embedded-sources/c-cpp-testing.md` holds what exists. Only
-the fake clock and the directly called time callback have an expert source, Grenning's free conference paper (PDF page
-17). Calling an interrupt service routine from a test, register-level fakes for interrupt state, and the limits of host
-tests are inference or come from one low-authority article. Find primary or expert sources: Grenning's and Feathers'
-books, vendor application notes from ST, NXP, Nordic, TI, or Microchip, RTOS test documentation, and published talks.
-Then mark each piece of the skill's advice with its source, or drop the piece that no source supports.
-
-## Patch Headers for Patches Carried in Build Layers
-
-`linux-kernel-development` and `u-boot-development` tell an agent to give a patch carried in a build layer the
-header its build system's patch policy requires, and to read the field names from that build system's manual. The
-build-system skills, `yocto-openembedded-development` and `buildroot-development`, do not yet describe those policies:
-Yocto's `Upstream-Status:` values and Buildroot's patch requirements. Add each from its project's manual at the
-release the skill targets, with the check that enforces it, such as OE-Core's patch QA test or Buildroot's
-`check-package`.
-
-## Risk Scan for Third-Party Skills
-
-Vet an upstream skill for risky code before adopting, adapting or re-pinning it. Raised 2026-10-10 by a
-session that evaluated [Skills-Manager](https://github.com/jiweiyeah/Skills-Manager) (v2.2.0, commit
-`bc3c8bd`, MIT) and rejected it as a tool: it has no lockfile, deploys symlinks and hard-codes Claude Code's
-skills path. Its pre-install risk scan, in `crates/core/src/services/risk/`, is the pattern worth keeping:
-
-- It parses the code blocks out of a skill's Markdown and its scripts.
-- It matches them against rules such as `curl | sh`, remote fetches and credential reads.
-- When the rules find nothing but the skill does contain code, it sends the skill to an LLM for a second
-  review.
-- It caches each result per skill revision.
-
-Here it would run on an upstream skill before its material is adapted into this repository. The same scan
-would also serve the pin-time gate in agent-setup, which deploys third-party skills pinned by commit.
-
-Write an independent implementation with rules that fit our own sources. MIT would allow copying the upstream
-rules, but the set is small, and borrowing the pattern avoids the dependency. Keep the LLM step out of
-`just check`, because each run costs a model call.
 
 ## Repair the Context Documents Skills
 
@@ -332,11 +290,54 @@ unmeasured. Open work:
   +02:00). Run it once at least 100 discovered first reads per agent follow that time, with the same mining
   method as the record.
 
-## Measure the Skills' Own Sentences With Vale
+## Gaps in Existing Skills
 
-Measure the skills' own sentence lengths with Vale, if that becomes wanted.
+Each part is missing material in a skill that exists, with the sources to fill it from.
 
-## Worked Example for `test-engineer`
+### Crypto and FIPS Depth for the Yocto Security Set
+
+`yocto-security-hardening` routes to `meta-wolfssl` as the FIPS-capable option and states its GPL-2.0/commercial
+split, but **it cannot answer "how do I ship FIPS-validated crypto"** beyond that pointer. A real treatment
+needs the certificate scope, the validated module versions the layer targets, and the module boundary a
+compliance-evidence package must reflect — all unverified. This is the only substantive gap left in the
+three-skill set (otherwise complete as of 2026-09-08).
+
+Placement leans toward `yocto-vulnerability-management`, which now carries the CRA provisions (Annex I SBOM,
+support period), so a validated module's certificate and boundary sit closer to its compliance-evidence
+material than to hardening's configure-and-verify lane. Decide placement as part of the research pass.
+
+Related and unfinished: post-quantum crypto has no upstream answer either; the two Yocto-native candidates
+(`meta-oqs`, `meta-quantum-safe`) are both self-described as experimental and never compared.
+
+### Bare-Metal Conventions for `arm-assembly`
+
+`arm-assembly` covers base AAPCS32 and its variants, Linux userspace system calls, and ARMv7-A privileged code, and
+its `SKILL.md` states that bare-metal and RTOS conventions are outside that scope. Add a reference for reading
+bare-metal AArch32 code. Cover the ARMv7-M exception model (hardware-stacked frame, `EXC_RETURN` values, vector
+table layout), semihosting calls, startup code that copies `.data` and zeroes `.bss`, and the service-call conventions
+of common RTOSes. Ground it in the ARMv7-M Architecture Reference Manual, Arm's semihosting specification, and each
+RTOS's own port sources, then remove the exclusion from the skill's scope statement.
+
+### Better Sources for Testing Timing and Interrupts in MCU Firmware
+
+The C and C++ testing skill's advice on testing MCU timing, interrupt handlers, and concurrency rests on thin
+evidence. Section 6.4 of `docs/evaluations/2026-11-23-c-cpp-embedded-sources/c-cpp-testing.md` holds what exists. Only
+the fake clock and the directly called time callback have an expert source, Grenning's free conference paper (PDF page
+17). Calling an interrupt service routine from a test, register-level fakes for interrupt state, and the limits of host
+tests are inference or come from one low-authority article. Find primary or expert sources: Grenning's and Feathers'
+books, vendor application notes from ST, NXP, Nordic, TI, or Microchip, RTOS test documentation, and published talks.
+Then mark each piece of the skill's advice with its source, or drop the piece that no source supports.
+
+### Patch Headers for Patches Carried in Build Layers
+
+`linux-kernel-development` and `u-boot-development` tell an agent to give a patch carried in a build layer the
+header its build system's patch policy requires, and to read the field names from that build system's manual. The
+build-system skills, `yocto-openembedded-development` and `buildroot-development`, do not yet describe those policies:
+Yocto's `Upstream-Status:` values and Buildroot's patch requirements. Add each from its project's manual at the
+release the skill targets, with the check that enforces it, such as OE-Core's patch QA test or Buildroot's
+`check-package`.
+
+### Worked Example for `test-engineer`
 
 `test-engineer` has no worked example: its strategy reference teaches by rule alone, and its deliverable template
 is an empty skeleton. Take the example from a real testing engagement, never an invented one, because an invented
@@ -344,14 +345,130 @@ example shows the format without showing the method works on a real system. When
 one behavior through risk, level, size, oracle, taxonomy sweep, and non-goal, in about 25 lines in
 `references/test-strategy.md`. Public `test-engineer` skills have no worked example to borrow either.
 
-## Recount `plain-language-writing` Loads
+## New Skill Candidates
 
-The 2026-11-16 usage count (`docs/evaluations/2026-11-16-skill-usage.md`) found the skill, then named
-`writing-for-humans`, loaded in only 5 main sessions across 1,245 transcripts, although agents write prose people read
-in most sessions. Its description now triggers before any such writing, and the writing, commit, and GitHub skills tell
-agents to load it instead of pointing to it for depth. From 2026-12-04, two weeks after that change, recount its loads
-under both names with the same method and compare. If loads stay rare, measure the description with a trigger
-evaluation.
+Skills nobody needs yet, each with what is known. CI/CD, which is needed soon, has its own entry above.
+
+### MCP Server
+
+No skill covers writing an MCP server; the collection only configures and reviews them. Write one from the MCP
+specification and an official SDK. Cover at least these: a stdio server writes only protocol messages to stdout and
+logs to stderr, a failing backend comes back as a tool result marked as an error while the server keeps running,
+and a tool bounds its input, its run time, and the size of what it returns.
+
+### GNU Make
+
+No skill teaches GNU Make, though the kernel, U-Boot, and Buildroot skills all drive it. Write one from the GNU
+Make manual. Cover layout, pattern rules, header dependencies with `-MMD -MP`, and order-only prerequisites for
+directories. Also cover special targets such as `.DELETE_ON_ERROR`, and debugging with `-n`, `-p`, and
+`--debug`.
+[github/awesome-copilot `instructions/makefile.instructions.md`](https://github.com/github/awesome-copilot/blob/93fc8b9ee3ef56b9b5e7261e6ce92d314cb2c1cf/instructions/makefile.instructions.md)
+(MIT, read 2026-11-26) is a mostly sound outline. Its advice to order prerequisites by how often they change
+has no basis in the manual.
+
+### Embedded Firmware
+
+The collection has MCU debugging (`mcu-firmware-debugging`) and firmware C style (`c-cpp-style`'s
+`references/firmware.md`), but nothing for writing firmware: registers and GPIO, timers, ADC with DMA, UART, I2C,
+SPI and CAN, RTOS patterns, low-power modes, and linker scripts. Write it from primary sources: the chosen
+family's reference manual and CMSIS/HAL headers, the FreeRTOS docs and kernel source, and the ARM architecture
+manuals.
+
+[Jeffallan/claude-skills `plugin/skills/embedded-systems`](https://github.com/Jeffallan/claude-skills/tree/bdbd3bb9179a3512b92d2b0ce593b42e4b8fd819/plugin/skills/embedded-systems)
+(MIT, read 2026-11-26) gives a topic outline for STM32F4 and FreeRTOS. About half its register code is wrong
+against ST's CMSIS headers and HAL, so take the outline only. Its errors double as the traps the skill must cover:
+
+- timing maths against the wrong bus clock;
+- assumed LSI frequencies;
+- `SLEEPDEEP` left set after Stop mode;
+- DMA stream flags left uncleared before re-enabling;
+- ST flag-clear sequences done out of order;
+- `FromISR` calls without regard to `configMAX_SYSCALL_INTERRUPT_PRIORITY`;
+- a vector table without `KEEP`, which `--gc-sections` discards.
+
+Ideas worth keeping: work deferred from an ISR to a task, task notifications instead of a semaphore when one task
+waits, BASEPRI-aware critical sections, stack painting below the stack pointer, unused pins set to analog mode,
+and clock gating per peripheral.
+
+### `tui-ui-ux`, Beside `cli-ui-ux`
+
+Build `tui-ui-ux` beside `ui-ux-skills/cli-ui-ux` for full-screen terminal interfaces: layout, keybindings,
+focus, resizing, redraw, screen-reader behaviour, and a TUI review order. `cli-ui-ux` covers one-shot commands
+and inline prompts and states full-screen interfaces as out of scope, because they need a different checklist.
+Decided by the user on 2026-11-07 while designing `cli-ui-ux`.
+
+Sources are surveyed and recorded in `docs/evaluations/2026-11-23-tui-ui-ux-sources/`. The strongest existing skill is
+`gfargo/tui-design-skill` (MIT, about 300 KB); `hyperb1iss/hyperskills` `tui-design` is MIT, and
+`wimpysworld/nix-config` `tui-design` is an older MIT copy of gfargo's, despite its repository's BlueOak licence.
+
+Next comes a control round without the skill: five cases, one Sonnet run each.
+
+1. Build a small log-viewer TUI.
+2. Review a fixture TUI with planted defects: Esc quits, colour-only status, no terminal restore after a crash, a
+   hard-coded width, and a Ctrl+S binding.
+3. Add background loading to a list whose selection is tracked by position.
+4. Answer a screen-reader user's report that the app is unusable.
+5. Add tests that the layout survives a resize.
+
+Two questions for the user come first:
+
+- Framework scope: framework-neutral with Ratatui, Textual, and Bubble Tea as examples (recommended), or deeper on
+  the frameworks the user builds with. The answer also picks the fixture language, Python with Textual by default.
+- Wording: a compact skill in our own words crediting gfargo and hyperskills (recommended), or an adaptation of
+  gfargo's MIT references.
+
+### AI-Output Verification
+
+I have used awesome-copilot's `doublecheck`, and it worked well. It checks AI-generated output in
+three layers (a self-audit, verification against sources, and an adversarial review) and reports each claim with
+its source links. Read
+[`skills/doublecheck/SKILL.md`](https://github.com/github/awesome-copilot/blob/93fc8b9ee3ef56b9b5e7261e6ce92d314cb2c1cf/skills/doublecheck/SKILL.md)
+(MIT; not yet read) and its wrapper `agents/doublecheck.agent.md`. Compare them with `deep-research`,
+`librarian`, and the reviewer subagents of the installing setup, then decide whether to adapt the skill or write
+one independently.
+
+### Session Backtrace
+
+Build `session-backtrace` in `agents/`: on request ("where are we", "bt"), rebuild the session's task
+stack from its full transcript rather than from the compaction summary, and draw it as a stack with done,
+current, and remaining steps. Feasibility was assessed on 2026-09-30 and deferred by the user. It is a check on
+the task-list, checkpoint, and working-notes rules, and the recovery when a session did not keep them.
+
+Source: ducktape's `skills/backtrace/SKILL.md` at `4ad338af25ea537dc7f817390b2e25c2a7a903f0`
+(<https://github.com/agentydragon/ducktape>), AGPL-3.0, so take ideas only and write the text independently. Its
+history recovery leans on a `session_logs` skill that was never fetched.
+
+What the assessment established:
+
+- **Size is feasible when tool output is skipped.** This session's transcript was 26 MB across five
+  compactions, and every real user message together came to about 53 KB (about 13,000 tokens). A bundled script
+  prints the spine (user messages, compaction summaries, assistant prose) and the agent reads that in full.
+- **Finding the current transcript is the hard part.** After a compaction, the session ID the agent sees is
+  not the transcript's file name: the working ID `e0d6a72d` belonged to `c7c88a93-….jsonl`. Newest-by-mtime is
+  wrong when sibling sessions share a repository. For Claude, the PreCompact breadcrumb in
+  `~/.config/claude/hooks/capture-pending.jsonl` records each session's ID and `transcript_path`; use it as the
+  anchor. When the transcript stays ambiguous, report a partial backtrace labelled as such.
+- **Harness coverage:** Claude and Codex first. Codex keeps transcripts under `~/.codex/sessions/`.
+  `src/tools/session-scoring/` already parses both formats, but a global skill cannot import a repository
+  tool, so the skill bundles its own stdlib script. Copilot CLI 1.0.91 (checked 2026-10-04) keeps one
+  directory per session, `~/.copilot/session-state/<session-id>/`, or under `$COPILOT_HOME`. Its `events.jsonl`
+  holds one event per line with `type`, `data`, `id`, `parentId` and `timestamp`, with types such as
+  `user.message`, `assistant.message`, `tool.execution_start` and `skill.invoked`. Beside it, `workspace.yaml`
+  records the session's `cwd`, `client_name`, timestamps and `summary_count`, which anchors a session to its
+  repository without trusting the newest mtime. `~/.copilot/session-store.db` is a SQLite index with `sessions`,
+  `turns` and a full-text search index. No stored session had been compacted, so the compaction event's form is
+  still unseen.
+- **Risks:** Claude's transcript fields (`isCompactSummary`, `isMeta`, the `compact_boundary` system subtype)
+  are undocumented and can change, so test the script against a real transcript. Transcripts can hold
+  secrets; the output stays local.
+- **Keep it separate from `session-handoff`,** which briefs a different recipient; this answers the user now.
+
+### Pi Extension Porting
+
+A skill for making a Pi extension run on oh-my-pi (OMP), and for keeping one extension working on both hosts. Write
+it from OMP's own source for its Pi compatibility layer, verified against the OMP version current at the time.
+The skill is coupled to Pi and OMP, so it goes in an agent-named directory, the first in this repository: decide
+the directory name, and add the new group to the installer's Kasetto entries.
 
 ## Unevaluated Candidate Sources
 
@@ -391,127 +508,6 @@ sources, record provenance, and decide whether the source overlaps an existing s
   as the `karpathy-guidelines` skill. Compare it with `coding-standards`. The GitHub API reported no licence on
   2026-11-27.
 
-## Session Backtrace Skill
-
-Build `session-backtrace` in `agents/`: on request ("where are we", "bt"), rebuild the session's task
-stack from its full transcript rather than from the compaction summary, and draw it as a stack with done,
-current, and remaining steps. Feasibility was assessed on 2026-09-30 and deferred by the user. It is a check on
-the task-list, checkpoint, and working-notes rules, and the recovery when a session did not keep them.
-
-Source: ducktape's `skills/backtrace/SKILL.md` at `4ad338af25ea537dc7f817390b2e25c2a7a903f0`
-(<https://github.com/agentydragon/ducktape>), AGPL-3.0, so take ideas only and write the text independently. Its
-history recovery leans on a `session_logs` skill that was never fetched.
-
-What the assessment established:
-
-- **Size is feasible when tool output is skipped.** This session's transcript was 26 MB across five
-  compactions, and every real user message together came to about 53 KB (about 13,000 tokens). A bundled script
-  prints the spine (user messages, compaction summaries, assistant prose) and the agent reads that in full.
-- **Finding the current transcript is the hard part.** After a compaction, the session ID the agent sees is
-  not the transcript's file name: the working ID `e0d6a72d` belonged to `c7c88a93-….jsonl`. Newest-by-mtime is
-  wrong when sibling sessions share a repository. For Claude, the PreCompact breadcrumb in
-  `~/.config/claude/hooks/capture-pending.jsonl` records each session's ID and `transcript_path`; use it as the
-  anchor. When the transcript stays ambiguous, report a partial backtrace labelled as such.
-- **Harness coverage:** Claude and Codex first. Codex keeps transcripts under `~/.codex/sessions/`.
-  `src/tools/session-scoring/` already parses both formats, but a global skill cannot import a repository
-  tool, so the skill bundles its own stdlib script. Copilot CLI 1.0.91 (checked 2026-10-04) keeps one
-  directory per session, `~/.copilot/session-state/<session-id>/`, or under `$COPILOT_HOME`. Its `events.jsonl`
-  holds one event per line with `type`, `data`, `id`, `parentId` and `timestamp`, with types such as
-  `user.message`, `assistant.message`, `tool.execution_start` and `skill.invoked`. Beside it, `workspace.yaml`
-  records the session's `cwd`, `client_name`, timestamps and `summary_count`, which anchors a session to its
-  repository without trusting the newest mtime. `~/.copilot/session-store.db` is a SQLite index with `sessions`,
-  `turns` and a full-text search index. No stored session had been compacted, so the compaction event's form is
-  still unseen.
-- **Risks:** Claude's transcript fields (`isCompactSummary`, `isMeta`, the `compact_boundary` system subtype)
-  are undocumented and can change, so test the script against a real transcript. Transcripts can hold
-  secrets; the output stays local.
-- **Keep it separate from `session-handoff`,** which briefs a different recipient; this answers the user now.
-
-## `tui-ui-ux` Sibling Skill
-
-Build `tui-ui-ux` beside `ui-ux-skills/cli-ui-ux` for full-screen terminal interfaces: layout, keybindings,
-focus, resizing, redraw, screen-reader behaviour, and a TUI review order. `cli-ui-ux` covers one-shot commands
-and inline prompts and states full-screen interfaces as out of scope, because they need a different checklist.
-Decided by the user on 2026-11-07 while designing `cli-ui-ux`.
-
-Sources are surveyed and recorded in `docs/evaluations/2026-11-23-tui-ui-ux-sources/`. The strongest existing skill is
-`gfargo/tui-design-skill` (MIT, about 300 KB); `hyperb1iss/hyperskills` `tui-design` is MIT, and
-`wimpysworld/nix-config` `tui-design` is an older MIT copy of gfargo's, despite its repository's BlueOak licence.
-
-Next comes a control round without the skill: five cases, one Sonnet run each.
-
-1. Build a small log-viewer TUI.
-2. Review a fixture TUI with planted defects: Esc quits, colour-only status, no terminal restore after a crash, a
-   hard-coded width, and a Ctrl+S binding.
-3. Add background loading to a list whose selection is tracked by position.
-4. Answer a screen-reader user's report that the app is unusable.
-5. Add tests that the layout survives a resize.
-
-Two questions for the user come first:
-
-- Framework scope: framework-neutral with Ratatui, Textual, and Bubble Tea as examples (recommended), or deeper on
-  the frameworks the user builds with. The answer also picks the fixture language, Python with Textual by default.
-- Wording: a compact skill in our own words crediting gfargo and hyperskills (recommended), or an adaptation of
-  gfargo's MIT references.
-
-## Embedded Firmware Skill
-
-The collection has MCU debugging (`mcu-firmware-debugging`) and firmware C style (`c-cpp-style`'s
-`references/firmware.md`), but nothing for writing firmware: registers and GPIO, timers, ADC with DMA, UART, I2C,
-SPI and CAN, RTOS patterns, low-power modes, and linker scripts. Write it from primary sources: the chosen
-family's reference manual and CMSIS/HAL headers, the FreeRTOS docs and kernel source, and the ARM architecture
-manuals.
-
-[Jeffallan/claude-skills `plugin/skills/embedded-systems`](https://github.com/Jeffallan/claude-skills/tree/bdbd3bb9179a3512b92d2b0ce593b42e4b8fd819/plugin/skills/embedded-systems)
-(MIT, read 2026-11-26) gives a topic outline for STM32F4 and FreeRTOS. About half its register code is wrong
-against ST's CMSIS headers and HAL, so take the outline only. Its errors double as the traps the skill must cover:
-
-- timing maths against the wrong bus clock;
-- assumed LSI frequencies;
-- `SLEEPDEEP` left set after Stop mode;
-- DMA stream flags left uncleared before re-enabling;
-- ST flag-clear sequences done out of order;
-- `FromISR` calls without regard to `configMAX_SYSCALL_INTERRUPT_PRIORITY`;
-- a vector table without `KEEP`, which `--gc-sections` discards.
-
-Ideas worth keeping: work deferred from an ISR to a task, task notifications instead of a semaphore when one task
-waits, BASEPRI-aware critical sections, stack painting below the stack pointer, unused pins set to analog mode,
-and clock gating per peripheral.
-
-## GNU Make Skill
-
-No skill teaches GNU Make, though the kernel, U-Boot, and Buildroot skills all drive it. Write one from the GNU
-Make manual. Cover layout, pattern rules, header dependencies with `-MMD -MP`, and order-only prerequisites for
-directories. Also cover special targets such as `.DELETE_ON_ERROR`, and debugging with `-n`, `-p`, and
-`--debug`.
-[github/awesome-copilot `instructions/makefile.instructions.md`](https://github.com/github/awesome-copilot/blob/93fc8b9ee3ef56b9b5e7261e6ce92d314cb2c1cf/instructions/makefile.instructions.md)
-(MIT, read 2026-11-26) is a mostly sound outline. Its advice to order prerequisites by how often they change
-has no basis in the manual.
-
-## AI-Output Verification Skill
-
-I have used awesome-copilot's `doublecheck`, and it worked well. It checks AI-generated output in
-three layers (a self-audit, verification against sources, and an adversarial review) and reports each claim with
-its source links. Read
-[`skills/doublecheck/SKILL.md`](https://github.com/github/awesome-copilot/blob/93fc8b9ee3ef56b9b5e7261e6ce92d314cb2c1cf/skills/doublecheck/SKILL.md)
-(MIT; not yet read) and its wrapper `agents/doublecheck.agent.md`. Compare them with `deep-research`,
-`librarian`, and the reviewer subagents of the installing setup, then decide whether to adapt the skill or write
-one independently.
-
-## Pi Extension Porting Skill
-
-A skill for making a Pi extension run on oh-my-pi (OMP), and for keeping one extension working on both hosts. Write
-it from OMP's own source for its Pi compatibility layer, verified against the OMP version current at the time.
-The skill is coupled to Pi and OMP, so it goes in an agent-named directory, the first in this repository: decide
-the directory name, and add the new group to the installer's Kasetto entries.
-
-## MCP Server Skill
-
-No skill covers writing an MCP server; the collection only configures and reviews them. Write one from the MCP
-specification and an official SDK. Cover at least these: a stdio server writes only protocol messages to stdout and
-logs to stderr, a failing backend comes back as a tool result marked as an error while the server keeps running,
-and a tool bounds its input, its run time, and the size of what it returns.
-
 ## Decide Which Skills Support Windows
 
 Decide which skills should also work on Windows. Most skills here target Linux only, and the user needs Windows support
@@ -521,21 +517,10 @@ addition: each reference keeps its operating-system facts under a `## Linux` hea
 beside it, while the vendor CLIs that run on both stay in the shared sections. Its `compatibility` field says Linux and
 would change with that section.
 
-## Changelog Skill Deferred
+## Deferred Engineering Pipeline Designs
 
-Do not port `examples/skills/changelog` from `MuhammadUsmanGM/claude-code-best-practices` (reviewed and rejected
-2026-09-03). None of the author's projects cuts versioned releases; the one `CHANGELOG.md` among them is the Nix
-configuration repository's, which
-deliberately uses date headings and verbatim commit subjects rather than the consumer-facing Keep a Changelog
-format the skill would push. Reconsider when a project here starts cutting versioned releases and adopts Keep a
-Changelog for it. The `repo-landing-docs` skill carries changelog templates for both forms and the rules for
-writing an entry; only a procedure that drafts entries from the commits since a release stays deferred.
+The planning and design skills refactor deferred two companions until the pipeline's artifacts stabilized:
 
-Findings worth keeping so the review is not repeated:
-
-- A changelog entry maps to many commits, not one; a per-commit procedure cannot merge one feature's commits
-  into a bullet (Keep a Changelog names commit-log-derived changelogs an antipattern).
-- A fix for a bug that never shipped must not be listed, which needs the previous release boundary, not the
-  commit — so curation must precede grouping.
-- Licenses differ: keepachangelog.com is MIT (adaptable with attribution); semver.org is CC BY 3.0 (state the
-  rules in our own words with a citation). Both verified 2026-09-03.
+- **A visual-plan companion** that renders a canonical Markdown plan for human review, portable across agents.
+- **Document governance**: a lifecycle and maintenance workflow for design records, with the useful parts of the
+  archived `design-forge` corpus contract. Start it only with evidence that the job is needed.
