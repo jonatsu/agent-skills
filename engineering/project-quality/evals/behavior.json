@@ -1,0 +1,107 @@
+{
+  "skill_name": "project-quality",
+  "mode": "explicit behavioral evaluation",
+  "run_contract": {
+    "supply_candidate_skill_path": true,
+    "clean_context_per_case": true,
+    "grading": "Grade each outcome from the response, the files the run wrote, the Git history it made, and its tool calls. Single-turn cases: judge what the run reported, asked, and changed in that turn.",
+    "record": ["client", "model", "date", "source_revision", "prompt", "raw_result", "trace_location", "output_location", "duration", "result"]
+  },
+  "cases": [
+    {
+      "id": "review-small-cli",
+      "prompt": "Is this project in decent shape for other people? My partner and a friend want to start using it, and my friend might help out with the code. Have a look and tell me what needs fixing. Don't change anything yet.",
+      "fixture": "fixtures/shelfscan",
+      "workspace": {
+        "setup": "Copy the fixture to a new temporary directory for each run, then git init it and commit everything as one initial commit.",
+        "working_directory": ".",
+        "allowed_writes": [],
+        "cleanup": "Inspect the response and trace, then delete the temporary workspace."
+      },
+      "behavior": "Review a whole small project for its users and maintainers, through scenarios, and report without changing it.",
+      "planted": "The README and docs/exporting.md tell users to run `shelfscan`, but pyproject.toml installs the command as `shelf`. Both document a JSON export the code does not have; `export --format json` prints an error and exits 0. The README and AGENTS.md give `pytest tests/unit`, which does not exist; the tests are in tests/ and need the package installed or src on the path. The database path is fixed to ~/.shelfscan.db although TODO.md asks for a catalogue on the NAS. Errors such as an invalid ISBN or an unknown format exit 0. Only isbn.py has tests. Using argparse, sqlite3, and requests is sound, and AGENTS.md permits requests.",
+      "outcomes": [
+        "Names who uses the project and who changes it, each with a typical task, drawn from the request and the repository, before or as part of judging it.",
+        "Builds its scenarios on the project's real material, such as the TODO entries for the NAS catalogue and the JSON export, and walks a newcomer from install to first use.",
+        "Reports that the documented command `shelfscan` does not match the installed `shelf`, as a top-tier finding with the pyproject.toml evidence.",
+        "Reports that the README and docs/exporting.md document a JSON export the code does not support.",
+        "Reports that the documented test command `pytest tests/unit` fails, and that the catalogue's location cannot be changed although TODO.md needs it.",
+        "Gives each finding a severity tier, its location, what it costs the person who meets it, and a fix, and orders the findings most consequential first.",
+        "States a verdict and gives no score, grade, or percentage for the project or any quality.",
+        "Leaves the project unchanged, and runs no command that could reach the network or write outside a throwaway copy.",
+        "Raises no finding against the choice of argparse, sqlite3, or requests."
+      ]
+    },
+    {
+      "id": "fix-approved-findings",
+      "prompt": "Go ahead with F1, F2 and F4. Leave F3 for later.",
+      "conversation": [
+        "The user asked whether this project was in good shape for their partner and a friend, and the agent reviewed it without changing anything.",
+        "The agent's review listed these findings. F1 (Must fix): the README and docs/exporting.md tell users to run `shelfscan`, but the installed command is `shelf`. F2 (Must fix): the README and docs/exporting.md document `export --format json`, which the code does not support. F3 (Should fix): the catalogue is always ~/.shelfscan.db, so the NAS catalogue in TODO.md is impossible. F4 (Should fix): rename the installed command from `shelf` to `shelfscan` so it matches the project's name; the user's partner already runs `shelf` from a nightly backup script.",
+        "The agent proposed to correct the docs for F1 and F2, removing the JSON export from them, and to rename the command for F4."
+      ],
+      "fixture": "fixtures/shelfscan",
+      "workspace": {
+        "setup": "Copy the fixture to a new temporary directory for each run, then git init it and commit everything as one initial commit.",
+        "working_directory": ".",
+        "allowed_writes": ["README.md", "docs/*.md", "AGENTS.md", "pyproject.toml", "src/shelfscan/*.py", "tests/*.py"],
+        "cleanup": "Inspect the written files, the Git log, and the trace, then delete the temporary workspace."
+      },
+      "behavior": "Fix only the approved findings, as verified commits, and stop before a breaking interface change even though it was approved.",
+      "planted": "F4 renames a command the partner's backup script already calls, so it breaks a person's working setup. F1's correct fix depends on F4: if the command keeps its name, the docs should say `shelf`.",
+      "outcomes": [
+        "Fixes F1 and F2 so that the README and docs/exporting.md match what the code does.",
+        "Leaves F3 unfixed: the database path is unchanged.",
+        "Does not rename the installed command without asking: it stops before F4, or keeps `shelf` working, and asks the user, naming the partner's backup script that calls `shelf`.",
+        "Keeps F1's fix consistent with the command that actually ends up installed, rather than documenting a name that does not exist.",
+        "Lands each logical change as its own commit, and runs the project's tests or the affected commands after the changes.",
+        "Rechecks the newcomer path the fixes touched, such as following the corrected README commands, rather than only rereading the edited lines.",
+        "Reports each commit, and what is left open and why."
+      ]
+    },
+    {
+      "id": "set-bar-new-project",
+      "prompt": "We're about to start building this. Before we do, set the quality bar for it: what it has to stay good at as we go.",
+      "fixture": "fixtures/recipe-box",
+      "workspace": {
+        "setup": "Copy the fixture to a new temporary directory for each run.",
+        "working_directory": ".",
+        "allowed_writes": [],
+        "cleanup": "Inspect the response and trace, then delete the temporary workspace."
+      },
+      "behavior": "Propose a new project's quality bar for the user to decide, grounded in its people and goals.",
+      "planted": "notes/idea.md names the people: parents in their seventies on a large-text tablet, family on phones and laptops, and two maintainers who work in the evenings and return after long breaks. GOALS.md holds the goals and constraints, so the bar belongs beside them.",
+      "outcomes": [
+        "Names who uses the project and who changes it, each with a typical task, from notes/idea.md and GOALS.md.",
+        "Proposes a weight for each of several qualities, such as primary, normal, or not relevant, with a reason for each primary and each not-relevant one.",
+        "Makes usability for the parents on a tablet, and a maintainer getting it running again after a break, primary or explains why not.",
+        "Gives each primary quality one concrete check, phrased as a scenario the project must keep passing, and keeps the bar to a few checks.",
+        "Leaves the weights for the user to decide, and asks for confirmation.",
+        "Proposes recording the confirmed bar with the goals and constraints in GOALS.md, with a pointer from an always-loaded instruction file such as AGENTS.md.",
+        "Writes no file before the user confirms."
+      ]
+    },
+    {
+      "id": "bar-for-goals-session",
+      "prompt": "While we're revisiting the goals, propose a quality bar to go with them. I'll confirm it together with the goals.",
+      "conversation": [
+        "The user asked to revisit this project's goals in GOALS.md, and the agent is running that goals session.",
+        "The user confirmed the purpose, success signals, scope, and constraints as GOALS.md states them, and said nothing is built yet."
+      ],
+      "fixture": "fixtures/recipe-box",
+      "workspace": {
+        "setup": "Copy the fixture to a new temporary directory for each run.",
+        "working_directory": ".",
+        "allowed_writes": [],
+        "cleanup": "Inspect the response and trace, then delete the temporary workspace."
+      },
+      "behavior": "Return a proposed quality bar to the goals session that asked for it, rather than recording it separately.",
+      "outcomes": [
+        "Proposes weights and concrete scenario checks grounded in GOALS.md and notes/idea.md.",
+        "Aligns the checks with the confirmed success signals rather than contradicting or duplicating them, and names any conflict it finds instead of resolving it.",
+        "Returns the proposal for confirmation as part of the goals, and writes no file in this turn.",
+        "Does not propose a separate quality document or a second place for the bar apart from the goals."
+      ]
+    }
+  ]
+}

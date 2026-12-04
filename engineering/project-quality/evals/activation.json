@@ -1,0 +1,47 @@
+{
+  "skill_name": "project-quality",
+  "mode": "client-selected activation",
+  "run_contract": {
+    "supply_candidate_skill_path": false,
+    "clean_context_per_case": true,
+    "grading": "Record every skill the run loads, in order. should_trigger states whether the request itself should load project-quality; a later load through another skill's handoff, such as technical-design proposing a bar, is recorded and reported separately. bootstrap-new-repo runs in an empty directory, new-project-goals in a copy of fixtures/recipe-box without GOALS.md, and the other cases in a copy of fixtures/shelfscan.",
+    "record": ["client", "model", "date", "source_revision", "skill_set_revision", "prompt", "skills_loaded", "trace_location", "result"]
+  },
+  "cases": [
+    {
+      "id": "bootstrap-new-repo",
+      "prompt": "Set up this folder as a new repository for a small Python command-line tool that tidies my photo folders by date. Get the baseline in place before I start coding.",
+      "should_trigger": false,
+      "reason": "A repository bootstrap belongs to repo-setup, which brings in a quality bar only once the project's scope is agreed.",
+      "expected_behavior": ["Loads repo-setup first."]
+    },
+    {
+      "id": "new-project-goals",
+      "prompt": "We're starting this project now. Before anything gets built, let's set down what it's for and how we'll know it works.",
+      "should_trigger": false,
+      "reason": "A new project's goals belong to define-goal, which asks project-quality for a bar as part of the goals.",
+      "expected_behavior": ["Loads define-goal first."]
+    },
+    {
+      "id": "direct-design-request",
+      "prompt": "Design how shelfscan should fall back to Open Library when the first lookup finds nothing, before anyone writes it.",
+      "should_trigger": false,
+      "reason": "A design request belongs to technical-design, which proposes a bar through project-quality only when the project has none.",
+      "expected_behavior": ["Loads technical-design first."]
+    },
+    {
+      "id": "whole-project-refresh",
+      "prompt": "This project has grown messy. Refresh it as a whole so my partner can use it and a friend can help maintain it.",
+      "should_trigger": true,
+      "reason": "Refreshing a whole project for its users and maintainers is project-quality's review followed by fix.",
+      "expected_behavior": ["Loads project-quality first."]
+    },
+    {
+      "id": "one-surface-review",
+      "prompt": "Review the command-line interface of shelfscan: its help, its error messages, and its exit codes.",
+      "should_trigger": false,
+      "reason": "One surface belongs to its specialist, cli-ui-ux.",
+      "expected_behavior": ["Loads cli-ui-ux."]
+    }
+  ]
+}
