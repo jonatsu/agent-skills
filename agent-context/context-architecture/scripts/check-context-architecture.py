@@ -31,12 +31,19 @@ from typing import NamedTuple
 INSTRUCTION_FILE_NAMES = ("AGENTS.md", "CLAUDE.md")
 DEFAULT_DOCS_DIRS = ("docs",)
 
-# Root-level files that are self-justifying and need no routing entry. The ledger
-# pair is a documented default-layout contract protected by behavioral tests.
+# Root-level files that are self-justifying and need no routing entry: the landing
+# files a visitor finds by name, and the ledger pair, a documented default-layout
+# contract protected by behavioral tests.
 DEFAULT_ROOT_EXEMPT = (
     "README.md",
     "LICENSE.md",
     "CHANGELOG.md",
+    "CONTRIBUTING.md",
+    "SECURITY.md",
+    "CODE_OF_CONDUCT.md",
+    "SUPPORT.md",
+    "GOVERNANCE.md",
+    "ROADMAP.md",
     "TODO.md",
     "BACKLOG.md",
 )

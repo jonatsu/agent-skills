@@ -427,14 +427,16 @@ class CheckContextArchitectureTests(unittest.TestCase):
         self.assertNotIn("cache-draft.md", result.stdout)
         self.assertIn("docs/cache.md: unreachable", result.stdout)
 
-    def test_root_ledgers_are_exempt_without_exempting_other_root_files(self) -> None:
+    def test_root_ledgers_and_landing_files_are_exempt_without_exempting_other_root_files(self) -> None:
         _write(self.root, "BACKLOG.md", "# Backlog\n")
+        _write(self.root, "SECURITY.md", "# Security Policy\n")
         _write(self.root, "NOTES.md", "# Notes\n")
 
         result = _run(self.root)
 
         self.assertEqual(result.returncode, EXIT_FINDINGS, result.stdout)
         self.assertNotIn("BACKLOG.md: unreachable", result.stdout)
+        self.assertNotIn("SECURITY.md: unreachable", result.stdout)
         self.assertIn("NOTES.md: unreachable", result.stdout)
 
     def test_route_table_with_unrecognized_target_header_reports_the_header(
