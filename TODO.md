@@ -250,16 +250,6 @@ unmeasured. Open work:
   +02:00). Run it once at least 100 discovered first reads per agent follow that time, with the same mining
   method as the record.
 
-## Skill Names That Break the Naming Rules
-
-These skills break the rules in `AGENTS.md` "Naming and Placing a Skill". Decide each one on its own: rename it, or
-keep the name because the rename costs more than the old name misleads. A rename follows that section's rule.
-
-- `cc-safety-net` uses "cc", which a newcomer cannot expand.
-- `plain-language-writing` puts "writing" last, unlike the other `writing-*` skills.
-
-An item leaves this list once it is renamed or its name is kept on purpose.
-
 ## Gaps in Existing Skills
 
 Each part is missing material in a skill that exists, with the sources to fill it from.
