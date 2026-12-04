@@ -245,15 +245,6 @@ prose, which the repository's report shape rules out. If a skill is kept, move t
 package with the tables as its data, and move `brooks-debt`'s pain-times-spread bands and `brooks-health`'s finding
 caps into the same script.
 
-## Measure Routed Reads After the Routing Rule
-
-Compare both agents' rate of reads routed from the always-loaded file before and after agent-setup's routing rule
-("Instruction Routes" in the global rules; agent-setup `84964278` and `4ab748c5`, live from 2026-11-18 16:20 +02:00).
-`docs/reviews/2026-11-18-context-docs-skills-review.md` holds the baseline and the mining method: what counts as a
-first read, the sample, and the exclusions. Run it once at least 100 discovered first reads per agent follow that time,
-with the same method. It shows whether the rule, and `context-architecture`'s search-findability rules, change how
-agents reach documents.
-
 ## Gaps in Existing Skills
 
 Each part is missing material in a skill that exists, with the sources to fill it from.
