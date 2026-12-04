@@ -245,23 +245,14 @@ prose, which the repository's report shape rules out. If a skill is kept, move t
 package with the tables as its data, and move `brooks-debt`'s pain-times-spread bands and `brooks-health`'s finding
 caps into the same script.
 
-## Repair the Context Documents Skills
+## Measure Routed Reads After the Routing Rule
 
-`docs/reviews/2026-11-18-context-docs-skills-review.md` rates `agents-context-docs` and
-`context-architecture` `not ready`. Both skills are repaired from its findings: search findability beside
-routes, must-follow rules in files the client loads by itself, a current loading reference with Codex, and
-boundary and goals slots in the template for the always-loaded instruction file (the `AGENTS.md` or `CLAUDE.md` an
-agent loads in every session). Whether the search-findability rules raise how often agents reach the right document is
-unmeasured. Open work:
-
-- Re-review both skills against the record's controlled comparison, which hit its ceiling: in a small repository every
-  route and search condition reached the document. Aim for `Ready` with its unmeasured behavior named, at most. A harder
-  follow-up, with a task the always-loaded file has no route for or a larger document set, is optional and needs the
-  user's go-ahead for its runs.
-- Compare both agents' rate of reads routed from the always-loaded file before and after agent-setup's routing rule
-  ("Instruction Routes" in the global rules; agent-setup `84964278` and `4ab748c5`, live from 2026-11-18 16:20
-  +02:00). Run it once at least 100 discovered first reads per agent follow that time, with the same mining
-  method as the record.
+Compare both agents' rate of reads routed from the always-loaded file before and after agent-setup's routing rule
+("Instruction Routes" in the global rules; agent-setup `84964278` and `4ab748c5`, live from 2026-11-18 16:20 +02:00).
+`docs/reviews/2026-11-18-context-docs-skills-review.md` holds the baseline and the mining method: what counts as a
+first read, the sample, and the exclusions. Run it once at least 100 discovered first reads per agent follow that time,
+with the same method. It shows whether the rule, and `context-architecture`'s search-findability rules, change how
+agents reach documents.
 
 ## Gaps in Existing Skills
 
