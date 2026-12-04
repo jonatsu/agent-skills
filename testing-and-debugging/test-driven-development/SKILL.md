@@ -33,11 +33,14 @@ direct available validation and report what automated regression evidence remain
 Add a test only when it protects changed observable behavior, a durable contract, or a reproduced defect. Do not add one
 merely because a function, line, private helper, constant, configuration text, or coverage target is new.
 
-Before writing a test, prefer a type or a loud check that rejects the failure. Then name a plausible production bug the
-test would catch, one that would otherwise pass silently and cost something. Add no test that repeats what another test
-already guards. A reproduced defect always earns its test, loud or not, unless the fix makes the defect class
-impossible. When you cannot name such a bug, test a consumer-visible result instead, or skip the test and validate
-directly. Test more deeply when the user or the repository's test policy asks for it.
+Before writing a test, prefer a type or a loud check that rejects the failure; it replaces the test when a check that
+runs before release exercises its path. When a test still qualifies, write it and watch it fail before you build the
+guard, so the red step proves the guard works. Then name a plausible production bug the test would catch, one that would
+otherwise pass silently and cost something. Add no test that repeats what another test already guards. A reproduced
+defect earns a regression check, loud or not. Reuse an existing test when it fails for that defect, and leave out a new
+one only when a type or parser now makes the defect impossible through every entry point. When you cannot name such a
+bug, test a consumer-visible result instead, or skip the test and validate directly. Test more deeply when the user or
+the repository's test policy asks for it.
 
 Test-first decides when a test is written, not which tests are worth writing. List the scenarios, put each through this
 gate, and stop when the remaining ones no longer worry you.
@@ -50,8 +53,8 @@ end-to-end tests use real dependencies in an isolated environment; otherwise cla
 
 ## Red
 
-Write one focused test for the next behavior that passes the test-worthiness gate. Run it and confirm that it fails because
-the behavior is missing or wrong, rather than because of setup, syntax, or a broken environment.
+Write one focused test for the next behavior that passes the test-worthiness gate. Run it and confirm that it fails
+because the behavior is missing or wrong, rather than because of setup, syntax, or a broken environment.
 
 A test that already passes may cover existing behavior. Refine the scenario or explain why it cannot provide red-step
 proof.

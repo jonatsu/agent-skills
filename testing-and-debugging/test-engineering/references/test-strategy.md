@@ -130,7 +130,9 @@ whole categories; a sweep makes the misses deliberate. Most entries will not app
 scenario only when its failure would otherwise pass silently and cost something, unless the brief or the
 repository's test policy asks for deeper testing. Record the rest as non-goals in Step 7. For the input
 categories (equivalence classes, boundaries, null and absence, type and shape), prefer one property-based test or
-fuzz target over many examples. Skip such a category where boundary validation already rejects the input.
+fuzz target over many examples. Skip repeated invalid-input cases behind a boundary that already rejects them. Still
+test each rule that keeps dangerous input out, once, at the real entry point, and pair each authorization denial with
+an allowed case, so a route that denies everyone fails the test.
 
 - **Equivalence classes**: partition the input domain, one representative per class.
 - **Boundaries**: at, either side of, and beyond every limit: 0, 1, n, n+1, empty, single, max, overflow.
@@ -172,7 +174,7 @@ Every plan leaves things uncovered. A plan that does not say which one is claimi
 and the reader will believe it.
 
 For each: what is not tested, why (cost, low risk, covered elsewhere, guarded by a type or a loud check, fails
-loudly the first time the code runs, blocked), and what would change the answer. "Not tested" with a reason is a
+loudly on a path a pre-release check runs, blocked), and what would change the answer. "Not tested" with a reason is a
 decision; "not tested" silently is a hole.
 
 ## Suite health rules

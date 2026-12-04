@@ -155,8 +155,9 @@ Applies to `TEST-IMPLEMENTATION`, `VALIDATION`, `REGRESSION`, and `BUG-REPRO`.
 
 01. Scope: confirm task is test-only. If not, stop.
 02. Risk: identify the behaviors, regressions, acceptance criteria, and edge cases whose failure would otherwise
-    pass silently and cost something; a reproduced defect always qualifies. Skip what a type or a loud check
-    already catches, unless the brief or the repository's test policy asks for deeper testing. Unsure what
+    pass silently and cost something; a reproduced defect qualifies unless a type or parser now makes it impossible
+    through every entry point. Skip what a type already rejects, or what a loud check rejects on a path a
+    pre-release check runs, unless the brief or the repository's test policy asks for deeper testing. Unsure what
     deserves a test? That is `TEST-STRATEGY`; switch modes.
 03. Existing coverage: inspect nearby tests and reuse local conventions.
 04. Framework: load `coding-standards`, and the language's testing skill when one is available:
@@ -233,8 +234,8 @@ Anti-patterns:
 
 - Testing mocks instead of behavior.
 - A test per function or per input variation, where boundary validation or a type already rejects the bad input.
-- A test that repeats another test's guard, or that pins a failure which shows loudly the first time the code
-  runs, before it ships.
+- A test that repeats another test's guard, or that pins a loud failure on a path a pre-release check already
+  runs.
 - Asserting private calls, internal order, or incidental structure.
 - Broad snapshots without human-readable intent.
 - Large fixture magic that obscures the scenario.

@@ -9,7 +9,8 @@ A test is the last guard, not the first. Catch each possible failure at the chea
 1. Design it out. Parse input at the system boundary into types that cannot hold invalid values, and let
    constructors enforce invariants. The compiler or the parser then rejects the failure.
 2. Make it loud. Validate at the boundary and fail fast with a clear error, assert internal invariants, and exit
-   nonzero. The failure then shows the first time the code runs.
+   nonzero. The failure then shows the first time that code path runs, which is before release only when a check
+   runs that path.
 3. Test what remains: each behavior whose failure would otherwise pass silently and cost something. Examples are
    a wrong result, a wrong signature, lost work, a deleted file, a leaked secret, a race, or a broken contract
    between components.
@@ -20,11 +21,14 @@ dangerous input through, rather than every function with every bad input. Where 
 input space, as in a parser or an encoder, write one property-based test or fuzz target instead of many
 hand-picked examples.
 
-A reproduced defect always earns a regression test, loud or not, because it has shown that it happens. When the
-fix makes the whole defect class impossible, the type or parser that now rejects it is the regression guard.
+A reproduced defect earns a regression check, loud or not, because it has shown that it happens. Reuse an existing
+test when it fails for that defect, and leave out a new one only when a type or parser now makes the defect impossible
+through every entry point.
 
-Leave out a test that repeats what another test already guards. Leave out a failure that shows loudly the first
-time the code runs, before it ships, and an edge case that is unlikely to break. Writing a test first changes
+Leave out a test that repeats what another test already guards, and an edge case that is unlikely to break. Leave out
+a test for a loud failure only when you can name the existing check that runs the failing path before release, such
+as a start-up check or the build. A path that no pre-release check runs, such as upgrading an older database or
+serving an older client, needs its own test even when it fails loudly. Writing a test first changes
 when it is written, not whether it is worth writing. Test more deeply when the repository's test policy or the
 user asks for it.
 

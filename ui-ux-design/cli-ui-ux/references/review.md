@@ -90,7 +90,8 @@ carries its evidence.
 3. **Findings**, most consequential first, each tagged `F1`, `F2`, and so on. Give each its tier, a one-line
    statement of the problem, the evidence (the command run or the code line, and what it showed), the convention it
    breaks marked as a rule or a default, and the fix as a concrete change. Add a regression test from
-   [testing.md](testing.md) when the defect could return as a failure that would otherwise pass silently and cost
+   [testing.md](testing.md) when the finding is a reproduced defect, or when the defect could return as a failure that
+   would otherwise pass silently and cost
    something, or when the user or the repository's test policy asks for one.
 4. **Unverified**: behaviour you suspect but could not probe, each with the probe or test target that would
    settle it.

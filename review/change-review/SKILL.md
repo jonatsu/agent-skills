@@ -95,7 +95,8 @@ list they must triage.
 Give each reported finding one tier, by what the verdict needs:
 
 - **Must fix**: broken behavior, data loss, a security hole, an explicit rule broken, poor error handling, or a
-  missing test. A test is missing for a reproduced defect the change fixes, for a failure that would otherwise pass
+  missing test. A test is missing for a reproduced defect the change fixes, unless a type or parser now makes
+  it impossible through every entry point, for a failure that would otherwise pass
   silently and cost something, and for anything the user or the repository's test policy asks to be tested.
 - **Should fix**: a defect with bounded consequence that may wait for a recorded follow-up, such as a slow path
   that no caller runs often yet.
