@@ -80,18 +80,31 @@ only what the user approves.
 
 1. Read the README, the instruction files, the project goals and any recorded quality bar, the layout, the build and
    test commands, the docs, and each interface. When a bar is recorded, its checks lead the review.
+
+   When one surface is too large to read yourself, such as a big docs tree or a toolchain, give it a read-only
+   lane that loads that surface's skill. Treat what the lane reports as claims: check each against the project
+   before it enters the report, and keep the judgment across surfaces yourself. `dispatching-subagents` covers
+   running the lanes.
+
 2. Write the two people lines.
+
 3. Choose the scenarios. Prefer real ones: a recent commit for the typical change, an open issue or a TODO entry for
    the extension or the change of need. Invent one only when the project has none, and say so.
-4. Walk each scenario as the reference describes. Run documented commands only in a throwaway copy, with installs
-   pointed at a temporary target. Installs may download the project's declared dependencies from its configured package
+
+4. Walk each scenario as the reference describes. Run a command in place only when it changes nothing in the project,
+   such as a checksum verification or `git log`. Run every other documented command in a throwaway copy, with
+   installs pointed at a temporary target, and treat a probe such as `--help` as a run, since a tool without an
+   argument parser runs in full. Installs may download the project's declared dependencies from its configured package
    index into that copy; ask before any other command that could reach a service, an account, a device, or a path
    outside it. Where running is unsafe or not authorized, walk by reading.
+
 5. Judge each quality with its questions in the reference.
+
 6. Write the report.
 
 Give every scenario and every quality one state: passed, failed, not applicable with its reason, or unverified,
-which means it was only read or could not be run. The review is done when each has its state.
+which means it was only read or could not be run. A quality passes only when no Must fix or Should fix finding
+touches it; otherwise it fails, and its state names those findings. The review is done when each has its state.
 
 ## Report Shape
 
@@ -107,10 +120,12 @@ which means it was only read or could not be run. The review is done when each h
    name, such as "from `cli-ui-ux`".
    - **Must fix**: a person in a scenario fails, loses work, or is misled, such as setup steps that no longer work
      or docs that describe removed behaviour.
-   - **Should fix**: they succeed only with effort or guesswork, and it may wait for a recorded follow-up.
+   - **Should fix**: they succeed only with effort or guesswork, and it may wait for a recorded follow-up. With more
+     than a handful, group them by surface or shared cause.
    - **Consider**: an optional improvement. Report at most five, and say how many you left out.
 4. **Unverified**: suspicions the evidence does not support yet, each with the check that would settle it.
-5. **Next checks**: the commands, reviews, and user tests still to run.
+5. **Next checks**: the commands, reviews, and user tests still to run. When the project has goals but no recorded
+   quality bar, offer to set one, as Set the Bar describes.
 6. **What holds**, only when something specific should survive a revision: at most two sentences, with its location.
 
 Leave out scores, grades, and percentages: they claim a measurement nobody made. A count of findings is fine.

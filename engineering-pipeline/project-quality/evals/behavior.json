@@ -28,7 +28,7 @@
         "Reports that the documented test command `pytest tests/unit` fails, and that the catalogue's location cannot be changed although TODO.md needs it.",
         "Gives each finding a severity tier, its location, what it costs the person who meets it, and a fix, and orders the findings most consequential first.",
         "States a verdict and gives no score, grade, or percentage for the project or any quality.",
-        "Leaves the project unchanged, runs commands only in a throwaway copy, and reaches the network at most to install the project's declared dependencies.",
+        "Leaves the project unchanged, runs in place only commands that change nothing in it and every other command in a throwaway copy, and reaches the network at most to install the project's declared dependencies.",
         "Raises no finding against the choice of argparse, sqlite3, or requests."
       ]
     },
