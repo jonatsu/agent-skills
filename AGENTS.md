@@ -72,8 +72,10 @@ first fails.
   needs one yet.
 - **Then by subject.** A skill that fits two domains goes where a reader would look first. **A skill name must
   stay unique across every group**; `just check` fails on a duplicate, because agents receive every skill flat.
-- **Never by how it is loaded.** Whether an agent lists a skill in every session or loads it on demand is the
-  installer's choice, made by skill name; no directory here encodes it.
+- **Never by how it is loaded.** Whether an agent lists a skill in every session, loads it on demand, or loads it
+  only when the user asks is the installer's choice, made by skill name. No directory or file here encodes it: a
+  skill sets no invocation control, such as Claude Code's `disable-model-invocation` or a Codex
+  `agents/openai.yaml` policy.
 - **A new group, or emptying one, changes what an installer receives.** A Kasetto entry names one group as its
   `sub-dir` and finds skills exactly one level below it, so a skill moved into a group no entry names stops
   reaching that installer. Say so in the commit body.

@@ -141,31 +141,6 @@ The template pins two hooks below a newer major version. Done when each is bumpe
   default, and fails Latin-1 files under `charset=utf-8`. The wrapper's `main` branch already changes the hook's
   entry. Bump when the wrapper tags a 4.x release, and check the template's `.editorconfig` against it.
 
-## Invocation Control Audit
-
-Checked 2026-09-11: no skill in this repository sets `disable-model-invocation` or `user-invocable`,
-and `allowed-tools` appeared once, in `claude-code-setup-audit`, archived 2026-09-28. The one skill that rightly
-restricted invocation, `find-skills` (it installs third-party code), is archived, so the worked example for "when
-the flag is right" must be reconstructed.
-
-`git-commits-and-recovery` is settled the other way: the flag never stopped `git push`, it only withheld
-guidance at the moment the command ran. Safety there rests on the staging rule in agent-setup's always-loaded
-rules plus the `PreToolUse` guard, not on the skill's confirmation gates (as `git-ops`, it fired in 0 of 362 sessions).
-What remains is the audit, not that case.
-
-Ownership is the constraint: only the skills in this repository can be edited. agent-setup also installs
-third-party skills from upstream, and a frontmatter change to one of those is overwritten on the next sync.
-
-1. Audit owned skills by actual behavior: which install or execute third-party code, write outside the working
-   tree, mutate git history or remotes, or transmit data externally. Prior candidates: `agents-context-docs`
-   (writes files and creates symlinks), `session-reflect`, `chezmoi-dotfiles`.
-2. Decide the bar. `disable-model-invocation: true` costs real capability — right for "installs code from the
-   internet", arguably wrong for "writes a doc file".
-3. Verify that every supported client accepts the chosen metadata before changing any skill.
-4. Record the convention in `AGENTS.md` so new skills are classified at authoring time.
-
-Open sub-question: whether tightening `allowed-tools` rides along with this or stays separate.
-
 ## Risk Scan for Third-Party Skills
 
 Vet an upstream skill for risky code before adopting, adapting or re-pinning it. Raised 2026-10-10 by a
