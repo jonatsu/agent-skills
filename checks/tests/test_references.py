@@ -63,6 +63,26 @@ def test_a_reference_inside_the_package_or_plain_prose_passes(tmp_path: Path, re
     assert check_packages((tmp_path,)) == ()
 
 
+def test_a_code_span_naming_another_package_file_fails(tmp_path: Path) -> None:
+    make_package(tmp_path, "other", {"references/x.md": "Other.\n"})
+    make_package(tmp_path, "skill", {"SKILL.md": "---\nname: skill\n---\n| `../other/references/x.md` | When |\n"})
+
+    assert len(check_packages((tmp_path,))) == 1
+
+
+def test_a_code_span_inside_the_package_or_to_nothing_passes(tmp_path: Path) -> None:
+    make_package(
+        tmp_path,
+        "skill",
+        {
+            "references/a.md": "Fill `../assets/t.md`, or clone to `../<repo>-worktrees/main`.\n",
+            "assets/t.md": "Template.\n",
+        },
+    )
+
+    assert check_packages((tmp_path,)) == ()
+
+
 def test_a_working_copy_under_scratch_is_not_checked(tmp_path: Path) -> None:
     scratch = tmp_path / ".scratch" / "research"
     scratch.mkdir(parents=True)

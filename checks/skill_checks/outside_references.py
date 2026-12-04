@@ -5,6 +5,8 @@ outside it, and both are checked:
 
 - a Markdown link or image target, inline (`[text](target)`) or reference-style (`[label]: target`), outside a
   fenced code block; a target with a URL scheme or a bare `#anchor` is not a file reference;
+- a code span holding only a `../` path, outside a fenced code block, when the path resolves to a file or
+  directory that exists outside the package, such as another skill's reference;
 - a path a bundled `.py`, `.sh` or `.bash` script builds from its own location: a `../` run in a string,
   resolved against the script's directory, or a `Path(__file__)` chain of `.parent` or `parents[n]` that climbs
   above the package.
@@ -13,7 +15,8 @@ A Markdown link that stays inside the package must also name a file or directory
 under `assets/` are exempt from that one rule: they are templates whose links point into the repository the
 template is copied to.
 
-Plain prose that names a path without linking it is not a reference and passes. An absolute path, a `~` path
+Plain prose that names a path without linking it is not a reference and passes, as does a `../` code span whose
+target does not exist, such as an example path in another repository. An absolute path, a `~` path
 or a `file:` URL in a link fails, because each points into one machine's files. The check reads lines with
 patterns, not a parser: a link split across lines, an HTML `<a>` or `<img>`, a script without a suffix, and a
 path built any other way pass unchecked.
@@ -33,6 +36,7 @@ from skill_checks.skill_tree import package_files, skill_packages
 MARKDOWN_SUFFIXES = frozenset({".md", ".markdown"})
 SCRIPT_SUFFIXES = frozenset({".py", ".sh", ".bash"})
 FENCE = re.compile(r"^\s*(```|~~~)")
+RELATIVE_CODE_SPAN = re.compile(r"`(\.\./[^`\s]+)`")
 INLINE_LINK = re.compile(r"!?\[[^\]\n]*\]\(\s*<?([^)\s>]+)>?(?:\s+\"[^\"]*\")?\s*\)")
 REFERENCE_DEFINITION = re.compile(r"^\s{0,3}\[[^\]\n]+\]:\s*<?(\S+?)>?(?:\s+.*)?$")
 URL_SCHEME = re.compile(r"^[A-Za-z][A-Za-z0-9+.-]*:")
@@ -93,6 +97,10 @@ def _markdown_violations(package: Path, path: Path, text: str) -> Iterator[Viola
             reason = _target_problem(package, path, target)
             if reason:
                 yield Violation(path, number, target, reason)
+        for span in RELATIVE_CODE_SPAN.findall(line):
+            resolved = (path.parent / span).resolve()
+            if resolved.exists() and not resolved.is_relative_to(package.resolve()):
+                yield Violation(path, number, span, "code span names a path outside the package")
 
 
 def _target_problem(package: Path, path: Path, target: str) -> str | None:
