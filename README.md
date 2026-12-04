@@ -63,6 +63,7 @@ its `ATTRIBUTIONS.md` and ships the upstream licence text as `LICENSE.upstream`.
 - [Evaluations](docs/evaluations/README.md): dated model-run records, and how to run a behaviour evaluation
 - [AGENTS.md](AGENTS.md): the authoring and review rules, for people and agents working here
 - [TODO.md](TODO.md): the skill backlog and unevaluated candidate sources
+- [SECURITY.md](SECURITY.md): how to report a vulnerability privately
 - The `archived` branch: retired skills kept for reference, with why each was archived
 
 ## Writing your own skills
