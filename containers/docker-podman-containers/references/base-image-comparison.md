@@ -15,7 +15,11 @@ comparison table.
 5. Resolve and scan the exact target-platform digest before deployment.
 
 `scratch` fits a genuinely static binary after required certificates and data files are supplied. Distroless images can
-reduce runtime contents but change debugging and user-management workflows. Alpine uses musl, which can be incompatible
+reduce runtime contents but change debugging and user-management workflows. A shell-less image can't run `chown` or
+`chmod`, so create each writable directory in a build stage and copy it in with
+`COPY --from=<stage> --chown=<uid>:<gid>`. Copy its parent directory, because `COPY` creates the destination directory
+itself with a default mode. Use the vendor's `nonroot` tag for a numeric non-root user, and keep `debug` tags, which
+add a shell, out of production images. Alpine uses musl, which can be incompatible
 with glibc-linked binaries or native extensions. Debian or Ubuntu slim variants often suit workloads that need glibc or
 limited runtime diagnostics.
 

@@ -9,8 +9,11 @@ Read the Dockerfile, referenced scripts, ignore file, and relevant lock files. A
 commands and can access the build context, network, caches, and explicitly mounted secrets. Do not build untrusted input
 as a substitute for reviewing it.
 
-Keep sensitive files outside the context where practical. Use `.dockerignore` to exclude repository metadata, local
-credentials, environment files, editor state, test artifacts, and dependency directories that the build does not need.
+Keep sensitive files outside the context where practical. Start the ignore file from `../assets/.dockerignore`, which
+keeps environment files, private keys, and certificates out of every context. Add what the build doesn't need:
+repository metadata, editor state, test artifacts, and dependency directories. When the Dockerfile needs only a few
+files, such as a prebuilt binary and a script, ignore everything with `*` and re-include each needed path with
+`!path`, so a new file never enters the context by accident.
 
 ## Order for Cache Reuse
 
@@ -71,8 +74,20 @@ the build on the wrong copy, as `image-probing.md` shows.
 Create or select a non-root runtime user when the workload permits it. Keep application code and its directory owned
 by root and readable by that user, so a compromised process cannot rewrite its own code, and give the user ownership
 only of the paths it writes. `WORKDIR` creates a missing directory owned by the current `USER`, so set `WORKDIR`
-before `USER` to keep the application directory root-owned. Numeric user IDs are useful where no user database exists,
-but the surrounding platform must grant the same ID access to mounted data.
+before `USER` to keep the application directory root-owned.
+
+Make `USER` numeric. Kubernetes refuses to start a container under `runAsNonRoot: true` when the image's `USER` is a
+name and the pod sets no `runAsUser`, because it cannot prove the name is not root. When the platform may start the
+container under a user ID the image never defined, as OpenShift does, use `USER <uid>:0`: that ID always belongs to
+group 0. Give group 0 the paths the process writes (`chown <uid>:0` and `chmod 0770` on that directory), keep code
+root-owned and read-only, and set `HOME` to a writable path, because a user with no passwd entry gets `HOME=/`.
+
+How a writable data path is mounted decides its owner. A new named volume copies the image directory's contents,
+owner, and mode on first use. A bind mount keeps the host directory's owner and mode, so `chown` it or use Podman's
+`:U`. On Kubernetes, set `fsGroup` so the volume belongs to that group.
+
+Give a non-root image a default port of 1024 or above. Docker lets a non-root process bind a low port, but rootless
+Podman and OpenShift do not, so a low default breaks the image there.
 
 Give a copied file to the runtime user with `COPY --chown=<user>:<group>` only when the process writes to it. A later
 `RUN chown -R` copies every affected file into a new layer, so the image carries them twice.
@@ -104,6 +119,14 @@ build rather than running `ssh-keyscan` during it, because a scan trusts whateve
 
 Use exec-form `ENTRYPOINT` or `CMD` when the workload should receive signals directly. Add a small init only when the
 process tree needs signal forwarding or child reaping. Set the working directory explicitly.
+
+Set `STOPSIGNAL` to the signal the program handles for a graceful shutdown; `docker stop` and `podman stop` send
+`SIGTERM` by default, then `SIGKILL` after the timeout. A Go server that handles only `SIGINT` dies at once on
+`SIGTERM`, with no shutdown. A wrapper script that starts one program ends with `exec "$@"`, so the program receives
+signals. A script that keeps a background service and then runs a foreground command can't `exec`: trap `TERM` and
+`INT`, forward the signal to the child processes, and `wait`. Poll the service's own status command in a bounded loop
+rather than sleeping. Copy a script with `COPY --chmod=0755`, because the build context may not keep the executable
+bit.
 
 Add a Dockerfile health check only when the image can perform a meaningful check across its intended deployments.
 Otherwise define the health or readiness check at the deployment layer. Do not add `curl` or a shell solely to satisfy

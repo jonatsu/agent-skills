@@ -28,6 +28,8 @@ spec:
         runAsNonRoot: true
 ```
 
+The image's `USER` must be numeric, or the pod must set `runAsUser`.
+
 `readOnlyRootFilesystem` and CPU or memory requests and limits are useful workload controls, but the Restricted Pod
 Security Standard does not require them. Add them from the workload's writes and resource measurements. Supply explicit
 writable volumes for paths that need persistence or temporary storage.

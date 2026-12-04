@@ -1,0 +1,8 @@
+# Keep environment files, private keys, and certificates out of the build context.
+# Re-include a certificate the image must trust with `!path`.
+.env
+.env.*
+*.pem
+*.key
+*.crt
+*.p12
