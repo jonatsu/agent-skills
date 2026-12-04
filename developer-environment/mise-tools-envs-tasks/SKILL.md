@@ -1,5 +1,5 @@
 ---
-name: mise-tools
+name: mise-tools-envs-tasks
 description: Manage tool versions, environments, and tasks with mise. Use for mise.toml, .miserc.toml, mise.lock, mise installation or activation, wrong tool versions, missing shims, and configuration or task failures in mise-managed environments.
 license: MIT
 compatibility: Mise is required for runtime inspection and verification.
@@ -7,7 +7,7 @@ metadata:
   author: Joonas Onatsu
 ---
 
-# Mise Tools
+# Mise Tools, Environments, and Tasks
 
 Use the narrowest mise scope and activation model that satisfies the request. For a new project setup, default
 to project-local configuration and command-scoped execution. Do not edit shell startup files or global mise

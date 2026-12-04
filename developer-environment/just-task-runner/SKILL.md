@@ -1,6 +1,6 @@
 ---
 name: just-task-runner
-description: Create, organize, debug, and run justfiles for repeatable project commands. Use when changing recipes, parameters, dependencies, or shell settings; splitting a long justfile into imports or modules; diagnosing Just parsing, quoting, working-directory, or execution failures; validating recipe behavior; or running Just recipes in GitHub Actions. Use mise-tools for mise tasks and toolchain configuration.
+description: Create, organize, debug, and run justfiles for repeatable project commands. Use when changing recipes, parameters, dependencies, or shell settings; splitting a long justfile into imports or modules; diagnosing Just parsing, quoting, working-directory, or execution failures; validating recipe behavior; or running Just recipes in GitHub Actions. Use mise-tools-envs-tasks for mise tasks and toolchain configuration.
 license: MIT
 compatibility: Just is required for local parsing, formatting, and runtime verification.
 metadata:
