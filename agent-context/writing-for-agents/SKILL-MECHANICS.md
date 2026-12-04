@@ -19,6 +19,9 @@ Two choices, trading the two loads:
   exists. Mechanics: set `disable-model-invocation: true`; the `description` becomes human-facing: a one-line summary,
   trigger lists stripped.
 
+`disable-model-invocation` is a Claude Code field. A portable skill, or one whose repository leaves invocation to its
+installer, sets neither and keeps a model-facing description.
+
 Pick model-invocation only when the agent must reach the skill on its own, or another skill must. If it only ever fires
 by hand, make it user-invoked and pay no context load.
 
