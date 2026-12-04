@@ -1,6 +1,6 @@
 ---
 name: plan-review
-description: Review an implementation plan before it is built, whether a plan document, a plan-mode plan, or a short written proposal. Use when asked to critique or review a plan, whether a plan is ready to build, or whether it is over-built. Writing the plan goes to implementation-planning, pressure-testing it by interviewing the user to interview-me, and reviewing a design or architecture to architecture-review.
+description: Review an implementation plan before it is built, whether a plan document, a plan-mode plan, or a short written proposal. Use when asked to critique or review a plan, whether a plan is ready to build, or whether it is over-built. Writing the plan goes to implementation-planning, pressure-testing it by interviewing the user to clarifying-interview, and reviewing a design or architecture to architecture-review.
 license: MIT
 metadata:
   author: Joonas Onatsu

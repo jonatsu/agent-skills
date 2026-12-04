@@ -13,9 +13,9 @@ term means two things, two words mean one thing, or a stated relationship has ne
 concrete case. This skill changes the model; consulting the glossary for vocabulary is ordinary reading and needs
 no skill.
 
-It is the active counterpart to `interview-me`: when an interview surfaces terminology or model decisions, use
+It is the active counterpart to `clarifying-interview`: when an interview surfaces terminology or model decisions, use
 this skill to capture them; when this skill's questioning widens into a full design interrogation, hand back to
-`interview-me`. Reviewing how existing code holds the model's boundaries is `architecture-review`, designing the
+`clarifying-interview`. Reviewing how existing code holds the model's boundaries is `architecture-review`, designing the
 system is `technical-design`, and product scope is `writing-specs`.
 
 ## During the session

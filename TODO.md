@@ -255,7 +255,7 @@ unmeasured. Open work:
 These skills break the rules in `AGENTS.md` "Naming and Placing a Skill". Decide each one on its own: rename it, or
 keep the name because the rename costs more than the old name misleads. A rename follows that section's rule.
 
-- `interview-me` and `to-questionnaire` are phrases addressed to the agent.
+- `to-questionnaire` is a phrase addressed to the agent.
 - `cc-safety-net` uses "cc", which a newcomer cannot expand.
 - `debug-hardware` and `debug-server-tools` lead with the job, unlike the other `*-debugging` skills.
 - `plain-language-writing` puts "writing" last, unlike the other `writing-*` skills.

@@ -138,7 +138,7 @@ can realize it without inventing product policy. Its review branch judges an exi
 
 **Design.** `technical-design` decides how the system realizes the spec, or the accepted request when there is no spec:
 architecture, interfaces, data flow, failure and recovery, compatibility, migration, and rollout. Before it hands off,
-`interview-me` pressure-tests its load-bearing, hard-to-reverse decisions, `architecture-review` reviews it
+`clarifying-interview` pressure-tests its load-bearing, hard-to-reverse decisions, `architecture-review` reviews it
 independently, and the user confirms the whole design once. `architecture-styles` helps choose the application's
 structure. Its "Settle System Qualities" step runs `system-design`, which turns quality targets into numbers, estimates
 capacity, and shapes components, data, and deployment around them. A sizing question on its own goes straight to
@@ -173,7 +173,7 @@ Whichever supplies it, `change-review` holds the method a correctness reviewer a
 
 ## Skills used at any stage
 
-- `interview-me` reaches a shared understanding of a plan, design, problem, or decision, one question at a time.
+- `clarifying-interview` reaches a shared understanding of a plan, design, problem, or decision, one question at a time.
   The design stage uses it as its pressure test.
 - `domain-modeling` settles terms while a spec or design is still moving, and keeps the glossary current.
 - `to-questionnaire` turns a decision the user cannot answer alone into questions for whoever can.

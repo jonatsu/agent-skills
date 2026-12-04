@@ -114,7 +114,7 @@ Keep the design moving between the user's decisions. When an aspect is settled, 
 unresolved one next: the aspect others depend on most, or the one carrying the most risk. Develop it as far as
 the evidence and the accepted direction allow. Continue until every relevant part of "Define the System" is
 settled, or until only decisions the user owns remain, then put those decisions to the user together. The
-`interview-me` pressure test in "Confirm the Handoff" comes after this loop, on the settled design.
+`clarifying-interview` pressure test in "Confirm the Handoff" comes after this loop, on the settled design.
 
 ## Contribute Domain Expertise
 
@@ -268,7 +268,7 @@ Before handing the design to implementation planning, check that:
 - remaining questions are implementation-local or explicitly deferred with their cost; and
 - the design meets the reader bar in "Write for the Reader" and passes the reader-ready pass.
 
-Before that confirmation, pressure-test the design with `interview-me`. Walk its load-bearing and hard-to-reverse
+Before that confirmation, pressure-test the design with `clarifying-interview`. Walk its load-bearing and hard-to-reverse
 decisions, find the ones a reviewer would challenge, and resolve or explicitly defer each. Skip only with a stated
 reason, or at the user's direction. A design handed to planning un-pressure-tested is the common source of a plan
 built on an unexamined choice.

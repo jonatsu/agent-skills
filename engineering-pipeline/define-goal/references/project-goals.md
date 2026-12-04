@@ -84,7 +84,7 @@ answering, so a batch of questions gets rushed answers.
 
 Goals set while the project was still an idea often need more once its design matures: another goal, a signal per
 goal, or an area's sub-goals. Interview the user when they ask for it, when the goals are ambiguous, or when a design
-brings up a criterion the goals do not cover. Load the `interview-me` skill for the interview when it is available,
+brings up a criterion the goals do not cover. Load the `clarifying-interview` skill for the interview when it is available,
 with the goals as its subject; without it, keep asking one question at a time as above. The interview ends when the
 user agrees that the set is complete and fits together: the check above finds no open conflict, each goal has its
 signal, each constraint its check, and each sub-goal stays inside the project goals.

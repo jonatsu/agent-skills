@@ -80,7 +80,7 @@ gaps.** Resume once the design is settled. Until then, write no conditional plan
 units, and sketch no work that would follow each possible answer: that work pre-empts the decision design owns.
 
 An accepted design should reach planning already pressure-tested. Where it did not, pressure-test the open decisions
-with `interview-me` before committing the plan to them. The same holds for a consequential decision that planning
+with `clarifying-interview` before committing the plan to them. The same holds for a consequential decision that planning
 itself introduces and the design's pressure-test did not cover, such as a migration path or an ordering with a
 hard-to-reverse step. Skip only with a stated reason, or at the user's direction.
 
