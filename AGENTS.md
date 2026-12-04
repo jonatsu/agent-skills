@@ -30,7 +30,7 @@ Read the focused source before acting:
 just check                     # history secrets scan, every hook, both test suites; run before calling work done
 just skill-check <skill-dir>   # both validators over one skill
 just test                      # the checks' own tests and the bundled-script tests
-uvx pre-commit run --files <paths>    # the hooks over only the files you changed
+uv run --frozen pre-commit run --files <paths>   # the hooks over only the files you changed
 uv run --frozen skill-checks --help   # each single check over the whole tree, such as spec or rust-examples
 ```
 
@@ -83,8 +83,7 @@ first fails.
 - **Weigh a rename against its readers.** Other skills and this repository's documents cite a skill by name.
   Rename only when the old name misleads, in its own commit, and update every reference here in that commit.
 - **By coupling.** Agent-agnostic skills go in a subject group at the root. A skill that works with only one agent,
-  because it is about that agent's own files or features, goes in a directory named for that agent. No skill
-  needs one yet.
+  because it is about that agent's own files or features, goes in a directory named for that agent.
 - **Then by subject.** A skill that fits two subjects goes where a reader would look first. **A skill name must
   stay unique across every group**; `just check` fails on a duplicate, because agents receive every skill flat.
 - **Name a group for its subject,** the area its skills work in, in words that say what that is, such as
