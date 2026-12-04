@@ -89,7 +89,7 @@ With `home-manager.useGlobalPkgs = true`, define overlays in a NixOS module. Hom
 }
 ```
 
-The `home-manager` skill has the full overlay-scope table for both `useGlobalPkgs` settings and what
+The `home-manager-config` skill has the full overlay-scope table for both `useGlobalPkgs` settings and what
 `useUserPackages` changes.
 
 Put each package in one place: `environment.systemPackages` when it must exist before login or for system
@@ -133,9 +133,9 @@ host.
 | -- | -- |
 | [hardware-and-boot.md](references/hardware-and-boot.md) | Standing up a NEW host, a WSL host or an installer or image build, or changing bootloader, disk layout, or hardware config |
 | [operations.md](references/operations.md) | Deploying, rolling back, a failing build, an option that has no effect, an unbootable system, or a downloaded binary that will not run |
-| `../home-manager/references/settings-trees-and-merges.md` | Writing or gating a nested `settings` tree that a generator renders to a file, in either module system |
+| `../home-manager-config/references/settings-trees-and-merges.md` | Writing or gating a nested `settings` tree that a generator renders to a file, in either module system |
 
-The last row lives in the companion `home-manager` skill and resolves only when both are deployed side by
+The last row lives in the companion `home-manager-config` skill and resolves only when both are deployed side by
 side; if it is missing, its core is: nested attrsets in `settings`-style options shallow-merge per module;
 they do not deep-merge, so a shared name is replaced wholesale. The same holds for `//` on any two config trees:
 combine them with `lib.recursiveUpdate`, or `mkIf` when the value is an option.

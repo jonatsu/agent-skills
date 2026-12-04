@@ -1,5 +1,5 @@
 ---
-name: home-manager
+name: home-manager-config
 description: "Configure user environments with home-manager, as a NixOS module or standalone. Use when choosing between those modes, adding packages, programs, or dotfiles, when a setting has no effect or is missing from the generated config file, when home-manager ignores an overlay, when reading the host's NixOS config through osConfig, or when setting home.stateVersion. System services and boot belong to nixos-config."
 license: MIT
 metadata:
