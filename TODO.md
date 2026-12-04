@@ -287,6 +287,65 @@ example shows the format without showing the method works on a real system. When
 one behavior through risk, level, size, oracle, taxonomy sweep, and non-goal, in about 25 lines in
 `references/test-strategy.md`. Public `test-engineer` skills have no worked example to borrow either.
 
+### Testing Bar: Remaining Review Findings
+
+A read-only Codex review of the testing bar on 2026-12-04 (`codex exec`, Codex CLI 0.172.0) raised nine findings. Its
+first four landed in `685fbb7`; these five remain. Each closes when the named skill carries the fix.
+
+- "Costs something" still admits a cheap failure with an expensive test, such as a snapshot of cosmetic help text,
+  and "drive the whole path end to end for anything a user runs or calls" in `coding-standards`'
+  `references/testing-standards.md` can demand an end-to-end test an existing check already covers. Proposed rule:
+  name the plausible defect, its consequence, and the evidence the test adds; use the cheapest reliable check; add a
+  higher-level test only for a distinct wiring, deployment, or consumer failure. Cosmetic output is a target only when
+  a consumer relies on it or the project requires it.
+- A property-based test or fuzz target does not replace every example: a round-trip property passes when encoder and
+  decoder share the same wrong format, and a crash-only fuzz target misses wrong decoding. Keep known regressions,
+  compatibility fixtures, and consequential boundaries as explicit cases unless the generated check reaches them with
+  the right expected result (`testing-standards.md`, `test-strategy.md`, `rust-testing`'s round-trip example).
+- The language skills: `rust-testing` sets a CI line-coverage floor regardless of project policy; make it conditional.
+  `c-cpp-testing` requires a test for every new seam and a regression test for every fuzz crash; require a behavior
+  that depends on the seam, and one reproducible check per distinct defect. `python-testing` could add "keep a
+  parametrized case only when it exercises a distinct failure or preserves a known regression".
+- `project-quality`'s `references/quality-checks.md` asks whether a regression "would fail a test or check", which a
+  general test command answers without exercising the failure. Ask instead for one consequential mistake in the
+  typical change and the existing pre-release check that would catch it.
+- The `ATTRIBUTIONS.md` entries of `coding-standards`, `test-engineering` and `test-driven-development` credit Shore,
+  QuickCheck, and Beck with stronger prescriptions than those sources make. Credit Shore for failing early,
+  QuickCheck for generated property checks, and Beck for listing and sequencing test scenarios, and label the
+  test-omission rule and the scenario gate as this repository's decisions.
+
+### `skill-forge`: Review Findings
+
+A read-only Codex review of `skill-forge` on 2026-12-04 (`codex exec`, Codex CLI 0.172.0) raised these. Each closes
+when the package carries the fix, with a test for each script change.
+
+- The rubric gives `Ready` when no Must fix finding is open, while an unperformed validator is only reported, so an
+  unchecked package can earn the same verdict as a checked one. Record each applicable hard gate as passed, failed, or
+  unverified, and allow `Ready` only when every one passed. Use the target repository's validation recipe when it has
+  one.
+- In a self-evaluation the evaluated arm receives the candidate's package path, and the package's `evals/*.json` hold
+  the prompts and expected outcomes. `references/full-evaluation.md` should require the harness to deny every arm
+  grader-only material, including copies inside the candidate, and to prove it with a read probe before the first run.
+- `scripts/quick-validate.py` rejects only a literal `..`, so a symlink that resolves outside the package passes. It
+  also ignores angle-bracket link destinations, scans only `SKILL.md`, reads YAML `null` as the string `"None"` for
+  author and license, and misses the `<current-author>` placeholder from `assets/ATTRIBUTIONS.template.md`.
+- `scripts/init-skill.py` writes the author unquoted, so a value such as `Docs: Platform` breaks the frontmatter. It
+  creates the directory before writing, so a failed write leaves a partial scaffold that blocks a retry.
+- No step covers renaming, splitting, merging, or retiring a skill: inventory callers, sibling dependencies, routing
+  cases, and provenance, map every supported request to an owner, and account for every old-name reference.
+- The pre-write sweep in `references/authoring.md` makes a focused edit read every reference and apply every finding;
+  narrow it to the affected instructions and their callers, and report unrelated defects separately.
+- The handoffs to `writing-for-agents` and `writing-skill-descriptions` are conditional or implicit, and
+  `writing-for-agents`' `SKILL-MECHANICS.md` prescribes `disable-model-invocation`, which this repository's
+  `AGENTS.md` forbids. Name the step that loads each sibling and mark a blocked sibling check as unverified.
+- The `structural-preflight` case in `evals/behavior.json` has no fixture, the review baseline commit in
+  `evals/review-quality.json` does not resolve, and activation cases score only `should_trigger`, not the mode chosen.
+- `references/full-evaluation.md` conflates a missing observation with a failed assertion; mark it inconclusive.
+- `ATTRIBUTIONS.md`: the official skill-creation guidance is marked adapted under CC BY 4.0 without bundled licence
+  text, and the `skill-judge` entry gives "read on or before" instead of a pin or read date.
+- `SKILL.md` calls the vendored `skills-ref` an implementation of the specification; it is a pinned reference check
+  whose parser accepts a lowercase `skill.md`.
+
 ## New Skill Candidates
 
 Skills nobody needs yet, each with what is known. CI/CD, which is needed soon, has its own entry above.
