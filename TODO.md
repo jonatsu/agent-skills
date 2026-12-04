@@ -28,7 +28,7 @@ does not count as a skill's next change.
 - writing: `markdown-rewrap-and-checks`, `mermaid-diagrams`, `writing-for-agents`;
 - other: `age-encryption`, `autopilot-run`, `deep-research`, `sops-secrets`.
 
-The recorded passes are in this entry's table, as it stood at `e833a81`.
+The passes recorded so far are in the table this entry held at `e833a81` (`git show e833a81:TODO.md`).
 
 A skill that produces documents also gets judged against the intent of the 2026-09-28 writing refresh: noise is
 judged in context, the reader does not share the writer's knowledge, and every document the skill produces goes
@@ -93,8 +93,7 @@ three still does not activate on work it covers, move its behavior into the agen
 agent-setup instead of editing its description again. `AGENTS.md` states the reason: no wording repairs a skill for
 a moment nobody verbalizes.
 
-The user moved `context-compression`, `domain-modeling`, `writing-specs` (agent-setup `aab1bb2a`), and
-`git-history-investigation` (agent-setup `2038566c`) to the lazy tier. `github-ops` stays direct with its
+`github-ops` stays direct with its
 description unchanged: in headless main sessions it loads on every substantive GitHub request, and a revised
 description scored no better (`docs/evaluations/2026-11-16-github-and-history-triggers.md`). Short questions such
 as "did the latest run pass?" still rarely load it.
@@ -156,7 +155,7 @@ rules, but the set is small, and borrowing the pattern avoids the dependency. Ke
 agent-setup builds the evaluation harness, `agent-eval-tool` in `src/tools/agent-eval-tool/`, that will run this
 repository's eval cases. Check its progress whenever
 evaluation work starts here, and at least monthly, in the status line of
-`docs/plans/evaluation/skill-evaluation-redesign.md` there. Once the harness runs, move this repository's
+`docs/plans/evaluation/agent-eval-tool-implementation-plan.md` there. Once the harness runs, move this repository's
 evaluations onto it and stop running them by hand.
 
 Each evaluation below waits for allowance and a decision, and moves onto that harness once it runs.
@@ -222,7 +221,7 @@ Raised 2026-10-11.
 ### `usability-engineering` Eval Gaps
 
 The `ui-ux-design/usability-engineering` evaluation has no case for review mode, the holistic review, or a voice
-interface, and ran once per model on one client. Add a case for each, built on fixtures unlike the existing five, and
+interface, and ran once per model on one client. Add a case for each, built on fixtures unlike the existing six, and
 rerun with at least two repetitions. While there, make `evals/grade.py` ignore a report that says it gives no score.
 
 ### `accessibility-engineering` Eval Gaps
@@ -272,7 +271,8 @@ the fake clock and the directly called time callback have an expert source, Gren
 17). Calling an interrupt service routine from a test, register-level fakes for interrupt state, and the limits of host
 tests are inference or come from one low-authority article. Find primary or expert sources: Grenning's and Feathers'
 books, vendor application notes from ST, NXP, Nordic, TI, or Microchip, RTOS test documentation, and published talks.
-Then mark each piece of the skill's advice with its source, or drop the piece that no source supports.
+The skill's `references/firmware.md` already marks which pieces are inference; replace each with a sourced claim,
+or drop the piece that no source supports.
 
 ### Worked Example for `test-engineering`
 
@@ -386,7 +386,7 @@ one independently.
 
 ### Session Backtrace
 
-Build `session-backtrace` in `agents/`: on request ("where are we", "bt"), rebuild the session's task
+Build `session-backtrace` in `agent-workflows/`: on request ("where are we", "bt"), rebuild the session's task
 stack from its full transcript rather than from the compaction summary, and draw it as a stack with done,
 current, and remaining steps. Feasibility was assessed on 2026-09-30 and deferred by the user. It is a check on
 the task-list, checkpoint, and working-notes rules, and the recovery when a session did not keep them.
@@ -422,7 +422,7 @@ the directory name.
 
 ## Unevaluated Candidate Sources
 
-Recorded and never fetched, read, or license-checked. The descriptions are path-based inferences, not evidence.
+Recorded without a full read; each entry says what was read, and the rest is path-based inference, not evidence.
 Before using any material, read the repository license and any separate prose/content license from primary
 sources, record provenance, and decide whether the source overlaps an existing skill.
 
@@ -440,15 +440,16 @@ sources, record provenance, and decide whether the source overlaps an existing s
   such as `lib_requires_skill_area`, `graph-quality.mjs` scores the result, and the target ids live under
   `packages/atlas/graph/`. Whether anything reads the generated graph at run time is unverified; that, and
   whether such edges could drive on-demand skill discovery in the installing setup, are the open questions.
-- [mohitmishra786/low-level-dev-skills](https://github.com/mohitmishra786/low-level-dev-skills): mine for
-  inspiration on further low-level and embedded skills, noted on 2026-10-24. It is MIT-licensed and already a
-  source for `gdb-debugging`, `debug-server-setup`, `arm-assembly`, `qemu-emulation`, and
-  `reverse-engineering-methodology`, each pinned at commit `bdc58472fa9f309ed1b3f7d985a0d8e9bd8f4608`, which
-  was also upstream `HEAD` on 2026-10-24. Only the paths those packages name were read
-  (`skills/debuggers/`, `skills/embedded/openocd-jtag/`, `skills/low-level-programming/assembly-arm/`,
-  `skills/qemu/`, `skills/security/reverse-engineering`). The rest of the repository is unread: list its
-  skill directories, check each against our skills for coverage gaps, and write any adopted material
-  independently or carry the MIT notice per `skill-forge`'s `references/provenance.md`.
+- [mohitmishra786/low-level-dev-skills](https://github.com/mohitmishra786/low-level-dev-skills): mine for inspiration on
+  further low-level and embedded skills, noted on 2026-10-24. It is MIT-licensed and already a source for
+  `gdb-debugging`, `debug-server-setup`, `arm-assembly`, `qemu-emulation`, and `reverse-engineering-methodology`, each
+  pinned at commit `bdc58472fa9f309ed1b3f7d985a0d8e9bd8f4608`, which was also upstream `HEAD` on 2026-10-24. Only the
+  paths those packages name were read (`skills/debuggers/`, `skills/embedded/openocd-jtag/`,
+  `skills/low-level-programming/assembly-arm/`, `skills/qemu/`, `skills/security/reverse-engineering`). Section 2.2 of
+  `docs/research/2026-11-23-c-cpp-embedded-sources/third-party-skills.md` read 17 more of its skills at
+  `18f29518a47fda070e6ec1268cb577692fae9a10`; the rest is unread: list its skill directories, check each against our
+  skills for coverage gaps, and write any adopted material independently or carry the MIT notice per `skill-forge`'s
+  `references/provenance.md`.
 - [washabii14/agent-skills](https://github.com/washabii14/agent-skills): its only skill folder,
   `skills/automotive-embedded-skills`, suggests automotive embedded material; compare it with the embedded
   skills for coverage gaps. The GitHub API reported an MIT licence and a last push on 2026-02-27 when this
@@ -462,10 +463,10 @@ sources, record provenance, and decide whether the source overlaps an existing s
 
 Decide which skills should also work on Windows. Most skills here target Linux only, and the user needs Windows support
 for some of them later (stated 2026-11-23); macOS is out of scope, because the user does not use it. No skill has been
-assessed yet, and which ones need Windows is unknown. `secrets-and-encryption/hardware-security-keys` is laid out for
-the addition: each reference keeps its operating-system facts under a `## Linux` heading, so a `## Windows` section can
-sit beside it, while the vendor CLIs that run on both stay in the shared sections. Its `compatibility` field says Linux
-and would change with that section.
+assessed yet, and which ones need Windows is unknown. `secrets-and-encryption/hardware-security-keys` is partly laid out
+for the addition: its YubiKey, Nitrokey 3, and OnlyKey references keep their operating-system facts under a `## Linux`
+heading, so a `## Windows` section can sit beside it, while the vendor CLIs that run on both stay in the shared
+sections. Its `compatibility` field says Linux and would change with that section.
 
 ## Deferred Engineering Pipeline Designs
 
