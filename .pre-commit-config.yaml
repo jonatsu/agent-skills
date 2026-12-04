@@ -153,6 +153,12 @@ repos:
         language: system
         files: (^|/)SKILL\.md$
         pass_filenames: false
+      - id: skill-groups
+        name: README lists every skill group
+        entry: uv run --frozen skill-checks groups
+        language: system
+        files: (^|/)SKILL\.md$|^README\.md$
+        pass_filenames: false
       - id: skill-references
         name: no reference leaves its skill package
         entry: uv run --frozen skill-checks references

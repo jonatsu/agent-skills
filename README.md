@@ -8,6 +8,36 @@ This repository holds the skills and the checks that keep them valid; it install
 managed, versioned skill catalog with an installer, this is the wrong place; if you want working skills to copy
 or adapt, it is the right one.
 
+## What's here
+
+| Group | Skills for |
+| -- | -- |
+| `engineering-pipeline/` | Taking work from an idea through goals, specs, design, and planning to verified implementation |
+| `review/` | Reviewing changes, plans, designs, security, and conformance to a spec |
+| `testing-and-debugging/` | Test strategy, test-first development, and finding a failure's root cause |
+| `development/` | Coding standards and structural code search with ast-grep |
+| `python/` | Python style, typing, errors, architecture, async, parallelism, testing, and project tooling |
+| `rust/` | Rust style, errors, async, testing, and Unix processes |
+| `c-and-cpp/` | C and C++ style and testing |
+| `shell-scripting/` | Bash and portable POSIX sh scripts |
+| `ui-ux-design/` | Command-line interface design, usability, and accessibility |
+| `documentation/` | Documentation, Markdown rewrapping, diagrams in Mermaid and draw.io, and document conversion |
+| `writing/` | Plain-language prose |
+| `research/` | Exhaustive research from external sources |
+| `version-control/` | Git commits and recovery, history investigation, worktrees, and GitHub operations |
+| `repository-maintenance/` | Repository setup, audits, landing documents, and TODO and backlog ledgers |
+| `developer-environment/` | mise, Just, and chezmoi |
+| `containers/` | Docker and Podman images and containers |
+| `nix/` | Nix flakes, packaging, NixOS, Home Manager, direnv shells, and Nix secrets |
+| `linux-administration/` | systemd units and networking, and offline apt package downloads |
+| `secrets-and-encryption/` | SOPS, age, and hardware security keys |
+| `embedded-linux/` | Yocto, Buildroot, kas, U-Boot, the Linux kernel, board bring-up, and device security |
+| `embedded-debugging/` | GDB, debug probes and servers, serial consoles, and MCU and embedded Linux debugging |
+| `reverse-engineering/` | Binary and firmware analysis, disassembly, emulation, and protocol reverse engineering |
+| `agent-context/` | Agent instruction files, documentation layout for agents, prompts, and context compression |
+| `agent-skills/` | Writing, reviewing, and syncing Agent Skills |
+| `agent-workflows/` | Subagent dispatch, unattended runs, session handoffs and reflection, and command guards |
+
 ## How the skills are checked
 
 Every skill passes the Agent Skills specification validator and a stricter local policy before it is committed.

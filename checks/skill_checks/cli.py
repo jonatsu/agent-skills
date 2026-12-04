@@ -18,6 +18,7 @@ from skill_checks.catalog import (
 )
 from skill_checks.descriptions import check_descriptions, format_description_report
 from skill_checks.eval_cases import check_eval_cases
+from skill_checks.groups import README_NAME, compare_groups
 from skill_checks.identity import IdentityError, wrong_identities, wrong_pushed_identities
 from skill_checks.names import duplicate_names
 from skill_checks.outside_references import check_packages
@@ -55,6 +56,7 @@ def build_parser() -> argparse.ArgumentParser:
     commands.add_parser("descriptions", help="check description form and length")
     commands.add_parser("attributions", help="check ATTRIBUTIONS.md against the provenance scheme")
     commands.add_parser("names", help="fail when two deployable skills share a name")
+    commands.add_parser("groups", help="fail when the README group table and the skill groups disagree")
     commands.add_parser("references", help="fail on a reference out of a skill package")
     commands.add_parser("evals", help="validate every skill's evals/*.json against the case schema")
     examples = commands.add_parser(
@@ -120,6 +122,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         return _run_attributions(root)
     if arguments.command == "names":
         return _run_names(root)
+    if arguments.command == "groups":
+        return _run_groups(root)
     if arguments.command == "references":
         return _run_references(root)
     if arguments.command == "evals":
@@ -188,6 +192,24 @@ def _run_names(root: Path) -> int:
         print(f"FAIL  {name} is used by {locations}")
     print(f"names: {len(sources)} skill(s) checked, {len(duplicates)} duplicate name(s)")
     return 1 if duplicates else 0
+
+
+def _run_groups(root: Path) -> int:
+    try:
+        sources = discover_skill_sources(root)
+        report = compare_groups(sources, root)
+    except SkillCatalogError as error:
+        print(f"skill-checks: {error}", file=sys.stderr)
+        return 2
+    except FileNotFoundError:
+        print(f"skill-checks: no {README_NAME} at {root}", file=sys.stderr)
+        return 2
+    for group in report.missing_rows:
+        print(f"FAIL  {group}/ holds skills but has no row in the {README_NAME} group table")
+    for group in report.stale_rows:
+        print(f"FAIL  the {README_NAME} group table lists {group}/, which holds no skill")
+    print(f"groups: {len(report.missing_rows)} missing row(s), {len(report.stale_rows)} stale row(s)")
+    return 0 if report.is_clean else 1
 
 
 def _run_references(root: Path) -> int:
