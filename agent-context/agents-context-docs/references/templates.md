@@ -7,7 +7,7 @@ repository knowledge earns the recurring context cost.
 
 - **Root `AGENTS.md`:** what the repository is, in a few lines; its languages and main tools; the rules every session
   needs; the commands for repository-wide work; and a linked list of the nested files and documents, each with what it
-  covers. Nothing that applies to one area.
+  covers. Text that applies to one area stays here until the file nears 200 lines; then the largest areas move out.
 - **Nested `AGENTS.md`:** one line saying which work it covers, then that area's commands, conventions, and traps, and
   links to its own documents. Keep it short, repeat nothing from the root, and keep the two from conflicting: a client
   that loads both puts the nearer file later, but none promises which one wins. Example: the root says "Tests use

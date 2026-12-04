@@ -30,12 +30,14 @@ Use these defaults where their conditions hold:
 - Never auto-resolve divergent real files. Present retain-A, retain-B, and merge options with their content
   consequences.
 - Keep agent-agnostic scoped guidance in a vendor-neutral location when practical.
-- Keep a must-follow rule that an agent can break from outside its subtree as one line in the root file, such as "Never
-  edit `src/generated/`; regenerate it", and put its detail in that subtree's `AGENTS.md`. Codex and Pi never load a
-  file below the working directory, so a link alone does not deliver the rule.
+- Keep a must-follow rule as one line in the root file when an agent can break it from outside its subtree, or when
+  breaking it is a security or data-loss defect, such as "Never edit `src/generated/`; regenerate it" or "The daemon
+  treats every RPC field as untrusted and denies on any error". Put its detail in the subtree's `AGENTS.md`. Codex and
+  Pi never load a file below the working directory, so a link alone does not deliver it.
 - Link every nested file from the root with a plain list item,
   `- [<dir>/AGENTS.md](<dir>/AGENTS.md): <what it covers>.`, and give it a `CLAUDE.md` symlink.
-- Move text that applies to one area out of the root file into that area's `AGENTS.md`, leaving a link line behind.
+- Once the root file passes its budget, about 200 lines, move the text of the areas with the most lines into their own
+  `AGENTS.md`, largest first, until it fits, leaving a link line behind for each.
 - Keep shared centralized rules only when several directories genuinely own them; avoid link-to-link chains.
 - Separate generated blocks from hand-maintained knowledge before regeneration.
 
@@ -81,8 +83,8 @@ with the agent.
 - The orientation is present and matches the repository: the stack, a command for each repository-wide task, and one
   line per top-level area, linking the area's own `AGENTS.md` where it has one. When the manifest or runner changes,
   update Stack and Commands; when a top-level area appears or goes, update Layout.
-- Every nested file has its `CLAUDE.md` symlink and a list-item link from the root, and no text about one area
-  remains in the root.
+- Every nested file has its `CLAUDE.md` symlink and a list-item link from the root, and a root file over its budget
+  has moved out its largest areas.
 - Runnable commands appear early enough to be found, and carry the flags and constraints their runner does not
   state.
 - Boundaries are collected rather than scattered, so an agent can find what it must never do without reading

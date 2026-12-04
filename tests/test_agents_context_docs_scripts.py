@@ -21,6 +21,10 @@ EXIT_FINDINGS = 1
 EXIT_USAGE = 2
 
 
+# A budget every area test exceeds, so the area check runs.
+OVER_BUDGET = ("--budget", "10")
+
+
 def _run(*arguments: str) -> subprocess.CompletedProcess[str]:
     return subprocess.run(
         [sys.executable, str(CHECK_SCRIPT), *arguments],
@@ -219,26 +223,42 @@ class CheckAgentContextTests(unittest.TestCase):
         _write(self.root, "AGENTS.md", f"# Root\n\n{body}")
         _write(self.root, "tests/test_thing.py", "def test_thing(): pass\n")
 
-    def test_area_lines_in_the_root_warn_without_failing(self) -> None:
+    def test_area_lines_in_an_over_budget_root_warn_without_failing(self) -> None:
         self._root_describing_tests(4)
-        result = _run(str(self.root))
+        result = _run(str(self.root), *OVER_BUDGET)
         self.assertEqual(result.returncode, EXIT_OK, result.stdout)
         self.assertIn(
             "`tests/` is described in 4 lines of AGENTS.md; move them to tests/AGENTS.md "
             "with a CLAUDE.md symlink, and link it from the root.",
             result.stdout,
         )
-        self.assertIn("1 advisory warning(s) to review", result.stdout)
+        self.assertIn("2 advisory warning(s) to review", result.stdout)
+
+    def test_area_lines_in_a_root_within_budget_do_not_warn(self) -> None:
+        self._root_describing_tests(4)
+        result = _run(str(self.root))
+        self.assertEqual(result.returncode, EXIT_OK, result.stdout)
+        self.assertNotIn("is described in", result.stdout)
+
+    def test_area_warnings_list_the_largest_area_first(self) -> None:
+        small = "".join(f"- Doc rule {number}: see `docs/page_{number}.md`.\n" for number in range(3))
+        large = "".join(f"- Fixture rule {number}: edit `tests/fixture_{number}.py` last.\n" for number in range(5))
+        _write(self.root, "AGENTS.md", f"# Root\n\n{small}{large}")
+        _write(self.root, "docs/page_0.md", "# Page\n")
+        _write(self.root, "tests/test_thing.py", "def test_thing(): pass\n")
+        payload = json.loads(_run(str(self.root), "--json", *OVER_BUDGET).stdout)
+        areas = [warning["detail"] for warning in payload["warnings"] if warning["kind"] == "area"]
+        self.assertEqual([message.split("`")[1] for message in areas], ["tests/", "docs/"])
 
     def test_area_warning_appears_in_json_output(self) -> None:
         self._root_describing_tests(3)
-        payload = json.loads(_run(str(self.root), "--json").stdout)
-        self.assertEqual([warning["kind"] for warning in payload["warnings"]], ["area"])
-        self.assertEqual(payload["warnings"][0]["path"], "AGENTS.md")
+        payload = json.loads(_run(str(self.root), "--json", *OVER_BUDGET).stdout)
+        self.assertEqual([warning["kind"] for warning in payload["warnings"]], ["oversize", "area"])
+        self.assertEqual(payload["warnings"][1]["path"], "AGENTS.md")
 
     def test_two_area_lines_do_not_warn(self) -> None:
         self._root_describing_tests(2)
-        result = _run(str(self.root))
+        result = _run(str(self.root), *OVER_BUDGET)
         self.assertEqual(result.returncode, EXIT_OK, result.stdout)
         self.assertNotIn("is described in", result.stdout)
 
@@ -248,14 +268,14 @@ class CheckAgentContextTests(unittest.TestCase):
         _write(self.root, "AGENTS.md", "# Root\n\n- [tests/AGENTS.md](tests/AGENTS.md): the suite's fixtures.\n")
         _write(self.root, "tests/AGENTS.md", f"# Tests\n\n{moved}")
         (self.root / "tests" / "CLAUDE.md").symlink_to("AGENTS.md")
-        result = _run(str(self.root))
+        result = _run(str(self.root), *OVER_BUDGET)
         self.assertEqual(result.returncode, EXIT_OK, result.stdout)
         self.assertNotIn("is described in", result.stdout)
 
     def test_area_with_its_own_instruction_file_still_warns_while_the_root_keeps_the_lines(self) -> None:
         self._root_describing_tests(4)
         _write(self.root, "tests/AGENTS.md", "# Tests\n")
-        result = _run(str(self.root))
+        result = _run(str(self.root), *OVER_BUDGET)
         self.assertIn(
             "`tests/` is described in 4 lines of AGENTS.md; move them into tests/AGENTS.md, and link it from the root.",
             result.stdout,
@@ -268,20 +288,20 @@ class CheckAgentContextTests(unittest.TestCase):
         _write(self.root, "AGENTS.md", f"# Root\n\n{links}")
         for part in ("a", "b", "c"):
             _write(self.root, f"tests/{part}/AGENTS.md", f"# {part}\n")
-        result = _run(str(self.root))
+        result = _run(str(self.root), *OVER_BUDGET)
         self.assertNotIn("is described in", result.stdout)
 
     def test_a_nested_instruction_file_is_not_measured_as_the_root(self) -> None:
         self._root_describing_tests(0)
         body = "".join(f"- Rule {number}: see `tests/fixture_{number}.py`.\n" for number in range(4))
         _write(self.root, "pkg/AGENTS.md", f"# Pkg\n\n{body}")
-        result = _run(str(self.root))
+        result = _run(str(self.root), *OVER_BUDGET)
         self.assertNotIn("is described in", result.stdout)
 
     def test_a_path_in_a_directory_the_repository_lacks_is_not_an_area(self) -> None:
         body = "".join(f"- Rule {number}: use `ghost/file_{number}.py`.\n" for number in range(4))
         _write(self.root, "AGENTS.md", f"# Root\n\n{body}")
-        result = _run(str(self.root))
+        result = _run(str(self.root), *OVER_BUDGET)
         self.assertNotIn("is described in", result.stdout)
 
     def test_missing_evidence_directory_is_skipped(self) -> None:

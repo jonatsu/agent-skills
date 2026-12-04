@@ -12,8 +12,8 @@
   Never use `ln -sf`. If CLAUDE.md already exists as a real file, reconcile the two
   by hand instead. Delete this comment once the symlink is in place.
 
-  Detail that applies to one area goes in that area's own AGENTS.md, from AGENTS.nested.template.md, and
-  this file links it. Keep only what every session needs, plus one line per area.
+  Detail that applies to one area stays here until this file nears 200 lines. Then move the largest areas into
+  their own AGENTS.md, from AGENTS.nested.template.md, and link each from here.
 
   Every line below should provide something the agent cannot get by reading the repo.
   Write each line as the rule stands now; how it was learned belongs in a findings file or Git history.

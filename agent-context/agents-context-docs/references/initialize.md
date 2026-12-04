@@ -13,8 +13,8 @@ Derive the minimum topology from those facts:
 
 - one vendor-neutral canonical root file;
 - filename adapters required by target clients;
-- nested `AGENTS.md` files, each with a `CLAUDE.md` symlink, for every subtree whose instructions matter only to work
-  inside it, so the root file keeps only what every session needs;
+- nested `AGENTS.md` files, each with a `CLAUDE.md` symlink, for the subtrees with the most area-only instructions,
+  once the root file would pass its budget, about 200 lines;
 - vendor-specific files only for behavior that cannot be represented portably; and
 - `llms.txt` only when requested as a documentation index.
 
@@ -26,12 +26,12 @@ differences, and client exposure, then ask whether to retain one or merge them.
 Inspect authoritative local sources: manifests, task runners, continuous-integration workflows, toolchain
 pins, contributor documentation, repository history, enforcement mechanisms, and the real directory structure.
 
-Write the orientation from these sources first: the stack, the command for each repository-wide task, and one line
-per top-level area, as `SKILL.md` describes. Put what applies to one area in that area's own file, written from the
-same sources. Beyond it, write only verified facts that pass the cache and behavior tests.
-Prioritize non-obvious constraints, reasons, ordering, silent failures, source-of-truth boundaries, and how existing
-enforcement affects agent work. Do not copy a runner's full recipe list, a file tree, a README, generated output, or
-third-party guidance into context.
+Write the orientation from these sources first: the stack, the command for each repository-wide task, and one line per
+top-level area, as `SKILL.md` describes. Keep what applies to one area in the root until the root would pass its budget;
+then give the largest areas their own files, written from the same sources. Beyond it, write only verified facts that
+pass the cache and behavior tests. Prioritize non-obvious constraints, reasons, ordering, silent failures,
+source-of-truth boundaries, and how existing enforcement affects agent work. Do not copy a runner's full recipe list, a
+file tree, a README, generated output, or third-party guidance into context.
 
 When ecosystems disagree or none has been chosen, ask only if the answer changes the context. Otherwise omit
 unsupported sections.
@@ -45,8 +45,9 @@ and placeholder.
 Create the canonical file without replacing existing content. Create symlinks without force, one `CLAUDE.md` beside
 the root file and one beside every nested file. Keep hand-maintained text outside marked generated regions. Link every
 nested file from the root with a plain list item, `- [<dir>/AGENTS.md](<dir>/AGENTS.md): <what it covers>.`, because
-Codex and Pi never load a file below the working directory. Keep a must-follow rule that an agent can break from
-outside its subtree as one line in the root file, and put its detail in the nested file.
+Codex and Pi never load a file below the working directory. Keep a must-follow rule as one line in the root file when
+an agent can break it from outside its subtree, or when breaking it is a security or data-loss defect, and put its
+detail in the nested file.
 
 Do not create `.claude/rules` or any comparable client-specific surface unless a target-client requirement and
 repository need justify it. Prefer a nested `AGENTS.md` for a rule tied to a subtree. A rule tied to a file type rather

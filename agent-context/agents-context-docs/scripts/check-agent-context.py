@@ -7,8 +7,8 @@ or `CLAUDE.md` an agent loads in every session. Accretion is invisible to any
 per-addition test, because every passage was justified on the day it arrived. This measures the file rather than the edit. The size ceiling is a
 non-blocking advisory: instruction quality outweighs brevity, so an oversize
 file is reported as a warning and never fails the run. So is the area check,
-which asks the root file to hand text about one top-level directory to that
-directory's own instruction file. The evidence checks (dangling links,
+which asks an over-budget root file to hand text about its largest top-level
+directories to their own instruction files. The evidence checks (dangling links,
 orphaned findings) are what fail it.
 
 Stdlib only, so the skill stays portable: no package manager, no repository
@@ -265,10 +265,11 @@ def check_dates(relative: str, text: str) -> list[Finding]:
 
 
 def check_areas(relative: str, text: str, config: Config) -> list[Finding]:
-    """Report top-level directories the root instruction file describes on several lines.
+    """Report the top-level directories an over-budget root file describes on several lines.
 
-    Text about one area belongs in that area's own instruction file, which the
-    root only links. A directory counts when it exists, is not excluded or
+    A root file within its budget keeps its area text: a few lines do not earn a
+    file of their own. Past the budget, the largest areas move first, so the
+    warnings are ordered by line count. A directory counts when it exists, is not excluded or
     hidden, and at least `AREA_LINE_THRESHOLD` lines of the root file name a
     path inside it. A path to an instruction file is a link, not area text, so
     it does not count. The area's own instruction file does not silence the
@@ -280,7 +281,7 @@ def check_areas(relative: str, text: str, config: Config) -> list[Finding]:
         text: The file's content.
         config: Resolved options for this run.
     """
-    if "/" in relative:
+    if "/" in relative or len(text.split()) <= config.budget_for.get(relative, config.budget):
         return []
     instruction_path = re.compile(r"[\w./-]*/(?:" + "|".join(re.escape(name) for name in config.names) + r")(?![\w.-])")
     lines_per_area: dict[str, int] = {}
@@ -288,7 +289,7 @@ def check_areas(relative: str, text: str, config: Config) -> list[Finding]:
         for area in set(AREA_PATH.findall(instruction_path.sub(" ", line))):
             lines_per_area[area] = lines_per_area.get(area, 0) + 1
     findings: list[Finding] = []
-    for area, count in lines_per_area.items():
+    for area, count in sorted(lines_per_area.items(), key=lambda item: (-item[1], item[0])):
         directory = config.root / area
         if count < AREA_LINE_THRESHOLD or not directory.is_dir():
             continue
@@ -474,7 +475,8 @@ def build_parser() -> argparse.ArgumentParser:
             "instruction file names that index. Oversize files, dated lines, and "
             f"area text in the root file (area: {AREA_LINE_THRESHOLD} or more lines naming paths "
             "inside one top-level directory, links to instruction files excluded) "
-            "are reported as warnings and never fail the run. "
+            "are reported as warnings and never fail the run; area text is reported only when the root file is "
+            "over its budget, largest area first. "
             f"{DATED_HINT} "
             "Exit 0 clean, 1 findings, 2 bad invocation. "
             "Example: check-agent-context.py . --budget-for AGENTS.md=2400"

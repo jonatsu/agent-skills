@@ -44,8 +44,9 @@ existing repository's established conventions outrank this skill's defaults.
   walk test cannot ask it: compare the decisions the repository visibly made (framework and dependency choices, data
   models, authentication strategies, anything expensive to reverse) against the records in its decisions genre, and
   report an unrecorded one as a gap. Report in the shape that [references/truth-audit.md](references/truth-audit.md)
-  step 6 sets, tiering each finding by its cost to navigation or coverage. A passage in the root file that applies to
-  one area is a Should fix finding; its fix is the move into that area's `AGENTS.md`, as the truth audit describes.
+  step 6 sets, tiering each finding by its cost to navigation or coverage. In a root file over its budget, the
+  passages about its largest areas are a Should fix finding; their fix is the move into that area's `AGENTS.md`, as
+  the truth audit describes.
   Record the measurements in a dated review (`docs/reviews/` or the repository's own home for reviews) where the
   repository keeps evidence or the user asks for one; otherwise the report carries them.
 - **Truth audit:** check whether documents still tell the truth, from one README to the whole tree: stale
@@ -147,8 +148,8 @@ efficiency claims are hypotheses.
   routes rooted in the always-loaded file, and carries its subject's search terms in its name and first lines.
 - The always-loaded file is no longer than the work found it, or the report states what was relocated and where.
 - Both checkers pass, or every remaining finding is reported with a reason.
-- Every passage in the root file that applies to one area has moved into that area's `AGENTS.md`, or the report
-  states why it is orientation. The `agents-context-docs` skill's `check-agent-context.py` reports them as `area`
+- A root file over its budget has moved its largest areas into their own `AGENTS.md` until it fits, or the report states
+  why those lines are orientation. The `agents-context-docs` skill's `check-agent-context.py` reports them as `area`
   warnings where it is installed.
 - Structural moves, deferred decisions, and unverified claims are reported explicitly.
 - An audit's measurements sit in a dated review (`docs/reviews/` or the repository's own home for reviews) where the
