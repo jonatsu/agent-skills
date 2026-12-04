@@ -11,8 +11,8 @@ or adapt, it is the right one.
 ## How the skills are checked
 
 Every skill passes the Agent Skills specification validator and a stricter local policy before it is committed.
-Behaviour evaluations go further: they run an agent on a real task with and without a skill and grade the
-difference. [docs/evaluations/](docs/evaluations/README.md) holds the dated records.
+Behaviour evaluations go further for the skills with an `evals/` folder: they run an agent on a real task with and
+without the skill and grade the difference. [docs/evaluations/](docs/evaluations/README.md) holds the dated records.
 
 ## Using a skill
 
