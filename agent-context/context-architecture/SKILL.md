@@ -75,12 +75,13 @@ Five concerns, in order of leverage. Topology is deliberately last.
    the accretion test are the whole remedy: shorten by deleting what changes no decision, never by thinning a
    rule.
 
-2. **Read-when sharpness and search findability.** Every index entry, document header, and skill description is a
-   load/skip classifier. Phrase it as the trigger condition ("read before gating a change"), never the topic
-   ("verification"). Agents reach most documents by search or by links between documents, not straight from the
-   always-loaded file, so every document must also be findable by the words its task uses: a subject name, and the
-   task's identifiers in its first lines. Keep structural routes distinct from inline references so an incidental
-   mention cannot masquerade as a usable path.
+2. **Specific index entries and search findability.** Every index entry, document header, and skill description lets a
+   reader decide to load or skip. Say what the document holds specifically enough to decide ("which gate proves what,
+   and when to run each"), never as a bare topic ("verification"), and add the condition for reading it when the
+   description alone leaves that open. Agents reach most documents by search or by links between documents, not
+   straight from the always-loaded file, so every document must also be findable by the words its task uses: a subject
+   name, and the task's identifiers in its first lines. Keep structural routes distinct from inline references so an
+   incidental mention cannot masquerade as a usable path.
 
 3. **Recognizable genres with declared authority.** Types describe content, not files. A document may hold several: a
    README is often a short design overview, a how-to, and an index at once. Keep each passage that is updated on a
@@ -116,11 +117,13 @@ Five concerns, in order of leverage. Topology is deliberately last.
 
 Run `scripts/check-context-architecture.py <repository-root>` after any change and resolve every finding. It
 measures the system level: documents no structural route reaches, routing entries without a trigger condition,
-and line-number references that rot. The default structural route is a trigger-keyed list item starting
-with `Read when`, `Symptom`, `Read before`, or `If you`, followed by a condition and Markdown document link.
-The condition and link may wrap onto indented continuation lines in the same list paragraph.
-A trigger-keyed routing table or standalone Markdown inclusion link also routes for compatibility.
-Inline links and incidental backticked paths do not establish reachability. See
+and line-number references that rot. The default structural route is an index list item: a list item that opens
+with a Markdown document link, followed by what the document holds. A trigger-keyed list item, starting with
+`Read when`, `Symptom`, `Read before`, or `If you` and followed by a condition and a document link, also routes; it
+suits an entry whose description does not show when to read it. Either may wrap onto indented continuation lines in
+the same list paragraph. A trigger-keyed routing table or a standalone Markdown inclusion link also routes. Links
+inside prose, including a list item that opens with prose, and incidental backticked paths do not establish
+reachability. See
 [references/writing-rules.md](references/writing-rules.md) for the exact forms and table headers.
 Pair it with the `agents-context-docs` skill's `check-agent-context.py` for the instruction-file level;
 neither substitutes for the other. Propose wiring both into the repository's gates.

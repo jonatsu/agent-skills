@@ -169,6 +169,48 @@ class CheckContextArchitectureTests(unittest.TestCase):
         self.assertEqual(result.returncode, EXIT_OK, result.stdout)
         self.assertEqual(result.stdout.strip(), "clean")
 
+    def test_index_list_item_opening_with_a_link_is_a_structural_route(self) -> None:
+        _write(
+            self.root,
+            "AGENTS.md",
+            "# Root\n\n## Common Tasks\n\n"
+            "- [Build](docs/build.md): how the release build runs and where its output goes.\n"
+            "* **[Docs](docs/documentation.md)**, the house style for guides.\n"
+            "+ [Drift](docs/drift.md)\n"
+            "1. [Stale output](docs/stale.md) explains why generated files go stale\n"
+            "   and how to regenerate them.\n",
+        )
+        for name in ("build", "documentation", "drift", "stale"):
+            _write(self.root, f"docs/{name}.md", f"# {name.title()}\n")
+
+        result = _run(self.root)
+
+        self.assertEqual(result.returncode, EXIT_OK, result.stdout)
+        self.assertEqual(result.stdout.strip(), "clean")
+
+    def test_index_list_item_routes_through_an_intermediate_index(self) -> None:
+        _write(self.root, "AGENTS.md", "# Root\n\n- [Docs index](docs/index.md): every guide, by task.\n")
+        _write(self.root, "docs/index.md", "# Index\n\n- [Child](child.md): the child's setup steps.\n")
+        _write(self.root, "docs/child.md", "# Child\n")
+
+        result = _run(self.root)
+
+        self.assertEqual(result.returncode, EXIT_OK, result.stdout)
+        self.assertEqual(result.stdout.strip(), "clean")
+
+    def test_link_inside_a_prose_paragraph_is_not_an_index_route(self) -> None:
+        _write(
+            self.root,
+            "AGENTS.md",
+            "# Root\n\n[Child](docs/child.md) and the rest of this paragraph are prose, not a list.\n",
+        )
+        _write(self.root, "docs/child.md", "# Child\n")
+
+        result = _run(self.root)
+
+        self.assertEqual(result.returncode, EXIT_FINDINGS, result.stdout)
+        self.assertIn("docs/child.md: unreachable", result.stdout)
+
     def test_trigger_keyed_list_item_requires_a_condition(self) -> None:
         _write(
             self.root,

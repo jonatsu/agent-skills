@@ -36,21 +36,29 @@ at a summary of it is a wasted trip. Write what the reader must not get wrong in
 would cost, and leave out what would merely be nice to know. Shorten by deleting a passage that changes nobody's
 decision, never by thinning a qualifier inside one that does.
 
-## Read-When Lines Are Trigger Conditions
+## Index Entries Let a Reader Load or Skip
 
-Every routing entry, document header, and skill description answers "when should I load this", not "what is
-this about". "Verification gates" fails; "which gate proves what: read before gating a change, not after a
-result surprises you" routes. Front-load the discriminating words. Cover each distinct trigger once; add an
+Every routing entry, document header, and skill description lets its reader decide whether to load the document
+now. "Verification gates" fails; "which gate proves what, and when to run each" routes. A description of what the
+document holds is enough when the task makes the reason to read it plain; add the trigger condition, as in "read
+before gating a change", when it does not. Front-load the discriminating words. Cover each distinct trigger once; add an
 exclusion only when it prevents likely misrouting. One owner per trigger across the whole system: when two
 descriptions claim the same phrase, move the trigger to the document that carries the full treatment and cut
 it from the other.
 
 ## Separate Structural Routes From References
 
-A trigger-keyed list item is the default structural route. Start its first line with one of the phrases
-below, and put the Markdown link immediately after the colon separating the condition from the destination.
-The condition, link, and purpose may wrap onto indented continuation lines within the same list paragraph.
-Indent continuations to the list item's content column; Markdown hard-break backslashes are accepted.
+An index list item is the default structural route: a list item that opens with a Markdown document link, bare
+or bold, followed by what the document holds. Group the items under headings that name the tasks they serve.
+
+```markdown
+- [<document>](<path>.md): <what it holds>.
+```
+
+A trigger-keyed list item also routes, for an entry whose description does not show when to read it. Start its
+first line with one of the phrases below, and put the Markdown link immediately after the colon separating the
+condition from the destination. Either form's text may wrap onto indented continuation lines within the same list
+paragraph. Indent continuations to the list item's content column; Markdown hard-break backslashes are accepted.
 A blank line, a new Markdown block, or an unindented line ends the route.
 Use one of these exhaustive leading phrases:
 
@@ -75,7 +83,8 @@ when the current document should act as a parent index for the target. Put the l
 immediately before that link, so the parent explains why the child belongs in this context. The same child may
 have more than one parent when each route serves a distinct task.
 
-An inline Markdown link cites related material; it does not make that material reachable from the always-loaded file.
+A Markdown link inside prose, including a list item that opens with prose, cites related material; it does not
+make that material reachable from the always-loaded file.
 Likewise, a backticked `.md` path outside a routing-table target cell is only an identifier. This distinction
 keeps incidental mentions from satisfying the reachability check and lets an index expose focused child
 routes without copying their contents into the always-loaded file.
@@ -151,7 +160,7 @@ not check keep their existing status; do not silently launder them into verified
 The package checker enforces: every living load-at-need document reachable through structural routes from the routing
 roots (dated records are reached by browsing their genre folder or by their dated name, and are exempt), trigger
 conditions present and non-topical (heuristically: non-empty), and no line-number references in living unpinned
-documents. It recognizes trigger-keyed list items, compatible routing-table rows, and standalone Markdown inclusion
-links as structural. Inline links and incidental backticked paths remain references. An audit additionally reads for
-cold-start violations, unmarked genre mixing, missing stamps, missing authority lines, inventory counts, paraphrased
-error messages, and documents whose name and first lines lack their task's search terms.
+documents. It recognizes index list items, trigger-keyed list items, compatible routing-table rows, and standalone
+Markdown inclusion links as structural. Links inside prose and incidental backticked paths remain references. An audit
+additionally reads for cold-start violations, unmarked genre mixing, missing stamps, missing authority lines, inventory
+counts, paraphrased error messages, and documents whose name and first lines lack their task's search terms.

@@ -176,17 +176,17 @@ default, and how to write it; a folder's own `README.md` indexes what it holds.
 
 `AGENTS.md` carries, in order: an identity paragraph (what this repository is, three to five lines), the hard
 rules (each traceable to a failure it prevents), the routing index, the commands block, and an update-triggers
-table (when X changes, touch Y; freshness is part of done-ness). Use one list item per route:
+table (when X changes, touch Y; freshness is part of done-ness). Use one list item per route, opening with the
+document link:
 
 ```markdown
-- Read when <condition>: [<document>](<path>.md) <purpose>.
+- [<document>](<path>.md): <what it holds>.
 ```
 
-Start the first line with `Read when`, `Symptom`, `Read before`, or `If you`; the checker treats another
-phrase as ordinary prose. The condition and Markdown link may wrap onto indented continuation lines in the
-same list paragraph. Routing tables
-remain supported when a compact matrix earns coupled formatting, but their exact headers are a compatibility
-contract rather than the default. [Writing rules](writing-rules.md) defines both forms.
+Where a description does not show when to read the document, a trigger-keyed item such as
+`- Read when <condition>: [<document>](<path>.md)` routes too. Routing tables remain supported when a compact matrix
+earns coupled formatting, but their exact headers are a compatibility contract rather than the default.
+[Writing rules](writing-rules.md) defines every form.
 
 Every living document the system wants found has a structural route from this index. Give a destination a direct entry
 only when the reader of the always-loaded file must choose it there; route a related group through one focused index

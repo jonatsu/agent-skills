@@ -92,6 +92,8 @@ MD_LINK = re.compile(r"\]\(([^)#\s]+\.md)(?:#[^)]*)?\)")
 MD_DOCUMENT_LINK = re.compile(r"\[[^]\n]+\]\(([^)#\s]+\.md)(?:#[^)]*)?\)")
 MD_BACKTICK = re.compile(r"`([^`\s]+\.md)`")
 STANDALONE_MD_LINK = re.compile(r"^\s*\[[^]\n]+\]\(([^)#\s]+\.md)(?:#[^)]*)?\)\s*$")
+# An index list item opens with a document link, bare or bold, and goes on to say what the document holds.
+INDEX_LIST_ITEM = re.compile(r"^\s*(?:[-*+]|\d+[.)])\s+(?:\*\*|__)?\[[^]\n]+\]\(([^)#\s]+\.md)(?:#[^)]*)?\)")
 ROUTE_LIST_PREFIX = re.compile(
     r"^\s*-\s+(?:read when|read before|if you|symptom)\b(?P<rest>.*)$",
     re.IGNORECASE,
@@ -257,6 +259,7 @@ def _structural_paths(text: str, base: Path, root: Path) -> set[Path]:
     text = _routing_text(text)
     found: set[Path] = set()
     raw_paths = [match.group(1) for line in text.splitlines() if (match := STANDALONE_MD_LINK.fullmatch(line))]
+    raw_paths.extend(match.group(1) for line in text.splitlines() if (match := INDEX_LIST_ITEM.match(line)))
     for entry in _routing_entries(text):
         if not entry.trigger:
             continue
