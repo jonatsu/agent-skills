@@ -48,17 +48,20 @@ it from the other.
 
 ## Separate Structural Routes From References
 
-An index list item is the default structural route: a list item that opens with a Markdown document link, bare
-or bold, followed by what the document holds. Group the items under headings that name the tasks they serve.
+A list item that links a document is the default structural route. Every Markdown document link in a list item
+routes, so write each entry the way its reader looks for it: lead with the link and say what the document holds, or
+lead with the task and end on the link. Group the items under headings that name the tasks they serve.
 
 ```markdown
 - [<document>](<path>.md): <what it holds>.
+- <the reader's task> with [<document>](<path>.md).
 ```
 
-A trigger-keyed list item also routes, for an entry whose description does not show when to read it. Start its
-first line with one of the phrases below, and put the Markdown link immediately after the colon separating the
-condition from the destination. Either form's text may wrap onto indented continuation lines within the same list
-paragraph. Indent continuations to the list item's content column; Markdown hard-break backslashes are accepted.
+A trigger-keyed list item suits an entry whose description does not show when to read it, and the checker reports
+one whose condition is empty. Start its first line with one of the phrases below, and put the Markdown link
+immediately after the colon separating the condition from the destination. Any list item's text may wrap onto
+indented continuation lines within the same list paragraph. Indent continuations to the list item's content
+column; Markdown hard-break backslashes are accepted.
 A blank line, a new Markdown block, or an unindented line ends the route.
 Use one of these exhaustive leading phrases:
 
@@ -83,8 +86,8 @@ when the current document should act as a parent index for the target. Put the l
 immediately before that link, so the parent explains why the child belongs in this context. The same child may
 have more than one parent when each route serves a distinct task.
 
-A Markdown link inside prose, including a list item that opens with prose, cites related material; it does not
-make that material reachable from the always-loaded file.
+A Markdown link inside a prose paragraph cites related material; it does not make that material reachable from the
+always-loaded file.
 Likewise, a backticked `.md` path outside a routing-table target cell is only an identifier. This distinction
 keeps incidental mentions from satisfying the reachability check and lets an index expose focused child
 routes without copying their contents into the always-loaded file.
@@ -160,7 +163,8 @@ not check keep their existing status; do not silently launder them into verified
 The package checker enforces: every living load-at-need document reachable through structural routes from the routing
 roots (dated records are reached by browsing their genre folder or by their dated name, and are exempt), trigger
 conditions present and non-topical (heuristically: non-empty), and no line-number references in living unpinned
-documents. It recognizes index list items, trigger-keyed list items, compatible routing-table rows, and standalone
-Markdown inclusion links as structural. Links inside prose and incidental backticked paths remain references. An audit
+documents. It recognizes document links in list items, compatible routing-table rows, and standalone Markdown
+inclusion links as structural, and requires a condition in a trigger-keyed list item. Links in prose paragraphs and
+incidental backticked paths remain references. An audit
 additionally reads for cold-start violations, unmarked genre mixing, missing stamps, missing authority lines, inventory
 counts, paraphrased error messages, and documents whose name and first lines lack their task's search terms.

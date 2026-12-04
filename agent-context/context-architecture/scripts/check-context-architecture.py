@@ -92,13 +92,12 @@ MD_LINK = re.compile(r"\]\(([^)#\s]+\.md)(?:#[^)]*)?\)")
 MD_DOCUMENT_LINK = re.compile(r"\[[^]\n]+\]\(([^)#\s]+\.md)(?:#[^)]*)?\)")
 MD_BACKTICK = re.compile(r"`([^`\s]+\.md)`")
 STANDALONE_MD_LINK = re.compile(r"^\s*\[[^]\n]+\]\(([^)#\s]+\.md)(?:#[^)]*)?\)\s*$")
-# An index list item opens with a document link, bare or bold, and goes on to say what the document holds.
-INDEX_LIST_ITEM = re.compile(r"^\s*(?:[-*+]|\d+[.)])\s+(?:\*\*|__)?\[[^]\n]+\]\(([^)#\s]+\.md)(?:#[^)]*)?\)")
 ROUTE_LIST_PREFIX = re.compile(
     r"^\s*-\s+(?:read when|read before|if you|symptom)\b(?P<rest>.*)$",
     re.IGNORECASE,
 )
-LIST_MARKER = re.compile(r"^[ \t]*-[ \t]+")
+# Any bullet or numbered list marker: every document link inside a list item routes.
+LIST_MARKER = re.compile(r"^[ \t]*(?:[-*+]|\d+[.)])[ \t]+")
 CONTINUATION_BLOCK = re.compile(r"^(?:[-+*](?:\s|$)|\d+[.)](?:\s|$)|#{1,6}(?:\s|$)|[|>]|`{3,}|~{3,})")
 ROUTE_TARGET_HEADERS = {"file", "read"}
 # Linked rows before a trigger-less table is read as an index rather than content.
@@ -259,7 +258,10 @@ def _structural_paths(text: str, base: Path, root: Path) -> set[Path]:
     text = _routing_text(text)
     found: set[Path] = set()
     raw_paths = [match.group(1) for line in text.splitlines() if (match := STANDALONE_MD_LINK.fullmatch(line))]
-    raw_paths.extend(match.group(1) for line in text.splitlines() if (match := INDEX_LIST_ITEM.match(line)))
+    lines = text.splitlines()
+    for index, line in enumerate(lines):
+        if LIST_MARKER.match(line):
+            raw_paths.extend(match.group(1) for match in MD_LINK.finditer(_logical_list_item(lines, index)))
     for entry in _routing_entries(text):
         if not entry.trigger:
             continue
@@ -358,7 +360,7 @@ def _logical_list_item(lines: list[str], start: int) -> str:
     """Join indented paragraph continuations without consuming another Markdown block."""
     first = lines[start].expandtabs(4)
     marker = LIST_MARKER.match(first)
-    assert marker is not None  # the caller already matched a trigger-keyed list item
+    assert marker is not None  # the caller already matched a list item
     content_column = marker.end()
     parts = [first.rstrip().removesuffix("\\")]
     for line in lines[start + 1 :]:

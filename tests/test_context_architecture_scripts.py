@@ -223,7 +223,6 @@ class CheckContextArchitectureTests(unittest.TestCase):
 
         self.assertEqual(result.returncode, EXIT_FINDINGS, result.stdout)
         self.assertIn("routing list item has an empty trigger condition", result.stdout)
-        self.assertIn("docs/service.md: unreachable", result.stdout)
 
     def test_routing_table_row_requires_a_trigger_condition(self) -> None:
         _write(
@@ -239,18 +238,18 @@ class CheckContextArchitectureTests(unittest.TestCase):
         self.assertIn("has an empty trigger cell", result.stdout)
         self.assertIn("docs/service.md: unreachable", result.stdout)
 
-    def test_ordinary_list_link_is_not_a_structural_route(self) -> None:
+    def test_list_item_that_opens_with_its_task_is_a_structural_route(self) -> None:
         _write(
             self.root,
             "docs/index.md",
-            "# Index\n\n- See [Child](child.md) for background.\n",
+            "# Index\n\n- Move commits between machines with\n  [a Git bundle](child.md).\n",
         )
         _write(self.root, "docs/child.md", "# Child\n")
 
         result = _run(self.root)
 
-        self.assertEqual(result.returncode, EXIT_FINDINGS, result.stdout)
-        self.assertIn("docs/child.md: unreachable", result.stdout)
+        self.assertEqual(result.returncode, EXIT_OK, result.stdout)
+        self.assertEqual(result.stdout.strip(), "clean")
 
     def test_trigger_and_link_may_wrap_within_the_same_list_item(self) -> None:
         _write(
@@ -280,10 +279,8 @@ class CheckContextArchitectureTests(unittest.TestCase):
                 self.assertEqual(result.returncode, EXIT_OK, result.stdout)
 
     def test_wrapped_route_stops_at_markdown_block_boundaries(self) -> None:
+        # A list item after the route would route the child on its own, so only non-list blocks test the boundary.
         boundaries = (
-            "- See [Child](child.md).",
-            "  - See [Child](child.md).",
-            "  1. See [Child](child.md).",
             "  # See [Child](child.md)",
             "  | See [Child](child.md) |",
             "  ```md\n  [Child](child.md)\n  ```",
@@ -315,20 +312,20 @@ class CheckContextArchitectureTests(unittest.TestCase):
 
         self.assertEqual(result.returncode, EXIT_FINDINGS, result.stdout)
         self.assertIn("docs/index.md: line 3: routing list item has an empty trigger", result.stdout)
-        self.assertIn("docs/child.md: unreachable", result.stdout)
 
-    def test_wrapping_does_not_promote_an_incidental_list_link(self) -> None:
+    def test_every_document_link_in_a_list_item_routes(self) -> None:
         _write(
             self.root,
             "docs/index.md",
-            "# Index\n\n- Read when changing the child, see\n  [Child](child.md) for background.\n",
+            "# Index\n\n- [Setup](setup.md) on a new machine, and\n  [recovery](recovery.md) when it fails.\n",
         )
-        _write(self.root, "docs/child.md", "# Child\n")
+        _write(self.root, "docs/setup.md", "# Setup\n")
+        _write(self.root, "docs/recovery.md", "# Recovery\n")
 
         result = _run(self.root)
 
-        self.assertEqual(result.returncode, EXIT_FINDINGS, result.stdout)
-        self.assertIn("docs/child.md: unreachable", result.stdout)
+        self.assertEqual(result.returncode, EXIT_OK, result.stdout)
+        self.assertEqual(result.stdout.strip(), "clean")
 
     def test_explicit_sha256_pin_preserves_immutable_source_line_coordinates(self) -> None:
         digest = "ab" * 32

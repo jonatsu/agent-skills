@@ -117,13 +117,12 @@ Five concerns, in order of leverage. Topology is deliberately last.
 
 Run `scripts/check-context-architecture.py <repository-root>` after any change and resolve every finding. It
 measures the system level: documents no structural route reaches, routing entries without a trigger condition,
-and line-number references that rot. The default structural route is an index list item: a list item that opens
-with a Markdown document link, followed by what the document holds. A trigger-keyed list item, starting with
-`Read when`, `Symptom`, `Read before`, or `If you` and followed by a condition and a document link, also routes; it
-suits an entry whose description does not show when to read it. Either may wrap onto indented continuation lines in
-the same list paragraph. A trigger-keyed routing table or a standalone Markdown inclusion link also routes. Links
-inside prose, including a list item that opens with prose, and incidental backticked paths do not establish
-reachability. See
+and line-number references that rot. The default structural route is a list item that links a document: every
+Markdown document link in a list item routes, whether the item opens with the link and says what the document holds
+or opens with the reader's task and ends on the link. Starting an item with `Read when`, `Symptom`, `Read before`, or
+`If you` makes it trigger-keyed, and the checker then also requires its condition. An item may wrap onto indented
+continuation lines in the same list paragraph. A trigger-keyed routing table or a standalone Markdown inclusion link
+also routes. Links in prose paragraphs and incidental backticked paths do not establish reachability. See
 [references/writing-rules.md](references/writing-rules.md) for the exact forms and table headers.
 Pair it with the `agents-context-docs` skill's `check-agent-context.py` for the instruction-file level;
 neither substitutes for the other. Propose wiring both into the repository's gates.
