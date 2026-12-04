@@ -38,15 +38,16 @@ existing repository's established conventions outrank this skill's defaults.
 - **Restructure:** an existing context system misroutes, bloats, or mixes genres unmarked. Diagnose against the model
   below before moving anything; propose structural moves rather than silently applying them, and preserve
   stable anchors other documents cite.
-- **Audit:** assess navigation efficiency and coverage without assuming edits are wanted. Run the checker
-  (below), read [references/walk-test.md](references/walk-test.md) for the behavioral measurement, and delegate
-  instruction-file internals to the `agents-context-docs` skill's audit branch. Coverage is a separate
-  question from navigation, and the walk test cannot ask it: compare the decisions the repository visibly
-  made (framework and dependency choices, data models, authentication strategies, anything expensive to
-  reverse) against the records in its decisions genre, and report an unrecorded one as a gap. Report in the
-  shape that [references/truth-audit.md](references/truth-audit.md) step 6 sets, tiering each finding by its
-  cost to navigation or coverage. Record the measurements in a dated evidence file where the repository keeps
-  evidence or the user asks for one; otherwise the report carries them.
+- **Audit:** assess navigation efficiency and coverage without assuming edits are wanted. Run the checker (below), read
+  [references/walk-test.md](references/walk-test.md) for the behavioral measurement, and delegate instruction-file
+  internals to the `agents-context-docs` skill's audit branch. Coverage is a separate question from navigation, and the
+  walk test cannot ask it: compare the decisions the repository visibly made (framework and dependency choices, data
+  models, authentication strategies, anything expensive to reverse) against the records in its decisions genre, and
+  report an unrecorded one as a gap. Report in the shape that [references/truth-audit.md](references/truth-audit.md)
+  step 6 sets, tiering each finding by its cost to navigation or coverage. A passage in the root file that applies to
+  one area is a Should fix finding; its fix is the move into that area's `AGENTS.md`, as the truth audit describes.
+  Record the measurements in a dated evidence file where the repository keeps evidence or the user asks for one;
+  otherwise the report carries them.
 - **Truth audit:** check whether documents still tell the truth, from one README to the whole tree: stale
   claims, duplicated or unowned facts, copies of volatile facts, misleading status, and knowledge in the wrong
   home. Read [references/truth-audit.md](references/truth-audit.md) and follow its steps; it ends in a report
@@ -145,7 +146,8 @@ efficiency claims are hypotheses.
 - Every created or moved document keeps each passage of a differing genre recognizable, is reachable through structural
   routes rooted in the always-loaded file, and carries its subject's search terms in its name and first lines.
 - The always-loaded file is no longer than the work found it, or the report states what was relocated and where.
-- Both checkers pass, or every remaining finding is reported with a reason.
+- Both checkers pass, or every remaining finding is reported with a reason. Resolve every `area` warning from
+  `check-agent-context.py` by making the move, or state why those lines are orientation.
 - Structural moves, deferred decisions, and unverified claims are reported explicitly.
 - An audit's measurements sit in a dated evidence file where the repository keeps evidence or the user asked for
   one, and otherwise in the report.

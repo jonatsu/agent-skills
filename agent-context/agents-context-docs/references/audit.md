@@ -25,8 +25,9 @@ backs it.
 Report each dimension independently when relevant:
 
 - **Mechanical validity:** files parse where required, links and references resolve, and placeholders are
-  absent. `../scripts/check-agent-context.py` covers evidence-link resolution, orphaned evidence, and size
-  against budget; run it before assessing this dimension by hand.
+  absent. `../scripts/check-agent-context.py` covers evidence-link resolution, orphaned evidence, size against
+  budget, and area text in the root file; run it before assessing this dimension by hand, and report each `area`
+  warning as the finding below.
 - **Loading and topology:** intended clients receive the right effective context without conflicts, silent
   gaps, or unsupported assumptions.
 - **Content quality:** instructions are verified, specific, actionable, non-duplicative, and
@@ -85,6 +86,10 @@ Always report as a finding, at the tier its consequence sets:
 
 - a root instruction file without its orientation, or one whose stack, commands, or layout no longer match the
   repository;
+- **Area content in the root file:** a passage in the root file that applies to one area is a Should fix finding.
+  Its fix is always the move: put the passage in that area's `AGENTS.md`, creating it with a `CLAUDE.md` symlink when
+  it is missing, and replace it at the root with a link line. Give the exact move in the finding, and offer to apply
+  every such move once the report is read;
 - an instruction file that has accumulated incident narrative, dated measurements, commit identifiers, or
   superseded-state history in place of imperative rules, and the always-loaded cost that imposes;
 - a file that includes another, such as through an `@path` import, and also restates, summarizes, or points

@@ -3,6 +3,38 @@
 Use these shapes only during initialization or a structural rewrite. Include a section only when verified
 repository knowledge earns the recurring context cost.
 
+## File Shapes
+
+- **Root `AGENTS.md`:** what the repository is, in a few lines; its languages and main tools; the rules every session
+  needs; the commands for repository-wide work; and a linked list of the nested files and documents, each with what it
+  covers. Nothing that applies to one area.
+- **Nested `AGENTS.md`:** one line saying which work it covers, then that area's commands, conventions, and traps, and
+  links to its own documents. Keep it short, repeat nothing from the root, and never contradict it: a nearer file wins
+  in every client that loads both. Example: the root says "Tests use pytest; run them with `just test`", and
+  `tests/AGENTS.md` says how the suite is laid out, how to run one test, which fixtures exist, and what a new test
+  needs.
+- **`CLAUDE.md`:** a symlink to the `AGENTS.md` beside it, at the root and in every nested directory.
+
+Examples of the split, each a line in the root and the detail in the area's own file:
+
+- `tests/`: the root says "Tests use pytest; run them all with `just test`". `tests/AGENTS.md` gives the suite's
+  layout, how to run one test, the shared fixtures, the markers, and what a new test needs.
+- `migrations/`: the root says "Schema changes go through Alembic migrations". `migrations/AGENTS.md` says how to
+  generate one, that an applied migration is never edited, that every upgrade needs its downgrade, and how to try it
+  on a copy of the database.
+- `deploy/`: the root says "Never apply anything in `deploy/` without asking". `deploy/AGENTS.md` lists the
+  environments, the plan and apply commands, where each secret comes from, and how to roll back.
+- `web/` and `server/` in one repository: the root says "TypeScript front end in `web/`, Go back end in `server/`".
+  Each area's file has its own toolchain, lint and test commands, and the step that regenerates the API client.
+- `src/generated/`: the root keeps the one rule an agent can break from anywhere, "Never edit `src/generated/`;
+  regenerate it". `src/generated/AGENTS.md` says which command regenerates what, and from which source.
+- `firmware/boards/`: the root says "Board support lives in `firmware/boards/<board>/`". Each board's file has its
+  flashing command, its debug probe, and its pin and clock quirks.
+- `docs/`: the root links the documentation index. `docs/AGENTS.md` has the house style, the site build command, and
+  where diagrams and their sources live.
+- `third_party/`: the root says "Never modify `third_party/`". `third_party/AGENTS.md` says how each vendored library
+  is updated and where its patches are kept.
+
 ## Root File
 
 ```markdown
@@ -20,13 +52,13 @@ repository knowledge earns the recurring context cost.
 ## Commands
 
 - Build: `<command>`
-- Test everything: `<command>`; one test: `<command>`
+- Test everything: `<command>`
 - Lint and format: `<command>`
 - Run: `<command>`
 
 ## Layout
 
-- `<dir>/`: `<what it holds>`; `<which changes go here>`
+- `<dir>/`: `<what it holds>`; see [`<dir>/AGENTS.md`](<dir>/AGENTS.md)
 
 ## Conventions
 
@@ -61,9 +93,10 @@ Open the matching file when the symptom appears.
 
 ## Pointers
 
-Open the matching file before working in its area.
+Link every nested file that Layout does not already link, so a client that loads only the files from the root down to
+the working directory still finds it.
 
-- Read before touching `<path or glob>`: [`<instruction file>`](path/to/AGENTS.md) covers `<scope>`.
+- [`<dir>/<subdir>/AGENTS.md`](<dir>/<subdir>/AGENTS.md): `<what it covers>`.
 - Before `<task>`: load the `<skill-name>` skill.
 
 ## Update triggers
@@ -83,7 +116,8 @@ enumerate the genres beneath the hub. Which documents exist and how they are org
 
 Keep Stack, Commands, and Layout: they are the orientation `SKILL.md` requires, one line per fact. Delete other
 sections that would contain a runner's full recipe list, a file tree, generic advice, or a README summary. The
-fillable version is `../assets/AGENTS.template.md`.
+fillable versions are `../assets/AGENTS.template.md` for the root file and
+`../assets/AGENTS.nested.template.md` for a nested file.
 
 Keep `Writing` by default. It sets the writing standard for every document the repository's agents produce, so
 documents written without a writing skill still follow it. Delete it only when the repository's own writing
@@ -98,31 +132,36 @@ tool-version measurements, and superseded arrangements, goes to a findings file 
 `Findings` and `Pointers` route differently and both can apply: `Pointers` sends an agent to a scope before it
 starts work, while `Findings` sends it to evidence after something has already gone wrong.
 
-## Package File
+## Nested File
 
-Use a package file when its instructions differ materially from the root. Add the verified filename adapter
-beside it and a trigger-keyed route in the root file.
+Use a nested file when a subtree has instructions that matter only to work inside it. Fill it from
+`../assets/AGENTS.nested.template.md`, add its `CLAUDE.md` symlink, and link it from the root file with a plain list
+item.
 
 ```markdown
-# <Package Name>
+# <Area Name>
 
-<What differs from the repository root.>
+<Which work this file covers.>
 
-## Usage
+## Commands
 
-- `<non-obvious usage constraint>`
+- `<command that applies only here>`: `<its flags and constraints>`
 
-## Dependencies
+## Conventions
 
-- `<ordering or initialization dependency the manifest does not show>`
+- `<convention that differs from the root, or that only this area needs>`
 
 ## Gotchas
 
-- `<package-specific failure mode>`
+- `<what to do, or never do>`: `<failure symptom or consequence>`
+
+## Documents
+
+- [`<document>`](<path>): `<what it holds>`.
 ```
 
-The same split applies here. A package file inherits the root file's findings directory rather than starting
-its own.
+The same split applies here. A nested file inherits the root file's findings directory rather than starting its own,
+unless the area indexes its own evidence.
 
 ## llms.txt
 

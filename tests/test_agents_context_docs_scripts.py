@@ -213,6 +213,64 @@ class CheckAgentContextTests(unittest.TestCase):
         self.assertEqual(result.returncode, EXIT_OK, result.stdout)
         self.assertNotIn("fine when it records a decision", result.stdout)
 
+    def _root_describing_tests(self, lines: int) -> None:
+        """A root file with `lines` lines about `tests/`, and a `tests/` directory with no instruction file."""
+        body = "".join(f"- Fixture rule {number}: edit `tests/fixture_{number}.py` last.\n" for number in range(lines))
+        _write(self.root, "AGENTS.md", f"# Root\n\n{body}")
+        _write(self.root, "tests/test_thing.py", "def test_thing(): pass\n")
+
+    def test_area_lines_in_the_root_warn_without_failing(self) -> None:
+        self._root_describing_tests(4)
+        result = _run(str(self.root))
+        self.assertEqual(result.returncode, EXIT_OK, result.stdout)
+        self.assertIn(
+            "`tests/` is described in 4 lines of AGENTS.md; move them to tests/AGENTS.md "
+            "with a CLAUDE.md symlink, and link it from the root.",
+            result.stdout,
+        )
+        self.assertIn("1 advisory warning(s) to review", result.stdout)
+
+    def test_area_warning_appears_in_json_output(self) -> None:
+        self._root_describing_tests(3)
+        payload = json.loads(_run(str(self.root), "--json").stdout)
+        self.assertEqual([warning["kind"] for warning in payload["warnings"]], ["area"])
+        self.assertEqual(payload["warnings"][0]["path"], "AGENTS.md")
+
+    def test_two_area_lines_do_not_warn(self) -> None:
+        self._root_describing_tests(2)
+        result = _run(str(self.root))
+        self.assertEqual(result.returncode, EXIT_OK, result.stdout)
+        self.assertNotIn("is described in", result.stdout)
+
+    def test_area_warning_stops_once_the_lines_move_into_the_area(self) -> None:
+        self._root_describing_tests(4)
+        moved = "".join(f"- Fixture rule {number}: edit `tests/fixture_{number}.py` last.\n" for number in range(4))
+        _write(self.root, "AGENTS.md", "# Root\n\n- [tests/AGENTS.md](tests/AGENTS.md): the suite's fixtures.\n")
+        _write(self.root, "tests/AGENTS.md", f"# Tests\n\n{moved}")
+        (self.root / "tests" / "CLAUDE.md").symlink_to("AGENTS.md")
+        result = _run(str(self.root))
+        self.assertEqual(result.returncode, EXIT_OK, result.stdout)
+        self.assertNotIn("is described in", result.stdout)
+
+    def test_area_with_its_own_instruction_file_does_not_warn_while_the_root_keeps_the_lines(self) -> None:
+        self._root_describing_tests(4)
+        _write(self.root, "tests/AGENTS.md", "# Tests\n")
+        result = _run(str(self.root))
+        self.assertNotIn("is described in", result.stdout)
+
+    def test_a_nested_instruction_file_is_not_measured_as_the_root(self) -> None:
+        self._root_describing_tests(0)
+        body = "".join(f"- Rule {number}: see `tests/fixture_{number}.py`.\n" for number in range(4))
+        _write(self.root, "pkg/AGENTS.md", f"# Pkg\n\n{body}")
+        result = _run(str(self.root))
+        self.assertNotIn("is described in", result.stdout)
+
+    def test_a_path_in_a_directory_the_repository_lacks_is_not_an_area(self) -> None:
+        body = "".join(f"- Rule {number}: use `ghost/file_{number}.py`.\n" for number in range(4))
+        _write(self.root, "AGENTS.md", f"# Root\n\n{body}")
+        result = _run(str(self.root))
+        self.assertNotIn("is described in", result.stdout)
+
     def test_missing_evidence_directory_is_skipped(self) -> None:
         _write(self.root, "AGENTS.md", "No evidence here.\n")
         result = _run(str(self.root))

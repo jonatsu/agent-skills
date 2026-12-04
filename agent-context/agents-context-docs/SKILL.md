@@ -94,9 +94,11 @@ test** asks whether the instruction changes likely agent behavior. Retain a deri
 reason, constraint, ordering dependency, or failure mode that the source does not show.
 
 Every root instruction file opens with a short **orientation**, even where its facts are derivable, because an agent
-without it spends its first steps rediscovering them or guesses. The orientation names the languages and toolchain,
-with where versions are pinned; the exact command for each routine task, such as build, test, a single test, lint,
-format, and run; and one line per top-level area saying what it holds and which kind of change goes there. Write one
+without it spends its first steps rediscovering them or guesses. The orientation names the languages and the main
+tools, such as "Python 3.12, tests with pytest", with where versions are pinned; the command for each repository-wide
+task, such as build, test everything, lint, format, and run; and one line per top-level area saying what it holds,
+linking that area's own `AGENTS.md` where it has one. Everything that applies to one area, such as how its tests are
+organised, how to run one test, its fixtures, or its traps, goes in that area's `AGENTS.md`, not the root. Write one
 line per fact, and leave the runner's full recipe list in the runner and the file tree to the filesystem. The cache
 and behavior tests apply to everything beyond the orientation.
 
@@ -122,7 +124,9 @@ generated-content boundaries, and the absence of placeholders. Use a fresh or re
 loading verification is available; otherwise state the limitation.
 
 Then run `scripts/check-agent-context.py <repository-root>`. Resolve every failing finding, and review each
-advisory warning. A `dated` warning is a prompt, not a defect. Keep a date that records a decision (who decided
+advisory warning. Resolve every `area` warning, which reports a top-level directory that the root file describes on
+three or more lines, by making the move into that directory's own `AGENTS.md`, or state why those lines are
+orientation. A `dated` warning is a prompt, not a defect. Keep a date that records a decision (who decided
 what, and when), such as a decision-ledger row or a rule's origin. Move a date that records a measurement or an
 incident to the evidence file. The checker answers the accretion
 test with a measurement rather than an impression, and it catches the two failures an edit cannot see from its

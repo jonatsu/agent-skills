@@ -13,7 +13,8 @@ Derive the minimum topology from those facts:
 
 - one vendor-neutral canonical root file;
 - filename adapters required by target clients;
-- nested files only where rules differ by directory and the client path is verified;
+- nested `AGENTS.md` files, each with a `CLAUDE.md` symlink, for every subtree whose instructions matter only to work
+  inside it, so the root file keeps only what every session needs;
 - vendor-specific files only for behavior that cannot be represented portably; and
 - `llms.txt` only when requested as a documentation index.
 
@@ -25,8 +26,9 @@ differences, and client exposure, then ask whether to retain one or merge them.
 Inspect authoritative local sources: manifests, task runners, continuous-integration workflows, toolchain
 pins, contributor documentation, repository history, enforcement mechanisms, and the real directory structure.
 
-Write the orientation from these sources first: the stack, the command for each routine task, and one line per
-top-level area, as `SKILL.md` describes. Beyond it, write only verified facts that pass the cache and behavior tests.
+Write the orientation from these sources first: the stack, the command for each repository-wide task, and one line
+per top-level area, as `SKILL.md` describes. Put what applies to one area in that area's own file, written from the
+same sources. Beyond it, write only verified facts that pass the cache and behavior tests.
 Prioritize non-obvious constraints, reasons, ordering, silent failures, source-of-truth boundaries, and how existing
 enforcement affects agent work. Do not copy a runner's full recipe list, a file tree, a README, generated output, or
 third-party guidance into context.
@@ -36,19 +38,21 @@ unsupported sections.
 
 ## 3. Create Safely
 
-Use [templates.md](templates.md) and `../assets/AGENTS.template.md` only when their shapes save work. Remove
-every unused section and placeholder.
+Use [templates.md](templates.md), `../assets/AGENTS.template.md` for the root file, and
+`../assets/AGENTS.nested.template.md` for a subtree file, only when their shapes save work. Remove every unused section
+and placeholder.
 
-Create the canonical file without replacing existing content. Create symlinks without force. Keep
-hand-maintained text outside marked generated regions. For scoped files, add a trigger-keyed root route that
-tells the agent when and what to read.
+Create the canonical file without replacing existing content. Create symlinks without force, one `CLAUDE.md` beside
+the root file and one beside every nested file. Keep hand-maintained text outside marked generated regions. Link every
+nested file from the root with a plain list item, `- [<dir>/AGENTS.md](<dir>/AGENTS.md): <what it covers>.`, because
+Codex and Pi load only the files between the repository root and the working directory.
 
-Do not create `.claude/rules`, `.github/instructions`, `.github/copilot-instructions.md`, or any comparable
-client-specific surface unless a target-client requirement and repository need justify it. A must-follow rule for one
-subtree or file type is such a need: agents take a route from the always-loaded instruction file (the `AGENTS.md` or
-`CLAUDE.md` an agent loads in every session) for a minority of reads, so deliver the rule by the mechanism each target
-client loads by itself (see "What Loads by Itself and What Needs a Route" in [loading-model.md](loading-model.md)), and
-keep the route from the always-loaded file as the fallback.
+Do not create `.claude/rules` or any comparable client-specific surface unless a target-client requirement and
+repository need justify it. Prefer a nested `AGENTS.md` for a rule tied to a subtree. A rule tied to a file type rather
+than a directory is such a need. Agents take a route from the always-loaded instruction file (the `AGENTS.md` or
+`CLAUDE.md` an agent loads in every session) for a minority of reads, so deliver a must-follow rule by the mechanism
+each target client loads by itself (see "What Loads by Itself and What Needs a Route" in
+[loading-model.md](loading-model.md)), and keep the link from the always-loaded file as the fallback.
 
 ## 4. Verify the Outcome
 
@@ -57,7 +61,7 @@ Verify that:
 - every intended client reaches the appropriate context through a documented or observed path;
 - every symlink resolves and remains inside the intended repository boundary;
 - all referenced commands and paths exist;
-- nested rules have a trigger-keyed root route where a target client does not descend;
+- the root links every nested file with a list item, because Codex and Pi do not descend;
 - no conflicting instructions or placeholders remain; and
 - `llms.txt`, when requested, contains only resolving documentation links.
 

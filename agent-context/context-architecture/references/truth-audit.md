@@ -79,6 +79,10 @@ usually need one owner and two pointers, not three edits.
   handled elsewhere, or stale.
 - **Wrong home:** a fact far from the file someone edits when the fact changes; a concept used by two areas
   but documented inside one of them; a lasting rule trapped in a dated investigation.
+- **Area content in the root file:** a passage in the root file that applies to one area is a Should fix finding.
+  Its fix is always the move: put the passage in that area's `AGENTS.md`, creating it with a `CLAUDE.md` symlink when
+  it is missing, and replace it at the root with a link line. Give the exact move in the finding, and offer to apply
+  every such move once the report is read.
 - **No update path:** nothing tells whoever changes the underlying truth to change this document. Propose a
   change-time note beside the source, such as "update the setup guide when changing this file", rather than a
   one-off correction.
@@ -98,9 +102,9 @@ Give each finding one tier by what the document does to its reader:
 
 - **Must fix:** a reader who follows the text now acts wrongly, such as running a stale command, trusting a
   finished plan, or crossing a permission or safety boundary.
-- **Should fix:** the text is true now but goes wrong at the next change of its source, as with a duplicated
-  or unowned fact, a mirror, a wrong home, or no update path. A defect that costs every session in an
-  always-loaded file is also Should fix.
+- **Should fix:** the text is true now but goes wrong at the next change of its source, as with a duplicated or unowned
+  fact, a mirror, a wrong home, area content in the root file, or no update path. A defect that costs every session in
+  an always-loaded file is also Should fix.
 - **Consider:** an optional tidy-up, such as knowledge to promote or retire, or a generic explanation. Report
   at most five, and say how many you left out.
 

@@ -26,12 +26,14 @@ moving it.
 
 Use these defaults where their conditions hold:
 
-- Preserve a real `AGENTS.md` with a sibling `CLAUDE.md` symlink for the known four-client target.
+- Preserve a real `AGENTS.md` with a sibling `CLAUDE.md` symlink for the known target clients.
 - Never auto-resolve divergent real files. Present retain-A, retain-B, and merge options with their content
   consequences.
 - Keep agent-agnostic scoped guidance in a vendor-neutral location when practical.
-- Deliver a must-follow scoped rule through a file the target clients load by themselves, and add a
-  trigger-keyed root route for clients that do not, because runtime include and nested discovery differ.
+- Deliver a must-follow scoped rule through a nested `AGENTS.md`, with its `CLAUDE.md` symlink, and link that file from
+  the root with a plain list item, `- [<dir>/AGENTS.md](<dir>/AGENTS.md): <what it covers>.`, because Codex and Pi load
+  only the files between the repository root and the working directory.
+- Move text that applies to one area out of the root file into that area's `AGENTS.md`, leaving a link line behind.
 - Keep shared centralized rules only when several directories genuinely own them; avoid link-to-link chains.
 - Separate generated blocks from hand-maintained knowledge before regeneration.
 
@@ -74,9 +76,11 @@ Check the resulting file as a whole, not only the lines the edit touched.
 `../scripts/check-agent-context.py` answers the last three mechanically; the first is a judgment call and stays
 with the agent.
 
-- The orientation is present and matches the repository: the stack, a command for each routine task, and one line
-  per top-level area. When the manifest or runner changes, update Stack and Commands; when a top-level area appears
-  or goes, update Layout.
+- The orientation is present and matches the repository: the stack, a command for each repository-wide task, and one
+  line per top-level area, linking the area's own `AGENTS.md` where it has one. When the manifest or runner changes,
+  update Stack and Commands; when a top-level area appears or goes, update Layout.
+- Every nested file has its `CLAUDE.md` symlink and a list-item link from the root, and no text about one area
+  remains in the root.
 - Runnable commands appear early enough to be found, and carry the flags and constraints their runner does not
   state.
 - Boundaries are collected rather than scattered, so an agent can find what it must never do without reading

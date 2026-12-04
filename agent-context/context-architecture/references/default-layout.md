@@ -35,7 +35,7 @@ docs/
   plans/archive/           # finished or abandoned plans, kept for their rejected alternatives
   decisions/NNNN-<slug>.md # decision records, only past the gate
 <tool>/README.md           # usage of a tool the repository ships, kept beside the tool
-<subtree>/AGENTS.md        # scoped instructions, only where a subtree's conventions genuinely diverge
+<subtree>/AGENTS.md        # that subtree's own instructions; CLAUDE.md symlinks to it. Keeps them out of the root
 <subtree>/README.md        # a subtree index, only when a reader must choose between its files
 ```
 
@@ -74,13 +74,15 @@ answers a different question:
 
 | Give it | When |
 | -- | -- |
-| `AGENTS.md` | the subtree has a rule an agent can violate *from outside it*: a sudo boundary, a generated tree, a deploy path. Not merely because it is complex |
+| `AGENTS.md`, with a `CLAUDE.md` symlink beside it | the subtree has instructions that matter only to work inside it: its own commands, conventions, generated files, or traps, or a rule an agent can break from outside it. Move that text out of the root file; a rule that holds everywhere stays at the root |
 | `README.md` | a reader arriving there must choose between its files and the filenames do not settle it, or a tool or component there has its own users: its usage lives beside it |
 | Both | a subsystem with its own gates and its own findings: it indexes its own evidence and stops taxing the always-loaded file |
 
-The scoped `AGENTS.md` is the strongest instrument available, because it is a routing root, an evidence index, and most
-clients load it by location. Codex loads it only when the session's working directory lies inside the subtree, so keep a
-route to it in the always-loaded file. A finding owned by a subtree should never reach the always-loaded file at all.
+The scoped `AGENTS.md` is the normal way to keep the always-loaded file small, because it is a routing root, an evidence
+index, and most clients load it by location. Codex and Pi load only the files between the repository root and the
+working directory, so the always-loaded file links every nested file with a plain list item. Claude Code and OpenCode
+load a nested file once the agent reads a file in its subtree, and Oh My Pi lists nested files in its prompt. A finding
+owned by a subtree should never reach the always-loaded file at all.
 
 ## Genre Table
 
@@ -217,7 +219,8 @@ A small repository is complete with the always-loaded file alone. Add, in each c
 09. An architecture map: only when "how does this fit together" questions outgrow the identity paragraph of the
     always-loaded file. Give it a section index that links each section by its heading, so a citation names the section
     rather than a number.
-10. Scoped `AGENTS.md` files: only on genuine divergence, never as decoration.
+10. Scoped `AGENTS.md` files: when a subtree's instructions matter only to work inside it. Move that text out of the
+    always-loaded file in the same change, and link the new file from it.
 
 Conditional additions that are never part of the default: a changelog (add when change history stops being recoverable
 from commit messages alone), repository-local skills (route through `skill-forge`; add a routing entry in the

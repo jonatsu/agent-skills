@@ -6,8 +6,10 @@ their oldest rules are the first a model stops reading. The always-loaded instru
 or `CLAUDE.md` an agent loads in every session. Accretion is invisible to any
 per-addition test, because every passage was justified on the day it arrived. This measures the file rather than the edit. The size ceiling is a
 non-blocking advisory: instruction quality outweighs brevity, so an oversize
-file is reported as a warning and never fails the run. The evidence checks
-(dangling links, orphaned findings) are what fail it.
+file is reported as a warning and never fails the run. So is the area check,
+which asks the root file to hand text about one top-level directory to that
+directory's own instruction file. The evidence checks (dangling links,
+orphaned findings) are what fail it.
 
 Stdlib only, so the skill stays portable: no package manager, no repository
 commands, and no assumption that the tree is a Git checkout.
@@ -48,6 +50,11 @@ DEFAULT_EXCLUDES = (
     "*/.git/*",
     "*/.scratch/*",
 )
+
+# A path inside a directory: the directory name, a slash, then more path. A leading
+# `./` is allowed; `../`, URLs, and deeper segments are not the root's own areas.
+AREA_PATH = re.compile(r"(?<![\w./~-])(?:\./)?([A-Za-z0-9_][\w.-]*)/(?=[\w{<*])")
+AREA_LINE_THRESHOLD = 3
 
 ISO_DATE = re.compile(r"\b20\d{2}-\d{2}-\d{2}\b")
 DATED_HINT = "A dated line is fine when it records a decision; move a measurement or incident to the evidence file."
@@ -257,6 +264,46 @@ def check_dates(relative: str, text: str) -> list[Finding]:
     ]
 
 
+def check_areas(relative: str, text: str, config: Config) -> list[Finding]:
+    """Report top-level directories the root instruction file describes on several lines.
+
+    Text about one area belongs in that area's own instruction file, which the
+    root only links. A directory counts when it exists, is not excluded or
+    hidden, has no instruction file of its own, and at least
+    `AREA_LINE_THRESHOLD` lines of the root file name a path inside it. Only
+    the root file is measured: a nested file naming paths is already scoped.
+
+    Args:
+        relative: Root-relative path of the file being measured.
+        text: The file's content.
+        config: Resolved options for this run.
+    """
+    if "/" in relative:
+        return []
+    lines_per_area: dict[str, int] = {}
+    for line in text.splitlines():
+        for area in set(AREA_PATH.findall(line)):
+            lines_per_area[area] = lines_per_area.get(area, 0) + 1
+    findings: list[Finding] = []
+    for area, count in lines_per_area.items():
+        directory = config.root / area
+        if count < AREA_LINE_THRESHOLD or not directory.is_dir():
+            continue
+        if any(fnmatch.fnmatch(f"/{area}/", pattern) for pattern in config.excludes):
+            continue
+        if any(os.path.lexists(directory / name) for name in config.names):
+            continue
+        findings.append(
+            Finding(
+                "area",
+                relative,
+                f"`{area}/` is described in {count} lines of {relative}; "
+                f"move them to {area}/AGENTS.md with a CLAUDE.md symlink, and link it from the root.",
+            )
+        )
+    return findings
+
+
 def index_links(text: str) -> list[str]:
     """Return each distinct Markdown reference in an index, in source order.
 
@@ -373,7 +420,7 @@ def run_checks(config: Config) -> tuple[list[Finding], list[Finding], int]:
     """Scan the tree.
 
     Returns:
-        Failing findings, advisory warnings (oversize and dated lines), and the
+        Failing findings, advisory warnings (oversize, dated lines, and area text in the root), and the
         number of files measured.
     """
     findings: list[Finding] = []
@@ -391,6 +438,7 @@ def run_checks(config: Config) -> tuple[list[Finding], list[Finding], int]:
         findings.extend(check_links(relative, path, text, config, referenced))
         warnings.extend(check_budget(relative, text, config))
         warnings.extend(check_dates(relative, text))
+        warnings.extend(check_areas(relative, text, config))
 
     findings.extend(follow_index_hop(config, referenced))
     findings.extend(check_orphans(config, referenced))
@@ -419,7 +467,9 @@ def build_parser() -> argparse.ArgumentParser:
             "escapes (a link leaving the root), unreadable. An evidence file "
             "counts as reached when an instruction file names it, or when "
             f"{' or '.join(INDEX_NAMES)} in the evidence directory does and an "
-            "instruction file names that index. Oversize files and dated lines "
+            "instruction file names that index. Oversize files, dated lines, and "
+            f"area text in the root file (area: {AREA_LINE_THRESHOLD} or more lines naming paths "
+            "inside a top-level directory that has no instruction file of its own) "
             "are reported as warnings and never fail the run. "
             f"{DATED_HINT} "
             "Exit 0 clean, 1 findings, 2 bad invocation. "

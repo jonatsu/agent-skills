@@ -12,6 +12,9 @@
   Never use `ln -sf`. If CLAUDE.md already exists as a real file, reconcile the two
   by hand instead. Delete this comment once the symlink is in place.
 
+  Detail that applies to one area goes in that area's own AGENTS.md, from AGENTS.nested.template.md, and
+  this file links it. Keep only what every session needs, plus one line per area.
+
   Every line below should provide something the agent cannot get by reading the repo.
   Write each line as the rule stands now; how it was learned belongs in a findings file or Git history.
   Delete any section the repository does not justify; an empty section costs the
@@ -31,20 +34,21 @@
 
 ## Commands
 
-\<One line per routine task with the exact command and its flags, using the runner's recipe name where one exists.
-Name each routine task once; the runner keeps its full recipe list.>
+\<One line per repository-wide task with the exact command and its flags, using the runner's recipe name where one
+exists. Name each repository-wide task once; the runner keeps its full recipe list, and an area's own commands go in
+that area's AGENTS.md.>
 
 - Build: `<command>`
-- Test everything: `<command>`; one test: `<command>`
+- Test everything: `<command>`
 - Lint and format: `<command>`
 - Run: `<command>`
 
 ## Layout
 
-\<One line per top-level area a newcomer must tell apart: what it holds, and which kind of change goes there. Not a
-file tree.>
+\<One line per top-level area a newcomer must tell apart: what it holds, and which kind of change goes there. Link
+the area's own AGENTS.md where it has one. Not a file tree.>
 
-- `<dir>/`: `<what it holds>`; `<which changes go here>`
+- `<dir>/`: `<what it holds>`; see \[`<dir>/AGENTS.md`\](<dir>/AGENTS.md)
 - `<dir>/` looks like `<other dir>/` but is `<status>`; `<boundary>` exists because `<reason>`
 
 ## Conventions
@@ -118,15 +122,12 @@ Open the matching file when the symptom appears. Every rule above stands without
 
 ## Pointers
 
-\<Delete if the repo has no auxiliary instruction files. Otherwise: use this list to guide agents that do
-not parse includes or discover nested files. A route here is a fallback, not delivery: put a rule the agent
-must not miss in a file its client loads by itself, or in this file. Verify the pointer behavior for each target
-agent.>
+\<Delete if the repo has no nested instruction files beyond the ones Layout links, and no skills. Otherwise link
+each remaining nested file with a plain list item, because Codex and Pi load only the files between the repository
+root and the working directory. A link here is a fallback, not delivery: put a rule the agent must not miss in a file
+its client loads by itself, or in this file.>
 
-Open the matching file yourself before working in its area. Treat this list as the instruction rather than a
-description of automatic loading.
-
-- Read before touching `<path or glob>`: [`<instruction file>`](path/to/AGENTS.md) covers `<scope>`.
+- \[`<dir>/<subdir>/AGENTS.md`\](<dir>/<subdir>/AGENTS.md): `<what it covers>`.
 - Before `<task>`: load the `<skill-name>` skill.
 
 ## Update triggers
