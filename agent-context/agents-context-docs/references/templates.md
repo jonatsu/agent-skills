@@ -35,6 +35,20 @@ Examples of the split, each a line in the root and the detail in the area's own 
 - `third_party/`: the root says "Never modify `third_party/`". `third_party/AGENTS.md` says how each vendored library
   is updated and where its patches are kept.
 
+Lines that earn their load, each a different kind of rule:
+
+- Point to the source, not a copy: "Take the allowed pull request title tags from `allowedTags` in
+  `.github/workflows/title-check.yml`, never from a copied list, this file included."
+- Mark a trust boundary: "A security check that hits an error denies: unparseable input, a failed lookup, and an
+  unknown `switch` case all deny."
+- Name the question to settle first: "Before changing packet handling, establish which of the three forwarding modes
+  the change applies to, and what it does in the other two."
+- Give a command its safety condition: "Run the daemon only on a throwaway VM, and run `<teardown>` on every exit path."
+- Say how far to trust review bots: "Check a bot's finding against the code before changing anything. Treat a security
+  finding as real until disproved, and report it to the user."
+- State a choice that departs from the model's default: "Value types are frozen `attrs` classes, never
+  `dataclasses`", backed by a linter rule such as Ruff's `banned-api`.
+
 ## Root File
 
 ```markdown
@@ -44,6 +58,12 @@ Examples of the split, each a line in the root and the detail in the area's own 
 
 - The project goals live in [<goals file or section>](<path>): <owner> decides any change to them; stop and ask
   before work that would break them.
+
+## Boundaries
+
+- Never `<action>` without asking: `<the consequence it prevents>`. Exempt: `<cases>`.
+- Before `<action>`, ask the user: "<the exact question>"
+- When unsure whether a task is in scope or safe, stop and ask rather than guess.
 
 ## Stack
 
@@ -55,6 +75,8 @@ Examples of the split, each a line in the root and the detail in the area's own 
 - Test everything: `<command>`
 - Lint and format: `<command>`
 - Run: `<command>`
+- Before calling work done: `<command>`. Report work done only once it passes and, after a push, every CI check is
+  green; name any check still running.
 
 ## Layout
 
@@ -63,11 +85,6 @@ Examples of the split, each a line in the root and the detail in the area's own 
 ## Conventions
 
 - `<concrete, repository-evidenced convention>`
-
-## Boundaries
-
-- Never `<action>` without asking: `<the consequence it prevents>`
-- When unsure whether a task is in scope or safe, stop and ask rather than guess.
 
 ## Writing
 
@@ -124,8 +141,8 @@ documents written without a writing skill still follow it. Delete it only when t
 rules already cover plain language.
 
 Keep the goals line when the project states its goals, so every session loads where they live and who decides
-a change. `Boundaries` collects every action that needs the user's approval, so an agent finds them without
-reading the whole file; back each hard limit with a hook, permission, or CI gate where one can enforce it.
+a change. `Boundaries` comes first and collects every action that needs the user's approval, so an agent reads them
+before anything else; back each hard limit with a hook, permission, or CI gate where one can enforce it.
 
 `Gotchas` holds one imperative line per entry. Its supporting evidence, meaning dates, commit identifiers,
 tool-version measurements, and superseded arrangements, goes to a findings file instead, indexed by symptom.

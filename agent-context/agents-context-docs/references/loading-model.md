@@ -48,7 +48,9 @@ versions before 2.1.277, in some first sessions after an upgrade, and when its `
 
 When creating the pair, make `AGENTS.md` real and use `ln -s AGENTS.md CLAUDE.md`. Never use `ln -f` or
 replace an existing real file. If symlinks are unsupported, preserve one canonical source and use the least
-duplicative verified adapter available; report any synchronization burden.
+duplicative verified adapter available; report any synchronization burden. A Windows checkout with `core.symlinks` off
+writes the symlink as a small file holding its target path. There, a real `CLAUDE.md` holding only `@AGENTS.md` imports
+the full file into Claude Code; keep nothing else in it.
 
 Sources, read 2026-12-04: Claude Code memory documentation (<https://code.claude.com/docs/en/memory>, latest release
 2.1.336), the Codex `AGENTS.md` guide (<https://developers.openai.com/codex/guides/agents-md>) and source at

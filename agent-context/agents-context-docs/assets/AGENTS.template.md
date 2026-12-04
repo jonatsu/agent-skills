@@ -28,6 +28,16 @@
   instruction file.
 -->
 
+## Boundaries
+
+\<Every action an agent must not take without asking, first, so it reads them before anything else. Give each the
+consequence it prevents and the cases exempt from it. Where the user must decide, give the exact question to ask.
+Back each hard limit with a hook, permission, or CI gate where one can enforce it.>
+
+- Never `<action>` without asking: `<the consequence it prevents>`. Exempt: `<cases>`.
+- Before `<action>`, ask the user: "<the exact question>"
+- When unsure whether a task is in scope or safe, stop and ask rather than guess.
+
 ## Stack
 
 - `<languages and versions>`, built with `<toolchain>`; versions are pinned in `<file>`.
@@ -36,17 +46,20 @@
 
 \<One line per repository-wide task with the exact command and its flags, using the runner's recipe name where one
 exists. Name each repository-wide task once; the runner keeps its full recipe list, and an area's own commands go in
-that area's AGENTS.md.>
+that area's AGENTS.md once it has one.>
 
 - Build: `<command>`
 - Test everything: `<command>`
 - Lint and format: `<command>`
 - Run: `<command>`
+- Before calling work done: `<command>`. Report work done only once it passes and, after a push, every CI
+  check is green; name any check still running.
 
 ## Layout
 
 \<One line per top-level area a newcomer must tell apart: what it holds, and which kind of change goes there. Link
-the area's own AGENTS.md where it has one. Not a file tree.>
+the area's own AGENTS.md where it has one. Not a file tree. In a large repository, a table keyed by task
+(`| Task | Location |`) finds the place faster than one line per directory.>
 
 - `<dir>/`: `<what it holds>`; see \[`<dir>/AGENTS.md`\](<dir>/AGENTS.md)
 - `<dir>/` looks like `<other dir>/` but is `<status>`; `<boundary>` exists because `<reason>`
@@ -54,17 +67,10 @@ the area's own AGENTS.md where it has one. Not a file tree.>
 ## Conventions
 
 \<Only what is evidenced in the repo: commit history, a contributing guide, an editorconfig. Concrete enough
-that a diff shows whether it was followed.>
+that a diff shows whether it was followed. Not the language's general idioms, unless the repository departs from
+what a model writes by default.>
 
 - `<convention>`, never `<the alternative it replaces>`
-
-## Boundaries
-
-\<Collect here every action an agent must not take without asking, so it finds them without reading the whole
-file. Back each hard limit with a hook, permission, or CI gate where one can enforce it.>
-
-- Never `<action>` without asking: `<the consequence it prevents>`
-- When unsure whether a task is in scope or safe, stop and ask rather than guess.
 
 ## Writing
 

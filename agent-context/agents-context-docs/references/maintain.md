@@ -46,7 +46,10 @@ Use these defaults where their conditions hold:
 Retain content that provides a verified constraint, rationale, ordering dependency, environment quirk, failure
 mode, or source-of-truth distinction. Remove generic advice, obvious code descriptions, full recipe lists,
 review-date theatre, and duplicated README content. Replace a tutorial on a well-known tool with its name and
-the ways this repository differs.
+the ways this repository differs. Generic advice includes a language's common idioms, which the model follows by
+default, and rules a linter already enforces. A repository choice that departs from the model's default is not generic,
+such as `attrs` classes where a model reaches for `dataclasses`: state it as one line, and back it with a linter rule
+where one can enforce it, such as Ruff's `banned-api`.
 
 Retaining content decides only that it survives, not where it lives. Split each retained item by the moment the
 agent needs it. An obligation it must satisfy before it can recognize that anything is wrong stays in the
@@ -87,8 +90,8 @@ with the agent.
   has moved out its largest areas.
 - Runnable commands appear early enough to be found, and carry the flags and constraints their runner does not
   state.
-- Boundaries are collected rather than scattered, so an agent can find what it must never do without reading
-  the file end to end.
+- Boundaries are collected at the top, after what the repository is, so an agent reads what it must never do before
+  anything else.
 - The file is no longer than before the edit, or the delivery names what moved and where it went.
 - No symptom index entry points at a missing file, and no findings file has been orphaned by a rule that was
   removed.
