@@ -1,8 +1,9 @@
 # Interpreting ARMv7-A system code
 
 Use this reference to organize investigation of privileged instructions and boot code. Recover the processor's\
-implemented features and runtime state before interpreting implementation-defined fields. ARMv7-M uses a different\
-exception model; this reference does not substitute for its documentation.
+implemented features and runtime state before interpreting implementation-defined fields. The M profile uses a different\
+exception model, which the bare-metal and RTOS reference covers. The R profile shares this model, and the Cortex-R\
+reference covers what differs.
 
 ## Establish privilege and register state
 

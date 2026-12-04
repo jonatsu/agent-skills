@@ -1,18 +1,19 @@
 ---
 name: arm-assembly
-description: Interpret 32-bit ARMv7 ARM and Thumb disassembly. Use to reconstruct arguments, stack frames, and Linux system calls, resolve instruction-mode or signedness errors, recover structures and control flow, or trace privileged ARMv7-A firmware code.
+description: Interpret 32-bit Arm and Thumb (AArch32) disassembly, from ARMv7-A code to Cortex-M and Cortex-R firmware. Use to reconstruct arguments, stack frames, and Linux system calls, resolve instruction-mode or signedness errors, recover structures and control flow, trace privileged ARMv7-A code, or read microcontroller and real-time firmware with its vector table, exception handlers, startup code, TrustZone-M veneers, semihosting calls, and RTOS service calls. 64-bit Arm code goes to aarch64-assembly.
 license: MIT
 compatibility: Requires supplied AArch32 disassembly or an ARM-capable disassembler. Runtime tracing additionally requires a compatible debugger and execution environment.
 metadata:
   author: Joonas Onatsu
 ---
 
-# Reading ARMv7 assembly
+# Reading 32-bit Arm assembly
 
 Recover behavior from AArch32 instructions and evidence, then improve names, types, and reconstructed logic. This skill\
-covers ARMv7 ARM/Thumb, including ARMv7-A system code. Its calling conventions are base AAPCS32 and its variants, and\
-its operating-system interface is Linux userspace. Bare-metal and RTOS conventions, such as the ARMv7-M exception\
-model, semihosting, and RTOS service calls, need their own documentation, as do AArch64 conventions.
+covers ARMv7 ARM/Thumb, including ARMv7-A system code. It also covers bare-metal and RTOS firmware for the M profile\
+(ARMv6-M, ARMv7-M, and ARMv8-M Baseline and Mainline with the Security Extension) and the R profile (ARMv7-R and ARMv8-R\
+AArch32). Its calling conventions are base AAPCS32 and its variants. Its system interfaces are Linux userspace,\
+semihosting, and the service calls of common RTOSes. AArch64 conventions need their own documentation.
 
 ## Establish the interpretation
 
@@ -45,8 +46,12 @@ targets, literal references, and calls stay consistent.
 A hypothesis becomes useful when it explains several independent uses without contradicting any observed instruction.\
 Name uncertain roles tentatively. Revert a type that hides accesses, changes widths incorrectly, or makes callers\
 inconsistent. The [instruction reference](references/instruction-quickref.md) supports flag, addressing, and\
-control-flow interpretation. For privileged instructions, exceptions, memory translation, or synchronization, read the\
-[system-code interpretation reference](references/armv7a-programmers-guide.md).
+control-flow interpretation. For privileged instructions, exceptions, memory translation, or synchronization on\
+ARMv7-A, read the [system-code interpretation reference](references/armv7a-programmers-guide.md). For Cortex-M\
+firmware, such as a vector table, an exception handler, startup code, a semihosting trap, a TrustZone `sg` veneer, or an\
+RTOS `svc` or PendSV routine, read the [bare-metal and RTOS reference](references/bare-metal-and-rtos.md). For Cortex-R\
+firmware, such as an `SCTLR`-based vector table, MPU or TCM setup, lockstep startup, or the FreeRTOS `ARM_CR5` port,\
+read the [Cortex-R reference](references/cortex-r-firmware.md).
 
 ## Recover the calling convention
 
@@ -80,7 +85,8 @@ syscall number in `r7`, up to six argument words in `r0`–`r5`, and the result 
 32-bit ARM and arm64 kernels. Legacy OABI binaries encode the number in the instruction instead. A decompiler that\
 models the trap by its immediate alone renders every EABI site as the same opaque call, so recover each site from its\
 registers. The [runtime-helper and ABI-variant reference](references/runtime-helpers-and-abi-variants.md) separates\
-the cases by ABI, kernel architecture, and kernel version.
+the cases by ABI, kernel architecture, and kernel version. An `svc` or `bkpt` in firmware with no Linux kernel is a\
+semihosting trap or an RTOS call, which the bare-metal reference decodes.
 
 ## Corroborate reconstructed behavior
 

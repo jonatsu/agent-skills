@@ -14,7 +14,7 @@ whole group.
 | What do native instructions, control flow, and data accesses mean? | [binary-analysis-patterns](binary-analysis-patterns/SKILL.md) |
 | How can Ghidra analysis, types, signatures, and names become more accurate? | [ghidra-firmware-analysis](ghidra-firmware-analysis/SKILL.md) |
 | How can radare2 query, corroborate, match, and preserve analysis? | [radare2-firmware-analysis](radare2-firmware-analysis/SKILL.md) |
-| How should ARMv7 ARM/Thumb instructions and ABI effects be interpreted? | [arm-assembly](arm-assembly/SKILL.md) |
+| How should 32-bit Arm and Thumb instructions, ABI effects, and Cortex-M or Cortex-R firmware be interpreted? | [arm-assembly](arm-assembly/SKILL.md) |
 | What cryptographic construction is present, and does the evidence support a weakness? | [crypto-analysis](crypto-analysis/SKILL.md) |
 | Can QEMU reach the behavior, and what host/guest prerequisites are missing? | [qemu-emulation](qemu-emulation/SKILL.md) |
 | Which inputs or path conditions satisfy a bounded routine? | [symbolic-execution-tools](symbolic-execution-tools/SKILL.md) |
