@@ -1,12 +1,12 @@
 ---
-name: to-questionnaire
+name: discovery-questionnaire
 description: Turn a decision you cannot answer alone into a Markdown questionnaire for the person who holds the missing knowledge, to fill in async or walk through in a meeting. Use to draft a discovery questionnaire, a question list for a stakeholder or domain expert, or an async information-gathering document. Not for being interviewed on your own design (clarifying-interview) or writing a requirements spec (writing-specs).
 license: MIT
 metadata:
   author: Joonas Onatsu
 ---
 
-# To Questionnaire
+# Discovery Questionnaire
 
 Turn something you cannot answer alone into a **questionnaire**: a Markdown document you hand to one person to
 fill in asynchronously, or work through together in a meeting. The recipient holds knowledge you lack; the
