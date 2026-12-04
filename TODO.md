@@ -41,7 +41,7 @@ as `writing-specs` and `technical-design` do.
 Build a general CI/CD skill covering GitHub Actions and GitLab CI; the user needs it soon (decided 2026-11-18).
 Intended scope on both platforms: pipeline structure, matrix and cache design, self-hosted runners, reusable
 workflows and templates, environments and deployment gates, secrets, artifact retention, and each platform's
-expression or rules language. `code-hosting/github-ops/references/actions-basics.md` stays a short orientation and
+expression or rules language. `version-control/github-ops/references/actions-basics.md` stays a short orientation and
 points to the new skill rather than growing into a reference manual.
 
 Write independently from primary sources: `netresearch/github-project-skill` uses CC-BY-SA-4.0 for prose
