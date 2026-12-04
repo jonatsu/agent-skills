@@ -34,7 +34,7 @@ Dispatch the review after the last slice lands. Send it to a fresh subagent or r
 code reviewer judges correctness and stays on that job. Fix a mismatch in the code as a new slice, then rerun the
 review. Report a mismatch that needs a document changed to that document's owner instead of editing it.
 
-For a long or unattended run, set the finish line first with `define-goal`. It writes this closing check into
+For a long or unattended run, set the finish line first with `defining-goals`. It writes this closing check into
 the goal, so the harness re-sends it at every stop.
 
 ## Load the Skills the Work Names

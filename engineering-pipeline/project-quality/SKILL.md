@@ -156,7 +156,7 @@ nobody has to ask for them again.
    "a new contributor gets the tests running from the README alone", "a new storage backend is one new module and a
    configuration entry". Keep the bar to a few checks, because a long one goes unread.
 4. Hand the bar to whoever records it:
-   - When a goals session asked for it, as `define-goal` does, return the proposed weights and checks to that
+   - When a goals session asked for it, as `defining-goals` does, return the proposed weights and checks to that
      session. It confirms them with the user and records them with the goals.
    - Otherwise, once the user confirms, record the bar as a constraint with the project's goals, or where the user
      chooses when the project has none. Make sure the always-loaded instruction file, such as `AGENTS.md`, points to

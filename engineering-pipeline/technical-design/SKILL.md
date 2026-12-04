@@ -26,7 +26,7 @@ When project goals exist, the design's goals stay inside them. When the design c
 point to the project goals and add only the design's own.
 
 When the work belongs to a project, repository, or component with no stated goals, propose setting them with
-`define-goal`. Say what the work gains. When the work may stand alone, such as a one-off task, ask once whether it
+`defining-goals`. Say what the work gains. When the work may stand alone, such as a one-off task, ask once whether it
 belongs to something lasting. When the user declines, record the decline in the design basis and treat the question as
 settled for this work.
 

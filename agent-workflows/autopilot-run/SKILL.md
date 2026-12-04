@@ -1,6 +1,6 @@
 ---
 name: autopilot-run
-description: Run an agreed task list unattended, from the handover before the user leaves to the report when they return, without stalling on permission prompts or questions nobody can answer. Use when the user says to keep going without them, work through a list overnight or while they are away, or run on autopilot, and when such a run resumes after compaction. Not for writing a goal condition alone (define-goal) or planning the list (implementation-planning).
+description: Run an agreed task list unattended, from the handover before the user leaves to the report when they return, without stalling on permission prompts or questions nobody can answer. Use when the user says to keep going without them, work through a list overnight or while they are away, or run on autopilot, and when such a run resumes after compaction. Not for writing a goal condition alone (defining-goals) or planning the list (implementation-planning).
 license: MIT
 metadata:
   author: Joonas Onatsu
@@ -28,7 +28,7 @@ alone.
    exists. At its top, write the run rules from [During the Run](#during-the-run) as five short lines. Some
    harnesses drop a loaded skill at compaction, and the ledger is what the run re-reads.
 
-2. **Write the goal condition.** The `define-goal` skill owns the condition's form; write it with that skill when it
+2. **Write the goal condition.** The `defining-goals` skill owns the condition's form; write it with that skill when it
    is available. Tie it to the ledger, and give it three parts:
 
    - the end state: every item shows a landed commit or a parked question in the ledger;

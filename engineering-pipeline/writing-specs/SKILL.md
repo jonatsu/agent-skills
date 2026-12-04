@@ -47,7 +47,7 @@ to restate it. When project goals exist, the spec's goals stay inside them. When
 project is for, keep the shared goals once, in the project goals, and let the spec point there and add only its own.
 
 When the work belongs to a project, repository, or component with no stated goals, propose setting them with
-`define-goal`, and say what the work gains. When the work may stand alone, such as a one-off task, ask once whether it
+`defining-goals`, and say what the work gains. When the work may stand alone, such as a one-off task, ask once whether it
 belongs to something lasting. When the user declines, record the decline in the spec, and do not propose it again for
 this work.
 

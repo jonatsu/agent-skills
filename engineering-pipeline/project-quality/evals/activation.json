@@ -19,8 +19,8 @@
       "id": "new-project-goals",
       "prompt": "We're starting this project now. Before anything gets built, let's set down what it's for and how we'll know it works.",
       "should_trigger": false,
-      "reason": "A new project's goals belong to define-goal, which asks project-quality for a bar as part of the goals.",
-      "expected_behavior": ["Loads define-goal first."]
+      "reason": "A new project's goals belong to defining-goals, which asks project-quality for a bar as part of the goals.",
+      "expected_behavior": ["Loads defining-goals first."]
     },
     {
       "id": "direct-design-request",

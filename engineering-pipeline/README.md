@@ -59,25 +59,25 @@ instead of guessing forward.
 
 | Document | What it is | Written by | Used or checked by |
 | -- | -- | -- | -- |
-| Project goals | What the project is for, its success signal, scope, and who decides | `define-goal` | Every later document and session |
+| Project goals | What the project is for, its success signal, scope, and who decides | `defining-goals` | Every later document and session |
 | Idea draft | A direction worth pursuing, with one observable sign of success | `idea-brainstorming` | The spec, or the design when no spec |
 | **Spec** | What the finished product must do, and how its acceptance is judged | `writing-specs` | Design, plan, conformance review |
 | Design | How the system will do what the spec says, including how it fails | `technical-design` | Plan, conformance review |
 | Plan | The work in dependency order, each unit with its verification and review | `implementation-planning` | Build, conformance review |
-| Run goal | When an unattended run is finished, and the evidence that proves it | `define-goal` | The harness goal loop |
+| Run goal | When an unattended run is finished, and the evidence that proves it | `defining-goals` | The harness goal loop |
 | Code | The change itself, landed as small verified commits | `incremental-implementation` | Unit review, conformance review |
 | Conformance report | Whether the code matches the spec, design, and plan, with every mismatch | `conformance-review` | Closes the work, or sends it back |
 
 ```mermaid
 flowchart TD
-    goals[[Project goals<br/>define-goal]] -.->|bound every stage| draft
+    goals[[Project goals<br/>defining-goals]] -.->|bound every stage| draft
     idea([Idea or request]) --> draft[Idea draft<br/>idea-brainstorming]
     draft --> spec[Spec<br/>writing-specs]
     draft -->|small, behavior already clear| design
     spec --> design[Design<br/>technical-design]
     design -->|grows large: propose a spec| spec
     design --> plan[Plan<br/>implementation-planning]
-    plan --> goal[Run goal<br/>define-goal]
+    plan --> goal[Run goal<br/>defining-goals]
     plan -->|attended run| code
     goal --> code[Code<br/>incremental-implementation]
     code --> report[Conformance report<br/>conformance-review]
@@ -111,7 +111,7 @@ where the repository's convention puts it; without one, the agent proposes `docs
 
 ## Each stage
 
-**Project goals.** `define-goal` states, with the user, what the whole project is for: its purpose, success signals,
+**Project goals.** `defining-goals` states, with the user, what the whole project is for: its purpose, success signals,
 what is in and out of scope, the constraints every change must respect,
 including a quality bar from `project-quality`, and who decides a change. They sit above the
 chain rather than in it: every later document must stay inside them, and they can be written for a new project or added
@@ -124,7 +124,7 @@ to a next stage proposes them, and its success signal may stay provisional. The 
 the design gives the system as a whole a success signal, the plan gives every milestone a done criterion, and a
 large or uncertain unit or slice may get its own sub-goal. Work can belong to no project, such as a one-off task or a
 small patch to a fork. Where project goals exist, the work's goals stay inside them, and a plan that covers most of
-its project points to the project goals instead of restating them. Each stage proposes `define-goal` when goals are
+its project points to the project goals instead of restating them. Each stage proposes `defining-goals` when goals are
 missing, and stops proposing once the user declines.
 
 **Idea draft.** `idea-brainstorming` widens the possibilities, then narrows to a direction, and saves it as a
@@ -150,7 +150,7 @@ The final integration gate includes the conformance review. A plan with several 
 before it is built. Its Planning Terms section defines the words the planning and execution skills share: roadmap item,
 outcome, run, implementation plan, unit, slice, execution record, and follow-up.
 
-**Run goal.** `define-goal` turns the plan's final gate, or a bounded request's own result, into a goal: an objective,
+**Run goal.** `defining-goals` turns the plan's final gate, or a bounded request's own result, into a goal: an objective,
 success criteria, the verification that proves them, boundaries, and stop conditions. It sets that goal in the running
 harness's goal loop, so an unattended run keeps working until the evidence exists. An attended run may skip it. For an
 unattended run on a task list, `autopilot-run` covers the handover before the user leaves and the run itself.

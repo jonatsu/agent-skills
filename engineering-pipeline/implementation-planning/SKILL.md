@@ -14,7 +14,7 @@ product or architecture decisions outside the plan.
 
 ## Planning Terms
 
-These words carry one meaning each in `implementation-planning`, `define-goal`, `autopilot-run`, and
+These words carry one meaning each in `implementation-planning`, `defining-goals`, `autopilot-run`, and
 `incremental-implementation`. Use them in new plans and ledgers. A repository that already names these concepts
 differently keeps its own words unless the user decides otherwise.
 
@@ -60,7 +60,7 @@ gives no success signal, return that gap to `technical-design`. When project goa
 them. When the plan covers most of what its project is for, point to the project goals and add only the plan's own.
 
 When the work belongs to a project, repository, or component with no stated goals, propose setting them with
-`define-goal`. Say what the work gains. When the work may stand alone, such as a one-off task, ask once whether it
+`defining-goals`. Say what the work gains. When the work may stand alone, such as a one-off task, ask once whether it
 belongs to something lasting. When the user declines, record the decline in the plan. Do not propose it again for
 this work.
 
@@ -285,4 +285,4 @@ Headings and command lists alone do not establish an actionable plan.
 
 Saving or completing a plan does not authorize implementation. Continue only when the user's request already supplied
 that authority; otherwise present the plan and stop before changing the system. When the plan will run as goal-backed or
-unattended work, turn its final integration gate into a goal with `define-goal` before implementation starts.
+unattended work, turn its final integration gate into a goal with `defining-goals` before implementation starts.
