@@ -1,7 +1,7 @@
 # Evaluation: Do `github-ops` and `git-history-investigation` Trigger?
 
 Date: 2026-11-16. The skill usage record of the same day
-([2026-11-16-skill-usage.md](2026-11-16-skill-usage.md)) found that neither skill loaded once in Claude Code
+([2026-11-16-skill-usage.md](../reviews/2026-11-16-skill-usage.md)) found that neither skill loaded once in Claude Code
 between 2026-10-08 and 2026-11-16, although both sit in the direct tier, listed with their full description in
 every session. This evaluation asked whether realistic requests for their work make an agent load them.
 

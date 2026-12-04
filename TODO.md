@@ -82,7 +82,7 @@ Three skills describe work a user rarely names: `systematic-debugging`, `repo-se
 got `Use when` clauses on 2026-09-06. That came after a session wrote pytest tests without loading either skill and
 committed four defects that their rules name (agent-setup's `docs/findings/skill-discovery-limits.md`).
 
-Usage from 2026-10-08 to 2026-11-16 (`docs/evaluations/2026-11-16-skill-usage.md`): agents loaded
+Usage from 2026-10-08 to 2026-11-16 (`docs/reviews/2026-11-16-skill-usage.md`): agents loaded
 `systematic-debugging` three times, `repo-setup` five times and `python-testing` 21 times on their own. No agent
 loaded `test-engineering`; the user typed all six of its loads. Five direct-tier skills never loaded at all:
 `context-compression`, `domain-modeling`, `git-history-investigation`, `github-ops`, and `writing-specs`.
@@ -98,6 +98,11 @@ The user moved `context-compression`, `domain-modeling`, `writing-specs` (agent-
 description unchanged: in headless main sessions it loads on every substantive GitHub request, and a revised
 description scored no better (`docs/evaluations/2026-11-16-github-and-history-triggers.md`). Short questions such
 as "did the latest run pass?" still rarely load it.
+
+`work-tracking-docs` does not load at the moment an agent defers work. In the 2026-12-05 routing runs
+(`docs/evaluations/2026-12-05-repository-skill-routing.md`), none of six bug-fix runs loaded it, although the revised
+description made all three later runs offer to record the deferred item. agent-setup's always-loaded rules name it
+since `bc049122`. Record whether the next session that defers work loads it.
 
 ## Pre-commit Stash Wipes Parallel Subagents' Edits
 
@@ -156,6 +161,16 @@ evaluations onto it and stop running them by hand.
 
 Each evaluation below waits for allowance and a decision, and moves onto that harness once it runs.
 
+The run-heavy records in `docs/evaluations/` (`cli-ux-skills`, `define-goal-project-goals`, both pipeline rounds, and
+`project-quality`) stay as input for that harness. Delete them once it runs this repository's cases.
+
+### Reverse-Engineering Set
+
+The `reverse-engineering/` group has no `evals/` folder, and its client discovery and model behavior were never
+measured. Its native tools (Ghidra with its MCP server, radare2, TShark, Volatility, angr, Z3, and Triton) were not
+installed when the group was reviewed on 2026-10-18, so their paths never ran. Smoke-test each with a disposable
+program and synthetic input before a live target. agent-setup's installer does not deploy the group yet.
+
 ### `prompt-debugging`
 
 `prompt-debugging` (renamed from `prompt-optimizer` on 2026-09-28) is `Ready` on static review, with its model
@@ -206,20 +221,18 @@ Raised 2026-10-11.
 
 ### `usability-engineering` Eval Gaps
 
-The `ui-ux-design/usability-engineering` evaluation (`docs/evaluations/2026-11-16-usability-skill.md`) has no case for
-review mode, the holistic review, or a voice interface, and ran once per model on one client. Add
-a case for each, built on fixtures unlike the existing five, and rerun with at least two repetitions. While
-there, make `evals/grade.py` ignore a report that says it gives no score.
+The `ui-ux-design/usability-engineering` evaluation has no case for review mode, the holistic review, or a voice
+interface, and ran once per model on one client. Add a case for each, built on fixtures unlike the existing five, and
+rerun with at least two repetitions. While there, make `evals/grade.py` ignore a report that says it gives no score.
 
 ### `accessibility-engineering` Eval Gaps
 
-The `ui-ux-design/accessibility-engineering` evaluation (`docs/evaluations/2026-11-16-accessibility-skill.md`) has no
-case for review mode, the quick check and its 300-word cap, a target the user sets at AAA, a document or
-native app under EN 301 549 clauses 10 and 11, or a clean page where the agent finds no failure and must still
-refuse to write "conforms". It ran once per model on one client. Add a case for each, such as a review of a diff
-that adds a sticky header and a 20-pixel icon button, and rerun with at least two repetitions. The description
-has no trigger for contrast, alt text, ARIA, or a procurement conformance report (VPAT); add one only if a
-trigger evaluation shows misses.
+The `ui-ux-design/accessibility-engineering` evaluation has no case for review mode, the quick check and its 300-word
+cap, a target the user sets at AAA, a document or native app under EN 301 549 clauses 10 and 11, or a clean page where
+the agent finds no failure and must still refuse to write "conforms". It ran once per model on one client. Add a case
+for each, such as a review of a diff that adds a sticky header and a 20-pixel icon button, and rerun with at least two
+repetitions. The description has no trigger for contrast, alt text, ARIA, or a procurement conformance report (VPAT);
+add one only if a trigger evaluation shows misses.
 
 ## Re-review the Retired Brooks Skills
 
@@ -234,7 +247,7 @@ caps into the same script.
 
 ## Repair the Context Documents Skills
 
-`docs/evaluations/2026-11-18-context-docs-skills-review.md` rates `agents-context-docs` and
+`docs/reviews/2026-11-18-context-docs-skills-review.md` rates `agents-context-docs` and
 `context-architecture` `not ready`. Both skills are repaired from its findings: search findability beside
 routes, must-follow rules in files the client loads by itself, a current loading reference with Codex, and
 boundary and goals slots in the template for the always-loaded instruction file (the `AGENTS.md` or `CLAUDE.md` an
@@ -272,7 +285,7 @@ Related and unfinished: post-quantum crypto has no upstream answer either; the t
 ### Better Sources for Testing Timing and Interrupts in MCU Firmware
 
 The C and C++ testing skill's advice on testing MCU timing, interrupt handlers, and concurrency rests on thin
-evidence. Section 6.4 of `docs/evaluations/2026-11-23-c-cpp-embedded-sources/c-cpp-testing.md` holds what exists. Only
+evidence. Section 6.4 of `docs/research/2026-11-23-c-cpp-embedded-sources/c-cpp-testing.md` holds what exists. Only
 the fake clock and the directly called time callback have an expert source, Grenning's free conference paper (PDF page
 17). Calling an interrupt service routine from a test, register-level fakes for interrupt state, and the limits of host
 tests are inference or come from one low-authority article. Find primary or expert sources: Grenning's and Feathers'
@@ -359,7 +372,7 @@ focus, resizing, redraw, screen-reader behaviour, and a TUI review order. `cli-u
 and inline prompts and states full-screen interfaces as out of scope, because they need a different checklist.
 Decided by the user on 2026-11-07 while designing `cli-ui-ux`.
 
-Sources are surveyed and recorded in `docs/evaluations/2026-11-23-tui-ui-ux-sources/`. The strongest existing skill is
+Sources are surveyed and recorded in `docs/research/2026-11-23-tui-ui-ux-sources/`. The strongest existing skill is
 `gfargo/tui-design-skill` (MIT, about 300 KB); `hyperb1iss/hyperskills` `tui-design` is MIT, and
 `wimpysworld/nix-config` `tui-design` is an older MIT copy of gfargo's, despite its repository's BlueOak licence.
 

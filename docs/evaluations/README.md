@@ -1,9 +1,24 @@
 # Evaluations
 
-Each dated file records evaluation evidence that a later decision cites, such as behaviour runs, usage counts, or a
-review of one of our skills with open findings. `AGENTS.md` says when to write one. skill-forge's
-`references/full-evaluation.md` defines the method; this page covers running a behaviour evaluation here with
-Claude Code subagents, and lists the third-party sources declined with nothing taken.
+Each dated file records model runs of one of our skills: behaviour runs graded against cases, or routing runs that show
+which skill a request loads. Write one only for a proper evaluation that answers a decision question, and only when a
+later decision will cite it. Reviews of this repository without model runs go in [../reviews/](../reviews/README.md),
+and source research goes in [../research/](../research/README.md). skill-forge's `references/full-evaluation.md`
+defines the method; this page covers running one here.
+
+## Records
+
+- [CLI UX skills](2026-11-07-cli-ux-skills.md): whether an existing skill covered CLI design, which led to `cli-ui-ux`.
+- [`github-ops` and `git-history-investigation` triggers](2026-11-16-github-and-history-triggers.md): routing runs for
+  two skills that never loaded.
+- [`define-goal` project goals mode](2026-11-17-define-goal-project-goals.md): behaviour and trigger runs of the goals
+  mode, now `defining-goals`.
+- [Pipeline skills, round 1](2026-11-17-pipeline-skills-round-1.md) and
+  [round 2](2026-11-17-pipeline-skills-round-2.md): the first runs of the pipeline skills' cases, and the blind-grading
+  method.
+- [`project-quality`](2026-12-04-project-quality.md): behaviour cases and routing before and after the skill.
+- [Repository skill routing](2026-12-05-repository-skill-routing.md): routing of `repo-setup`, `work-tracking-docs`,
+  and `agents-context-docs` before and after `89de922`.
 
 ## Running a Behaviour Evaluation
 
@@ -52,32 +67,3 @@ code shows the skill's effect. Grade the gaps a control leaves open instead, suc
 shutdown deadline, a child that escapes its process group, or input a lenient parser accepts. Grade behaviour,
 never one convention where the skill allows alternatives, such as exiting 128 plus the signal number versus
 re-raising the signal.
-
-## Declined Sources
-
-Each entry gives the source URL and commit, the date it was read, and why it was declined.
-
-- [MuhammadUsmanGM/claude-code-best-practices](https://github.com/MuhammadUsmanGM/claude-code-best-practices)
-  `examples/skills/changelog`, commit not recorded, read 2026-09-03. It drafts entries commit by commit in the Keep a
-  Changelog format, and none of my projects cuts versioned releases. `repo-landing-docs` carries the changelog
-  templates and entry rules; reconsider only a procedure that drafts entries from the commits since a release, once a
-  project here cuts versioned releases with Keep a Changelog.
-
-- [github/awesome-copilot](https://github.com/github/awesome-copilot) at `93fc8b9ee3ef56b9b5e7261e6ce92d314cb2c1cf`,
-  read 2026-11-26. This covers the PowerShell, Copilot hooks, C++ language-service and caveman-mode instructions,
-  and the agents `adr-generator`, `blueprint-mode`, `critical-thinking`, `github-actions-expert`,
-  `principal-software-engineer`, `swe-subagent` and `terminal-helper`. Existing skills and subagents cover their
-  subjects. The PowerShell file paraphrases Microsoft's free guidelines, and the hooks file is stale against
-  GitHub's current hooks reference.
-
-- [kimgoetzke/coding-agent-configs](https://github.com/kimgoetzke/coding-agent-configs) at
-  `9aa27f7ff021728ce1bf2eb2eccc06b00008c61b`, read 2026-11-26. Its `web-researcher` agent duplicates
-  `deep-research` and `librarian`.
-
-- [magnus919/agent-skills](https://github.com/magnus919/agent-skills) at `0f83b91d44d692a665b6f487c4f60fac07e632cb`,
-  read 2026-11-27. Its `documents` skill validates Office and PDF files only structurally, and Anthropic's `docx`,
-  `xlsx`, `pptx` and `pdf` skills cover creating and editing those formats in more depth.
-
-- [FerroxLabs/wayland](https://github.com/FerroxLabs/wayland) at `4c030c7b01c241df7b6e3535635a970f10d781af`,
-  read 2026-11-27. Its `code-review-patterns` skill covers how a human team runs review, such as SLAs, metrics,
-  and team size, which no skill here serves.

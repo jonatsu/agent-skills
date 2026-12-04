@@ -15,7 +15,8 @@ Read the focused source before acting:
   record which reviews are still outstanding.
 - `TODO.md` holds the skill backlog and unevaluated candidate sources. An entry leaves it once it is done,
   handled elsewhere, or stale, after anything a later reader needs has moved to its durable home.
-- `docs/findings/README.md` indexes past findings by symptom. Open the matching note when its symptom appears.
+- [docs/findings/README.md](docs/findings/README.md) indexes past findings by symptom. Open the matching note when its
+  symptom appears.
 
 ## Stack
 
@@ -45,7 +46,7 @@ first fails.
 - `code-health/` holds the retired brooks skills: kept for a re-review, never deployed.
 - `checks/` holds the validators and checks behind `just check`, with their tests; `tests/` holds the tests for
   scripts bundled inside skills.
-- `docs/` holds evaluation records, findings, plans, and `docs/skill-conventions.md`; see
+- `docs/` holds dated evaluations, reviews, and research, the findings, and `docs/skill-conventions.md`; see
   [docs/AGENTS.md](docs/AGENTS.md).
 - Archived skills live on the `archived` branch, never on `main`.
 
@@ -114,9 +115,9 @@ first fails.
   a skill that cannot do its job without a sibling and declares it: it names the sibling in `compatibility` and
   tells the agent to load it before the step that needs it. `writing-documentation` and `repo-landing-docs`
   depend on `plain-language-writing` this way, because a document's sentences are that skill's job.
-- Before writing or changing a review skill's report, a Rust code example, or an `ATTRIBUTIONS.md`, read the
-  matching section of `docs/skill-conventions.md`. The rust-examples check and the attributions hook fail what
-  breaks it.
+- Before writing or changing a review skill's report, a Rust code example, or an `ATTRIBUTIONS.md`, read the matching
+  section of [docs/skill-conventions.md](docs/skill-conventions.md). The rust-examples check and the attributions hook
+  fail what breaks it.
 - Keep a skill's `description` one inline YAML scalar, because some tools that read frontmatter mishandle a
   folded one.
 - Ask what a user would have to say for a proposed skill to load, before writing it. Guidance for a moment
@@ -140,9 +141,10 @@ A durable document describes its subject as it stands. These rules come from
 
 - Record the current state only. Repairs, reviews, investigations, and the dates they happened belong in Git
   history and the repository's ledgers, as do lists of what was checked and found irrelevant.
-- Write a `docs/evaluations/` record only for evidence a later decision will cite and that costs real work to
-  reproduce; [docs/AGENTS.md](docs/AGENTS.md) says what qualifies. For a third-party source, put each idea worth
-  taking in a `TODO.md` entry that names the source by URL and commit, and record what a skill takes in its
+- Write a dated record only for a proper evaluation, review, or research that answers a decision question a later
+  decision will cite; [docs/AGENTS.md](docs/AGENTS.md) says what qualifies and where each goes. A quick check of a
+  third-party source gets one line under Declined Sources in `docs/research/README.md`. For a source worth taking,
+  put each idea in a `TODO.md` entry that names it by URL and commit, and record what a skill takes in its
   `ATTRIBUTIONS.md`.
 - Pin material with identifiers that survive regeneration: a release, tag, or commit, the version the material
   embeds, or the date it carries. Keep the precision the evidence supports; without a recorded pin, give the read
