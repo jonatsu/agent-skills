@@ -43,7 +43,6 @@ first fails.
 
 - Each root directory named for a subject, such as `engineering-pipeline/`, `python/`, or `documentation/`, is a
   skill group with one folder per skill.
-- `code-health/` holds the retired brooks skills: kept for a re-review, never deployed.
 - `checks/` holds the validators and checks behind `just check`, with their tests; `tests/` holds the tests for
   scripts bundled inside skills.
 - `docs/` holds dated evaluations, reviews, and research, the findings, and `docs/skill-conventions.md`; see

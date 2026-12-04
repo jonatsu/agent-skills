@@ -235,14 +235,14 @@ add one only if a trigger evaluation shows misses.
 
 ## Re-review the Retired Brooks Skills
 
-The six `brooks-*` skills under `code-health/` are vendored from brooks-lint and no longer deployed, while the
-pipeline's own skills are defined first; `project-quality` now owns whole-project quality. Decide for each whether to
-keep, rewrite, or archive it. Their overlaps: `brooks-health` and `project-quality` answer the same requests;
-`brooks-sweep` fixes autonomously after one consent, against `project-quality`'s approved-findings fix; and
-`brooks-audit`'s onboarding tour overlaps the newcomer walkthrough. Their reports compute 100-point health scores in
-prose, which the repository's report shape rules out. If a skill is kept, move that arithmetic into a script per
-package with the tables as its data, and move `brooks-debt`'s pain-times-spread bands and `brooks-health`'s finding
-caps into the same script.
+The six `brooks-*` skills, archived as `archived/code-health/` on the `archived` branch, are vendored from brooks-lint
+and no longer deployed, while the pipeline's own skills are defined first; `project-quality` now owns whole-project
+quality. Decide for each whether to restore it to `main`, rewrite it, or delete it. Their overlaps: `brooks-health` and
+`project-quality` answer the same requests; `brooks-sweep` fixes autonomously after one consent, against
+`project-quality`'s approved-findings fix; and `brooks-audit`'s onboarding tour overlaps the newcomer walkthrough. Their
+reports compute 100-point health scores in prose, which the repository's report shape rules out. If a skill is kept,
+move that arithmetic into a script per package with the tables as its data, and move `brooks-debt`'s pain-times-spread
+bands and `brooks-health`'s finding caps into the same script.
 
 ## Gaps in Existing Skills
 

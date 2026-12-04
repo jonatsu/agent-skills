@@ -88,11 +88,6 @@
   "ignores": [
     // Verbatim or vendored third-party material.
     "**/skill-forge/scripts/skills-ref/**",
-    // brooks-lint skills vendored from github.com/hyhmrright/brooks-lint. Their
-    // guides and shared framework use bold pseudo-headings (MD036) and some long
-    // lines (MD013) throughout; they are kept verbatim, so the hygiene hooks do
-    // not rewrite them. security-review in this domain is authored here and stays linted.
-    "**/brooks-*/**",
 
     // GitHub issue templates are deployable assets, not repository prose.
     "**/repo-landing-docs/assets/ISSUE_TEMPLATE/**",
