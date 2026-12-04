@@ -105,7 +105,7 @@ serves a different reader, or changes on its own schedule.
 | Design | Living: updated in place as the built system changes | Intended structure; built code outranks it on current behavior | System retired → delete; Git keeps it |
 | Implementation plan | Living while unbuilt; diverges from reality after | Proposal only; built code outranks it | Work completes or is abandoned → `plans/archive/` |
 | Working notes | Continuously, by the lane that owns it; states its own status up top | Session state; advisory to other lanes | Lane closes → delete, after promoting what lasts |
-| Evidence | Each dated file frozen once written; a subject's files gather while its question is open | Evidence behind a decision; later evidence supersedes; never binding | Never; a settled subject stays, marked closed |
+| Evidence | Each dated file frozen once written; a subject's files gather while its question is open | Evidence behind a decision; later evidence supersedes; never binding | Its decision settles and nothing cites it → move its lasting facts to their owner, then delete; Git keeps it |
 | Findings | Entries added on discovery, pruned when fixed upstream or disproven | Advisory; verify against current state before acting | Per-entry, at consolidation |
 | Scoped `AGENTS.md` | As the subtree's conventions change | Binding within its subtree; narrower wins | Subtree converges with root |
 
@@ -162,12 +162,16 @@ default, and how to write it; a folder's own `README.md` indexes what it holds.
 - **Review, `docs/reviews/YYYY-MM-DD-<subject>.md`: how does something in this repository measure up, on one day?** A
   dated assessment of something that exists here, such as a code, test-suite, design, or documentation review, a test
   run, or a measurement. A review stays a review when it cites sources: it goes in `reviews/`, never in `research/`.
-  Research and reviews are both evidence. Write one only where the repository keeps them, the user asks for one, or a
-  later decision will cite evidence that costs real work to reproduce; evidence that is cheap to rerun goes in the
-  document that uses it, with its command. Never rewrite one to match a newer observation; write a new one. A subject
-  that gathers several files while its question is open gets its own folder, `research/<subject>/` or
-  `reviews/<subject>/`, with a `README.md` stating the question, its status, and an index. Hold summaries and short
-  quoted excerpts with citations, never vendored copies of third-party sources.
+  Research and reviews are both evidence. Write one only for a proper evaluation, review, or research that answers a
+  decision question, such as whether a tool could replace one in use and what switching would gain, and only where the
+  repository keeps evidence or the user asks for one. A quick check of one tool or source gets one line in the
+  repository's declined-sources list instead, with its URL, version or commit, read date, and reason, so nobody proposes
+  it again; create that list in `research/README.md` with the first entry. Evidence that is cheap to rerun goes in the
+  document that uses it, with its command. A record stays while a kept document cites it or a pending decision needs it;
+  once the decision settles, move its lasting facts to their owner and delete it. Never rewrite one to match a newer
+  observation; write a new one. A subject that gathers several files while its question is open gets its own folder,
+  `research/<subject>/` or `reviews/<subject>/`, with a `README.md` stating the question, its status, and an index. Hold
+  summaries and short quoted excerpts with citations, never vendored copies of third-party sources.
 - **Findings, `docs/findings.md`: what goes wrong, and how is it recovered?** One entry per non-obvious failure mode,
   gotcha, or recovery procedure, under a symptom index at the top. It becomes `findings/`, one file per entry, once
   it passes 2,000 words. Prune an entry once it is fixed upstream or disproven.
