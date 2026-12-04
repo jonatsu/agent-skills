@@ -1,6 +1,6 @@
 ---
 name: debug-server-tools
-description: "Run and troubleshoot the server that connects a debugger to an embedded target through a probe: OpenOCD (including Espressif's fork), pyOCD, probe-rs, and SEGGER J-Link GDB Server. Use when picking a tool for a probe and target, writing OpenOCD configs, starting a GDB server, flashing through one, reading RTT, handling multi-core targets, or when the server cannot connect or halt. Wiring and probe hardware belong to debug-hardware; GDB itself to gdb-debugging."
+description: "Run and troubleshoot the server that connects a debugger to an embedded target through a probe: OpenOCD (including Espressif's fork), pyOCD, probe-rs, and SEGGER J-Link GDB Server. Use when picking a tool for a probe and target, writing OpenOCD configs, starting a GDB server, flashing through one, reading RTT, handling multi-core targets, or when the server cannot connect or halt. Wiring and probe hardware belong to debug-hardware-setup; GDB itself to gdb-debugging."
 license: MIT
 compatibility: Needs at least one of OpenOCD, pyOCD, probe-rs, or the SEGGER J-Link software installed, and a probe the host can see.
 metadata:
@@ -11,7 +11,7 @@ metadata:
 
 A debug server owns the probe and exposes the target to a debugger, usually as a GDB remote port. This skill picks
 the server, starts it safely, proves the connection, and flashes through it within the permission tiers. The probe
-must already be visible to the host and wired; `debug-hardware` covers that and defines the tiers. GDB commands
+must already be visible to the host and wired; `debug-hardware-setup` covers that and defines the tiers. GDB commands
 belong to `gdb-debugging`.
 
 Current known, checked 2026-09-30: OpenOCD release 0.12.0 (January 2023; its master branch is far ahead), pyOCD
@@ -80,12 +80,12 @@ or writes option bytes is always-ask. These commands and options are in that tie
 
 Work from the log's first error:
 
-1. **No probe:** the host cannot see it (see `debug-hardware`), the udev rules are missing, or two probes are
+1. **No probe:** the host cannot see it (see `debug-hardware-setup`), the udev rules are missing, or two probes are
    attached and none is selected (OpenOCD `adapter serial`, pyOCD `-u`, probe-rs `--probe`, J-Link `-USB`).
 2. **No target:** power, wiring, or the wrong transport; OpenOCD needs `transport select swd` or `jtag` to match.
 3. **Connects, then loses the target:** firmware disables the debug pins, sleeps, or resets in a loop. Connect under
    reset (OpenOCD `reset_config srst_only connect_assert_srst`, probe-rs `--connect-under-reset`, or the J-Link
-   device name that enables it), or use the target's rescue path in `debug-hardware`'s target reference.
+   device name that enables it), or use the target's rescue path in `debug-hardware-setup`'s target reference.
 4. **Wrong target description:** a core name instead of the exact device, or an OpenOCD release older than the
    target file needs.
 5. **Protected part:** stop and report the protection state; recovery is always-ask.

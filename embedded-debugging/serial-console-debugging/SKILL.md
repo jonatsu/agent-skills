@@ -1,6 +1,6 @@
 ---
 name: serial-console-debugging
-description: "Capture, read, and drive a target's serial console for debugging: boot logs, kernel and bootloader consoles, MCU UART output, and interactive shells. Use when choosing a baud rate or port, capturing a full boot log, sending break or SysRq, interrupting U-Boot, driving a console through the serial MCP server or tio and picocom, or when output is garbled or missing. Wiring and levels belong to debug-hardware; kgdb to embedded-linux-debugging."
+description: "Capture, read, and drive a target's serial console for debugging: boot logs, kernel and bootloader consoles, MCU UART output, and interactive shells. Use when choosing a baud rate or port, capturing a full boot log, sending break or SysRq, interrupting U-Boot, driving a console through the serial MCP server or tio and picocom, or when output is garbled or missing. Wiring and levels belong to debug-hardware-setup; kgdb to embedded-linux-debugging."
 license: MIT
 compatibility: Needs a USB-serial adapter or probe UART visible to the host; the serial MCP server (jonatsu/serial-mcp-server, command serial_mcp) or tio or picocom for access.
 metadata:
@@ -10,7 +10,7 @@ metadata:
 # Serial Console Debugging
 
 A serial console is the one channel most targets offer from the first instruction to a full shell. Use it to capture
-evidence and to drive the target. Wiring, levels, and WSL2 passthrough belong to `debug-hardware`; what the kernel
+evidence and to drive the target. Wiring, levels, and WSL2 passthrough belong to `debug-hardware-setup`; what the kernel
 prints and how to make it print more belong to `embedded-linux-debugging`.
 
 ## 1. Find the Port
@@ -19,7 +19,7 @@ prints and how to make it print more belong to `embedded-linux-debugging`.
   chips with built-in USB. FTDI, CP210x, and CH340 adapters appear as `/dev/ttyUSB*`.
 - Use the stable names under `/dev/serial/by-id/`, which survive replugging and a changed enumeration order.
 - Access needs the `dialout` group, or the udev rules the adapter's tools install.
-- On WSL2 a missing port usually means the adapter is not attached; ask the user to attach it (`debug-hardware`).
+- On WSL2 a missing port usually means the adapter is not attached; ask the user to attach it (`debug-hardware-setup`).
 
 ## 2. Choose the Tool, One Owner per Port
 

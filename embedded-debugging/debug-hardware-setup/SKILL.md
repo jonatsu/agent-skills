@@ -1,5 +1,5 @@
 ---
-name: debug-hardware
+name: debug-hardware-setup
 description: "Connect and wire debug hardware to embedded targets: SWD and JTAG probes (Raspberry Pi Debug Probe or a Pico running debugprobe, SEGGER J-Link) and USB-serial adapters. Use when choosing a probe or interface, wiring SWD, JTAG, SWO, or UART, checking voltage levels, reset, and target power, reaching a USB probe from WSL2, or when a probe cannot see its target. Debugger and server configuration belongs to debug-server-tools."
 license: MIT
 compatibility: Needs physical access to the probe and target through the user. On WSL2, USB devices reach Linux only after the user attaches them with usbipd-win.
@@ -7,7 +7,7 @@ metadata:
   author: Joonas Onatsu
 ---
 
-# Debug Hardware
+# Debug Hardware Setup
 
 Get a probe or serial adapter electrically and logically connected to a target, so a debug server or terminal can
 use it. The agent cannot touch the hardware: the user wires, powers, and plugs. The agent's job is to say exactly

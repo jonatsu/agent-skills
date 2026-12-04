@@ -2,7 +2,7 @@
 
 Checked 2026-09-30 against SEGGER's knowledge base (<https://kb.segger.com/J-Link_GDB_Server>) for J-Link software
 9.80. On Linux the command-line server is `JLinkGDBServerCLExe`; confirm the name after installing. Probe setup,
-Commander, and Remote Server are in `debug-hardware`'s J-Link reference.
+Commander, and Remote Server are in `debug-hardware-setup`'s J-Link reference.
 
 ## Starting It
 

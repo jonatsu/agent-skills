@@ -12,7 +12,7 @@ metadata:
 Debug a program that runs somewhere other than the host: an MCU behind a debug server, a process on an embedded
 Linux board behind `gdbserver`, or a crash captured as a core file. The server side belongs to `debug-server-tools`;
 kernel and early-boot debugging to `embedded-linux-debugging`; fault analysis on MCUs to `mcu-firmware-debugging`.
-The permission tiers from `debug-hardware` apply: `load` writes flash, so it needs the task's agreement.
+The permission tiers from `debug-hardware-setup` apply: `load` writes flash, so it needs the task's agreement.
 
 Current known: GDB 18.1 and LLDB from LLVM 23.1.2, checked 2026-09-30 against their manuals and sources. GDB's own
 `help <command>` and LLDB's `help <command>` are the reference for flags.

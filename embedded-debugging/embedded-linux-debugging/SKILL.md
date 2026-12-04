@@ -10,7 +10,7 @@ metadata:
 # Embedded Linux Debugging
 
 Find why a Linux board fails, at whichever layer it fails: the bootloader, the kernel's early boot, a driver, or a
-userspace program. Wiring, probes, and debug servers belong to `debug-hardware` and `debug-server-tools`; GDB itself
+userspace program. Wiring, probes, and debug servers belong to `debug-hardware-setup` and `debug-server-tools`; GDB itself
 to `gdb-debugging`; bring-up and device trees to `embedded-linux-bringup`.
 
 **Match the build.** Every decode, backtrace, and symbol lookup is only as good as its match with what ran: the
@@ -56,7 +56,7 @@ Use JTAG for a board that prints nothing, a hang with interrupts off, or a failu
 with `nokaslr`, load the matching `vmlinux`, and add `nohlt` when a halt times out on an idle core. The OpenOCD side
 (SMP groups, `hwthread`, the Pi 4 target file) is in
 [references/kernel-debugging.md](references/kernel-debugging.md); wiring and the Pi's `enable_jtag_gpio=1` are in
-`debug-hardware`.
+`debug-hardware-setup`.
 
 ## 4. U-Boot
 

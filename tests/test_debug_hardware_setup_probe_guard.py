@@ -1,4 +1,4 @@
-"""Behavioral tests for debug-hardware's bundled probe guard hook."""
+"""Behavioral tests for debug-hardware-setup's bundled probe guard hook."""
 
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ import unittest
 
 from skill_locator import skill_directory
 
-GUARD_SCRIPT = skill_directory("debug-hardware") / "scripts" / "probe-guard.py"
+GUARD_SCRIPT = skill_directory("debug-hardware-setup") / "scripts" / "probe-guard.py"
 
 EXIT_ALLOW = 0
 EXIT_DENY = 2

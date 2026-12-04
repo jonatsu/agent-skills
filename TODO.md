@@ -256,7 +256,7 @@ These skills break the rules in `AGENTS.md` "Naming and Placing a Skill". Decide
 keep the name because the rename costs more than the old name misleads. A rename follows that section's rule.
 
 - `cc-safety-net` uses "cc", which a newcomer cannot expand.
-- `debug-hardware` and `debug-server-tools` lead with the job, unlike the other `*-debugging` skills.
+- `debug-server-tools` does not say its job, setting up a debug server.
 - `plain-language-writing` puts "writing" last, unlike the other `writing-*` skills.
 - `mise-tools` does not say what the skill does with mise.
 - `vm-and-bytecode-reverse` uses "reverse" as a noun.
