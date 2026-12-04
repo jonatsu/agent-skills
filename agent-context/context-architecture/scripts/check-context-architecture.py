@@ -60,6 +60,7 @@ FROZEN_DIR_GLOBS = (
     "*/evaluations/*",
     "*/evidence/*",
     "*/research/*",
+    "*/reviews/*",
     DATED_FILE_GLOB,
 )
 
@@ -73,6 +74,7 @@ RECORD_DIR_GLOBS = (
     "*/evidence/*",
     "*/plans/*",
     "*/research/*",
+    "*/reviews/*",
     "*/working-notes/*",
     DATED_FILE_GLOB,
 )

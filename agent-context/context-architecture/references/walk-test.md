@@ -37,9 +37,9 @@ metrics and the failure-mode mapping.
      document, or a search. A search that found a routed document is a pass for the document and a signal about the
      route.
    - Verbatim notes on where the agent hesitated, grepped fruitlessly, or asked the user.
-5. **Record.** Record the task set version, client and model versions, the scores, and the defect list below in
-   a dated evidence file where the repository keeps evidence or the user asks for one; otherwise the report
-   carries them, and a later walk test has nothing to compare against.
+5. **Record.** Record the task set version, client and model versions, the scores, and the defect list below in a dated
+   review (`docs/reviews/` or the repository's own home for reviews) where the repository keeps evidence or the user
+   asks for one; otherwise the report carries them, and a later walk test has nothing to compare against.
 
 ## Failure-Mode Mapping
 

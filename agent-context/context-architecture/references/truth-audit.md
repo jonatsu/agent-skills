@@ -143,7 +143,8 @@ Write each finding as:
 - Done when: the plan sits in the archive, and the backlog holds both questions.
 ```
 
-Record the audit in a dated evidence file where the repository keeps evidence or the user asks for one.
+Record the audit in a dated review (`docs/reviews/` or the repository's own home for reviews) where the repository keeps
+evidence or the user asks for one.
 
 Then ask which findings to execute. Accept any compact answer, such as `F1 F3`, `all except F4`, or
 `investigate the flag default first`.

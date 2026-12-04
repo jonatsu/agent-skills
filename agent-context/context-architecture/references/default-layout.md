@@ -27,7 +27,8 @@ docs/
   <task>.md                # how-to or runbook, named with a verb: managing secrets, releasing, using a tool
   <name>-spec.md           # specification: accepted intended behavior
   <work>-notes.md          # working notes
-  YYYY-MM-DD-<subject>.md  # evidence: dated, frozen once written
+  research/YYYY-MM-DD-<subject>.md # research: what sources say about a question; dated, frozen once written
+  reviews/YYYY-MM-DD-<subject>.md  # reviews: an assessment of something in this repository; dated, frozen
   findings.md              # gotchas and recovery, with a symptom index at the top
   drafts/<name>-draft.md   # drafts of any type, until each becomes the document it drafts
   design/<name>.md         # designs: living, updated as the built system changes
@@ -40,7 +41,7 @@ docs/
 ```
 
 Once a flat type has more than four documents, propose moving it into a folder named for the type, its files keeping
-their names: `explanation/`, `reference/`, `how-to/`, `tutorials/`, `specs/`, `evidence/`, and `working-notes/`, where a
+their names: `explanation/`, `reference/`, `how-to/`, `tutorials/`, `specs/`, and `working-notes/`, where a
 note may add a date, `<work>-YYYY-MM-DD-notes.md`. `findings.md` becomes `findings/` with an index once it passes 2,000
 words. A specification with children takes `specs/<name>/index.md`.
 
@@ -156,13 +157,16 @@ default, and how to write it; a folder's own `README.md` indexes what it holds.
   executes. Update it at every boundary: a slice landing, a pause, a handoff. When the work closes, promote what
   lasts to findings, decisions, or explanations, then delete the file; Git keeps it. Working notes are committed;
   throwaway scratch output that may vanish belongs in the repository's untracked scratch space instead.
-- **Evidence, `docs/YYYY-MM-DD-<subject>.md`: what did we learn or measure, on one day?** A dated record of research
-  toward a question, such as a source comparison, a survey, or notes on third-party material, or of an assessment of
-  something that exists, such as a review, a test run, or a measurement. Write one only where the repository keeps
-  them, the user asks for one, or a later decision will cite evidence that costs real work to reproduce; evidence
-  that is cheap to rerun goes in the document that uses it, with its command. Never rewrite one to match a newer
-  observation; write a new one. A subject that gathers several files while its question is open gets
-  `evidence/<subject>/` with a `README.md` stating the question, its status, and an index. Hold summaries and short
+- **Research, `docs/research/YYYY-MM-DD-<subject>.md`: what do sources say about a question?** A dated record of
+  research toward a question, such as a source comparison, a survey, or notes on third-party material.
+- **Review, `docs/reviews/YYYY-MM-DD-<subject>.md`: how does something in this repository measure up, on one day?** A
+  dated assessment of something that exists here, such as a code, test-suite, design, or documentation review, a test
+  run, or a measurement. A review stays a review when it cites sources: it goes in `reviews/`, never in `research/`.
+  Research and reviews are both evidence. Write one only where the repository keeps them, the user asks for one, or a
+  later decision will cite evidence that costs real work to reproduce; evidence that is cheap to rerun goes in the
+  document that uses it, with its command. Never rewrite one to match a newer observation; write a new one. A subject
+  that gathers several files while its question is open gets its own folder, `research/<subject>/` or
+  `reviews/<subject>/`, with a `README.md` stating the question, its status, and an index. Hold summaries and short
   quoted excerpts with citations, never vendored copies of third-party sources.
 - **Findings, `docs/findings.md`: what goes wrong, and how is it recovered?** One entry per non-obvious failure mode,
   gotcha, or recovery procedure, under a symptom index at the top. It becomes `findings/`, one file per entry, once
