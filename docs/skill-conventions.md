@@ -57,9 +57,3 @@ own home for reviews, never with research notes.
 - Keep a third-party source entry permanently, restated in the past tense once the material is replaced. The
   revisions that carried the material stay in history, so deleting the entry hides a relationship a later
   reader still needs. The author's own absorbed or deleted skills get no entry; no reader can inspect them.
-
-## Git Safety in `git-commits-and-recovery`
-
-The skill deliberately stays model-invokable: `disable-model-invocation: true` would withhold its guidance, not
-prevent an agent from running Git commands. Safety relies on the agents' always-loaded staging rule and on
-deterministic command guards, not on the skill's confirmation gates.
