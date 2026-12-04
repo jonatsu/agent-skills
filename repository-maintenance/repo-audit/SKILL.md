@@ -163,6 +163,9 @@ Report in these parts:
 6. **What holds**, only when a configuration decision should survive the changes: at most two sentences, with
    its location.
 
+When the report is saved in the repository, put it in `docs/reviews/YYYY-MM-DD-<subject>.md`, or in the repository's own
+home for reviews, never with research notes.
+
 Give each finding one tier:
 
 - **Must fix:** a check does not run where the repository believes it does, or a tracked file is harming the

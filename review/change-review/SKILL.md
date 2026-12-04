@@ -123,8 +123,9 @@ Report in this order:
 6. **What holds**, only when something specific should survive a revision: at most two sentences, with the file
    and line.
 
-A clean change gets the verdict, the scope, and the next checks. Post to a pull request or change its review
-state only when the user asked for that.
+A clean change gets the verdict, the scope, and the next checks. Post to a pull request or change its review state only
+when the user asked for that. When the report is saved in the repository, put it in
+`docs/reviews/YYYY-MM-DD-<subject>.md`, or in the repository's own home for reviews, never with research notes.
 
 ## Attributions
 

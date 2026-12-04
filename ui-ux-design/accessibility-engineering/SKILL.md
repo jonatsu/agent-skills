@@ -178,11 +178,12 @@ An evaluation or a review reports in these parts:
 6. **What holds**, only when a specific accessible pattern should survive a revision: at most two sentences, with
    its location.
 
-Give each finding a tier. A failure of a criterion at the target level is **Must fix**, whatever its severity,
-because the interface cannot conform while it stands. A barrier outside the target level is **Should fix** when it
-is a blocker or major, and **Consider** when it is minor; report at most five Consider findings, and say how many
-you left out. The verdict is `Ready` only when no Must fix finding is open, `Ready after changes` when the listed
-fixes need no redesign, and `Not ready` when they do.
+Give each finding a tier. A failure of a criterion at the target level is **Must fix**, whatever its severity, because
+the interface cannot conform while it stands. A barrier outside the target level is **Should fix** when it is a blocker
+or major, and **Consider** when it is minor; report at most five Consider findings, and say how many you left out. The
+verdict is `Ready` only when no Must fix finding is open, `Ready after changes` when the listed fixes need no redesign,
+and `Not ready` when they do. When the report is saved in the repository, put it in
+`docs/reviews/YYYY-MM-DD-<subject>.md`, or in the repository's own home for reviews, never with research notes.
 
 ## Attributions
 

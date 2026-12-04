@@ -37,6 +37,9 @@ clean result is the verdict, the scope, and the next checks.
 The retired brooks skills under `code-health/` keep their upstream format. A report that is not a review, such as a
 diagnosis or research notes, is outside this shape.
 
+A review skill tells the agent where a saved report goes: `docs/reviews/YYYY-MM-DD-<subject>.md`, or the repository's
+own home for reviews, never with research notes.
+
 ## Rust Code Examples
 
 - Label every Rust code block in a skill with what it must prove: `rust` builds and passes clippy, `rust,run`

@@ -85,7 +85,8 @@ The review is done when all nine steps have run, and each finding cites its evid
 6. **What holds**, only when something specific should survive a rewrite: at most two sentences, with its place
    in the plan.
 
-A clean plan gets the verdict, the scope, and the next checks.
+A clean plan gets the verdict, the scope, and the next checks. When the report is saved in the repository, put it in
+`docs/reviews/YYYY-MM-DD-<subject>.md`, or in the repository's own home for reviews, never with research notes.
 
 ## Attributions
 

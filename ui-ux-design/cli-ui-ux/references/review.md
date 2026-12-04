@@ -98,5 +98,6 @@ carries its evidence.
 6. **What holds**, only when something specific should survive a redesign: at most two sentences, with its
    command or code line.
 
-A tool with no findings gets the verdict, the scope, and the next checks. Write the report where the user asks;
-without a stated path, return it inline rather than writing into the project.
+A tool with no findings gets the verdict, the scope, and the next checks. Write the report where the user asks; without
+a stated path, return it inline rather than writing into the project. When the report is saved in the repository, put it
+in `docs/reviews/YYYY-MM-DD-<subject>.md`, or in the repository's own home for reviews, never with research notes.

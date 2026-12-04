@@ -88,9 +88,10 @@ under Unverified.
 6. **What holds**, only when something specific should survive a revision: at most two sentences, with its
    location.
 
-When the caller asks for an implementation brief, add it last: the fixes as a dependency-ordered task list that a
-later session can carry out without redoing the reasoning. Write a report file only when the caller asks, where
-the repository's conventions keep such records.
+When the caller asks for an implementation brief, add it last: the fixes as a dependency-ordered task list that a later
+session can carry out without redoing the reasoning. Write a report file only when the caller asks. When the report is
+saved in the repository, put it in `docs/reviews/YYYY-MM-DD-<subject>.md`, or in the repository's own home for reviews,
+never with research notes.
 
 A sound architecture gets the verdict, the scope, and the next checks.
 

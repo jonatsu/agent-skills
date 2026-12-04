@@ -131,7 +131,9 @@ those findings. With only predicted ones it stays unverified. The review is done
    recorded quality bar nor a recorded decision to have none, offer to set one, as Set the Bar describes.
 6. **What holds**, only when something specific should survive a revision: at most two sentences, with its location.
 
-Leave out scores, grades, and percentages: they claim a measurement nobody made. A count of findings is fine.
+Leave out scores, grades, and percentages: they claim a measurement nobody made. A count of findings is fine. When the
+report is saved in the repository, put it in `docs/reviews/YYYY-MM-DD-<subject>.md`, or in the repository's own home for
+reviews, never with research notes.
 
 ## Fix
 

@@ -122,8 +122,10 @@ Set each tier against the stated purpose:
   the purpose expects.
 - **Consider:** hardening beyond what the purpose needs. Report at most five, and say how many you left out.
 
-When the purpose is unknown, tier as if the artefact ships, and say so in the finding. The verdict is then
-`Not ready` while any Must fix finding depends on that purpose, because only the owner can settle it.
+When the purpose is unknown, tier as if the artefact ships, and say so in the finding. The verdict is then `Not ready`
+while any Must fix finding depends on that purpose, because only the owner can settle it. When the report is saved in
+the repository, put it in `docs/reviews/YYYY-MM-DD-<subject>.md`, or in the repository's own home for reviews, never
+with research notes.
 
 ## What an audit cannot conclude
 

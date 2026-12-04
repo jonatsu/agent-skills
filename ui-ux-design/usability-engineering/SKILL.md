@@ -158,6 +158,9 @@ A full evaluation writes the report in this order; a quick check uses its own sh
 6. **What holds**, only when something specific should survive a redesign: at most two sentences, with its
    location.
 
+When the report is saved in the repository, put it in `docs/reviews/YYYY-MM-DD-<subject>.md`, or in the repository's own
+home for reviews, never with research notes.
+
 ## Confirm With Users
 
 An expert review predicts problems; only people using the interface confirm them. Say so in every report, and
