@@ -17,12 +17,13 @@ files, such as a prebuilt binary and a script, ignore everything with `*` and re
 
 ## Order for Cache Reuse
 
-Read `build-cache.md` for step ordering, cache mounts, and external cache. Without a cache mount, keep a
-package-index refresh, package installation, and cache cleanup in the same `RUN` instruction, because a later
-deletion leaves the removed bytes in an earlier layer. The package lists live in `/var/lib/apt/lists`; deleting
-`/var/cache/apt` alone leaves them in the layer. With a cache mount, leave the cleanup out, because it
-discards the cache and saves no image space. Keep unrelated commands separate when combining them would obscure
-failures or waste cache reuse; layer count alone is not an optimization target.
+Read `build-cache.md` for step ordering, cache mounts, and external cache. Without a cache mount, keep a package-index
+refresh, package installation, and cache cleanup in the same `RUN` instruction, because a later deletion leaves the
+removed bytes in an earlier layer. Clean the package manager's index and cache in that same `RUN`:
+`rm -rf /var/lib/apt/lists/*` for apt, whose lists live outside `/var/cache/apt`; `dnf clean all` or
+`microdnf clean all` for dnf; and `apk add --no-cache` for apk, which then stores no index at all. With a cache mount,
+leave the cleanup out, because it discards the cache and saves no image space. Keep unrelated commands separate when
+combining them would obscure failures or waste cache reuse; layer count alone is not an optimization target.
 
 ## Separate Build and Runtime Concerns
 
