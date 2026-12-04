@@ -1,9 +1,12 @@
 # Privileged code and bare-metal firmware
 
-Use this reference for code at EL1, EL2, or EL3, and for boot code that runs before an operating system. Facts come\
-from the Arm Architecture Reference Manual for A-profile (DDI 0487 issue M.d), the SMC Calling Convention (DEN0028\
-1.7-EAC1), PSCI (DEN0022 1.3 issue F.b), Trusted Firmware-A (TF-A) `v2.16.0`, Linux `v7.3`, and U-Boot `v2026.10`.\
-Register field positions are for the AArch64 registers named; confirm any other register in the manual.
+Use this reference for A-profile code at EL1, EL2, or EL3, and for A-profile boot code that runs before an operating\
+system. Identify the profile and the execution state before you apply it. An Armv8-R AArch64 core such as the\
+Cortex-R82 runs in a single Security state, uses an MPU at EL2, and uses an MPU or an MMU at EL1, so the\
+Security-state, EL3, TF-A, and early-MMU sections below need that core's own documentation. Facts come from the Arm\
+Architecture Reference Manual for A-profile (DDI 0487 issue M.d), the SMC Calling Convention (DEN0028 1.7-EAC1), PSCI\
+(DEN0022 1.3 issue F.b), Trusted Firmware-A (TF-A) `v2.16.0`, Linux `v7.3`, and U-Boot `v2026.10`. Register field\
+positions are for the AArch64 registers named; confirm any other register in the manual.
 
 ## Contents
 
@@ -57,7 +60,8 @@ a raw image shows sixteen 128-byte slots that mostly hold a branch to a handler.
 The two current-level rows are the EL1t and EL1h style names that Linux and TF-A use (`t` for `SP_EL0`, `h` for\
 `SP_ELx`). A synchronous External abort uses the SError column when `EASE` is set, so check that bit before trusting\
 the slot. Offset 0x400 is where an `svc` from EL0 lands at EL1, and where an `smc` from a lower AArch64 level lands at\
-EL3.
+EL3. The `smc` case holds only when no trap intervenes: with `HCR_EL2.TSC` set, an `smc` at EL1 traps to EL2 and lands\
+in the EL2 table instead.
 
 On entry to an AArch64 level the hardware does the following:
 
@@ -82,21 +86,25 @@ shape.
 
 | EC | Cause | EC | Cause |
 | -- | -- | -- | -- |
-| 0x00 | Unknown reason, including `udf` | 0x20 | Instruction abort from a lower level |
-| 0x01 | Trapped `wfi` or `wfe` | 0x21 | Instruction abort at the same level |
-| 0x07 | SVE, SIMD, or floating-point trap | 0x22 | PC alignment fault |
-| 0x0D | Branch target exception (BTI) | 0x24 | Data abort from a lower level |
-| 0x0E | Illegal execution state | 0x25 | Data abort at the same level |
+| 0x00 | Unknown reason, including `udf` | 0x18 | Trapped `msr`, `mrs`, or system instruction |
+| 0x01 | Trapped `wfi` or `wfe` | 0x19 | Trapped SVE access |
+| 0x07 | Trapped floating-point or Advanced SIMD access | 0x1C | Pointer authentication failure |
+| 0x0D | Branch target exception (BTI) | 0x20 | Instruction abort from a lower level |
+| 0x0E | Illegal execution state | 0x21 | Instruction abort at the same level |
+| 0x11 | `svc` from AArch32 | 0x22 | PC alignment fault |
+| 0x12 | `hvc` from AArch32 | 0x24 | Data abort from a lower level |
+| 0x13 | `smc` from AArch32 | 0x25 | Data abort at the same level |
 | 0x15 | `svc` from AArch64 | 0x26 | SP alignment fault |
 | 0x16 | `hvc` from AArch64 | 0x2F | SError |
 | 0x17 | `smc` from AArch64 | 0x3C | `brk` |
-| 0x18 | Trapped `msr`, `mrs`, or system instruction | 0x1C | Pointer authentication failure |
 
 For `svc` and `hvc` the `ISS` carries the 16-bit immediate in bits 15:0. For a data abort, bit 6 is `WnR` (set for a\
 write) and bits 5:0 are `DFSC`. The fault status values are `0b0001LL` for a translation fault, `0b0010LL` for an\
 access flag fault, and `0b0011LL` for a permission fault, where `LL` is the table level. `0b010000` is a synchronous\
-External abort, `0b010001` is a tag check fault, and `0b100001` is an alignment fault. An abort's address is in\
-`FAR_ELx`.
+External abort, `0b010001` is a tag check fault, and `0b100001` is an alignment fault. A fault address is in\
+`FAR_ELx`, but check that it is valid before you use it. For a synchronous External abort other than one on a\
+translation table walk (status `0b010000`), `ISS` bit 10 is `FnV`, and when it is set `FAR_ELx` holds an unknown value.\
+When address tagging is enabled for the access, bits 63:56 of `FAR_ELx` are also unknown.
 
 `SPSR_ELx` bits 31:28 are `N`, `Z`, `C`, `V`. Bits 9:6 are `D`, `A`, `I`, `F`, bit 4 is 0 for AArch64, and bits 3:0 are\
 the mode:
@@ -203,10 +211,11 @@ Recognize the two sides of a call:
 
 - **Caller (EL1 or EL2).** Code loads `x0` with an FID and `x1`-`x3` with arguments, runs `smc #0` or `hvc #0`, and\
   stores `x0`-`x3` into a result structure. Linux's `__arm_smccc_smc` wrapper runs `smc #0` and then does the stores.
-- **Handler (EL3).** The slot at `VBAR_EL3` + 0x400 (or +0x600) reads `esr_el3`, extracts `EC`, and compares it with\
-  0x17. It saves general registers, tests FID bit 31 and the owning-entity bits, picks a service, calls it, writes\
-  results to the saved `x0`-`x3`, and ends with `eret`. TF-A treats a fast FID with non-zero bits 23:17 as unknown,\
-  then returns -1 in `x0`. The `eret` goes back to the instruction after the `smc`.
+- **Handler (EL3).** The slot at `VBAR_EL3` + 0x400 serves a lower AArch64 level and compares `EC` with 0x17. The slot\
+  at +0x600 serves a lower AArch32 level and compares it with 0x13. TF-A checks both values in its shared exception\
+  code. The handler reads `esr_el3`, saves general registers, tests FID bit 31 and the owning-entity bits, picks a\
+  service, calls it, writes results to the saved `x0`-`x3`, and ends with `eret`. TF-A treats a fast FID with non-zero\
+  bits 23:17 as unknown, then returns -1 in `x0`. The `eret` goes back to the instruction after the `smc`.
 
 ## PSCI function IDs
 
@@ -243,7 +252,7 @@ follows from the level it runs at and the registers it hands on.
 | Stage | Runs at | Recognition |
 | -- | -- | -- |
 | BL1 | EL3, from ROM | Reset entry, cold or warm boot choice, simple vectors that report an exception code in `x0`, loads BL2, then enters Secure EL1. Later it services an `smc` from BL2 |
-| BL2 | Secure EL1 (EL3 in some configurations) | Loads BL31, BL32, and BL33 images, then ends with an `smc` whose `x0` is 4 and `x1` points to an entry-point record |
+| BL2 | Secure EL1, or EL3 when built to run there (`BL2_RUNS_AT_EL3`) | Loads BL31, BL32, and BL33 images. At Secure EL1 it ends with an `smc` whose `x0` is 4 and `x1` points to an entry-point record. At EL3 it jumps to the next image directly, with no `smc` |
 | BL31 | EL3, stays resident | `bl31_entrypoint`, then `bl31_main`, then `el3_exit`. Installs the runtime vectors and runs PSCI and SMC services |
 | BL32 | Secure EL1 | Optional trusted OS, started from BL31 through a dispatcher, called by SMC afterward |
 | BL33 | EL2 if present, else EL1 | Normal-world firmware or bootloader, such as U-Boot, entered by `eret` from BL31 |
@@ -256,8 +265,9 @@ BL31 expects EL3, AArch64, little endian, and all of `DAIF` masked on entry. `x0
 `bl31_entrypoint` that copies `x0`-`x3` into `x20`-`x23` before any call shows this. The entry-point record that BL2\
 builds holds a header, the `pc`, the `spsr`, and the argument registers `x0`-`x7`. The transfer of control is the\
 standard handover: `msr elr_el3, x0`, `msr spsr_el3, x1`, a load of `x0`-`x7` from the record, then `eret` followed by\
-a speculation barrier. Under `BL2_RUNS_AT_EL3` the same code appears in BL2 itself, after the MMU is disabled and\
-`tlbi alle3` runs.
+a speculation barrier. When BL2 runs at EL3, which the build selects with `RESET_TO_BL2` or with the realm management\
+feature, the same handover appears in BL2 itself, after the MMU is disabled and `tlbi alle3` runs, and BL2 contains no\
+`smc` to BL1.
 
 ## Linux boot header and U-Boot hand-over
 
@@ -279,12 +289,13 @@ tree blob and `x1`-`x3` zero, the MMU off, all of `DAIF` masked, and the CPU at 
 `primary_entry` calls `record_mmu_state` and `preserve_boot_args`, builds an identity map, runs `init_kernel_el`, then\
 `__cpu_setup`, then switches the MMU on. `init_kernel_el` reads `CurrentEL` and compares it with 8. At EL2 it sets up\
 the hypervisor state and drops to EL1 with `eret`. A kernel that stays at EL2 installs a stub vector table at\
-`VBAR_EL2` and answers `hvc` calls with `x0` set to 0 (set vectors), 1 (soft restart), 2 (reset vectors), or 3\
-(finalise EL2).
+`VBAR_EL2` and answers `hvc` calls with `x0` set to 0 (set vectors), 1 (soft restart), 2 (reset vectors), 3 (finalise\
+EL2), or 4 (return `ICH_VTR_EL2`). Any other value returns an error code, so an `x0` of 4 is part of the stub and does\
+not mark a different stage.
 
-U-Boot's `_start` is `b reset` or a Linux-style image header, and `reset` first branches to `save_boot_params`, which\
-keeps `x0`-`x3` only when a bloblist is configured. It then uses `switch_el` to set `VBAR_ELn` to its `vectors`, sets\
-`SCR_EL3` bits 3:0 and clears `CPTR_EL3` when at EL3, and branches to its C entry. To boot Linux it calls\
-`armv8_switch_to_el2` with the device tree address as the first argument, which ends in `br x4` to the kernel entry\
-when already at EL2, so the kernel gets `x0` equal to the device tree and `x1`-`x3` equal to zero. As TF-A's BL33,\
-U-Boot is entered at EL2 by an `eret` from BL31.
+U-Boot's `_start` is `b reset`, a Linux-style image header, or a SoC-specific boot0 sequence. Then `reset` first\
+branches to `save_boot_params`, which keeps `x0`-`x3` only when a bloblist is configured. It then uses `switch_el` to\
+set `VBAR_ELn` to its `vectors`, sets `SCR_EL3` bits 3:0 and clears `CPTR_EL3` when at EL3, and branches to its C\
+entry. To boot Linux it calls `armv8_switch_to_el2` with the device tree address as the first argument, which ends in\
+`br x4` to the kernel entry when already at EL2, so the kernel gets `x0` equal to the device tree and `x1`-`x3` equal\
+to zero. As TF-A's BL33, U-Boot is entered at EL2 by an `eret` from BL31.

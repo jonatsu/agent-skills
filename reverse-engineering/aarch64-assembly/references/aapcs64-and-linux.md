@@ -77,9 +77,14 @@ general-register save area and `v0`-`v7` to a vector save area in its frame, the
 | 24 | `gr_offs` | Negative offset from `gr_top` to the next `x` argument |
 | 28 | `vr_offs` | Negative offset from `vr_top` to the next `v` argument |
 
-A `va_arg` fetch loads one of the offset fields. A negative value means the argument is still in a saved register, and\
-zero or positive means it lives on the stack. A branch on the sign of a `w` value loaded from the `va_list` marks a\
-`va_arg`, and the two paths read the register save area and the `stack` pointer.
+A `va_arg` fetch loads one of the offset fields. A value of zero or more means the save area is empty and the argument\
+lives on the stack. A negative value is not enough on its own, because the fetch first aligns the offset (a 16-byte\
+aligned general-register argument rounds it up to a multiple of 16) and adds the argument's size, in 8-byte units for\
+`x` registers and 16-byte units for `v` registers. It stores the advanced offset back, and when that result is above\
+zero the argument overflowed the save area and also lives on the stack. A branch on the sign of a `w` value loaded\
+from the `va_list`, followed by a second test after the add, marks a `va_arg`. The register path reads from the\
+`gr_top` or `vr_top` pointer plus the offset as aligned before the add, and the stack path reads through the `stack`\
+pointer.
 
 ## Stack frames
 

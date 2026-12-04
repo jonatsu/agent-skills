@@ -12,9 +12,9 @@
 - Version: DDI 0487 issue M.d, 30 September 2026
 
 Grounded the instruction semantics and aliases, the register and exception model, the vector offsets, the `ESR_ELx`,\
-`SPSR_ELx`, `SCTLR_EL1`, `TCR_EL1`, and `MAIR_EL1` fields, the system-register encodings, and the\
-pointer-authentication, branch-target, and memory-tagging behavior. The manual is proprietary and its text is not\
-reproduced; its facts are independently expressed.
+`SPSR_ELx`, `SCTLR_EL1`, `TCR_EL1`, `MAIR_EL1`, and `HCR_EL2` fields, the system-register encodings, and the\
+pointer-authentication, branch-target compatibility, and memory-tagging behavior. The manual is proprietary and its\
+text is not reproduced; its facts are independently expressed.
 
 ### Arm: Procedure Call Standard for the Arm 64-bit Architecture
 
@@ -23,8 +23,8 @@ reproduced; its facts are independently expressed.
 - Version: commit `47ff1c95a125e34ada367b497684e5b3fd4670a9`, embedded release `2026Q3`, issued 3 November 2026
 
 Grounded the register roles, the argument and result allocation rules, homogeneous aggregates, the frame record, the\
-stack alignment rules, and the variadic `va_list` layout. The source adds a patent grant with defensive termination. No\
-prose, tables, or artwork were copied or adapted.
+stack alignment rules, and the variadic `va_list` layout and `va_arg` algorithm. The source adds a patent grant with\
+defensive termination. No prose, tables, or artwork were copied or adapted.
 
 ### Arm: ELF for the Arm 64-bit Architecture
 
@@ -53,6 +53,15 @@ subranges, and the Arm Architecture call identifiers. No prose or tables are rep
 Grounded the PSCI function identifiers, the return codes, the `CPU_ON` parameters, and the state of a core after\
 `CPU_ON`. No prose or tables are reproduced.
 
+### Arm: Learn the Architecture, Booting the Cortex-R82 Guide
+
+- Source: <https://developer.arm.com/documentation/109917/0002/About-boot>
+- License: `LicenseRef-Proprietary`
+- Version: document 109917 version 0002, covering Cortex-R82 r1p1, read 2026-12-04
+
+Grounded the profile boundary: the Cortex-R82 runs in a single Security state, uses an MPU at EL2, and uses an MPU or\
+an MMU at EL1. No prose is copied.
+
 ### Linux kernel: arm64 boot, system-call, and exception code
 
 - Source: <https://github.com/torvalds/linux>, `include/uapi/asm-generic/unistd.h`, `scripts/syscall.tbl`,\
@@ -78,12 +87,12 @@ Grounded the arm64 row of the system-call instruction and register table. No pro
 ### Arm: Trusted Firmware-A
 
 - Source: <https://github.com/ARM-software/arm-trusted-firmware>, `docs/design/firmware-design.rst`, `bl1/`, `bl2/`,\
-  `bl31/`, `common/runtime_svc.c`, `include/lib/smccc.h`, `include/arch/aarch64/`
+  `bl31/`, `common/runtime_svc.c`, `include/lib/smccc.h`, `include/arch/aarch64/`, `Makefile`
 - License: `BSD-3-Clause`
 - Version: tag `v2.16.0`, commit `87cc230066271910096e025cf07376dba6c361d8`
 
-Grounded the boot-stage roles and entry conditions, the BL2-to-BL1 call, the `entry_point_info` handover, the runtime\
-vector shape, and the SMC dispatch and unknown-call behavior. No code or prose is copied.
+Grounded the boot-stage roles and entry conditions, the BL2-to-BL1 call, BL2 at EL3, the `entry_point_info` handover,\
+the runtime vector shape, and the SMC dispatch and unknown-call behavior. No code or prose is copied.
 
 ### Das U-Boot
 

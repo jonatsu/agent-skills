@@ -26,8 +26,8 @@ record. A function therefore shows `paciasp`, then `stp x29, x30, ...`, and ends
 
 The signing and authenticating forms for `x30` live in the hint space. They are the numbers 25 (`paciasp`), 27\
 (`pacibsp`), 29 (`autiasp`), and 31 (`autibsp`), with 24, 26, 28, and 30 for the `z` variants that sign with a zero\
-modifier. A disassembler that predates the extension prints `hint #25`, and a core without the extension executes the\
-instruction as a no-op. Read `hint #25` as `paciasp`.
+modifier. The `xpaclri` instruction is `hint #7`. A disassembler that predates the extension prints `hint #25`, and a\
+core without the extension executes the instruction as a no-op. Read `hint #25` as `paciasp`.
 
 When authentication fails, the pointer becomes non-canonical, so a later use faults. With FEAT_FPAC the authenticating\
 instruction raises a PAC Fail exception of class 0x1C itself. A crash at a return or an indirect branch with a\
@@ -40,26 +40,38 @@ descriptor marks as guarded, the first instruction after an indirect branch must
 instruction with implicit BTI behaviour. A violation raises a Branch Target exception of class 0x0D. Outside a guarded\
 page, `bti` executes as a no-op.
 
-| Instruction | Hint | Accepted entry |
-| -- | -- | -- |
-| `bti c` | 34 | A `blr` target, or a `br` through `x16` or `x17` |
-| `bti j` | 36 | A `br` target |
-| `bti jc` | 38 | Either kind |
-| `bti` | 32 | No indirect branch |
+Each indirect branch sets `PSTATE.BTYPE`, and the first instruction at the target must accept that value:
 
-A `blr` target must be `bti c` or `bti jc`. A `br` through a register other than `x16` or `x17` needs `bti j` or\
-`bti jc`. A `br` through `x16` or `x17` accepts `bti c` and `bti j` as well. `paciasp` and `pacibsp` also work as\
-landing pads for a `blr` and for a `br` through `x16` or `x17`. A leading `bti c` is therefore a function entry that\
-something can call by pointer, and a `bti j` inside a function marks a jump-table or computed-goto target. The marker\
-may print as `hint #34` and similar numbers. An ELF file flags support in a `GNU_PROPERTY_AARCH64_FEATURE_1_AND` note\
-that carries separate BTI and PAC bits.
+| `BTYPE` | Set by |
+| -- | -- |
+| `01` | A `br` through `x16` or `x17` in a guarded page, or any `br` in a page that is not guarded |
+| `10` | A `blr` |
+| `11` | A `br` through any other register in a guarded page |
+
+| Instruction | Hint | Accepts |
+| -- | -- | -- |
+| `bti c` | 34 | `BTYPE` `01` and `10` |
+| `bti j` | 36 | `BTYPE` `01` and `11` |
+| `bti jc` | 38 | Every `BTYPE` |
+| `bti` | 32 | No indirect branch |
+| `paciasp`, `pacibsp` | 25, 27 | `BTYPE` `01` and `10`, and `11` only while the `SCTLR_ELx.BT` bit for the level is 0 |
+
+The page that matters for a `br` is the one holding the `br` itself. A `br` from an unguarded stub therefore sets `01`\
+through any register, and a target `bti c` accepts it. A leading `bti c` marks a function entry that something can call\
+by pointer, and a `bti j` inside a function marks a jump-table or computed-goto target. A leading `paciasp` or\
+`pacibsp` is an implicit landing pad, so a function that starts with one needs no `bti c`. The marker may print as\
+`hint #34` and similar numbers. An ELF file flags support in a `GNU_PROPERTY_AARCH64_FEATURE_1_AND` note that carries\
+separate BTI and PAC bits.
 
 ## Memory tagging
 
 The Memory Tagging Extension attaches a 4-bit tag to every 16-byte granule of memory and a matching tag in bits 59:56\
 of a pointer. An access whose pointer tag differs from the memory tag raises a tag check fault, which is a data abort\
 with status `0b010001` when synchronous. Linux enables checking per mapping with `PROT_MTE` and per thread with a\
-`prctl` mode of none, synchronous, or asynchronous.
+`prctl` mode of none, synchronous, or asynchronous. A fourth, asymmetric mode handles reads as the synchronous mode\
+does and writes as the asynchronous mode does. A synchronous fault is a data abort at the access, so the faulting\
+instruction and `FAR_ELx` identify it and the access does not happen. An asynchronous fault surfaces later, as a\
+`SIGSEGV` with no fault address, so the signal location does not identify the offending store.
 
 | Instruction | Effect |
 | -- | -- |
