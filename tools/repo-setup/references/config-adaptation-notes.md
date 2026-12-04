@@ -90,9 +90,10 @@ adapt it when an established repository already carries deliberate conventions.
 Secretlint is a pluggable, opt-in linter for leaked data in working-tree files. Its value next to Betterleaks is the
 rules a credential scanner lacks. `no-homedir` reports the home directory path of the user running it, `no-dotenv`
 reports `.env` files, and `pattern` reports any regular expression or file glob the repository declares, such as email
-addresses or internal host names. The profile enables the first two; add `pattern` per repository, with
-`@secretlint/secretlint-rule-pattern` in the hook's `additional_dependencies`. The `preset-recommend` credential rules
-duplicate Betterleaks, so use them only where Secretlint is the repository's chosen credential scanner.
+addresses or internal host names. The profile enables the first two; add `pattern` per repository, as another rule in
+`.secretlintrc.json`. Secretlint 14 builds `pattern` in, so it needs no package. The `preset-recommend` credential
+rules, built in as well, duplicate Betterleaks, so use them only where Secretlint is the repository's chosen credential
+scanner.
 
 - Run it as a local `language: node` hook with its rule packages in `additional_dependencies`, as the bundled
   `.pre-commit-config.yaml` does. It needs no `package.json` and no Docker. Secretlint publishes no
@@ -114,8 +115,8 @@ duplicate Betterleaks, so use them only where Secretlint is the repository's cho
   spelling out a customer name or internal host publishes that name. A literal that must stay private belongs in a
   configuration outside the repository, passed with `--secretlintrc`.
 - Test every `pattern` rule on a fixture before enabling it. An email pattern whose domain part accepts digits
-  matches the hook's own `"@secretlint/secretlint-rule-pattern@13.1.0"` dependency lines; requiring a
-  letters-only top-level domain, `\.[A-Za-z]{2,}`, avoids that.
+  matches the hook's own `secretlint@14.1.0` dependency line; requiring a letters-only top-level domain,
+  `\.[A-Za-z]{2,}`, avoids that.
 - Secretlint skips `.gitignore`d paths since v13, reads `.secretlintignore` as well, and never scans its own
   `.secretlintrc*` files. Silence a single finding with `allowMessageIds` on the rule, or with
   `secretlint-disable` comments where `secretlint-rule-filter-comments` is enabled.

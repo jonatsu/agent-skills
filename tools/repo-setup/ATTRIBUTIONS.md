@@ -17,9 +17,9 @@ upstream "Reviewing" task also prompted a README staleness check. The current sk
 
 ### azu and contributors: Secretlint
 
-- Source: <https://github.com/secretlint/secretlint>, `README.md` and the rule package READMEs
+- Source: <https://github.com/secretlint/secretlint>, `README.md`, `docs/rules`, and `docs/migrations/v13-to-v14.md`
 - License: `MIT`
-- Version: `4cf087ab0b0ba5d1f121c8a3928cfc7e426d1824`
+- Version: `1ef7689b9fbe1c2e4a13081ef7345332b9eae21a`
 
-The documentation supplied the facts behind the Secretlint guidance: the rule packages and what the Docker image
-and binaries bundle, the CLI options, ignore handling, and output masking. Nothing was copied.
+The documentation supplied the facts behind the Secretlint guidance: the built-in and separate rule packages, what the
+Docker image and binaries bundle, the CLI options, ignore handling, and output masking. Nothing was copied.

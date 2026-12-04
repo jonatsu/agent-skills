@@ -99,9 +99,9 @@ repos:
         language: node
         entry: secretlint --no-glob
         additional_dependencies:
-          - secretlint@13.1.0
-          - "@secretlint/secretlint-rule-no-homedir@13.1.0"
-          - "@secretlint/secretlint-rule-no-dotenv@13.1.0"
+          - secretlint@14.1.0
+          - "@secretlint/secretlint-rule-no-homedir@14.1.0"
+          - "@secretlint/secretlint-rule-no-dotenv@14.1.0"
 
   # Check files for EditorConfig compliance:
   # https://github.com/editorconfig-checker/editorconfig-checker.python
