@@ -96,7 +96,7 @@ trailing-backslash hard break (`\`). A soft wrap is short only in the raw file: 
 line. The backslash, rather than two trailing spaces, stays visible and survives editors that trim whitespace. Where a
 repository already soft-wraps by convention, keep its convention.
 
-Rewrap long prose with the `markdown-tools` skill's `mdwrap.py`, typically right after the Markdown hooks are
+Rewrap long prose with the `markdown-rewrap-and-checks` skill's `mdwrap.py`, typically right after the Markdown hooks are
 enabled on existing documents.
 
 ## Preserve Safety Boundaries

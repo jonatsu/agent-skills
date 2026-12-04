@@ -1,4 +1,4 @@
-"""Behavioral tests for the markdown-tools skill's reflinks.py, run as the command agents call."""
+"""Behavioral tests for the markdown-rewrap-and-checks skill's reflinks.py, run as the command agents call."""
 
 from __future__ import annotations
 
@@ -11,7 +11,7 @@ from pathlib import Path
 
 from skill_locator import skill_directory
 
-SCRIPT = skill_directory("markdown-tools") / "scripts" / "reflinks.py"
+SCRIPT = skill_directory("markdown-rewrap-and-checks") / "scripts" / "reflinks.py"
 
 EXIT_CLEAN = 0
 EXIT_FINDINGS = 1

@@ -1,4 +1,4 @@
-"""Behavioral tests for the markdown-tools skill's Markdown rewrap script."""
+"""Behavioral tests for the markdown-rewrap-and-checks skill's Markdown rewrap script."""
 
 from __future__ import annotations
 
@@ -18,7 +18,7 @@ from mdit_py_plugins.footnote import footnote_plugin
 from mdit_py_plugins.front_matter import front_matter_plugin
 from skill_locator import skill_directory
 
-SCRIPT = skill_directory("markdown-tools") / "scripts" / "mdwrap.py"
+SCRIPT = skill_directory("markdown-rewrap-and-checks") / "scripts" / "mdwrap.py"
 
 EXIT_CLEAN = 0
 EXIT_FINDINGS = 1

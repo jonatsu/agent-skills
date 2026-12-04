@@ -21,7 +21,7 @@ report a vulnerability or how to get a change accepted.
 - `context-architecture` owns the truth audit that checks a document's claims against the tree.
 - `plain-language-writing` owns the sentences. Load it before drafting prose, and finish with its reader-ready pass
   as well as this skill's Before Delivery checks.
-- `markdown-tools` owns mechanical Markdown work. Where the repository wraps lines with trailing-backslash hard
+- `markdown-rewrap-and-checks` owns mechanical Markdown work. Where the repository wraps lines with trailing-backslash hard
   breaks, rewrap a finished document with its `mdwrap.py` rather than by hand.
 
 The README's five questions apply ISO 24495-1:2023's relevant and findable plain-language principles to a stranger

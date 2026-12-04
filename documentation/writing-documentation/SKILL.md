@@ -321,7 +321,7 @@ subject, as in `ADR-0014: Store rendered reports in object storage`.
 
 Link every source the document names. A reader must reach every document they need by following links. A reader who
 needs a text search to find it has hit a defect. Give every reference-link definition a use, and every label
-the body uses a definition. An undefined label renders as plain text. `markdown-tools` checks both.
+the body uses a definition. An undefined label renders as plain text. `markdown-rewrap-and-checks` checks both.
 
 Use reference-style links, with their definitions sorted by label at the foot of the file, when a document links
 one target three or more times, or links enough targets to crowd the prose. Link a target that appears once or

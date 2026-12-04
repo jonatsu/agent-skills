@@ -25,7 +25,7 @@ does not count as a skill's next change.
 - reverse engineering: every skill in `reverse-engineering/`;
 - review: `architecture-review`, `change-review`, `plan-review`;
 - UI and UX: `accessibility-engineering`, `cli-ui-ux`, `usability-engineering`;
-- writing: `markdown-tools`, `mermaid-diagrams`, `writing-for-agents`;
+- writing: `markdown-rewrap-and-checks`, `mermaid-diagrams`, `writing-for-agents`;
 - other: `age-encryption`, `autopilot-run`, `deep-research`, `sops-secrets`.
 
 The recorded passes are in this entry's table, as it stood at `e833a81`.

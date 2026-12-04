@@ -48,7 +48,7 @@ Give it these rules as well:
 Fact-check every explanation a pass adds. Passes asked to explain concepts have written plausible wrong facts.
 Examples include placing a userspace daemon in the kernel and describing a hash tree as covering each image when
 it covers the whole payload. The draft-copy workflow makes this check cheap, because every addition appears in the diff.
-When a pass must leave code untouched, prove every code block unchanged with `markdown-tools`.
+When a pass must leave code untouched, prove every code block unchanged with `markdown-rewrap-and-checks`.
 
 Keep parallel passes on disjoint files. Keep a concurrent formatter or pre-commit run away from files a pass
 is editing.
