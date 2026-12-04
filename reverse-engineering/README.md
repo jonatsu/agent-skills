@@ -31,8 +31,8 @@ carries the essentials for its own job.
 
 ## Use and install
 
-Copy an individual folder into the chosen client's skills directory, or select `reverse-engineering` as the Kasetto\
-source group. The repository's [installation example](../README.md#using-a-skill) describes group selection.
+Copy an individual folder into the chosen client's skills directory, as the repository's\
+[usage notes](../README.md#using-a-skill) describe.
 
 The skills discover relevant tools and recommend missing prerequisites; they do not assume permission to install them.\
 Ghidra supports GUI/MCP and headless routes. Symbolic analysis separates angr from Triton, and custom bytecode machines\

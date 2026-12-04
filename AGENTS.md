@@ -1,14 +1,15 @@
 # AGENTS.md: agent-skills
 
 Instructions for agents working in this repository; `CLAUDE.md` is a symlink to this file. The repository holds
-skill packages and the checks behind `just check`, nothing that installs them. It stands alone: describe it on
-its own terms, and name a repository that installs or consumes these skills only in `TODO.md` and other ledgers
-that track work between the two.
+skill packages and the checks behind `just check`, nothing that installs them. Decide names, layout, and content
+by what serves the skills and their readers; how a tool installs or selects them is that tool's concern, never a
+constraint here. The repository stands alone: describe it on its own terms, and name a repository that installs or
+consumes these skills only in `TODO.md` and other ledgers that track work between the two.
 
 Read the focused source before acting:
 
 - `README.md` describes the layout and how the skills are used.
-- `engineering/README.md` states the intended flow of the core engineering skills, from idea to verified work.
+- `engineering-pipeline/README.md` states the intended flow of the core engineering skills, from idea to verified work.
   Read it before changing a pipeline skill's handoff or scope.
 - `archived/README.md` on the `archived` branch defines the archive procedure, and its "Review is deferred" rows
   record which reviews are still outstanding.
@@ -39,8 +40,8 @@ first fails.
 
 ## Layout
 
-- Each root directory named for a domain, such as `engineering/`, `review/`, or `writing-skills/`, is a skill
-  group with one folder per skill, sometimes inside a subgroup such as `development/python/`.
+- Each root directory named for a subject, such as `engineering-pipeline/`, `python/`, or `documentation/`, is a
+  skill group with one folder per skill.
 - `code-health/` holds the retired brooks skills: kept for a re-review, never deployed.
 - `checks/` holds the validators and checks behind `just check`, with their tests; `tests/` holds the tests for
   scripts bundled inside skills.
@@ -65,20 +66,33 @@ first fails.
   any other. Pushing publishes, so push only when the user asks.
 - Commits use Conventional Commits, `type(scope): subject`, with the scope naming the skill or tool changed.
 
-## Placing a Skill
+## Naming and Placing a Skill
 
-- **By coupling.** Agent-agnostic skills go in a domain at the root. A skill that works with only one agent,
+- **Name the job accurately, first.** A name is `<subject>-<job>`: the tool, language, or artifact a user names,
+  then what the skill does with it, as in `python-testing`, `change-review`, or `sops-secrets`. It covers every
+  branch the body serves and claims none it lacks, because an agent sees only the name and description, without
+  the group folder. A name therefore repeats its group's subject where the job needs it, as `python-testing` does
+  in `python/`. When a scope change makes a name inaccurate, raise a rename.
+- **Then make it easy to remember.** Reuse the collection's job words, so that knowing one name predicts its
+  siblings: `-review` for judging finished work, `-debugging` for finding a failure's cause, `-testing`, `-style`,
+  `-development` for building with a project or framework, and `writing-<artifact>` for producing a document.
+  Spell the job out in words people already say for it, in two or three words, and name a job rather than a
+  person or a phrase addressed to the agent.
+- **Weigh a rename against its readers.** Other skills and this repository's documents cite a skill by name.
+  Rename only when the old name misleads, in its own commit, and update every reference here in that commit.
+- **By coupling.** Agent-agnostic skills go in a subject group at the root. A skill that works with only one agent,
   because it is about that agent's own files or features, goes in a directory named for that agent. No skill
   needs one yet.
-- **Then by subject.** A skill that fits two domains goes where a reader would look first. **A skill name must
+- **Then by subject.** A skill that fits two subjects goes where a reader would look first. **A skill name must
   stay unique across every group**; `just check` fails on a duplicate, because agents receive every skill flat.
+- **Name a group for its subject,** the area its skills work in, in words that say what that is, such as
+  `embedded-linux`, `version-control`, or `documentation`. Groups sit one level under the root, one subject each.
+  A skill that fits no group starts a new one, because a catch-all such as `tools/` or `utilities/` hides what
+  its skills do.
 - **Never by how it is loaded.** Whether an agent lists a skill in every session, loads it on demand, or loads it
   only when the user asks is the installer's choice, made by skill name. No directory or file here encodes it: a
   skill sets no invocation control, such as Claude Code's `disable-model-invocation` or a Codex
   `agents/openai.yaml` policy.
-- **A new group, or emptying one, changes what an installer receives.** A Kasetto entry names one group as its
-  `sub-dir` and finds skills exactly one level below it, so a skill moved into a group no entry names stops
-  reaching that installer. Say so in the commit body.
 
 ## Writing and Reviewing Skills
 
@@ -102,7 +116,8 @@ first fails.
 - Before writing or changing a review skill's report, a Rust code example, or an `ATTRIBUTIONS.md`, read the
   matching section of `docs/skill-conventions.md`. The rust-examples check and the attributions hook fail what
   breaks it.
-- Keep a skill's `description` one inline YAML scalar. Kasetto records a folded one as its marker character.
+- Keep a skill's `description` one inline YAML scalar, because some tools that read frontmatter mishandle a
+  folded one.
 - Ask what a user would have to say for a proposed skill to load, before writing it. Guidance for a moment
   nobody verbalizes, such as whenever someone writes code, belongs in an agent's rules instead; a skill for
   such a moment does not activate, and no wording repairs it.

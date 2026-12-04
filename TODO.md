@@ -41,8 +41,8 @@ as `writing-specs` and `technical-design` do.
 Build a general CI/CD skill covering GitHub Actions and GitLab CI; the user needs it soon (decided 2026-11-18).
 Intended scope on both platforms: pipeline structure, matrix and cache design, self-hosted runners, reusable
 workflows and templates, environments and deployment gates, secrets, artifact retention, and each platform's
-expression or rules language. `tools/github-ops/references/actions-basics.md` stays a short orientation and points
-to the new skill rather than growing into a reference manual.
+expression or rules language. `code-hosting/github-ops/references/actions-basics.md` stays a short orientation and
+points to the new skill rather than growing into a reference manual.
 
 Write independently from primary sources: `netresearch/github-project-skill` uses CC-BY-SA-4.0 for prose
 despite MIT for scripts and assets, so its prose cannot be lifted into this MIT repository.
@@ -206,15 +206,15 @@ Raised 2026-10-11.
 
 ### `usability-engineering` Eval Gaps
 
-The `ui-ux-skills/usability-engineering` evaluation (`docs/evaluations/2026-11-16-usability-skill.md`) has no case for
+The `ui-ux-design/usability-engineering` evaluation (`docs/evaluations/2026-11-16-usability-skill.md`) has no case for
 review mode, the holistic review, or a voice interface, and ran once per model on one client. Add
 a case for each, built on fixtures unlike the existing five, and rerun with at least two repetitions. While
 there, make `evals/grade.py` ignore a report that says it gives no score.
 
 ### `accessibility-engineering` Eval Gaps
 
-The `ui-ux-skills/accessibility-engineering` evaluation (`docs/evaluations/2026-11-16-accessibility-skill.md`) has no case
-for review mode, the quick check and its 300-word cap, a target the user sets at AAA, a document or
+The `ui-ux-design/accessibility-engineering` evaluation (`docs/evaluations/2026-11-16-accessibility-skill.md`) has no
+case for review mode, the quick check and its 300-word cap, a target the user sets at AAA, a document or
 native app under EN 301 549 clauses 10 and 11, or a clean page where the agent finds no failure and must still
 refuse to write "conforms". It ran once per model on one client. Add a case for each, such as a review of a diff
 that adds a sticky header and a 20-pixel icon button, and rerun with at least two repetitions. The description
@@ -249,6 +249,21 @@ unmeasured. Open work:
   ("Instruction Routes" in the global rules; agent-setup `84964278` and `4ab748c5`, live from 2026-11-18 16:20
   +02:00). Run it once at least 100 discovered first reads per agent follow that time, with the same mining
   method as the record.
+
+## Skill Names That Break the Naming Rules
+
+These skills break the rules in `AGENTS.md` "Naming and Placing a Skill". Decide each one on its own: rename it, or
+keep the name because the rename costs more than the old name misleads. A rename follows that section's rule.
+
+- `test-engineer` names a role, not a job, and shares its name with a subagent.
+- `interview-me` and `to-questionnaire` are phrases addressed to the agent.
+- `cc-safety-net` uses "cc", which a newcomer cannot expand.
+- `debug-hardware` and `debug-server-tools` lead with the job, unlike the other `*-debugging` skills.
+- `plain-language-writing` puts "writing" last, unlike the other `writing-*` skills.
+- `mise-tools` does not say what the skill does with mise.
+- `vm-and-bytecode-reverse` uses "reverse" as a noun.
+
+An item leaves this list once it is renamed or its name is kept on purpose.
 
 ## Gaps in Existing Skills
 
@@ -360,7 +375,7 @@ from Cadence's ISA reference and Espressif's ESP-IDF. Write one when a firmware 
 
 ### `tui-ui-ux`, Beside `cli-ui-ux`
 
-Build `tui-ui-ux` beside `ui-ux-skills/cli-ui-ux` for full-screen terminal interfaces: layout, keybindings,
+Build `tui-ui-ux` beside `ui-ux-design/cli-ui-ux` for full-screen terminal interfaces: layout, keybindings,
 focus, resizing, redraw, screen-reader behaviour, and a TUI review order. `cli-ui-ux` covers one-shot commands
 and inline prompts and states full-screen interfaces as out of scope, because they need a different checklist.
 Decided by the user on 2026-11-07 while designing `cli-ui-ux`.
@@ -436,7 +451,7 @@ What the assessment established:
 A skill for making a Pi extension run on oh-my-pi (OMP), and for keeping one extension working on both hosts. Write
 it from OMP's own source for its Pi compatibility layer, verified against the OMP version current at the time.
 The skill is coupled to Pi and OMP, so it goes in an agent-named directory, the first in this repository: decide
-the directory name, and add the new group to the installer's Kasetto entries.
+the directory name.
 
 ## Unevaluated Candidate Sources
 
@@ -447,7 +462,7 @@ sources, record provenance, and decide whether the source overlaps an existing s
 - [wshobson/conductor](https://github.com/wshobson/agents/tree/main/plugins/conductor): inspect as a plugin,
   including agent definitions and commands Kasetto would not deploy as skills.
 - [mkobit/chezmoi-skills](https://github.com/mkobit/chezmoi-skills): compare against our
-  `tools/chezmoi-dotfiles` skill for coverage gaps and better patterns worth writing independently.
+  `developer-environment/chezmoi-dotfiles` skill for coverage gaps and better patterns worth writing independently.
 - [a5c-ai/babysitter](https://github.com/a5c-ai/babysitter): research the `graph` fields in its skills'
   frontmatter and whether our skills should adopt something like them. The user flagged them on 2026-09-30,
   handing over [`jtag-swd-debug`](https://github.com/a5c-ai/babysitter/tree/main/library/specializations/embedded-systems/skills/jtag-swd-debug)
@@ -480,10 +495,10 @@ sources, record provenance, and decide whether the source overlaps an existing s
 
 Decide which skills should also work on Windows. Most skills here target Linux only, and the user needs Windows support
 for some of them later (stated 2026-11-23); macOS is out of scope, because the user does not use it. No skill has been
-assessed yet, and which ones need Windows is unknown. `system-administration/hardware-security-keys` is laid out for the
-addition: each reference keeps its operating-system facts under a `## Linux` heading, so a `## Windows` section can sit
-beside it, while the vendor CLIs that run on both stay in the shared sections. Its `compatibility` field says Linux and
-would change with that section.
+assessed yet, and which ones need Windows is unknown. `secrets-and-encryption/hardware-security-keys` is laid out for
+the addition: each reference keeps its operating-system facts under a `## Linux` heading, so a `## Windows` section can
+sit beside it, while the vendor CLIs that run on both stay in the shared sections. Its `compatibility` field says Linux
+and would change with that section.
 
 ## Deferred Engineering Pipeline Designs
 

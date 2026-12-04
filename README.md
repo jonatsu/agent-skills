@@ -16,21 +16,9 @@ difference. [docs/evaluations/](docs/evaluations/README.md) holds the dated reco
 
 ## Using a skill
 
-Copy a skill's folder, such as `engineering/technical-design/`, into your agent's skills directory, for example
+Copy a skill's folder, such as `engineering-pipeline/technical-design/`, into your agent's skills directory, for example
 `~/.claude/skills/` for Claude Code. The folder needs nothing outside itself. Check the skill's `license` field
 before reusing it; see [Licensing](#licensing).
-
-To install a whole group with [Kasetto](https://github.com/pivoshenko/kasetto), point an entry at this
-repository, pin a commit, and name the group as the `sub-dir`. Kasetto discovers skills exactly one level under
-that directory, so a nested group such as `development/python` needs its own entry:
-
-```yaml
-skills:
-  - source: https://github.com/jonatsu/agent-skills
-    ref: <commit>
-    sub-dir: engineering
-    skills: "*"
-```
 
 ## Working on the skills
 
@@ -55,8 +43,7 @@ licensed.
 
 | Path | Holds |
 | -- | -- |
-| `<domain>/<skill>/` | Skills grouped by subject, such as `engineering`, `review` or `embedded-linux` |
-| `<domain>/<group>/<skill>/` | A closely related set within a domain, such as `development/python` |
+| `<subject>/<skill>/` | Skills grouped by subject, such as `engineering-pipeline`, `python` or `embedded-linux` |
 | `checks/` | The checks behind `just check` and their tests |
 | `tests/` | Tests for scripts bundled inside skills |
 | `docs/` | Evaluation records, findings, plans, and the skill conventions `AGENTS.md` routes to |
@@ -69,7 +56,7 @@ its `ATTRIBUTIONS.md` and ships the upstream licence text as `LICENSE.upstream`.
 
 ## Where to go next
 
-- [Engineering pipeline](engineering/README.md): how the core engineering skills fit together, from an idea to
+- [Engineering pipeline](engineering-pipeline/README.md): how the core engineering skills fit together, from an idea to
   verified work
 - [Reverse engineering](reverse-engineering/README.md): binary and firmware investigation, analysis tools, and
   specialist techniques
