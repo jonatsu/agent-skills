@@ -7,21 +7,23 @@ repository knowledge earns the recurring context cost.
 
 - **Root `AGENTS.md`:** what the repository is, in a few lines; its languages and main tools; the rules every session
   needs; the commands for repository-wide work; and a linked list of the nested files and documents, each with what it
-  covers. Text that applies to one area stays here until the file nears 200 lines; then the largest areas move out.
+  covers. Text that applies to one area stays here until the file passes its budget, about 200 lines; then the largest
+  areas move out.
 - **Nested `AGENTS.md`:** one line saying which work it covers, then that area's commands, conventions, and traps, and
   links to its own documents. Keep it short, repeat nothing from the root, and keep the two from conflicting: a client
   that loads both puts the nearer file later, but none promises which one wins. Example: the root says "Tests use
   pytest; run them with `just test`", and `tests/AGENTS.md` says how the suite is laid out, how to run one test, which
   fixtures exist, and what a new test needs.
-- **`CLAUDE.md`:** a symlink to the `AGENTS.md` beside it, at the root and in every nested directory.
+- **`CLAUDE.md`:** a symlink to the `AGENTS.md` beside it, or, in a checkout without symlinks, a file holding only
+  `@AGENTS.md`, at the root and in every nested directory.
 
 Examples of the split, each a line in the root and the detail in the area's own file:
 
 - `tests/`: the root says "Tests use pytest; run them all with `just test`". `tests/AGENTS.md` gives the suite's
   layout, how to run one test, the shared fixtures, the markers, and what a new test needs.
-- `migrations/`: the root says "Schema changes go through Alembic migrations". `migrations/AGENTS.md` says how to
-  generate one, that an applied migration is never edited, that every upgrade needs its downgrade, and how to try it
-  on a copy of the database.
+- `migrations/`: the root says "Schema changes go through Alembic migrations; never edit an applied migration".
+  `migrations/AGENTS.md` says how to generate one, that every upgrade needs its downgrade, and how to try it on a copy
+  of the database.
 - `deploy/`: the root says "Never apply anything in `deploy/` without asking". `deploy/AGENTS.md` lists the
   environments, the plan and apply commands, where each secret comes from, and how to roll back.
 - `web/` and `server/` in one repository: the root says "TypeScript front end in `web/`, Go back end in `server/`".
@@ -75,8 +77,8 @@ Lines that earn their load, each a different kind of rule:
 - Test everything: `<command>`
 - Lint and format: `<command>`
 - Run: `<command>`
-- Before calling work done: `<command>`. Report work done only once it passes and, after a push, every CI check is
-  green; name any check still running.
+- Before calling work done: `<command>`. Report work done only once it passes and, after a push, every check
+  the repository requires is green; report any check still running or that you can't see.
 
 ## Layout
 

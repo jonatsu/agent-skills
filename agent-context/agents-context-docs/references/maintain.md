@@ -86,8 +86,8 @@ with the agent.
 - The orientation is present and matches the repository: the stack, a command for each repository-wide task, and one
   line per top-level area, linking the area's own `AGENTS.md` where it has one. When the manifest or runner changes,
   update Stack and Commands; when a top-level area appears or goes, update Layout.
-- Every nested file has its `CLAUDE.md` symlink and a list-item link from the root, and a root file over its budget
-  has moved out its largest areas.
+- Every nested file has its `CLAUDE.md` symlink or import and a list-item link from the root, and a root file over its
+  budget has moved out its largest areas.
 - Runnable commands appear early enough to be found, and carry the flags and constraints their runner does not
   state.
 - Boundaries are collected at the top, after what the repository is, so an agent reads what it must never do before

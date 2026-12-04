@@ -11,8 +11,8 @@
   Keep CLAUDE.md as a symlink to this file:  ln -s AGENTS.md CLAUDE.md
   Never use `ln -sf`. If CLAUDE.md already exists as a real file, reconcile the two
   by hand instead. Delete this comment once the symlink is in place.
-
-  Detail that applies to one area stays here until this file nears 200 lines. Then move the largest areas into
+  Detail that applies to one area stays here until this file passes its budget, about 200 lines. Then move the
+  largest areas into their own AGENTS.md, from AGENTS.nested.template.md, and link each from here.
   their own AGENTS.md, from AGENTS.nested.template.md, and link each from here.
 
   Every line below should provide something the agent cannot get by reading the repo.
@@ -52,8 +52,8 @@ that area's AGENTS.md once it has one.>
 - Test everything: `<command>`
 - Lint and format: `<command>`
 - Run: `<command>`
-- Before calling work done: `<command>`. Report work done only once it passes and, after a push, every CI
-  check is green; name any check still running.
+- Before calling work done: `<command>`. Report work done only once it passes and, after a push, every check
+  the repository requires is green; report any check still running or that you can't see.
 
 ## Layout
 

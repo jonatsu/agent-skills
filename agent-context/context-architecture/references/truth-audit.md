@@ -84,7 +84,8 @@ usually need one owner and two pointers, not three edits.
   `AGENTS.md`, creating it with a `CLAUDE.md` symlink when it is missing, and replace them at the root with a link
   line. Give the exact move in the finding, and offer to apply the moves once the report is read. A must-follow rule
   stays at the root as one line when an agent can break it from outside the area, or when breaking it is a security or
-  data-loss defect. Area text in a root file within its budget is not a finding.
+  data-loss defect. Area text in a root file within its budget is not a finding. Count only the passages that apply to
+  that area alone: orientation lines and repository-wide rules that name a path stay.
 - **No update path:** nothing tells whoever changes the underlying truth to change this document. Propose a
   change-time note beside the source, such as "update the setup guide when changing this file", rather than a
   one-off correction.

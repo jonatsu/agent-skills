@@ -86,11 +86,13 @@ Always report as a finding, at the tier its consequence sets:
 
 - a root instruction file without its orientation, or one whose stack, commands, or layout no longer match the
   repository;
-- **Area content in an over-budget root file:** when the root file is over its budget, each area the checker names is
-  a Should fix finding, largest first. Its fix is the move: put the area's passages in its `AGENTS.md`, creating it with
-  a `CLAUDE.md` symlink when it is missing, and replace them at the root with a link line. Give the exact move in the
+- **Area content in an over-budget root file:** when the root file is over its budget, each area the checker names is a
+  Should fix finding, largest first. Its fix is the move: put the area's passages in its `AGENTS.md`, creating it with a
+  `CLAUDE.md` symlink when it is missing, and replace them at the root with a link line. Give the exact move in the
   finding, and offer to apply the moves once the report is read. A one-line must-follow rule stays at the root, as
-  [maintain.md](maintain.md) describes. Area text in a root file within its budget is not a finding;
+  [maintain.md](maintain.md) describes. Area text in a root file within its budget is not a finding. The warning counts
+  lines that name a path, so treat it as a candidate: read those lines, and move only the passages that apply to that
+  area alone. Orientation lines and repository-wide rules that name a path stay.;
 - an instruction file that has accumulated incident narrative, dated measurements, commit identifiers, or
   superseded-state history in place of imperative rules, and the always-loaded cost that imposes;
 - a file that includes another, such as through an `@path` import, and also restates, summarizes, or points

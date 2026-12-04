@@ -42,8 +42,9 @@ Use [templates.md](templates.md), `../assets/AGENTS.template.md` for the root fi
 `../assets/AGENTS.nested.template.md` for a subtree file, only when their shapes save work. Remove every unused section
 and placeholder.
 
-Create the canonical file without replacing existing content. Create symlinks without force, one `CLAUDE.md` beside
-the root file and one beside every nested file. Keep hand-maintained text outside marked generated regions. Link every
+Create the canonical file without replacing existing content. Create each `CLAUDE.md` without force, one beside
+the root file and one beside every nested file: a symlink, or the `@AGENTS.md` import where the checkout has no
+symlinks. Keep hand-maintained text outside marked generated regions. Link every
 nested file from the root with a plain list item, `- [<dir>/AGENTS.md](<dir>/AGENTS.md): <what it covers>.`, because
 Codex and Pi never load a file below the working directory. Keep a must-follow rule as one line in the root file when
 an agent can break it from outside its subtree, or when breaking it is a security or data-loss defect, and put its
@@ -61,7 +62,8 @@ each target client loads by itself (see "What Loads by Itself and What Needs a R
 Verify that:
 
 - every intended client reaches the appropriate context through a documented or observed path;
-- every symlink resolves and remains inside the intended repository boundary;
+- every `CLAUDE.md` symlink resolves and remains inside the intended repository boundary, or the file holds only
+  `@AGENTS.md`;
 - all referenced commands and paths exist;
 - the root links every nested file with a list item, because Codex and Pi never load a file below the working directory;
 - no conflicting instructions or placeholders remain; and
