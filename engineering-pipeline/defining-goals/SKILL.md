@@ -1,6 +1,6 @@
 ---
 name: defining-goals
-description: Define goals and the constraints they must respect, at two scales, a project's lasting goals and constraints (purpose, success signals, scope, limits, who decides), set up, retrofitted, or revisited, wired into README and AGENTS.md; or one run's measurable finish line, armed in the goal loop (/goal, /autopilot, create_goal). Use to set up, state, revisit, or tidy a project's goals, constraints, or purpose, to check that they do not conflict, or to set a goal before autopilot work; not for unformed ideas (idea-brainstorming), acceptance criteria (writing-specs), implementation plans (implementation-planning), or ordinary tasks.
+description: Define goals and the constraints they must respect, at two scales, a project's lasting goals and constraints (purpose, success signals, scope, limits, who decides), set up, retrofitted, or revisited, wired into README and AGENTS.md; or one run's measurable finish line, armed in the goal loop (/goal, create_goal). Use to set up, state, revisit, or tidy a project's goals, constraints, or purpose, to check that they do not conflict, or to set a goal before autopilot work; not for unformed ideas (idea-brainstorming), acceptance criteria (writing-specs), implementation plans (implementation-planning), or ordinary tasks.
 license: Apache-2.0
 metadata:
   author: Joonas Onatsu
