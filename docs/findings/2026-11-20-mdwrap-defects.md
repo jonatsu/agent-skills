@@ -1,7 +1,7 @@
 # mdwrap Defects
 
-Date: 2026-11-20. Status: every defect below is fixed in `markdown-tools`' `scripts/mdwrap.py`, or kept as a tested
-limitation; the tests in `tests/test_markdown_tools_mdwrap.py` reproduce each one.
+Date: 2026-11-20. Status: every defect below is fixed in `markdown-rewrap-and-checks`' `scripts/mdwrap.py`, or kept as a
+tested limitation; the tests in `tests/test_markdown_rewrap_and_checks_mdwrap.py` reproduce each one.
 
 The earlier `mdwrap.py`, then in `repo-management`, found Markdown structure line by line with regular expressions. It
 had no model of containers, such as block quotes and list items, or of inline spans, such as code spans and links.
