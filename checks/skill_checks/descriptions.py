@@ -1,7 +1,7 @@
-"""Kasetto-compatible source-text checks for skill descriptions.
+"""Source-text checks for skill descriptions.
 
-Kasetto records a folded or literal block scalar as its marker character rather than the text, so a
-description must stay one inline scalar."""
+A tool that reads frontmatter as text rather than through a YAML parser sees only the marker character of a folded
+or literal block scalar, so a description must stay one inline scalar."""
 
 import re
 from pathlib import Path
@@ -61,7 +61,7 @@ def _check_description(source: SkillSource) -> DescriptionFinding | None:
     if raw_value.startswith(("|", ">")):
         return DescriptionFinding(
             source,
-            "description uses a block scalar; Kasetto records the marker, not the text",
+            "description uses a block scalar; keep it one inline scalar",
         )
     if len(raw_value) > 1 and raw_value[0] == raw_value[-1] and raw_value[0] in {'"', "'"}:
         raw_value = raw_value[1:-1]

@@ -1,7 +1,7 @@
-"""Fail when two deployable skills share a name.
+"""Fail when two skills share a name.
 
-Kasetto deploys every skill flat into an agent's skills directory, so two packages with one name collide: the
-last one wins silently, or two locks prune each other's copy. Names must be unique across every deployable group.
+An agent sees every skill by name, in one flat list without its group folder, so two skills with one name cannot
+be told apart. Names must be unique across every group.
 """
 
 from __future__ import annotations
