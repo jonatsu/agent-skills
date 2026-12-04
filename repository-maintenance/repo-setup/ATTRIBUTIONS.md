@@ -34,5 +34,5 @@ Docker image and binaries bundle, the CLI options, ignore handling, and output m
 - Version: `9e77c1e457d19f066f2552c761d80c769ab958d4`
 
 Adapted as `assets/.githooks/commit-msg`: the trailer and footer patterns. Changes: POSIX `sh` instead of Bash, an
-editable list of refused trailer keys, comment lines and the `git commit -v` diff left out of the match, and the C
-locale for the capital-letter test.
+editable list of refused trailer keys, comment lines and the `git commit -v` diff left out of the match, optional space
+before a trailer's colon, and a six-word limit on footer lines in place of the capital-letter test.
