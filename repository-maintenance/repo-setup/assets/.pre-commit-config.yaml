@@ -10,11 +10,15 @@
 # files/exclude use Python regex; prefer `types` `types_or` for file selection first,
 # extension/regex matching last.
 
+# pre-push reruns every checking hook on the files a push changes, which catches commits made before the
+# hooks were installed or with --no-verify. A hook that rewrites files stays at `stages: [pre-commit]`.
 default_install_hook_types:
   - pre-commit
+  - pre-push
 
 default_stages:
   - pre-commit
+  - pre-push
 
 repos:
   # Some out-of-the-box hooks for pre-commit:
@@ -71,6 +75,8 @@ repos:
     rev: "v1.10.1"
     hooks:
       - id: betterleaks
+        # It scans the staged diff, which a push doesn't have.
+        stages: [pre-commit]
 
   # ALTERNATIVE secrets scanner — Gitleaks. Betterleaks is the successor, from
   # the same maintainers, so prefer the block above. Swap this in when the repo

@@ -1,0 +1,15 @@
+#!/bin/sh
+# shellcheck shell=sh
+# Runs the repository's checks before a push, so a failure stops here rather than in CI.
+# Wire it as .githooks/pre-push with `git config core.hooksPath .githooks`. It checks the
+# working tree as it stands, uncommitted changes included, not only the commits being pushed.
+
+# Replace the body with the repository's own lint or check recipe, from its task runner.
+run_checks() {
+  make lint
+}
+
+if ! run_checks; then
+  echo "pre-push: the checks failed; fix them and push again." >&2
+  exit 1
+fi

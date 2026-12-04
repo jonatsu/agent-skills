@@ -3,6 +3,9 @@
 - Author: Joonas Onatsu
 - License: `MIT`
 
+The `commit-msg` hook is adapted from BSD-3-Clause material, whose license requires its copyright and permission notice
+to travel with it: keep `LICENSE.upstream-netbird` with the skill.
+
 ## Third-party Sources
 
 ### Leonardo Flores: crafting-effective-readmes skill
@@ -23,3 +26,13 @@ upstream "Reviewing" task also prompted a README staleness check. The current sk
 
 The documentation supplied the facts behind the Secretlint guidance: the built-in and separate rule packages, what the
 Docker image and binaries bundle, the CLI options, ignore handling, and output masking. Nothing was copied.
+
+### NetBird GmbH and authors: NetBird commit-msg hook
+
+- Source: <https://github.com/netbirdio/netbird>, `.githooks/commit-msg`
+- License: `BSD-3-Clause`
+- Version: `9e77c1e457d19f066f2552c761d80c769ab958d4`
+
+Adapted as `assets/.githooks/commit-msg`: the trailer and footer patterns. Changes: POSIX `sh` instead of Bash, an
+editable list of refused trailer keys, comment lines and the `git commit -v` diff left out of the match, and the C
+locale for the capital-letter test.

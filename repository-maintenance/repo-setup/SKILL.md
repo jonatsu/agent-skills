@@ -65,7 +65,16 @@ CONTRIBUTING, SECURITY, CODE_OF_CONDUCT, the issue and pull request templates, a
   `pre-commit autoupdate` before first use, unless the user or repository pins them for a reason. Secretlint, configured
   by `.secretlintrc.json`, catches what a credential scanner does not look for: the committing user's home path and
   `.env` files. It needs Node.js 22 or later. When the user wants more data kept out of commits, such as email
-  addresses or internal host names, add pattern rules. The adaptation notes below describe how.
+  addresses or internal host names, add pattern rules. The adaptation notes below describe how. It installs a pre-push
+  hook too, which reruns every checking hook on the files a push changes, so a lint failure stops at the push rather
+  than reaching the remote. Keep a hook that rewrites files at `stages: [pre-commit]`.
+- `.githooks/`: for a repository that doesn't use the pre-commit framework. `pre-push` runs the repository's own lint or
+  check recipe before every push: take the command from its runner, such as `make lint`, `just check`, or
+  `npm run lint`, and set it up by default. `commit-msg` refuses attribution trailers and "Generated with <tool>"
+  footers. Add it only when the user wants them kept out: it stops an accidental trailer before it needs a history
+  rewrite. Wire them with a recipe that runs `git config core.hooksPath .githooks`, and keep both executable. While
+  `core.hooksPath` is set, `pre-commit install` refuses to run, so a repository on the framework wires `commit-msg` as a
+  local hook at `stages: [commit-msg]` instead.
 - `.shellcheckrc`: The companion to the ShellCheck hook above, and the one place its options belong. The hook, an editor
   extension, and a direct CLI run all read it, so per-tool arguments drift apart. The bundled profile enables every
   optional check and disables two by name, with the reason attached to each. Adopting it in an established repository
@@ -118,6 +127,7 @@ Check the exact files changed:
 - the official ignore templates were used when applicable;
 - configurations contain no unresolved placeholders or settings for tools the repository does not use;
 - formatting and linting configurations reach a clean second pass on representative files;
+- the pre-push hook runs, and fails on a planted lint error;
 - repository checks pass without weakening existing gates.
 
 Report exact validation results and untested environments.
@@ -125,8 +135,9 @@ Report exact validation results and untested environments.
 ## Assets
 
 Repository configuration: `.editorconfig`, `.gitattributes`, `.pre-commit-config.yaml`, `.markdownlint-cli2.jsonc`,
-`.mdformat.toml`, `.secretlintrc.json`, `.shellcheckrc`, `.yamlfmt.yaml`, and `.yamllint.yaml`.
+`.mdformat.toml`, `.secretlintrc.json`, `.shellcheckrc`, `.yamlfmt.yaml`, and `.yamllint.yaml`. Git hooks:
+`.githooks/pre-push` and `.githooks/commit-msg`.
 
 ## Provenance
 
-See [ATTRIBUTIONS.md](ATTRIBUTIONS.md) for the sources behind the Secretlint guidance.
+See [ATTRIBUTIONS.md](ATTRIBUTIONS.md) for the sources behind the Secretlint guidance and the `commit-msg` hook.
