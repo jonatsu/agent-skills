@@ -308,6 +308,18 @@ directories. Also cover special targets such as `.DELETE_ON_ERROR`, and debuggin
 (MIT, read 2026-11-26) is a mostly sound outline. Its advice to order prerequisites by how often they change
 has no basis in the manual.
 
+### Git Town
+
+No skill covers [Git Town](https://www.git-town.com/introduction.html) (MIT, latest release `v24.2.0`, read
+2026-12-05), a CLI that layers a branch workflow over Git: creating, syncing, proposing, and shipping feature
+branches, stacked branches, and branch types such as perennial, prototype, and parked. Write it from the Git Town
+documentation and its `.git-branches.toml` reference (<https://www.git-town.com/configuration-file>). Cover setting
+up that file for a repository, the everyday commands, sync and ship strategies, and stacked changes, and say where it
+hands to `git-commits-and-recovery`, `using-git-worktrees`, and `github-ops`. NetBird's
+[`.git-branches.toml`](https://github.com/netbirdio/netbird/blob/9e77c1e457d19f066f2552c761d80c769ab958d4/.git-branches.toml)
+is a worked example: squash-merge shipping, merge sync for feature branches, rebase for perennial ones, and release
+branches matched as perennial by regex.
+
 ### Embedded Firmware
 
 The collection has MCU debugging (`mcu-firmware-debugging`) and firmware C style (`c-cpp-style`'s
