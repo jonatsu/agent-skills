@@ -1,5 +1,5 @@
 ---
-name: direnv-nix-direnv
+name: direnv-nix-shells
 description: "Set up and debug direnv with nix-direnv for cached, garbage-collection-protected Nix development shells. Use when writing or fixing an .envrc with use flake or use nix, when a devshell will not load or re-evaluates on every cd, when caching or GC roots are not working, when configuring direnv.toml or direnv allow trust, or when installing nix-direnv through home-manager, NixOS, or nix profile."
 license: MIT
 metadata:
