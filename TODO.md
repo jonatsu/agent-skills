@@ -99,15 +99,6 @@ description unchanged: in headless main sessions it loads on every substantive G
 description scored no better (`docs/evaluations/2026-11-16-github-and-history-triggers.md`). Short questions such
 as "did the latest run pass?" still rarely load it.
 
-### Recount `plain-language-writing` Loads
-
-The 2026-11-16 usage count (`docs/evaluations/2026-11-16-skill-usage.md`) found the skill, then named
-`writing-for-humans`, loaded in only 5 main sessions across 1,245 transcripts, although agents write prose people read
-in most sessions. Its description now triggers before any such writing, and the writing, commit, and GitHub skills tell
-agents to load it instead of pointing to it for depth. From 2026-12-04, two weeks after that change, recount its loads
-under both names with the same method and compare. If loads stay rare, measure the description with a trigger
-evaluation.
-
 ## Pre-commit Stash Wipes Parallel Subagents' Edits
 
 Find a fix, in any repository, for commits that lose edits other agents are making in the same working tree.
