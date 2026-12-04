@@ -64,8 +64,9 @@ Fixture skills stay out of normal skill discovery, because a client that catalog
 each as a `SKILL.md.fixture` template or outside deployed discovery paths. Materialize it as `SKILL.md` only in a fresh,
 isolated workspace, with the case's declared resources at their original relative paths. Leave source and deployed
 templates unchanged. Check the intended clients for accidental fixture exposure. Report a client whose catalog cannot be
-inspected as a verification limit. Keep expected outcomes and grading material out of the candidate workspace unless the
-case supplies them as task evidence.
+inspected as a verification limit. Keep expected outcomes and grading material out of every arm's reach unless the case
+supplies them as task evidence. That includes copies inside the candidate package, such as its `evals/` files, so
+stage a candidate without them. Before the first run, prove the boundary with a read probe from inside the arm.
 
 ## Preflight the Harness
 

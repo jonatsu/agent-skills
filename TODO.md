@@ -319,18 +319,6 @@ first four landed in `685fbb7`; these five remain. Each closes when the named sk
 A read-only Codex review of `skill-forge` on 2026-12-04 (`codex exec`, Codex CLI 0.172.0) raised these. Each closes
 when the package carries the fix, with a test for each script change.
 
-- The rubric gives `Ready` when no Must fix finding is open, while an unperformed validator is only reported, so an
-  unchecked package can earn the same verdict as a checked one. Record each applicable hard gate as passed, failed, or
-  unverified, and allow `Ready` only when every one passed. Use the target repository's validation recipe when it has
-  one.
-- In a self-evaluation the evaluated arm receives the candidate's package path, and the package's `evals/*.json` hold
-  the prompts and expected outcomes. `references/full-evaluation.md` should require the harness to deny every arm
-  grader-only material, including copies inside the candidate, and to prove it with a read probe before the first run.
-- `scripts/quick-validate.py` rejects only a literal `..`, so a symlink that resolves outside the package passes. It
-  also ignores angle-bracket link destinations, scans only `SKILL.md`, reads YAML `null` as the string `"None"` for
-  author and license, and misses the `<current-author>` placeholder from `assets/ATTRIBUTIONS.template.md`.
-- `scripts/init-skill.py` writes the author unquoted, so a value such as `Docs: Platform` breaks the frontmatter. It
-  creates the directory before writing, so a failed write leaves a partial scaffold that blocks a retry.
 - No step covers renaming, splitting, merging, or retiring a skill: inventory callers, sibling dependencies, routing
   cases, and provenance, map every supported request to an owner, and account for every old-name reference.
 - The pre-write sweep in `references/authoring.md` makes a focused edit read every reference and apply every finding;

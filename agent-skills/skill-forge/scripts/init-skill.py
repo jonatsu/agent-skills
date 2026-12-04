@@ -35,6 +35,28 @@ def discover_author() -> str | None:
     return result.stdout.strip() or None
 
 
+def yaml_quote(value: str) -> str:
+    """Return ``value`` as a YAML double-quoted scalar that parses back to the same string.
+
+    Always quoting keeps a value such as ``Docs: Platform``, ``null``, or ``a # b``
+    from being read as syntax or as another type. Control characters, line
+    separators, and other unprintable characters become escapes, so the scalar
+    stays on one line.
+    """
+    pieces = ['"']
+    for character in value:
+        if character in '"\\':
+            pieces.append("\\" + character)
+        elif character.isprintable() and character not in "\u0085\u2028\u2029":
+            pieces.append(character)
+        elif ord(character) <= 0xFFFF:
+            pieces.append(f"\\u{ord(character):04x}")
+        else:
+            pieces.append(f"\\U{ord(character):08x}")
+    pieces.append('"')
+    return "".join(pieces)
+
+
 def render_skill(
     skill_name: str,
     author: str,
@@ -52,9 +74,10 @@ def render_skill(
         repository: Repository the skill serves; required when scope is repo-local.
 
     Returns:
-        The SKILL.md text, still carrying its scaffold placeholders.
+        The SKILL.md text, still carrying its scaffold placeholders. Author and
+        license are quoted YAML scalars, so any string round-trips.
     """
-    metadata = f"  author: {author}\n"
+    metadata = f"  author: {yaml_quote(author)}\n"
     opening = "[TODO: State the skill's purpose and essential instructions.]"
     if scope == "repo-local":
         metadata += "  scope: repo-local\n"
@@ -66,7 +89,7 @@ def render_skill(
     return f"""---
 name: {skill_name}
 description: "[TODO: State what the skill does and when to use it.]"
-license: {license_id}
+license: {yaml_quote(license_id)}
 metadata:
 {metadata}---
 
@@ -116,15 +139,55 @@ def init_skill(
         return None
 
     skill_dir = Path(path).resolve() / skill_name
-    if skill_dir.exists():
+    # A dangling symlink does not "exist" but still occupies the name.
+    if skill_dir.exists() or skill_dir.is_symlink():
         print(f"Error: skill directory already exists: {skill_dir}", file=sys.stderr)
         return None
 
-    skill_dir.mkdir(parents=True)
+    # Validate and render before touching the disk, so bad input cannot leave a partial scaffold.
+    # A lone surrogate, which undecodable command-line bytes become, is not valid in a YAML document.
+    for value in (author, license_id, repository or ""):
+        try:
+            value.encode("utf-8")
+        except UnicodeEncodeError:
+            print("Error: author, license, and repository must be valid UTF-8 text.", file=sys.stderr)
+            return None
     content = render_skill(skill_name, author, license_id, scope, repository)
-    (skill_dir / "SKILL.md").write_text(content, encoding="utf-8")
+
+    missing_directories: list[Path] = []
+    probe = skill_dir
+    while not probe.exists():
+        missing_directories.append(probe)
+        probe = probe.parent
+    missing_directories.reverse()
+    created_directories: list[Path] = []
+    skill_md = skill_dir / "SKILL.md"
+    try:
+        for directory in missing_directories:
+            directory.mkdir()
+            created_directories.append(directory)
+        skill_md.write_text(content, encoding="utf-8")
+    except OSError as error:
+        _remove_created(created_directories, skill_md)
+        print(f"Error: cannot create skill at {skill_dir}: {error}", file=sys.stderr)
+        return None
     print(f"Skill '{skill_name}' initialized at {skill_dir}")
     return skill_dir
+
+
+def _remove_created(directories: list[Path], skill_md: Path) -> None:
+    """Undo a failed scaffold, removing only what this run created.
+
+    ``rmdir`` refuses a non-empty directory, so anything another process added
+    meanwhile survives, and a directory that already existed is never in the list.
+    """
+    if skill_md.parent in directories:
+        skill_md.unlink(missing_ok=True)
+    for directory in reversed(directories):
+        try:
+            directory.rmdir()
+        except OSError:
+            break
 
 
 def main() -> None:

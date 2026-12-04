@@ -45,7 +45,9 @@ uv run <skill-forge-root>/scripts/quick-validate.py <skill-directory>
 
 The policy validator exits 0 for a valid skill, 1 for policy failures, and 2 for invalid invocation. Name the
 exact validator behind each result. A substitute validator is not equivalent to the specification validator,
-since each misses what the other checks. When a validator cannot run, report it as unperformed. A passing
+since each misses what the other checks. Record each applicable gate as passed, failed, or unverified. An unverified
+gate rules out `Ready`; name it in the verdict sentence and the check that would settle it. Where the target
+repository has its own validation recipe, run that instead of the bundled pair. A passing
 structural check says nothing about behavior.
 
 ## Review Tiers
@@ -87,7 +89,7 @@ Report the verdict as one of three words, then one sentence in the skill's terms
 
 | Verdict | Condition |
 | -- | -- |
-| `Ready` | No Must fix finding is open. |
+| `Ready` | Every applicable hard gate passed, and no Must fix finding is open. |
 | `Ready after changes` | Fixing the listed findings makes the skill ready, with no rework. |
 | `Not ready` | It needs rework, such as a split or a redesign, or a decision the findings cannot settle. |
 
