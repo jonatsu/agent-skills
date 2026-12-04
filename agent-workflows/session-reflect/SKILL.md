@@ -26,7 +26,6 @@ keeps memory, user and project instructions, and session logs, and any step only
 | -- | -- |
 | Claude Code | [references/claude-code.md](references/claude-code.md) |
 | Codex CLI | [references/codex.md](references/codex.md) |
-| GitHub Copilot CLI | [references/copilot-cli.md](references/copilot-cli.md) |
 | Oh-My-Pi | [references/oh-my-pi.md](references/oh-my-pi.md) |
 
 For any other agent, find the same facts in its own documentation, and say in the report which ones you could

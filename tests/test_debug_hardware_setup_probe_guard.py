@@ -106,16 +106,6 @@ class ProbeGuardRuleTests(unittest.TestCase):
 class ProbeGuardHarnessTests(unittest.TestCase):
     """Each harness gets its own answer shape, and payloads it cannot read pass."""
 
-    def test_copilot_asks_in_flat_form_with_string_tool_args(self) -> None:
-        payload = {"toolName": "bash", "toolArgs": json.dumps({"command": "pyocd erase --chip"})}
-        result = _run(payload, "copilot")
-        self.assertEqual(result.returncode, EXIT_ALLOW)
-        self.assertEqual(json.loads(result.stdout)["permissionDecision"], "ask")
-
-    def test_copilot_accepts_object_tool_args(self) -> None:
-        payload = {"toolName": "bash", "toolArgs": {"command": "nrfjprog --recover"}}
-        self.assertEqual(json.loads(_run(payload, "copilot").stdout)["permissionDecision"], "ask")
-
     def test_codex_denies_with_exit_2_and_a_reason_on_stderr(self) -> None:
         payload = {"tool_name": "Bash", "tool_input": {"command": "probe-rs erase --chip RP2040"}}
         result = _run(payload, "codex")
@@ -128,9 +118,9 @@ class ProbeGuardHarnessTests(unittest.TestCase):
         self.assertEqual(_run(payload).stdout, "")
 
     def test_unreadable_payload_passes(self) -> None:
-        for payload in ("not json", "[]", json.dumps({"toolName": "bash", "toolArgs": "{broken"})):
+        for payload in ("not json", "[]", json.dumps({"tool_name": "Bash", "tool_input": "pyocd erase"})):
             with self.subTest(payload=payload):
-                result = _run(payload, "copilot")
+                result = _run(payload)
                 self.assertEqual(result.returncode, EXIT_ALLOW)
                 self.assertEqual(result.stdout, "")
 

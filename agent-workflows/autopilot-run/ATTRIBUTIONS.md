@@ -18,12 +18,6 @@
 - License: `Apache-2.0`
 - Version: tag `rust-v0.169.0`
 
-### GitHub: Copilot CLI bundle and documentation
-
-- Source: <https://docs.github.com/en/copilot/concepts/agents/copilot-cli/autopilot>, and the Copilot CLI package
-- License: `LicenseRef-Proprietary`
-- Version: Copilot CLI 1.0.114, read 2026-11-19
-
 ### can1357: Oh-My-Pi package and source
 
 - Source: <https://github.com/can1357/oh-my-pi>, npm package `@oh-my-pi/pi-coding-agent`

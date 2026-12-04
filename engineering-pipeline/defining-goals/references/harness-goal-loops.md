@@ -1,17 +1,15 @@
 # Harness Goal Loops
 
 How each harness sets, forwards, and judges a goal. Find your harness by the tools you hold and your system
-prompt, then follow its section. Current known: Claude Code 2.1.326, Codex CLI 0.169.0, GitHub Copilot CLI
-1.0.114 and Oh-My-Pi 18.22.0, checked 2026-11-19 by reading each harness's source, bundle, or documentation.
-Confirm a detail that matters with the harness's `/help`, its `--help`, or its changelog, because these features
-change between releases.
+prompt, then follow its section. Current known: Claude Code 2.1.326, Codex CLI 0.169.0 and Oh-My-Pi
+18.22.0, checked 2026-11-19 by reading each harness's source, bundle, or documentation. Confirm a detail that matters
+with the harness's `/help`, its `--help`, or its changelog, because these features change between releases.
 
 ## Contents
 
 - Codex CLI
 - Oh-My-Pi
 - Claude Code
-- GitHub Copilot CLI
 - A harness with no goal loop
 
 ## Codex CLI
@@ -77,22 +75,6 @@ it is absent under `-p`, in background sessions, and in subagents.
   or an unrecoverable account or model error. `PauseGoal`, where present, hands the user a blocker only they can
   remove. A met goal clears itself, so success leaves the user nothing to clear.
 - **Subagents:** the judge never runs for them, and they do not see the goal.
-
-## GitHub Copilot CLI
-
-`/goal` is an alias of `/autopilot`, and you cannot set an objective yourself.
-
-- **Set:** hand the user `/autopilot <objective>`. A credit limit is `--max-ai-credits <N>`. A new objective
-  replaces the current one.
-- **Forwarded as:** a hidden message stating the objective when it is set, and a continuation restating the full
-  objective whenever the agent goes idle.
-- **Judged by:** a read-only reviewer subagent, when you call `task_complete`. It weighs your summary against
-  the objective, so the summary must cite the verification commands and their passing output. `FAIL` or
-  `INCONCLUSIVE` sends you back to work; `BLOCKED` pauses for the user.
-- **Ends on:** an accepted `task_complete`, a pause for the user, an exhausted credit limit, or repeated turns
-  without tool progress. `--max-autopilot-continues` caps continuations only outside an objective. The user
-  resumes a credit-paused objective with `/autopilot --max-ai-credits <N>`.
-- **Subagents:** they do not see the objective, and each starts stateless, so restate it in their briefs.
 
 ## A Harness With No Goal Loop
 

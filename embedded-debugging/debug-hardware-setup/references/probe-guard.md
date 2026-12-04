@@ -43,30 +43,6 @@ after the user accepts the workspace trust dialog, alongside the user's own hook
 
 The hook answers `ask`, so Claude Code shows its approval prompt with the reason.
 
-## Copilot CLI
-
-`.github/hooks/probe-guard.json`. Copilot CLI loads project hooks from `.github/hooks/` at the git root, in addition
-to the user's, and resolves `cwd` from the repository root.
-
-```json
-{
-  "version": 1,
-  "hooks": {
-    "preToolUse": [
-      {
-        "type": "command",
-        "bash": "python3 .agents/hooks/probe-guard.py --harness copilot",
-        "cwd": ".",
-        "timeoutSec": 30,
-        "matcher": "bash"
-      }
-    ]
-  }
-}
-```
-
-The hook answers `ask`, which the CLI turns into an approval prompt. Copilot's cloud agent treats `ask` as deny.
-
 ## Codex
 
 `.codex/hooks.json`. Codex loads it only for a trusted project, and runs each project hook only after the user

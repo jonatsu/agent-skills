@@ -2,16 +2,15 @@
 
 How each harness arms a goal loop, judges and ends it, and handles a prompt or question nobody answers. Find your
 harness by the tools you hold and your system prompt, then read its section. This reference covers Claude Code 2.1.326,
-Codex CLI 0.169.0, GitHub Copilot CLI 1.0.114, and Oh-My-Pi 18.22.0. Each was checked on 2026-11-19 by reading its
-source, bundle, or documentation. Confirm a detail that matters with the harness's `--help` or changelog, because these
-features change between releases.
+Codex CLI 0.169.0, and Oh-My-Pi 18.22.0. Each was checked on 2026-11-19 by reading its source, bundle, or
+documentation. Confirm a detail that matters with the harness's `--help` or changelog, because these features change
+between releases.
 
 ## Contents
 
 - Claude Code
 - Codex CLI
 - Oh-My-Pi
-- GitHub Copilot CLI
 - A harness with no goal loop
 
 ## Claude Code
@@ -82,24 +81,6 @@ features change between releases.
 - **Subagents:** they have no goal, and they drop every `AGENTS.md`. The `task` tool requires a `context` that carries
   the shared goal text. Put a rule a lane must follow in that context or in `RULES.md`.
 - **Settings to name:** `ask.timeout`, `tools.approvalMode`, and `--max-time` to bound the session.
-
-## GitHub Copilot CLI
-
-- **Arm:** hand the user `/autopilot <objective>`, or its alias `/goal`. `--max-ai-credits <N>` sets a soft credit cap.
-  `--max-autopilot-continues` caps continuations only outside an objective. Whether `copilot -p` accepts an objective is
-  unverified.
-- **Judge:** a read-only reviewer subagent checks each `task_complete` call against the objective. Cite the closing
-  commands and their passing output in the summary, and list each parked question there. `PASS` ends the objective,
-  `FAIL` and `INCONCLUSIVE` send you back, and `BLOCKED` pauses for the user.
-- **Questions:** autopilot answers `ask_user` itself, saying the user is away and will review later. For a genuinely
-  unresolvable question, park it and end with `task_complete` summarizing it.
-- **Permission prompts:** autopilot denies any request that would prompt, so only allow rules decide what runs. Repeated
-  denials stop the run at a safety limit, so rewrite a denied command rather than retrying it.
-- **Persistence:** every continuation restates the full objective. Release notes say skills survive compaction, but the
-  mechanism was not traced.
-- **Subagents:** they do not see the objective. The task tool treats each one as stateless, so the brief must carry
-  everything the lane needs.
-- **Settings to name:** `--allow-tool` rules for the run's commands, `--max-ai-credits`, and desktop `notifications`.
 
 ## A Harness With No Goal Loop
 

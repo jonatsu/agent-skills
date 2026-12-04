@@ -7,7 +7,6 @@ fuse operations for the common probe and flashing tools. Plain flashing passes, 
 authorizes it. Uses only the Python standard library.
 
     probe-guard.py --harness claude     answer "ask" in Claude Code's hookSpecificOutput form
-    probe-guard.py --harness copilot    answer "ask" in Copilot CLI's flat form
     probe-guard.py --harness codex      deny with exit 2 and a reason, since Codex hooks cannot ask
 
 The check reads command text, so it is best effort: an operation hidden in a script, a recipe, an OpenOCD `.cfg`
@@ -246,19 +245,11 @@ def find_destructive(line: str) -> Finding | None:
     return None
 
 
-def shell_command(payload: object, harness: str) -> str | None:
-    """Return the shell command string from a harness's pre-tool-use payload, or None for another tool."""
+def shell_command(payload: object) -> str | None:
+    """Return the shell command string from a pre-tool-use payload, or None for another tool."""
     if not isinstance(payload, dict):
         return None
-    if harness == "copilot":
-        tool_name, tool_input = payload.get("toolName"), payload.get("toolArgs")
-        if isinstance(tool_input, str):
-            try:
-                tool_input = json.loads(tool_input)
-            except json.JSONDecodeError:
-                return None
-    else:
-        tool_name, tool_input = payload.get("tool_name"), payload.get("tool_input")
+    tool_name, tool_input = payload.get("tool_name"), payload.get("tool_input")
     if not isinstance(tool_name, str) or tool_name.lower() not in SHELL_TOOL_NAMES:
         return None
     command = tool_input.get("command") if isinstance(tool_input, dict) else None
@@ -272,29 +263,26 @@ def respond(harness: str, reason: str) -> int:
     if harness == "codex":
         print(reason + CODEX_SUFFIX, file=sys.stderr)
         return EXIT_DENY
-    if harness == "claude":
-        answer: dict[str, object] = {
-            "hookSpecificOutput": {
-                "hookEventName": "PreToolUse",
-                "permissionDecision": "ask",
-                "permissionDecisionReason": reason,
-            }
+    answer = {
+        "hookSpecificOutput": {
+            "hookEventName": "PreToolUse",
+            "permissionDecision": "ask",
+            "permissionDecisionReason": reason,
         }
-    else:
-        answer = {"permissionDecision": "ask", "permissionDecisionReason": reason}
+    }
     print(json.dumps(answer))
     return EXIT_ALLOW
 
 
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Ask before destructive debug-probe shell commands.")
-    parser.add_argument("--harness", required=True, choices=("claude", "codex", "copilot"))
+    parser.add_argument("--harness", required=True, choices=("claude", "codex"))
     harness = parser.parse_args(argv).harness
     try:
         payload = json.load(sys.stdin)
     except (json.JSONDecodeError, UnicodeDecodeError):
         return EXIT_ALLOW
-    command = shell_command(payload, harness)
+    command = shell_command(payload)
     finding = find_destructive(command) if command else None
     if finding is None:
         return EXIT_ALLOW
