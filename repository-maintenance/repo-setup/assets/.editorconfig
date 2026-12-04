@@ -21,6 +21,10 @@ indent_size = 2
 indent_style = space
 
 [*.{md,mkd,mkdn,markdown,mdx,adoc,rst}]
+# Ordered-list continuations indent to the item's content column (3 spaces
+# after "1. "), and code blocks keep their own indentation, so no fixed
+# indent size fits Markdown. mdformat owns Markdown indentation.
+indent_size = unset
 max_line_length = unset
 # Preserve hard line breaks in Markdown and prose files.
 # CommonMark hard line breaks: https://spec.commonmark.org/0.31.2/#hard-line-breaks
