@@ -339,6 +339,21 @@ class CheckContextArchitectureTests(unittest.TestCase):
         self.assertEqual(result.returncode, EXIT_OK, result.stdout)
         self.assertEqual(result.stdout.strip(), "clean")
 
+    def test_fence_inside_a_list_item_is_quoted_output_and_ends_only_on_a_bare_marker(self) -> None:
+        _write(
+            self.root,
+            "docs/index.md",
+            "# Index\n\n10. The daemon logged:\n\n    ```text\n    error @ handler.c:2174\n    ```not-a-close\n"
+            "    still output @ worker.c:88\n    ```\n\nSee `driver.c:42`.\n",
+        )
+
+        result = _run(self.root)
+
+        self.assertEqual(result.returncode, EXIT_FINDINGS, result.stdout)
+        self.assertIn("driver.c:42", result.stdout)
+        self.assertNotIn("handler.c:2174", result.stdout)
+        self.assertNotIn("worker.c:88", result.stdout)
+
     def test_explicit_sha256_pin_preserves_immutable_source_line_coordinates(self) -> None:
         digest = "ab" * 32
         for label in ("SHA-256", "sha256"):

@@ -142,7 +142,8 @@ class RoutingEntry(NamedTuple):
 REFERENCE_DEFINITION = re.compile(r"^ {0,3}\[([^\]\n]+)\]:\s*(?:<([^>\n]+)>|(\S+))")
 REFERENCE_LINK = re.compile(r"(?<!!)\[([^\[\]\n]+)\](?:[ \t]*\[([^\[\]\n]*)\])?")
 CODE_SPAN = re.compile(r"(`+)(.*?)\1(?!`)")
-FENCE = re.compile(r"^ {0,3}(`{3,}|~{3,})")
+# Any indentation, so a fence nested in a list item counts; group 2 is the info string, and a closing marker has none.
+FENCE = re.compile(r"^\s*(`{3,}|~{3,})(.*)$")
 
 
 def _reference_label(label: str) -> str:
@@ -157,7 +158,7 @@ def _without_fenced_code(text: str) -> str:
     for line in text.splitlines():
         marker = FENCE.match(line)
         if fence:
-            if marker and marker[1][0] == fence[0] and len(marker[1]) >= len(fence):
+            if marker and marker[1][0] == fence[0] and len(marker[1]) >= len(fence) and not marker[2].strip():
                 fence = ""
             lines.append("")
         elif marker:
