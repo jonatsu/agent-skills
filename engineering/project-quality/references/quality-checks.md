@@ -20,10 +20,10 @@ A scenario is one person doing one task. Walk it as that person: start where the
 have, and note each point where they would stop, guess, or fail. Those points are the findings; the rest is evidence
 that a quality holds.
 
-Run what you can in a throwaway copy, and record what you ran and its output as the evidence. A throwaway copy
-isolates files, not the services, accounts, devices, or paths a command reaches, so ask the user before running any
-command that could touch them. A scenario walked only by reading ends as unverified, and its findings are
-predictions.
+Run what you can in a throwaway copy, and record what you ran and its output as the evidence. A throwaway copy isolates
+files, not the services, accounts, devices, or paths a command reaches, so ask the user before running any command that
+could touch them. The one exception is an install that downloads the project's declared dependencies from its configured
+package index into the copy. A scenario walked only by reading ends as unverified, and its findings are predictions.
 
 - **Clean checkout to working variant.** The walkthrough that crosses every quality. Start state: a fresh clone in a
   temporary directory, with only the tools the docs say to install, and the second person line's needs, such as

@@ -84,8 +84,9 @@ only what the user approves.
 3. Choose the scenarios. Prefer real ones: a recent commit for the typical change, an open issue or a TODO entry for
    the extension or the change of need. Invent one only when the project has none, and say so.
 4. Walk each scenario as the reference describes. Run documented commands only in a throwaway copy, with installs
-   pointed at a temporary target. Ask before any command that could reach a service, an account, a device, or a path
-   outside that copy. Where running is unsafe or not authorized, walk by reading.
+   pointed at a temporary target. Installs may download the project's declared dependencies from its configured package
+   index into that copy; ask before any other command that could reach a service, an account, a device, or a path
+   outside it. Where running is unsafe or not authorized, walk by reading.
 5. Judge each quality with its questions in the reference.
 6. Write the report.
 
