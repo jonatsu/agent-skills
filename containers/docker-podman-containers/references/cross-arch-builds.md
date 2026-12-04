@@ -45,5 +45,7 @@ prebuilt wheel for the target costs the most; `image-probing.md` shows how to fi
 
 When the compiler can target another platform itself, as Go and Rust can, pin the build stage with
 `FROM --platform=$BUILDPLATFORM`, redeclare `ARG TARGETOS` and `ARG TARGETARCH` inside it, and pass them to the
-compiler. The stage then runs natively, and only the final stage takes the target platform. This doesn't help a build
-that needs the target's C libraries or runs target binaries.
+compiler: `GOOS=$TARGETOS GOARCH=$TARGETARCH` for Go. For Rust, map them to a target triple such as
+`aarch64-unknown-linux-gnu`, install it with `rustup target add`, and build with `--target`. Check the binary's
+architecture with `file` before copying it. The stage then runs natively, and only the final stage takes the target
+platform. This doesn't help a build that needs the target's C libraries or runs target binaries.

@@ -93,11 +93,14 @@ group 0. Give group 0 the paths the process writes (`chown <uid>:0` and `chmod 0
 root-owned and read-only, and set `HOME` to a writable path, because a user with no passwd entry gets `HOME=/`.
 
 How a writable data path is mounted decides its owner. A new named volume copies the image directory's contents,
-owner, and mode on first use. A bind mount keeps the host directory's owner and mode, so `chown` it or use Podman's
-`:U`. On Kubernetes, set `fsGroup` so the volume belongs to that group.
+owner, and mode on first use. A bind mount keeps the host directory's owner and mode, so `chown` it, or use Podman's
+`:U` only on a directory dedicated to this container, because `:U` changes ownership on the host recursively. On
+Kubernetes, `fsGroup` sets group ownership for volume types that support it. Check the effective owner and a test write
+on the mounted path.
 
-Give a non-root image a default port of 1024 or above. Docker lets a non-root process bind a low port, but rootless
-Podman and OpenShift do not, so a low default breaks the image there.
+Give a non-root image a default listening port of 1024 or above. Inside its container, Docker lets a non-root process
+bind a low port; rootless Podman doesn't, and neither does OpenShift's default policy unless the pod is granted
+`NET_BIND_SERVICE`. Publishing on a low host port is a separate setting of the host's runtime.
 
 Give a copied file to the runtime user with `COPY --chown=<user>:<group>` only when the process writes to it. A later
 `RUN chown -R` copies every affected file into a new layer, so the image carries them twice.
@@ -133,10 +136,10 @@ process tree needs signal forwarding or child reaping. Set the working directory
 Set `STOPSIGNAL` to the signal the program handles for a graceful shutdown; `docker stop` and `podman stop` send
 `SIGTERM` by default, then `SIGKILL` after the timeout. A Go server that handles only `SIGINT` dies at once on
 `SIGTERM`, with no shutdown. A wrapper script that starts one program ends with `exec "$@"`, so the program receives
-signals. A script that keeps a background service and then runs a foreground command can't `exec`: trap `TERM` and
-`INT`, forward the signal to the child processes, and `wait`. Poll the service's own status command in a bounded loop
-rather than sleeping. Copy a script with `COPY --chmod=0755`, because the build context may not keep the executable
-bit.
+signals. A script that keeps a background service and then runs a foreground command can't `exec`: start the service and
+the command in the background, record both process IDs, trap `TERM` and `INT`, forward the signal to them, and `wait`.
+Poll the service's own status command in a bounded loop rather than sleeping. Copy a script with `COPY --chmod=0755`,
+because the build context may not keep the executable bit.
 
 Add a Dockerfile health check only when the image can perform a meaningful check across its intended deployments.
 Otherwise define the health or readiness check at the deployment layer. Do not add `curl` or a shell solely to satisfy
@@ -148,6 +151,7 @@ Use the project's configured Dockerfile linter when present. Build the required 
 image with representative configuration. Inspect the final image configuration, layers, user, entrypoint, environment,
 and labels. Confirm that build-only files and secrets are absent from both the filesystem and build history.
 
-Set the OCI labels `org.opencontainers.image.version`, `.revision`, `.source`, and `.created` from build arguments or
-the build tool's `--label` or `--annotation` option, never as fixed values. Put a `LABEL` that takes a changing `ARG`
+Set the OCI labels `org.opencontainers.image.version`, `.revision`, `.source`, and `.created` with `LABEL` from build
+arguments, or with the build tool's `--label` option, never as fixed values. Use `--annotation` only for a consumer that
+reads the manifest or index. Put a `LABEL` that takes a changing `ARG`
 late in the file, because the changed `ARG` misses the cache from its first use onwards.
