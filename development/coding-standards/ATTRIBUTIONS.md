@@ -143,5 +143,5 @@ test case that was missing. Nothing was copied.
 - License: `LicenseRef-Proprietary`
 - Version: ICFP 2000
 
-The paper is copyrighted by ACM. It supplied property-based testing as the replacement for many hand-picked
-examples over a large input space. Nothing was copied.
+The paper is copyrighted by ACM. It supplied property-based testing: generated inputs checked against a stated
+property. Preferring one such test over many examples is this repository's rule. Nothing was copied.

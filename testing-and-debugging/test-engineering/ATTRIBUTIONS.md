@@ -66,8 +66,8 @@ one test per function. Nothing was copied.
 - License: `LicenseRef-Proprietary`
 - Version: IEEE Software, vol. 21, no. 5, 2004
 
-The article is copyrighted by IEEE. It supplied the fail-fast check that stands in for tests of input variations.
-Nothing was copied.
+The article is copyrighted by IEEE. It supplied failing fast at the boundary. Letting that check replace tests of
+input variations is this repository's rule. Nothing was copied.
 
 ### Koen Claessen and John Hughes: QuickCheck
 
@@ -75,5 +75,5 @@ Nothing was copied.
 - License: `LicenseRef-Proprietary`
 - Version: ICFP 2000
 
-The paper is copyrighted by ACM. It supplied the preference for one property-based test over many examples in the
-input categories of the coverage taxonomy. Nothing was copied.
+The paper is copyrighted by ACM. It supplied property-based testing: generated inputs checked against a stated
+property. Preferring one such test over many examples is this repository's rule. Nothing was copied.

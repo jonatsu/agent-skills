@@ -15,11 +15,17 @@ A test is the last guard, not the first. Catch each possible failure at the chea
    a wrong result, a wrong signature, lost work, a deleted file, a leaked secret, a race, or a broken contract
    between components.
 
+Before writing a test, name the plausible defect and its consequence, and use the cheapest check that catches it.
+Output that only people read, such as help text, earns a test only when a consumer relies on its exact form or the
+project requires it.
+
 Loud checks replace tests of input variations, not tests of logic: a calculation that returns a wrong value fails
 silently, so it still gets a test. Test a validator at the boundary, once for each rule whose failure would let
 dangerous input through, rather than every function with every bad input. Where correctness depends on a large
 input space, as in a parser or an encoder, write one property-based test or fuzz target instead of many
-hand-picked examples.
+hand-picked examples, and keep as explicit cases the known regressions, compatibility fixtures, and boundaries it
+cannot check with the right expected result: a round-trip property passes when encoder and decoder share the same
+wrong format, and a fuzz target that only catches crashes misses a wrong result.
 
 A reproduced defect earns a regression check, loud or not, because it has shown that it happens. Reuse an existing
 test when it fails for that defect, and leave out a new one only when a type or parser now makes the defect impossible
@@ -34,12 +40,12 @@ user asks for it.
 
 ## Where to Test
 
-Test behavior at the level where it must hold, not the implementation that delivers it. Unit-test pure logic
-with real inputs and outputs, mocking only a genuine side-effect boundary such as a third-party service, the
-network, or the clock. Integration-test across real boundaries, and drive the whole path end to end for
-anything a user runs or calls. When a change crosses a boundary, write the integration or end-to-end test that
-covers it. A green unit suite over mocked boundaries says nothing about the wired system. Run each check across
-all its affected files at once. Formatting, linting, and a green build do not prove behavior.
+Test behavior at the level where it must hold, not the implementation that delivers it. Unit-test pure logic with real
+inputs and outputs, mocking only a genuine side-effect boundary such as a third-party service, the network, or the
+clock. Integration-test across real boundaries, and drive the whole path end to end for anything a user runs or calls,
+once, unless an existing check already runs that path. When a change crosses a boundary, write the integration or
+end-to-end test that covers it. A green unit suite over mocked boundaries says nothing about the wired system. Run each
+check across all its affected files at once. Formatting, linting, and a green build do not prove behavior.
 
 ## How to Write a Test
 

@@ -287,33 +287,6 @@ example shows the format without showing the method works on a real system. When
 one behavior through risk, level, size, oracle, taxonomy sweep, and non-goal, in about 25 lines in
 `references/test-strategy.md`. Public `test-engineer` skills have no worked example to borrow either.
 
-### Testing Bar: Remaining Review Findings
-
-A read-only Codex review of the testing bar on 2026-12-04 (`codex exec`, Codex CLI 0.172.0) raised nine findings. Its
-first four landed in `685fbb7`; these five remain. Each closes when the named skill carries the fix.
-
-- "Costs something" still admits a cheap failure with an expensive test, such as a snapshot of cosmetic help text,
-  and "drive the whole path end to end for anything a user runs or calls" in `coding-standards`'
-  `references/testing-standards.md` can demand an end-to-end test an existing check already covers. Proposed rule:
-  name the plausible defect, its consequence, and the evidence the test adds; use the cheapest reliable check; add a
-  higher-level test only for a distinct wiring, deployment, or consumer failure. Cosmetic output is a target only when
-  a consumer relies on it or the project requires it.
-- A property-based test or fuzz target does not replace every example: a round-trip property passes when encoder and
-  decoder share the same wrong format, and a crash-only fuzz target misses wrong decoding. Keep known regressions,
-  compatibility fixtures, and consequential boundaries as explicit cases unless the generated check reaches them with
-  the right expected result (`testing-standards.md`, `test-strategy.md`, `rust-testing`'s round-trip example).
-- The language skills: `rust-testing` sets a CI line-coverage floor regardless of project policy; make it conditional.
-  `c-cpp-testing` requires a test for every new seam and a regression test for every fuzz crash; require a behavior
-  that depends on the seam, and one reproducible check per distinct defect. `python-testing` could add "keep a
-  parametrized case only when it exercises a distinct failure or preserves a known regression".
-- `project-quality`'s `references/quality-checks.md` asks whether a regression "would fail a test or check", which a
-  general test command answers without exercising the failure. Ask instead for one consequential mistake in the
-  typical change and the existing pre-release check that would catch it.
-- The `ATTRIBUTIONS.md` entries of `coding-standards`, `test-engineering` and `test-driven-development` credit Shore,
-  QuickCheck, and Beck with stronger prescriptions than those sources make. Credit Shore for failing early,
-  QuickCheck for generated property checks, and Beck for listing and sequencing test scenarios, and label the
-  test-omission rule and the scenario gate as this repository's decisions.
-
 ### `skill-forge`: Review Findings
 
 A read-only Codex review of `skill-forge` on 2026-12-04 (`codex exec`, Codex CLI 0.172.0) raised these. Each closes

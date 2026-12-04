@@ -202,6 +202,9 @@ mod tests {
 }
 ```
 
+A round-trip property passes when both directions share the same wrong format, so keep a few fixed cases that pin the
+exact escaped form.
+
 Use `insta` snapshots for output that is long or structured, such as help text or a JSON report. Review a
 changed snapshot with `cargo insta review`, from the separately installed `cargo-insta` tool, before accepting
 it. In CI, insta writes no snapshot files and fails on any difference. Snapshot only output that is
@@ -258,5 +261,6 @@ and reports slow tests. It does not run doctests, so a project that uses nextest
 Configure timeouts, retries, and test groups in `.config/nextest.toml`. `cargo test` hides a passing test's
 output; pass `-- --no-capture` to see it.
 
-Measure line coverage with `cargo llvm-cov`, and fail CI under a floor with `--fail-under-lines`. Coverage
+Measure line coverage with `cargo llvm-cov`. Where the project sets a coverage floor, enforce it in CI with
+`--fail-under-lines`. Coverage
 shows which lines no test runs, not whether the tests check the right results.

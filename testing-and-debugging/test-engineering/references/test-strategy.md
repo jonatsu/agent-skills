@@ -125,14 +125,14 @@ named-field assertions), or the response can change past recognition without fai
 
 ## Step 5: Sweep the coverage taxonomy
 
-Walk this list per high-risk behavior rather than recalling edge cases freely. Recall reliably misses
-whole categories; a sweep makes the misses deliberate. Most entries will not apply; say so and move on. Keep a
-scenario only when its failure would otherwise pass silently and cost something, unless the brief or the
-repository's test policy asks for deeper testing. Record the rest as non-goals in Step 7. For the input
-categories (equivalence classes, boundaries, null and absence, type and shape), prefer one property-based test or
-fuzz target over many examples. Skip repeated invalid-input cases behind a boundary that already rejects them. Still
-test each rule that keeps dangerous input out, once, at the real entry point, and pair each authorization denial with
-an allowed case, so a route that denies everyone fails the test.
+Walk this list per high-risk behavior rather than recalling edge cases freely. Recall reliably misses whole categories;
+a sweep makes the misses deliberate. Most entries will not apply; say so and move on. Keep a scenario only when its
+failure would otherwise pass silently and cost something, unless the brief or the repository's test policy asks for
+deeper testing. Record the rest as non-goals in Step 7. For the input categories (equivalence classes, boundaries, null
+and absence, type and shape), prefer one property-based test or fuzz target over many examples, and keep explicit cases
+for what it cannot check. Skip repeated invalid-input cases behind a boundary that already rejects them. Still test each
+rule that keeps dangerous input out, once, at the real entry point, and pair each authorization denial with an allowed
+case, so a route that denies everyone fails the test.
 
 - **Equivalence classes**: partition the input domain, one representative per class.
 - **Boundaries**: at, either side of, and beyond every limit: 0, 1, n, n+1, empty, single, max, overflow.

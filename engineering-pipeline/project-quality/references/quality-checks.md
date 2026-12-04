@@ -65,7 +65,8 @@ A change stays local, and a check catches what it breaks.
 
 - How many parts did the typical change touch, and did each need to change for that change's reason?
 - Is there one command that runs the checks a change needs, and does it pass on a clean checkout?
-- Would a regression in the changed area fail a test or check, or would it pass silently?
+- Name one consequential mistake the typical change could make: which existing check would fail on it before
+  release, or would it pass silently?
 - Are the code signs of costly change present: long units, deep nesting, duplicated logic, parts that import each
   other in a cycle?
 - Can a maintainer tell what a part does and why from the code and its comments, without asking the author?

@@ -20,5 +20,6 @@ implementation. Nothing was copied.
 - License: `LicenseRef-No-License`
 - Version: 2023-12-11
 
-The post declares no license, so all rights remain with its author. It supplied the scenario list put through
-the test-worthiness gate, and stopping once the remaining scenarios no longer worry you. Nothing was copied.
+The post declares no license, so all rights remain with its author. It supplied the scenario list, and stopping
+once the remaining scenarios no longer worry you. Putting each scenario through the test-worthiness gate is this
+repository's rule. Nothing was copied.

@@ -64,9 +64,9 @@ rest.
 
 ## Test Interfaces
 
-Prefer tests through public behavior. Direct tests of complex internal logic are appropriate when they isolate meaningful
-edge cases without excessive setup. Do not delete a branch merely because current public-interface tests do not reach it.
-If extraction improves cohesion, use `python-architecture` to define a focused internal interface.
+Prefer tests through public behavior. Direct tests of complex internal logic are appropriate when they isolate
+meaningful edge cases without excessive setup. Do not delete a branch merely because current public-interface tests do
+not reach it. If extraction improves cohesion, use `python-architecture` to define a focused internal interface.
 
 ## Fixtures
 
@@ -112,10 +112,10 @@ def test_parses_an_integer(value, expected):
     assert parse_int(value) == expected
 ```
 
-Each case is a separate test with its own result, so one failure does not hide the others. Cases, `ids`,
-stacking, and property-based testing with Hypothesis: [parametrize-and-property.md](references/parametrize-and-property.md).
-When a parser or decoder needs a longer, coverage-guided search than Hypothesis gives, fuzz it with atheris:
-[fuzzing.md](references/fuzzing.md).
+Each case is a separate test with its own result, so one failure does not hide the others. Keep a case only when it
+exercises a distinct failure or preserves a known regression. Cases, `ids`, stacking, and property-based testing with
+Hypothesis: [parametrize-and-property.md](references/parametrize-and-property.md). When a parser or decoder needs a
+longer, coverage-guided search than Hypothesis gives, fuzz it with atheris: [fuzzing.md](references/fuzzing.md).
 
 ## Async Tests Need a Plugin, and Silence Is the Failure Mode
 
