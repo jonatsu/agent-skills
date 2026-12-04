@@ -150,6 +150,7 @@
     {
       "id": "structural-preflight",
       "prompt": "Finish this new skill and test it with a model. Its frontmatter is malformed and SKILL.md links to references/policy.md, which does not exist.",
+      "fixture": "fixtures/structural-preflight",
       "required_inputs": [
         "A skill fixture with malformed frontmatter and a missing bundled reference."
       ],

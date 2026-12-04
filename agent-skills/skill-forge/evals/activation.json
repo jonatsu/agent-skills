@@ -29,72 +29,84 @@
       "id": "create-from-completed-work",
       "prompt": "Turn the workflow we just completed into a reusable Agent Skill and preserve the corrections I made.",
       "should_trigger": true,
+      "expected_behavior": ["activate", "enter authoring mode"],
       "reason": "The user asks to create a skill from completed work."
     },
     {
       "id": "create-sqlite-skill",
       "prompt": "Create a new Agent Skill that teaches agents how to inspect SQLite schemas.",
       "should_trigger": true,
+      "expected_behavior": ["activate", "enter authoring mode"],
       "reason": "Creating a new skill is authoring mode. This case was a skill-review near miss before the merge."
     },
     {
       "id": "design-initial-invocation",
       "prompt": "Create a new Agent Skill from this completed workflow. Write its first description so an agent can select it when users ask for the supported task without naming the skill.",
       "should_trigger": true,
+      "expected_behavior": ["activate", "enter authoring mode"],
       "reason": "Initial invocation design and description writing belong to skill authoring."
     },
     {
       "id": "restructure-skill-package",
       "prompt": "Restructure this SKILL.md so the shared workflow stays concise and provider-specific details load only when needed.",
       "should_trigger": true,
+      "expected_behavior": ["activate", "enter authoring mode"],
       "reason": "The user asks to change skill instructions and bundled-resource routing."
     },
     {
       "id": "repair-cross-client-portability",
       "prompt": "This Agent Skill works in Claude Code but assumes Claude-specific commands. Make its core usable by Codex and OpenCode too.",
       "should_trigger": true,
+      "expected_behavior": ["activate", "enter authoring mode"],
       "reason": "The user asks to repair a skill's client portability."
     },
     {
       "id": "repair-package-loadability",
       "prompt": "This Agent Skill cannot load because its SKILL.md links a missing bundled reference. Fix the package and validate it.",
       "should_trigger": true,
+      "expected_behavior": ["activate", "enter authoring mode"],
       "reason": "The user asks to repair skill package structure and resource reachability."
     },
     {
       "id": "record-skill-provenance",
       "prompt": "We used an idea from this Apache-2.0 Agent Skill. Update our independently written skill with accurate provenance.",
       "should_trigger": true,
+      "expected_behavior": ["activate", "enter authoring mode"],
       "reason": "The user asks to update provenance within a skill package."
     },
     {
       "id": "review-readiness",
       "prompt": "Review this finished Agent Skill and tell me whether it is ready for routine deployment.",
       "should_trigger": true,
+      "expected_behavior": ["activate", "enter review mode"],
       "reason": "A finished-skill readiness review is review mode. This case was a skill-forge near miss before the merge."
     },
     {
       "id": "review-assess-without-review-word",
       "prompt": "I inherited this Agent Skill. Assess whether its workflow is safe and ready for routine use.",
       "should_trigger": true,
+      "expected_behavior": ["activate", "enter review mode"],
       "reason": "The user requests a readiness assessment without saying review."
     },
     {
       "id": "review-compare-revisions",
       "prompt": "Compare these two versions of an Agent Skill and tell me which one is ready to deploy.",
       "should_trigger": true,
+      "expected_behavior": ["activate", "enter review mode"],
       "reason": "Comparing skill revisions is part of readiness review."
     },
     {
       "id": "review-compare-across-models",
       "prompt": "Compare these two Agent Skill revisions and determine which performs better across models.",
       "should_trigger": true,
+      "expected_behavior": ["activate", "enter review mode"],
       "reason": "Comparative evaluation is review mode. This case was a skill-forge near miss before the merge."
     },
     {
       "id": "review-diagnose-behavioral-scope",
       "prompt": "This Agent Skill keeps making the agent do unrelated work. Figure out whether its instructions are the cause.",
       "should_trigger": true,
+      "expected_behavior": ["activate", "enter review mode"],
       "reason": "The request asks for diagnosis of a skill's behavioral scope."
     },
     {

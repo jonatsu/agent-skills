@@ -287,26 +287,6 @@ example shows the format without showing the method works on a real system. When
 one behavior through risk, level, size, oracle, taxonomy sweep, and non-goal, in about 25 lines in
 `references/test-strategy.md`. Public `test-engineer` skills have no worked example to borrow either.
 
-### `skill-forge`: Review Findings
-
-A read-only Codex review of `skill-forge` on 2026-12-04 (`codex exec`, Codex CLI 0.172.0) raised these. Each closes
-when the package carries the fix, with a test for each script change.
-
-- No step covers renaming, splitting, merging, or retiring a skill: inventory callers, sibling dependencies, routing
-  cases, and provenance, map every supported request to an owner, and account for every old-name reference.
-- The pre-write sweep in `references/authoring.md` makes a focused edit read every reference and apply every finding;
-  narrow it to the affected instructions and their callers, and report unrelated defects separately.
-- The handoffs to `writing-for-agents` and `writing-skill-descriptions` are conditional or implicit, and
-  `writing-for-agents`' `SKILL-MECHANICS.md` prescribes `disable-model-invocation`, which this repository's
-  `AGENTS.md` forbids. Name the step that loads each sibling and mark a blocked sibling check as unverified.
-- The `structural-preflight` case in `evals/behavior.json` has no fixture, the review baseline commit in
-  `evals/review-quality.json` does not resolve, and activation cases score only `should_trigger`, not the mode chosen.
-- `references/full-evaluation.md` conflates a missing observation with a failed assertion; mark it inconclusive.
-- `ATTRIBUTIONS.md`: the official skill-creation guidance is marked adapted under CC BY 4.0 without bundled licence
-  text, and the `skill-judge` entry gives "read on or before" instead of a pin or read date.
-- `SKILL.md` calls the vendored `skills-ref` an implementation of the specification; it is a pinned reference check
-  whose parser accepts a lowercase `skill.md`.
-
 ## New Skill Candidates
 
 Skills nobody needs yet, each with what is known. CI/CD, which is needed soon, has its own entry above.

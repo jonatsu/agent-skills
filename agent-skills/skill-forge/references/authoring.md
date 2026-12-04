@@ -189,16 +189,27 @@ whether repeated or fragile logic belongs in a script.
 The step is done when every representative request walks through the planned files with each resource
 justified by a request that needs it.
 
+### Rename, Split, Merge, or Retire a Skill
+
+Before changing a skill's name, scope, or availability, list every reader of its current shape: skills and documents
+that cite it by name, the sibling skills it depends on or that depend on it, the requests it routes, its resources,
+and its provenance records. Map every request it serves to the skill that serves it afterwards, so none is left
+without an owner. The change is done when a search for the old name finds only records that name it on purpose, such
+as attributions and dated evidence, and every mapped request reaches its new owner. Where the target repository has
+its own rename or archive rules, follow them.
+
 ## 5. Write for Reliable Behavior
 
-The `writing-for-agents` skill, loaded before the first write, covers the levers that make agent-facing prose
-predictable, such as leading words, completion criteria, and pruning.
+The `writing-for-agents` skill, loaded before the first write where it is installed, covers the levers that make
+agent-facing prose predictable, such as leading words, completion criteria, and pruning. Without it, apply this section
+alone and say so in the report.
 
 Before the first write of any create, edit, split, move, or rename, sweep the whole package. Read `SKILL.md` and every
 reference, not only the passage the task touches. Treat moved text as new writing. Run `writing-skill-descriptions` on
 each description the work creates or changes, including a neighbour's description edited only to add a routing
 exclusion. The sweep is done when three things hold. Every file has been read against `writing-for-agents`. Every
-finding has been applied. The report names the files swept and what changed.
+finding in text the task touches has been applied, and every other finding is reported for a change of its own. The
+report names the files swept and what changed.
 
 **Say what needs to be said; drop everything else.**
 

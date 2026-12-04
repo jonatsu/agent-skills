@@ -7,8 +7,8 @@
     "fixture_template": "SKILL.md.fixture",
     "fixture_setup": "Resolve fixture directories relative to this case file. Copy only the case's declared initial inputs into a fresh isolated workspace, materializing SKILL.md.fixture as SKILL.md there. Never rename templates in the source or deployed package. Keep expected outcomes and grading material outside the candidate workspace unless they are explicit task inputs.",
     "subject_skill_is_test_object_only": true,
-    "baseline_version_commit": "8bb9e88bee6c8c937a4d2574b0e4baff56c10ece",
-    "baseline_version_note": "The baseline commit carries the separate skill-review package that review mode replaced.",
+    "baseline_version_commit": "6d5f9446ea3a37c03d15c2b474f8cca219811395",
+    "baseline_version_note": "The baseline commit carries the separate skill-review package that review mode replaced, at skills-for-skills/skill-review/.",
     "candidate_version": "Record the exact committed revision under evaluation.",
     "record": [
       "client",

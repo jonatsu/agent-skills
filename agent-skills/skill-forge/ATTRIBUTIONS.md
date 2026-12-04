@@ -5,7 +5,9 @@
 
 This package is a modified version of two MIT-licensed upstream skills, whose licenses require their copyright and
 permission notices to travel with the material: keep `LICENSE.upstream` and `LICENSE.upstream-skill-judge` with the
-skill. The bundled validator keeps its Apache-2.0 license text at `scripts/skills-ref/LICENSE`.
+skill. The official skill-creation guidance is adapted under CC BY 4.0, whose text is in
+`LICENSE.upstream-agentskills-guidance`. The bundled validator keeps its Apache-2.0 license text at
+`scripts/skills-ref/LICENSE`.
 
 ## First-party Sources
 
@@ -28,7 +30,7 @@ and project files are unmodified.
 
 The four official pages supplied the condensed authoring guidance on skill structure, description quality, output
 evaluation, and bundled scripts. The guidance is reorganized and adapted to this skill's workflow and terminology, and
-the pages are not reproduced verbatim.
+the pages are not reproduced verbatim. Adapted under CC BY 4.0; changes: condensed, reorganized, and reworded.
 
 ## Third-party Sources
 
@@ -44,7 +46,7 @@ Adapted: this package derives from the upstream skill, materially rewritten for 
 
 - Source: <https://github.com/softaworks/agent-toolkit>, `skills/skill-judge`
 - License: `MIT`
-- Version: read on or before 2026-08-21
+- Version: unpinned; no commit was recorded, and the earliest commit citing it dates the read on or before 2026-08-21
 
 Adapted: the review mode (`references/review.md`, `references/review-lenses.md`, and `references/rubric.md`) retains the
 upstream skill's concern for actionable review, progressive disclosure, workflow fit, and concrete evidence.

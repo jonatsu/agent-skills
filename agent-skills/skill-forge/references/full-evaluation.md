@@ -166,7 +166,8 @@ Grade strictly:
 - **Genuine completion passes; surface compliance fails.** An output with the asserted heading, keyword, or
   file but without the underlying task done is a fail.
 - **The assertion carries the burden of proof.** When the captured evidence does not show the pass, record a
-  fail.
+  fail. When a required observation is missing from the capture altogether, record the run as inconclusive, not
+  failed, and repair the harness.
 - **Check the output's own claims.** List the facts it states, the steps it says it took, and the checks it says passed.
   Then verify each against the trace and artifacts. An unverified self-claim is not evidence.
 

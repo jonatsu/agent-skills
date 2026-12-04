@@ -34,9 +34,9 @@ status, verdict, or readiness claim.
 ## Shared Essentials
 
 **The Agent Skills specification is the authority** for package structure and frontmatter
-(<https://agentskills.io/specification>). The vendored validator in `scripts/skills-ref` implements it.
-Remembered vendor conventions are not a substitute, because the vendors' own validators disagree with the
-specification.
+(<https://agentskills.io/specification>). The vendored validator in `scripts/skills-ref` checks packages against a
+pinned version of it. Remembered vendor conventions are not a substitute, because the vendors' own validators disagree
+with the specification.
 
 **One coherent job.** Inventory every subject, tool, language, workflow, and output the skill covers. Keep
 aspects together only when one shared task or decision boundary requires them. Shared popularity, one author's

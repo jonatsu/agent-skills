@@ -1,0 +1,12 @@
+---
+name: release-notes-drafter
+description: "Draft release notes from merged pull requests. Use when the user asks for release notes or a changelog entry for a tagged release.
+license: MIT
+metadata:
+  author: Example Author
+---
+
+# Release Notes Drafter
+
+Collect the pull requests merged since the previous tag, group them by label, and write one line per change in the
+project's release-notes style. Follow the wording rules in [the release policy](references/policy.md).
