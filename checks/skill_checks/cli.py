@@ -22,6 +22,7 @@ from skill_checks.groups import README_NAME, compare_groups
 from skill_checks.identity import IdentityError, wrong_identities, wrong_pushed_identities
 from skill_checks.names import duplicate_names
 from skill_checks.outside_references import check_packages
+from skill_checks.paths import display_path
 from skill_checks.rust_examples import (
     RustToolchainMissing,
     Workspace,
@@ -186,7 +187,7 @@ def _run_names(_arguments: argparse.Namespace, root: Path) -> int:
     sources = discover_skill_sources(root)
     duplicates = duplicate_names(sources)
     for name, directories in duplicates.items():
-        locations = ", ".join(str(directory.relative_to(root)) for directory in directories)
+        locations = ", ".join(display_path(directory, root) for directory in directories)
         print(f"FAIL  {name} is used by {locations}")
     print(f"names: {len(sources)} skill(s) checked, {len(duplicates)} duplicate name(s)")
     return 1 if duplicates else 0
@@ -205,7 +206,7 @@ def _run_groups(_arguments: argparse.Namespace, root: Path) -> int:
 def _run_references(_arguments: argparse.Namespace, root: Path) -> int:
     violations = check_packages((root,))
     for violation in violations:
-        location = f"{violation.path.relative_to(root)}:{violation.line}"
+        location = f"{display_path(violation.path, root)}:{violation.line}"
         print(f"FAIL  {location}: {violation.reason}: {violation.reference}")
     print(f"references: {len(violations)} reference(s) out of their package or missing")
     return 1 if violations else 0
@@ -215,11 +216,9 @@ def _run_evals(_arguments: argparse.Namespace, root: Path) -> int:
     sources = discover_skill_sources(root)
     findings = check_eval_cases(source.directory for source in sources)
     for finding in findings:
-        location = (
-            f"{finding.path.relative_to(root)}:{finding.location}"
-            if finding.location
-            else finding.path.relative_to(root)
-        )
+        location = display_path(finding.path, root)
+        if finding.location:
+            location = f"{location}:{finding.location}"
         print(f"FAIL  {location}: {finding.message}")
     print(f"evals: {len(findings)} finding(s)")
     return 1 if findings else 0

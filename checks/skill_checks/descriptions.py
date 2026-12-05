@@ -9,6 +9,7 @@ from pathlib import Path
 import attrs
 
 from skill_checks.catalog import SkillSource
+from skill_checks.paths import display_path
 
 SPEC_MAX = 1024
 WARN_OVER = 512
@@ -100,15 +101,8 @@ def format_description_report(report: DescriptionReport, repo_root: Path) -> str
     lines: list[str] = []
     for finding in report.findings:
         label = "warn" if finding.is_warning else "FAIL"
-        lines.append(f"{label}  {_display_path(finding.source.skill_md, repo_root)}")
+        lines.append(f"{label}  {display_path(finding.source.skill_md, repo_root)}")
         lines.append(f"      {finding.message}")
     lines.append("")
     lines.append(f"{report.checked} checked, {report.failures} failed, {report.warnings} over budget")
     return "\n".join(lines) + "\n"
-
-
-def _display_path(path: Path, repo_root: Path) -> str:
-    try:
-        return str(path.relative_to(repo_root))
-    except ValueError:
-        return str(path)

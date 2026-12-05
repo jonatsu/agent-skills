@@ -12,6 +12,7 @@ import attrs
 
 from skill_checks.catalog import SkillSource
 from skill_checks.fences import unfenced_lines
+from skill_checks.paths import display_path
 
 ATTRIBUTIONS_FILE = "ATTRIBUTIONS.md"
 FIRST_PARTY = "First-party Sources"
@@ -159,17 +160,10 @@ def _license_findings(path: Path, line: int, value: str) -> list[AttributionFind
 def format_attribution_report(report: AttributionReport, repo_root: Path) -> str:
     """Render one line per finding, then the totals."""
     lines = [
-        f"FAIL  {_display_path(finding.path, repo_root)}:{finding.line}: {finding.message}"
+        f"FAIL  {display_path(finding.path, repo_root)}:{finding.line}: {finding.message}"
         for finding in report.findings
     ]
     failed = len({finding.path for finding in report.findings})
     lines.append("")
     lines.append(f"{report.checked} checked, {failed} failed")
     return "\n".join(lines) + "\n"
-
-
-def _display_path(path: Path, repo_root: Path) -> str:
-    try:
-        return str(path.relative_to(repo_root))
-    except ValueError:
-        return str(path)

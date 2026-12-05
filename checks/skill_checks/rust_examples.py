@@ -35,6 +35,7 @@ from pathlib import Path
 import attrs
 
 from skill_checks.fences import fenced_blocks
+from skill_checks.paths import display_path
 from skill_checks.skill_tree import package_files
 
 RUST_LABELS = frozenset({"run", "compile_fail"})
@@ -432,7 +433,7 @@ def format_report(report: ExampleReport, root: Path) -> str:
     for finding in report.findings:
         example = finding.example
         labels = ",".join((example.language, *example.labels))
-        lines.append(f"FAIL  {example.path.relative_to(root)}:{example.line} [{labels}]: {finding.message}")
+        lines.append(f"FAIL  {display_path(example.path, root)}:{example.line} [{labels}]: {finding.message}")
         excerpt = finding.output.strip().splitlines()[:OUTPUT_LINES_SHOWN]
         lines.extend(f"      {line}" for line in excerpt)
     lines.append(

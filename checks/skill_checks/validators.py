@@ -18,6 +18,7 @@ from typing import Final, Protocol
 import attrs
 
 from skill_checks.catalog import SkillCatalogError, SkillSource, find_skill_source
+from skill_checks.paths import display_path
 
 SPECIFICATION_COMMAND: Final = "agentskills"
 POLICY_SKILL: Final = "skill-forge"
@@ -176,7 +177,7 @@ def format_validation_report(report: ValidationReport, repo_root: Path) -> tuple
     )
     lines = [heading]
     for record in report.records:
-        relative = _display_path(record.source.directory, repo_root)
+        relative = display_path(record.source.directory, repo_root)
         for warning in record.warnings:
             lines.extend((f"warn  {relative}", f"      {warning}"))
         for error in record.errors:
@@ -189,10 +190,3 @@ def format_validation_report(report: ValidationReport, repo_root: Path) -> tuple
     else:
         lines.append(f"{report.checked} checked, {report.failures} failed")
     return "\n".join(lines) + "\n", ""
-
-
-def _display_path(path: Path, repo_root: Path) -> str:
-    try:
-        return str(path.relative_to(repo_root))
-    except ValueError:
-        return str(path)
