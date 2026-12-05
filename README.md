@@ -12,7 +12,7 @@ or adapt, it is the right one.
 
 | Group | Skills for |
 | -- | -- |
-| `engineering-pipeline/` | Taking work from an idea through goals, specs, design, and planning to verified implementation |
+| `engineering-pipeline/` | Taking work from an idea through goals, specs, design, and planning to verified implementation, and `project-quality` for a whole-project review |
 | `review/` | Reviewing changes, plans, designs, security, and conformance to a spec |
 | `testing-and-debugging/` | Test strategy, test-first development, and finding a failure's root cause |
 | `development/` | Coding standards and structural code search with ast-grep |
@@ -41,8 +41,9 @@ or adapt, it is the right one.
 ## How the skills are checked
 
 Every skill passes the Agent Skills specification validator and a stricter local policy before it is committed.
-Behaviour evaluations go further for the skills with an `evals/` folder: they run an agent on a real task with and
-without the skill and grade the difference. [docs/evaluations/](docs/evaluations/README.md) holds the dated records.
+A skill's `evals/` folder holds its evaluation cases. A behaviour evaluation runs an agent on a real task with and
+without the skill and grades the difference. The run results are the dated records in
+[docs/evaluations/](docs/evaluations/README.md).
 
 ## Using a skill
 
