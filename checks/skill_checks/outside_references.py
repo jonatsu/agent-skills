@@ -11,9 +11,11 @@ outside it, and both are checked:
   resolved against the script's directory, or a `Path(__file__)` chain of `.parent` or `parents[n]` that climbs
   above the package.
 
-A Markdown link that stays inside the package must also name a file or directory that exists there. Files
-under `assets/` are exempt from that one rule: they are templates whose links point into the repository the
-template is copied to.
+A Markdown link that stays inside the package must also name a file or directory that exists there and, in a
+Git work tree, that Git tracks or has staged: package discovery reads Git's index, so a file left unstaged
+passes on disk but is missing from a commit, from CI, and from the published package. Outside a Git work tree
+the disk check alone applies. Files under `assets/` are exempt from both rules: they are templates whose
+links point into the repository the template is copied to.
 
 Plain prose that names a path without linking it is not a reference and passes, as does a `../` code span whose
 target does not exist, such as an example path in another repository. An absolute path, a `~` path
@@ -32,6 +34,7 @@ from urllib.parse import unquote
 import attrs
 
 from skill_checks.fences import unfenced_lines
+from skill_checks.git_index import indexed_files
 from skill_checks.paths import display_path
 from skill_checks.skill_tree import package_files, skill_packages
 
@@ -63,13 +66,21 @@ def check_packages(roots: Sequence[Path]) -> tuple[Violation, ...]:
     """Return every outside reference in every package under `roots`."""
     violations: list[Violation] = []
     for package in skill_packages(roots):
+        tracked = indexed_files(package)
         for path in package_files(package):
-            violations.extend(check_file(package, path))
+            violations.extend(check_file(package, path, tracked))
     return tuple(violations)
 
 
-def check_file(package: Path, path: Path) -> Iterator[Violation]:
-    """Yield the outside references in one file of a package."""
+def check_file(package: Path, path: Path, tracked: frozenset[Path] | None = None) -> Iterator[Violation]:
+    """Yield the outside references in one file of a package.
+
+    Args:
+        package: The package directory holding `path`.
+        path: The file to read.
+        tracked: The package's files in Git's index, from `indexed_files`, or `None` outside a Git work tree,
+            where a link target only has to exist on disk.
+    """
     if path.suffix not in MARKDOWN_SUFFIXES | SCRIPT_SUFFIXES:
         return
     try:
@@ -77,19 +88,19 @@ def check_file(package: Path, path: Path) -> Iterator[Violation]:
     except (OSError, UnicodeDecodeError):
         return
     if path.suffix in MARKDOWN_SUFFIXES:
-        yield from _markdown_violations(package, path, text)
+        yield from _markdown_violations(package, path, text, tracked)
     else:
         yield from _script_violations(package, path, text)
 
 
-def _markdown_violations(package: Path, path: Path, text: str) -> Iterator[Violation]:
+def _markdown_violations(package: Path, path: Path, text: str, tracked: frozenset[Path] | None) -> Iterator[Violation]:
     for number, line in unfenced_lines(text):
         targets = [match.group(1) for match in INLINE_LINK.finditer(line)]
         definition = REFERENCE_DEFINITION.match(line)
         if definition:
             targets.append(definition.group(1))
         for target in targets:
-            reason = _target_problem(package, path, target)
+            reason = _target_problem(package, path, target, tracked)
             if reason:
                 yield Violation(path, number, target, reason)
         for span in RELATIVE_CODE_SPAN.findall(line):
@@ -98,7 +109,7 @@ def _markdown_violations(package: Path, path: Path, text: str) -> Iterator[Viola
                 yield Violation(path, number, span, "code span names a path outside the package")
 
 
-def _target_problem(package: Path, path: Path, target: str) -> str | None:
+def _target_problem(package: Path, path: Path, target: str, tracked: frozenset[Path] | None) -> str | None:
     if FILE_URL.match(target):
         return "file URL"
     if target.startswith("~"):
@@ -113,9 +124,18 @@ def _target_problem(package: Path, path: Path, target: str) -> str | None:
     resolved = (path.parent / file_part).resolve()
     if not resolved.is_relative_to(package.resolve()):
         return "resolves outside the package"
-    if not resolved.exists() and not _is_asset(package, path):
+    if _is_asset(package, path):
+        return None
+    if not resolved.exists():
         return "target does not exist"
+    if tracked is not None and not _is_tracked(resolved, tracked):
+        return "target is not tracked by Git"
     return None
+
+
+def _is_tracked(target: Path, tracked: frozenset[Path]) -> bool:
+    """Whether `target`, a file or a directory, is or holds a file in the index."""
+    return target in tracked or any(entry.is_relative_to(target) for entry in tracked)
 
 
 def _is_asset(package: Path, path: Path) -> bool:

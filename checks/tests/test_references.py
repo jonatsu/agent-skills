@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -101,5 +102,41 @@ def test_a_working_copy_under_scratch_is_not_checked(tmp_path: Path) -> None:
     scratch = tmp_path / ".scratch" / "research"
     scratch.mkdir(parents=True)
     make_package(scratch, "upstream", {"references/a.md": "See [other](../../other/SKILL.md).\n"})
+
+    assert check_packages((tmp_path,)) == ()
+
+
+def git(root: Path, *arguments: str) -> None:
+    subprocess.run(["git", *arguments], cwd=root, check=True, capture_output=True)
+
+
+def test_a_link_to_an_unstaged_file_fails_until_it_is_staged(tmp_path: Path) -> None:
+    package = make_package(tmp_path, "skill", {"SKILL.md": "---\nname: skill\n---\nRead [it](references/new.md).\n"})
+    git(tmp_path, "init", "--quiet")
+    git(tmp_path, "add", "group/skill/SKILL.md")
+    (package / "references").mkdir()
+    (package / "references" / "new.md").write_text("New.\n", "utf-8")
+
+    violations = check_packages((tmp_path,))
+
+    assert [(violation.reference, violation.reason) for violation in violations] == [
+        ("references/new.md", "target is not tracked by Git")
+    ]
+
+    git(tmp_path, "add", "group/skill/references/new.md")
+
+    assert check_packages((tmp_path,)) == ()
+
+
+def test_a_link_to_a_directory_needs_a_tracked_file_inside_it(tmp_path: Path) -> None:
+    package = make_package(tmp_path, "skill", {"SKILL.md": "---\nname: skill\n---\nSee [the folder](references/).\n"})
+    git(tmp_path, "init", "--quiet")
+    git(tmp_path, "add", "group/skill/SKILL.md")
+    (package / "references").mkdir()
+    (package / "references" / "new.md").write_text("New.\n", "utf-8")
+
+    assert [violation.reason for violation in check_packages((tmp_path,))] == ["target is not tracked by Git"]
+
+    git(tmp_path, "add", "group/skill/references/new.md")
 
     assert check_packages((tmp_path,)) == ()
