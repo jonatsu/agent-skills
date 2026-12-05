@@ -18,17 +18,12 @@ from skill_checks.catalog import (
 )
 from skill_checks.descriptions import check_descriptions, format_description_report
 from skill_checks.eval_cases import check_eval_cases, format_eval_report
+from skill_checks.example_blocks import collect_package_examples
 from skill_checks.groups import compare_groups, format_group_report
 from skill_checks.identity import IdentityError, wrong_identities, wrong_pushed_identities
 from skill_checks.names import duplicate_names, format_name_report
 from skill_checks.outside_references import check_packages, format_reference_report
-from skill_checks.rust_examples import (
-    RustToolchainMissing,
-    Workspace,
-    check_examples,
-    collect_package_examples,
-    format_report,
-)
+from skill_checks.rust_examples import RustToolchainMissing, Workspace, check_examples, format_report
 from skill_checks.validators import (
     ValidationReport,
     ValidatorKind,

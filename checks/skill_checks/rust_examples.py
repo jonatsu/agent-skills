@@ -1,6 +1,7 @@
 """Build, lint, and run the Rust code examples in skill packages.
 
-A fenced block whose info string starts with `rust` is a Rust example, and its labels say what it must prove:
+A fenced block whose info string starts with `rust` is a Rust example, and its labels say what it must prove
+(`example_blocks` reads the blocks and judges the labels):
 
 - `rust`: it builds, and clippy passes with warnings denied, with and without `cfg(test)`.
 - `rust,run`: it also passes its own tests, and its `main`, when it has one, exits 0.
@@ -15,8 +16,8 @@ therefore cannot silently skip a block. Write a snippet that should not be check
 
 An example with a `main` becomes a binary target of a host package copied from `checks/rust_examples`, which
 pins the dependencies examples may use; any other example becomes the host's library, so library lints apply.
-An example that passed is recorded by a hash of everything that decides its result, including this module, so
-only changed examples are built again.
+An example that passed is recorded by a hash of everything that decides its result, including this module and
+`example_blocks`, so only changed examples are built again.
 """
 
 from __future__ import annotations
@@ -29,21 +30,16 @@ import shutil
 import signal
 import subprocess
 import tempfile
-from collections.abc import Iterable, Sequence
+from collections.abc import Sequence
 from pathlib import Path
 
 import attrs
 
-from skill_checks.fences import fenced_blocks
+from skill_checks import example_blocks
+from skill_checks.example_blocks import Example, label_problem
 from skill_checks.paths import display_path
-from skill_checks.skill_tree import package_files
 
-RUST_LABELS = frozenset({"run", "compile_fail"})
-TOML_LABELS = frozenset({"manifest", "clippy-config"})
-ERROR_CODE_RE = re.compile(r"^E\d{4}$")
-MAIN_RE = re.compile(r"^\s*(?:pub\s+)?(?:async\s+)?fn\s+main\s*\(", re.MULTILINE)
 COMPILER_ERROR_CODE_RE = re.compile(r"error\[(E\d{4})\]")
-EXPECTED_MESSAGE_RE = re.compile(r"^//\s*error:\s*(?P<message>\S.*?)\s*$")
 UNCODED_ERROR_LINE_RE = re.compile(r"^error: (?!could not compile )(?P<message>.*)$", re.MULTILINE)
 # Variables that change what cargo or clippy does without changing the example; the check sets its own.
 SCRUBBED_VARIABLES = (
@@ -67,32 +63,6 @@ class RustToolchainMissing(Exception):
 
 
 @attrs.frozen
-class Example:
-    """One fenced code block the check proves."""
-
-    path: Path
-    line: int
-    language: str
-    labels: tuple[str, ...]
-    code: str
-
-    @property
-    def expected_error(self) -> str | None:
-        codes = [label for label in self.labels if ERROR_CODE_RE.match(label)]
-        return codes[0] if codes else None
-
-    @property
-    def expected_message(self) -> str | None:
-        first_line = self.code.split("\n", 1)[0]
-        match = EXPECTED_MESSAGE_RE.match(first_line)
-        return match["message"] if match else None
-
-    @property
-    def is_binary(self) -> bool:
-        return MAIN_RE.search(self.code) is not None
-
-
-@attrs.frozen
 class ExampleFinding:
     """One example that failed, or a block whose labels are wrong."""
 
@@ -108,77 +78,6 @@ class ExampleReport:
     checked: int
     skipped_unchanged: int
     findings: tuple[ExampleFinding, ...]
-
-
-def collect_package_examples(packages: Iterable[Path]) -> tuple[Example, ...]:
-    """Return the examples of every package, adding its unlabelled TOML blocks when it has Rust examples."""
-    examples: list[Example] = []
-    for package in packages:
-        files = sorted(path for path in package_files(package) if path.suffix == ".md")
-        found = collect_examples(files, include_plain_toml=True)
-        if any(example.language != "toml" for example in found):
-            examples.extend(found)
-        else:
-            examples.extend(example for example in found if example.labels)
-    return tuple(examples)
-
-
-def collect_examples(markdown_files: Iterable[Path], *, include_plain_toml: bool = False) -> tuple[Example, ...]:
-    """Return every Rust and checked TOML block in the files, in file and line order."""
-    examples: list[Example] = []
-    for path in markdown_files:
-        for example in _examples_in(path, path.read_text(encoding="utf-8")):
-            if example.language == "toml" and not example.labels and not include_plain_toml:
-                continue
-            examples.append(example)
-    return tuple(examples)
-
-
-def _examples_in(path: Path, text: str) -> Iterable[Example]:
-    for block in fenced_blocks(text):
-        example = _example_from(path, block.opening_line, block.info, list(block.body))
-        if example is not None:
-            yield example
-
-
-def _example_from(path: Path, line: int, info: str, body: list[str]) -> Example | None:
-    words = info.split()
-    if not words:
-        return None
-    language, *labels = [part.strip() for part in words[0].split(",")]
-    if language.lower() in {"rust", "rs"} or language == "toml":
-        return Example(path, line, language, tuple(labels), "\n".join(body) + "\n")
-    return None
-
-
-def label_problem(example: Example) -> str | None:
-    """Return why an example's labels are invalid, or None when they are valid."""
-    if example.language == "toml":
-        if len(example.labels) != 1 or example.labels[0] not in TOML_LABELS:
-            return (
-                f"a TOML block in a Rust skill takes exactly one of {sorted(TOML_LABELS)}; "
-                "use `text` for one that is not checked"
-            )
-        return None
-    if example.language != "rust":
-        return f"write the language as `rust`, not `{example.language}`, so the block is checked"
-    unknown = [label for label in example.labels if label not in RUST_LABELS and not ERROR_CODE_RE.match(label)]
-    if unknown:
-        return f"unknown label {', '.join(unknown)}; use `text` for a block that is not checked"
-    codes = [label for label in example.labels if ERROR_CODE_RE.match(label)]
-    if "compile_fail" in example.labels:
-        if "run" in example.labels:
-            return "compile_fail and run exclude each other"
-        if len(codes) > 1:
-            return "compile_fail takes at most one error code"
-        if not codes and example.expected_message is None:
-            return (
-                "compile_fail needs an error code, such as compile_fail,E0277, or a first line "
-                "`// error: <message>` for an error without a code"
-            )
-    elif codes:
-        return "an error code needs compile_fail"
-    return None
 
 
 @attrs.frozen
@@ -256,6 +155,7 @@ def _record_key(example: Example, workspace: Workspace, toolchain: str) -> str:
     digest = hashlib.sha256()
     for part in (
         Path(__file__).read_text(encoding="utf-8"),
+        Path(example_blocks.__file__).read_text(encoding="utf-8"),
         toolchain,
         (workspace.template / "Cargo.toml").read_text(encoding="utf-8"),
         (workspace.template / "Cargo.lock").read_text(encoding="utf-8"),

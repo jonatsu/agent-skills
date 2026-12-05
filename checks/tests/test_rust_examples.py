@@ -6,15 +6,8 @@ from pathlib import Path
 
 import pytest
 
-from skill_checks.rust_examples import (
-    Example,
-    ExampleReport,
-    Workspace,
-    check_examples,
-    collect_examples,
-    collect_package_examples,
-    label_problem,
-)
+from skill_checks.example_blocks import Example, collect_examples, collect_package_examples, label_problem
+from skill_checks.rust_examples import ExampleReport, Workspace, check_examples
 
 FENCE = "```"
 
