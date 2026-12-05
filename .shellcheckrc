@@ -33,10 +33,6 @@ external-sources=true
 # anything under a dot directory.
 enable=all
 
-# Disable SC2154: "VAR is referenced but not assigned", uppercase variables are
-# environment variables and are set outside of the script.
-disable=SC2154
-
 # Disable SC2312: "Consider invoking this command separately to avoid masking its
 # return value (or use '|| true' to ignore)", errors are checked where relevant
 # and adding "|| true" everywhere hinders readability.
