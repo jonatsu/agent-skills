@@ -1,6 +1,6 @@
 ---
 name: c-cpp-testing
-description: Test C and C++ code on embedded Linux, MCU firmware, the Linux kernel, and U-Boot. Covers unit test frameworks and mocks, sanitizers and Valgrind, coverage, on-target and emulated runs, and making hardware-facing code testable, including firmware with no tests yet. Use when writing or running C or C++ tests, choosing a framework such as CppUTest, Unity, cmocka, or GoogleTest, or adding tests to an untested codebase. Writing the production code belongs to c-cpp-style.
+description: Test C and C++ code on embedded Linux, MCU firmware, the Linux kernel, and U-Boot. Covers unit test frameworks and mocks, sanitizers and Valgrind, fuzzing parsers, coverage, KUnit and kselftest, on-target and emulated runs, and making hardware-facing code testable, including firmware with no tests yet. Use when writing or running C or C++ tests, choosing a framework such as CppUTest, Unity, cmocka, or GoogleTest, or adding tests to an untested codebase. Writing the production code belongs to c-cpp-style.
 license: MIT
 compatibility: A GCC or Clang toolchain. Valgrind, gcovr, QEMU, and each test framework are optional and checked when used.
 metadata:
@@ -36,8 +36,8 @@ Move off the default when the tree already uses another framework, or for these 
 - Use Catch2 or doctest only for host-only C++ tests with exceptions available.
 
 "cpptest" can mean three things. CppUTest is the active framework above. The cpptest library is unmaintained and
-archived, so never add it to new work. Parasoft C/C++test is a commercial analysis and test product. When a user
-names "cpptest", infer which from the project, and ask when the project does not settle it.
+archived, so a new suite uses a framework from the table above. Parasoft C/C++test is a commercial analysis and test
+product. When a user names "cpptest", infer which from the project, and ask when the project does not settle it.
 
 For each framework's licence, target support, mocking, and C++ needs, read
 [references/frameworks.md](references/frameworks.md).
@@ -125,9 +125,9 @@ installed release's documentation before relying on an option.
 Compile with `--coverage`, run the tests, and report with gcovr. Coverage at `-O0` maps to source lines; higher
 optimisation merges lines.
 
-On a cross target, the program writes its `.gcda` files to the absolute build path. Set `GCOV_PREFIX` to a
-writable directory on the target, and `GCOV_PREFIX_STRIP` to drop leading path components. Copy the files back to
-the build tree on the host, and run gcovr with the cross toolchain's gcov through `--gcov-executable`.
+On a cross target, the program writes its `.gcda` files to the absolute build path, where gcovr does not look. Before
+collecting coverage on a device, read "Coverage on the Target" in
+[references/embedded-linux.md](references/embedded-linux.md).
 
 Modified condition and decision coverage (MC/DC) is available from GCC 14 with `-fcondition-coverage` and
 `gcov --conditions`, and in Clang with `-fcoverage-mcdc`. Neither compiler is a qualified tool, so treat the result
@@ -135,12 +135,13 @@ as evidence for safety standards only with a qualified toolchain.
 
 ## Place-Specific Runners
 
-- [references/embedded-linux.md](references/embedded-linux.md): Yocto ptest and testimage, Buildroot runtime tests,
-  QEMU user mode for one cross-built binary, Valgrind and coverage on the target, and the userspace seams.
-- [references/firmware.md](references/firmware.md): host, emulator, and hardware testing for MCU code, and the
-  ordered practices for a project with no tests.
-- [references/kernel-and-u-boot.md](references/kernel-and-u-boot.md): KUnit, kselftest, U-Boot's tests, and what a
-  patch submitter is expected to run.
+- [references/embedded-linux.md](references/embedded-linux.md): read when the tree builds with Yocto or Buildroot, or a
+  test must run on the device, under QEMU user mode, or with Valgrind or coverage on the target. It covers ptest,
+  testimage, Buildroot runtime tests, and the userspace seams.
+- [references/firmware.md](references/firmware.md): read before testing MCU code or starting a project that has no
+  tests. It covers host, emulator, and hardware testing, and the ordered practices for an untested project.
+- [references/kernel-and-u-boot.md](references/kernel-and-u-boot.md): read when the code is kernel or U-Boot code, or a
+  patch needs tests. It covers KUnit, kselftest, U-Boot's tests, and what a patch submitter is expected to run.
 
 ## Done
 
@@ -150,4 +151,5 @@ The work is done when:
 - each memory checker, given one injected defect, fails the run with its own exit code;
 - each parser of untrusted input has a fuzz target that builds and runs in CI;
 - each new seam serves a test of behavior that depends on it;
+- each new test went red once when the code under test was broken on purpose;
 - each test expected to fail asserts the reason for the failure, not only that it failed.

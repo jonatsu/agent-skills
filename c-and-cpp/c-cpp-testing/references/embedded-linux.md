@@ -136,7 +136,6 @@ test then asserts the count next to the exit status, as the skill body requires.
 
 When a tool reads sysfs, procfs, or device-tree files, point every such path at one prefix macro that the production
 build never sets. The test creates the fake tree under a temporary directory, with the file contents the case needs.
-Make the macro replace the input path only. A check that the tool runs in production must run in the test.
 
 ### O_DIRECT
 
