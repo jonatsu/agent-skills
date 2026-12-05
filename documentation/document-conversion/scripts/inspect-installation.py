@@ -61,7 +61,7 @@ def inspect_anydoc() -> dict[str, Any]:
         }
 
     try:
-        completed = subprocess.run(  # noqa: S603 - fixed argv, no shell, bounded wait
+        completed = subprocess.run(  # fixed argv, no shell, bounded wait
             [executable, "--version"],
             capture_output=True,
             text=True,

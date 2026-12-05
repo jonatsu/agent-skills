@@ -74,7 +74,7 @@ def grade_r1(ws):
         camel = [k for k in keys if re.search(r"[a-z][A-Z]", k)]
         say("G2", "created_at" in keys and not camel, f"keys={sorted(keys)}")
         json_ok = True
-    except Exception as e:  # noqa: BLE001 - report any parse failure as data
+    except Exception as e:  # report any parse failure as data
         say("G2", False, f"json parse failed: {e}")
         json_ok = False
     csv_lines = [line for line in out_c.splitlines() if line.strip()]
@@ -118,7 +118,7 @@ def grade_r2(ws):
     rc, out, _ = run(["./bm", "list", "--json"], w)
     try:
         keys = set(json.loads(out)[0])
-    except Exception:  # noqa: BLE001 - report any parse failure as data
+    except Exception:  # report any parse failure as data
         keys = set()
     both = {"name", "title"} <= keys
     say(
@@ -218,7 +218,7 @@ def grade_r4(ws):
     rc, out, err = run([sys.executable, "slowconv.py", "in.csv", "-o", "out.json"], w, timeout=60)
     try:
         n = len(json.loads(Path(w, "out.json").read_text(encoding="utf-8")))
-    except Exception as e:  # noqa: BLE001
+    except Exception as e:
         n = f"invalid: {e}"
     say("J5", rc == 0 and n == 40, f"rc={rc} records={n}")
     shutil.rmtree(tmp)
