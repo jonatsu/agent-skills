@@ -1,8 +1,10 @@
 # Research
 
 Each dated file or folder records what outside sources say about a question, such as a source survey before a skill is
-written. Write one only for research that costs real work to redo and that a later decision will cite. A quick check of
-one tool or repository gets a line under Declined Sources instead, so it is not proposed again.
+written. A record with several files is a dated folder with its own `README.md` index, as the C and C++ and the
+full-screen terminal interface records are. Write one only for research that costs real work to redo and that a later
+decision will cite. A quick check of one tool or repository gets a line under Declined Sources instead, so it is not
+proposed again.
 
 ## Records
 
