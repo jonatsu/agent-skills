@@ -169,6 +169,12 @@ repos:
         language: system
         files: (^|/)SKILL\.md$|^README\.md$
         pass_filenames: false
+      - id: script-tests
+        name: every bundled script has a test
+        entry: uv run --frozen skill-checks script-tests
+        language: system
+        files: (^|/)scripts/|^tests/
+        pass_filenames: false
       - id: skill-references
         name: no reference leaves its skill package
         entry: uv run --frozen skill-checks references

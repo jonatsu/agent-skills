@@ -24,6 +24,7 @@ from skill_checks.identity import IdentityError, wrong_identities, wrong_pushed_
 from skill_checks.names import duplicate_names, format_name_report
 from skill_checks.outside_references import check_packages, format_reference_report
 from skill_checks.rust_examples import RustToolchainMissing, Workspace, check_examples, format_report
+from skill_checks.script_tests import check_script_tests, format_script_test_report
 from skill_checks.validators import (
     ValidationReport,
     ValidatorKind,
@@ -65,6 +66,9 @@ def build_parser() -> argparse.ArgumentParser:
     )
     commands.add_parser("groups", help="fail when the README group table and the skill groups disagree").set_defaults(
         handler=_rooted(_run_groups)
+    )
+    commands.add_parser("script-tests", help="fail when a bundled script has no test").set_defaults(
+        handler=_rooted(_run_script_tests)
     )
     commands.add_parser("references", help="fail on a reference out of a skill package").set_defaults(
         handler=_rooted(_run_references)
@@ -187,6 +191,12 @@ def _run_names(_arguments: argparse.Namespace, root: Path) -> int:
 def _run_groups(_arguments: argparse.Namespace, root: Path) -> int:
     report = compare_groups(discover_skill_sources(root), root)
     sys.stdout.write(format_group_report(report))
+    return 0 if report.is_clean else 1
+
+
+def _run_script_tests(_arguments: argparse.Namespace, root: Path) -> int:
+    report = check_script_tests(discover_skill_sources(root), root)
+    sys.stdout.write(format_script_test_report(report, root))
     return 0 if report.is_clean else 1
 
 
