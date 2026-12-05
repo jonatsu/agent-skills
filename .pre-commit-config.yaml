@@ -18,6 +18,8 @@ repos:
       - id: check-toml
       - id: check-json
       - id: check-yaml
+      - id: check-shebang-scripts-are-executable
+      - id: check-executables-have-shebangs
       - id: mixed-line-ending
         args: ["--fix=lf"]
   # Rules live in .yamllint.yaml. Vendored fixtures and the skills-ref copy are linted like the rest of the tree.
