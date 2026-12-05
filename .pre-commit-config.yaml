@@ -154,7 +154,7 @@ repos:
         name: skill attributions follow the provenance scheme
         entry: uv run --frozen skill-checks attributions
         language: system
-        files: (^|/)ATTRIBUTIONS\.md$|^checks/skill_checks/attributions\.py$
+        files: (^|/)ATTRIBUTIONS\.md$|^checks/skill_checks/(attributions|fences)\.py$
         pass_filenames: false
       - id: skill-names
         name: skill names are unique
