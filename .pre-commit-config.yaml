@@ -16,9 +16,16 @@ repos:
       - id: check-added-large-files
         args: ["--maxkb=1000"]
       - id: check-toml
+      - id: check-json
       - id: check-yaml
       - id: mixed-line-ending
         args: ["--fix=lf"]
+  # Rules live in .yamllint.yaml. Vendored fixtures and the skills-ref copy are linted like the rest of the tree.
+  - repo: https://github.com/adrienverge/yamllint
+    rev: cba56bcde1fdd01c1deb3f945e69764c291a6530 # frozen: v1.38.0
+    hooks:
+      - id: yamllint
+        args: ["-c", ".yamllint.yaml"]
   # Secrets scanner over the STAGED DIFF only, so it finds nothing under --all-files; `just secrets` scans the
   # whole history. The hook is a golang-language hook, so pre-commit builds it once from source. Revisions
   # are frozen to commits; Dependabot proposes updates.
