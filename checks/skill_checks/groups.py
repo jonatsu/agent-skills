@@ -16,8 +16,9 @@ from skill_checks.catalog import SkillCatalogError, SkillSource
 
 README_NAME = "README.md"
 TABLE_HEADING = "## What's here"
-# A row's first cell names its group as a code span with a trailing slash, such as "| `python/` | ... |".
-GROUP_CELL = re.compile(r"^\|\s*`([^`/]+)/`\s*\|")
+# A row's first cell names its group as a code span with a trailing slash, optionally linked to the folder, such as
+# "| `python/` | ... |" or "| [`python/`](python/) | ... |".
+GROUP_CELL = re.compile(r"^\|\s*\[?`([^`/]+)/`(?:\]\([^)]*\))?\s*\|")
 
 
 @attrs.frozen

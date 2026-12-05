@@ -13,7 +13,7 @@ TABLE = """# Skills
 | Group | Skills for |
 | -- | -- |
 | `python/` | Python |
-| `rust/` | Rust |
+| [`rust/`](rust/) | Rust |
 
 ## Using a skill
 
