@@ -2,6 +2,7 @@
 name: discovery-questionnaire
 description: Turn a decision you cannot answer alone into a Markdown questionnaire for the person who holds the missing knowledge, to fill in async or walk through in a meeting. Use to draft a discovery questionnaire, a question list for a stakeholder or domain expert, or an async information-gathering document. Not for being interviewed on your own design (clarifying-interview) or writing a requirements spec (writing-specs).
 license: MIT
+compatibility: Requires the plain-language-writing skill, which owns the sentences of the finished questionnaire.
 metadata:
   author: Joonas Onatsu
 ---

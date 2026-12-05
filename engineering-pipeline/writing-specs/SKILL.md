@@ -2,6 +2,7 @@
 name: writing-specs
 description: Write the spec for a product, app, tool, or feature from an accepted direction or bounded request, as a reviewable requirements specification of its actors, user journeys, observable behavior, constraints, acceptance, non-goals, and change authority, or review an existing spec for readiness. Use when writing, refining, or reviewing a spec, PRD, SRS, requirements, user journeys, or acceptance criteria, or when checking requirements for gaps; not for ideation, structural decisions (architecture-review), checking an implementation against its spec (conformance-review), implementation planning, or repository instructions.
 license: MIT
+compatibility: Requires the writing-documentation and plain-language-writing skills, which shape the spec and its sentences.
 metadata:
   author: Joonas Onatsu
 ---

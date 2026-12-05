@@ -2,6 +2,7 @@
 name: implementation-planning
 description: Turn an accepted technical design into dependency-ordered, independently verifiable implementation work. Use for implementation plans, task decomposition, affected surfaces, sequencing, migration execution, and adjacent verification; not for unresolved product scope, architecture invention, or implementation itself.
 license: MIT
+compatibility: Requires the writing-documentation and plain-language-writing skills, which shape the plan and its sentences.
 metadata:
   author: Joonas Onatsu
 ---
