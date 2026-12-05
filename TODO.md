@@ -130,6 +130,13 @@ Upstream 4.0.0 renames the binary from `ec` to `editorconfig-checker`, stops fin
 Latin-1 files under `charset=utf-8`. The wrapper's `main` branch already changes the hook's entry. Bump when the
 wrapper tags a 4.x release, and check the template's `.editorconfig` against it.
 
+## Decide Branch Protection for `main`
+
+`main` has no branch protection or ruleset, so the `check` workflow is not a required status and a pull request,
+including a Dependabot one, can merge before CI passes. Decide whether to require the `check` status, and whether to
+block force-pushes to `main`. Raised by the 2026-12-05 checker audit; I chose to decide it separately. Closes when a
+ruleset exists or the decision not to add one is recorded here.
+
 ## Risk Scan for Third-Party Skills
 
 Vet an upstream skill for risky code before adopting, adapting or re-pinning it. Raised 2026-10-10 by a
