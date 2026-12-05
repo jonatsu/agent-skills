@@ -21,3 +21,9 @@ updates:
       interval: weekly
     cooldown:
       default-days: 7
+  - package-ecosystem: cargo
+    directory: /checks/rust_examples
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
