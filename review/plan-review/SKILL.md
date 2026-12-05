@@ -53,15 +53,15 @@ nothing from it, because a small plan fails at the step it skipped.
    one the earlier steps did not find into a finding. Working back from the failure finds risks that a forward
    check misses.
 9. **Check that it can be carried out.** Read the plan as its implementer, who may be a smaller model with none
-   of the author's context. The first action is clear, each term is defined, each path and symbol exists, and
-   each command has been run once. A step the implementer would have to ask about is a finding.
+   of the author's context. The first action is clear, each term is defined, and each path and symbol exists.
+   Each command comes with evidence that it ran once, or you check its flags against the tool's documentation; run a
+   command yourself only when it is read-only. A step the implementer would have to ask about is a finding.
 
 ## Ground Every Finding
 
 Cite the evidence for each finding: the plan text, and the file and line, source, or stated premise that confirms
 or refutes it. Put what you could not check under Unverified, and claim that something "already exists" or
-"already handles" a case only with evidence. Point at what is wrong and the direction of the fix, and leave the
-rewriting to the author.
+"already handles" a case only with evidence. Point at what is wrong and the direction of the fix.
 
 The review is done when all nine steps have run, and each finding cites its evidence or sits under Unverified.
 
@@ -80,8 +80,8 @@ The review is done when all nine steps have run, and each finding cites its evid
      rollback for a step that rarely fails.
    - **Consider**: an optional improvement. Report at most five, and say how many you left out.
 4. **Unverified**: what you flagged but could not check, each with the check that would settle it.
-5. **Next checks**: what would settle each unverified claim, such as running a command or prototyping the riskiest
-   unit, and the reviews to run next, such as `architecture-review` when a finding reaches the design.
+5. **Next checks**: the tests or commands still to run, such as prototyping the riskiest unit, and the reviews to run
+   next, such as `architecture-review` when a finding reaches the design.
 6. **What holds**, only when something specific should survive a rewrite: at most two sentences, with its place
    in the plan.
 
