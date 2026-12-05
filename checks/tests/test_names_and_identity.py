@@ -50,6 +50,18 @@ def test_another_address_fails_for_each_role(repository: Path) -> None:
     assert len(wrong_identities()) == 2
 
 
+def test_the_identity_failure_names_the_fix_for_the_author_and_for_a_fork(
+    repository: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    subprocess.run(["git", "config", "user.email", "someone@example.com"], check=True)
+
+    assert main(["identity"]) == 1
+
+    error = capsys.readouterr().err
+    assert "git config user.email <the noreply address>" in error
+    assert "change NOREPLY_ADDRESS in checks/skill_checks/identity.py" in error
+
+
 def test_an_author_override_alone_is_caught(repository: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     subprocess.run(["git", "config", "user.email", NOREPLY_ADDRESS], check=True)
     monkeypatch.setenv("GIT_AUTHOR_EMAIL", "someone@example.com")

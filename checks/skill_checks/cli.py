@@ -221,7 +221,11 @@ def _run_identity(_arguments: argparse.Namespace) -> int:
     for problem in problems:
         print(f"FAIL  {problem}", file=sys.stderr)
     if problems:
-        print("      set it with: git config user.email <the noreply address>", file=sys.stderr)
+        print(
+            "      in the author's checkout, set it with: git config user.email <the noreply address>\n"
+            "      in a fork, change NOREPLY_ADDRESS in checks/skill_checks/identity.py to your own address",
+            file=sys.stderr,
+        )
     return 1 if problems else 0
 
 
