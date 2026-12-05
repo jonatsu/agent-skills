@@ -22,7 +22,7 @@ does not count as a skill's next change.
 - embedded Linux: `linux-kernel-development`, `linux-userspace-device-access`;
 - engineering: `architecture-styles`, `system-design`;
 - reverse engineering: every skill in `reverse-engineering/`;
-- writing: `markdown-rewrap-and-checks`, `mermaid-diagrams`, `writing-for-agents`;
+- writing: `markdown-rewrap-and-checks`, `mermaid-diagrams`;
 - other: `age-encryption`, `autopilot-run`, `deep-research`, `sops-secrets`.
 
 The passes recorded so far are in the table this entry held at `e833a81` (`git show e833a81:TODO.md`).

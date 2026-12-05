@@ -1,7 +1,7 @@
 # Skill mechanics
 
-The skill-specific branch of [`writing-for-agents`](SKILL.md): what changes when the document is a skill (frontmatter,
-the invocation choice, and router skills). Everything else about writing it is the universal reference in `SKILL.md`.
+The skill-specific branch of [`writing-for-agents`](SKILL.md): what changes when the document is a skill (the invocation
+choice and router skills). Everything else about writing it is the universal reference in `SKILL.md`.
 
 ## Invocation
 
@@ -20,10 +20,9 @@ Two choices, trading the two loads:
   trigger lists stripped.
 
 `disable-model-invocation` is a Claude Code field. A portable skill, or one whose repository leaves invocation to its
-installer, sets neither and keeps a model-facing description.
-
-Pick model-invocation only when the agent must reach the skill on its own, or another skill must. If it only ever fires
-by hand, make it user-invoked and pay no context load.
+installer, sets no invocation control and keeps a model-facing description. Where a skill does set invocation, pick
+model-invocation only when the agent must reach the skill on its own, or another skill must; if it only ever fires by
+hand, make it user-invoked and pay no context load.
 
 Shared reference that two user-invoked skills both need can live in neither: with no descriptions, neither can fire the
 other. Push it to a plain file outside the skill system: external reference any skill can point at.

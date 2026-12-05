@@ -10,8 +10,9 @@ Reference for writing any document an agent consumes: a skill, an `AGENTS.md` / 
 The packaging differs; the writing does not: the same levers make each one predictable, since the agent takes the same
 _process_ every run rather than producing the same output.
 
-When the document you're writing is a skill, read [`SKILL-MECHANICS.md`](SKILL-MECHANICS.md) for frontmatter, invocation
-choice, and router skills.
+When the document you're writing is a skill, read [`SKILL-MECHANICS.md`](SKILL-MECHANICS.md) for the invocation choice
+(model-invoked or user-invoked), its frontmatter field, and router skills. Load `skill-forge` for the rest of a skill's
+frontmatter and package rules.
 
 ## Context pointers
 
@@ -123,8 +124,7 @@ collapse into a single token:
 - "a loop you believe in" → _red_, turning a fuzzy gate into a binary observable state (the loop goes _red_ on the bug,
   or it doesn't).
 
-You win twice: fewer tokens, and a sharper hook for the agent to hang its thinking on. Check whether the
-document spells out a restatement that a single leading word could replace.
+You win twice: fewer tokens, and a sharper hook for the agent to hang its thinking on.
 
 **Negation** is the failure mode beside this lever: steering by prohibition drags the forbidden behaviour into context
 and makes it _more_ available, not less. _Don't think of an elephant_, and the elephant is all there is; the negation is
@@ -154,3 +154,10 @@ target so attention lands on what to do.
   delete the whole sentence rather than trim words from it. The test also grades leading words: a word too weak to beat
   the default (_be thorough_ when the agent is already thorough-ish) is a no-op, and the fix is a stronger word
   (_relentless_), not a different technique.
+
+## Finishing a document
+
+A document is done when each lever above has been applied to it and left no open finding: every pointer's
+wording tested against its branches, every step ending on a completion criterion, every prohibition stated
+positively or kept as a guardrail with its positive target, every repeated meaning reduced to one source, and
+every sentence tested as a no-op.
