@@ -6,7 +6,8 @@ Work inside `docs/`: dated records, findings, and the skill conventions.
 
 - Put each record by what it holds: model runs of our skills in `evaluations/`, an assessment of this repository or
   its skills without model runs in `reviews/`, and what outside sources say in `research/`. Name it
-  `YYYY-MM-DD-<subject>.md`, and list it in that folder's `README.md`.
+  `YYYY-MM-DD-<subject>.md`, or `YYYY-MM-DD-<subject>/` with its own `README.md` index when it spans several files,
+  and list it in that folder's `README.md`.
 - Write one only for a proper evaluation, review, or research that answers a decision question, such as whether a
   tool could replace one we use and what we would gain. A quick check of one tool or repository gets one line under
   "Declined Sources" in `research/README.md` instead, with its URL, commit, read date, and reason.
