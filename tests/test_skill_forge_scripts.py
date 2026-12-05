@@ -25,13 +25,19 @@ INIT_SCRIPT = SCRIPT_ROOT / "init-skill.py"
 VALIDATE_SCRIPT = SCRIPT_ROOT / "quick-validate.py"
 
 
-def _run_python(script: Path, *arguments: str, env: dict[str, str] | None = None) -> subprocess.CompletedProcess[str]:
+def _run_python(
+    script: Path,
+    *arguments: str,
+    env: dict[str, str] | None = None,
+    cwd: Path | str | None = None,
+) -> subprocess.CompletedProcess[str]:
     return subprocess.run(
         [sys.executable, str(script), *arguments],
         check=False,
         capture_output=True,
         text=True,
         env=env,
+        cwd=cwd,
     )
 
 
@@ -89,6 +95,8 @@ class InitSkillTests(unittest.TestCase):
                 "--license",
                 "MIT",
                 env=environment,
+                # Outside any repository, so git cannot read a repository-local user.name.
+                cwd=temporary_directory,
             )
 
             self.assertEqual(result.returncode, 1)
