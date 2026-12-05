@@ -49,6 +49,19 @@ first fails.
   [docs/AGENTS.md](docs/AGENTS.md).
 - Archived skills live on the `archived` branch, never on `main`.
 
+## Quality Bar
+
+Adaptable, changeable, and documented come first: people copy these skills into their own setups, agents change them
+often, and agents act on these documents. Keep every change passing these checks:
+
+- A skill copied alone works: no reference leaves its folder, `compatibility` declares every sibling skill it needs,
+  and its licence terms travel with it.
+- A fork gets `just check` green from the README alone, with its own identity. Walk that path again whenever the
+  README's setup section changes.
+- Every bundled script has a test under `tests/` that fails when its exit status breaks. The `script-tests` hook
+  catches a script with no test at all.
+- Adding a skill touches only its folder, plus one README row for a new group.
+
 ## This Repository Is Public
 
 - Never commit a secret, a customer or client name or detail, a personal path, an email address, or an internal
