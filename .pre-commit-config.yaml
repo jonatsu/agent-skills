@@ -38,7 +38,8 @@ repos:
   # Secretlint catches what Betterleaks does not look for: the committer's home directory path, `.env` files,
   # and email addresses outside the noreply and reserved example domains. Rules live in .secretlintrc.json.
   # Secretlint publishes no hook repository, and `pre-commit autoupdate` does not bump
-  # `additional_dependencies`, so keep every package on one version and bump them together by hand.
+  # `additional_dependencies`, so keep every package on one version and bump them together by hand. The one
+  # exception is the pattern rule, which has not been published past 13.1.0 and runs under the newer core.
   - repo: local
     hooks:
       - id: secretlint
@@ -46,10 +47,10 @@ repos:
         language: node
         entry: secretlint --no-glob
         additional_dependencies:
-          - secretlint@13.0.7
-          - "@secretlint/secretlint-rule-no-homedir@13.0.7"
-          - "@secretlint/secretlint-rule-no-dotenv@13.0.7"
-          - "@secretlint/secretlint-rule-pattern@13.0.7"
+          - secretlint@14.1.0
+          - "@secretlint/secretlint-rule-no-homedir@14.1.0"
+          - "@secretlint/secretlint-rule-no-dotenv@14.1.0"
+          - "@secretlint/secretlint-rule-pattern@13.1.0"
       # The same rules over the commit message, which no file hook sees: a private address or a home path typed
       # into a message would be published with the commit. Secretlint skips paths inside .git, where Git writes the
       # message, so the hook feeds the message on stdin.
@@ -59,10 +60,10 @@ repos:
         entry: bash -c 'secretlint --stdinFileName=COMMIT_EDITMSG < "$1"' --
         stages: [commit-msg]
         additional_dependencies:
-          - secretlint@13.0.7
-          - "@secretlint/secretlint-rule-no-homedir@13.0.7"
-          - "@secretlint/secretlint-rule-no-dotenv@13.0.7"
-          - "@secretlint/secretlint-rule-pattern@13.0.7"
+          - secretlint@14.1.0
+          - "@secretlint/secretlint-rule-no-homedir@14.1.0"
+          - "@secretlint/secretlint-rule-no-dotenv@14.1.0"
+          - "@secretlint/secretlint-rule-pattern@13.1.0"
   # mdformat normalizes Markdown structure while preserving deliberate prose line breaks. Verbatim upstream
   # files are excluded because hygiene hooks must not rewrite them.
   - repo: https://github.com/hukkin/mdformat
