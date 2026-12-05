@@ -12,7 +12,7 @@ from pathlib import Path
 
 import attrs
 
-from skill_checks.catalog import SkillSource
+from skill_checks.catalog import SkillCatalogError, SkillSource
 
 README_NAME = "README.md"
 TABLE_HEADING = "## What's here"
@@ -58,10 +58,14 @@ def compare_groups(sources: tuple[SkillSource, ...], root: Path) -> GroupTableRe
     """Compare the skill groups on disk with the README table at the repository root.
 
     Raises:
-        FileNotFoundError: If the repository root has no README.
+        SkillCatalogError: If the repository root has no README.
     """
     on_disk = skill_groups(sources, root)
-    listed = table_groups((root / README_NAME).read_text(encoding="utf-8"))
+    try:
+        readme = (root / README_NAME).read_text(encoding="utf-8")
+    except FileNotFoundError as error:
+        raise SkillCatalogError(f"no {README_NAME} at {root}") from error
+    listed = table_groups(readme)
     return GroupTableReport(
         missing_rows=tuple(sorted(on_disk - listed)),
         stale_rows=tuple(sorted(listed - on_disk)),

@@ -6,7 +6,7 @@ import argparse
 import os
 import subprocess
 import sys
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from pathlib import Path
 
 from skill_checks.attributions import check_attributions, format_attribution_report
@@ -43,6 +43,10 @@ PUSH_TO_VARIABLE = "PRE_COMMIT_TO_REF"
 PUSH_LOCAL_VARIABLE = "PRE_COMMIT_LOCAL_BRANCH"
 PUSH_REMOTE_VARIABLE = "PRE_COMMIT_REMOTE_NAME"
 
+# Failures that mean a check could not run, as against one that ran and found a problem: `main` reports each as
+# `skill-checks: <message>` on stderr and exits 2.
+COULD_NOT_RUN = (SkillCatalogError, IdentityError, RustToolchainMissing)
+
 
 def build_parser() -> argparse.ArgumentParser:
     """Build the command parser without inspecting the repository."""
@@ -51,14 +55,28 @@ def build_parser() -> argparse.ArgumentParser:
     for command in ("spec", "policy"):
         validator = commands.add_parser(command, help=f"run the {command} validator")
         validator.add_argument("skill_directories", nargs="*", type=Path)
+        validator.set_defaults(handler=_rooted(_run_single_validator))
     validate = commands.add_parser("validate", help="run specification then policy validation")
     validate.add_argument("skill_directory", type=Path)
-    commands.add_parser("descriptions", help="check description form and length")
-    commands.add_parser("attributions", help="check ATTRIBUTIONS.md against the provenance scheme")
-    commands.add_parser("names", help="fail when two deployable skills share a name")
-    commands.add_parser("groups", help="fail when the README group table and the skill groups disagree")
-    commands.add_parser("references", help="fail on a reference out of a skill package")
-    commands.add_parser("evals", help="validate every skill's evals/*.json against the case schema")
+    validate.set_defaults(handler=_rooted(_run_validate))
+    commands.add_parser("descriptions", help="check description form and length").set_defaults(
+        handler=_rooted(_run_descriptions)
+    )
+    commands.add_parser("attributions", help="check ATTRIBUTIONS.md against the provenance scheme").set_defaults(
+        handler=_rooted(_run_attributions)
+    )
+    commands.add_parser("names", help="fail when two deployable skills share a name").set_defaults(
+        handler=_rooted(_run_names)
+    )
+    commands.add_parser("groups", help="fail when the README group table and the skill groups disagree").set_defaults(
+        handler=_rooted(_run_groups)
+    )
+    commands.add_parser("references", help="fail on a reference out of a skill package").set_defaults(
+        handler=_rooted(_run_references)
+    )
+    commands.add_parser("evals", help="validate every skill's evals/*.json against the case schema").set_defaults(
+        handler=_rooted(_run_evals)
+    )
     examples = commands.add_parser(
         "rust-examples", help="build, lint, and run the Rust code examples in skill packages"
     )
@@ -67,7 +85,10 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="prove every example again, ignoring the record of those that passed",
     )
-    commands.add_parser("identity", help="fail unless Git would commit as the noreply address")
+    examples.set_defaults(handler=_rooted(_run_rust_examples))
+    commands.add_parser("identity", help="fail unless Git would commit as the noreply address").set_defaults(
+        handler=_run_identity
+    )
     pushed = commands.add_parser(
         "pushed-identity",
         help="fail when a pushed commit carries another address than the noreply one",
@@ -78,8 +99,10 @@ def build_parser() -> argparse.ArgumentParser:
         default=os.environ.get(PUSH_TO_VARIABLE) or os.environ.get(PUSH_LOCAL_VARIABLE, ""),
     )
     pushed.add_argument("--remote", default=os.environ.get(PUSH_REMOTE_VARIABLE, ""))
+    pushed.set_defaults(handler=_run_pushed_identity)
     locate = commands.add_parser("locate", help="print one skill's directory by name")
     locate.add_argument("name")
+    locate.set_defaults(handler=_rooted(_run_locate))
     return parser
 
 
@@ -98,41 +121,33 @@ def find_repository_root() -> Path:
 def main(argv: Sequence[str] | None = None) -> int:
     """Run the selected check; 0 passes, 1 reports findings, 2 means the check could not run."""
     arguments = build_parser().parse_args(argv)
-    if arguments.command == "identity":
-        return _run_identity()
-    if arguments.command == "pushed-identity":
-        return _run_pushed_identity(arguments.from_ref, arguments.to_ref, arguments.remote)
+    handler: Callable[[argparse.Namespace], int] = arguments.handler
     try:
-        root = find_repository_root()
-    except SkillCatalogError as error:
+        return handler(arguments)
+    except COULD_NOT_RUN as error:
         print(f"skill-checks: {error}", file=sys.stderr)
         return 2
-    if arguments.command in {"spec", "policy"}:
-        kind = ValidatorKind(arguments.command)
-        return _run_validator(kind, tuple(arguments.skill_directories), root)
-    if arguments.command == "validate":
-        statuses = [
-            _run_validator(kind, (arguments.skill_directory,), root)
-            for kind in (ValidatorKind.SPECIFICATION, ValidatorKind.POLICY)
-        ]
-        return 0 if statuses == [0, 0] else 1
-    if arguments.command == "descriptions":
-        return _run_descriptions(root)
-    if arguments.command == "attributions":
-        return _run_attributions(root)
-    if arguments.command == "names":
-        return _run_names(root)
-    if arguments.command == "groups":
-        return _run_groups(root)
-    if arguments.command == "references":
-        return _run_references(root)
-    if arguments.command == "evals":
-        return _run_evals(root)
-    if arguments.command == "rust-examples":
-        return _run_rust_examples(root, rebuild_all=arguments.rebuild_all)
-    if arguments.command == "locate":
-        return _run_locate(root, arguments.name)
-    raise AssertionError(f"unhandled command: {arguments.command}")
+
+
+def _rooted(run: Callable[[argparse.Namespace, Path], int]) -> Callable[[argparse.Namespace], int]:
+    """Return a handler that finds the repository root first and passes it to `run`."""
+
+    def handler(arguments: argparse.Namespace) -> int:
+        return run(arguments, find_repository_root())
+
+    return handler
+
+
+def _run_single_validator(arguments: argparse.Namespace, root: Path) -> int:
+    return _run_validator(ValidatorKind(arguments.command), tuple(arguments.skill_directories), root)
+
+
+def _run_validate(arguments: argparse.Namespace, root: Path) -> int:
+    statuses = [
+        _run_validator(kind, (arguments.skill_directory,), root)
+        for kind in (ValidatorKind.SPECIFICATION, ValidatorKind.POLICY)
+    ]
+    return 0 if statuses == [0, 0] else 1
 
 
 def _run_validator(kind: ValidatorKind, named: tuple[Path, ...], root: Path) -> int:
@@ -141,9 +156,6 @@ def _run_validator(kind: ValidatorKind, named: tuple[Path, ...], root: Path) -> 
     except InvalidSkillDirectories as error:
         for skill_md in error.missing_skill_files:
             print(f"FAIL  not a skill directory: {skill_md.parent}", file=sys.stderr)
-        return 2
-    except SkillCatalogError as error:
-        print(f"skill-checks: {error}", file=sys.stderr)
         return 2
     report = run_validator(kind, sources, root)
     stdout, stderr = format_validation_report(report, root)
@@ -158,34 +170,20 @@ def _validator_status(report: ValidationReport) -> int:
     return 1 if report.failures else 0
 
 
-def _run_descriptions(root: Path) -> int:
-    try:
-        sources = discover_skill_sources(root)
-    except SkillCatalogError as error:
-        print(f"skill-checks: {error}", file=sys.stderr)
-        return 2
-    report = check_descriptions(sources)
+def _run_descriptions(_arguments: argparse.Namespace, root: Path) -> int:
+    report = check_descriptions(discover_skill_sources(root))
     sys.stdout.write(format_description_report(report, root))
     return 1 if report.failures else 0
 
 
-def _run_attributions(root: Path) -> int:
-    try:
-        sources = discover_skill_sources(root)
-    except SkillCatalogError as error:
-        print(f"skill-checks: {error}", file=sys.stderr)
-        return 2
-    report = check_attributions(sources)
+def _run_attributions(_arguments: argparse.Namespace, root: Path) -> int:
+    report = check_attributions(discover_skill_sources(root))
     sys.stdout.write(format_attribution_report(report, root))
     return 1 if report.findings else 0
 
 
-def _run_names(root: Path) -> int:
-    try:
-        sources = discover_skill_sources(root)
-    except SkillCatalogError as error:
-        print(f"skill-checks: {error}", file=sys.stderr)
-        return 2
+def _run_names(_arguments: argparse.Namespace, root: Path) -> int:
+    sources = discover_skill_sources(root)
     duplicates = duplicate_names(sources)
     for name, directories in duplicates.items():
         locations = ", ".join(str(directory.relative_to(root)) for directory in directories)
@@ -194,16 +192,8 @@ def _run_names(root: Path) -> int:
     return 1 if duplicates else 0
 
 
-def _run_groups(root: Path) -> int:
-    try:
-        sources = discover_skill_sources(root)
-        report = compare_groups(sources, root)
-    except SkillCatalogError as error:
-        print(f"skill-checks: {error}", file=sys.stderr)
-        return 2
-    except FileNotFoundError:
-        print(f"skill-checks: no {README_NAME} at {root}", file=sys.stderr)
-        return 2
+def _run_groups(_arguments: argparse.Namespace, root: Path) -> int:
+    report = compare_groups(discover_skill_sources(root), root)
     for group in report.missing_rows:
         print(f"FAIL  {group}/ holds skills but has no row in the {README_NAME} group table")
     for group in report.stale_rows:
@@ -212,7 +202,7 @@ def _run_groups(root: Path) -> int:
     return 0 if report.is_clean else 1
 
 
-def _run_references(root: Path) -> int:
+def _run_references(_arguments: argparse.Namespace, root: Path) -> int:
     violations = check_packages((root,))
     for violation in violations:
         location = f"{violation.path.relative_to(root)}:{violation.line}"
@@ -221,12 +211,8 @@ def _run_references(root: Path) -> int:
     return 1 if violations else 0
 
 
-def _run_evals(root: Path) -> int:
-    try:
-        sources = discover_skill_sources(root)
-    except SkillCatalogError as error:
-        print(f"skill-checks: {error}", file=sys.stderr)
-        return 2
+def _run_evals(_arguments: argparse.Namespace, root: Path) -> int:
+    sources = discover_skill_sources(root)
     findings = check_eval_cases(source.directory for source in sources)
     for finding in findings:
         location = (
@@ -244,29 +230,17 @@ RUST_EXAMPLES_TEMPLATE = Path("checks") / "rust_examples"
 RUST_EXAMPLES_WORK = Path(".cache") / "rust-examples"
 
 
-def _run_rust_examples(root: Path, *, rebuild_all: bool) -> int:
-    try:
-        sources = discover_skill_sources(root)
-    except SkillCatalogError as error:
-        print(f"skill-checks: {error}", file=sys.stderr)
-        return 2
+def _run_rust_examples(arguments: argparse.Namespace, root: Path) -> int:
+    sources = discover_skill_sources(root)
     examples = collect_package_examples(source.directory for source in sources)
     workspace = Workspace(root / RUST_EXAMPLES_TEMPLATE, root / RUST_EXAMPLES_WORK)
-    try:
-        report = check_examples(examples, workspace, use_record=not rebuild_all)
-    except RustToolchainMissing as error:
-        print(f"skill-checks: {error}", file=sys.stderr)
-        return 2
+    report = check_examples(examples, workspace, use_record=not arguments.rebuild_all)
     sys.stdout.write(format_report(report, root))
     return 1 if report.findings else 0
 
 
-def _run_identity() -> int:
-    try:
-        problems = wrong_identities()
-    except IdentityError as error:
-        print(f"skill-checks: {error}", file=sys.stderr)
-        return 2
+def _run_identity(_arguments: argparse.Namespace) -> int:
+    problems = wrong_identities()
     for problem in problems:
         print(f"FAIL  {problem}", file=sys.stderr)
     if problems:
@@ -274,18 +248,14 @@ def _run_identity() -> int:
     return 1 if problems else 0
 
 
-def _run_pushed_identity(from_ref: str, to_ref: str, remote: str) -> int:
-    if not to_ref:
+def _run_pushed_identity(arguments: argparse.Namespace) -> int:
+    if not arguments.to_ref:
         print(
             f"skill-checks: no pushed commit given; set --to-ref, {PUSH_TO_VARIABLE} or {PUSH_LOCAL_VARIABLE}",
             file=sys.stderr,
         )
         return 2
-    try:
-        problems = wrong_pushed_identities(from_ref, to_ref, remote)
-    except IdentityError as error:
-        print(f"skill-checks: {error}", file=sys.stderr)
-        return 2
+    problems = wrong_pushed_identities(arguments.from_ref, arguments.to_ref, arguments.remote)
     for problem in problems:
         print(f"FAIL  {problem}", file=sys.stderr)
     if problems:
@@ -296,13 +266,8 @@ def _run_pushed_identity(from_ref: str, to_ref: str, remote: str) -> int:
     return 1 if problems else 0
 
 
-def _run_locate(root: Path, name: str) -> int:
-    try:
-        source = find_skill_source(root, name)
-    except SkillCatalogError as error:
-        print(f"skill-checks: {error}", file=sys.stderr)
-        return 2
-    print(source.directory)
+def _run_locate(arguments: argparse.Namespace, root: Path) -> int:
+    print(find_skill_source(root, arguments.name).directory)
     return 0
 
 
