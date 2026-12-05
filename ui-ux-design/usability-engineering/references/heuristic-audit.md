@@ -32,22 +32,13 @@ asked of every element in scope. Every finding has a rating, a consequence, and 
 
 ## Recording a Finding
 
-Record each finding with these parts, so findings can be merged and ranked:
-
-```text
-Where:       the screen, state, control, or step
-Problem:     what the user experiences, in their terms
-Principle:   the principle it breaks
-Tier:        Must fix, Should fix, or Consider
-Severity:    0 to 4, the consequence in words, and whether the frequency is measured or estimated
-Fix:         a concrete change the medium can build
-```
+Record each finding with the six parts of the Report Shape in `SKILL.md` as you find it, so findings can be merged
+and ranked.
 
 ## Limits
 
-- One evaluator finds only part of the problems, about a third on average in Nielsen's projects, and Nielsen
-  recommends three to five evaluators. Present a single audit as one view. For a costly decision, recommend
-  more evaluators or a user test.
+- One evaluator finds only part of the problems, about a third on average in Nielsen's projects, and Nielsen recommends
+  three to five evaluators.
 - A heuristic violation is not automatically a problem. A convention may break a principle for a good reason,
   so judge it by its consequence for these users.
 - A pattern that looks like a violation may be required by a regulation, a contract, or the platform. Report it
@@ -56,4 +47,3 @@ Fix:         a concrete change the medium can build
   platforms as its own finding.
 - One evaluator's severity rating is unreliable, and Nielsen found the mean of three ratings satisfactory. Mark
   a lone rating as provisional.
-- The audit predicts. The report's Next checks name the test that would confirm the top findings.

@@ -33,8 +33,9 @@ can verify that it applies.
 Choose the depth before you start, from what the request or the project states. A guess about the audience is
 not a statement of it.
 
-- **Quick check.** The user asks for a brief look, such as a quick or rough check. The same holds when the
-  user states that only a few known people use the interface. Leave `references/` unread, and write only this:
+- **Quick check.** The user asks for a brief look, such as a quick or rough check. The same holds when the user states
+  that only a few known people use the interface. Leave `references/` unread, except `laws.md` when a finding rests on a
+  quantitative law, and write only this:
 
   1. The verdict first, `Ready`, `Ready after changes`, or `Not ready`, and what to fix first.
   2. One sentence of assumptions.
@@ -78,13 +79,19 @@ absent feedback. A door that people push when it must be pulled has a design fau
 ## Modes
 
 - **Design**: before the interface exists, or while it is built. Write the design in this order:
+
   1. The users, their tasks, and the context of use.
   2. The conventions of the medium and platform that the users already know.
   3. For each principle, how each dimension of the medium meets it, using the questions in
      [references/principles.md](references/principles.md).
   4. The open decisions, each with a recommendation.
   5. The evaluation plan from [Confirm With Users](#confirm-with-users).
+
+  The design is done when each principle has an answer for each dimension the medium has, or an open decision with a
+  recommendation.
+
 - **Evaluate**: an existing interface, prototype, or specification. Choose the method by the question:
+
   - "Is it usable?" or "what should we fix?": a heuristic audit, by
     [references/heuristic-audit.md](references/heuristic-audit.md).
   - "Walk through how a new user would do X" or "where would they get stuck?": a cognitive walkthrough, by
@@ -92,6 +99,7 @@ absent feedback. A door that people push when it must be pulled has a design fau
     a list of findings ordered by severity is not a walkthrough.
   - "Is this a good experience overall?", beyond ease of use: a holistic review, by
     [references/holistic-review.md](references/holistic-review.md).
+
 - **Review**: a proposed or recent change. Judge what changed and what it touches, with the questions in
   [references/principles.md](references/principles.md). Check that it keeps the interface's existing
   conventions, and that every principle the old version met still holds. Report in the full report shape, with
