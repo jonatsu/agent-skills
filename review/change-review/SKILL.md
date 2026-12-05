@@ -95,9 +95,10 @@ list they must triage.
 Give each reported finding one tier, by what the verdict needs:
 
 - **Must fix**: broken behavior, data loss, a security hole, an explicit rule broken, poor error handling, or a
-  missing test. A test is missing for a reproduced defect the change fixes, unless a type or parser now makes
-  it impossible through every entry point, for a failure that would otherwise pass
-  silently and cost something, and for anything the user or the repository's test policy asks to be tested.
+  missing test. A test is missing when the change has none for:
+  - a reproduced defect it fixes, unless a type or parser now makes the defect impossible through every entry point;
+  - a failure that would otherwise pass silently and cost something;
+  - anything the user or the repository's test policy asks to be tested.
 - **Should fix**: a defect with bounded consequence that may wait for a recorded follow-up, such as a slow path
   that no caller runs often yet.
 - **Consider**: an optional improvement, such as a simpler design, a useful refactor, or removing a test that
@@ -112,7 +113,7 @@ Report in this order:
 
 1. **Verdict**: `Ready`, `Ready after changes`, or `Not ready`, then one sentence saying why. Any open Must fix
    finding rules out `Ready`; use `Not ready` when the change needs rework or a decision rather than the listed
-   fixes. On a pull request, `Ready` approves and the other two request changes.
+   fixes.
 2. **Scope**: the range or files reviewed, the task you judged them against, and whether you read, scanned, or
    ran tests.
 3. **Findings**, most consequential first, each tagged `F1`, `F2`, and so on. Give each its tier, the file and
@@ -125,8 +126,9 @@ Report in this order:
    and line.
 
 A clean change gets the verdict, the scope, and the next checks. Post to a pull request or change its review state only
-when the user asked for that. When the report is saved in the repository, put it in
-`docs/reviews/YYYY-MM-DD-<subject>.md`, or in the repository's own home for reviews, never with research notes.
+when the user asked for that; then `Ready` approves and the other two request changes. When the report is saved in the
+repository, put it in `docs/reviews/YYYY-MM-DD-<subject>.md`, or in the repository's own home for reviews, never with
+research notes.
 
 ## Attributions
 
