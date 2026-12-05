@@ -20,9 +20,10 @@ When a skill exists for the medium, load it as well, because its conventions are
 command-line tool, load `cli-ui-ux`. Its conventions include colour that never carries meaning alone, output
 that works without a terminal, and no animation in a pipe. General ease of use belongs to `usability-engineering`.
 
-When the user names a law or a contract, check which WCAG version and level it cites before you judge.
-[references/standards.md](references/standards.md) holds the versions the main regulations cite, and how EN
-301 549 applies WCAG beyond the web.
+When the user names a law or a contract, check which WCAG version and level it cites before you judge. When the subject
+is not a web page, such as a native app, a document, or a device, read
+[references/standards.md](references/standards.md) for how EN 301 549 applies WCAG beyond the web. It also holds the
+versions the main regulations cite.
 
 When the users include people with cognitive or learning disabilities, or the user asks about them, read
 [references/cognitive.md](references/cognitive.md). Most of its guidance goes beyond Level AA, so report a
@@ -36,8 +37,10 @@ An evaluation takes one of two depths. Design, review, and fix work keep to thei
 - **Quick check.** The user asks for a brief look, such as a quick or rough check, or names one component. Report the
   verdict, the barriers you find, and the next checks that would confirm them, in under 300 words. A quick check never
   supports a conformance claim, so say so.
-- **Full evaluation.** Every other evaluation request. Cover every criterion at the target level for the pages,
-  screens, or processes in scope. Use the full report shape.
+- **Full evaluation.** Every other evaluation request. Cover every criterion at the target level for the pages, screens,
+  or processes in scope, sampled and scoped by the WCAG-EM method in
+  [references/conformance.md](references/conformance.md#full-evaluation-wcag-em-20), which also says when the evaluation
+  is done. Use the full report shape.
 
 ## Rules for Every Mode
 
@@ -135,14 +138,15 @@ checks, what automated tools can and cannot find, and how to involve users.
   [references/standards.md](references/standards.md). The design is done when every step holds a decision, or
   an open question with a recommendation.
 
-- **Evaluate**: an existing page, app, document, or device. Check every criterion at the target level within
-  the scope, and report in the shape below.
+- **Evaluate**: an existing page, app, document, or device. Work at the depth set in [Fit the Evaluation to the
+  Request](#fit-the-evaluation-to-the-request), and report in the shape below.
 
 - **Review**: a proposed or recent change. Check what changed and what it touches, at the target level, and
   that no barrier came back. Report in the shape below.
 
-- **Fix**: change the code by the rules above. Report what you changed, with the criterion each change
-  meets, the barriers that remain, and the tests.
+- **Fix**: change the code by the rules above. The fix is done when each change has its criterion checked as far as the
+  code and the bundled script allow (a contrast run for colours, a focus-order read for markup), and the report lists
+  what that check could not confirm, the barriers that remain, and the tests.
 
 ## Rate Severity by Consequence
 
