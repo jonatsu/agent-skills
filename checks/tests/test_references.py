@@ -63,6 +63,20 @@ def test_a_reference_inside_the_package_or_plain_prose_passes(tmp_path: Path, re
     assert check_packages((tmp_path,)) == ()
 
 
+def test_a_shorter_fence_inside_a_longer_one_does_not_close_it(tmp_path: Path) -> None:
+    text = "````markdown\n```\n[not a link](../../../x.md)\n```\n````\n"
+    make_package(tmp_path, "skill", {"references/a.md": text})
+
+    assert check_packages((tmp_path,)) == ()
+
+
+def test_a_closing_fence_with_an_info_string_does_not_close(tmp_path: Path) -> None:
+    text = "```\n```text\n[not a link](../../../x.md)\n```\n"
+    make_package(tmp_path, "skill", {"references/a.md": text})
+
+    assert check_packages((tmp_path,)) == ()
+
+
 def test_a_code_span_naming_another_package_file_fails(tmp_path: Path) -> None:
     make_package(tmp_path, "other", {"references/x.md": "Other.\n"})
     make_package(tmp_path, "skill", {"SKILL.md": "---\nname: skill\n---\n| `../other/references/x.md` | When |\n"})

@@ -11,6 +11,7 @@ from pathlib import Path
 import attrs
 
 from skill_checks.catalog import SkillSource
+from skill_checks.fences import unfenced_lines
 
 ATTRIBUTIONS_FILE = "ATTRIBUTIONS.md"
 FIRST_PARTY = "First-party Sources"
@@ -26,7 +27,6 @@ LICENSE_VALUE_RE = re.compile(r"^`([^`]+)`$")
 LICENSE_TOKEN_RE = re.compile(r"\(|\)|[A-Za-z0-9][A-Za-z0-9.+-]*")
 LICENSE_OPERATORS = frozenset({"AND", "OR", "WITH"})
 SHA256_RE = re.compile(r"\b[0-9a-fA-F]{64}\b")
-FENCE_RE = re.compile(r"^(```|~~~)")
 
 
 @attrs.frozen
@@ -77,7 +77,7 @@ def check_attribution_text(path: Path, text: str) -> list[AttributionFinding]:
     def fail(line: int, message: str) -> None:
         findings.append(AttributionFinding(path, line, message))
 
-    lines = _unfenced_lines(text)
+    lines = unfenced_lines(text)
     if not lines or lines[0] != (1, "# Attributions"):
         fail(1, "the first line must be '# Attributions'")
 
@@ -154,19 +154,6 @@ def _license_findings(path: Path, line: int, value: str) -> list[AttributionFind
     if leftover or not identifiers:
         return [AttributionFinding(path, line, f"'{expression}' is not an SPDX license expression")]
     return []
-
-
-def _unfenced_lines(text: str) -> list[tuple[int, str]]:
-    """Number the lines outside fenced code blocks, so example Markdown cannot fake a heading."""
-    kept: list[tuple[int, str]] = []
-    fenced = False
-    for number, line in enumerate(text.splitlines(), start=1):
-        if FENCE_RE.match(line):
-            fenced = not fenced
-            continue
-        if not fenced:
-            kept.append((number, line))
-    return kept
 
 
 def format_attribution_report(report: AttributionReport, repo_root: Path) -> str:

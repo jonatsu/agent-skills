@@ -31,11 +31,11 @@ from urllib.parse import unquote
 
 import attrs
 
+from skill_checks.fences import unfenced_lines
 from skill_checks.skill_tree import package_files, skill_packages
 
 MARKDOWN_SUFFIXES = frozenset({".md", ".markdown"})
 SCRIPT_SUFFIXES = frozenset({".py", ".sh", ".bash"})
-FENCE = re.compile(r"^\s*(```|~~~)")
 RELATIVE_CODE_SPAN = re.compile(r"`(\.\./[^`\s]+)`")
 INLINE_LINK = re.compile(r"!?\[[^\]\n]*\]\(\s*<?([^)\s>]+)>?(?:\s+\"[^\"]*\")?\s*\)")
 REFERENCE_DEFINITION = re.compile(r"^\s{0,3}\[[^\]\n]+\]:\s*<?(\S+?)>?(?:\s+.*)?$")
@@ -82,13 +82,7 @@ def check_file(package: Path, path: Path) -> Iterator[Violation]:
 
 
 def _markdown_violations(package: Path, path: Path, text: str) -> Iterator[Violation]:
-    in_fence = False
-    for number, line in enumerate(text.splitlines(), start=1):
-        if FENCE.match(line):
-            in_fence = not in_fence
-            continue
-        if in_fence:
-            continue
+    for number, line in unfenced_lines(text):
         targets = [match.group(1) for match in INLINE_LINK.finditer(line)]
         definition = REFERENCE_DEFINITION.match(line)
         if definition:

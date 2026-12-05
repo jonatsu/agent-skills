@@ -88,6 +88,12 @@ def test_fenced_markdown_is_not_structure() -> None:
     assert messages(text) == []
 
 
+def test_a_shorter_fence_inside_a_longer_one_does_not_close_it() -> None:
+    text = VALID.replace("Copyright Example.", "````markdown\n```\n## Not a section\n```\n````")
+
+    assert messages(text) == []
+
+
 def test_skills_without_attributions_are_not_checked(tmp_path: Path) -> None:
     with_file = tmp_path / "domain/with"
     without = tmp_path / "domain/without"

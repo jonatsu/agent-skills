@@ -34,14 +34,12 @@ from pathlib import Path
 
 import attrs
 
+from skill_checks.fences import fenced_blocks
 from skill_checks.skill_tree import package_files
 
 RUST_LABELS = frozenset({"run", "compile_fail"})
 TOML_LABELS = frozenset({"manifest", "clippy-config"})
 ERROR_CODE_RE = re.compile(r"^E\d{4}$")
-# A fence may sit inside block quotes and be indented with spaces or tabs, as in a list item.
-FENCE_RE = re.compile(r"^(?P<quote>(?:[ \t]*>)*)(?P<indent>[ \t]*)(?P<fence>`{3,}|~{3,})(?P<info>.*)$")
-QUOTE_MARKER_RE = re.compile(r"^[ \t]*> ?")
 MAIN_RE = re.compile(r"^\s*(?:pub\s+)?(?:async\s+)?fn\s+main\s*\(", re.MULTILINE)
 COMPILER_ERROR_CODE_RE = re.compile(r"error\[(E\d{4})\]")
 EXPECTED_MESSAGE_RE = re.compile(r"^//\s*error:\s*(?P<message>\S.*?)\s*$")
@@ -136,45 +134,10 @@ def collect_examples(markdown_files: Iterable[Path], *, include_plain_toml: bool
 
 
 def _examples_in(path: Path, text: str) -> Iterable[Example]:
-    lines = text.splitlines()
-    index = 0
-    while index < len(lines):
-        opening = FENCE_RE.match(lines[index])
-        if opening is None:
-            index += 1
-            continue
-        opening_line = index + 1
-        fence = opening["fence"]
-        depth = opening["quote"].count(">")
-        indent = len(opening["indent"])
-        body: list[str] = []
-        index += 1
-        while index < len(lines):
-            line = _dedent(_unquote(lines[index], depth), indent)
-            if _closes(line, fence):
-                break
-            body.append(line)
-            index += 1
-        index += 1
-        example = _example_from(path, opening_line, opening["info"].strip(), body)
+    for block in fenced_blocks(text):
+        example = _example_from(path, block.opening_line, block.info, list(block.body))
         if example is not None:
             yield example
-
-
-def _unquote(line: str, depth: int) -> str:
-    for _ in range(depth):
-        line = QUOTE_MARKER_RE.sub("", line, count=1)
-    return line
-
-
-def _closes(line: str, fence: str) -> bool:
-    stripped = line.strip()
-    return len(stripped) >= len(fence) and set(stripped) == {fence[0]}
-
-
-def _dedent(line: str, indent: int) -> str:
-    removable = len(line) - len(line.lstrip(" \t"))
-    return line[min(indent, removable) :]
 
 
 def _example_from(path: Path, line: int, info: str, body: list[str]) -> Example | None:
