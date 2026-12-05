@@ -259,15 +259,13 @@ tell the two apart, so these rules override the general ones above.
   may change.
 - **Rule:** a tool without a machine format treats its plain output as the contract until it adds one. Scripts
   parse human output whenever nothing else exists, which is why git added `--porcelain`.
-- **Rule:** before changing human-readable output, search the project's scripts, tests, and CI files for code
-  that parses it, and report what you find. For a widely used tool with no machine format, recommend adding one
-  in the same change.
+- **Rule:** before changing human-readable output or anything else in the contract, follow "Change the Contract
+  Deliberately" in `SKILL.md`: search for consumers, report what you find, propose a transition, and get the user's
+  approval. For a widely used tool with no machine format, recommend adding one in the same change.
 - **Rule:** additions are safe: a new flag, a new JSON key, a new command. Never give an existing flag, key, or
   exit code a new meaning.
 - **Rule:** remove or rename through deprecation: keep the old form working, print a deprecation warning on
   stderr, and remove it at the next major version.
-- **Rule:** the user may decide to break the contract to improve it. Before such a change or a conversion, list
-  every breaking change with its alias or deprecation path, and get approval.
 
 ## Paging and Telemetry
 

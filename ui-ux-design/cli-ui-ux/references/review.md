@@ -15,11 +15,9 @@ act on. It changes nothing in the project: findings go into the report, and fixe
 
 1. Read the help text, README, man page, and the argument-parsing code. Note the tool's own conventions: its
    grammar, flag names, output formats, stream use, and exit codes.
-2. Sort every command into four groups: read-only, changes data, destroys data, and reaches beyond the machine
-   (network, cloud, sending). Read the code paths of the bare command and of `--help`, because some tools act
-   there.
-3. Note where the tool writes. When it writes to absolute paths, system files such as `/etc`, services, or
-   devices, stop and ask the user before running anything; recommend a container or a sandbox such as `bwrap`.
+2. Sort every command into the four groups of [Run a CLI Safely](../SKILL.md#run-a-cli-safely), and read the code paths
+   of the bare command and of `--help`, because some tools act there.
+3. Note where the tool writes, and stop on the cases that section names.
 
 The step is done when every command has a group and you know which ones are safe to run in the sandbox.
 
@@ -32,8 +30,7 @@ the bare command acts, and `--home-from` when the tool loads libraries or config
 reach the network and the system supports it.
 
 Run commands from the "changes data" and "destroys data" groups only through `--probe`, so that each one acts on
-its own sandbox copy. Never run commands that reach beyond the machine unless the user named and authorized a
-test target.
+its own sandbox copy.
 
 Read the JSON report for each probe: the exit code, stdout and stderr kept apart in `pipe` mode, ANSI escapes
 per stream, timeouts in `tty` mode (a prompt waiting for input), and files created, deleted, or modified in the
@@ -43,8 +40,9 @@ sandbox copy and HOME.
 
 Check every area below. For each one, name the command or code line that shows the behaviour:
 
-- **Fit:** the surface suits the job, as `SKILL.md` describes under "Fit the Surface to the Job". A dedicated
-  CLI that recipes would serve is a finding, and so is a recipe set that has outgrown recipes.
+- **Fit:** the surface suits the job, as `SKILL.md` describes under "Fit the Surface to the Job". A dedicated CLI that
+  recipes would serve is a finding, and so is a recipe set that has outgrown recipes. For recipes and task commands,
+  also answer the six usability questions in `SKILL.md`.
 - **Discovery:** `-h`, `--help`, `help`, and per-command help work; help leads with purpose and examples;
   `--version` works.
 - **Safety:** the bare command does nothing destructive; destructive commands confirm, offer `--yes` and
@@ -87,12 +85,11 @@ carries its evidence.
    finding rules out `Ready`; use `Not ready` when the interface needs redesign rather than local fixes.
 2. **Scope**: the tool and version reviewed; how you reviewed it, by code reading or by probes and in which modes;
    and each area not checked, with why, such as commands that reach the network.
-3. **Findings**, most consequential first, each tagged `F1`, `F2`, and so on. Give each its tier, a one-line
-   statement of the problem, the evidence (the command run or the code line, and what it showed), the convention it
-   breaks marked as a rule or a default, and the fix as a concrete change. Add a regression test from
-   [testing.md](testing.md) when the finding is a reproduced defect, or when the defect could return as a failure that
-   would otherwise pass silently and cost
-   something, or when the user or the repository's test policy asks for one.
+3. **Findings**, most consequential first, each tagged `F1`, `F2`, and so on. Give each its tier, a one-line statement
+   of the problem, the evidence (the command run or the code line, and what it showed), the convention it breaks marked
+   as a rule or a default, and the fix as a concrete change. Name the regression test from [testing.md](testing.md) that
+   would catch it, without writing it, when the finding is a reproduced defect, when it could return as a failure that
+   would otherwise pass silently and cost something, or when the user or the repository's test policy asks for one.
 4. **Unverified**: behaviour you suspect but could not probe, each with the probe or test target that would
    settle it.
 5. **Next checks**: the probes or tests still to run, and the reviews to run next.
