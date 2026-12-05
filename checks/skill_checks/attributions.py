@@ -71,77 +71,98 @@ def check_attributions(sources: tuple[SkillSource, ...]) -> AttributionReport:
     return AttributionReport(checked, tuple(findings))
 
 
+@attrs.define
+class _Scan:
+    """What one pass over a file's unfenced lines has found and where it stands."""
+
+    path: Path
+    findings: list[AttributionFinding] = attrs.field(factory=list)
+    header: dict[str, tuple[int, str]] = attrs.field(factory=dict)
+    section: str | None = None
+    seen_sections: list[str] = attrs.field(factory=list)
+    entries: list[_Entry] = attrs.field(factory=list)
+    entry: _Entry | None = None
+
+    def fail(self, line: int, message: str) -> None:
+        self.findings.append(AttributionFinding(self.path, line, message))
+
+
 def check_attribution_text(path: Path, text: str) -> list[AttributionFinding]:
     """Return every departure from the scheme in one file's text."""
-    findings: list[AttributionFinding] = []
-
-    def fail(line: int, message: str) -> None:
-        findings.append(AttributionFinding(path, line, message))
-
+    scan = _Scan(path)
     lines = unfenced_lines(text)
     if not lines or lines[0] != (1, "# Attributions"):
-        fail(1, "the first line must be '# Attributions'")
-
-    header: dict[str, tuple[int, str]] = {}
-    section: str | None = None
-    seen_sections: list[str] = []
-    entries: list[_Entry] = []
-    entry: _Entry | None = None
+        scan.fail(1, "the first line must be '# Attributions'")
 
     for number, line in lines[1:]:
         if SHA256_RE.search(line):
-            fail(number, "a SHA-256 checksum; file hashes do not belong in attributions")
+            scan.fail(number, "a SHA-256 checksum; file hashes do not belong in attributions")
         heading = HEADING_RE.match(line)
         if heading is not None:
-            level, title = len(heading.group(1)), heading.group(2)
-            if level == 1:
-                fail(number, "a second level-one heading")
-            elif level == 2:
-                entry = None
-                section = title
-                if title not in SECTION_ORDER:
-                    fail(number, f"section '{title}' is not one of: {', '.join(SECTION_ORDER)}")
-                elif title in seen_sections:
-                    fail(number, f"section '{title}' appears twice")
-                else:
-                    if seen_sections and SECTION_ORDER.index(title) < SECTION_ORDER.index(seen_sections[-1]):
-                        fail(
-                            number,
-                            f"section '{title}' is out of order; use {', '.join(SECTION_ORDER)}",
-                        )
-                    seen_sections.append(title)
-            elif level == 3 and section in SOURCE_SECTIONS:
-                entry = _Entry(number)
-                entries.append(entry)
-            elif section in SOURCE_SECTIONS:
-                fail(number, "a heading below the source-entry level")
-            else:
-                fail(number, f"a level-{level} heading outside a source section")
+            _read_heading(scan, number, len(heading.group(1)), heading.group(2))
             continue
         field = FIELD_RE.match(line)
-        if field is None:
-            continue
-        name, value = field.group(1), field.group(2)
-        target = header if section is None else entry.fields if entry is not None else None
-        if target is not None and name not in target:
-            target[name] = (number, value)
+        if field is not None:
+            _read_field(scan, number, field.group(1), field.group(2))
 
+    _check_header_and_entries(scan)
+    return scan.findings
+
+
+def _read_heading(scan: _Scan, number: int, level: int, title: str) -> None:
+    if level == 1:
+        scan.fail(number, "a second level-one heading")
+    elif level == 2:
+        scan.entry = None
+        scan.section = title
+        _read_section_heading(scan, number, title)
+    elif level == 3 and scan.section in SOURCE_SECTIONS:
+        scan.entry = _Entry(number)
+        scan.entries.append(scan.entry)
+    elif scan.section in SOURCE_SECTIONS:
+        scan.fail(number, "a heading below the source-entry level")
+    else:
+        scan.fail(number, f"a level-{level} heading outside a source section")
+
+
+def _read_section_heading(scan: _Scan, number: int, title: str) -> None:
+    if title not in SECTION_ORDER:
+        scan.fail(number, f"section '{title}' is not one of: {', '.join(SECTION_ORDER)}")
+    elif title in scan.seen_sections:
+        scan.fail(number, f"section '{title}' appears twice")
+    else:
+        if scan.seen_sections and SECTION_ORDER.index(title) < SECTION_ORDER.index(scan.seen_sections[-1]):
+            scan.fail(number, f"section '{title}' is out of order; use {', '.join(SECTION_ORDER)}")
+        scan.seen_sections.append(title)
+
+
+def _read_field(scan: _Scan, number: int, name: str, value: str) -> None:
+    if scan.section is None:
+        target = scan.header
+    elif scan.entry is not None:
+        target = scan.entry.fields
+    else:
+        return
+    if name not in target:
+        target[name] = (number, value)
+
+
+def _check_header_and_entries(scan: _Scan) -> None:
     for name in ("Author", "License"):
-        if name not in header:
-            fail(1, f"the header lacks '- {name}:'")
-    if "License" in header:
-        findings.extend(_license_findings(path, *header["License"]))
+        if name not in scan.header:
+            scan.fail(1, f"the header lacks '- {name}:'")
+    if "License" in scan.header:
+        scan.findings.extend(_license_findings(scan.path, *scan.header["License"]))
 
-    for item in entries:
+    for item in scan.entries:
         for name in ENTRY_FIELDS:
             if name not in item.fields:
-                fail(item.heading_line, f"the entry lacks '- {name}:'")
+                scan.fail(item.heading_line, f"the entry lacks '- {name}:'")
         if "License" in item.fields:
-            findings.extend(_license_findings(path, *item.fields["License"]))
+            scan.findings.extend(_license_findings(scan.path, *item.fields["License"]))
 
-    if not any(title in SOURCE_SECTIONS for title in seen_sections):
-        fail(1, f"no '{FIRST_PARTY}' or '{THIRD_PARTY}' section")
-    return findings
+    if not any(title in SOURCE_SECTIONS for title in scan.seen_sections):
+        scan.fail(1, f"no '{FIRST_PARTY}' or '{THIRD_PARTY}' section")
 
 
 def _license_findings(path: Path, line: int, value: str) -> list[AttributionFinding]:
