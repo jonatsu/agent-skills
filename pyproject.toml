@@ -67,4 +67,14 @@ known-first-party = ["skill_checks"]
 [tool.mypy]
 python_version = "3.11"
 strict = true
+warn_unreachable = true
+enable_error_code = [
+  "redundant-expr",
+  "truthy-bool",
+  "truthy-iterable",
+  "ignore-without-code",
+  "possibly-undefined",
+  "unused-awaitable",
+  "deprecated",
+]
 files = ["checks"]
