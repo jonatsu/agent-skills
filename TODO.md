@@ -121,7 +121,7 @@ is unknown; it is installed through mise but has no version set. Candidate fixes
   working-tree content rather than the staged content, so it can pass a commit whose staged version would fail;
 - a no-stash mode in prek, if one exists.
 
-Until then, the session memory rule is to make no commit while subagents edit the same tree.
+Until then, `AGENTS.md` tells agents to commit only when no subagent is editing the checkout.
 
 ## `repo-setup` editorconfig-checker 4 Not Yet Taken
 
