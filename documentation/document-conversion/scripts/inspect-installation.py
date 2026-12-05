@@ -12,6 +12,7 @@ import json
 import platform
 import shutil
 import subprocess
+import sys
 from importlib.metadata import (
     EntryPoint,
     PackageNotFoundError,
@@ -240,7 +241,7 @@ def main() -> int:
 
     usable = usable_converters(report)
     if not usable:
-        print("No usable converter: install anydoc or MarkItDown.")
+        print("No usable converter: install anydoc or MarkItDown.", file=sys.stderr)
         return 1
 
     return 0

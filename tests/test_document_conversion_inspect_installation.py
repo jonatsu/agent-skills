@@ -100,10 +100,10 @@ class ExitStatusTests(InspectInstallationTestCase):
     def test_neither_converter_exits_one_and_reports_both_as_absent(self) -> None:
         result = self.run_script()
         self.assertEqual(result.returncode, EXIT_NO_CONVERTER, result.stderr)
-        self.assertEqual(result.stderr, "")
+        self.assertEqual(result.stderr, NO_CONVERTER_LINE + "\n")
         self.assertIn("anydoc: not usable\n  anydoc is not on PATH\n", result.stdout)
         self.assertIn("MarkItDown: not installed\n  import health: PackageNotFoundError", result.stdout)
-        self.assertTrue(result.stdout.endswith(NO_CONVERTER_LINE + "\n"))
+        self.assertNotIn(NO_CONVERTER_LINE, result.stdout)
 
     def test_working_anydoc_alone_is_enough(self) -> None:
         _ = self.add_anydoc(stdout="1.2.3\n")
@@ -225,9 +225,7 @@ class ReportTests(InspectInstallationTestCase):
         self.assertIn("Discovered plugins (not loaded):\n  zeta: fake_plugin_module:register (fake-plugin)\n", output)
 
     @needs_no_real_markitdown
-    @unittest.expectedFailure
     def test_json_output_stays_machine_readable_when_no_converter_is_usable(self) -> None:
-        # Defect: the "No usable converter" sentence is printed to stdout after the JSON document.
         result = self.run_script("--json")
         self.assertEqual(result.returncode, EXIT_NO_CONVERTER)
         _ = json.loads(result.stdout)
