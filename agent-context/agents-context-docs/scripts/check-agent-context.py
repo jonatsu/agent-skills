@@ -221,10 +221,34 @@ def evidence_links(text: str, evidence_dir: str) -> list[str]:
     return list(seen)
 
 
+MARKDOWN_LINK_DESTINATION = re.compile(r"\]\(<?([^)\s>#]+\.md)(?:#[^)\s>]*)?>?(?:\s[^)]*)?\)")
+
+
+def folder_relative_evidence_links(text: str, path: Path, config: Config) -> list[str]:
+    """Return Markdown links that reach the evidence from the file's own folder without naming its path.
+
+    A nested instruction file links the way it renders, so `docs/AGENTS.md` writes `findings/thing.md` for
+    `docs/findings/thing.md`. The textual match in `evidence_links` cannot see that form.
+    """
+    evidence_root = (config.root / config.evidence_dir).resolve()
+    single_file = evidence_root.with_suffix(".md")
+    seen: dict[str, None] = {}
+    for match in MARKDOWN_LINK_DESTINATION.finditer(_routing_text(text)):
+        destination: str = match[1]
+        if "://" in destination:
+            continue
+        target = (path.parent / destination).resolve()
+        if target == single_file or target.is_relative_to(evidence_root):
+            seen.setdefault(destination, None)
+    return list(seen)
+
+
 def check_links(relative: str, path: Path, text: str, config: Config, referenced: set[str]) -> list[Finding]:
     """Resolve every evidence reference in one file, recording what it points at."""
     findings: list[Finding] = []
-    for reference in evidence_links(text, config.evidence_dir):
+    references = dict.fromkeys(evidence_links(text, config.evidence_dir))
+    references.update(dict.fromkeys(folder_relative_evidence_links(text, path, config)))
+    for reference in references:
         target = (path.parent / reference).resolve()
         try:
             resolved = target.relative_to(config.root.resolve()).as_posix()

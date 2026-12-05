@@ -194,6 +194,18 @@ class CheckAgentContextTests(unittest.TestCase):
         self.assertEqual(result.returncode, EXIT_OK, result.stdout)
         self.assertNotIn("dangling", result.stdout)
 
+    def test_nested_file_link_relative_to_its_own_folder_is_checked(self) -> None:
+        """`docs/AGENTS.md` links `findings/thing.md` as it renders; a broken one must fail, a live one reaches."""
+        _write(self.root, "AGENTS.md", "# Root\n")
+        _write(self.root, "docs/AGENTS.md", "# Docs\n\nSee [the note](findings/thing.md#symptom).\n")
+        result = _run(str(self.root))
+        self.assertEqual(result.returncode, EXIT_FINDINGS, result.stdout)
+        self.assertIn("dangling   docs/AGENTS.md", result.stdout)
+        _write(self.root, "docs/findings/thing.md", "# Thing\n")
+        result = _run(str(self.root))
+        self.assertEqual(result.returncode, EXIT_OK, result.stdout)
+        self.assertNotIn("orphaned", result.stdout)
+
     def test_symlinked_claude_md_is_counted_once(self) -> None:
         _write(self.root, "AGENTS.md", "word " * 50)
         (self.root / "CLAUDE.md").symlink_to("AGENTS.md")
