@@ -80,12 +80,12 @@ repos:
           - mdformat-toc==0.5.0
           - mdformat-config==0.2.1
           - mdformat-wikilink==0.3.0
-          - markdown-it-py==4.2.0
+          - markdown-it-py==4.3.0
           - mdit-py-plugins==0.7.0
           - mdurl==0.1.2
           - ruamel.yaml==0.19.1
           - taplo==0.9.3
-          - wcwidth==0.9.4
+          - wcwidth==0.9.6
   # markdownlint owns the 120-column ceiling; its ignores live in .markdownlint-cli2.jsonc.
   - repo: https://github.com/DavidAnson/markdownlint-cli2
     rev: d4df4cec471ce155946474590d7b95920f623ccb # frozen: v0.24.2
