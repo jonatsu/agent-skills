@@ -8,3 +8,7 @@ __pycache__/
 # Where skill-checks rust-examples builds the Rust skills examples, and Cargo output.
 .cache/
 target/
+
+# Agent working state: session scratch space and Claude Code's isolated worktrees.
+.scratch/
+.claude/worktrees/
