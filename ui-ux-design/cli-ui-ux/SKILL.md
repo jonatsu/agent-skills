@@ -1,6 +1,6 @@
 ---
 name: cli-ui-ux
-description: Design, build, and review the user-facing interface of command-line tools and a project's task commands, covering commands, flags, help, output formats, errors, exit codes, colour, prompts, config, and signals. Use when designing a CLI, making build or task commands user-friendly, changing a command, fixing output that breaks pipes or hangs automation, or reviewing CLI usability, or testing a CLI's streams, exit codes, colour, and prompts. Use just-task-runner for justfile mechanics and bash-shell or posix-shell for shell technique; full-screen TUIs are out of scope.
+description: Design, build, and review the user-facing interface of command-line tools and a project's task commands, covering commands, flags, help, output formats, errors, exit codes, colour, prompts, config, and signals. Use when designing a CLI, making build or task commands user-friendly, changing a command, fixing output that breaks pipes or hangs automation, reviewing CLI usability, or testing a CLI's streams, exit codes, colour, and prompts. Use just-task-runner for justfile mechanics and bash-shell or posix-shell for shell technique; full-screen TUIs are out of scope.
 license: MIT
 compatibility: The probe script needs Python 3.9 or later; its terminal modes need a POSIX system.
 metadata:
