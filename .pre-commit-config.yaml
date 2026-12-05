@@ -181,6 +181,13 @@ repos:
         language: system
         types_or: [markdown, python, shell]
         pass_filenames: false
+      # Fails on evidence links that broke and findings nothing reaches; the word budget only warns, by design.
+      - id: agent-context
+        name: instruction files keep their evidence reachable
+        entry: uv run --frozen python agent-context/agents-context-docs/scripts/check-agent-context.py .
+        language: system
+        files: (^|/)(AGENTS|CLAUDE)\.md$|^docs/findings/|^agent-context/agents-context-docs/scripts/check-agent-context\.py$
+        pass_filenames: false
       # An evaluation harness validates these files against the same schema at a pinned commit.
       - id: eval-cases
         name: eval case files match their schema
