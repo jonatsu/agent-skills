@@ -1,20 +1,23 @@
-"""Find skill packages and their files under a skills tree."""
+"""Find skill packages and their files under a skills tree.
+
+This module answers which directories under given roots are packages and which files belong to each, for the
+checks that read package contents. `catalog` answers a different question, which skills are deployable, and owns
+the file name and the excluded top-level directories both share. A fixture skill under `evals/fixtures/` is
+outside the catalog but is still a package here.
+"""
 
 from __future__ import annotations
 
 from collections.abc import Iterator, Sequence
 from pathlib import Path
 
+from skill_checks.catalog import EXCLUDED_TOP_LEVEL, SKILL_FILE_NAME
 from skill_checks.git_index import candidate_files
 
-SKILL_FILE_NAME = "SKILL.md"
 # Directories never holding packages to check: version control and tool caches.
 IGNORED_DIRECTORY_NAMES = frozenset(
     {".git", "__pycache__", ".venv", "node_modules", ".pytest_cache", ".mypy_cache", ".ruff_cache"}
 )
-# Top-level directories that hold this tooling and its tests rather than skill packages, and `.scratch`, where
-# sessions keep untracked working copies such as third-party skills under evaluation.
-NON_SKILL_TOP_LEVEL = frozenset({"checks", "tests", ".github", ".scratch"})
 
 
 def skill_packages(roots: Sequence[Path]) -> tuple[Path, ...]:
@@ -27,7 +30,7 @@ def skill_packages(roots: Sequence[Path]) -> tuple[Path, ...]:
         for skill_file in candidate_files(root, SKILL_FILE_NAME):
             package = skill_file.parent
             relative = package.relative_to(root).parts
-            if _is_ignored(package, root) or relative[:1] and relative[0] in NON_SKILL_TOP_LEVEL:
+            if _is_ignored(package, root) or (relative[:1] and relative[0] in EXCLUDED_TOP_LEVEL):
                 continue
             if any(package.is_relative_to(outer) for outer in found):
                 continue

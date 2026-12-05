@@ -1,4 +1,8 @@
-"""Discover this repository's skill packages without applying check-specific policy."""
+"""Discover this repository's skill packages without applying check-specific policy.
+
+This module answers which skills are deployable: which `SKILL.md` files count, by default discovery or by explicit
+path. It owns the file name and the excluded top-level directories that `skill_tree` shares.
+"""
 
 import stat
 from collections.abc import Iterable
