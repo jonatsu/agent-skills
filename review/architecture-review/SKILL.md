@@ -31,9 +31,9 @@ Apply each question that fits the target, and skip the rest rather than inventin
 
 1. **Proportion and placement.** Is the shape proportional to the problem, with its boundaries drawn where they
    belong? Flag a design built for a hypothetical future or too small for its real load, and a component doing
-   work that belongs elsewhere. Where the design adopts a style, such as layers or ports and adapters, check that
-   its cost pays for itself where it is applied; a simple data-entry path needs no full layering. The
-   `architecture-styles` skill holds the signals that a style earns its cost.
+   work that belongs elsewhere. Where the design adopts a style, such as layers or ports and adapters, load
+   `architecture-styles` for the signals that a style earns its cost, and check that its cost pays for itself where
+   it is applied; a simple data-entry path needs no full layering.
 2. **Feasibility.** Can it ship as drawn? Flag a design that needs a change from a team that does not own the
    system, an approval nobody holds, or a break in a promised contract or deprecation timeline. When it abandons
    an existing decision, pattern, or stack, ask what it gains over evolving the current one and how the
@@ -48,14 +48,14 @@ Apply each question that fits the target, and skip the rest rather than inventin
    larger than expected. Ask what happens when a dependency is slow, down, or changes its interface without
    notice. Ask which signal reports each failure and who receives it, including a change that reports success but
    produces a wrong result. Ask whether recovery has been tested: a backup restored, a failover, a rollback.
-   When the design states quality targets, check that each has a measure and the load it holds at, that the
+6. **Quality targets.** When the design states them, check that each has a measure and the load it holds at, that the
    capacity estimate's inputs are marked, and that every single point of failure is removed or accepted.
-6. **Data.** Name the owner of each piece of data and the components allowed to change it. Check that each
+7. **Data.** Name the owner of each piece of data and the components allowed to change it. Check that each
    consistency choice, strong or eventual, fits what the readers of that data need.
-7. **Trust boundaries.** Are they where the design believes? Flag input treated as trusted without a stated
+8. **Trust boundaries.** Are they where the design believes? Flag input treated as trusted without a stated
    reason, a boundary that moves once you trace the real call path, and a privilege that crosses a line the
    design draws elsewhere.
-8. **Unstated assumptions.** Surface what the design leans on but never states: timing, an external resource's
+9. **Unstated assumptions.** Surface what the design leans on but never states: timing, an external resource's
    availability, data integrity, or a security or financial consequence. Check that each consequential,
    hard-to-reverse decision is recorded with its reason, such as in an ADR, so a later change can tell a
    deliberate choice from an accident.
@@ -64,17 +64,17 @@ Apply each question that fits the target, and skip the rest rather than inventin
 
 Cite the evidence for each finding: the design text, a file and line, or a tool result. Put what you could not
 check under Unverified, and claim that something "already handles" a case only with evidence. Point at what is
-wrong and the direction of the fix, and leave the redesign to the author.
+wrong and the direction of the fix.
 
-The review is done when every question that fits has been applied, and each finding cites its evidence or sits
-under Unverified.
+The review is done when every question has been applied or recorded in Scope as skipped with its reason, and each
+finding cites its evidence or sits under Unverified.
 
 ## Report
 
 1. **Verdict**: `Ready`, `Ready after changes`, or `Not ready`, then one sentence saying why. Any open Must fix
    finding rules out `Ready`; use `Not ready` when the shape itself needs rework.
 2. **Scope**: the documents and revisions or the tree examined, the requirements judged against, and how: reading,
-   structural mapping, or tool queries.
+   structural mapping, or tool queries; each question skipped as not fitting, with its reason.
 3. **Findings**, most consequential first, each tagged `F1`, `F2`, and so on. Give each its tier, where it is (a
    section, or a file and line), the failure it causes and the condition that triggers it, the evidence, and the
    direction of the fix.

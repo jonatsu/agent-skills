@@ -23,7 +23,6 @@ does not count as a skill's next change.
 - embedded Linux: `linux-kernel-development`, `linux-userspace-device-access`;
 - engineering: `architecture-styles`, `system-design`;
 - reverse engineering: every skill in `reverse-engineering/`;
-- review: `architecture-review`, `change-review`, `plan-review`;
 - UI and UX: `accessibility-engineering`, `cli-ui-ux`, `usability-engineering`;
 - writing: `markdown-rewrap-and-checks`, `mermaid-diagrams`, `writing-for-agents`;
 - other: `age-encryption`, `autopilot-run`, `deep-research`, `sops-secrets`.
