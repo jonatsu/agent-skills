@@ -1,6 +1,6 @@
 ---
 name: autopilot-run
-description: Run an agreed task list unattended, from the handover before the user leaves to the report when they return, without stalling on permission prompts or questions nobody can answer. Use when the user says to keep going without them, work through a list overnight or while they are away, or run on autopilot, and when such a run resumes after compaction. Not for writing a goal condition alone (defining-goals) or planning the list (implementation-planning).
+description: Set up and run an agreed task list unattended, then report when the user returns, without stalling on permission prompts or questions nobody can answer. Use when the user says to keep going without them, work through a list overnight or while they are away, or run on autopilot, and when such a run resumes after compaction. Not for writing a goal condition alone (defining-goals), planning the list (implementation-planning), or handing work to another session or person (session-handoff).
 license: MIT
 metadata:
   author: Joonas Onatsu
@@ -25,7 +25,7 @@ alone.
 
 1. **Fix the ledger.** Name the file that holds the list. Name the ledger for progress, judgement calls, and
    parked questions: the plan, the TODO file, or the session checkpoint. Create the ledger entry when none
-   exists. At its top, write the run rules from [During the Run](#during-the-run) as five short lines. Some
+   exists. At its top, write the run rules from [During the Run](#during-the-run) as one short line each. Some
    harnesses drop a loaded skill at compaction, and the ledger is what the run re-reads.
 
 2. **Write the goal condition.** The `defining-goals` skill owns the condition's form; write it with that skill when it
@@ -41,19 +41,20 @@ alone.
    instruction "park those steps and continue". Without the stop clause, a judge keeps rejecting a run that can
    only wait, and the agent repeats a status line for hours.
 
-3. **Preflight the commands.** List the commands the run will need: tests, builds, commits, and anything a
-   subagent will run. Run each one once now, in the exact shape the run will use, and watch for a prompt. When
-   one prompts, rewrite it into a shape that does not, or ask the user to allow it. When neither works, park the
-   items that need that command, with every item that depends on them, before arming. Confirm that anything the run
-   needs unlocked lasts until morning, such as a commit-signing agent or an MCP server login.
+3. **Preflight the commands.** List the commands the run will need: tests, builds, commits, and anything a subagent will
+   run. Run each one once now, in the exact shape the run will use, and watch for a prompt. For a push or deploy, run
+   its dry form, such as git push --dry-run; when it has none, park the items that need it. Use git commit --dry-run for
+   a commit. When one prompts, rewrite it into a shape that does not, or ask the user to allow it. When neither works,
+   park the items that need that command, with every item that depends on them, before arming. Confirm that anything the
+   run needs unlocked lasts until morning, such as a commit-signing agent or an MCP server login.
 
-4. **Name the harness settings.** Some settings make a stall end on its own. Name the ones that apply from
-   [references/harnesses.md](references/harnesses.md), such as a question-tool timeout or allow rules for the
-   run's commands. Changing them is the user's decision, so leave them unchanged.
+4. **Name the harness settings.** Identify the harness from your tool list and system prompt, then read its section of
+   [references/harnesses.md](references/harnesses.md), or "A Harness With No Goal Loop" when it has none. Some settings
+   make a stall end on its own, such as a question-tool timeout or allow rules for the run's commands. Name the ones
+   that apply. Changing them is the user's decision, so leave them unchanged.
 
-5. **Arm the loop.** Identify the harness from your tool list and system prompt, then read its section of
-   [references/harnesses.md](references/harnesses.md). Hand the user the exact command that arms the goal loop
-   on the condition. Where the harness allows it, set the goal yourself instead.
+5. **Arm the loop.** From the same section, hand the user the exact command that arms the goal loop on the condition.
+   Where the harness allows it, set the goal yourself instead.
 
 The handover is done when all of these hold:
 
@@ -74,6 +75,9 @@ These are the run rules. Copy them into the ledger in step 1.
 - **Park what only the user can answer.** Write the question in the ledger with the options and your
   recommendation. Then take the next item that does not depend on it. Park the question instead of opening a
   question dialog, because nobody will answer it.
+- **Park a step you were not cleared to take.** A step that is irreversible, reaches beyond this machine, or leaves the
+  list's scope goes in the ledger as a parked question, and the run continues with every item that does not depend on
+  it.
 - **Run every command standalone.** Give each command its own call, starting in the working directory. Use no
   `cd <dir> &&` prefix and no `git -C`. Add no pipe or chain after a push or commit. When a guard denies a command,
   rewrite it into the shape the denial names instead of repeating it.
@@ -91,19 +95,14 @@ No harness passes the goal to a subagent, and a prompt in a subagent lane stalls
 A compaction, a resume, or any sign that earlier context is gone is a trigger. Before the next action, re-read the
 ledger and its run rules. Where the harness has a goal read-back tool, call it too.
 
-Run the closing checks after the last change, so their passing output is the latest evidence in the transcript.
-A check that passed before a later edit proves nothing.
-
 ## End the Run
 
-The run ends when every item has landed or waits on a parked question. A step that is irreversible, reaches beyond
-this machine, or leaves the list's scope is parked, not taken, and the run continues with every item that does not
-depend on it.
+The run ends when every item has landed or waits on a parked question.
 
-To end, run the closing evidence after the last commit, then mark the goal met the way the harness expects. The
-stop clause lets the harness end a fully parked run through its normal completion path, but that run stopped
-rather than finished. End the turn with a report the returning user can act on. Open it with the outcome, complete
-when every item landed or stopped when any is parked, then list:
+To end, run the closing evidence after the last commit, because a check that passed before a later edit proves nothing,
+then mark the goal met the way the harness expects. The stop clause lets the harness end a fully parked run through its
+normal completion path, but that run stopped rather than finished. End the turn with a report the returning user can act
+on. Open it with the outcome, complete when every item landed or stopped when any is parked, then list:
 
 - each landed item with its commit;
 - each parked question, with its options and your recommendation;
