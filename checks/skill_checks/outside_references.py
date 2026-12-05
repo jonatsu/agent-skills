@@ -32,6 +32,7 @@ from urllib.parse import unquote
 import attrs
 
 from skill_checks.fences import unfenced_lines
+from skill_checks.paths import display_path
 from skill_checks.skill_tree import package_files, skill_packages
 
 MARKDOWN_SUFFIXES = frozenset({".md", ".markdown"})
@@ -134,3 +135,13 @@ def _script_violations(package: Path, path: Path, text: str) -> Iterator[Violati
             if climb > depth:
                 reference = f"Path(__file__) climbs {climb} level(s) from {depth} deep"
                 yield Violation(path, number, reference, "climbs above the package")
+
+
+def format_reference_report(violations: Sequence[Violation], repo_root: Path) -> str:
+    """Render one line per violation, then the total."""
+    lines = [
+        f"FAIL  {display_path(violation.path, repo_root)}:{violation.line}: {violation.reason}: {violation.reference}"
+        for violation in violations
+    ]
+    lines.append(f"references: {len(violations)} reference(s) out of their package or missing")
+    return "\n".join(lines) + "\n"

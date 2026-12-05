@@ -4,7 +4,7 @@ from collections.abc import Callable
 from pathlib import Path
 
 from skill_checks.catalog import discover_skill_sources
-from skill_checks.groups import GroupTableReport, compare_groups, table_groups
+from skill_checks.groups import GroupTableReport, compare_groups, format_group_report, table_groups
 
 TABLE = """# Skills
 
@@ -48,3 +48,17 @@ def test_rows_outside_the_section_are_ignored() -> None:
 
 def test_a_readme_without_the_section_lists_no_group() -> None:
     assert table_groups("# Skills\n\n| `python/` | Python |\n") == frozenset()
+
+
+def test_the_report_names_each_missing_and_stale_row() -> None:
+    report = GroupTableReport(missing_rows=("nix",), stale_rows=("rust",))
+
+    assert format_group_report(report) == (
+        "FAIL  nix/ holds skills but has no row in the README.md group table\n"
+        "FAIL  the README.md group table lists rust/, which holds no skill\n"
+        "groups: 1 missing row(s), 1 stale row(s)\n"
+    )
+
+
+def test_a_clean_report_is_one_summary_line() -> None:
+    assert format_group_report(GroupTableReport((), ())) == "groups: 0 missing row(s), 0 stale row(s)\n"

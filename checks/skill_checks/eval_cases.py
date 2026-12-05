@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import json
 from collections import Counter
-from collections.abc import Iterable
+from collections.abc import Iterable, Sequence
 from importlib.resources import files
 from pathlib import Path
 from typing import Any
@@ -18,6 +18,8 @@ from typing import Any
 import attrs
 from jsonschema import Draft202012Validator
 from jsonschema.exceptions import ValidationError
+
+from skill_checks.paths import display_path
 
 SCHEMA_RESOURCE = "eval_cases.schema.json"
 
@@ -123,3 +125,15 @@ def _schema_findings(path: Path, error: ValidationError) -> list[EvalFinding]:
 
 def _location(parts: Iterable[str | int]) -> str:
     return "/".join(str(part) for part in parts)
+
+
+def format_eval_report(findings: Sequence[EvalFinding], repo_root: Path) -> str:
+    """Render one line per finding, then the total."""
+    lines: list[str] = []
+    for finding in findings:
+        location = display_path(finding.path, repo_root)
+        if finding.location:
+            location = f"{location}:{finding.location}"
+        lines.append(f"FAIL  {location}: {finding.message}")
+    lines.append(f"evals: {len(findings)} finding(s)")
+    return "\n".join(lines) + "\n"

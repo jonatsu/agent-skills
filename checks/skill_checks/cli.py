@@ -17,12 +17,11 @@ from skill_checks.catalog import (
     find_skill_source,
 )
 from skill_checks.descriptions import check_descriptions, format_description_report
-from skill_checks.eval_cases import check_eval_cases
-from skill_checks.groups import README_NAME, compare_groups
+from skill_checks.eval_cases import check_eval_cases, format_eval_report
+from skill_checks.groups import compare_groups, format_group_report
 from skill_checks.identity import IdentityError, wrong_identities, wrong_pushed_identities
-from skill_checks.names import duplicate_names
-from skill_checks.outside_references import check_packages
-from skill_checks.paths import display_path
+from skill_checks.names import duplicate_names, format_name_report
+from skill_checks.outside_references import check_packages, format_reference_report
 from skill_checks.rust_examples import (
     RustToolchainMissing,
     Workspace,
@@ -186,41 +185,25 @@ def _run_attributions(_arguments: argparse.Namespace, root: Path) -> int:
 def _run_names(_arguments: argparse.Namespace, root: Path) -> int:
     sources = discover_skill_sources(root)
     duplicates = duplicate_names(sources)
-    for name, directories in duplicates.items():
-        locations = ", ".join(display_path(directory, root) for directory in directories)
-        print(f"FAIL  {name} is used by {locations}")
-    print(f"names: {len(sources)} skill(s) checked, {len(duplicates)} duplicate name(s)")
+    sys.stdout.write(format_name_report(len(sources), duplicates, root))
     return 1 if duplicates else 0
 
 
 def _run_groups(_arguments: argparse.Namespace, root: Path) -> int:
     report = compare_groups(discover_skill_sources(root), root)
-    for group in report.missing_rows:
-        print(f"FAIL  {group}/ holds skills but has no row in the {README_NAME} group table")
-    for group in report.stale_rows:
-        print(f"FAIL  the {README_NAME} group table lists {group}/, which holds no skill")
-    print(f"groups: {len(report.missing_rows)} missing row(s), {len(report.stale_rows)} stale row(s)")
+    sys.stdout.write(format_group_report(report))
     return 0 if report.is_clean else 1
 
 
 def _run_references(_arguments: argparse.Namespace, root: Path) -> int:
     violations = check_packages((root,))
-    for violation in violations:
-        location = f"{display_path(violation.path, root)}:{violation.line}"
-        print(f"FAIL  {location}: {violation.reason}: {violation.reference}")
-    print(f"references: {len(violations)} reference(s) out of their package or missing")
+    sys.stdout.write(format_reference_report(violations, root))
     return 1 if violations else 0
 
 
 def _run_evals(_arguments: argparse.Namespace, root: Path) -> int:
-    sources = discover_skill_sources(root)
-    findings = check_eval_cases(source.directory for source in sources)
-    for finding in findings:
-        location = display_path(finding.path, root)
-        if finding.location:
-            location = f"{location}:{finding.location}"
-        print(f"FAIL  {location}: {finding.message}")
-    print(f"evals: {len(findings)} finding(s)")
+    findings = check_eval_cases(source.directory for source in discover_skill_sources(root))
+    sys.stdout.write(format_eval_report(findings, root))
     return 1 if findings else 0
 
 

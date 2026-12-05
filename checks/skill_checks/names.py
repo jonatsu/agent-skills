@@ -10,6 +10,7 @@ from collections import defaultdict
 from pathlib import Path
 
 from skill_checks.catalog import SkillSource
+from skill_checks.paths import display_path
 
 
 def duplicate_names(sources: tuple[SkillSource, ...]) -> dict[str, tuple[Path, ...]]:
@@ -18,3 +19,13 @@ def duplicate_names(sources: tuple[SkillSource, ...]) -> dict[str, tuple[Path, .
     for source in sources:
         by_name[source.directory.name].append(source.directory)
     return {name: tuple(paths) for name, paths in sorted(by_name.items()) if len(paths) > 1}
+
+
+def format_name_report(checked: int, duplicates: dict[str, tuple[Path, ...]], repo_root: Path) -> str:
+    """Render one line per duplicate name, then the totals."""
+    lines = [
+        f"FAIL  {name} is used by {', '.join(display_path(directory, repo_root) for directory in directories)}"
+        for name, directories in duplicates.items()
+    ]
+    lines.append(f"names: {checked} skill(s) checked, {len(duplicates)} duplicate name(s)")
+    return "\n".join(lines) + "\n"

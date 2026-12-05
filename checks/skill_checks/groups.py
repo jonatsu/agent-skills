@@ -70,3 +70,15 @@ def compare_groups(sources: tuple[SkillSource, ...], root: Path) -> GroupTableRe
         missing_rows=tuple(sorted(on_disk - listed)),
         stale_rows=tuple(sorted(listed - on_disk)),
     )
+
+
+def format_group_report(report: GroupTableReport) -> str:
+    """Render one line per missing or stale row, then the totals."""
+    lines = [
+        f"FAIL  {group}/ holds skills but has no row in the {README_NAME} group table" for group in report.missing_rows
+    ]
+    lines.extend(
+        f"FAIL  the {README_NAME} group table lists {group}/, which holds no skill" for group in report.stale_rows
+    )
+    lines.append(f"groups: {len(report.missing_rows)} missing row(s), {len(report.stale_rows)} stale row(s)")
+    return "\n".join(lines) + "\n"
