@@ -47,8 +47,10 @@ without the skill and grade the difference. [docs/evaluations/](docs/evaluations
 ## Using a skill
 
 Copy a skill's folder, such as `engineering-pipeline/technical-design/`, into your agent's skills directory, for example
-`~/.claude/skills/` for Claude Code. The folder needs nothing outside itself. Check the skill's `license` field
-before reusing it; see [Licensing](#licensing).
+`~/.claude/skills/` for Claude Code. The folder works without anything outside itself, but keep its licence notices
+with the copy. The MIT licence requires its notice in every copy, so when the skill's `license` field includes `MIT`,
+copy the root [LICENSE](LICENSE) file along with it. If the folder has a `LICENSE.upstream` file, keep that too.
+[Licensing](#licensing) explains the other licences.
 
 ## Working on the skills
 
