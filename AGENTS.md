@@ -21,7 +21,7 @@ Read the focused source before acting:
 ## Stack
 
 - Skills are Markdown with YAML frontmatter; their bundled scripts are mostly Python and Bash.
-- The checks under `checks/` are Python 3.12, run through `uv` with the committed `uv.lock`; the Rust skills'
+- The checks under `checks/` are Python 3.11 or later, run through `uv` with the committed `uv.lock`; the Rust skills'
   examples build with Rust and clippy. `mise.toml` pins every tool version.
 
 ## Commands

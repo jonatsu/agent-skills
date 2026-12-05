@@ -15,7 +15,6 @@ import threading
 import unittest
 from dataclasses import dataclass
 from pathlib import Path
-from typing import override
 
 from skill_locator import skill_directory
 
@@ -112,7 +111,6 @@ def _build_suite(root: Path, suite: str, by_arch: dict[str, list[Deb]], home: Pa
 
 
 class _QuietHandler(http.server.SimpleHTTPRequestHandler):
-    @override
     def log_message(self, format: str, *args: object) -> None:  # noqa: A002 - signature fixed by the base class
         pass
 

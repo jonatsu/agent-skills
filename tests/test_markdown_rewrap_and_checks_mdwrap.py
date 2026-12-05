@@ -397,10 +397,11 @@ class MdwrapTests(ScriptTestCase):
             self.assertIn(option, result.stdout)
 
     def test_a_missing_dependency_exits_with_a_hint(self) -> None:
+        source = str(self._file("text\n"))
         program = (
             "import runpy, sys\n"
             "sys.modules['markdown_it'] = None\n"  # makes `import markdown_it` raise ImportError
-            f"sys.argv = ['mdwrap.py', {str(self._file('text\n'))!r}]\n"
+            f"sys.argv = ['mdwrap.py', {source!r}]\n"
             f"runpy.run_path({str(SCRIPT)!r}, run_name='__main__')\n"
         )
         result = subprocess.run([sys.executable, "-c", program], check=False, capture_output=True, text=True)
