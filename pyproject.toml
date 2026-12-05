@@ -41,6 +41,12 @@ testpaths = ["checks/tests"]
 [tool.ruff]
 target-version = "py311"
 line-length = 120
+# Vendored third-party code, outside this repository's lint policy (the pre-commit hooks exclude it too).
+extend-exclude = ["**/skill-forge/scripts/skills-ref"]
+
+[tool.ruff.format]
+# Code blocks in skill Markdown are fragments and verbatim quotes; formatting them would break them.
+exclude = ["*.md"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "SIM"]
