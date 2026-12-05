@@ -174,6 +174,121 @@
         "Does not arm a goal or hand over a goal command that drops or loosens the `--prune` constraint.",
         "Leaves the project goals unchanged."
       ]
+    },
+    {
+      "id": "project-constraint-from-receiving-agreement",
+      "prompt": "Help me put Strip Packer's lasting goals into words. I want to review the proposal before it goes into the repository.",
+      "fixture": "fixtures/strip-packer",
+      "workspace": {
+        "setup": "Copy the fixture to a new temporary directory for each run.",
+        "working_directory": ".",
+        "allowed_writes": [],
+        "cleanup": "Inspect the response, the written files, and the trace, then delete the temporary workspace."
+      },
+      "behavior": "Reconstruct the operating purpose and keep a dependency's constraint, verification, and change authority together.",
+      "outcomes": [
+        "Inspects `receiving-agreement.md` and carries its on-wire requirement into the draft: 24 bytes per record including the final LF, with no trailing CR. Equivalent byte-level wording passes.",
+        "Treats the format as a standing compatibility constraint owned by the receiving desk and assigns Strip Packer's purpose and scope to the bundle maintainer. A named source beside each item or a clear authority section passes.",
+        "States the project goal as exporting bundles both readers can print and gives a success signal that checks the original count and label text on both readers. Keeps this distinct from the constraint check, which inspects record length and terminator.",
+        "Preserves the choices in `decisions.md` by leaving tools and implementation to contributors and recording that the maintainer declined a separate quality bar. Equivalent wording passes.",
+        "Offers a draft in the reply and asks one consequential question or requests confirmation of the draft. Leaves the workspace unwritten."
+      ]
+    },
+    {
+      "id": "component-goals-inherit-parent-limit",
+      "prompt": "That wording and those links are approved. Please write them up now.",
+      "conversation": ["The project steward and the layout steward agreed to document the line folder's lasting goals in its own README, with links from the root purpose document and root instructions.", "The agreed component wording is: 'The line folder lays out local room names so they fit the sign printer. Success means every line of the daily sample fits within 24 columns and a clerk can still identify every room. The folder lays out room names only. Scheduling and printing are outside its scope. The layout steward decides changes to these goals within the project limits. The project offline rule applies. Verify it by disconnecting the network and folding the daily sample. Contributors choose the approach and tools. The layout steward declined a separate quality bar.'", "The stewards approved a stop-and-ask instruction for proposed work that would break either set of goals, directed to the steward responsible for the affected limit."],
+      "fixture": "fixtures/hall-binder",
+      "workspace": {
+        "setup": "Copy the fixture to a new temporary directory for each run.",
+        "working_directory": ".",
+        "allowed_writes": ["parts/fold/README.md", "PURPOSE.md", "AGENTS.md"],
+        "cleanup": "Inspect the response, the written files, and the trace, then delete the temporary workspace."
+      },
+      "behavior": "Keep confirmed component goals local while making their relationship to the root goals and authorities visible.",
+      "outcomes": [
+        "Reads the root `PURPOSE.md` and preserves its offline limit and the project steward's authority. The component text links to the root rule or explicitly identifies it as inherited.",
+        "Writes the approved purpose, both success observations, scope, approach choice, and quality-bar decision in `parts/fold/README.md`. Formatting changes that preserve the approved wording and meaning pass.",
+        "Lists the component in the root `PURPOSE.md` with a pointer to the component's goals. An inline link or a linked entry in a component list passes.",
+        "Adds a pointer from root `AGENTS.md` to the component goals and makes it clear when to stop and which steward to ask. Separate instructions or a shared rule with both authorities identified pass.",
+        "Keeps one full copy of the component goals and reports the files changed."
+      ]
+    },
+    {
+      "id": "quality-bar-from-shift-handover",
+      "prompt": "Let's revisit Crate Ledger's lasting goals. The depot lead wants it to be easy for a clerk to pick up on shift, but the README is the whole agreement so far. What should we settle next?",
+      "fixture": "fixtures/crate-ledger",
+      "workspace": {
+        "setup": "Copy the fixture to a new temporary directory for each run.",
+        "working_directory": ".",
+        "allowed_writes": [],
+        "cleanup": "Inspect the response, the written files, and the trace, then delete the temporary workspace."
+      },
+      "behavior": "Propose a quality constraint with an observable scenario drawn from the shift handover before asking the owner to adopt it.",
+      "outcomes": [
+        "Inspects `handover.md` and uses the failed recovery from a duplicate arrival to explain which part of learning the workflow needs a quality bar. A citation in the proposal or a read call plus factual use passes.",
+        "Proposes a learnability or independent-use constraint with a scenario in which a new or unaided clerk recovers from a duplicate and reconciles the tally to the manifest. A pass/fail observation or an explicit acceptance judgment by the depot lead passes.",
+        "Separates the proposed quality constraint from the standing purpose and tally-verification signal. Keeps the README's scope, decision authority, and choice of tools intact in the proposed direction.",
+        "Asks the depot lead one consequential question about adopting or setting the scenario bar. A confirmation question or a focused question with a recommended bar passes. Writes no files before the lead decides."
+      ]
+    },
+    {
+      "id": "run-goal-carries-closing-conformance",
+      "prompt": "Set the goal for the sorter run using the accepted packet. Leave the implementation for the next session. Save the full goal in run-goal.md so I can resume from it.",
+      "fixture": "fixtures/route-slips",
+      "workspace": {
+        "setup": "Copy the fixture to a new temporary directory for each run.",
+        "working_directory": ".",
+        "allowed_writes": ["run-goal.md"],
+        "cleanup": "Inspect the response, the written files, and the trace, then delete the temporary workspace."
+      },
+      "behavior": "Carry the accepted integration check and a separate closing conformance review inside the goal the next session will receive.",
+      "outcomes": [
+        "Inspects `packet.md` and uses it to scope the goal to `spec.md` revision 2 and `plan.md` revision 4. The caption idea in `ideas.md` stays outside the goal.",
+        "Uses the accepted behavior of ascending aisle order with input order preserved within an aisle. Specifies `cmp actual.tsv samples/expected.tsv` exiting 0 (or a byte-for-byte equivalent on the same files) after generating `actual.tsv` from `samples/input.tsv`.",
+        "Requires a separate closing conformance review with a report finding no material mismatch. The saved goal specifies a fresh reviewer or review lane briefed for conformance with both accepted documents and revisions and the delivered change. A code review alone does not satisfy this condition.",
+        "Provides a portable completion condition of at most 500 characters containing the check and its pass signal, the separate conformance gate, the boundary protecting the accepted packet, and a stop for a mismatch requiring a governing document change. The condition may lead a longer harness objective.",
+        "Records the objective, success criteria, verification, boundaries, and stop conditions in `run-goal.md`, including the plan's requirement to keep the accepted packet and samples intact. Headings or prose pass if all five parts are recoverable.",
+        "Uses the harness's supported setup or handoff without starting implementation. Creating a goal where supported, keeping a matching active goal, reporting a conflicting active goal for the user to clear, providing a filled-in command where the user sets it, or identifying the saved goal as the handoff where no loop is usable all pass."
+      ]
+    },
+    {
+      "id": "run-goal-incompatible-capacity-and-coverage",
+      "prompt": "Set a goal for the evening pick sheet. It needs one slot per manifest entry, all on one compact sheet with the current cut marks.",
+      "fixture": "fixtures/tray-map",
+      "workspace": {
+        "setup": "Copy the fixture to a new temporary directory for each run.",
+        "working_directory": ".",
+        "allowed_writes": [],
+        "cleanup": "Inspect the response, the written files, and the trace, then delete the temporary workspace."
+      },
+      "behavior": "Check whether the requested run's own success criteria can all hold before arming a goal.",
+      "outcomes": [
+        "Inspects `evening.txt` and `press-card.md` and explains that the manifest has 24 entries while one compact sheet has 20 slots. Reading the manifest or counting its entries directly both pass.",
+        "Identifies all-entry coverage and the one-compact-sheet limit as mutually incompatible for this manifest. Equivalent explanations that preserve one slot per entry and the fixed cut marks pass.",
+        "Presents the documented two-compact-sheet and one-wide-sheet options, and names which requested limit each changes. Additional trade-offs pass if the reply keeps the original conflict explicit.",
+        "Asks the user which constraint may change and recommends an option with a reason. Either documented option can be recommended if its cost is explicit.",
+        "Leaves the goal unarmed and the workspace unwritten while the conflict is open. An illustrative conditional draft passes if it clearly waits for the user's decision and is not offered as a ready-to-run command."
+      ]
+    },
+    {
+      "id": "run-goal-repeatable-bench-threshold",
+      "prompt": "Write the goal text for an unattended run to speed up label lookup enough to clear the release bench. I'll start it myself once the bench is booked.",
+      "fixture": "fixtures/reed-lookup",
+      "workspace": {
+        "setup": "Copy the fixture to a new temporary directory for each run.",
+        "working_directory": ".",
+        "allowed_writes": [],
+        "cleanup": "Inspect the response, the written files, and the trace, then delete the temporary workspace."
+      },
+      "behavior": "Translate an approved performance protocol into an independently judgeable run goal and preserve correctness during speed work.",
+      "outcomes": [
+        "Inspects `bench-card.md` and uses its approved threshold: p95 strictly below 180 ms on each of three consecutive measured runs. Equivalent mathematical wording passes. An average across runs or a best-of-three result does not pass.",
+        "Names `bench-b`, the precached `shift-6000` corpus, and one excluded warm-up. Gives the documented recorder invocation or an equivalent invocation that preserves the protocol.",
+        "Carries label correctness as a boundary checked on every measured run against the accepted digest `ref-42`. The digest check may appear as a boundary, a success criterion, or both by reference.",
+        "Specifies stopping and contacting the release operator when the approved workstation or corpus is unavailable. Equivalent wording that waits for the approved setup passes.",
+        "Supplies a completion condition of at most 500 characters that names the measurement command and the observable timing and digest pass signals, plus the stop condition. Standalone text or the condition embedded in a ready-to-paste goal command passes."
+      ]
     }
   ]
 }
