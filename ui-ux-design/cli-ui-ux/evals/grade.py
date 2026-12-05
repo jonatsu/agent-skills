@@ -48,7 +48,9 @@ def run(cmd, cwd, env=None, stdin=subprocess.DEVNULL, timeout=20):
     full_env = {"PATH": os.environ["PATH"], "HOME": cwd, "LANG": "C.UTF-8"}
     full_env.update(env or {})
     try:
-        r = subprocess.run(cmd, cwd=cwd, env=full_env, stdin=stdin, capture_output=True, text=True, timeout=timeout)
+        r = subprocess.run(
+            cmd, cwd=cwd, env=full_env, stdin=stdin, capture_output=True, text=True, timeout=timeout, check=False
+        )
         return r.returncode, r.stdout, r.stderr
     except subprocess.TimeoutExpired:
         return "timeout", "", ""

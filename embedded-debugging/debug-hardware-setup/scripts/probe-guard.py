@@ -55,8 +55,8 @@ Rule = Callable[[str, list[str]], str | None]
 
 def parse_commands(line: str, depth: int = 0) -> Iterator[list[str]]:
     """Yield each simple command on a shell line as its words, following `sh -c` strings one level deep."""
-    for words in _split_segments(line):
-        words = _strip_prefix(words)
+    for segment in _split_segments(line):
+        words = _strip_prefix(segment)
         if not words:
             continue
         yield words

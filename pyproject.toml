@@ -54,13 +54,14 @@ select = [
   "E", "F", "I", "UP", "B", "SIM",
   "A", "ASYNC", "DTZ", "ERA", "FA", "FLY", "FURB", "G", "ICN", "INT", "LOG", "PGH", "PLE", "PYI", "Q", "RSE", "SLF",
   "SLOT", "T10", "TID", "YTT", "RUF100",
+  "PLW1510", "RET503", "PLW2901",
 ]
 ignore = ["E501"]
 
 [tool.ruff.lint.per-file-ignores]
 # Evaluation fixtures are deliberately flawed example projects that agents are graded against; never edit one.
 # The pre-commit hook also lints extensionless Python scripts there, such as r5/shipit.
-"**/evals/fixtures/**" = ["ICN001"]
+"**/evals/fixtures/**" = ["ICN001", "PLW1510", "RET503", "PLW2901"]
 
 [tool.ruff.lint.isort]
 known-first-party = ["skill_checks"]
