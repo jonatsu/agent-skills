@@ -351,9 +351,6 @@ def main() -> int:
         key=lambda path: path.as_posix(),
     )
 
-    output_dir = args.output_dir.resolve()
-    output_dir.mkdir(parents=True, exist_ok=True)
-    package_version = version("markitdown")
     try:
         from markitdown import MarkItDown
     except ModuleNotFoundError:
@@ -361,6 +358,9 @@ def main() -> int:
             "markitdown is not importable by this interpreter; run the script with the "
             "Python that owns the MarkItDown install (see references/markitdown_setup.md)"
         )
+    package_version = version("markitdown")
+    output_dir = args.output_dir.resolve()
+    output_dir.mkdir(parents=True, exist_ok=True)
     converter = MarkItDown()
 
     records: list[LiteratureRecord] = []

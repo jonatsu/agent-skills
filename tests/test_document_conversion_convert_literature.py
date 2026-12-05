@@ -271,10 +271,7 @@ class UsageErrorTests(ConvertLiteratureTestCase):
         self.assertIn("references/markitdown_setup.md", result.stderr)
 
     @unittest.skipIf(importlib.util.find_spec("markitdown"), "the real markitdown is installed in this interpreter")
-    @unittest.expectedFailure
     def test_missing_markitdown_install_is_reported_with_the_setup_hint(self) -> None:
-        # Defect: version("markitdown") runs before the guarded import, so an interpreter with no MarkItDown
-        # install dies with a PackageNotFoundError traceback (exit 1) instead of the hint (exit 2).
         _ = self.write("a.pdf")
         result = self.run_script(self.inputs, self.outputs, with_fake=False)
         self.assertEqual(result.returncode, EXIT_USAGE, result.stderr[-300:])
