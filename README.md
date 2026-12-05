@@ -53,19 +53,33 @@ before reusing it; see [Licensing](#licensing).
 ## Working on the skills
 
 You need [mise](https://mise.jdx.dev/). `mise install` provides every other tool `mise.toml` lists, at the
-version `mise.lock` pins.
+version `mise.lock` pins. Activate mise in your shell as well, because only an activated shell puts those tools on
+your `PATH`. The `eval` line below is for bash; the
+[mise getting-started guide](https://mise.jdx.dev/getting-started.html#activate-mise) gives the line for other shells
+and for adding it to your shell's startup file.
 
 ```sh
 mise install
+eval "$(mise activate bash)"
 uv sync
 uv run pre-commit install
+```
+
+In a fork, set your own identity before the first check. The commit-identity hook accepts only the GitHub noreply
+address in `checks/skill_checks/identity.py`, and `just check` runs that hook. Replace the address there with your
+own noreply address, and set the same address with `git config user.email`.
+
+```sh
 just check
 ```
 
-`just check` scans the whole history for secrets, then runs every pre-commit hook over the tree and both test
-suites. `pre-commit install` also adds an identity check at commit and at push, which fails on any address other
-than the author's GitHub noreply address, and runs the secret and address scan over each commit message. In a
-fork, change that address in `checks/skill_checks/identity.py`.
+The first run downloads the environments pre-commit builds for the hooks, including Node and Go, so it needs
+network access and takes a while. `just check` scans the whole history for secrets, runs the commit-stage hooks over
+the tree, and runs both test suites. It does not run the commit-message hook or the push hook. `pre-commit install`
+wires both to Git. On `git commit`, Secretlint rejects a message that contains a home-directory path or an email address
+other than the noreply and reserved example ones. On `git push`, an identity check fails if any commit you publish
+carries another address.
+
 [AGENTS.md](AGENTS.md) holds the authoring rules: where a new skill goes, how it is reviewed, and how it is
 licensed.
 
