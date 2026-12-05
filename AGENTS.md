@@ -27,7 +27,7 @@ Read the focused source before acting:
 ## Commands
 
 ```bash
-just check                     # history secrets scan, every hook, both test suites; run before calling work done
+just check                     # history secrets scan, every commit-stage hook, both test suites; run before calling work done
 just skill-check <skill-dir>   # both validators over one skill
 just test                      # the checks' own tests and the bundled-script tests
 uv run --frozen pre-commit run --files <paths>   # the hooks over only the files you changed
@@ -66,6 +66,8 @@ first fails.
 - Commit as the GitHub noreply address in `checks/skill_checks/identity.py`; the `commit-identity` hook fails
   any other. Pushing publishes, so push only when the user asks.
 - Commits use Conventional Commits, `type(scope): subject`, with the scope naming the skill or tool changed.
+- Commit only when no subagent is editing this checkout: pre-commit stashes unstaged changes while its hooks run,
+  and edits made in that window are lost. Give an editing subagent its own worktree instead.
 
 ## Naming and Placing a Skill
 
