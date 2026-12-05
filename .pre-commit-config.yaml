@@ -190,7 +190,7 @@ repos:
         name: Rust skill examples build, lint, and run
         entry: uv run --frozen skill-checks rust-examples
         language: system
-        files: ^rust/.*\.md$|^checks/rust_examples/|^checks/skill_checks/(rust_examples|example_blocks|fences|skill_tree|paths)\.py$|^mise\.(toml|lock)$
+        files: ^rust/.*\.md$|^checks/rust_examples/|^checks/skill_checks/.*\.py$|^mise\.(toml|lock)$
         pass_filenames: false
       # The repository is public and its history carries only the noreply address.
       - id: commit-identity
