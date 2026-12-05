@@ -18,8 +18,7 @@ whole package. These skills have no recorded pass. Give each one both passes at 
 requires, and remove it from this list in the same commit. A mechanical sweep that only renames another skill
 does not count as a skill's next change.
 
-- development: `c-cpp-style`, `rust-async`, `rust-error-handling`, `rust-style`, `rust-testing`,
-  `rust-unix-processes`;
+- development: `c-cpp-style`, `rust-async`, `rust-error-handling`, `rust-style`, `rust-unix-processes`;
 - embedded Linux: `linux-kernel-development`, `linux-userspace-device-access`;
 - engineering: `architecture-styles`, `system-design`;
 - reverse engineering: every skill in `reverse-engineering/`;

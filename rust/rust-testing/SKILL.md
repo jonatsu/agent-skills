@@ -1,6 +1,6 @@
 ---
 name: rust-testing
-description: Write, organize, and run tests for Rust crates. Use for unit and integration test layout, testing a binary's exit codes and output with assert_cmd, async tests with #[tokio::test] and paused time, parameterized tests with rstest, property tests with proptest, snapshots with insta, keeping slow tests that need real systems opt-in, and running tests with cargo nextest. Test strategy across languages belongs to test-engineering; test-first workflow to test-driven-development.
+description: Write, organize, and run tests for Rust crates. Use for unit and integration test layout, testing a binary's exit codes and output with assert_cmd, async tests with #[tokio::test] and paused time, parameterized tests with rstest, property tests with proptest, snapshots with insta, fakes and local HTTP servers with wiremock, keeping slow tests that need real systems opt-in, running tests with cargo nextest, and line coverage with cargo llvm-cov. Test strategy across languages belongs to test-engineering; test-first workflow to test-driven-development.
 license: MIT
 compatibility: Rust 1.85 or later (edition 2024).
 metadata:
@@ -231,6 +231,8 @@ mod tests {
 }
 ```
 
+## Fakes, Readable Diffs, and Shared State
+
 Prefer a small hand-written fake that implements the trait over a mocking framework such as `mockall`. A fake
 keeps working when the call order changes, and it reads like the real implementation. For code that talks
 HTTP, such as a proxy, run a real local server with `wiremock` and point the code under test at its address.
@@ -264,3 +266,12 @@ output; pass `-- --no-capture` to see it.
 Measure line coverage with `cargo llvm-cov`. Where the project sets a coverage floor, enforce it in CI with
 `--fail-under-lines`. Coverage
 shows which lines no test runs, not whether the tests check the right results.
+
+## Done
+
+The work is done when:
+
+- `cargo test`, or `cargo nextest run` followed by `cargo test --doc`, passes on a machine without the opt-in systems;
+- each `#[ignore]` test names its reason and runs in a CI job on a machine that has the system;
+- each new test went red once when the code under test was broken on purpose;
+- each new `proptest-regressions` file and each changed insta snapshot was reviewed and committed.
