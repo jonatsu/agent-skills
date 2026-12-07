@@ -1,6 +1,6 @@
 ---
 name: github-ops
-description: Manage GitHub operations with the gh CLI and REST or GraphQL APIs. Use for pull requests, blocked merges, branch protection and rulesets, Actions workflows and runs, CODEOWNERS, Dependabot configuration, repository settings such as private vulnerability reporting, authentication or permission failures, rate limits, and incomplete API or search results. Use git-commits-and-recovery for local commits, rebases, and recovery. Excludes general issue triage.
+description: Manage GitHub operations with the gh CLI and REST or GraphQL APIs. Use for pull requests, blocked merges, branch protection and rulesets, Actions runs, CODEOWNERS, Dependabot configuration, repository settings such as private vulnerability reporting, authentication or permission failures, rate limits, and incomplete API or search results. Use git-commits-and-recovery for local commits, rebases, and recovery. Excludes general issue triage.
 license: MIT
 compatibility: Requires GitHub CLI (gh); jq is optional. GitHub Enterprise features vary by server version.
 metadata:

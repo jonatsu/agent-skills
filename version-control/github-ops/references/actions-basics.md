@@ -74,8 +74,8 @@ version in a comment or dependency update configuration. Maintainers can then up
 
 Out of scope: matrix strategy details, caching design, self-hosted runner setup, and reusable workflow
 authoring. Also out of scope: composite actions, environments and deployment gates, artifact retention, and the
-expression language. Each is worth doing properly, and none of it belongs in a file this size. Reach for the
-documentation, and raise a dedicated Actions skill if this becomes recurring work.
+expression language. Each is worth doing properly, and none of it belongs in a file this size. The
+`ci-cd-pipelines` skill covers them.
 
 ## Primary References
 

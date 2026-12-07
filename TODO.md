@@ -33,14 +33,6 @@ through `writing-documentation` and the `plain-language-writing` reader-ready pa
 sources or status "throughout" turns into per-sentence noise; carry status in the document's structure instead,
 as `writing-specs` and `technical-design` do.
 
-## Route Workflow Writing From github-ops to ci-cd-pipelines
-
-`github-ops` still claims "Actions workflows and runs" in its description, so a request to write or harden a
-workflow can load it instead of `ci-cd-pipelines`. Narrow that phrase to Actions runs, and give
-`version-control/github-ops/references/actions-basics.md` a one-line pointer to `ci-cd-pipelines`, so it stays a
-short orientation rather than growing into a reference manual. Done when both land and a workflow-writing request
-loads `ci-cd-pipelines`.
-
 ## Skills That Do Not Load When Needed
 
 Some skills stay unloaded on work they cover. Each part below has its own measurement or fix.
