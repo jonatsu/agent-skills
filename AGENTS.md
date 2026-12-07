@@ -6,6 +6,42 @@ by what serves the skills and their readers; how a tool installs or selects them
 constraint here. The repository stands alone: describe it on its own terms, and name a repository that installs or
 consumes these skills only in `TODO.md` and other ledgers that track work between the two.
 
+## Boundaries
+
+This repository is public.
+
+- Never commit a secret, a customer or client name or detail, a personal path, an email address, or an internal
+  host, in a file or a commit message. Hooks catch secrets, your home directory path, and email addresses
+  outside the noreply and reserved example domains; names, client details, and hosts are your responsibility,
+  as are commit messages.
+  Use reserved example values (`example.com`, `/home/user`) in a skill's examples.
+- Material drawn from the author's private or work projects can carry their vocabulary without their name:
+  project, product, host, layer, machine, or configuration names, and paths into them. Before committing work
+  that drew on such a project, ask the user which projects it touched, unless your agent memory already records
+  them. Derive each project's terms from its own repository, and keep the terms and their sources only in your
+  agent memory, never in this repository or a commit message. Scan the change, any untracked drafts, and
+  `git log --all -S` for each term, with a positive control that proves the scan can match. When a match or a
+  doubt remains, ask the user before committing.
+- Commit as the GitHub noreply address in `checks/skill_checks/identity.py`; the `commit-identity` hook fails
+  any other. Pushing publishes, so push only when the user asks.
+- Commits use Conventional Commits, `type(scope): subject`, with the scope naming the skill or tool changed.
+- Report a review's findings first; change a skill only when the user also asked for the change.
+- Relicensing needs the user's approval.
+
+## Gotchas
+
+- **Run both validators, never one.** The specification validator passes a file that breaks every repository policy,
+  and the policy validator does not check frontmatter shape. `just skill-check` runs both, even when the first fails.
+  Report them separately; never describe one as covering the other.
+- **Commit only when no subagent is editing this checkout.** Pre-commit stashes unstaged changes while its hooks run,
+  and edits made in that window are lost. Give an editing subagent its own worktree.
+- **Check by hand any reference that is not a Markdown link or a script path.** `just check` matches only those, line
+  by line, so any other reference that leaves a skill's folder passes unseen.
+- **Run `uv run --frozen pre-commit run --files <your paths>` instead of `just check` while another session has
+  uncommitted work here.** The whole-tree hooks reformat its files, and that cannot be undone.
+
+## Focused Sources
+
 Read the focused source before acting:
 
 - `README.md` describes the layout and how the skills are used.
@@ -33,11 +69,6 @@ uv run --frozen pre-commit run --files <paths>   # the hooks over only the files
 uv run --frozen skill-checks --help   # each single check over the whole tree, such as spec or rust-examples
 ```
 
-**Running only one validator is the mistake the pair exists to prevent.** The specification validator passes a
-file that breaks every repository policy, and the policy validator does not check frontmatter shape at all.
-Report them separately; never describe one as covering the other. `just skill-check` runs both even when the
-first fails.
-
 ## Layout
 
 - Each root directory named for a subject, such as `engineering-pipeline/`, `python/`, or `documentation/`, is a
@@ -60,26 +91,6 @@ often, and agents act on these documents. Keep every change passing these checks
 - Every bundled script has a test under `tests/` that fails when its exit status breaks. The `script-tests` hook
   catches a script with no test at all.
 - Adding a skill touches only its folder, plus one README row for a new group.
-
-## This Repository Is Public
-
-- Never commit a secret, a customer or client name or detail, a personal path, an email address, or an internal
-  host, in a file or a commit message. Hooks catch secrets, your home directory path, and email addresses
-  outside the noreply and reserved example domains; names, client details, and hosts are your responsibility,
-  as are commit messages.
-  Use reserved example values (`example.com`, `/home/user`) in a skill's examples.
-- Material drawn from the author's private or work projects can carry their vocabulary without their name:
-  project, product, host, layer, machine, or configuration names, and paths into them. Before committing work
-  that drew on such a project, ask the user which projects it touched, unless your agent memory already records
-  them. Derive each project's terms from its own repository, and keep the terms and their sources only in your
-  agent memory, never in this repository or a commit message. Scan the change, any untracked drafts, and
-  `git log --all -S` for each term, with a positive control that proves the scan can match. When a match or a
-  doubt remains, ask the user before committing.
-- Commit as the GitHub noreply address in `checks/skill_checks/identity.py`; the `commit-identity` hook fails
-  any other. Pushing publishes, so push only when the user asks.
-- Commits use Conventional Commits, `type(scope): subject`, with the scope naming the skill or tool changed.
-- Commit only when no subagent is editing this checkout: pre-commit stashes unstaged changes while its hooks run,
-  and edits made in that window are lost. Give an editing subagent its own worktree instead.
 
 ## Naming and Placing a Skill
 
@@ -118,9 +129,8 @@ often, and agents act on these documents. Keep every change passing these checks
   their reference files does not load the skill.
 - Use `skill-forge`'s review mode for every skill review. It governs assessment and evidence; its authoring
   mode governs the shape of a proposed repair and any separately authorized edit.
-- Keep every skill self-contained: no link, path or script reference may leave its folder. `just check` fails a
-  Markdown link or a script path that does, but it matches patterns line by line; check any other reference
-  yourself. A script in one skill may be run by this repository's checks, never by another skill.
+- Keep every skill self-contained: no link, path or script reference may leave its folder. A script in one skill
+  may be run by this repository's checks, never by another skill.
 - Keep every skill complete for its own job. When two skills both need a rule, each carries its own version,
   sized to that job, because an agent often loads only one of them. Point to a sibling skill for extra depth,
   never for correctness. When you change a shared rule, update every skill that carries it. The one exception is
@@ -137,12 +147,10 @@ often, and agents act on these documents. Keep every change passing these checks
   such a moment does not activate, and no wording repairs it.
 - Keep a skill's licence: an adapted skill carries its upstream licence in the `license` field plus
   `ATTRIBUTIONS.md`. Where an upstream licence blocks the use needed, write an independent replacement rather
-  than a relicensed adaptation. Relicensing needs the user's approval.
+  than a relicensed adaptation.
 
 **Never:**
 
-- Treat a review request as authorization to change the skill. Report first unless the user also requested
-  implementation.
 - Spend time validating or repairing an archived skill marked deferred, unless its review is explicitly
   resumed.
 
