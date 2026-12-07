@@ -387,6 +387,16 @@ Two questions for the user come first:
 - Wording: a compact skill in our own words crediting gfargo and hyperskills (recommended), or an adaptation of
   gfargo's MIT references.
 
+### Visual Design Systems
+
+A general skill for visual design-system work: design tokens, a type scale, spacing, colour palettes built from
+tokens, and component states across themes. `usability-engineering` and `accessibility-engineering` cover usability
+and WCAG, but not tokens or typography, and the designer lane in agent-setup loads only those two. Little web or GUI
+work has needed it so far (decided 2026-12-07), so it waits for a real task, which also supplies the control runs. A
+starting idea is the old Oh-My-Pi 15 designer's method, whose only copy is gone: a token-first procedure, explicit
+states, and a list of generated-looking patterns to avoid. Done when the skill exists in `ui-ux-design/` and the
+designer lane loads it.
+
 ### AI-Output Verification
 
 I have used awesome-copilot's `doublecheck`, and it worked well. It checks AI-generated output in
