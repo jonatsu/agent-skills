@@ -86,6 +86,8 @@ Always report as a finding, at the tier its consequence sets:
 
 - a root instruction file without its orientation, or one whose stack, commands, or layout no longer match the
   repository;
+- a root instruction file whose gotchas sit below the orientation, where an agent reaches them only after its first
+  edit;
 - **Area content in an over-budget root file:** when the root file is over its budget, each area the checker names is a
   Should fix finding, largest first. Its fix is the move: put the area's passages in its `AGENTS.md`, creating it with a
   `CLAUDE.md` symlink when it is missing, and replace them at the root with a link line. Give the exact move in the

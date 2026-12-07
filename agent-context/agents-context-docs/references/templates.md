@@ -67,6 +67,10 @@ Lines that earn their load, each a different kind of rule:
 - Before `<action>`, ask the user: "<the exact question>"
 - When unsure whether a task is in scope or safe, stop and ask rather than guess.
 
+## Gotchas
+
+- `<what to do, or never do>`: `<failure symptom or consequence>`
+
 ## Stack
 
 - `<languages and versions>`, built with `<toolchain>`; versions are pinned in `<file>`.
@@ -92,10 +96,6 @@ Lines that earn their load, each a different kind of rule:
 
 - Write every document, for people or for agents, in plain language as ISO 24495-1:2023 defines it: readers
   easily find what they need, understand what they find, and use that information.
-
-## Gotchas
-
-- `<what to do, or never do>`: `<failure symptom or consequence>`
 
 ## Documentation
 
@@ -145,6 +145,8 @@ rules already cover plain language.
 Keep the goals line when the project states its goals, so every session loads where they live and who decides
 a change. `Boundaries` comes first and collects every action that needs the user's approval, so an agent reads them
 before anything else; back each hard limit with a hook, permission, or CI gate where one can enforce it.
+`Gotchas` follows it, before the orientation, because an agent meets those traps on its first ordinary edit, and a
+trap read after that edit has already sprung.
 
 `Gotchas` holds one imperative line per entry. Its supporting evidence, meaning dates, commit identifiers,
 tool-version measurements, and superseded arrangements, goes to a findings file instead, indexed by symptom.
@@ -162,6 +164,10 @@ item.
 
 <Which work this file covers.>
 
+## Gotchas
+
+- `<what to do, or never do>`: `<failure symptom or consequence>`
+
 ## Commands
 
 - `<command that applies only here>`: `<its flags and constraints>`
@@ -169,10 +175,6 @@ item.
 ## Conventions
 
 - `<convention that differs from the root, or that only this area needs>`
-
-## Gotchas
-
-- `<what to do, or never do>`: `<failure symptom or consequence>`
 
 ## Documents
 

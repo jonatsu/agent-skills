@@ -38,6 +38,19 @@ Back each hard limit with a hook, permission, or CI gate where one can enforce i
 - Before `<action>`, ask the user: "<the exact question>"
 - When unsure whether a task is in scope or safe, stop and ask rather than guess.
 
+## Gotchas
+
+\<One imperative line per gotcha: what to do, and the symptom that reveals it. Gotchas come right after Boundaries
+because an agent hits them on its first ordinary edit with nothing to warn it: generated files, files the build
+ignores, ordering dependencies, silent failures, restart requirements. Back each with a hook or check where one can
+catch it, such as a hook that fails when a generated file differs from its source, and keep the line.
+
+Keep the evidence out of this file. No dates, commit identifiers, tool-version measurements, or accounts of
+arrangements that have since been replaced. That material is read once a symptom appears, so it belongs in a
+findings file below rather than in every session's context. Relocate it; never delete it to save room.>
+
+- `<what to do, or never do>`: `<what it looks like when it bites>`
+
 ## Stack
 
 - `<languages and versions>`, built with `<toolchain>`; versions are pinned in `<file>`.
@@ -84,17 +97,6 @@ including this file, whichever agent or skill writes it.>
 ## Environment
 
 - `<VAR_NAME>`: `<purpose, and when it must be set>`
-
-## Gotchas
-
-\<One imperative line per gotcha: what to do, and the symptom that reveals it. Generated files, ordering
-dependencies, silent failures, restart requirements.
-
-Keep the evidence out of this file. No dates, commit identifiers, tool-version measurements, or accounts of
-arrangements that have since been replaced. That material is read once a symptom appears, so it belongs in a
-findings file below rather than in every session's context. Relocate it; never delete it to save room.>
-
-- `<what to do, or never do>`: `<what it looks like when it bites>`
 
 ## Documentation
 

@@ -95,8 +95,10 @@ some other repository using that tool; otherwise name the tool and keep only wha
 test** asks whether the instruction changes likely agent behavior. Retain a derivable fact only when it adds a
 reason, constraint, ordering dependency, or failure mode that the source does not show.
 
-Every root instruction file opens with what the repository is and its boundaries, then a short **orientation**, even
-where its facts are derivable, because an agent without it spends its first steps rediscovering them or guesses. The
+Every root instruction file opens with what the repository is, its boundaries, and its **gotchas**: the traps an agent
+hits during an ordinary edit with no signal at the time, such as a generated file or a file the build ignores. A short
+**orientation** follows, even where its facts are derivable, because an agent without it spends its first steps
+rediscovering them or guesses. The
 orientation names the languages and the main tools, such as "Python 3.12, tests with pytest", with where versions are
 pinned; the command for each repository-wide task, such as build, test everything, lint, format, and run, and the one to
 run before calling work done; and one line per top-level area saying what it holds, linking that area's own `AGENTS.md`

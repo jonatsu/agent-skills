@@ -16,6 +16,13 @@
   stands now, and delete any section the area does not need.
 -->
 
+## Gotchas
+
+\<One imperative line per gotcha: what to do, and the symptom that reveals it. Back each with a hook or check where
+one can catch it. Keep dates, commit identifiers, and tool-version measurements out; they belong in a findings file.>
+
+- `<what to do, or never do>`: `<what it looks like when it bites>`
+
 ## Commands
 
 \<Commands that apply only to this area, with their flags: how to run one test, regenerate a file, or build this
@@ -29,13 +36,6 @@ part. Leave the runner's full recipe list in the runner.>
 followed.>
 
 - `<convention>`, never `<the alternative it replaces>`
-
-## Gotchas
-
-\<One imperative line per gotcha: what to do, and the symptom that reveals it. Keep dates, commit identifiers, and
-tool-version measurements out; they belong in a findings file.>
-
-- `<what to do, or never do>`: `<what it looks like when it bites>`
 
 ## Documents
 

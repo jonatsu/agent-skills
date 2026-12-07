@@ -90,8 +90,8 @@ with the agent.
   budget has moved out its largest areas.
 - Runnable commands appear early enough to be found, and carry the flags and constraints their runner does not
   state.
-- Boundaries are collected at the top, after what the repository is, so an agent reads what it must never do before
-  anything else.
+- Boundaries are collected at the top, after what the repository is, and the gotchas follow them, so an agent reads
+  what it must never do and the traps it would otherwise miss before anything else.
 - The file is no longer than before the edit, or the delivery names what moved and where it went.
 - No symptom index entry points at a missing file, and no findings file has been orphaned by a rule that was
   removed.
