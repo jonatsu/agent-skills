@@ -13,7 +13,6 @@
   by hand instead. Delete this comment once the symlink is in place.
   Detail that applies to one area stays here until this file passes its budget, about 200 lines. Then move the
   largest areas into their own AGENTS.md, from AGENTS.nested.template.md, and link each from here.
-  their own AGENTS.md, from AGENTS.nested.template.md, and link each from here.
 
   Every line below should provide something the agent cannot get by reading the repo.
   Write each line as the rule stands now; how it was learned belongs in a findings file or Git history.
