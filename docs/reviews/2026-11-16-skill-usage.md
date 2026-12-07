@@ -10,8 +10,8 @@ Of the 93 skills deployed to Claude Code, 63 loaded at least once between 2026-1
 1,245 transcripts. Five direct-tier skills, which every session lists with their full description, never
 loaded: `context-compression`, `domain-modeling`, `git-history-investigation`, `github-ops`, and
 `writing-specs`. Twenty-five lazy skills never loaded either; most cover embedded and Yocto work, the `brooks`
-code-health set, or skills added this week. `test-engineer` loaded only when the user typed its name, never on
-an agent's own choice, while `python-testing` loaded 21 times.
+code-health set, or skills added this week. `test-engineer` loaded only as a subagent preload, never on an agent's
+own choice, while `python-testing` loaded 21 times.
 
 ## Method
 
@@ -20,7 +20,10 @@ The counts cover Claude Code on one machine. Every transcript under `~/.config/c
 
 - **Agent loads:** `Skill` tool calls in a main session's transcript.
 - **Subagent loads:** `Skill` tool calls in a transcript under a `subagents/` folder.
-- **Typed by user:** a slash command naming the skill in a user message.
+- **Preloaded:** a skill injected into a subagent's transcript by its agent definition's `skills:` list. This
+  column was first published as "Typed by user". A recount on 2026-12-07 found that main-session transcripts do
+  record a typed skill as a slash command, and that the retained ones hold only one, for `note-for-later`. The
+  column's other counts are preloads.
 
 A plugin prefix such as `plugin:skill` was dropped, so each skill counts under its own name. The tier comes from
 agent-setup's `skills/kasetto/base.yaml`, where every listed skill is direct and every other skill is lazy. The
@@ -40,7 +43,7 @@ count cannot tell the two apart.
 
 The table lists unused skills first, then the rest by total loads. "Own" means `jonatsu/agent-skills`.
 
-| Skill | Source | Tier | Agent loads | Subagent loads | Typed by user | Last use | Class |
+| Skill | Source | Tier | Agent loads | Subagent loads | Preloaded | Last use | Class |
 | -- | -- | -- | -- | -- | -- | -- | -- |
 | `coding-standards` | own | direct | 14 | 28 | 47 | 2026-11-16 | used |
 | `python-style` | own | lazy | 35 | 41 | 0 | 2026-11-16 | used |
