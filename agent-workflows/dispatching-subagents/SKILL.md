@@ -53,6 +53,9 @@ worktree rebuilds every dependency, and a Rust `target/` directory alone can rea
 builders multiply it. Point them at the toolchain's shared cache where one exists. When the total still does not
 fit, cap the number of parallel builders, even when the user asked for speed.
 
+Before giving editing lanes their own worktrees, load `using-git-worktrees`. A new worktree lacks the ignored inputs a
+lane's tests and hooks read, and lanes that append to the same lists conflict at every merge.
+
 Own the only orchestration layer. A lane does its task itself and dispatches no subagents or reviewers of its
 own; review comes from you, after it reports. While a lane runs, do other work, never the lane's own task.
 
