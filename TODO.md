@@ -46,42 +46,45 @@ happened before `skill-forge` was loaded, so `skill-forge`'s own pointer to this
 description names drafting and revising a description, but not a description changed as one part of a wider
 skill edit or proposal. Tune the wording for that branch, then measure it with the skill's own trigger method:
 realistic skill-change requests that include a description, against near misses such as editing a skill body.
+Real sessions from 2026-11-17 to 2026-12-07 loaded it before 3 of 4 description edits; the miss edited a
+description with neither this skill nor `skill-forge` loaded. The edit-time hook below covers edits, not a
+description drafted in a proposal, so the wording fix stays open.
 
-### Skills for Work Users Rarely Name
+### Load Skills at the Edit That Needs Them
 
-Three skills describe work a user rarely names: `systematic-debugging`, `repo-setup` (then `repo-management`), and
-`test-engineering`. The first two were among the 13 descriptions the 2026-09 audit rewrote to carry activation clauses
-(agent-setup's `docs/evaluations/skills/2026-09-07-skill-description-audit.md`). `test-engineering` and `python-testing`
-got `Use when` clauses on 2026-09-06. That came after a session wrote pytest tests without loading either skill and
-committed four defects that their rules name (agent-setup's `docs/findings/skill-discovery-limits.md`).
+Rules loaded at session start do not make an agent load a skill when the work arrives, so a hook should do it at the
+edit. A Claude Code transcript recount from 2026-11-17 to 2026-12-07, excluding evaluation runs, measured three cases:
 
-Usage from 2026-10-08 to 2026-11-16 (`docs/reviews/2026-11-16-skill-usage.md`): agents loaded
-`systematic-debugging` three times, `repo-setup` five times and `python-testing` 21 times on their own. No agent
-loaded `test-engineering`; the user typed all six of its loads. Five direct-tier skills never loaded at all:
-`context-compression`, `domain-modeling`, `git-history-investigation`, `github-ops`, and `writing-specs`.
+- **Tests.** In 14 main sessions that edited test files, a test skill loaded before the first test edit in 4, later
+  in 3, and never in 7. `test-engineering` never loaded on an agent's own choice, and in 14 of 15 sessions the
+  language rule naming the test skill was already in context. Subagents whose brief named a test skill loaded it
+  first in 49 of 53 sessions; with a silent brief, 12 of 34 did. An earlier session that skipped these skills
+  committed four defects their rules name (agent-setup's `docs/findings/skill-discovery-limits.md`).
+- **Ledgers.** In 22 main sessions that edited a TODO or other ledger, `work-tracking-docs` loaded before the edit in
+  4, later in 7, and never in 11, although agent-setup's rules name it since `bc049122`.
+- **Skill descriptions.** See the entry above.
 
-Record the next session that writes or fixes tests without being told to load a skill: whether the test skills were
-listed and whether they loaded unprompted. A skill that appears only after a deploy does not count. If one of the
-three still does not activate on work it covers, move its behavior into the agents' always-loaded rules in
-agent-setup instead of editing its description again. `AGENTS.md` states the reason: no wording repairs a skill for
-a moment nobody verbalizes.
+Build a non-blocking hook in agent-setup that, at the first Edit or Write of each kind in a session, reads the
+transcript and adds a one-line reminder when the matching skill has not loaded: the language's test skill for a test
+file, `work-tracking-docs` for a TODO or other ledger, and `writing-skill-descriptions` for a `description:` line in a
+`SKILL.md`. Decided 2026-12-07, with the design left to agent-setup. Done when a recount over sessions after the hook
+lands shows each skill loading before the edit in most sessions.
 
-`github-ops` stays direct with its
-description unchanged: in headless main sessions it loads on every substantive GitHub request, and a revised
-description scored no better (`docs/evaluations/2026-11-16-github-and-history-triggers.md`). Short questions such
-as "did the latest run pass?" still rarely load it.
+`systematic-debugging` had no own-initiative load in that window, and `repo-setup` five. Neither has a file edit to
+hook, so record whether the hook's results suggest another trigger point for them.
 
-`work-tracking-docs` does not load at the moment an agent defers work. In the 2026-12-05 routing runs
-(`docs/evaluations/2026-12-05-repository-skill-routing.md`), none of six bug-fix runs loaded it, although the revised
-description made all three later runs offer to record the deferred item. agent-setup's always-loaded rules name it
-since `bc049122`. Record whether the next session that defers work loads it.
+`github-ops` stays direct with its description unchanged: in headless main sessions it loads on every substantive
+GitHub request, and a revised description scored no better
+(`docs/evaluations/2026-11-16-github-and-history-triggers.md`). Real sessions loaded it once in that window. Short
+questions such as "did the latest run pass?" still rarely load it.
 
 ### `using-git-worktrees` in Real Sessions
 
 Up to 2026-12-07, no Claude Code transcript loaded `using-git-worktrees`, while 188 sessions used a worktree option
 and 102 ran `git worktree add`. The skill was then re-centred on parallel lanes (`ab905ab`), and the global rules and
 `dispatching-subagents` gained a pointer to load it. A headless evaluation then loaded it on 18 of 18 worktree
-requests with either description, so the rule, not the description, carries the trigger there. Count loads again in
+requests with either description, so the rule, not the description, carries the trigger there. On 2026-12-07 itself,
+1 of 5 real sessions that created a worktree loaded it, and only after 11 worktrees. Count loads again in
 transcripts from after 2026-12-07 once about 30 sessions have created a worktree. Done when that count shows whether
 agents load the skill in real work.
 
