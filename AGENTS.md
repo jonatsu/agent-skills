@@ -23,7 +23,8 @@ This repository is public.
   `git log --all -S` for each term, with a positive control that proves the scan can match. When a match or a
   doubt remains, ask the user before committing.
 - Commit as the GitHub noreply address in `checks/skill_checks/identity.py`; the `commit-identity` hook fails
-  any other. Pushing publishes, so push only when the user asks.
+  any other. The user has authorized agent pushes to `main`: push once a change has landed and `just check` passes,
+  without asking. Pushing publishes, so never force-push or rewrite pushed history without the user's approval.
 - Commits use Conventional Commits, `type(scope): subject`, with the scope naming the skill or tool changed.
 - Report a review's findings first; change a skill only when the user also asked for the change.
 - Relicensing needs the user's approval.
