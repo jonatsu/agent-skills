@@ -180,12 +180,16 @@ basic pinning advice, so this note skips them.
 
 #### Runners
 
-- Shell executors carry the highest risk. Avoid privileged Docker mode, set `MaxBuilds = 1` for autoscaled VMs, and do
-  not share non-ephemeral runners across trust levels
-  ([runner security](https://docs.gitlab.com/runner/security/)).
-- The "Protected" runner checkbox limits a runner to protected refs. Registration tokens are legacy since 17.0
+- Shell executors carry the highest risk. Avoid privileged Docker mode, and do not share non-ephemeral runners
+  across trust levels ([runner security](https://docs.gitlab.com/runner/security/)). The page's `MaxBuilds = 1`
+  applies to Docker Machine, deprecated in 17.5 with removal planned for 20.0; its replacement, Docker Autoscaler
+  (GA 17.1), uses `max_use_count = 1`
+  ([Docker Autoscaler](https://docs.gitlab.com/runner/executors/docker_autoscaler/)).
+- The "Protected" runner checkbox limits a runner to protected refs
   ([configure runners](https://docs.gitlab.com/ci/runners/configure_runners/),
-  [runner scope](https://docs.gitlab.com/ci/runners/runners_scope/)).
+  [runner scope](https://docs.gitlab.com/ci/runners/runners_scope/)). Registration tokens were deprecated in 15.6
+  (a search summary only), are off by default from 17.0, and the runner register page plans their removal for 20.0
+  ([register](https://docs.gitlab.com/runner/register/)).
 
 #### Supply chain
 
@@ -252,8 +256,9 @@ basic pinning advice, so this note skips them.
   must check changes before running one in the parent (MR pipelines).
 - **Array merging.** `extends` and `include` replace arrays such as `script` and `rules`. Use `!reference`
   (YAML optimisation).
-- **Legacy tokens.** `CI_JOB_JWT*` variables were removed in 17.0, so use `id_tokens`
-  ([deprecations, 17.10 copy](https://docs.gitlab.com/17.10/update/deprecations/); from a search summary only).
+- **Legacy tokens.** `CI_JOB_JWT*` variables were announced for removal in 15.9 and removed in 17.0, so use
+  `id_tokens`
+  ([deprecation entry](https://gitlab.com/gitlab-org/gitlab/-/blob/master/data/deprecations/15-9-JWT-OIDC.yml)).
 - **GitLab Functions (`run:`, formerly CI/CD steps).** The page marks them Experimental with breaking changes, and
   `run:` excludes `script` ([functions](https://docs.gitlab.com/ci/steps/)). Do not generate them by default.
 
@@ -266,9 +271,9 @@ basic pinning advice, so this note skips them.
    Team can still create environments in private repositories, and environment secrets on Free work only in public
    ones. The page implies, but does not name, Enterprise plans for private required reviewers
    (environments reference, manage environments).
-3. **Confirmed.** GitLab 18.3 made new project, group and instance variables Masked by default. **Open conflict:** the same
-   page dates "hide" to 17.4 and 17.6, but lists "Masked and hidden" as introduced in 19.0 for the instance level
-   ([variables](https://docs.gitlab.com/ci/variables/)).
+3. **Confirmed.** GitLab 18.3 made new project, group and instance variables Masked by default. Hidden variables came
+   in 17.4 behind a feature flag and became generally available in 17.6 for projects and groups; "Masked and hidden"
+   reached the instance level in 19.0 ([variables](https://docs.gitlab.com/ci/variables/)).
 4. **Confirmed.** `cache:key:files` and `fallback_keys` exist, and `fallback_keys` takes up to five entries.
    **Correction:** the reference allows up to 10 files per key only from 19.5 behind a default-off flag. **[Inference]**
    the default limit is two. `files_commits` hashes the latest commit per file and takes two paths. The pages show no
@@ -306,7 +311,6 @@ Licences were read from each LICENSE file at the pinned commit.
 - Does the lockfile reach every plan and GitHub Enterprise Server? The how-to names Enterprise Cloud, while a search
   summary of the changelog lists Free and Team. I did not fetch the changelog entry.
 - How to write the event policy that allows `pull_request_target`? The "control workflow execution" page was not read.
-- No GitLab primary page I read states the `CI_JOB_JWT` removal version.
 - Are GitHub immutable releases for actions GA, and how do consumers verify them? The page says neither.
 - The 19.5 and 19.7 GitLab items are probably unreleased. Check the installed GitLab version before using them.
 - Not researched: GitLab merge trains, parent and child pipeline design, GitHub merge queue behaviour, larger runners,
