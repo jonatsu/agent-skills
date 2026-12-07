@@ -21,6 +21,10 @@ proposed again.
   `tui-ui-ux` skill.
 - [Quality definitions](2026-11-30-quality-definitions.md): what "maintainable" and "user-friendly" mean in standards
   and research, behind `project-quality`.
+- [CI/CD sources](2026-12-07-cicd-sources.md): GitHub Actions and GitLab CI rules, traps, and candidate skills, for
+  the unbuilt CI/CD skill.
+- [GNU Make sources](2026-12-07-gnu-make-sources.md): the manual's rules, version-specific features, and traps, for the
+  unbuilt GNU Make skill.
 
 ## Declined Sources
 
