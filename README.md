@@ -25,6 +25,7 @@ or adapt, it is the right one.
 | [`writing/`](writing/) | Plain-language prose |
 | [`research/`](research/) | Exhaustive research from external sources |
 | [`version-control/`](version-control/) | Git commits and recovery, history investigation, worktrees, and GitHub operations |
+| [`ci-cd/`](ci-cd/) | GitHub Actions and GitLab CI pipelines, GitLab runners, and CI/CD secrets |
 | [`repository-maintenance/`](repository-maintenance/) | Repository setup, audits, landing documents, and TODO and backlog ledgers |
 | [`developer-environment/`](developer-environment/) | mise, Just, GNU Make, and chezmoi |
 | [`containers/`](containers/) | Docker and Podman images and containers |
