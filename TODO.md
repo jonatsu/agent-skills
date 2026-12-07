@@ -100,6 +100,15 @@ as "did the latest run pass?" still rarely load it.
 description made all three later runs offer to record the deferred item. agent-setup's always-loaded rules name it
 since `bc049122`. Record whether the next session that defers work loads it.
 
+### `using-git-worktrees` in Real Sessions
+
+Up to 2026-12-07, no Claude Code transcript loaded `using-git-worktrees`, while 188 sessions used a worktree option
+and 102 ran `git worktree add`. The skill was then re-centred on parallel lanes (`ab905ab`), and the global rules and
+`dispatching-subagents` gained a pointer to load it. A headless evaluation then loaded it on 18 of 18 worktree
+requests with either description, so the rule, not the description, carries the trigger there. Count loads again in
+transcripts from after 2026-12-07 once about 30 sessions have created a worktree. Done when that count shows whether
+agents load the skill in real work.
+
 ## Pre-commit Stash Wipes Parallel Subagents' Edits
 
 Find a fix, in any repository, for commits that lose edits other agents are making in the same working tree.
