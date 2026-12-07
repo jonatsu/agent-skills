@@ -64,11 +64,12 @@ edit. A Claude Code transcript recount from 2026-11-17 to 2026-12-07, excluding 
   4, later in 7, and never in 11, although agent-setup's rules name it since `bc049122`.
 - **Skill descriptions.** See the entry above.
 
-Build a non-blocking hook in agent-setup that, at the first Edit or Write of each kind in a session, reads the
-transcript and adds a one-line reminder when the matching skill has not loaded: the language's test skill for a test
-file, `work-tracking-docs` for a TODO or other ledger, and `writing-skill-descriptions` for a `description:` line in a
-`SKILL.md`. Decided 2026-12-07, with the design left to agent-setup. Done when a recount over sessions after the hook
-lands shows each skill loading before the edit in most sessions.
+agent-setup's `skill_reminder` hook (`b2e4cafd`, deployed 2026-12-07, Claude Code only) now adds a one-line,
+non-blocking reminder at an edit when the matching skill has not loaded: the language's test skill or
+`test-engineering` for a test file, `work-tracking-docs` for a TODO, backlog, roadmap or changelog, and
+`writing-skill-descriptions` for a `description:` line in a `SKILL.md`. Recount Claude Code sessions after
+2026-12-07 once about 15 sessions have edited tests. Done when that recount shows each skill loading before the edit
+in most sessions.
 
 `systematic-debugging` had no own-initiative load in that window, and `repo-setup` five. Neither has a file edit to
 hook, so record whether the hook's results suggest another trigger point for them.
