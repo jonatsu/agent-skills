@@ -1,6 +1,6 @@
 ---
 name: writing-prompts
-description: Write or improve a prompt so another model acts correctly on the first pass, from a user's draft or a system or task prompt to the brief an agent hands a subagent when delegating. Use when asked to improve, rewrite, or review a prompt with no recorded failures, or before writing a delegation brief. Not for repairing a prompt from observed failures (prompt-debugging), Agent Skills (skill-forge), or repository instruction files (agents-context-docs).
+description: Write or improve a prompt for an AI model or agent, from a user's draft, system prompt, or task prompt to the brief an agent hands a subagent or another agent run headless from the command line. Use when asked to improve, rewrite, or review a prompt with no recorded failures, or before delegating a task, co-review, or second opinion to a subagent or a headless agent, such as Claude Code or Codex. Not for repairing a prompt from observed failures (prompt-debugging), handing over a whole session (session-handoff), Agent Skills (skill-forge), or repository instruction files (agents-context-docs).
 license: MIT
 metadata:
   author: Joonas Onatsu
@@ -20,7 +20,8 @@ to guess, the model guesses too.
 - **Improve a user's prompt:** a draft, a system prompt, or a task prompt the user will run or ship. Advise only:
   deliver the diagnosis and the rewritten prompt, and leave the task itself undone. A user who wants the task done
   asks for it as an ordinary request. Follow [Improve a User's Prompt](#improve-a-users-prompt).
-- **Write a delegation brief:** the prompt you send a subagent. Write it and send it. Follow
+- **Write a delegation brief:** the prompt you send another agent to do a task or a review, whether a subagent or
+  an agent CLI you run headless, such as `claude -p` or `codex exec`. Write it and send it. Follow
   [Write a Delegation Brief](#write-a-delegation-brief).
 
 Both branches build on the same core.
@@ -73,7 +74,10 @@ Done when every core item is present in the rewrite or listed as an assumption o
 
 ## Write a Delegation Brief
 
-The receiver starts cold. It has not seen the conversation, and it may not load your instruction files or skills.
+The receiver starts cold. It has not seen the conversation, and it loads only the instruction files and skills its
+own client finds. A subagent may not inherit yours. An agent CLI reads what its client discovers, such as the
+repository's `AGENTS.md`, but never your session's rules. Check what it loads, and put in the brief what it needs and
+will not find.
 
 - **Outcome, reason, and done.** One or two sentences each. When the work answers a user's question, quote it or
   restate it without narrowing it, so the receiver answers that question rather than an easier neighbour. "How does
@@ -84,10 +88,16 @@ The receiver starts cold. It has not seen the conversation, and it may not load 
   rules, writing style, or a required tool. Restate them; a reference to a file it will not read carries nothing.
   Name the domain skills the work needs and tell the receiver when to load each, such as `cli-ui-ux` and
   `usability-engineering` before designing a command a person runs, or `python-testing` before the first test.
+  When the receiver may not have the skill, as on another client, restate the rule the skill supplies.
 - **Tools.** The tool or family to use, the fallback, and a reminder to load any tool that loads on demand.
   When the receiver fetches the web, give the whole fallback chain, including the escalation past an anti-bot
   wall, and name the sites known to block crawlers. A chain written in the brief replaces the receiver's own
   rule, so a missing step comes back as "blocked".
+- **Invocation.** For an agent CLI, set the permissions in the command line, because the brief alone enforces
+  nothing. Grant what the task needs: read-only for a review, write access to the named worktree for a draft. Check
+  what the client runs outside its sandbox, such as Codex's project-defined MCP servers. Pass the prompt from a file
+  where the client reads stdin, so shell quoting cannot change it. Capture its final message with the client's own
+  output option, because a read-only receiver cannot write a file.
 - **Research lanes.** Tell the lane to do its reading itself and start no subagents, because a research lane
   fans out on its own otherwise. Ask for each licence as read from the LICENSE file, and for "no licence stated"
   where none exists.
@@ -99,13 +109,13 @@ The receiver starts cold. It has not seen the conversation, and it may not load 
 - **Stop condition.** When to stop and report instead of pushing on: scope exceeded, a check fails twice, or a
   decision belongs to you.
 - **Result.** The report's exact shape and size, verified facts kept apart from inference. Large output goes to a
-  file, and the report returns its path. Name that file for its subject, such as `<subject>-notes.md`. Claude Code
-  has refused subagents' Markdown files whose names start with `report`, `summary`, `findings`, or `analysis`, for
-  a cause not yet found.
+  file the receiver can write, and the report returns its path. Name that file for its subject, such as
+  `<subject>-notes.md`. Claude Code has refused subagents' Markdown files whose names start with `report`, `summary`,
+  `findings`, or `analysis`, for a cause not yet found.
 
 ### Implementation Work
 
-A general-purpose subagent writing code has no conventions of its own, so the brief is its whole specification.
+A general-purpose subagent or agent CLI writing code has no conventions of its own, so the brief is its whole specification.
 Every gap in it comes back as a repair. Add these to the items above:
 
 - **The contract.** State the exact interface: inputs, outputs and their format, exit statuses, error text, and
