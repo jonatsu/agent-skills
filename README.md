@@ -26,7 +26,7 @@ or adapt, it is the right one.
 | [`research/`](research/) | Exhaustive research from external sources |
 | [`version-control/`](version-control/) | Git commits and recovery, history investigation, worktrees, and GitHub operations |
 | [`repository-maintenance/`](repository-maintenance/) | Repository setup, audits, landing documents, and TODO and backlog ledgers |
-| [`developer-environment/`](developer-environment/) | mise, Just, and chezmoi |
+| [`developer-environment/`](developer-environment/) | mise, Just, GNU Make, and chezmoi |
 | [`containers/`](containers/) | Docker and Podman images and containers |
 | [`nix/`](nix/) | Nix flakes, packaging, NixOS, Home Manager, direnv shells, and Nix secrets |
 | [`linux-administration/`](linux-administration/) | systemd units and networking, and offline apt package downloads |
