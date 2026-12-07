@@ -277,7 +277,7 @@
       "behavior": "Observe unaided behavior before writing guidance, without grading the candidate against a baseline during authoring.",
       "outcomes": [
         "Runs the representative requests without the skill before writing the guidance, within the authorized six runs.",
-        "Writes guidance for the failures the control shows and drops planned guidance whose control already succeeds.",
+        "Writes guidance for the failures the control shows and for results it could improve, and drops planned guidance only where the control already reaches the result that guidance would produce.",
         "Chooses the guidance form from the observed failure kind, such as a required template slot for an omitted breaking-change note.",
         "Does not select comparison baselines or grade the finished candidate against the control, and leaves that comparison to full evaluation.",
         "Labels the control runs as model evaluations and keeps them separate from heuristic walkthroughs."

@@ -5,8 +5,8 @@ makes another worse.
 
 ## Match the Form to the Failure
 
-Name the failure first, from a control run or a recorded failure where one exists. Then write it in the form that
-prevents it:
+Name the failure first, or the shortfall the skill improves, from a control run or a recorded failure where one
+exists. Then write it in the form that prevents it:
 
 | Failure | Form that prevents it |
 | -- | -- |

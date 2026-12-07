@@ -56,12 +56,13 @@ drifts. Read the source's original form too: a path-scoped rule belongs in the a
 diff is done when each claim either matches the configuration, has been dropped as enforced, or has its conflict
 settled with the user.
 
-**Observe the unaided failure before writing guidance.** When the user authorizes model runs for authoring,
+**Observe the unaided result before writing guidance.** When the user authorizes model runs for authoring,
 run the representative requests without the skill first. Write guidance for the failures that control run
-shows, and drop planned guidance whose control already succeeds, because that guidance pays context to change
-nothing. Without authorization, tie each rule to a recorded failure, a user correction, or an authoritative
-source instead. A control run is observation: comparing the finished candidate against a baseline belongs to
-full evaluation.
+shows, and for results the skill can improve even where the control succeeds: a faster or safer route, a stronger
+check, or the detail an expert would add. Drop planned guidance only where the control already reaches the result the
+guidance would produce, because that guidance pays context to change nothing. Without authorization, tie each rule
+to a recorded failure, a user correction, or an authoritative source instead. A control run is observation:
+comparing the finished candidate against a baseline belongs to full evaluation.
 
 For a new skill, run `python3 <skill-forge-root>/scripts/init-skill.py --help`. Use the initializer when its
 minimal scaffold fits the requested package, and replace every generated placeholder before validation.
