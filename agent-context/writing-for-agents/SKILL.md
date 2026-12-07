@@ -143,6 +143,9 @@ target so attention lands on what to do.
   output), and a document that restates it is a **cache**: a copy of a lookup, earning its load only when the lookup is
   expensive. Cache what the agent cannot find by looking: the unwritten convention, the reason behind a choice, the
   gotcha no config confesses. Leave the one-file, one-command lookups to the environment, where they cannot go stale.
+- Point a rule at the **authoritative source** for what it asks for, such as the tool's own documentation, never at one
+  file in the tree that happens to show it. That file changes for its own reasons, and the rule silently starts
+  teaching whatever the file says next.
 - Check every line for **relevance**: does it still bear on what the document does? A line loses relevance by never
   bearing on the task (mere exposition, or a branch that should be disclosed) or by going stale as the behaviour or
   world it describes changes. Shorter documents are easier to keep relevant. Without a pruning discipline the default
