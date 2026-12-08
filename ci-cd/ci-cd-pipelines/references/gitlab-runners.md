@@ -41,6 +41,10 @@ runner's reach to the host's trust level:
   protected branches and tags.
 - Keep one runner per trust level. A runner shared by several projects shares its host and volumes with all of
   them.
+- A mounted Docker socket shares one layer cache across every pipeline on the host. A branch pipeline's build can
+  leave layers that a later protected build reuses, so build every image a protected ref publishes with
+  `docker build --pull --no-cache`. That closes only the cache path. A job with the socket has root on the host and
+  can change any image or container there, so run protected builds on a runner that unprotected jobs cannot reach.
 
 ## Choose the Executor
 
@@ -89,9 +93,28 @@ Mount volumes with `[[runners.kubernetes.volumes.pvc]]`, or `host_path`, `empty_
 `name = "build-cache-$CI_CONCURRENT_ID"` (Runner 16.3 and later). Create those claims beforehand, one per slot up to
 `concurrent`. A `host_path` volume exposes the node to the job.
 
+## Network Routes From a Job
+
+A job container resolves names through its own network, which can differ from the host's. Where the runner shares a
+Docker network with a self-managed GitLab, the instance's host name can resolve to a container that serves plain HTTP
+only. `$CI_SERVER_URL` and `$CI_API_V4_URL` then refuse connections, while the helper's source and artifact fetches
+still work. So the failure first shows in a job that calls the API itself, such as a package publish or the
+`release:` keyword. Before designing publish or release jobs, run curl against both `https://$CI_SERVER_HOST` and
+`http://$CI_SERVER_HOST` from a throwaway job on each runner they will use. When only plain HTTP answers, ask the
+runner administrator to fix the route, for example with `extra_hosts` in `config.toml`. Until then, put the internal
+URL in a commented variable, and call the Releases API with a `JOB-TOKEN` header instead of `release:`.
+
+With a mounted Docker socket or Docker-in-Docker, the docker CLI runs in the job but the daemon does the registry
+work. `docker login`, `pull`, `build` and `push` reach the registry from the daemon's side. `docker manifest inspect`
+and `docker buildx imagetools inspect` connect from the job container. To test whether a tag exists, run
+`docker pull --quiet` and read "manifest unknown" or "not found" as absent. Once the image is local, the pull only
+compares the manifest.
+
 ## Volumes Versus the `cache:` Keyword
 
-`cache:` is per project, keyed, expired, and separate for protected refs. It stays on one runner unless
-`[runners.cache]` sets up a distributed cache in S3, GCS, or Azure, with `Shared = true` to share it across
-runners. A persistent volume has none of that management, so use it only where `cache:`'s upload and download
-time defeats the purpose, as with multi-gigabyte build caches.
+`cache:` is per project, keyed, expired, and separate for protected refs. Without `[runners.cache]`, the Docker
+executor keeps it in a local volume per concurrent slot. A job that lands in another slot starts cold, and its log says
+"No URL provided, cache will not be downloaded from shared cache server". A distributed cache in S3, GCS, or Azure,
+with `Shared = true`, shares it across slots and runners. Where nobody can set that up, put slow tool installs into an
+image tagged by a hash of its inputs. A persistent volume has none of `cache:`'s management, so use it only where
+`cache:`'s upload and download time defeats the purpose, as with multi-gigabyte build caches.
