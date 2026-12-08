@@ -35,6 +35,10 @@ these ledgers yet, propose the place and agree it with the user before creating 
 | Changelog | Changes that reach users or the main branch, newest first | `CHANGELOG.md` at the root, only when the project has releases or consumers, or commit messages stop carrying history | Never |
 | Plan status | Where a plan stands and its next move | A short banner at the top of the plan | The plan is archived |
 
+Group a TODO's entries by whether they can start: those free to proceed, in the order they are taken up, and those
+waiting on something else, such as an outside input, another repository or another fix, each opening with what it
+waits on. Name each entry by its title, never by a number.
+
 When the project keeps open work in an issue tracker, the tracker replaces the TODO and backlog, and a document
 cites "issue #N". A file ledger then holds only what the tracker cannot, such as the maintainer's private review
 items.
