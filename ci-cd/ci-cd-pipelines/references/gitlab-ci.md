@@ -28,6 +28,11 @@ branch, so a feature dated 19.5 or later may not exist on a self-managed instanc
   Add `compare_to: refs/heads/<default branch>` to rules for other branches, but not to pushes to the default
   branch itself, where it finds no changes.
 
+- Run the dependency audit on a pipeline schedule for the default branch too, because advisories appear while the
+  code stands still. Give every other job a first rule `- if: $CI_PIPELINE_SOURCE == "schedule"` with `when: never`,
+  including publish and release jobs, because a schedule can run on a tag. Then run the schedule once with
+  `POST /projects/:id/pipeline_schedules/:schedule_id/play`, and check that only the audit job ran.
+
 - In `rules:if`, leave variables unquoted and quote strings. `$VAR == null` tests undefined, and `$VAR == ""` tests
   empty.
 
@@ -46,6 +51,10 @@ branch, so a feature dated 19.5 or later may not exist on a self-managed instanc
   succeeds and a later job fails, a retry cannot publish that version again. So publish after every check, and keep
   later steps, such as the release, repairable on their own. A tag pipeline that failed before publishing reruns after
   you delete and re-push the tag.
+- Turn on "Pipelines must succeed" (`only_allow_merge_if_pipeline_succeeds`, under Settings > Merge requests) once
+  the first merge request pipeline passes. Until then, a merge request with a failed pipeline can still be merged. The
+  cost is that a pipeline failing for an outside reason, such as an advisory database or package index being down,
+  blocks merges until it is rerun.
 
 ## Reuse
 
