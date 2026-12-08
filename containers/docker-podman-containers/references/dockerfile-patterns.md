@@ -15,6 +15,16 @@ repository metadata, editor state, test artifacts, and dependency directories. W
 files, such as a prebuilt binary and a script, ignore everything with `*` and re-include each needed path with
 `!path`, so a new file never enters the context by accident.
 
+## Choose the Syntax Version
+
+Use `# syntax=docker/dockerfile:1` by default; BuildKit keeps it on the newest stable 1.x release. Pin
+`docker/dockerfile:1.N.P@sha256:<digest>` instead when the deployment workflow can maintain digest updates, the same
+condition as for base images, and let the update tooling bump it. Use `docker/dockerfile:1-labs`, pinned to a version,
+only for an instruction the Dockerfile reference marks "Not yet available in stable syntax", such as `FROM --reset` or
+`ENV --unset`, because labs features may change incompatibly. Leave `docker/dockerfile:labs` and
+`docker/dockerfile-upstream:master` to experiments. A builder that cannot pull the frontend can fall back with
+`--build-arg BUILDKIT_SYNTAX=dockerfile.v0`, which uses the engine's built-in frontend and may lack newer features.
+
 ## Order for Cache Reuse
 
 Read `build-cache.md` for step ordering, cache mounts, and external cache. Without a cache mount, keep a package-index

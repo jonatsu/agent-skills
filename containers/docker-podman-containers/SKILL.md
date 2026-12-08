@@ -83,6 +83,11 @@ Name a new build file `Dockerfile`, or `<purpose>.Dockerfile` beside another one
 with `-f lint.Dockerfile`, and never `Containerfile`: Podman and Buildah read either name, while `docker build` finds
 only `Dockerfile` unless given `-f`. Keep an existing `Containerfile` unless the user asks to rename it.
 
+Start every Dockerfile with `# syntax=docker/dockerfile:1`, so Docker's BuildKit uses the current stable 1.x frontend
+rather than the one built into the engine. BuildKit pulls that frontend image at build time, so mirror
+`docker/dockerfile` for a builder without Docker Hub access. Podman and Buildah read the line as a comment and build
+with their own parser. `references/dockerfile-patterns.md` says when another version fits.
+
 ## Apply Proportionate Controls
 
 Choose every control, base image, multi-stage build, health check, vulnerability threshold, seccomp profile, and
