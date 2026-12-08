@@ -117,8 +117,9 @@ scanner.
   updates `rev` fields only, so bump `additional_dependencies` by hand from the release page.
 - Keep `--no-glob` in the entry. pre-commit passes literal paths, and a path such as `src/(auth)/login.ts` would
   otherwise be read as a glob.
-- `no-homedir` checks the home directory of whoever runs it. It guards a contributor's local commit, not a CI
-  run, where the runner's home path never appears in the tree.
+- `no-homedir` checks the home directory of whoever runs it. CI jobs often run as root, so a literal `/root/...`
+  path in a tracked file, such as `rm -rf /root/.cache` in a Dockerfile, passes on a contributor's machine and fails
+  in CI. Write `$HOME` or `${HOME}` in build files and scripts.
 - Write `pattern` rules by shape rather than by literal value, because `.secretlintrc.json` is itself tracked. A pattern
   spelling out a customer name or internal host publishes that name. A literal that must stay private belongs in a
   configuration outside the repository, passed with `--secretlintrc`.
