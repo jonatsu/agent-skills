@@ -16,8 +16,9 @@ product or architecture decisions outside the plan.
 ## Planning Terms
 
 These words carry one meaning each in `implementation-planning`, `defining-goals`, `autopilot-run`, and
-`incremental-implementation`. Use them in new plans and ledgers. A repository that already names these concepts
-differently keeps its own words unless the user decides otherwise.
+`incremental-implementation`. They are the skills' working vocabulary. A repository's own documents call a roadmap
+item a feature, named by its title, and name a build by its implementation plan, unless the repository already has
+words of its own or the user decides otherwise.
 
 - **Roadmap item:** a ledger entry that names one outcome.
 - **Outcome:** a capability the user can see, shown by observable behavior.
