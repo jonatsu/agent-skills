@@ -119,7 +119,8 @@ scanner.
   otherwise be read as a glob.
 - `no-homedir` checks the home directory of whoever runs it. CI jobs often run as root, so a literal `/root/...`
   path in a tracked file, such as `rm -rf /root/.cache` in a Dockerfile, passes on a contributor's machine and fails
-  in CI. Write `$HOME` or `${HOME}` in build files and scripts.
+  in CI. Write `$HOME` or `${HOME}` in scripts and shell-form `RUN` lines. An exec-form `RUN ["…"]` expands
+  nothing, so wrap it in `sh -c` or use the shell form.
 - Write `pattern` rules by shape rather than by literal value, because `.secretlintrc.json` is itself tracked. A pattern
   spelling out a customer name or internal host publishes that name. A literal that must stay private belongs in a
   configuration outside the repository, passed with `--secretlintrc`.
