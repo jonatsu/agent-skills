@@ -116,6 +116,13 @@ Upstream 4.0.0 renames the binary from `ec` to `editorconfig-checker`, stops fin
 Latin-1 files under `charset=utf-8`. The wrapper's `main` branch already changes the hook's entry. Bump when the
 wrapper tags a 4.x release, and check the template's `.editorconfig` against it.
 
+## `ci-cd-pipelines` Matrix Job-Name Length Unverified
+
+A Codex co-review on 2026-12-08 said long `parallel:matrix` values, such as image digests, can push a GitLab job name
+past a 255-character limit and stop pipeline creation. The only 255-character limit found in the GitLab CI YAML
+reference was for `workflow:name`, not job names. Confirm a job-name limit in the GitLab docs or by a test pipeline,
+then add it to the matrix bullet in `ci-cd/ci-cd-pipelines/references/gitlab-ci.md`, or drop this entry.
+
 ## Decide Branch Protection for `main`
 
 `main` has no branch protection or ruleset, so the `check` workflow is not a required status and a pull request,
