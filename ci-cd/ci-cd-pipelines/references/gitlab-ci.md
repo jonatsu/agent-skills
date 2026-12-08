@@ -42,6 +42,10 @@ branch, so a feature dated 19.5 or later may not exist on a self-managed instanc
 - Give deploys `environment:` and `resource_group:`, and leave them out of `interruptible`. Protected environments
   and deployment approvals (Premium and Ultimate) decide who may deploy; an approved deploy still needs its manual
   start.
+- A package registry refuses a version it already holds, and GitLab's PyPI registry answers 400. Once a publish
+  succeeds and a later job fails, a retry cannot publish that version again. So publish after every check, and keep
+  later steps, such as the release, repairable on their own. A tag pipeline that failed before publishing reruns after
+  you delete and re-push the tag.
 
 ## Reuse
 
@@ -51,6 +55,9 @@ branch, so a feature dated 19.5 or later may not exist on a self-managed instanc
   never `~latest`. Give `include:remote` an `integrity` hash.
 - Prefer `spec:inputs` over pipeline variables for parameters; inputs are fixed when the pipeline is created.
 - Leave GitLab Functions (`run:`) out of generated pipelines; the docs mark them experimental.
+- `parallel:matrix` puts every variable's value in the job name, so a matrix variable holding an image digest makes
+  the names unreadable. Keep long values out of the matrix, and write separate jobs that share a template through
+  `extends`.
 
 ## Cache and Artifacts
 
@@ -61,6 +68,10 @@ branch, so a feature dated 19.5 or later may not exist on a self-managed instanc
   `PIP_CACHE_DIR: $CI_PROJECT_DIR/.cache/pip`.
 - Use `policy: pull` for jobs that only read the cache, such as parallel test legs fed by one install job.
 - Protected and unprotected refs keep separate caches.
+- A dotenv variable from a `needs:` job can set `image:`, because the runner expands it (observed on 19.6). An
+  image-building job writes `LINT_IMAGE=<ref>` to its `artifacts:reports:dotenv` file, and the next job uses
+  `image: $LINT_IMAGE`. Have protected refs push the shared tag, and unprotected refs push and use a separate name.
+  Registry push rights follow roles rather than ref protection, so this is a convention, not access control.
 - Artifacts expire by the instance setting; a later job fails when the artifact it needs has expired. Set
   `artifacts:when: always` on test reports so failing jobs still report.
 
