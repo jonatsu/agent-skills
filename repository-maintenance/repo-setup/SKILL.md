@@ -73,9 +73,11 @@ CONTRIBUTING, SECURITY, CODE_OF_CONDUCT, the issue and pull request templates, a
   patch rules unless repository evidence requires a narrower adaptation.
 - `.pre-commit-config.yaml`: The bundled asset is the full preferred profile: pre-commit-hooks, Betterleaks, Secretlint,
   EditorConfig checking, YAML and Markdown formatting and linting, a local invisible-character check for Markdown,
-  ShellCheck, and shfmt. Use the complete profile when the user requests the preferred baseline. Make only the requested
-  delta when extending an established configuration. The bundled hook revisions are a snapshot: run
-  `pre-commit autoupdate` before first use, unless the user or repository pins them for a reason. Secretlint, configured
+  ShellCheck, and shfmt. Use the complete profile when the user requests the preferred baseline, minus the hooks for
+  file types the repository neither has nor plans to have, and their companion files. A hook's own configuration file
+  does not count as a file of that type. Make only the requested delta when extending an established configuration. The
+  bundled hook revisions are a snapshot: run `pre-commit autoupdate` before first use, unless the user or repository
+  pins them for a reason. Secretlint, configured
   by `.secretlintrc.json`, catches what a credential scanner does not look for: the committing user's home path and
   `.env` files. It needs Node.js 22 or later. When the user wants more data kept out of commits, such as email
   addresses or internal host names, add pattern rules. The adaptation notes below describe how. It installs a pre-push
