@@ -3,7 +3,6 @@
 # yamlfmt - formatter for YAML files
 # https://github.com/google/yamlfmt
 # https://github.com/google/yamlfmt/blob/main/docs/config-file.md
----
 formatter:
   type: basic
   disable_alias_key_correction: true

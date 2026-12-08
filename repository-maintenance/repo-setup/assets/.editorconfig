@@ -59,6 +59,10 @@ indent_style = space
 # Makefiles require tabs for indentation.
 indent_style = tab
 
+[*.{bat,cmd}]
+# Matches .gitattributes, which checks Windows scripts out with CRLF.
+end_of_line = crlf
+
 [*.{patch,diff}]
 # Preserve patches and diffs as-is; formatters/hooks should not rewrite them.
 end_of_line = unset

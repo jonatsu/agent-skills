@@ -88,6 +88,10 @@ adapt it when an established repository already carries deliberate conventions.
   only (e.g. `-w`) and let `.editorconfig` be the single source of truth. Omit shfmt's `shell_variant` property so shfmt
   infers the dialect from the file or shebang. A value of `auto` panics shfmt 3.13.1, which passes it to a parser that
   does not support it. `editorconfig-checker` ignores the remaining shfmt extension keys, so the two coexist.
+- Write a heredoc with `<<` and an unindented body. A `<<-` body needs tab indentation, which shfmt keeps and
+  editorconfig-checker fails under the profile's space indentation.
+- Leave `shell=` out of `.shellcheckrc`. It overrides each script's shebang, so ShellCheck stops reporting POSIX
+  portability problems in a `#!/bin/sh` script and suggests Bash-only `[[ ]]` there.
 
 ## Secretlint Beside the Credential Scanner
 

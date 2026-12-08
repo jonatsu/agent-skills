@@ -9,12 +9,9 @@
 # Keep options here rather than in per-tool args so there is one source of truth.
 # https://github.com/koalaman/shellcheck/wiki/Ignore
 
-# Set the default shell dialect. This is the fallback for a file ShellCheck
-# cannot classify; it does NOT make a file bash. An executable script still
-# carries its own `#!` line, and a sourced library has no shebang to infer from
-# at all, so give each file its own `# shellcheck shell=bash` directive rather
-# than leaving a reader to look the dialect up.
-shell=bash
+# No `shell=` here: it overrides each script's shebang, so a `#!/bin/sh` script
+# would lose its POSIX portability checks. A sourced library has no shebang, so
+# give it its own `# shellcheck shell=bash` directive.
 
 # Follow `source`/`.` includes when the target path is resolvable, instead of
 # emitting SC1091 for every sourced file. A path built at runtime is not
