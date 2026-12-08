@@ -99,8 +99,9 @@ Before calling delegated work done:
    errors a summary hides.
 4. Move every result a lane left in its working folder into the durable file its brief named. You own what the
    lanes leave behind, and nobody else will move it.
-5. Check that each lane left only its result: its worktree, build output, and scratch files are gone, apart
-   from what its brief kept for inspection. Remove what remains before reporting the work done.
+5. Check that each lane left only its result: its worktree, build output, and scratch files are gone, and no
+   background shell, monitor, or test run it started is still running, apart from what its brief kept for
+   inspection. Stop or remove what remains before reporting the work done.
 
 Done when the checks pass on the combined tree, where any lane changed code, every claim you relied on has been
 checked, every result sits in its durable file, and no lane's leftovers remain.

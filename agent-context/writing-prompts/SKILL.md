@@ -104,8 +104,9 @@ will not find.
 - **Ownership.** The files it may edit, disjoint from any parallel worker, and what it must leave untouched. Name
   the folder for its working files, and the durable file each result belongs in, such as a tracked document or
   ledger. You move each result there when the receiver returns. Tell it to remove what else it created when it
-  finishes: build output, dependency caches, probe installs, worktrees, and scratch files. Name any of these you
-  will inspect afterwards, which it keeps.
+  finishes: build output, dependency caches, probe installs, worktrees, and scratch files. Tell it also to stop
+  every background shell, monitor, and test run it started. Name any of these you will inspect afterwards, which it
+  keeps.
 - **Stop condition.** When to stop and report instead of pushing on: scope exceeded, a check fails twice, or a
   decision belongs to you.
 - **Result.** The report's exact shape and size, verified facts kept apart from inference. Large output goes to a
