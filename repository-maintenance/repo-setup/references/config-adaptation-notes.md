@@ -26,8 +26,9 @@ adapt it when an established repository already carries deliberate conventions.
 - Configure markdownlint with descriptive rule aliases such as `ul-style`; put the corresponding `MDxxx`
   identifier in the adjacent comment. Parameterized rules use an object value such as
   `"ul-style": { "style": "consistent" }`, not a bare style string.
-- Keep markdownlint's unordered-list style at `consistent`, which is compatible with mdformat's marker
-  normalization. `sublist` conflicts with mdformat's single-marker output by design.
+- Keep markdownlint's unordered-list style (MD004) off. mdformat writes `-` for every bullet and `*` only for a list
+  that directly follows another, because CommonMark joins adjacent lists that share a marker. Every MD004 style
+  either fails that output or adds nothing.
 - Keep MD060 table-column styling disabled. markdownlint 0.41.0 lost table content under it, and later versions
   were checked only on narrow cases.
 - Set mdformat-gfm's `[plugin.tables]` `compact_tables = true`. Padded cells widen to the longest row in the column, so
@@ -128,10 +129,9 @@ scanner.
 
 ## Bringing a Previously Excluded Document Under the Hooks
 
-Expect a large diff. mdformat unwraps manual soft wraps to the configured width, rewrites GFM tables to the
-shipped `compact_tables` style, and alphabetizes link reference definitions; `+` and `*` bullet markers become
-`-`. Where markdownlint runs with `--fix`, MD034 brackets bare URLs and MD040 requires a language on every
-fence, so a plain diagram needs a `text` tag.
+Expect a large diff. mdformat keeps line breaks as they are under `wrap = "keep"`, but rewrites GFM tables to the
+shipped `compact_tables` style, alphabetizes link reference definitions, and turns `+` and `*` bullet markers into
+`-`. markdownlint's MD040 then fails every fence without a language, so a plain diagram needs a `text` tag.
 
 The diff is content-preserving, but reading it is not a practical check. Compare the alphanumeric-token
 multiset instead, which is unaffected by rewrapping, table cell rewriting, and reference reordering:

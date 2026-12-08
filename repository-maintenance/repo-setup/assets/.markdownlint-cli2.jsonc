@@ -23,10 +23,9 @@
       "style": "atx",
     },
 
-    // MD004: mdformat owns list-marker rewriting and emits one marker style.
-    "ul-style": {
-      "style": "consistent",
-    },
+    // MD004: Off. mdformat writes `-` for every bullet and switches to `*` only where a list
+    // directly follows another, because CommonMark would join two `-` lists into one.
+    "ul-style": false,
 
     // MD007: Nested unordered-list indentation width
     "ul-indent": {
@@ -46,10 +45,9 @@
     },
 
     // MD013: Enforce a max line length, but not inside code blocks/tables. Prose wraps at 120 with
-    // trailing-backslash hard breaks, so the rendered page keeps the short lines too; the
+    // trailing-backslash hard breaks, so the rendered page keeps the short lines too.
     // The markdown-rewrap-and-checks skill's scripts/mdwrap.py rewraps prose to this width.
     "line-length": {
-      "code_block_line_length": 80,
       "code_blocks": false,
       "heading_line_length": 120,
       "headings": true,
@@ -97,8 +95,8 @@
     // MD036: Allow emphasis/strong text that reads like a heading
     "no-emphasis-as-heading": false,
 
-    // MD040: Don't require a language tag on fenced code blocks
-    "fenced-code-language": false,
+    // MD040: Require a language tag on every fenced code block; plain text takes `text`
+    "fenced-code-language": true,
 
     // MD041: Don't require the document to start with a top-level heading
     "first-line-heading": false,
