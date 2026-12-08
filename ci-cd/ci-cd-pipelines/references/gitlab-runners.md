@@ -99,15 +99,18 @@ A job container resolves names through its own network, which can differ from th
 Docker network with a self-managed GitLab, the instance's host name can resolve to a container that serves plain HTTP
 only. `$CI_SERVER_URL` and `$CI_API_V4_URL` then refuse connections, while the helper's source and artifact fetches
 still work. So the failure first shows in a job that calls the API itself, such as a package publish or the
-`release:` keyword. Before designing publish or release jobs, run curl against both `https://$CI_SERVER_HOST` and
-`http://$CI_SERVER_HOST` from a throwaway job on each runner they will use. When only plain HTTP answers, ask the
-runner administrator to fix the route, for example with `extra_hosts` in `config.toml`. Until then, put the internal
-URL in a commented variable, and call the Releases API with a `JOB-TOKEN` header instead of `release:`.
+`release:` keyword. Before designing publish or release jobs, run curl without credentials against `$CI_SERVER_URL`
+and its plain-HTTP equivalent from a throwaway job on each runner they will use. When only plain HTTP answers, ask the
+runner administrator to fix the route, for example with `extra_hosts` in `config.toml`. Send a job token only over
+HTTPS, or over a route that stays inside a network you trust, such as the runner's own Docker network. Until the route
+is fixed, put that internal URL in a commented variable, and call the Releases API with a `JOB-TOKEN` header instead of
+`release:`.
 
 With a mounted Docker socket or Docker-in-Docker, the docker CLI runs in the job but the daemon does the registry
 work. `docker login`, `pull`, `build` and `push` reach the registry from the daemon's side. `docker manifest inspect`
 and `docker buildx imagetools inspect` connect from the job container. To test whether a tag exists, run
-`docker pull --quiet` and read "manifest unknown" or "not found" as absent. Once the image is local, the pull only
+`docker pull --quiet` and read "manifest unknown" or "not found" as absent. Treat any other error, such as
+unauthorized, as a failure, not as absent. Once the image is local, the pull only
 compares the manifest.
 
 ## Volumes Versus the `cache:` Keyword

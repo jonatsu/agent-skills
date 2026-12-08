@@ -29,9 +29,11 @@ branch, so a feature dated 19.5 or later may not exist on a self-managed instanc
   branch itself, where it finds no changes.
 
 - Run the dependency audit on a pipeline schedule for the default branch too, because advisories appear while the
-  code stands still. Give every other job a first rule `- if: $CI_PIPELINE_SOURCE == "schedule"` with `when: never`,
-  including publish and release jobs, because a schedule can run on a tag. Then run the schedule once with
-  `POST /projects/:id/pipeline_schedules/:schedule_id/play`, and check that only the audit job ran.
+  code stands still. Put a rule `- if: $CI_PIPELINE_SOURCE == "schedule"` with `when: never` first in every other
+  job's rules, ahead of its existing rules, and add `- when: on_success` after it for a job that had none. Include
+  publish and release jobs, because a schedule can run on a tag. Then run the schedule once with
+  `POST /projects/:id/pipeline_schedules/:schedule_id/play`, and check that only the audit job ran. A manual run uses
+  your permissions and the timed run the schedule owner's, so check the first timed run too.
 
 - In `rules:if`, leave variables unquoted and quote strings. `$VAR == null` tests undefined, and `$VAR == ""` tests
   empty.
@@ -47,14 +49,17 @@ branch, so a feature dated 19.5 or later may not exist on a self-managed instanc
 - Give deploys `environment:` and `resource_group:`, and leave them out of `interruptible`. Protected environments
   and deployment approvals (Premium and Ultimate) decide who may deploy; an approved deploy still needs its manual
   start.
-- A package registry refuses a version it already holds, and GitLab's PyPI registry answers 400. Once a publish
+- A registry that rejects duplicate versions, such as PyPI or npm, refuses a version it already holds; GitLab's PyPI
+  registry answers 400. GitLab's Maven, NuGet, and generic registries allow duplicates by default. Once a publish
   succeeds and a later job fails, a retry cannot publish that version again. So publish after every check, and keep
-  later steps, such as the release, repairable on their own. A tag pipeline that failed before publishing reruns after
-  you delete and re-push the tag.
+  later steps, such as the release, repairable on their own. If a tag pipeline fails before publishing, retry the
+  failed job. Delete and re-push the tag only when the fix needs a new commit and nothing was published or released
+  from it.
 - Turn on "Pipelines must succeed" (`only_allow_merge_if_pipeline_succeeds`, under Settings > Merge requests) once
   the first merge request pipeline passes. Until then, a merge request with a failed pipeline can still be merged. The
   cost is that a pipeline failing for an outside reason, such as an advisory database or package index being down,
-  blocks merges until it is rerun.
+  blocks merges until it is rerun. GitLab judges the latest merge request pipeline, so an older passing one can outvote
+  a newer failed branch pipeline; keep the required checks in the merge request pipeline.
 
 ## Reuse
 
@@ -78,8 +83,9 @@ branch, so a feature dated 19.5 or later may not exist on a self-managed instanc
 - Use `policy: pull` for jobs that only read the cache, such as parallel test legs fed by one install job.
 - Protected and unprotected refs keep separate caches.
 - A dotenv variable from a `needs:` job can set `image:`, because the runner expands it (observed on 19.6). An
-  image-building job writes `LINT_IMAGE=<ref>` to its `artifacts:reports:dotenv` file, and the next job uses
-  `image: $LINT_IMAGE`. Have protected refs push the shared tag, and unprotected refs push and use a separate name.
+  image-building job writes the image's digest reference, `LINT_IMAGE=<registry>/<image>@sha256:<digest>`, to its
+  `artifacts:reports:dotenv` file, and the next job uses `image: $LINT_IMAGE`, so a tag another pipeline moves cannot
+  change what runs. Have protected refs push the shared tag, and unprotected refs push and use a separate name.
   Registry push rights follow roles rather than ref protection, so this is a convention, not access control.
 - Artifacts expire by the instance setting; a later job fails when the artifact it needs has expired. Set
   `artifacts:when: always` on test reports so failing jobs still report.

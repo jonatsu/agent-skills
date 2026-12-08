@@ -50,8 +50,9 @@ Deploy only from protected refs, through a platform environment whose rules say 
 deploys to one target with `concurrency` on GitHub or `resource_group` on GitLab, and keep deploy jobs
 uncancellable. A deploy that waits for a person must block the pipeline until it runs. A tag that triggers a publish
 or release is a deploy too, so protect its pattern, such as `v*`, so that only maintainers can create it: protected
-tags on GitLab, on every tier, or a tag ruleset on GitHub. Without that, anyone who can push a tag publishes, and a
-package registry never accepts that version again.
+tags on GitLab, on every tier, or a tag ruleset on GitHub, where the plan offers rulesets. Without that, anyone who
+can push a tag publishes, and a registry that rejects duplicate versions, such as PyPI or npm, never accepts that
+version again.
 
 ## 5. Know Who Shares a Cache or a Volume
 
