@@ -87,9 +87,8 @@ target-version checks.
 
 - `podman build` uses Buildah's Go API; Buildah is likewise daemonless. Podman reads a build file named either
   `Containerfile` or `Dockerfile`, with identical syntax, while `docker build` looks only for `Dockerfile` unless
-  given `-f`. Name the build file `Dockerfile` and call it a Dockerfile in prose, so one file builds unchanged
-  under either engine. Mention `Containerfile` only where a tool's documentation names it as an accepted
-  alternative. The `dockerfile-patterns.md` guidance applies as-is.
+  given `-f`. Call the build file a Dockerfile in prose, and mention `Containerfile` only where a tool's
+  documentation names it as an accepted alternative. The `dockerfile-patterns.md` guidance applies as-is.
 - Podman/Buildah-specific: a `LABEL io.containers.capabilities=CAP1,CAP2` in the Dockerfile records the
   capability subset the resulting container should run with (no Docker equivalent). The list must be a subset of
   Podman's default capabilities; otherwise Podman prints an error and runs the container with its defaults.

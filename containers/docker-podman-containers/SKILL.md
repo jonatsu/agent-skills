@@ -79,6 +79,10 @@ Read the branch reference before making its decisions:
 The remaining references provide additional examples but do not override this workflow or current official
 documentation.
 
+Name a new build file `Dockerfile`, or `<purpose>.Dockerfile` beside another one, such as `lint.Dockerfile`, and never
+`Containerfile`: Podman and Buildah read either name, while `docker build` finds only `Dockerfile` unless given `-f`.
+Keep an existing `Containerfile` unless the user asks to rename it.
+
 ## Apply Proportionate Controls
 
 Choose every control, base image, multi-stage build, health check, vulnerability threshold, seccomp profile, and
