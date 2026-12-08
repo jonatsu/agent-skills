@@ -3,6 +3,10 @@
 Read this before writing an issue, a pull or merge request description, or a question for someone outside the
 project. `plain-language-writing` owns their sentences. This file owns what each one must carry.
 
+GitHub and GitLab render text between two `$` signs as a math formula, so `http://$CI_SERVER_HOST/api/v4` and
+`$CI_API_V4_URL` written as plain text in one paragraph come out as garbled italics. Put every variable, URL, path, or
+command that contains `$` in a code span or a fenced block.
+
 ## Issues
 
 An issue explains itself to a reader who never saw the project's ledgers or designs. Say what was done or must
