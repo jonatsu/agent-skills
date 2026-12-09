@@ -109,13 +109,6 @@ is unknown; it is installed through mise but has no version set. Candidate fixes
 
 Until then, `AGENTS.md` tells agents to commit only when no subagent is editing the checkout.
 
-## `repo-setup` editorconfig-checker 4 Not Yet Taken
-
-The template pins the wrapper `editorconfig-checker.python` at 3.11.1, its latest release, which runs checker 3.
-Upstream 4.0.0 renames the binary from `ec` to `editorconfig-checker`, stops finding `.ecrc` by default, and fails
-Latin-1 files under `charset=utf-8`. The wrapper's `main` branch already changes the hook's entry. Bump when the
-wrapper tags a 4.x release, and check the template's `.editorconfig` against it.
-
 ## `ci-cd-pipelines` Matrix Job-Name Length Unverified
 
 A Codex co-review on 2026-12-08 said long `parallel:matrix` values, such as image digests, can push a GitLab job name

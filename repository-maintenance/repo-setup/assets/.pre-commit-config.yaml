@@ -123,9 +123,11 @@ repos:
           - "@secretlint/secretlint-rule-no-dotenv@14.1.0"
 
   # Check files for EditorConfig compliance:
-  # https://github.com/editorconfig-checker/editorconfig-checker.python
-  - repo: https://github.com/editorconfig-checker/editorconfig-checker.python
-    rev: 3.11.1
+  # https://github.com/editorconfig-checker/editorconfig-checker
+  # The hook builds the Go binary via pre-commit's golang language,
+  # which downloads a Go toolchain when the host has none.
+  - repo: https://github.com/editorconfig-checker/editorconfig-checker
+    rev: "v4.0.2"
     hooks:
       - id: editorconfig-checker
 
