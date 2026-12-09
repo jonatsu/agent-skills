@@ -82,6 +82,8 @@ SECURITY: validate this input against injection before it reaches the query
   step into a function whose name says what the label said.
 - A comment that is worth keeping but too long. Deciding to keep it and deciding its length are separate tests:
   cut it to the sentence that carries the reason.
+- A comment about the comment itself or the file's layout, such as why a note sits on its own line. It explains
+  nothing about the code; keep only what explains the code.
 
 ## Keep Comments From Going Stale
 
