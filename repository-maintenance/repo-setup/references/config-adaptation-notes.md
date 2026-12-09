@@ -19,6 +19,11 @@ adapt it when an established repository already carries deliberate conventions.
 - Leave Markdown indentation to mdformat: keep `indent_size = unset` in `.editorconfig`'s Markdown section. An
   ordered-list continuation indents to the item's content column, three spaces after `1. `, and a code block keeps
   its own indentation, so editorconfig-checker fails ordinary Markdown under any fixed indent size.
+- Leave Python continuation lines to a formatter such as `ruff format`, which rewrites them as hanging indents.
+  editorconfig-checker reports a continuation aligned with its opening bracket, which PEP 8 allows, as wrong
+  left-padding whenever the bracket's column is not a multiple of `indent_size`. A repository that keeps such
+  hand-aligned code can pass `args: [-disable-indent-size]` to the hook: that drops only the multiple-of-N rule, and
+  tabs where `.editorconfig` asks for spaces still fail.
 - Put every formatter option in the tool's own configuration file, such as `.mdformat.toml`, never only in the hook's
   `args`. An editor or a direct run reads the file and never sees the hook, so it formats differently: without
   `--number`, mdformat renumbers a `01.` list to `1.`. A direct run also lacks the plugins the hook pins, so format
