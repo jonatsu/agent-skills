@@ -310,10 +310,9 @@ Land each slice in its own commit, with exclusions in every description it touch
 upstream where they exist. Do each rename in its own commit with every reference in this repository; dated records
 under `docs/` keep the old names. In order:
 
-1. Add `writing-changelogs`.
-2. Add `writing-readmes`, then rename and shrink `repo-landing-docs`.
-3. Add `docs-code-sample-standards`.
-4. Rename `developer-quickstart-guide`.
+1. Add `writing-readmes`, then rename and shrink `repo-landing-docs`.
+2. Add `docs-code-sample-standards`.
+3. Rename `developer-quickstart-guide`.
 
 Each slice updates its row in `writing-documentation`'s routing table in the same commit.
 

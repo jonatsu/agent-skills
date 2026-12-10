@@ -48,8 +48,8 @@ rejected alternatives. A decision no document owns, such as a declined third-par
 declined or decided list where one exists, never to the TODO.
 
 When multi-session work has no working notes, a short checkpoint at the top of the TODO says where the work
-stands and what comes next. `repo-landing-docs` owns the formats of a CHANGELOG and a ROADMAP written for
-visitors.
+stands and what comes next. `writing-changelogs` owns the format of a CHANGELOG, and `repo-landing-docs`
+that of a ROADMAP written for visitors.
 
 ## Add an Entry
 

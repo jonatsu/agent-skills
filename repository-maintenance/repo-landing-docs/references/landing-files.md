@@ -9,7 +9,6 @@ visitor question each file answers is in `SKILL.md`'s Choose the Files table.
 - [SECURITY.md](#securitymd)
 - [CODE_OF_CONDUCT.md](#code_of_conductmd)
 - [Issue and Pull Request Templates](#issue-and-pull-request-templates)
-- [CHANGELOG.md](#changelogmd)
 - [ROADMAP.md](#roadmapmd)
 - [SUPPORT.md](#supportmd)
 - [GOVERNANCE.md](#governancemd)
@@ -58,24 +57,6 @@ prompts that inform no decision, because a long form drives reporters to skip it
 `contact_links` entries, each with `name`, `url`, and `about`, send support and security requests elsewhere.
 
 Done when every prompt names a decision it informs.
-
-## CHANGELOG.md
-
-Choose the form by how the project ships, and keep an existing changelog's established style.
-
-- **Versioned releases:** use `CHANGELOG.template.md`, in the Keep a Changelog 1.1.0 format. Read
-  [changelog.md](changelog.md) before writing an entry; it holds when a changelog is warranted, its structure, the
-  entry rules, and a worked example.
-- **No releases,** such as a configuration repository: use `CHANGELOG.dated.template.md`, with one heading per
-  date a change reached the main branch. Its reader is often the maintainer, who asks what changed on one machine
-  or module, so group each date's entries by area rather than by change type. Entries may be commit subjects
-  verbatim when the repository already keeps them that way.
-
-In both forms, keep the newest entry first, and write dates as `YYYY-MM-DD`, the ISO 8601 form Keep a Changelog
-recommends because it sorts and no regional format reads it differently. List every breaking change first, with
-what the reader should do about it.
-
-Done when a reader coming from any listed version or date can find every change that affects them.
 
 ## ROADMAP.md
 

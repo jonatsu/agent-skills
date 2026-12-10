@@ -1,6 +1,6 @@
 ---
 name: writing-documentation
-description: "Draft, review, or condense a document a person reads so its reader understands or acts on the first pass, and route other documentation work to the skill that owns it. Use for tutorials, how-to guides, references, explanations, runbooks, onboarding, decision records, and issue and pull or merge request descriptions; for specs, PRDs, and design documents alongside the skill that owns their content; for choosing a document's type and reader; and for matching a docs set's house style. Not for where a document goes or how a docs set is organized (documentation-architecture), READMEs, docs landing pages, CHANGELOG, or files such as CONTRIBUTING (repo-landing-docs), quickstarts (developer-quickstart-guide), or sentence-level editing (plain-language-writing)."
+description: "Draft, review, or condense a document a person reads so its reader understands or acts on the first pass, and route other documentation work to the skill that owns it. Use for tutorials, how-to guides, references, explanations, runbooks, onboarding, decision records, and issue and pull or merge request descriptions; for specs, PRDs, and design documents alongside the skill that owns their content; for choosing a document's type and reader; and for matching a docs set's house style. Not for where a document goes or how a docs set is organized (documentation-architecture), READMEs, docs landing pages, or files such as CONTRIBUTING (repo-landing-docs), changelogs, release notes, and change notes (writing-changelogs), quickstarts (developer-quickstart-guide), or sentence-level editing (plain-language-writing)."
 license: MIT
 compatibility: Requires the plain-language-writing skill, which owns the sentences of every document this skill shapes.
 metadata:
@@ -22,7 +22,8 @@ artifact:
 | Where a document goes, a docs layout, or whether docs are still true | `documentation-architecture` |
 | Auditing an existing developer docs set's navigation and coverage | `developer-docs-structure-audit` |
 | A developer quickstart to a first working result | `developer-quickstart-guide` |
-| README, docs landing page, CONTRIBUTING, SECURITY, CHANGELOG, and other landing files | `repo-landing-docs` |
+| README, docs landing page, CONTRIBUTING, SECURITY, and other landing files | `repo-landing-docs` |
+| CHANGELOG, release notes, release bodies, and change notes | `writing-changelogs` |
 | What a spec must contain | `writing-specs` |
 | What a design must contain | `technical-design` |
 | `AGENTS.md`, `CLAUDE.md`, and other agent instruction files | `agents-context-docs` |
@@ -124,12 +125,11 @@ a classification, cite the passages that support it.
 - **Explanation:** answer one bounded "why" question: context, constraints, alternatives, and trade-offs.
 
 Further types fall outside the four. A **decision record** makes a decision reviewable after its conditions
-change, as "Decision and Evaluation Records" below describes. A **change note** says what changed, who is affected, the
-required action, compatibility effects, and migration or recovery. A maintained `CHANGELOG.md` file belongs to
-`repo-landing-docs`. A **work item** is an issue, a pull or merge request description, or a question for someone
+change, as "Decision and Evaluation Records" below describes. A change note or a `CHANGELOG.md` belongs to
+`writing-changelogs`. A **work item** is an issue, a pull or merge request description, or a question for someone
 outside the project. Before writing one, read [references/work-items.md](references/work-items.md).
 
-Lead a decision record, change note, runbook notice, or executive summary with the action, result, decision, or
+Lead a decision record, runbook notice, or executive summary with the action, result, decision, or
 state. Name the owner and deadline when they matter.
 
 ## Fit the Structure to the Place

@@ -1,6 +1,6 @@
 ---
 name: repo-landing-docs
-description: "Write, refresh, or critique a repository's landing documents from bundled templates (README, docs landing page, CONTRIBUTING, SECURITY, CODE_OF_CONDUCT, SUPPORT, GOVERNANCE, FUNDING.yml, CHANGELOG, ROADMAP, LICENSE, issue and pull request templates). Use when a repository needs one of these, when its README reads flat or template-filled, when its landing docs need refreshing, or when someone asks whether one is good. Not for a standalone quickstart page (developer-quickstart-guide), tutorials, how-tos, references, or runbooks (writing-documentation), for checking whether their claims are still true (documentation-architecture), or for config files and hooks (repo-setup)."
+description: "Write, refresh, or critique a repository's landing documents from bundled templates (README, docs landing page, CONTRIBUTING, SECURITY, CODE_OF_CONDUCT, SUPPORT, GOVERNANCE, FUNDING.yml, ROADMAP, LICENSE, issue and pull request templates). Use when a repository needs one of these, when its README reads flat or template-filled, when its landing docs need refreshing, or when someone asks whether one is good. Not for a standalone quickstart page (developer-quickstart-guide), a CHANGELOG or release notes (writing-changelogs), tutorials, how-tos, references, or runbooks (writing-documentation), for checking whether their claims are still true (documentation-architecture), or for config files and hooks (repo-setup)."
 license: MIT
 compatibility: Requires the plain-language-writing skill, which owns the sentences of every landing document this skill writes.
 metadata:
@@ -18,6 +18,7 @@ serve a visitor who has a specific question, such as how to report a vulnerabili
 
 - `writing-documentation` owns tutorials, how-to guides, references, explanations, runbooks and decision
   records.
+- `writing-changelogs` owns `CHANGELOG.md`, release notes, and change notes.
 - `repo-setup` owns configuration files, hooks, and the repository bootstrap that calls this skill.
 - `documentation-architecture` owns the truth audit that checks a document's claims against the tree.
 - `plain-language-writing` owns the sentences. Load it before drafting prose, and finish with its reader-ready pass
@@ -80,15 +81,14 @@ more to keep true.
 | `SECURITY.md` | How do I report a vulnerability privately? | The project is public |
 | `CODE_OF_CONDUCT.md` | How will I be treated, and whom do I tell? | People other than the maintainer interact |
 | Issue and pull request templates | What do the maintainers need from me? | Outsiders open issues or pull requests |
-| `CHANGELOG.md` | What changed for me since my version? | Users upgrade between versions or dated states |
 | `ROADMAP.md` | Where is this going, and is my need on it? | Users plan around the project's direction |
 | `SUPPORT.md` | Where do I get help? | Help requests arrive in the wrong channel |
 | `GOVERNANCE.md` | Who decides, and how? | More than one person holds merge or release power |
 | `FUNDING.yml` | How do I pay for this? | The maintainers accept money |
 
 Each file's template sits in `assets/` under the file's name, such as `assets/SECURITY.template.md`. The issue
-templates are in `assets/ISSUE_TEMPLATE/`, and the pull request template is `assets/PULL_REQUEST_TEMPLATE.md`. The
-changelog has a versioned and a dated template. `LICENSE` has none; use the licence's canonical text.
+templates are in `assets/ISSUE_TEMPLATE/`, and the pull request template is `assets/PULL_REQUEST_TEMPLATE.md`.
+`LICENSE` has none; use the licence's canonical text.
 
 For the README, read [references/readme-by-audience.md](references/readme-by-audience.md) to choose between the
 generic, open-source, personal, internal, and configuration templates. Its section matrix settles which sections a
@@ -101,7 +101,7 @@ project.
 
 ### Place the Files
 
-Follow the repository's convention first. Many repositories keep `CHANGELOG.md` and `ROADMAP.md` under `docs/`.
+Follow the repository's convention first. Many repositories keep `ROADMAP.md` under `docs/`.
 Without a convention, propose the root for each file, or `.github/` for the files below, alongside the draft, and
 create it once the user agrees. The issue templates, the pull request template, and `FUNDING.yml` go in `.github/`
 instead. GitHub reads `README.md` and the community files from `.github/`, the root, or `docs/`, in

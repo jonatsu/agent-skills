@@ -1,0 +1,70 @@
+{
+  "skill_name": "writing-changelogs",
+  "mode": "client-selected activation",
+  "run_contract": {
+    "supply_candidate_skill_path": false,
+    "execution": "Register the skill alongside the neighboring skills, including git-commits-and-recovery, writing-documentation, repo-landing-docs, and developer-quickstart-guide. Run only with an authorized model and repetition budget. Record whether the client selected this skill when its trace exposes selection."
+  },
+  "cases": [
+    {
+      "id": "changelog-from-commit-range",
+      "prompt": "We just cut v2.4.0 of our Python SDK. Write the CHANGELOG.md section from the commits since v2.3.0; most of them are conventional commits but a few are just 'fix stuff'.",
+      "should_trigger": true,
+      "reason": "The request asks for a changelog section built from a commit range."
+    },
+    {
+      "id": "release-body-for-tag",
+      "prompt": "GitHub's generated release notes for v3.2.0 are 22 bullets of pull request titles in merge order. Turn them into something I can paste into the release body.",
+      "should_trigger": true,
+      "reason": "The request asks for a release body for a tag, without naming a changelog."
+    },
+    {
+      "id": "changelog-reads-like-git-log",
+      "prompt": "Our CHANGELOG.md reads like git log output, with entries like 'refactor auth middleware' and 'bump deps'. Can you rework the last three releases so a user can tell what changed for them?",
+      "should_trigger": true,
+      "reason": "The request asks to rework a changelog so entries state effects, which is the skill's editorial job."
+    },
+    {
+      "id": "dated-changelog-no-releases",
+      "prompt": "My NixOS configuration repo has no releases, I just apply main. How should I keep a changelog for it, and can you write the first entries from the last two weeks of commits?",
+      "should_trigger": true,
+      "reason": "The request asks for a changelog for a repository without releases."
+    },
+    {
+      "id": "change-note-for-config-change",
+      "prompt": "Next week we switch the build cluster to a new artifact registry and the old URL stops working. Write the notice for the engineers who pull from it: what changes, who needs to act, and how to roll back.",
+      "should_trigger": true,
+      "reason": "The request asks for a change note covering what changed, who is affected, the action, and recovery."
+    },
+    {
+      "id": "removed-in-minor-release",
+      "prompt": "We're removing the XML export endpoint in our next release, which is a minor version bump. Can I list it under Removed in the changelog, or is that wrong?",
+      "should_trigger": true,
+      "reason": "The question concerns changelog entries against honest versioning, a branch the skill covers."
+    },
+    {
+      "id": "commit-message",
+      "prompt": "Write a commit message for this diff. It moves the retry logic into its own module and adds a test.",
+      "should_trigger": false,
+      "reason": "The request asks for a commit message, which git-commits-and-recovery owns."
+    },
+    {
+      "id": "migration-guide",
+      "prompt": "Write the upgrade guide from v2 to v3 of our client library, with before and after code for each breaking change and a codemod people can run.",
+      "should_trigger": false,
+      "reason": "The request asks for a how-to migration guide, which writing-documentation owns."
+    },
+    {
+      "id": "readme-rewrite",
+      "prompt": "Rewrite our repo README so people understand what the project is and how to install it.",
+      "should_trigger": false,
+      "reason": "The request concerns the README, which repo-landing-docs owns."
+    },
+    {
+      "id": "version-bump-and-tag",
+      "prompt": "Bump the version in pyproject.toml to 2.4.0, tag the release, and publish it to PyPI.",
+      "should_trigger": false,
+      "reason": "The request asks for version bumping, tagging, and publishing, which is release tooling."
+    }
+  ]
+}
