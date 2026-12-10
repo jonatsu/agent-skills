@@ -24,10 +24,16 @@ subject actually is.
 
 ## Establish the Reader and Outcome
 
-Derive the reader from the request, the repository, and the document. Documentation serves operators, support
-staff, newcomers, and end users as often as developers. A wrongly assumed reader is the costliest error this
-skill can make. Unless something establishes otherwise, write for a capable reader who is new to this subject,
-system, and domain.
+Identify the reader before choosing where the document goes. State what they came to do or decide in one sentence.
+Use the request and what the project says about its readers to ground that choice. Use the role to predict a starting
+point, and check that prediction when choosing the location.
+
+- A developer getting a checkout running or debugging a component may start at the contributor guide or component docs.
+- An architect assessing a change may start at the architecture overview, a design, or a decision record.
+- A user installing or troubleshooting the product may start at the README, user docs, or in-product help.
+
+The same person may take different routes for different tasks. Unless the task or project establishes otherwise,
+write for a capable reader who is new to the subject.
 
 The reader knows only what the document tells them, so explain each non-obvious concept where they meet it, as
 "Explain Concepts Where the Reader Meets Them" describes.
@@ -40,9 +46,9 @@ Identify:
 - the correct outcome, visible result, or decision; and
 - the facts, interfaces, rules, and constraints that need verification.
 
-When a document has several audiences, name the primary one and let its needs settle every conflict. A runbook
-serves the engineer running it at night before the manager who audits it later. Give the secondary reader what
-they need without reshaping the main path around them.
+When several audiences need the same answer, keep it in one place and link to it from each audience's route.
+When their tasks or prerequisites differ, give each audience a clear path. Name the primary reader when their
+needs determine the order, as when an engineer uses a runbook during an incident and a manager reads it later.
 
 Ask a focused question when a missing reader, outcome, or product fact would change the document's form or
 claims. Flag unsupported assertions, ambiguity, missing prerequisites, and factual gaps. Never remove them
@@ -71,23 +77,21 @@ supported by its governing source or reported as unresolved.
 
 ## Choose the Document Type
 
-Classify content by the reader's need, using the four types of the Diátaxis framework. Two questions place any
-piece of content:
+Use the four Diátaxis types to shape content for the reader. Ask two questions about each passage:
 
 - Does it inform **action** (what to do) or **understanding** (what is so and why)?
 - Does it serve the reader's **study** (acquiring a skill) or their **work** (applying one)?
 
-| Type | Informs | Serves | The reader | What tends to leak in |
-| -- | -- | -- | -- | -- |
-| Tutorial | Action | Study | A learner following a guided lesson | Explanation |
-| How-to guide | Action | Work | A competent reader doing one real task | Teaching, reference |
-| Reference | Understanding | Work | Someone looking one fact up mid-task | Instruction, narrative |
-| Explanation | Understanding | Study | Someone stepping back to understand why | Procedure, reference |
+| Type | Informs | Serves | The reader |
+| -- | -- | -- | -- |
+| Tutorial | Action | Study | A learner following a guided lesson |
+| How-to guide | Action | Work | A competent reader doing one real task |
+| Reference | Understanding | Work | Someone looking one fact up mid-task |
+| Explanation | Understanding | Study | Someone stepping back to understand why |
 
-Give each passage the shape its reader needs. A document may combine types where one reader uses them together, as a
-README does. Keep a type's material off another type's main path only when it slows that path's reader. Then move it to
-an existing document of that type when that document's reader needs it there, and link to it, or keep it in its own
-headed section. Report a classification with its evidence, the sentences or structure that place it.
+Keep material together when the reader uses it together, such as a short explanation needed to choose a procedure.
+Give supplementary material its own section or link to its existing home when it interrupts the task. If you report
+a classification, cite the passages that support it.
 
 - **Tutorial:** build toward a usable result with visible checkpoints. Explain only what keeps progress clear.
   Show file placement when it matters.
@@ -125,10 +129,39 @@ Scale every shape this skill describes to the document. A short page, a small re
 light form of a rule. The full forms, such as a reference's per-item fields or a separate Sources section, are for
 documents large enough that their readers need them.
 
-- Place a new document where the user says, then where the set's convention puts it.
-- When no precedent exists, recommend a structure before creating it: the documents, where each lives, what each
-  holds, and why. In a repository with no layout, draw on `context-architecture`'s default layout and agree the
-  structure with the user; apply that layout as written only when the user says to.
+### Choose the Home and Name
+
+Put the document where its intended reader would look for the answer it owns.
+
+1. **Find the existing home.** Follow the reader's route from a README, docs index, site navigation, or component guide.
+   Check nearby documents and what they link to. A consistent route is evidence of a convention even when unwritten.
+   Extend the page that already owns the answer when it can keep the task together.
+2. **Place it by scope.** Follow an explicit destination or an established convention. Place project-wide guidance
+   where the whole audience can reach it. Place component, platform, or workflow guidance with that concern.
+   Use a common collection for designs or decisions when readers already look there.
+3. **Name what readers came for.** Name procedures for the action, overviews for the subject, and designs for the
+   system or change. Keep the project's naming conventions. Link to the owning page from other relevant entry points.
+4. **Create structure when it helps readers choose.** Group related documents by concern, type, or both when the route
+   is clear and consistent. If no convention fits and a new layout is needed, propose the smallest layout that serves
+   the tasks and agree it with the user. Consult `context-architecture` for a worked example at that point. Apply its
+   complete layout when the user explicitly chooses it. Create each folder when it has material to hold.
+
+Examples of how scope affects placement:
+
+- Link the authoritative development setup guide from the contributor entry point. Keep prerequisites, commands,
+  verification, and recovery for that task together.
+- Put instructions for running a debug image on a specific platform with that platform's guidance, or where the
+  project collects debugging procedures.
+- Put a design for a proposed change with its subsystem or in the project's design collection. Link to it from the
+  architecture overview when it helps readers follow a change.
+- Put a high-level architecture overview where readers arrive to understand the whole system. Keep its diagrams
+  with the explanation, and link to subsystem documents for detail.
+
+Walk from the intended entry point to the answer before calling the placement done. Check for misleading labels,
+competing copies, and required steps scattered across pages.
+
+### Shape the Document
+
 - Split a document only when its parts serve different readers, have different owners, or change at different
   rates.
 - Keep a document that is read straight through, such as a guide, an explanation, or a design, short enough to
@@ -140,10 +173,6 @@ documents large enough that their readers need them.
   of its content.
 - Treat a template as a starting point. Keep its consistency where that costs the reader nothing, and adapt its
   sections, headings, or order where readability gains.
-- Create a document or directory when its first content exists, not in advance for completeness.
-- Keep documents of one type side by side. Once a type has more than four, propose moving them into a subfolder
-  named for the type, such as `how-to/`; once the user agrees, move them and update every link to them. A subfolder
-  made earlier only lengthens every path.
 
 ## Specs, PRDs, and Design Documents
 
@@ -384,9 +413,8 @@ light and full forms, editing and supersession, numbering and file conventions, 
 
 ## Improve an Existing Set in Place
 
-Restructure a documentation set from the inside, one piece at a time. Pick one document or section and place it
-with the two type questions. Make the single change that serves its reader best, and repeat. A new structure
-emerges from these changes. Never split a mixed document into four files in one move.
+Restructure one reader path at a time. Trace where readers look and fix the first placement or navigation problem
+that matters to the task. Keep material together when readers need it together.
 
 Land a file move as its own commit before rewriting any moved file. Move with a tool that keeps history, such as
 `git mv`, then search for links and backticked paths to the old location. A split, merge, deduplication, or prose
@@ -412,7 +440,7 @@ scenarios across the whole project.
 
 Check that:
 
-- the type matches the reader's need, and no other type has leaked in;
+- each part serves the reader's task, and the material they need together stays together;
 - a document joining a set follows that set's evidenced conventions;
 - the reader finds the outcome, prerequisites, constraints, and next action without prior knowledge beyond
   their own;
@@ -424,7 +452,8 @@ Check that:
 - the document reads correctly without resolving any internal identifier elsewhere;
 - every named source is linked, and every needed document is reachable by links;
 - every pin is one the evidence recorded, and every cited source is one the reader can open;
-- the structure fits the set's place, and no record exists without a precedent, a request, or a need;
+- the reader can reach the owning document from their entry point and find the required steps in order;
+- each record has a precedent, a request, or an identified need;
 - no date, hash, version, or count appears that the reader does not act on, and dates in prose read dd.mm.yyyy;
 - no sentence describes what is built or not built, and each open point is a pointer that stays true;
 - the procedure still works with every note deleted, and each warning or caution matches its risk; and

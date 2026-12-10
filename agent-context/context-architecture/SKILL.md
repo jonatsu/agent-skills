@@ -28,13 +28,13 @@ existing repository's established conventions outrank this skill's defaults.
 
 ## Choose the Branch
 
-- **Design:** the repository has no established layout, or a new area needs one. Propose a layout fitted to what
-  the repository already has: the documents, where each lives, what each holds, and why. Agree it with the user
-  before creating anything. [references/default-layout.md](references/default-layout.md) holds the genre table,
-  the placement rules, and one worked layout; apply that layout as written only when the user says to. Create each
-  file or folder when its first content exists, then hand instruction-file creation to `agents-context-docs`. When
-  the repository has no convention for a single new document, such as working notes, a how-to, or evidence, the
-  same file says where it would go; propose that place the same way.
+- **Design:** when a repository or area needs a layout, identify the readers by the tasks and decisions that bring them.
+  Trace their existing routes through indexes, nearby docs, or component directories. Use those routes as evidence of
+  placement conventions. Propose the smallest layout that gives each task an owning page and a route to it. Agree on
+  that layout with the user. For examples after checking the project, see [Worked layout](references/default-layout.md).
+  Use the full example when the user chooses it. Create files and folders as material needs a home, and hand off
+  instruction-file creation to `agents-context-docs`. For one new document, follow the route for its task and propose a
+  home when no convention fits.
 - **Restructure:** an existing context system misroutes, bloats, or mixes genres unmarked. Diagnose against the model
   below before moving anything; propose structural moves rather than silently applying them, and preserve
   stable anchors other documents cite.
@@ -99,10 +99,9 @@ Five concerns, in order of leverage. Topology is deliberately last.
    output; stamp non-obvious facts with what they were verified against, not just when; gate what enters
    (no secrets, no speculation, no unverified recall); schedule consolidation and pruning, not only appending.
 
-5. **Lazy topology.** Hub-and-spoke. Put a destination directly in the always-loaded file only when the agent must
-   choose it there; route related destinations through a read-when hub before direct entries crowd it. Shard a hub only
-   when its own index no longer fits one comfortable read. Past four documents of one type, propose moving them into a
-   folder named for the type. Graphs emerge from evidence; never design one up front.
+5. **Lazy topology.** Put a destination directly in the always-loaded file when the agent must choose it there.
+   Give related destinations a focused index when it helps readers choose. Group by concern, document type, or a
+   consistent mix when the route improves. Check the proposed route from a reader's entry point before moving pages.
 
 ## Cross-Agent Invariants
 

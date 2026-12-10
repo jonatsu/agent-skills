@@ -1,19 +1,39 @@
 # A Worked Default Layout
 
-One complete documentation layout, worked through for a repository that wants a full `docs/` tree. Use it when the user
-says to; otherwise propose a layout fitted to the repository, as `SKILL.md`'s Design branch describes. An existing
-repository's conventions always win, and each file or folder is created when its first content exists. The always-loaded
-instruction file is the `AGENTS.md` or `CLAUDE.md` an agent loads in every session.
+Use these examples after tracing where the intended readers start and checking the project's existing routes.
+Follow an explicit destination or an established convention. When a project needs a layout, propose the smallest
+one that fits its readers' tasks. Apply the full example when the user chooses it.
 
 ## Contents
 
 - The good-enough starting point
+- Worked example of a full tree
 - What a subtree earns, and when
 - Genre table
 - Where a new document goes
 - The always-loaded file contract
 - Lazy growth order
 - Lifecycle duties
+
+## The Good-Enough Starting Point
+
+Start with the entry points the project needs. In a repository with no established layout, these may be a README
+for people and an instruction file for agents. The always-loaded instruction file is the `AGENTS.md` or `CLAUDE.md`
+an agent loads in every session.
+
+```text
+README.md              # project purpose and routes for people
+AGENTS.md              # rules and routes for agents, with CLAUDE.md symlinked where needed
+```
+
+Add a folder when its first material needs a home. Add an index when readers need help choosing among its contents.
+Group pages by the concern readers look for. Use document-type folders or a consistent mix when those routes serve
+the project's readers. Until a docs hub is useful, route directly to the documents from the relevant entry points.
+Once a hub serves that path, route through it. Keep direct agent routes for symptoms that belong to no subtree.
+
+## Worked Example of a Full Tree
+
+This tree illustrates homes for kinds of material a larger repository may already need.
 
 ```text
 AGENTS.md                  # the always-loaded file: rules + routing index; CLAUDE.md symlinks to it, or the reverse
@@ -40,33 +60,8 @@ docs/
 <subtree>/README.md        # a subtree index, only when a reader must choose between its files
 ```
 
-Once a flat type has more than four documents, propose moving it into a folder named for the type, its files keeping
-their names: `explanation/`, `reference/`, `how-to/`, `tutorials/`, `specs/`, and `working-notes/`, where a
-note may add a date, `<work>-YYYY-MM-DD-notes.md`. `findings.md` becomes `findings/` with an index once it passes 2,000
-words. A specification with children takes `specs/<name>/index.md`.
-
 `TODO.md` and `BACKLOG.md` are root ledgers: self-justifying by name and exempt from routing, which is why they are
 named here rather than left to improvisation. A ledger under a different name needs a route from the always-loaded file.
-
-## The Good-Enough Starting Point
-
-For a repository with nothing, a few files beat many. Everything else arrives through the growth order below.
-
-```text
-AGENTS.md              # the always-loaded file: identity, never-miss rules, routing, commands; CLAUDE.md symlinks to it
-README.md              # humans
-```
-
-`docs/` appears with its first document.
-
-Two rules keep it working, and both are cheap now and expensive later:
-
-- **A folder's index is created in the same change as the folder.** An index retrofitted once the always-loaded file
-  is already over budget gets written to fit a word count rather than to route.
-- **Until the hub exists, the always-loaded file routes to each document under `docs/` directly; once it exists, it
-  routes to `docs/README.md` and to nothing beneath it**, except symptoms an agent meets while
-  already in trouble and that belong to no subtree. Those keep a direct route from the always-loaded file; see
-  `agents-context-docs` for that split.
 
 ## What a Subtree Earns, and When
 
@@ -115,8 +110,8 @@ scope; disagreement with current code is a gap to reconcile, not automatic evide
 
 ## Where a New Document Goes
 
-Place a document by the question it answers. Each entry below says when a document belongs there, where it goes by
-default, and how to write it; a folder's own `README.md` indexes what it holds.
+Place a document by the question it answers and the route readers use today. Use the paths below as examples when
+the project has no convention for that material. Where a folder needs an index, link to it from the reader's route.
 
 - **Project goals: what is this project for, and what will it not do?** Its purpose, success signal, scope, and
   who decides a change, in one owning place: a README section, or a file of its own when the user asks or the goals
@@ -215,9 +210,8 @@ A small repository is complete with the always-loaded file alone. Add, in each c
 02. How-to: when a recurring task's commands outgrow the commands block of the always-loaded file, or a shipped tool
     needs usage beyond its `--help`.
 03. Specification: when accepted intended behavior needs a durable contract across design or implementation work.
-04. Findings: on the first non-obvious gotcha worth keeping, as `findings.md` with its symptom index, routed in the
-    same change, because an unindexed finding is unreachable at need. This is the specific case of the general rule:
-    **every folder added here gets its index in the same change.**
+04. Findings: on the first non-obvious gotcha worth keeping, give it a route keyed to the symptom readers meet.
+    Add a symptom index when readers have several findings to choose from.
 05. Design, then implementation plan, then decision record: each on first need, the record only where its entry
     above allows one.
 06. Working notes: when multi-session or multi-lane work needs durable state; add the rule from the always-loaded file
