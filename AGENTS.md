@@ -101,10 +101,12 @@ often, and agents act on these documents. Keep every change passing these checks
   the group folder. A name therefore repeats its group's subject where the job needs it, as `python-testing` does
   in `python/`. When a scope change makes a name inaccurate, raise a rename.
 - **Then make it easy to remember.** Reuse the collection's job words, so that knowing one name predicts its
-  siblings: `-review` for judging finished work, `-debugging` for finding a failure's cause, `-testing`, `-style`,
-  `-development` for building with a project or framework, and `writing-<artifact>` for producing a document.
-  Spell the job out in words people already say for it, in two or three words, and name a job rather than a
-  person or a phrase addressed to the agent.
+  siblings: `-review` for judging one finished change or artifact, `-audit` for judging a whole set,
+  `-debugging` for finding a failure's cause, `-testing`, `-style`, `-development` for building with a project or
+  framework, `-architecture` for how a system or set is organized, `-standards` for a policy that artifacts must
+  meet, and `writing-<artifacts>`, plural, for producing a kind of document. Spell the job out in words people
+  already say for it, in as few words as keep the name accurate, and name a job rather than a person or a phrase
+  addressed to the agent.
 - **Weigh a rename against its readers.** Other skills and this repository's documents cite a skill by name.
   Rename only when the old name misleads, in its own commit, and update every reference here in that commit.
 - **By coupling.** Agent-agnostic skills go in a subject group at the root. A skill that works with only one agent,
