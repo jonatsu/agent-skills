@@ -240,6 +240,18 @@ bands and `brooks-health`'s finding caps into the same script.
 
 Each part is missing material in a skill that exists, with the sources to fill it from.
 
+### Move `context-architecture` into Documentation
+
+Move [`context-architecture`](agent-context/context-architecture/SKILL.md) into `documentation/` and make it the
+guide for structuring documentation sets for people and agents. Apply its rules for navigation, document
+placement, and ownership to human entry points as well as agent instruction files. Keep agent-specific routing
+guidance for projects that need it. Update skill descriptions and references so `context-architecture` handles
+the design of the documentation set, `developer-docs-structure-audit` handles focused audits of existing developer
+docs, and `writing-documentation` handles individual human-facing documents.
+
+Close when the moved skill guides a new contributor from the README to the right procedure and an agent from
+`AGENTS.md` to the guidance for the same task. Raised 2026-12-10.
+
 ### Crypto and FIPS Depth for the Yocto Security Set
 
 `yocto-security-hardening` routes to `meta-wolfssl` as the FIPS-capable option and states its GPL-2.0/commercial
