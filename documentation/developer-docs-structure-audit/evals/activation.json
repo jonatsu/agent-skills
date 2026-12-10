@@ -1,0 +1,49 @@
+{
+  "skill_name": "developer-docs-structure-audit",
+  "mode": "client-selected activation",
+  "run_contract": {
+    "supply_candidate_skill_path": false,
+    "execution": "Register the skill alongside the neighboring documentation skills. Run only with an authorized model and repetition budget. Record whether the client selected this skill when its trace exposes selection."
+  },
+  "cases": [
+    {
+      "id": "scattered-contributor-setup",
+      "prompt": "The setup steps are spread between our README, contributor guide, and wiki. Start where a new contributor would and tell me what to fix first.",
+      "should_trigger": true,
+      "reason": "The request asks to find barriers along an existing contributor path.",
+      "expected_behavior": ["trace contributor setup from its entry point", "recommend one authoritative procedure"]
+    },
+    {
+      "id": "sidebar-and-page-coverage",
+      "prompt": "We inherited a public API docs site. Compare the sidebar to the pages it actually exposes, especially the guides for webhooks, and tell us what readers cannot find.",
+      "should_trigger": true,
+      "reason": "The request asks to reconcile navigation with existing content and identify coverage gaps.",
+      "expected_behavior": ["check rendered navigation against available pages", "mark gaps the available evidence cannot establish"]
+    },
+    {
+      "id": "inventory-before-migration",
+      "prompt": "Before we migrate our SDK docs, inventory the whole set, check where our existing tutorial and reference sections mislead readers, and prioritize changes we can ship separately.",
+      "should_trigger": true,
+      "reason": "The request asks for a full-set assessment and a reorganization plan.",
+      "expected_behavior": ["use the full-set audit reference", "order proposed work by reader impact"]
+    },
+    {
+      "id": "rewrite-one-tutorial",
+      "prompt": "Please rewrite docs/tutorials/first-deploy.md so its steps are easier to follow. Preserve the existing links and placement.",
+      "should_trigger": false,
+      "reason": "The request concerns writing one existing page."
+    },
+    {
+      "id": "design-new-docs-tree",
+      "prompt": "This project has no docs yet. Propose a documentation layout for package users and contributors and show what should live where.",
+      "should_trigger": false,
+      "reason": "The request asks to design a new documentation set."
+    },
+    {
+      "id": "test-command-accuracy",
+      "prompt": "Run the existing installation guide on our test machine and check whether each command still works on the current release.",
+      "should_trigger": false,
+      "reason": "The request asks to verify technical accuracy and execution."
+    }
+  ]
+}
