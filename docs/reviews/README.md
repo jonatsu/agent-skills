@@ -6,5 +6,7 @@ measurement of how agents use the skills. Write one only when a later decision w
 
 ## Records
 
+- [Project quality skill review](2026-12-10-project-quality.md): checks for onboarding, documentation,
+  project organization, architecture, and clear goals.
 - [Skill usage since the October renaming](2026-11-16-skill-usage.md): which skills Claude Code loaded from
   2026-10-08 to 2026-11-16, counted from 1,245 transcripts.
