@@ -130,7 +130,7 @@ When the left changes, update the right in the same change.
 The always-loaded instruction file (the `AGENTS.md` or `CLAUDE.md` an agent loads in every session) routes to
 `docs/README.md` and to the findings and scoped-instruction files above; it does not
 enumerate the genres beneath the hub. Which documents exist and how they are organized is the
-`context-architecture` skill's job. Its worked default layout puts findings in `docs/findings.md`, split into
+`documentation-architecture` skill's job. Its worked default layout puts findings in `docs/findings.md`, split into
 `docs/findings/` once it passes 2,000 words, and an existing repository convention wins over both.
 
 Keep Stack, Commands, and Layout: they are the orientation `SKILL.md` requires, one line per fact. Delete other

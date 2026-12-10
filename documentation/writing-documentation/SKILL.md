@@ -143,8 +143,8 @@ Put the document where its intended reader would look for the answer it owns.
    system or change. Keep the project's naming conventions. Link to the owning page from other relevant entry points.
 4. **Create structure when it helps readers choose.** Group related documents by concern, type, or both when the route
    is clear and consistent. If no convention fits and a new layout is needed, propose the smallest layout that serves
-   the tasks and agree it with the user. Consult `context-architecture` for a worked example at that point. Apply its
-   complete layout when the user explicitly chooses it. Create each folder when it has material to hold.
+   the tasks and agree it with the user. Consult `documentation-architecture` for a worked example at that point.
+   Apply its complete layout when the user explicitly chooses it. Create each folder when it has material to hold.
 
 Examples of how scope affects placement:
 

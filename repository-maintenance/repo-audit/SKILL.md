@@ -59,7 +59,7 @@ Run each scan in the focus and change nothing:
 
 Report each finding in [the shape step 5 sets](#5-report), with its path and remediation, and never with a
 secret's value. When the audit should also
-check whether the README or other documents are still true, run `context-architecture`'s truth audit beside it.
+check whether the README or other documents are still true, run `documentation-architecture`'s truth audit beside it.
 
 The hygiene audit is done when every scan in the focus has run, or is reported as not run with its reason. Each
 finding must also name its path and remediation.

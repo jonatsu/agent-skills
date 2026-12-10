@@ -155,7 +155,7 @@ Resolve the artifact path in this order:
 3. Follow a governing artifact's companion-document map.
 4. Follow a documented repository convention.
 5. Follow one clear convention established by existing specs.
-6. Otherwise propose `docs/<name>-spec.md`, its place in `context-architecture`'s default layout, and ask once.
+6. Otherwise propose `docs/<name>-spec.md`, its place in `documentation-architecture`'s default layout, and ask once.
 7. Outside a repository, ask for a destination.
 
 Use two or three descriptive kebab-case words for the fallback name. For a modular spec, put the overview at

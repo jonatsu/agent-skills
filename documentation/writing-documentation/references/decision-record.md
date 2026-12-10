@@ -56,7 +56,7 @@ Common patterns appear in these forms:
 | Dated | `2026-03-11-store-reports-in-object-storage.md` |
 
 Where no convention exists, use `docs/decisions/` with zero-padded sequential Markdown files, as
-`context-architecture`'s default layout does. Match the markup of the surrounding documentation set, not this
+`documentation-architecture`'s default layout does. Match the markup of the surrounding documentation set, not this
 default, when the two differ.
 
 ## Format Standards

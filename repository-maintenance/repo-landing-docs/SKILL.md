@@ -1,6 +1,6 @@
 ---
 name: repo-landing-docs
-description: "Write, refresh, or critique a repository's landing documents from bundled templates (README, docs landing page, CONTRIBUTING, SECURITY, CODE_OF_CONDUCT, SUPPORT, GOVERNANCE, FUNDING.yml, CHANGELOG, ROADMAP, LICENSE, issue and pull request templates). Use when a repository needs one of these, when its README reads flat or template-filled, when its landing docs need refreshing, or when someone asks whether one is good. Not for a standalone quickstart page (developer-quickstart-guide), tutorials, how-tos, references, or runbooks (writing-documentation), for checking whether their claims are still true (context-architecture), or for config files and hooks (repo-setup)."
+description: "Write, refresh, or critique a repository's landing documents from bundled templates (README, docs landing page, CONTRIBUTING, SECURITY, CODE_OF_CONDUCT, SUPPORT, GOVERNANCE, FUNDING.yml, CHANGELOG, ROADMAP, LICENSE, issue and pull request templates). Use when a repository needs one of these, when its README reads flat or template-filled, when its landing docs need refreshing, or when someone asks whether one is good. Not for a standalone quickstart page (developer-quickstart-guide), tutorials, how-tos, references, or runbooks (writing-documentation), for checking whether their claims are still true (documentation-architecture), or for config files and hooks (repo-setup)."
 license: MIT
 compatibility: Requires the plain-language-writing skill, which owns the sentences of every landing document this skill writes.
 metadata:
@@ -19,7 +19,7 @@ serve a visitor who has a specific question, such as how to report a vulnerabili
 - `writing-documentation` owns tutorials, how-to guides, references, explanations, runbooks and decision
   records.
 - `repo-setup` owns configuration files, hooks, and the repository bootstrap that calls this skill.
-- `context-architecture` owns the truth audit that checks a document's claims against the tree.
+- `documentation-architecture` owns the truth audit that checks a document's claims against the tree.
 - `plain-language-writing` owns the sentences. Load it before drafting prose, and finish with its reader-ready pass
   as well as this skill's Before Delivery checks.
 - `markdown-rewrap-and-checks` owns mechanical Markdown work. Where the repository wraps lines with trailing-backslash hard
@@ -30,7 +30,7 @@ who has not yet chosen the project. "Write for a Stranger" applies the understan
 door needs, and `plain-language-writing` applies it to each sentence.
 
 A review request splits by what is being judged. "Does it read well" is this skill; "is it still true" is
-`context-architecture`'s truth audit. A thorough review wants both.
+`documentation-architecture`'s truth audit. A thorough review wants both.
 
 ## Iron Law
 
@@ -55,7 +55,7 @@ the result is uniformly flat because nothing in it was chosen.
   framing, not the facts. Done when every accurate claim of the original survives or is listed as cut with its
   reason. Every Before Delivery item must pass too.
 - **Critique.** Report as [Critique Report](#critique-report) describes. Judge quality only, and route factual
-  verification to `context-architecture`'s truth audit. Done when every section is mapped to a question or
+  verification to `documentation-architecture`'s truth audit. Done when every section is mapped to a question or
   reported as answering none.
 
 Return text or a diff for an existing file unless the user asked for an in-place edit.
@@ -169,7 +169,7 @@ A critique judges how well each file answers its visitor's questions, and change
      stranger cannot follow, or template filler.
    - **Consider**: an optional improvement. Report at most five, and say how many you left out.
 4. **Unverified**: each claim whose truth the critique cannot judge, such as a command or a contact, left for
-   `context-architecture`'s truth audit.
+   `documentation-architecture`'s truth audit.
 5. **Next checks**: that truth audit, and any check from the file's reference still to run.
 6. **What holds**, only when something specific should survive a rewrite: at most two sentences, with its
    location.

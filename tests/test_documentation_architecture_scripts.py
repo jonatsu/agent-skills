@@ -1,4 +1,4 @@
-"""Behavioral tests for Context Architecture's bundled checker."""
+"""Behavioral tests for Documentation Architecture's bundled checker."""
 
 from __future__ import annotations
 
@@ -10,7 +10,7 @@ from pathlib import Path
 
 from skill_locator import skill_directory
 
-CHECK_SCRIPT = skill_directory("context-architecture") / "scripts" / "check-context-architecture.py"
+CHECK_SCRIPT = skill_directory("documentation-architecture") / "scripts" / "check-documentation-architecture.py"
 
 EXIT_OK = 0
 EXIT_FINDINGS = 1

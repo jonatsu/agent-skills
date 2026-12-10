@@ -100,7 +100,7 @@ including this file, whichever agent or skill writes it.>
 ## Documentation
 
 \<Delete if the repository has no `docs/` tree yet. Otherwise route to the hub once rather than inlining
-what belongs in a genre beneath it. `context-architecture` owns which documents exist and how they are
+what belongs in a genre beneath it. `documentation-architecture` owns which documents exist and how they are
 organized; point here, do not enumerate genres.>
 
 - Read when you need durable documentation beyond this file: [`docs/README.md`](docs/README.md) routes by
@@ -119,7 +119,7 @@ than a route.>
 tier, each holding the measurements, superseded arrangements, and reasoning behind the rules above.
 
 Index them by symptom rather than by subject. An agent that recognizes what it is looking at will open the
-entry; an agent reading a list of topics has no reason to. `context-architecture`'s worked default layout puts
+entry; an agent reading a list of topics has no reason to. `documentation-architecture`'s worked default layout puts
 these in `docs/findings.md`, split into `docs/findings/` once it passes 2,000 words; an existing repository
 convention wins.>
 

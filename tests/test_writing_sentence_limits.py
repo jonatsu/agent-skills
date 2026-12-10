@@ -15,7 +15,7 @@ from skill_locator import skill_directory
 
 CANONICAL = ("plain-language-writing", "SKILL.md")
 COPIES = (
-    ("context-architecture", "references/writing-rules.md"),
+    ("documentation-architecture", "references/writing-rules.md"),
     ("agents-context-docs", "SKILL.md"),
     ("writing-prompts", "SKILL.md"),
     ("session-handoff", "SKILL.md"),

@@ -145,8 +145,8 @@ Report missing or conflicting answers with their effect on a decision. A short R
 
 Common findings: setup steps that fail on a clean checkout; a README that describes features the code no longer has;
 no architecture description, so every newcomer reverse-engineers the layout; accurate steps split across pages with
-no complete procedure. `context-architecture` checks docs for truth in depth, `repo-landing-docs` the README and other landing
-documents, and `writing-documentation` guides and references.
+no complete procedure. `documentation-architecture` checks docs for truth in depth, `repo-landing-docs` the README
+and other landing documents, and `writing-documentation` guides and references.
 
 ## Sources
 

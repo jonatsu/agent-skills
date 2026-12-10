@@ -237,7 +237,7 @@ Resolve the artifact path in this order:
 3. Follow a governing artifact's companion-document map.
 4. Follow a documented repository convention.
 5. Follow one clear convention established by existing artifacts.
-6. Otherwise propose `docs/design/<name>.md`, its place in `context-architecture`'s default layout, and ask
+6. Otherwise propose `docs/design/<name>.md`, its place in `documentation-architecture`'s default layout, and ask
    once.
 7. Outside a repository, ask for a destination.
 

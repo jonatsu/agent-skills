@@ -26,7 +26,7 @@ load its specialist if available. Merge the specialist's findings into this repo
 - code practice, such as naming, size, duplication, and errors: `coding-standards`;
 - the structure of the system, its module dependencies and domain boundaries: `architecture-review`;
 - settling or revising unclear or conflicting project goals with the user: `defining-goals`;
-- whether docs are still true, and how the docs are laid out: `context-architecture`;
+- whether docs are still true, and how the docs are laid out: `documentation-architecture`;
 - the README and other landing documents: `repo-landing-docs`;
 - guides, references, and runbooks: `writing-documentation`;
 - a command-line tool or the project's task commands: `cli-ui-ux`;

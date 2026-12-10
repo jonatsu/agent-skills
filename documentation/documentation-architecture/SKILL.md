@@ -1,12 +1,12 @@
 ---
-name: context-architecture
+name: documentation-architecture
 description: "Design, restructure, or audit a repository's documentation system for agents and maintainers: document layout, genres, routing, sharding, and walk-test measurement. Also checks whether docs, from one README to the whole tree, are still true: stale claims, duplicated or unowned facts, and plans whose status misleads. When a repository has no layout, proposes one that fits. Instruction-file internals route to agents-context-docs."
 license: MIT
 metadata:
   author: Joonas Onatsu
 ---
 
-# Context Architecture
+# Documentation Architecture
 
 Build the smallest repository documentation system that lets a cold-started reader orient, act, and report
 using only the files present. The reader is usually an agent and often a new maintainer, and both are served by
@@ -116,7 +116,7 @@ Five concerns, in order of leverage. Topology is deliberately last.
 
 ## Enforcement
 
-Run `scripts/check-context-architecture.py <repository-root>` after any change and resolve every finding. It
+Run `scripts/check-documentation-architecture.py <repository-root>` after any change and resolve every finding. It
 measures the system level: documents no structural route reaches, routing entries without a trigger condition,
 and line-number references that rot. The default structural route is a list item that links a document: every
 Markdown document link in a list item routes, whether the item opens with the link and says what the document holds
