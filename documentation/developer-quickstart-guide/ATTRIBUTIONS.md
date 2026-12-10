@@ -14,4 +14,5 @@ Keep the copyright and permission notices in [LICENSE.upstream](LICENSE.upstream
 - Version: `2c2141c7655843b08adfe98bb96f29c852d5729d`
 
 The skill adapts the upstream first-success workflow, page pattern, and clean-environment verification for
-writing and auditing a developer quickstart.
+writing and auditing a developer quickstart. The cases in `evals/` adapt the upstream behaviour cases and trigger
+queries, graded against this skill's rules.

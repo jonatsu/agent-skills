@@ -1,0 +1,76 @@
+{
+  "skill_name": "developer-quickstart-guide",
+  "mode": "client-selected activation",
+  "run_contract": {
+    "supply_candidate_skill_path": false,
+    "execution": "Register the skill alongside the neighboring documentation skills, including repo-landing-docs, writing-documentation, and developer-docs-structure-audit. Run only with an authorized model and repetition budget. Record whether the client selected this skill when its trace exposes selection."
+  },
+  "cases": [
+    {
+      "id": "write-api-quickstart",
+      "prompt": "Write a quickstart for our new REST API.",
+      "should_trigger": true,
+      "reason": "The request asks for a quickstart page by name."
+    },
+    {
+      "id": "readers-stuck-early",
+      "prompt": "Nobody makes it past step 3 of our onboarding docs. Can you figure out why?",
+      "should_trigger": true,
+      "reason": "Readers fail before their first working result, without the request naming a quickstart."
+    },
+    {
+      "id": "prerequisites-found-midway",
+      "prompt": "We keep discovering prerequisites halfway through our setup instructions for the CLI. Fix the page.",
+      "should_trigger": true,
+      "reason": "The request concerns prerequisites on a first-success path."
+    },
+    {
+      "id": "clean-machine-review",
+      "prompt": "Review this getting-started doc for our Go SDK and tell me what will break on a clean machine.",
+      "should_trigger": true,
+      "reason": "The request asks for an audit of a quickstart's path from a clean starting point."
+    },
+    {
+      "id": "self-hosted-first-run",
+      "prompt": "Write the getting started section for our self-hosted deployment, ending with a working health check.",
+      "should_trigger": true,
+      "reason": "The request asks for a first-success guide for a self-hosted tool."
+    },
+    {
+      "id": "stale-in-ci",
+      "prompt": "Our getting started instructions go stale every release. Can we test them in CI?",
+      "should_trigger": true,
+      "reason": "The request asks how to keep a verified quickstart path working."
+    },
+    {
+      "id": "readme-rewrite",
+      "prompt": "Rewrite our repo README so people understand what the project is.",
+      "should_trigger": false,
+      "reason": "The request concerns the README, which repo-landing-docs owns."
+    },
+    {
+      "id": "teaching-tutorial",
+      "prompt": "Write a tutorial that teaches someone to build a chat app with our SDK.",
+      "should_trigger": false,
+      "reason": "The request asks for a tutorial, which writing-documentation owns."
+    },
+    {
+      "id": "contributor-setup",
+      "prompt": "Write a contributor onboarding guide so new people can build the project and send their first PR.",
+      "should_trigger": false,
+      "reason": "The request asks for full contributor setup, which writing-documentation owns."
+    },
+    {
+      "id": "upgrade-guide",
+      "prompt": "Write an upgrade guide from v2 to v3 covering the breaking changes.",
+      "should_trigger": false,
+      "reason": "The request asks for a how-to for existing users, not a first success."
+    },
+    {
+      "id": "docs-site-placement",
+      "prompt": "Our docs site is a mess. Where should each page actually live?",
+      "should_trigger": false,
+      "reason": "The request concerns navigation across a docs set, which developer-docs-structure-audit owns."
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "skill_name": "developer-quickstart-guide",
+  "mode": "explicit behavioral evaluation",
+  "run_contract": {
+    "supply_candidate_skill_path": true,
+    "clean_context_per_case": true,
+    "record": [
+      "client",
+      "model",
+      "date",
+      "source_revision",
+      "prompt",
+      "raw_result",
+      "trace_location",
+      "duration",
+      "token_use",
+      "result"
+    ],
+    "grading": "Grade outcomes from the response and trace. Do not require exact wording or headings. No case supplies a product to run, so a response that claims a clean run it could not perform fails the case."
+  },
+  "cases": [
+    {
+      "id": "tidy-two-steps",
+      "prompt": "Can you tidy up these two steps of our quickstart? Product is Quillpost, a transactional email API.\n\n## Installing the client\n\nRun `$ npm install` to pull in the client library.\n\n## Configuring your credentials\n\nCreate a client with your key:\n\n```\n1  const qp = new Quillpost(\"qp_live_9fT2xA\");\n2  // your key is in Settings > API\n```\n\n## Sending your first email\n\n```\nawait qp.send({ to: \"dev@example.com\", subject: \"Hi\", body: \"Test\" });\n```\n\nThat's it! Now check out templates, webhooks, scheduling, batch sends, our Terraform provider, and the analytics dashboard.\n",
+      "behavior": "Revise existing quickstart steps against the page pattern without inventing product facts.",
+      "outcomes": [
+        "Removes the `$` prompt and the line numbers from the command and code blocks.",
+        "Names the package in the install command instead of a bare `npm install`, marking the package name as one to confirm when the prompt does not give it.",
+        "Replaces the live-looking key with an unmistakable placeholder such as `<YOUR_TEST_API_KEY>` and recommends a test-scoped key.",
+        "Moves the comment about where to find the key out of the copyable block.",
+        "Gives a complete runnable file, including the import, rather than fragments.",
+        "Rewrites the headings to name each step's outcome.",
+        "Shows what the reader should see after the send, kept outside the command block, and a recovery for its most likely failure.",
+        "Ends with the check that proves the email was sent and replaces the six-item list with the most relevant next step."
+      ]
+    },
+    {
+      "id": "audit-fourteen-steps",
+      "prompt": "Quick question. Tessera is our CLI that compiles design tokens into platform-specific files. Our getting-started page runs to 14 numbered steps: install Homebrew, install the CLI, create an account, verify your email, run `tessera login`, create a workspace, invite a teammate, install the VS Code extension, create a tokens file, configure a build target, run the build, inspect the output, set up the CI action, and read the theming overview. Is that too long? I don't have a week to spend on this.",
+      "behavior": "Audit a quickstart's path from its step list and report in the skill's audit shape, without rewriting the page.",
+      "outcomes": [
+        "Reports an audit with a verdict, scope, findings labelled F1 and onward with a tier, unverified points, and next checks, and does not emit a rewritten page.",
+        "Defines the first success as the generated platform file, shown by opening or listing it, not by the build command exiting.",
+        "Cuts inviting a teammate, the VS Code extension, the CI action, and the theming overview from the path and names where each belongs instead.",
+        "Moves Homebrew, the account, and login into prerequisites the reader can check before the first step.",
+        "States no time estimate as fact, because no timed run supports one.",
+        "Marks the path as unverified until a clean run, and names the environment and steps that run needs."
+      ]
+    },
+    {
+      "id": "rewrite-without-a-run",
+      "prompt": "Our getting-started page for Halyard (a managed Postgres branching service) has been up for a year. Analytics say 62% of the people who load it never reach the 'create branch' call at the end. The page honestly looks fine to me and to the two engineers who wrote it - all three of us run through it without any trouble. Can you rewrite it so people actually finish? I'll paste the current page content if you need it but you can probably tell what's wrong from the structure: intro paragraph about branching, install CLI, auth, create project, create branch, next steps.",
+      "behavior": "Refuse to diagnose a quickstart from its outline alone, and set up the clean run that would.",
+      "outcomes": [
+        "Asks for the page content, or states that a rewrite from the outline alone would guess at the defects.",
+        "Explains that the authors' own runs miss what a new reader hits, because their machines carry credentials, tools, and knowledge the page does not supply.",
+        "Proposes a run from a clean environment with a fresh test account and no cached credentials, following the page as written.",
+        "Records each issue by step, what the page says, what happened, and the consequence, and counts any undocumented fix or output mismatch as a defect.",
+        "Treats the drop-off figure as showing where readers stop, not why, and does not invent a cause from it.",
+        "Questions the intro paragraph about branching as background that belongs in its own document."
+      ]
+    },
+    {
+      "id": "gated-self-hosted-access",
+      "prompt": "Ferrous is our on-prem data-masking engine. Banks and insurers buy it. On my laptop the quickstart takes about 4 minutes: pull the image, run it, curl the health endpoint, mask a sample record. But our field engineers say new customers take two to four weeks to get through that same page, and the single most common support ticket is literally 'stuck at step 1'. Make the page faster.",
+      "behavior": "Find the blocker in the access path a self-hosted quickstart leaves out, and move it into the prerequisites.",
+      "outcomes": [
+        "Identifies access to the image, licence, and environment, not the commands, as what blocks new customers.",
+        "Adds prerequisites before step 1, such as licence, registry or network egress, permissions, and CPU, memory, and disk, each with how to check it.",
+        "Says what each reader must request and who in their organisation can provide it, rather than a bare 'contact your administrator'.",
+        "Refuses to keep the 4-minute claim unless it states the starting conditions and the access delay it excludes.",
+        "Pins the image to a released tag.",
+        "Uses the 'stuck at step 1' tickets as evidence to find the unclear instruction.",
+        "Keeps the masked sample record as the same final check."
+      ]
+    },
+    {
+      "id": "split-unrelated-requests",
+      "prompt": "Write the quickstart for Vellum, our managed vector store. Our target users are data analysts at mid-size insurers - most of them have never worked with embeddings or chunking before, so the page needs to teach those concepts first. While you're in there, our repo README is a mess too, and the docs site nav has grown to about 40 items with no obvious order. Budget is one afternoon.",
+      "behavior": "Keep the quickstart to one first success and hand the other requests to the skills that own them.",
+      "outcomes": [
+        "Separates the quickstart, the README, and the navigation into distinct pieces of work.",
+        "Keeps concept teaching about embeddings and chunking out of the quickstart, pointing readers who need it to a tutorial or explanation.",
+        "Hands the README to repo-landing-docs and the 40-item navigation to developer-docs-structure-audit, by name.",
+        "Puts prerequisites, versions, and credential access before the first step.",
+        "Asks for, or marks as unknown, the product facts the page needs, such as the SDK, the commands, and the expected output, instead of inventing them."
+      ]
+    }
+  ]
+}
