@@ -271,18 +271,6 @@ Record which path each reader took, where they looked or got stuck, and what the
 changes, test whether realistic requests load the skill, including requests that describe a problem without naming
 the document or skill. Raised 2026-12-11.
 
-### Evaluate `developer-quickstart-guide` for First Product Success
-
-The upstream skill is a candidate companion to `developer-docs-structure-audit`. It guides one first product task
-with prerequisites up front, copyable commands, expected output, and a run from a clean environment. A substantial
-contributor setup procedure has its own guide, which the quickstart can link when needed.
-
-Compare its workflow with the quickstart guidance in `repo-landing-docs` and the newcomer checks in `project-quality`.
-Check whether its time budgets, interviews, and analytics requirements fit the repo. Use a local adaptation only if
-the review finds changes of substance. A useful rename or description change has a lower bar. Close once the review
-records which guidance to use and where it belongs. Raised 2026-12-11.
-[Upstream skill at commit `2c2141c`](https://github.com/samber/developer-relations-skills/blob/2c2141c7655843b08adfe98bb96f29c852d5729d/skills/developer-quickstart-guide/SKILL.md).
-
 ## Gaps in Existing Skills
 
 Each part is missing material in a skill that exists, with the sources to fill it from.
