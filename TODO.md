@@ -282,7 +282,10 @@ guide for structuring documentation sets for people and agents. Apply its rules 
 placement, and ownership to human entry points as well as agent instruction files. Keep agent-specific routing
 guidance for projects that need it. Update skill descriptions and references so `context-architecture` handles
 the design of the documentation set, `developer-docs-structure-audit` handles focused audits of existing developer
-docs, and `writing-documentation` handles individual human-facing documents.
+docs, and `writing-documentation` handles individual human-facing documents. Until then,
+`developer-docs-structure-audit`'s description names no exclusions, so a request to audit or restructure docs can
+load it, `context-architecture`, or `writing-documentation`; give all three descriptions their exclusions in this
+change.
 
 Close when the moved skill guides a new contributor from the README to the right procedure and an agent from
 `AGENTS.md` to the guidance for the same task. Raised 2026-12-10.
