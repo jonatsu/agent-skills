@@ -251,7 +251,7 @@ that write individual documents, design or audit the documentation set, and revi
   A consistent mix of organization by subject and by document type can work. Check whether a system design, a
   guide to running a debug image on a platform, development environment setup, and an architecture overview with
   diagrams are easy to find for their respective tasks. Agents have reached for the fallback tree too early.
-  Reuse the [placement evaluation](documentation/writing-documentation/evals/behavior.json) to check that behavior.
+  Reuse the [placement evaluation](documentation/documentation-architecture/evals/behavior.json) to check that behavior.
   See the [documentation skills restructure](#restructure-the-documentation-skills) for applying the same
   navigation and ownership principles to people and agents.
 - **Keep the skills and their output focused.** `writing-documentation` has grown long and hard to apply.
@@ -285,10 +285,10 @@ The agreed lineup, all in `documentation/` except where noted:
 
 - **`writing-documentation`**: reader and audience, Diátaxis types, the authority map, general prose and style
   rules, and review. It is the routing hub, with a table naming the specialist skill for each artifact. It gives
-  placement ("Choose the Home and Name") to `documentation-architecture` and release notes to `writing-changelogs`.
-- **`documentation-architecture`**, renamed from `context-architecture` and moved from `agent-context/`: how a
-  docs set is organized for people and agents, covering layout, placement, routing, ownership, the docs landing
-  page, truth audit, and walk test. `agents-context-docs` stays the executor for `AGENTS.md` internals.
+  release notes to `writing-changelogs`.
+- **`documentation-architecture`**: how a docs set is organized for people and agents, covering layout, placement,
+  routing, ownership, truth audit, and walk test. It takes the docs landing page from `repo-landing-docs` in the
+  README slice. `agents-context-docs` stays the executor for `AGENTS.md` internals.
 - **`developer-docs-structure-audit`**: audits the structure of existing developer-facing docs. End-user docs
   have no structure audit yet; decide whether `documentation-architecture`'s audit branch covers them.
 - **`writing-developer-quickstarts`**, renamed from `developer-quickstart-guide`: the developer first-success page.
@@ -310,12 +310,11 @@ Land each slice in its own commit, with exclusions in every description it touch
 upstream where they exist. Do each rename in its own commit with every reference in this repository; dated records
 under `docs/` keep the old names. In order:
 
-1. Move and rename `context-architecture`, and move placement into it from `writing-documentation`.
-2. Slim `writing-documentation` into the hub.
-3. Add `writing-changelogs`.
-4. Add `writing-readmes`, then rename and shrink `repo-landing-docs`.
-5. Add `docs-code-sample-standards`.
-6. Rename `developer-quickstart-guide`.
+1. Slim `writing-documentation` into the hub.
+2. Add `writing-changelogs`.
+3. Add `writing-readmes`, then rename and shrink `repo-landing-docs`.
+4. Add `docs-code-sample-standards`.
+5. Rename `developer-quickstart-guide`.
 
 Hand agent-setup one batch at the end, timed with the push that carries the renames: `skills/kasetto/base.yaml`
 lists `context-architecture` and `repo-landing-docs` as direct, the `technical-writer` agent templates and the

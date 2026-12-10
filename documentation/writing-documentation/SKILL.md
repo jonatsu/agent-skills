@@ -1,6 +1,6 @@
 ---
 name: writing-documentation
-description: "Design, draft, review, or restructure documentation so its reader understands or acts on the first pass. Use for tutorials, how-to guides, references, explanations, and sorting content by Diátaxis type; specs, PRDs, SRSs, and design documents alongside the skill owning their content; decision records, ADRs, release notes, runbooks, onboarding, issue and pull or merge request descriptions, and matching a docs set's house style. Not for READMEs, docs landing pages, or files such as CONTRIBUTING or CHANGELOG (repo-landing-docs), quickstarts (developer-quickstart-guide), or sentence-level editing (plain-language-writing)."
+description: "Design, draft, review, or restructure documentation so its reader understands or acts on the first pass. Use for tutorials, how-to guides, references, explanations, and sorting content by Diátaxis type; specs, PRDs, SRSs, and design documents alongside the skill owning their content; decision records, ADRs, release notes, runbooks, onboarding, issue and pull or merge request descriptions, and matching a docs set's house style. Not for READMEs, docs landing pages, or files such as CONTRIBUTING or CHANGELOG (repo-landing-docs), quickstarts (developer-quickstart-guide), where a document goes or how a docs set is organized (documentation-architecture), or sentence-level editing (plain-language-writing)."
 license: MIT
 compatibility: Requires the plain-language-writing skill, which owns the sentences of every document this skill shapes.
 metadata:
@@ -129,36 +129,7 @@ Scale every shape this skill describes to the document. A short page, a small re
 light form of a rule. The full forms, such as a reference's per-item fields or a separate Sources section, are for
 documents large enough that their readers need them.
 
-### Choose the Home and Name
-
-Put the document where its intended reader would look for the answer it owns.
-
-1. **Find the existing home.** Follow the reader's route from a README, docs index, site navigation, or component guide.
-   Check nearby documents and what they link to. A consistent route is evidence of a convention even when unwritten.
-   Extend the page that already owns the answer when it can keep the task together.
-2. **Place it by scope.** Follow an explicit destination or an established convention. Place project-wide guidance
-   where the whole audience can reach it. Place component, platform, or workflow guidance with that concern.
-   Use a common collection for designs or decisions when readers already look there.
-3. **Name what readers came for.** Name procedures for the action, overviews for the subject, and designs for the
-   system or change. Keep the project's naming conventions. Link to the owning page from other relevant entry points.
-4. **Create structure when it helps readers choose.** Group related documents by concern, type, or both when the route
-   is clear and consistent. If no convention fits and a new layout is needed, propose the smallest layout that serves
-   the tasks and agree it with the user. Consult `documentation-architecture` for a worked example at that point.
-   Apply its complete layout when the user explicitly chooses it. Create each folder when it has material to hold.
-
-Examples of how scope affects placement:
-
-- Link the authoritative development setup guide from the contributor entry point. Keep prerequisites, commands,
-  verification, and recovery for that task together.
-- Put instructions for running a debug image on a specific platform with that platform's guidance, or where the
-  project collects debugging procedures.
-- Put a design for a proposed change with its subsystem or in the project's design collection. Link to it from the
-  architecture overview when it helps readers follow a change.
-- Put a high-level architecture overview where readers arrive to understand the whole system. Keep its diagrams
-  with the explanation, and link to subsystem documents for detail.
-
-Walk from the intended entry point to the answer before calling the placement done. Check for misleading labels,
-competing copies, and required steps scattered across pages.
+Before choosing where a new document goes or what to call it, load `documentation-architecture`.
 
 ### Shape the Document
 

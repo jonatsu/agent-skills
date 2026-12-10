@@ -1,6 +1,6 @@
 ---
 name: documentation-architecture
-description: "Design, restructure, or audit a repository's documentation system for agents and maintainers: document layout, genres, routing, sharding, and walk-test measurement. Also checks whether docs, from one README to the whole tree, are still true: stale claims, duplicated or unowned facts, and plans whose status misleads. When a repository has no layout, proposes one that fits. Instruction-file internals route to agents-context-docs."
+description: "Design, restructure, or audit how a project's documentation is organized for people and agents: which documents exist, where each one lives, how readers reach it from a README, docs site, or AGENTS.md, and who owns each fact. Use when deciding where a new document goes or what to call it, proposing a docs layout, fixing docs that agents or readers route to wrongly, or checking whether docs are still true: stale claims, duplicated facts, and plans whose status misleads. Not for writing one document (writing-documentation), auditing an existing developer docs set's navigation and coverage (developer-docs-structure-audit), or the content of AGENTS.md or CLAUDE.md (agents-context-docs)."
 license: MIT
 metadata:
   author: Joonas Onatsu
@@ -9,16 +9,20 @@ metadata:
 # Documentation Architecture
 
 Build the smallest repository documentation system that lets a cold-started reader orient, act, and report
-using only the files present. The reader is usually an agent and often a new maintainer, and both are served by
-the same design. Documentation is a retrieval system competing for a finite attention budget, not a document
-set: judge every choice by the expected cost of assembling sufficient, correct context for a task, plus the
-maintenance cost of keeping that assembly correct as the repository changes.
+using only the files present. The reader may be a person arriving at a README, docs landing page, or site
+navigation, or an agent loading the always-loaded instruction file; one design serves both. Documentation is a
+retrieval system competing for a finite attention budget, not a document set: judge every choice by the expected
+cost of assembling sufficient, correct context for a task, plus the maintenance cost of keeping that assembly correct
+as the repository changes.
 
 ## Scope and Ownership
 
-This skill owns the system level: which documents exist, the genre each belongs to, how the always-loaded instruction
-file (the `AGENTS.md` or `CLAUDE.md` an agent loads in every session) routes to them, when to shard, whether they still
-tell the truth, and how the whole is measured. Instruction-file internals (writing and maintaining
+This skill owns how a project's documentation is organized: which documents exist, the genre each belongs to, where
+each lives, how people reach it from a README, docs landing page, or site navigation, how agents reach it from the
+always-loaded instruction file (the `AGENTS.md` or `CLAUDE.md` an agent loads in every session), when to shard, whether
+the documents still tell the truth, and how the whole is measured. Writing one document belongs to
+`writing-documentation`, and auditing an existing developer docs set from its readers' paths belongs to
+`developer-docs-structure-audit`. Instruction-file internals (writing and maintaining
 `AGENTS.md`/`CLAUDE.md` content, scoped instructions, `llms.txt`) belong to `agents-context-docs`; invoke it as the
 executor for those files. Extracting a repeated procedure into a skill belongs to `skill-forge`.
 
@@ -33,8 +37,8 @@ existing repository's established conventions outrank this skill's defaults.
   placement conventions. Propose the smallest layout that gives each task an owning page and a route to it. Agree on
   that layout with the user. For examples after checking the project, see [Worked layout](references/default-layout.md).
   Use the full example when the user chooses it. Create files and folders as material needs a home, and hand off
-  instruction-file creation to `agents-context-docs`. For one new document, follow the route for its task and propose a
-  home when no convention fits.
+  instruction-file creation to `agents-context-docs`.
+- **Place one document:** a new document needs a home and a name. Follow "Place One Document" below.
 - **Restructure:** an existing context system misroutes, bloats, or mixes genres unmarked. Diagnose against the model
   below before moving anything; propose structural moves rather than silently applying them, and preserve
   stable anchors other documents cite.
@@ -56,6 +60,38 @@ existing repository's established conventions outrank this skill's defaults.
 
 Read [references/writing-rules.md](references/writing-rules.md) before writing or reviewing any agent-facing
 document in any branch.
+
+## Place One Document
+
+Put the document where its intended reader would look for the answer it owns.
+
+1. **Find the existing home.** Follow the reader's route from a README, docs index, site navigation, or component guide.
+   Check nearby documents and what they link to. A consistent route is evidence of a convention even when unwritten.
+   Extend the page that already owns the answer when it can keep the task together.
+2. **Place it by scope.** Follow an explicit destination or an established convention. Place project-wide guidance
+   where the whole audience can reach it. Place component, platform, or workflow guidance with that concern.
+   Use a common collection for designs or decisions when readers already look there.
+3. **Name what readers came for.** Name procedures for the action, overviews for the subject, and designs for the
+   system or change. Keep the project's naming conventions. Link to the owning page from other relevant entry points.
+4. **Create structure when it helps readers choose.** Group related documents by concern, type, or both when the route
+   is clear and consistent. If no convention fits and a new layout is needed, propose the smallest layout that serves
+   the tasks and agree it with the user. See the [worked layout](references/default-layout.md) for an example at that
+   point. Apply its complete layout when the user explicitly chooses it. Create each folder when it has material to
+   hold.
+
+Examples of how scope affects placement:
+
+- Link the authoritative development setup guide from the contributor entry point. Keep prerequisites, commands,
+  verification, and recovery for that task together.
+- Put instructions for running a debug image on a specific platform with that platform's guidance, or where the
+  project collects debugging procedures.
+- Put a design for a proposed change with its subsystem or in the project's design collection. Link to it from the
+  architecture overview when it helps readers follow a change.
+- Put a high-level architecture overview where readers arrive to understand the whole system. Keep its diagrams
+  with the explanation, and link to subsystem documents for detail.
+
+Walk from the intended entry point to the answer before calling the placement done. Check for misleading labels,
+competing copies, and required steps scattered across pages.
 
 ## The Model
 

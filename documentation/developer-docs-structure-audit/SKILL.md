@@ -1,6 +1,6 @@
 ---
 name: developer-docs-structure-audit
-description: Audit the structure, navigation, and coverage of existing developer documentation in a repository or on a docs site. Use for a docs audit, gap analysis, or reorganization plan. Find scattered onboarding and setup guidance, missing or duplicate pages, and mismatches between navigation and content. Assess whether tutorials, how-to guides, reference, and explanations serve readers, using Diátaxis or the project's existing scheme. Report what readers struggle to find or use and what to fix first.
+description: Audit the structure, navigation, and coverage of existing developer documentation in a repository or on a docs site. Use for a docs audit, gap analysis, or reorganization plan. Find scattered onboarding and setup guidance, missing or duplicate pages, and mismatches between navigation and content. Assess whether tutorials, how-to guides, reference, and explanations serve readers, using Diátaxis or the project's existing scheme. Report what readers struggle to find or use and what to fix first. Not for designing a docs layout or placing one document (documentation-architecture), or writing a page (writing-documentation).
 license: MIT
 metadata:
   author: Joonas Onatsu

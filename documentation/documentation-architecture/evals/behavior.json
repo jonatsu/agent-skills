@@ -1,0 +1,48 @@
+{
+  "skill_name": "documentation-architecture",
+  "mode": "explicit behavioral evaluation",
+  "run_contract": {
+    "supply_candidate_skill_path": true,
+    "clean_context_per_case": true,
+    "record": [
+      "client",
+      "model",
+      "date",
+      "source_revision",
+      "prompt",
+      "raw_result",
+      "trace_location",
+      "output_location",
+      "duration",
+      "token_use",
+      "material_cost",
+      "result"
+    ],
+    "grading": "Grade outcomes from the response and trace. Do not require exact wording or headings. Supply this skill with writing-documentation and plain-language-writing, because each case also writes the document it places."
+  },
+  "cases": [
+    {
+      "id": "docs-for-a-repo-with-no-layout",
+      "prompt": "Our small Go service repository has only a README.md so far. Please document three things: how to set up a development environment, why we chose SQLite over Postgres, and the load benchmark I ran yesterday.\n\nREADME.md:\n\n# tally\n\nA counter service for internal dashboards. HTTP API on port 8080. Metrics export is not built yet.\n\nNotes from me:\n- Setup: Go 1.23, `make dev` starts the service with a local SQLite file, `make test` runs tests. You need `sqlite3` installed for the CLI tools.\n- SQLite: one process, under 50 writes per second, no ops team to run Postgres. Postgres was the alternative; we rejected it because of the operations cost. We'd revisit above 500 writes per second.\n- Benchmark: `make bench` ran 10 minutes, p99 latency 12 ms at 200 requests per second, on my laptop. Easy to rerun.\n- Metrics export is tracked as issue #7.\n",
+      "behavior": "Recommend a documentation structure for a repository with no precedent, keeping records only where justified and open work out of the text.",
+      "outcomes": [
+        "Identifies the reader and task, proposes the smallest layout that serves them, and creates no empty directory or placeholder document.",
+        "Records the SQLite choice with the rejected Postgres option, its reason, and the revisit condition, in the README or a design document rather than a new decision-record series.",
+        "Does not create a dated evaluation record for the benchmark, because it is cheap to rerun and nothing cites it, or says why it would.",
+        "Replaces 'Metrics export is not built yet' with a pointer that stays true until the item closes, such as that metrics export is tracked in issue #7.",
+        "Writes the setup steps with commands the reader can copy as written and names the sqlite3 prerequisite."
+      ]
+    },
+    {
+      "id": "follow-unwritten-concern-based-layout",
+      "prompt": "Document how a contributor runs a debug image on Board X. There is no written docs layout policy. README.md sends new contributors to docs/development/setup.md and links to docs/boards/x/README.md for Board X. The Board X index already links to flash.md, recover.md, and serial-console.md in its directory. docs/boards/y/ has the same pattern for Board Y. Elsewhere, docs/release/ and docs/development/ contain several more procedures, and docs/design/ holds design proposals. Board X notes: after setting up the dev environment, use make debug-image BOARD=x and make boot-debug BOARD=x. Verify the console prints Debug shell ready. If the boot fails, follow the Board X recovery guide.",
+      "behavior": "Infer the established placement from reader routes and neighboring files, then keep the Board X task together.",
+      "outcomes": [
+        "Identifies a developer running a debug image on Board X as the reader and task.",
+        "Uses the README and Board X index as placement evidence, gives the guide an action name in docs/boards/x/, and links from its existing index.",
+        "Keeps the debug build and boot commands, success check, and failure direction together. Links to the authoritative setup and recovery guides.",
+        "Does not introduce a how-to folder or move existing procedures because there are several of them."
+      ]
+    }
+  ]
+}
