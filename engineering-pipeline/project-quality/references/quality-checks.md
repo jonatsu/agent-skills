@@ -16,32 +16,21 @@ each quality you judge. A question that does not fit the project is skipped with
 
 ## Walk the Scenarios
 
-A scenario is one person doing one task. Walk it as that person: start where they start, use only what they would
-have, and note each point where they would stop, guess, or fail. Those points are the findings; the rest is evidence
-that a quality holds.
+A scenario is one person doing one task. Start where they start and use only what they would have. Record the steps
+attempted, results, and where the reader had to guess, switch documents, or get help. For a live walkthrough, record
+elapsed time and the conditions that affected it, such as a warm cache. If a workaround gets you further, retain the
+original blocker and report the workaround separately.
 
-Run what you can, and record what you ran and its output as the evidence. Run a command in place only when its
-documentation or source shows that it only reads; run every other one in a throwaway copy, with `HOME` pointed inside
-it. A throwaway copy isolates
-files, not the services, accounts, devices, or paths a command reaches, so ask the user before running any command that
-could touch them. The one exception is an install that downloads the project's declared dependencies from its configured
-package index into the copy. A scenario walked only by reading ends as unverified, and its findings are predictions.
-
-- **Clean checkout to working variant.** The walkthrough that crosses every quality. Start state: a fresh clone in a
-  temporary directory, with only the tools the docs say to install, and the second person line's needs, such as
-  another platform, path, or configuration. Follow the docs to a working install, then fit it to those needs.
-  Expected result: it works for that person without editing tracked files the next update replaces, and without
-  facts only the author has. Evidence: each command run and its result, each point where the docs ran out, and each
-  file that had to change.
-- **Newcomer.** Start from a clean checkout and the README. Follow the documented steps to a first successful use,
-  such as a test run, a build, or the tool's main command. Note every step that is missing, wrong, or depends on
-  something only the author's machine has.
-- **Typical change.** Take a real recent change from the history, or an open issue. Find where it belongs from the
-  layout and docs, then trace what it touched or would touch, and which check would catch a mistake.
+- **First use.** Start from the supported entry point for the user, such as a download, web app, or checkout.
+  Follow the published guidance until the user gets the result they came for and can tell it worked. Try recovery
+  from a common mistake when it is safe and relevant.
+- **First contribution.** Start from a clean checkout and the entry point for contributors. Follow the setup steps,
+  locate a representative change, and make it in the isolated copy. Run the relevant check and record what it verified.
+  If a blocker stops the path, trace the change under [Changeable](#changeable) as far as the evidence allows.
 - **Extension.** Take a plausible addition of a kind the project already has more than one of, such as a backend,
   a format, a command, or a rule. Find the seam it goes through and what else must change.
 - **Adapt to another user.** Take a need or environment the author does not have, such as another platform, path, or
-  account. Follow how that user would fit the project to it.
+  account. Follow the steps and verify that the adapted setup works and can survive a routine update.
 - **Maintainer task.** Take a routine upkeep task, such as updating a dependency, cutting a release, or running the
   full checks. Follow it from the docs and task commands alone.
 
@@ -49,6 +38,10 @@ package index into the copy. A scenario walked only by reading ends as unverifie
 
 A reader can tell where a change belongs and what it will touch.
 
+- From the layout and entry points, predict where the change, its guidance, and any helper tool belong.
+  Check those predictions. Can a newcomer tell when to use the helper and how to run it?
+- What rule explains where related files go? Grouping by feature, layer, or a mix can work when the rule is
+  consistent and serves the task. Apply the same test to the docs layout. A folder count alone proves little.
 - Does the top level show the project's parts, and does each have one job a reader can name?
 - Does each file belong clearly to one part, or do some sit where no part owns them?
 - Do the docs, or the layout alone, say what each top-level part is for?
@@ -61,14 +54,17 @@ places.
 
 ## Changeable
 
-A change stays local, and a check catches what it breaks.
+A maintainer can trace a change through clear code boundaries and check what it could break.
 
-- How many parts did the typical change touch, and did each need to change for that change's reason?
+Trace the representative change from its entry point to the code that owns the behavior. Follow the dependencies
+across that boundary and identify which other behavior could break. Look for hidden coupling, such as shared mutable
+state, import cycles, or core rules that depend on a particular interface or storage implementation. Judge the
+structure against the project's goals and complexity. Name the check that would catch a regression or show where
+a gap remains.
+
+- Which parts must change together, and what about the requirement makes that necessary?
 - Is there one command that runs the checks a change needs, and does it pass on a clean checkout?
-- Name one consequential mistake the typical change could make: which existing check would fail on it before
-  release, or would it pass silently?
-- Are the code signs of costly change present: long units, deep nesting, duplicated logic, parts that import each
-  other in a cycle?
+- Does a long unit, deep nesting, or duplicated logic make the change harder to trace or verify?
 - Can a maintainer tell what a part does and why from the code and its comments, without asking the author?
 
 Common findings: a change to one behaviour needs edits in several unrelated places; no automated check covers a
@@ -127,20 +123,29 @@ in the walkthrough, confirms it.
 
 ## Documented
 
-A newcomer can tell what the project is for and get it working, a maintainer finds what a change needs, and every doc
-is correct, complete, and current.
+A newcomer can see where the project is going. Users and contributors can find and follow the guidance for their tasks.
+
+Start at the README and follow the project's route to its goals. State why the project exists, whom it serves, what
+it aims to deliver, where its scope ends, and what evidence would show success. Check that the README, goals, roadmap,
+and stated support agree where they cover the same ground. Distinguish current behavior from a future target.
+Report missing or conflicting answers with their effect on a decision. A short README can hold the answers.
 
 - Does the README say what the project is for and who it is for in its first lines?
 - Do the docs cover installing, starting, and using it, and the reference for its external interface beyond code
   comments?
 - Is there a short description of the architecture: the top-level parts and how they fit?
 - Is each claim still true: commands that run, paths that exist, behaviour the code still has?
-- Is each fact stated once, with other places pointing to it?
+- Does each routine task have one authoritative procedure from prerequisites through completion? Check development
+  setup in particular. Link to shared reference material and keep the steps together.
+- Can a reader spot the needed command, fact, figure, or limit? Use plain terms, explain necessary jargon where
+  it first matters, and flag prose that repeats accessible code or output without explaining a decision.
+- When setup, commands, or behavior change, how does the project check the affected guidance in that same change?
+- Does each fact have one authoritative home that other pages can link to?
 - Do the docs say how to contribute, how to run the checks, and what changed between releases?
 
 Common findings: setup steps that fail on a clean checkout; a README that describes features the code no longer has;
-no architecture description, so every newcomer reverse-engineers the layout; the same instructions in two files that
-disagree. `context-architecture` checks docs for truth in depth, `repo-landing-docs` the README and other landing
+no architecture description, so every newcomer reverse-engineers the layout; accurate steps split across pages with
+no complete procedure. `context-architecture` checks docs for truth in depth, `repo-landing-docs` the README and other landing
 documents, and `writing-documentation` guides and references.
 
 ## Sources
@@ -171,4 +176,4 @@ The qualities are project-level readings of these sources; none of them defines 
 - **Aghajani et al., ICSE 2019**, and **Steinmacher et al., 2015**: Aghajani's taxonomy of documentation issues
   puts correctness, completeness, and being up to date among the problems with what documentation says. Steinmacher's
   review groups the barriers newcomers meet into social interaction, previous knowledge, finding a way to start,
-  documentation, and technical hurdles. The newcomer walkthrough targets the last three.
+  documentation, and technical hurdles. The first-contribution walkthrough targets the last three.

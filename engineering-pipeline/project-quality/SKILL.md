@@ -20,11 +20,12 @@ This skill owns what crosses the project's surfaces: the scenario walkthroughs, 
 interfaces, and docs at once; one report on the whole; a project's quality bar; and fixing approved findings with a
 recheck. It carries everything those jobs need, so it works when no other skill is installed.
 
-Each surface also has a specialist skill. When a surface shows several findings and its skill is available, load it
-for that surface and merge its findings into this report:
+Each surface also has a specialist skill. When a surface shows a consequential finding or several related findings,
+load its specialist if available. Merge the specialist's findings into this report:
 
 - code practice, such as naming, size, duplication, and errors: `coding-standards`;
 - the structure of the system, its module dependencies and domain boundaries: `architecture-review`;
+- settling or revising unclear or conflicting project goals with the user: `defining-goals`;
 - whether docs are still true, and how the docs are laid out: `context-architecture`;
 - the README and other landing documents: `repo-landing-docs`;
 - guides, references, and runbooks: `writing-documentation`;
@@ -41,18 +42,17 @@ author and occasional contributors, who add a new storage backend" are enough.
 
 Take the lines from the request, the project goals, or what the repository shows, and mark an inferred line as
 inferred. Ask the user only when a wrong guess would change a verdict or a consequential decision. Treat the lines as
-working assumptions: revise them when the project changes, and leave user research to the project. A program or an
-agent that calls an interface is judged by that interface's contract, not as a person.
+working assumptions and revise them when the evidence changes. When an agent contributes code, include it in the
+contributor line and follow the instructions it can discover from a fresh session. Judge programs and agents
+that consume an interface against that interface's contract.
 
 ## The Qualities
 
 Each quality has its meaning in a project and the scenario check that proves it. The scenarios, and the questions and
 common findings for each quality, are in [references/quality-checks.md](references/quality-checks.md).
 
-- **Organized.** A reader can tell where a change belongs and what it will touch. Check: take a typical change and
-  name the parts it touches, from the layout and docs alone.
-- **Changeable.** A change stays local, and a check catches what it breaks. Check: trace the same change and count
-  the components it touches, then name the test or check that would catch a regression.
+- **Organized.** A reader can predict where to find or put related code, guidance, and helper tools.
+- **Changeable.** The code has clear boundaries, and a maintainer can trace the effects of a change and check it.
 - **Extensible.** A planned kind of addition goes in without reworking the core. Check: take a plausible extension,
   such as another backend, format, or command, and find where it goes and what else must change.
 - **Adaptable.** Someone else can fit it to their own environment and needs, efficiently and without guesswork.
@@ -60,12 +60,8 @@ common findings for each quality, are in [references/quality-checks.md](referenc
   documented, contained edit is another.
 - **Usable.** Each interface fits the task, explains itself, behaves as expected, is learnable, keeps the user in
   control where it matters, and handles mistakes. Check: walk a typical task through each interface.
-- **Documented.** A newcomer can tell what the project is for and get it working, a maintainer finds what a change
-  needs, and every doc is correct, complete, and current. Check: walk a newcomer from a clean checkout to first use,
-  and walk one maintainer task.
-
-One walkthrough crosses them all: from a clean checkout to a working variant fitted to another user's needs. Run it
-in every full review.
+- **Documented.** Readers can find and understand the project's purpose, scope, and goals. They can follow current
+  guidance to finish their work.
 
 ## Choose the Mode
 
@@ -83,8 +79,9 @@ only what the user approves.
 
 2. Write the two people lines.
 
-3. Choose the scenarios. Prefer real ones: a recent commit for the typical change, an open issue or a TODO entry for
-   the extension or the change of need. Invent one only when the project has none, and say so.
+3. Choose the scenarios from [the walkthroughs](references/quality-checks.md#walk-the-scenarios). In a full review,
+   cover first use and first contribution separately. Prefer a recent change or open issue for the contribution.
+   If you invent a scenario, say so.
 
    When a scenario's surface is too large to read yourself, such as a big docs tree or a toolchain, give it a
    read-only lane that loads that surface's skill and keeps the execution limits of step 4. Treat what the lane
@@ -92,21 +89,25 @@ only what the user approves.
    surfaces yourself. `dispatching-subagents` covers running the lanes. Without subagents, read the surface
    yourself as far as the scenario needs, and name in the report what you did not cover.
 
-4. Walk each scenario as the reference describes. Run a command in place only when its documentation or source shows
-   that it only reads, such as `sha256sum -c` or `git log`. Run every other documented command in a throwaway copy, with
-   `HOME` and any install target pointed inside the copy, and treat a probe such as `--help` as a run, since a tool
-   without an argument parser runs in full. When unsure, use the copy. Installs may download the project's declared
-   dependencies from its configured package index into that copy; ask before any other command that could reach a
-   service, an account, a device, or a path outside it. Where running is unsafe or not authorized, walk by reading.
+4. Walk the scenarios within the authority granted for the review. Run a command in place only when its documentation
+   or source shows it has no side effects. Run other commands, including uncertain `--help` probes, in an isolated
+   copy. Point `HOME` and install targets into the copy. Keep test changes in the copy and remove it when finished.
+   A copy can still reach real services, accounts, devices, and data. Ask before accessing them unless that access
+   is already authorized. This includes fetching dependencies or build tools. Use offline mode with cached or
+   vendored dependencies when available. If execution is unsafe or unauthorized, walk by reading and identify what
+   could not be verified.
 
-5. Judge each quality with its questions in the reference.
+5. Judge each quality with its questions in the reference. In a full review, check project direction under
+   [Documented](references/quality-checks.md#documented) and trace code boundaries under
+   [Changeable](references/quality-checks.md#changeable).
 
 6. Write the report.
 
 Give every scenario and every quality one state: passed, failed, not applicable with its reason, or unverified,
-which means it was only read or could not be run; where a quality's check is inspection, as for Organized, an
-inspection verifies it. A quality fails when an observed Must fix or Should fix finding touches it, and its state names
-those findings. With only predicted ones it stays unverified. The review is done when each has its state.
+which means the check lacks the evidence it needs. Inspection can verify layout or conflicting statements. A
+prediction about what happens at runtime stays unverified until tested. A quality fails when evidence confirms a
+Must fix or Should fix finding that touches it. Name those findings in its state. The review is done when every
+scenario and quality has a state.
 
 ## Report Shape
 
@@ -115,11 +116,11 @@ those findings. With only predicted ones it stays unverified. The review is done
    `Not ready` when the project needs restructuring rather than local fixes, or a decision only the user or the
    project's owner can make.
 2. **Scope**: the people lines, what was examined, the specialist skills loaded, and the state of each scenario and
-   each quality.
+   each quality. Report the first-use and first-contribution evidence separately.
 3. **Findings**, most consequential first, tagged `F1`, `F2`, and so on. Each gives its tier, the quality, where it
    is, what the person in the scenario meets and what it costs them, the evidence, and the fix. Mark a finding seen
-   in a run as observed, and one reasoned from reading as predicted. A merged specialist finding keeps its skill's
-   name, such as "from `cli-ui-ux`".
+   in a run or confirmed by inspection as observed. Mark an untested consequence as predicted. A merged specialist
+   finding keeps its skill's name, such as "from `cli-ui-ux`".
    - **Must fix**: a person in a scenario fails, loses work, or is misled, such as setup steps that no longer work
      or docs that describe removed behaviour.
    - **Should fix**: they succeed only with effort or guesswork, and it may wait for a recorded follow-up. With more
@@ -138,9 +139,11 @@ reviews, never with research notes.
 ## Fix
 
 Fix only the findings the user approved, in an order where each fix stands on the ones before it. Before fixing a
-finding on a specialist's surface, load that skill when it is available. Land each logical change as its own verified
-commit, with the project's checks passing. A fix that changes an interface other people or programs rely on is a
-breaking change: ask before making it, even when the finding was approved.
+finding on a specialist's surface, load that skill when it is available. Check the guidance affected by each fix.
+Update it in the same change when the approved scope covers it. If the scope excludes a needed update, report the gap
+before landing the fix. Land each logical change as its own verified commit, with the project's checks passing.
+A fix that changes an interface other people or programs rely on is a breaking change: ask before making it, even
+when the finding was approved.
 
 After each fix, rerun every scenario the fix touched, not only the one that found it. The work is done when every
 approved finding is fixed and its scenarios pass, or is reported with what blocks it, and the report names each
@@ -154,9 +157,9 @@ nobody has to ask for them again.
 1. Write the two people lines.
 2. Propose a weight for each quality: primary, normal, or not relevant, with a reason for each primary and each not
    relevant one. The user decides the weights.
-3. Give each primary quality one concrete check that the project must keep passing, phrased as its scenario. Examples:
-   "a new contributor gets the tests running from the README alone", "a new storage backend is one new module and a
-   configuration entry". Keep the bar to a few checks, because a long one goes unread.
+3. Give each primary quality a concrete scenario it must keep passing. Give first use and first contribution a check
+   each, even if they exercise the same quality. Give contributor work more attention when setup, code boundaries,
+   or verification make it harder. Keep the bar short by using scenarios that cover several qualities.
 4. Hand the bar to whoever records it:
    - When a goals session asked for it, as `defining-goals` does, return the proposed weights and checks to that
      session. It confirms them with the user and records them with the goals.
