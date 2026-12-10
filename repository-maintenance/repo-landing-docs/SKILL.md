@@ -1,6 +1,6 @@
 ---
 name: repo-landing-docs
-description: "Write, refresh, or critique a repository's landing documents from bundled templates (README, quickstart or docs landing page, CONTRIBUTING, SECURITY, CODE_OF_CONDUCT, SUPPORT, GOVERNANCE, FUNDING.yml, CHANGELOG, ROADMAP, LICENSE, issue and pull request templates). Use when a repository needs one of these, when its README reads flat or template-filled, when its landing docs need refreshing, or when someone asks whether one is good. Not for tutorials, how-tos, references, or runbooks (writing-documentation), for checking whether their claims are still true (context-architecture), or for config files and hooks (repo-setup)."
+description: "Write, refresh, or critique a repository's landing documents from bundled templates (README, docs landing page, CONTRIBUTING, SECURITY, CODE_OF_CONDUCT, SUPPORT, GOVERNANCE, FUNDING.yml, CHANGELOG, ROADMAP, LICENSE, issue and pull request templates). Use when a repository needs one of these, when its README reads flat or template-filled, when its landing docs need refreshing, or when someone asks whether one is good. Not for a standalone quickstart page (developer-quickstart-guide), tutorials, how-tos, references, or runbooks (writing-documentation), for checking whether their claims are still true (context-architecture), or for config files and hooks (repo-setup)."
 license: MIT
 compatibility: Requires the plain-language-writing skill, which owns the sentences of every landing document this skill writes.
 metadata:
@@ -10,10 +10,11 @@ metadata:
 # Repository Landing Docs
 
 Use this skill for the documents a visitor reads to judge a project, use it, contribute to it, or follow where it
-is going. The README and its kin, the quickstart and the documentation landing page, are the project's front door.
-A front door is the first thing a stranger reads about the project. Someone who has not decided to care yet judges
-it in about ten seconds. The other landing documents serve a visitor who has a specific question, such as how to
-report a vulnerability or how to get a change accepted.
+is going. The README and the documentation landing page are the project's front door. The README's short example
+that shows the project working belongs here. A standalone quickstart page that takes a reader to a first working
+result belongs to `developer-quickstart-guide`. A front door is the first thing a stranger reads about the
+project. Someone who has not decided to care yet judges it in about ten seconds. The other landing documents
+serve a visitor who has a specific question, such as how to report a vulnerability or how to get a change accepted.
 
 - `writing-documentation` owns tutorials, how-to guides, references, explanations, runbooks and decision
   records.
@@ -61,7 +62,7 @@ Return text or a diff for an existing file unless the user asked for an in-place
 
 Before drafting, rewriting, or critiquing a file, read its reference:
 
-- for the README, quickstart, or docs landing page, [references/readme.md](references/readme.md): the five reader
+- for the README or docs landing page, [references/readme.md](references/readme.md): the five reader
   questions, the opening, evidence, cuts, devices, and its own checks;
 - for any other landing file, [references/landing-files.md](references/landing-files.md): the rules each file's
   template cannot carry, and the check that tells you each file is done.

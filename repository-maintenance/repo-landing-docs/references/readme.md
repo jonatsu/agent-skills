@@ -1,6 +1,6 @@
 # The README and Its Front-Door Kin
 
-Rules for the README, the quickstart or getting-started page, and the documentation landing page. A stranger who
+Rules for the README and the documentation landing page. A stranger who
 has not decided to care yet judges these pages in about ten seconds.
 
 ## Contents

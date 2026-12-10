@@ -9,7 +9,7 @@ metadata:
 # Developer Docs Structure Audit
 
 Trace how readers find and use existing documentation. Identify where the structure blocks a task and propose
-the smallest fix that lets the reader continue. Leave changes, persistent memory, and publication to separately
+the smallest fix that lets the reader continue. Leave changes to the docs and their publication to separately
 authorized work. Flag suspected technical inaccuracies for verification by the owner.
 
 ## Set the Scope
