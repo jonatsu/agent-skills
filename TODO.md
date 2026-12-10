@@ -252,7 +252,7 @@ that write individual documents, design or audit the documentation set, and revi
   guide to running a debug image on a platform, development environment setup, and an architecture overview with
   diagrams are easy to find for their respective tasks. Agents have reached for the fallback tree too early.
   Reuse the [placement evaluation](documentation/writing-documentation/evals/behavior.json) to check that behavior.
-  See the [context-architecture move](#move-context-architecture-into-documentation) for applying the same
+  See the [documentation skills restructure](#restructure-the-documentation-skills) for applying the same
   navigation and ownership principles to people and agents.
 - **Keep the skills and their output focused.** `writing-documentation` has grown long and hard to apply.
   Check whether agents find the rules they need. Check the resulting docs for plain language, easy-to-find facts,
@@ -271,24 +271,63 @@ Record which path each reader took, where they looked or got stuck, and what the
 changes, test whether realistic requests load the skill, including requests that describe a problem without naming
 the document or skill. Raised 2026-12-11.
 
+## Restructure the Documentation Skills
+
+Give every kind of documentation work one owning skill. Today two skills claim release notes and changelogs, three
+claim a docs set's structure, and `writing-documentation` has grown too long to apply. Three upstream skills from
+[samber/developer-relations-skills at `2b1c9c9`](https://github.com/samber/developer-relations-skills/tree/2b1c9c90204bf3feafff44060962861984aa8a9a/skills)
+supply the method for the new owners: `readme-optimization`, `changelog-writing`, and `docs-code-sample-standards`.
+Strip their shared upstream residue: the `devrel-context.md` memory paragraph, folklore-statistics lists, the
+"humanizer skill" pointer (use `plain-language-writing`), and `samber/...@` sibling names. Review and test each
+bundled script before keeping it.
+
+The agreed lineup, all in `documentation/` except where noted:
+
+- **`writing-documentation`**: reader and audience, Diátaxis types, the authority map, general prose and style
+  rules, and review. It is the routing hub, with a table naming the specialist skill for each artifact. It gives
+  placement ("Choose the Home and Name") to `documentation-architecture` and release notes to `writing-changelogs`.
+- **`documentation-architecture`**, renamed from `context-architecture` and moved from `agent-context/`: how a
+  docs set is organized for people and agents, covering layout, placement, routing, ownership, the docs landing
+  page, truth audit, and walk test. `agents-context-docs` stays the executor for `AGENTS.md` internals.
+- **`developer-docs-structure-audit`**: audits the structure of existing developer-facing docs. End-user docs
+  have no structure audit yet; decide whether `documentation-architecture`'s audit branch covers them.
+- **`writing-developer-quickstarts`**, renamed from `developer-quickstart-guide`: the developer first-success page.
+- **`writing-readmes`**, new: upstream `readme-optimization`'s claim check against the source, clean install run,
+  disqualify-first section order, status and when-not-to-use lines, evidence-based badges, render targets, and
+  monorepo routing. It merges in `repo-landing-docs`' README reference, audience guide, templates, and exemplars.
+  Leave out upstream's traffic and conversion metrics, enterprise trust signals, and long interview.
+- **`writing-changelogs`**, from upstream `changelog-writing`: `CHANGELOG.md`, release bodies, release notes, and
+  change notes, taken from `repo-landing-docs` and `writing-documentation`. Keep a complete changelog guide; trim
+  only what serves product launches, such as app-store surfaces and launch tiers.
+- **`docs-code-sample-standards`**, from upstream: execution tiers for samples, copy-paste safety, and who fixes a
+  broken sample. It takes the depth of `writing-documentation`'s "Examples and Commands". Make cross-language
+  parity optional.
+- **`writing-common-repo-documents`**, renamed from `repo-landing-docs`, staying in `repository-maintenance/`:
+  CONTRIBUTING, SECURITY, CODE_OF_CONDUCT, SUPPORT, GOVERNANCE, FUNDING, LICENSE, issue and pull request
+  templates, and ROADMAP. Update `work-tracking-docs`' pointer for the CHANGELOG format.
+
+Land each slice in its own commit, with exclusions in every description it touches and evals adapted from
+upstream where they exist. Do each rename in its own commit with every reference in this repository; dated records
+under `docs/` keep the old names. In order:
+
+1. Move and rename `context-architecture`, and move placement into it from `writing-documentation`.
+2. Slim `writing-documentation` into the hub.
+3. Add `writing-changelogs`.
+4. Add `writing-readmes`, then rename and shrink `repo-landing-docs`.
+5. Add `docs-code-sample-standards`.
+6. Rename `developer-quickstart-guide`.
+
+Hand agent-setup one batch at the end, timed with the push that carries the renames: `skills/kasetto/base.yaml`
+lists `context-architecture` and `repo-landing-docs` as direct, the `technical-writer` agent templates and the
+shared `workflows.md` rule name them, and a `BACKLOG.md` entry runs the checker script by its old path.
+
+Close when each lineup skill owns its artifact alone, each description excludes its neighbours, and
+`documentation-architecture` guides a new contributor from the README to the right procedure and an agent from
+`AGENTS.md` to the guidance for the same task. Raised 2026-12-11.
+
 ## Gaps in Existing Skills
 
 Each part is missing material in a skill that exists, with the sources to fill it from.
-
-### Move `context-architecture` into Documentation
-
-Move [`context-architecture`](agent-context/context-architecture/SKILL.md) into `documentation/` and make it the
-guide for structuring documentation sets for people and agents. Apply its rules for navigation, document
-placement, and ownership to human entry points as well as agent instruction files. Keep agent-specific routing
-guidance for projects that need it. Update skill descriptions and references so `context-architecture` handles
-the design of the documentation set, `developer-docs-structure-audit` handles focused audits of existing developer
-docs, and `writing-documentation` handles individual human-facing documents. Until then,
-`developer-docs-structure-audit`'s description names no exclusions, so a request to audit or restructure docs can
-load it, `context-architecture`, or `writing-documentation`; give all three descriptions their exclusions in this
-change.
-
-Close when the moved skill guides a new contributor from the README to the right procedure and an agent from
-`AGENTS.md` to the guidance for the same task. Raised 2026-12-10.
 
 ### Crypto and FIPS Depth for the Yocto Security Set
 
