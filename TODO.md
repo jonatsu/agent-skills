@@ -236,6 +236,53 @@ reports compute 100-point health scores in prose, which the repository's report 
 move that arithmetic into a script per package with the tables as its data, and move `brooks-debt`'s pain-times-spread
 bands and `brooks-health`'s finding caps into the same script.
 
+## Review Documentation Skills Against Reader Tasks
+
+Use the next documentation skill reviews to check what agents produce on real project tasks. Check the skills
+that write individual documents, design or audit the documentation set, and review project quality.
+
+- **Keep guidance current and give each answer one home.** Check that changes to commands, prerequisites, and
+  behavior also update the affected guides. A contributor should find one complete development environment setup
+  guide, linked from other entry points that need it. Check for scattered steps, duplicate instructions, and stale
+  copies.
+- **Put each document where its reader will look.** Identify the reader by what they need to do or decide and
+  what they already know. Walk the entry points for software developers, software architects, product users,
+  and agents. Check that the existing layout guides placement, including when its convention is unwritten.
+  A consistent mix of organization by subject and by document type can work. Check whether a system design, a
+  guide to running a debug image on a platform, development environment setup, and an architecture overview with
+  diagrams are easy to find for their respective tasks. Agents have reached for the fallback tree too early.
+  Reuse the [placement evaluation](documentation/writing-documentation/evals/behavior.json) to check that behavior.
+  See the [context-architecture move](#move-context-architecture-into-documentation) for applying the same
+  navigation and ownership principles to people and agents.
+- **Keep the skills and their output focused.** `writing-documentation` has grown long and hard to apply.
+  Check whether agents find the rules they need. Check the resulting docs for plain language, easy-to-find facts,
+  figures and commands, and prose that earns its space. Cut jargon that obscures meaning, buzzwords, filler, and
+  prose that repeats the code or tells the reader what they can already see.
+- **Give users and contributors at least equal attention.** Run a first-use task from the user entry point and
+  a development setup from a clean checkout. Check what each reader can finish, where they get stuck, and how
+  they recognize success. Complex projects can warrant more attention to contributors, including where to find
+  helper tools, what they do, and how to use them after setup.
+- **Check what helps people continue the work.** Look for a clear purpose, goals, intended audience, scope,
+  and targets. Check whether the architecture overview helps a contributor trace a representative change to the
+  right code and tests. In a whole-project review, check whether the source layout groups related work by concern
+  or uses a consistent mix of patterns. Check whether clear responsibilities keep that change local.
+
+Record which path each reader took, where they looked or got stuck, and what they could verify. For description
+changes, test whether realistic requests load the skill, including requests that describe a problem without naming
+the document or skill. Raised 2026-12-11.
+
+### Evaluate `developer-quickstart-guide` for First Product Success
+
+The upstream skill is a candidate companion to `developer-docs-structure-audit`. It guides one first product task
+with prerequisites up front, copyable commands, expected output, and a run from a clean environment. A substantial
+contributor setup procedure has its own guide, which the quickstart can link when needed.
+
+Compare its workflow with the quickstart guidance in `repo-landing-docs` and the newcomer checks in `project-quality`.
+Check whether its time budgets, interviews, and analytics requirements fit the repo. Use a local adaptation only if
+the review finds changes of substance. A useful rename or description change has a lower bar. Close once the review
+records which guidance to use and where it belongs. Raised 2026-12-11.
+[Upstream skill at commit `2c2141c`](https://github.com/samber/developer-relations-skills/blob/2c2141c7655843b08adfe98bb96f29c852d5729d/skills/developer-quickstart-guide/SKILL.md).
+
 ## Gaps in Existing Skills
 
 Each part is missing material in a skill that exists, with the sources to fill it from.
