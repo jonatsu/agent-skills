@@ -284,8 +284,8 @@ bundled script before keeping it.
 The agreed lineup, all in `documentation/` except where noted:
 
 - **`writing-documentation`**: reader and audience, Diátaxis types, the authority map, general prose and style
-  rules, and review. It is the routing hub, with a table naming the specialist skill for each artifact. It gives
-  release notes to `writing-changelogs`.
+  rules, and review, and it routes each specialist artifact to its owner. It gives change notes to
+  `writing-changelogs` and the depth of "Examples and Commands" to `docs-code-sample-standards`.
 - **`documentation-architecture`**: how a docs set is organized for people and agents, covering layout, placement,
   routing, ownership, truth audit, and walk test. It takes the docs landing page from `repo-landing-docs` in the
   README slice. `agents-context-docs` stays the executor for `AGENTS.md` internals.
@@ -310,11 +310,12 @@ Land each slice in its own commit, with exclusions in every description it touch
 upstream where they exist. Do each rename in its own commit with every reference in this repository; dated records
 under `docs/` keep the old names. In order:
 
-1. Slim `writing-documentation` into the hub.
-2. Add `writing-changelogs`.
-3. Add `writing-readmes`, then rename and shrink `repo-landing-docs`.
-4. Add `docs-code-sample-standards`.
-5. Rename `developer-quickstart-guide`.
+1. Add `writing-changelogs`.
+2. Add `writing-readmes`, then rename and shrink `repo-landing-docs`.
+3. Add `docs-code-sample-standards`.
+4. Rename `developer-quickstart-guide`.
+
+Each slice updates its row in `writing-documentation`'s routing table in the same commit.
 
 Hand agent-setup one batch at the end, timed with the push that carries the renames: `skills/kasetto/base.yaml`
 lists `context-architecture` and `repo-landing-docs` as direct, the `technical-writer` agent templates and the

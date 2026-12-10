@@ -39,9 +39,9 @@ existing repository's established conventions outrank this skill's defaults.
   Use the full example when the user chooses it. Create files and folders as material needs a home, and hand off
   instruction-file creation to `agents-context-docs`.
 - **Place one document:** a new document needs a home and a name. Follow "Place One Document" below.
-- **Restructure:** an existing context system misroutes, bloats, or mixes genres unmarked. Diagnose against the model
+- **Restructure:** an existing docs set misroutes, bloats, or mixes genres unmarked. Diagnose against the model
   below before moving anything; propose structural moves rather than silently applying them, and preserve
-  stable anchors other documents cite.
+  stable anchors other documents cite. Carry out agreed moves as "Improve an Existing Set in Place" describes.
 - **Audit:** assess navigation efficiency and coverage without assuming edits are wanted. Run the checker (below), read
   [references/walk-test.md](references/walk-test.md) for the behavioral measurement, and delegate instruction-file
   internals to the `agents-context-docs` skill's audit branch. Coverage is a separate question from navigation, and the
@@ -92,6 +92,26 @@ Examples of how scope affects placement:
 
 Walk from the intended entry point to the answer before calling the placement done. Check for misleading labels,
 competing copies, and required steps scattered across pages.
+
+## Improve an Existing Set in Place
+
+Restructure one reader path at a time. Trace where readers look and fix the first placement or navigation problem
+that matters to the task. Keep material together when readers need it together.
+
+Land a file move as its own commit before rewriting any moved file. Move with a tool that keeps history, such as
+`git mv`, then search for links and backticked paths to the old location. A split, merge, deduplication, or prose
+pass loses and changes facts silently. Snapshot the input first. After the pass, check the result against the
+snapshot for dropped facts and against the governing source for changed facts. Confirm each finding against the
+source before applying it. A move or merge that should preserve content is proven by comparing the words before
+and after.
+
+When you move a topic out of a document, search the result for that topic's own terms. The move is done when
+they appear only where the document mentions the topic on purpose. A check that nothing was lost cannot show
+this.
+
+A docs set serves the project's newcomers and maintainers: a newcomer gets from a clean checkout to first use, a
+maintainer finds what a change needs, and every claim matches the current version. `project-quality` walks those
+scenarios across the whole project.
 
 ## The Model
 

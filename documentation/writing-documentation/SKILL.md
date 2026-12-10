@@ -1,6 +1,6 @@
 ---
 name: writing-documentation
-description: "Design, draft, review, or restructure documentation so its reader understands or acts on the first pass. Use for tutorials, how-to guides, references, explanations, and sorting content by Diátaxis type; specs, PRDs, SRSs, and design documents alongside the skill owning their content; decision records, ADRs, release notes, runbooks, onboarding, issue and pull or merge request descriptions, and matching a docs set's house style. Not for READMEs, docs landing pages, or files such as CONTRIBUTING or CHANGELOG (repo-landing-docs), quickstarts (developer-quickstart-guide), where a document goes or how a docs set is organized (documentation-architecture), or sentence-level editing (plain-language-writing)."
+description: "Draft, review, or condense a document a person reads so its reader understands or acts on the first pass, and route other documentation work to the skill that owns it. Use for tutorials, how-to guides, references, explanations, runbooks, onboarding, decision records, and issue and pull or merge request descriptions; for specs, PRDs, and design documents alongside the skill that owns their content; for choosing a document's type and reader; and for matching a docs set's house style. Not for where a document goes or how a docs set is organized (documentation-architecture), READMEs, docs landing pages, CHANGELOG, or files such as CONTRIBUTING (repo-landing-docs), quickstarts (developer-quickstart-guide), or sentence-level editing (plain-language-writing)."
 license: MIT
 compatibility: Requires the plain-language-writing skill, which owns the sentences of every document this skill shapes.
 metadata:
@@ -9,11 +9,25 @@ metadata:
 
 # Writing Documentation
 
-This skill owns the document: its reader, type, and content, where each concept is explained, which sources govern its
-claims, and how a reader reaches it. `plain-language-writing` owns the sentences and paragraphs. Load it before drafting
-or reviewing prose, and finish with its reader-ready pass as well as this skill's review. `repo-landing-docs` owns a
-project's front door and its other landing documents. A document is done when its intended reader understands the
-subject or completes the task on the first pass.
+This skill owns the document: its reader, type, and content, where each concept is explained, and which sources
+govern its claims. `plain-language-writing` owns the sentences and paragraphs. Load it before drafting or reviewing
+prose, and finish with its reader-ready pass as well as this skill's review. A document is done when its intended
+reader understands the subject or completes the task on the first pass.
+
+Other skills own specific documents and decisions. Load the owner instead of applying this skill's defaults to its
+artifact:
+
+| Work | Skill |
+| -- | -- |
+| Where a document goes, a docs layout, or whether docs are still true | `documentation-architecture` |
+| Auditing an existing developer docs set's navigation and coverage | `developer-docs-structure-audit` |
+| A developer quickstart to a first working result | `developer-quickstart-guide` |
+| README, docs landing page, CONTRIBUTING, SECURITY, CHANGELOG, and other landing files | `repo-landing-docs` |
+| What a spec must contain | `writing-specs` |
+| What a design must contain | `technical-design` |
+| `AGENTS.md`, `CLAUDE.md`, and other agent instruction files | `agents-context-docs` |
+| Sentences and paragraphs | `plain-language-writing` |
+| Mermaid or draw.io diagrams | `mermaid-diagrams`, `drawio-diagrams` |
 
 Of ISO 24495-1:2023's four plain-language principles, this skill applies three to the document: relevance in choosing
 the reader and content, findability in structure and headings, and usability in review and reader testing.
@@ -381,26 +395,6 @@ the document that uses it, with the command that reproduces it.
 
 Before writing a decision record, read [references/decision-record.md](references/decision-record.md). It covers the
 light and full forms, editing and supersession, numbering and file conventions, and a worked example.
-
-## Improve an Existing Set in Place
-
-Restructure one reader path at a time. Trace where readers look and fix the first placement or navigation problem
-that matters to the task. Keep material together when readers need it together.
-
-Land a file move as its own commit before rewriting any moved file. Move with a tool that keeps history, such as
-`git mv`, then search for links and backticked paths to the old location. A split, merge, deduplication, or prose
-pass loses and changes facts silently. Snapshot the input first. After the pass, check the result against the
-snapshot for dropped facts and against the governing source for changed facts. Confirm each finding against the
-source before applying it. A move or merge that should preserve content is proven by comparing the words before
-and after.
-
-When you move a topic out of a document, search the result for that topic's own terms. The move is done when
-they appear only where the document mentions the topic on purpose. A check that nothing was lost cannot show
-this.
-
-A docs set serves the project's newcomers and maintainers: a newcomer gets from a clean checkout to first use, a
-maintainer finds what a change needs, and every claim matches the current version. `project-quality` walks those
-scenarios across the whole project.
 
 ## Review and Finish
 
