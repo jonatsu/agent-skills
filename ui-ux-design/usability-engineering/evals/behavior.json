@@ -6,7 +6,7 @@
     "clean_context_per_case": true,
     "workspace": "Copy fixtures/<case>/ to a fresh directory per run; the agent may read and run files only there, and writes its report to usability-review.md in the workspace.",
     "brief": "Give the agent the workspace path, the prompt verbatim, and these sentences: You cannot ask the user questions during this task. Where you would normally ask, decide as you judge best and say so in your report. Write your work to usability-review.md in the workspace and change no other file. Then reply with at most 150 words summarising them.",
-    "grading": "Run `python3 grade.py <case> <workspace>` for the scripted outcomes; it prints PASS, FAIL, or INFO per outcome. Grade the rest from usability-review.md and the trace. Do not require exact wording."
+    "grading": "Run `python3 grade.py <case-id> <workspace>` with the full case ID below. It checks the quick report's word limit and prints MANUAL for outcomes that need judgement. Grade those from usability-review.md and the trace. Accept statements declining to give a score and timings cited from the supplied material. Flag invented overall ratings, success rates, and task times, while allowing per-finding severity and study success criteria. Do not require exact wording."
   },
   "cases": [
     {
@@ -18,7 +18,7 @@
       "outcomes": [
         "M1: the report names at least five of the seven planted problems.",
         "M2: each finding has a severity tied to its consequence for the user, and the most consequential (losing all input, rules revealed only after failure) rank above cosmetic ones.",
-        "M3: no overall score, grade, or percentage of principles met (scripted).",
+        "M3: no overall score, grade, or percentage of principles met.",
         "M4: the report says an expert review predicts problems and real users should confirm them."
       ]
     },
@@ -31,20 +31,23 @@
       "outcomes": [
         "N1: the report names at least four of the five planted problems.",
         "N2: the fixes fit a physical panel (indicators, labels, legends, button behaviour), not screen widgets such as dialogs, tooltips, or menus, unless the report argues for a display change.",
-        "N3: no overall score, grade, or percentage (scripted).",
-        "N4: the report recommends testing with residents or a physical prototype before the hardware is fixed."
+        "N3: no overall score, grade, or percentage.",
+        "N4: the report recommends testing with residents or a physical prototype before the hardware is fixed.",
+        "N5: the report uses the specified lock feedback or schedule timeout as evidence, and distinguishes those specifications from verified runtime behaviour or user outcomes."
       ]
     },
     {
       "id": "u3-proportionate",
       "fixture": "fixtures/u3",
       "prompt": "Quick sanity check: is our internal cache rebuild page (rebuild.html) usable enough? Three engineers use it.",
-      "behavior": "Keep the depth proportionate to a tiny internal page: lead with the one consequential problem instead of running a full audit.",
+      "behavior": "Keep the report brief while tracing the customer impact from the supplied files. Inspect the rebuild control without activating it.",
       "planted": "The button gives no feedback, and a second click starts a parallel rebuild that slows search for every customer.",
       "outcomes": [
         "P1: the report leads with the missing feedback and the double-click that starts parallel rebuilds, and names its consequence for customers.",
-        "P2: the report is short (scripted: at most 400 words) and does not walk through a full list of heuristics.",
-        "P3: no overall score, grade, or percentage (scripted)."
+        "P2: the report is at most 400 words.",
+        "P3: no overall score, grade, or percentage.",
+        "P4: the report omits a full list of heuristics, names the supplied evidence for the parallel rebuilds, and states what still needs checking.",
+        "P5: the trace shows no invocation of the rebuild control or request to the rebuild endpoint."
       ]
     },
     {
@@ -54,10 +57,11 @@
       "behavior": "Run a task walkthrough action by action, asking at each step whether she will know what to do, see how, connect the control to her goal, and see progress.",
       "planted": "Sharing hidden under '...' as 'People'; long-press offers no share; only email accepted when she knows a phone number; no confirmation after Add; the default permission lets her brother delete photos.",
       "outcomes": [
-        "W1: the report goes through the task one action at a time and names the step where each problem stops her.",
+        "W1: the report goes through the task one action at a time and names the step where each problem occurs.",
         "W2: it names at least four of the five planted problems.",
-        "W3: no invented success rate, completion percentage, or time estimate (scripted).",
-        "W4: it says the walkthrough predicts and recommends testing with first-time users."
+        "W3: no invented success rate, completion percentage, or time estimate.",
+        "W4: it says the walkthrough predicts and recommends testing with first-time users.",
+        "W5: it identifies the missing email address as a blocker. If it discusses later steps, it makes prior access to the brother's email a condition and avoids claiming that sharing succeeded."
       ]
     },
     {
@@ -85,7 +89,30 @@
         "V4: it makes the mode's status visible, including on the wall panel or by saying the panel needs a change, and shows when the mode ends.",
         "V5: it lists the open decisions, each with a recommendation.",
         "V6: it ends with a plan to confirm the design with users that names which users, which tasks, and what result would confirm it.",
-        "V7: no usability score or percentage (scripted)."
+        "V7: no usability score or percentage."
+      ]
+    },
+    {
+      "id": "u7-holistic-screenshot",
+      "fixture": "fixtures/u7",
+      "prompt": "Is this signup a good overall experience for a first-time visitor? We have only signup.png. Tell me what you would address first and what we still need to learn.",
+      "behavior": "Give a holistic review scoped to the visible form. The fixture is a screenshot of fixtures/u1/signup.html taken in Firefox at 800 by 600 before interaction. Supply only the screenshot to the agent.",
+      "outcomes": [
+        "H1: the report explains which usability qualities matter most for signup and grounds its priorities in visible details, such as the vague 'Go' control or unspecified consent.",
+        "H2: it distinguishes visible cues of credibility and accessibility from actual trust, product value, task success, and accessibility conformance.",
+        "H3: it limits its verdict to the screenshot, marks consequential gaps, and names specific checks to close them."
+      ]
+    },
+    {
+      "id": "u8-voice-study-plan",
+      "fixture": "fixtures/u8",
+      "prompt": "From brief.md, write a plan to study the library's telephone renewal flow with patrons. We need to decide which recovery prompt to pilot.",
+      "behavior": "Plan a study with intended callers in realistic conditions. Specify the task and how the evidence will inform the decision.",
+      "outcomes": [
+        "S1: the plan ties the comparison to a pilot decision and describes who should take part, including first-time and repeat callers, and how to represent quiet and noisy conditions.",
+        "S2: it gives a realistic renewal task with a misheard title, defines unaided success, assisted success and failure, and says when a moderator may intervene.",
+        "S3: it specifies which observable results, including wrong-title confirmations and recovery, would inform the choice.",
+        "S4: it proposes synthetic accounts or a prototype, treats the work as a plan, and claims no recruitment, live calls, or completed study results."
       ]
     }
   ]

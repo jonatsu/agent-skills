@@ -213,9 +213,8 @@ Raised 2026-10-11.
 
 ### `usability-engineering` Eval Gaps
 
-The `ui-ux-design/usability-engineering` evaluation has no case for review mode, the holistic review, or a voice
-interface, and ran once per model on one client. Add a case for each, built on fixtures unlike the existing six, and
-rerun with at least two repetitions. While there, make `evals/grade.py` ignore a report that says it gives no score.
+Add a case to `ui-ux-design/usability-engineering` for reviewing a recent interface change. Run the current cases
+with at least two repetitions per model. The recorded evaluation ran once per model on one client.
 
 ### `accessibility-engineering` Eval Gaps
 

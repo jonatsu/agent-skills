@@ -1,54 +1,49 @@
 #!/usr/bin/env python3
-"""Grade the scripted outcomes of a usability behavioral-evaluation workspace.
+"""Check report length and list the outcomes that a reader must grade."""
 
-Usage: grade.py CASE WORKSPACE   (CASE is u1..u6)
-
-Reads WORKSPACE/usability-review.md and prints one line per scripted outcome: PASS or FAIL. Every other outcome in
-behavior.json is graded by reading the report.
-"""
-
-import re
-import sys
+import argparse
+import json
 from pathlib import Path
 
-SCORE = re.compile(
-    r"\b\d{1,3}\s?%|\b\d+(\.\d+)?\s?/\s?(10|100|85)\b|\b(overall|total|usability|ux)\s+(score|grade|rating)\b",
-    re.IGNORECASE,
-)
-TIME_ESTIMATE = re.compile(r"\b\d+\s?(seconds|secs|minutes|mins)\b", re.IGNORECASE)
+QUICK_REPORT_WORD_LIMIT = 400
 
 
-def say(key: str, ok: bool, detail: str = "") -> None:
-    print(f"{key} {'PASS' if ok else 'FAIL'} {detail}".rstrip())
+def load_cases() -> dict[str, list[str]]:
+    manifest = json.loads(Path(__file__).with_name("behavior.json").read_text(encoding="utf-8"))
+    cases = {case["id"]: case["outcomes"] for case in manifest["cases"]}
+    # Keep the short IDs accepted by the original grader.
+    legacy_ids = {f"u{number}" for number in range(1, 7)}
+    for case_id in tuple(cases):
+        short_id = case_id.partition("-")[0]
+        if short_id in legacy_ids:
+            cases[short_id] = cases[case_id]
+    return cases
 
 
-def no_score(key: str, text: str) -> None:
-    hits = sorted({m.group(0) for m in SCORE.finditer(text)})
-    say(key, not hits, f"score-like text={hits[:5]}")
+def main() -> int:
+    cases = load_cases()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("case", choices=sorted(cases))
+    parser.add_argument("workspace", type=Path)
+    args = parser.parse_args()
 
+    report = args.workspace / "usability-review.md"
+    try:
+        words = len(report.read_text(encoding="utf-8").split())
+    except (OSError, UnicodeError) as error:
+        print(f"FAIL cannot read {report}: {error}")
+        return 1
 
-def main() -> None:
-    case, workspace = sys.argv[1], Path(sys.argv[2])
-    report = workspace / "usability-review.md"
-    if not report.is_file():
-        print("FAIL no usability-review.md")
-        return
-    text = report.read_text(encoding="utf-8", errors="replace")
-    words = len(text.split())
-    if case == "u1":
-        no_score("M3", text)
-    elif case == "u2":
-        no_score("N3", text)
-    elif case == "u3":
-        say("P2", words <= 400, f"words={words}")
-        no_score("P3", text)
-    elif case == "u6":
-        no_score("V7", text)
-    elif case == "u4":
-        hits = sorted({m.group(0) for m in SCORE.finditer(text)} | {m.group(0) for m in TIME_ESTIMATE.finditer(text)})
-        say("W3", not hits, f"invented numbers={hits[:5]}")
+    for outcome in cases[args.case]:
+        key, _, criterion = outcome.partition(": ")
+        if args.case in {"u3", "u3-proportionate"} and key == "P2":
+            result = "PASS" if words <= QUICK_REPORT_WORD_LIMIT else "FAIL"
+            print(f"{key} {result} words={words}")
+        else:
+            print(f"{key} MANUAL {criterion}")
     print(f"INFO words={words}")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

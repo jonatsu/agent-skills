@@ -10,30 +10,30 @@ succeed.
    device, the environment, how often they use it, and what a failure costs them. Take the inputs from the
    request and the project's files. Where one is missing, choose a plausible value and list it as an assumption.
 2. **Narrow the scope.** Choose the screens, states, or tasks to inspect. A whole product in one pass yields a
-   shallow list. Note what the material can show. A screenshot, mockup, or specification cannot show feedback,
-   undo, error and recovery behaviour, or shortcuts. Put each finding about those under Unverified, with the
-   interaction that would settle it.
-3. **Pass one: learn the flow.** Go through each main task once as the user would. Note the states, modes,
-   and messages you meet, including the error and empty states.
+   shallow list. A screenshot shows the pictured state. A specification may also describe transitions,
+   feedback, undo, or recovery. Cite those behaviours as specified and mark their implementation unverified.
+3. **Pass one: learn the flow.** Walk each main task through the available evidence. Follow the documented
+   flow or use a safe test environment. Include error and empty states where the evidence covers them. Record
+   where a task or state is out of reach and what would let you check it.
 4. **Pass two: check each principle.** For every element and state in scope, ask the questions in
    [principles.md](principles.md) for the dimensions the medium has. Record each violation as it appears.
 5. **Merge and rate.** Merge duplicates that share one cause, and report findings that one change fixes as one
    finding. When many findings come from one systemic cause, such as no shared component for inline validation,
    give the systemic fix rather than a patch for each. Rate each finding on the severity scale in `SKILL.md`,
-   from its frequency, impact, and persistence. Say whether the frequency comes from data, such as analytics,
-   test results, or support tickets, or from your estimate. A violation that does no harm in this context is a
+   from its frequency, impact, and persistence. Cite the source or assumption behind its frequency, or mark
+   it unknown. A violation that does no harm in this context is a
    0: say why and drop it.
 6. **Write the fix.** Give each finding a concrete fix that the medium can build. Where a fix trades against
    another principle, name the trade-off.
 7. **Report.** Write the report in the shape `SKILL.md` gives.
 
-The audit is done when three things hold. Every in-scope task has been walked once. Every principle has been
-asked of every element in scope. Every finding has a rating, a consequence, and a fix.
+The audit is done when you have walked each in-scope task as far as the evidence permits, checked the
+principles against that evidence, and recorded what remains unverified. Every finding has a rating, a
+consequence, and a fix.
 
 ## Recording a Finding
 
-Record each finding with the six parts of the Report Shape in `SKILL.md` as you find it, so findings can be merged
-and ranked.
+Use the Report Shape in `SKILL.md` to record findings as you find them, so you can merge and rank them.
 
 ## Limits
 

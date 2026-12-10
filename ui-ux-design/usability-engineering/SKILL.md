@@ -33,22 +33,33 @@ can verify that it applies.
 Choose the depth before you start, from what the request or the project states. A guess about the audience is
 not a statement of it.
 
-- **Quick check.** The user asks for a brief look, such as a quick or rough check. The same holds when the user states
-  that only a few known people use the interface. Leave `references/` unread, except `laws.md` when a finding rests on a
-  quantitative law, and write only this:
+- **Quick check.** Use a short report when the user asks for one, or when a few known people use the interface
+  and mistakes have limited consequences. Investigate consequential actions with the relevant method below
+  even when the report stays short. Write only this:
 
-  1. The verdict first, `Ready`, `Ready after changes`, or `Not ready`, and what to fix first.
-  2. One sentence of assumptions.
-  3. The few findings that matter most, each with the problem, its severity and consequence, and the fix.
+  1. The verdict first, with its scope, and what to fix first.
+  2. One sentence covering assumptions and material limits.
+  3. The few findings that matter most, each with its evidence, severity, consequence, and fix.
   4. One sentence naming the test that would confirm them.
 
   Keep the report short enough to read at a glance, without headings. It still names the medium's skill and the
   domain standard, each when one applies.
 
-- **Full evaluation.** Every other evaluation or review request. Use the method the mode below selects and the
-  full report shape. A design request follows the Design mode instead, from the first step.
+- **Full evaluation.** For other evaluation or review requests, use the method the mode below selects and the
+  full report shape.
 
 An explicit request for a walkthrough always uses the walkthrough, even when it says "quick".
+
+## Inspect Within Scope
+
+Before using a control, determine what it does and which environment it affects. Prefer static evidence or a
+test environment with disposable state and synthetic inputs. Get authorization before any interaction that
+could change live or shared state or contact real services or people. If you cannot establish that an
+interaction is safe and in scope, use the evidence at hand and mark the live behaviour unverified.
+
+Name the basis for each claim. Say what you observed while operating the interface or watching users, what
+the supplied material depicts or specifies, and what you predict users will experience. For consequential
+unknowns, name the check that would settle them.
 
 ## The Principles
 
@@ -88,7 +99,11 @@ absent feedback. A door that people push when it must be pulled has a design fau
   5. The evaluation plan from [Confirm With Users](#confirm-with-users).
 
   The design is done when each principle has an answer for each dimension the medium has, or an open decision with a
-  recommendation.
+  recommendation, and the evaluation plan states how to confirm the design.
+
+- **Plan a user study**: when asked how to test an interface with people, use
+  [Confirm With Users](#confirm-with-users). Deliver a plan that names the decision it will inform and the
+  evidence needed. A request for a plan authorizes preparation only.
 
 - **Evaluate**: an existing interface, prototype, or specification. Choose the method by the question:
 
@@ -103,7 +118,7 @@ absent feedback. A door that people push when it must be pulled has a design fau
 - **Review**: a proposed or recent change. Judge what changed and what it touches, with the questions in
   [references/principles.md](references/principles.md). Check that it keeps the interface's existing
   conventions, and that every principle the old version met still holds. Report in the full report shape, with
-  findings only about the change.
+  findings only about the change. A review request authorizes inspection and reporting.
 
 When a finding rests on a quantitative law, such as Fitts's law or the response-time limits, read
 [references/laws.md](references/laws.md) first. Several such laws are commonly misquoted.
@@ -122,12 +137,13 @@ Rate each finding on Nielsen's scale, from what the problem costs the user:
 
 Judge three factors: frequency, impact, and persistence. Frequency is how often it occurs, impact is how badly it
 hurts when it does, and persistence is whether users overcome it once they know.
+Cite the source or assumption behind any frequency you report.
 
 State that consequence in words beside the rating. An example: "every caller who asks for an agent is sent back
 to the main menu". Order findings by tier, then by rating, worst first.
 
-Report severity only in this form. A total score, a grade, or a percentage of principles met claims a
-measurement nobody made, so leave them out. The same holds for predicted success rates and task times.
+Report severity only in this form. Leave out overall ratings derived from the inspection and invented
+success rates or task times. When citing measurements or specified timings, name their source.
 
 ## Report Shape
 
@@ -135,18 +151,20 @@ A full evaluation writes the report in this order; a quick check uses its own sh
 
 1. **Verdict**: `Ready`, `Ready after changes`, or `Not ready`, then one sentence saying whether it is usable
    enough for its users and what to fix first. Any open Must fix finding rules out `Ready`; use `Not ready` when
-   the interface needs redesign rather than local fixes.
+   the interface needs redesign rather than local fixes. If material gaps prevent a readiness judgement,
+   state what you can judge and what remains undetermined.
 
 2. **Scope**: the users, tasks, and context you assumed; what you examined and in what form, such as a running
    build, a prototype, screenshots, or a specification; and the method and the skill it follows.
 
-3. **Findings**, most consequential first, each tagged `F1`, `F2`, and so on, with six parts:
+3. **Findings**, most consequential first, each tagged `F1`, `F2`, and so on:
 
    - its tier;
    - where it occurs;
    - what the user experiences;
+   - what evidence supports the finding, including any prediction about users;
    - the principle it breaks;
-   - the severity, with its consequence and whether its frequency comes from data or your estimate;
+   - the severity and consequence, with frequency stated as measured, estimated, or unknown;
    - a concrete fix that fits the medium.
 
    Give each finding one tier:
@@ -171,17 +189,21 @@ home for reviews, never with research notes.
 
 ## Confirm With Users
 
-An expert review predicts problems; only people using the interface confirm them. Say so in every report, and
-name the test that would settle the top findings. Different evaluators also find different problems, so one
-review is one evaluator's view. For a costly decision, recommend several independent evaluators or a test.
+Say that an expert review predicts where users may struggle. Name the user test that would confirm the top findings.
+For a costly decision, consider how independent reviews and evidence from users would reduce uncertainty.
 
 Plan a test this way:
 
-- Recruit people who match the real users: about five per round for one group of users. With two distinct
-  groups, test three or four from each; with more groups, three from each (Nielsen, 2000).
-- Give them realistic tasks with no hints, and ask them to think aloud.
-- Watch where they hesitate, fail, or recover. Record task success, errors, and comments.
-- Test again after fixing, because a second round finds what the first fix exposed.
+- Name the decision the study will inform and what results would support each plausible choice.
+- Specify whom to recruit, including differences in experience, access needs, or environment that affect the
+  task. For qualitative problem discovery, about five people from one group is a starting point for a round
+  (Nielsen, 2000). Choose a sample suited to the decision if estimating rates or comparing versions quantitatively.
+- Give each participant a realistic goal, starting state, and prototype or test environment. Include conditions
+  that matter to the task, such as background noise during a phone call. Keep the task wording free of hints.
+- Define unaided success, success with help, and failure. Say when a moderator may intervene and what to record
+  to inform the decision, such as outcomes, errors, recovery, prompts, and comments. Record time only when it
+  serves the study question. Use think-aloud when you need to understand choices and confusion.
+- Say what you would change and retest if the study exposes a problem.
 - For a satisfaction measure, use the System Usability Scale (SUS). Its wording may need adapting for a
   device or a voice interface. Read a score against a comparison point, such as the previous version, not as a
   pass mark.
