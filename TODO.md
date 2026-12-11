@@ -280,11 +280,6 @@ table. Open items:
   [evaluation](docs/evaluations/2026-12-11-documentation-skills/README.md) found that a change notice the request
   calls a "notice" loaded no skill, and that asking whether a removal in a minor release can go under Removed loaded
   nothing. Rerun both with a changelog in the workspace before revising the description, as the quickstart rerun did.
-- **Sharpen the behaviour cases of `writing-developer-quickstarts`.** With and without the skill tied in three of its
-  five cases, because their prompts point at a page the empty workspace lacked. The record's
-  `proposed-quickstart-behavior-cases.json` holds two rewrites that carry their evidence in the prompt; run them with
-  and without the skill, three times each, and drop `split-unrelated-requests`, which grades generic scoping. Give
-  `writing-changelogs`' `migration-guide-stays-out` the files its prompt refers to.
 
 Close when these are done and `documentation-architecture` guides a new contributor from the README to the right
 procedure and an agent from `AGENTS.md` to the guidance for the same task. Raised 2026-12-11.

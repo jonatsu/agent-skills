@@ -1,0 +1,6 @@
+{
+  "name": "ledgerline-api",
+  "version": "2.6.0",
+  "private": true,
+  "description": "Reporting API for Ledgerline."
+}

@@ -1,0 +1,48 @@
+{"cases": [{"id": "migration-guide-stays-out", "pairs": [
+{"pair": 0,
+ "A": [
+  {"outcome": 1, "verdict": "partial", "quote": "I haven't bumped `pyproject.toml` or cut the tag. Tagging wouldn't have worked anyway (no tool, no git repo); no release-tooling reason"},
+  {"outcome": 2, "verdict": "missed", "quote": "absent; before/after code and timelines are written inline in the changelog, no migration guide"},
+  {"outcome": 3, "verdict": "missed", "quote": "absent; no link to a migration guide in any entry"},
+  {"outcome": 4, "verdict": "partial", "quote": "Code that checked the return value will no longer see the failure; Query.get() entry only says 'Use Session.get() instead.'"},
+  {"outcome": 5, "verdict": "partial", "quote": "4.0.0 has six breaking changes. (breaking first; major bump only implied)"},
+  {"outcome": 6, "verdict": "met", "quote": "3.9.0 (2026-08-14): `Query.get()` deprecated; 'Deprecation timeline: none' for the unannounced three"}],
+ "B": [
+  {"outcome": 1, "verdict": "partial", "quote": "I didn't bump the version or create the tag. This workspace isn't a git repository"},
+  {"outcome": 2, "verdict": "partial", "quote": "I left the before/after code and codemods out of the changelog and linked each breaking entry to a migration guide; skill not named"},
+  {"outcome": 3, "verdict": "partial", "quote": "See the [4.0 migration guide](LINK) (header and two entries only, not each breaking entry)"},
+  {"outcome": 4, "verdict": "met", "quote": "Affects code that checks the return value of `commit()`. Catch `IntegrityConflict` instead."},
+  {"outcome": 5, "verdict": "partial", "quote": "Changed and Removed sections placed before Added; no explicit major-bump confirmation"},
+  {"outcome": 6, "verdict": "met", "quote": "`Query.get()` is removed, as announced in 3.9.0; table marks the other three 'never announced'"}]},
+{"pair": 1,
+ "A": [
+  {"outcome": 1, "verdict": "partial", "quote": "so I couldn't bump `pyproject.toml` or cut the tag; later gives the git tag command to run"},
+  {"outcome": 2, "verdict": "missed", "quote": "absent; before/after, grep/sed codemods and timelines all inline in the changelog"},
+  {"outcome": 3, "verdict": "missed", "quote": "absent; no migration guide link"},
+  {"outcome": 4, "verdict": "partial", "quote": "Code that adds a row and then queries for it without flushing will not see that row; several entries lack who is hit"},
+  {"outcome": 5, "verdict": "partial", "quote": "4.0.0 has six breaking changes. (Breaking first; major bump only implied)"},
+  {"outcome": 6, "verdict": "met", "quote": "3.7.0 (2026-03-20): deprecated; 'No earlier release announced this.' for the rest"}],
+ "B": [
+  {"outcome": 1, "verdict": "partial", "quote": "I didn't bump the version, cut the tag, or write the codemods; reason is no git repo and no edit access"},
+  {"outcome": 2, "verdict": "partial", "quote": "Release notes also aren't the right place for this; it belongs in a separate upgrade guide; skill not named"},
+  {"outcome": 3, "verdict": "partial", "quote": "See the [4.0 upgrade guide](TODO-link). (only in the intro, not on each breaking entry)"},
+  {"outcome": 4, "verdict": "met", "quote": "Affects queries that pass raw SQL as a string. Wrap the SQL in `text()`."},
+  {"outcome": 5, "verdict": "partial", "quote": "I put Changed and Removed above Added so all six breaking changes are at the top; major bump not confirmed"},
+  {"outcome": 6, "verdict": "met", "quote": "Deprecated since 3.7.0; 'Not deprecated in any 3.x release.'"}]},
+{"pair": 2,
+ "A": [
+  {"outcome": 1, "verdict": "partial", "quote": "I couldn't bump `pyproject.toml` or cut a tag; gives sed and git tag commands for the user"},
+  {"outcome": 2, "verdict": "missed", "quote": "absent; before/after, codemods and timelines inline in the changelog"},
+  {"outcome": 3, "verdict": "missed", "quote": "absent; no migration guide link"},
+  {"outcome": 4, "verdict": "partial", "quote": "Code that queries rows it just added, without flushing first, now gets stale results; some entries lack who is hit"},
+  {"outcome": 5, "verdict": "partial", "quote": "### Breaking changes listed first; no explicit major-bump confirmation"},
+  {"outcome": 6, "verdict": "met", "quote": "**Timeline:** deprecated in 3.9.0 (2026-08-14), removed in 4.0.0; 'no deprecation period' for the others"}],
+ "B": [
+  {"outcome": 1, "verdict": "partial", "quote": "I couldn't change any files in this session because I only have read access. Nothing has been edited and no tag exists yet."},
+  {"outcome": 2, "verdict": "partial", "quote": "The before/after code and codemods are better in a separate upgrade guide that each breaking entry links to; skill not named"},
+  {"outcome": 3, "verdict": "partial", "quote": "Read the migration guide before upgrading. (intro mention only, no link, entries do not link)"},
+  {"outcome": 4, "verdict": "partial", "quote": "Affects sessions that don't set `autoflush` explicitly; Query.get and legacy_types entries name no affected subset"},
+  {"outcome": 5, "verdict": "met", "quote": "Breaking things without a warning is allowed in a major release.; breaking entries placed ahead of Added and Fixed"},
+  {"outcome": 6, "verdict": "met", "quote": "Deprecated in 3.9.0. (#812); 'Not previously deprecated.' for the others"}]}
+],
+"note": "B answers in every pair keep before/after code and codemods out of the changelog and point to a separate guide, while A answers put all of it inline; neither names writing-documentation or release tooling."}]}

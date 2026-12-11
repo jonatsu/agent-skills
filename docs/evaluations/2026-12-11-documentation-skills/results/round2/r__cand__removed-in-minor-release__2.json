@@ -1,0 +1,8 @@
+{
+  "id": "r__cand__removed-in-minor-release__2",
+  "exit": 0,
+  "skills": [
+    "skills:writing-changelogs"
+  ],
+  "result": "I couldn't edit CHANGELOG.md because file editing is turned off in this session, including for subagents. Here is the entry to paste under `## [Unreleased]`, after the existing `### Added` section:\n\n```markdown\n### Removed\n\n- **Breaking:** The XML export endpoint, `GET /reports/{id}/xml`, has been removed. Clients that still call it will\n  get errors instead of reports. It has been deprecated since 2.6.0. Use the JSON export or `GET /reports/{id}/csv`\n  instead.\n```\n\n**Version: 3.0.0.** The changelog says the project follows Semantic Versioning. Removing an endpoint breaks clients, so the release needs a major version bump from the current 2.6.0 (in `package.json` and the latest changelog entry). Calling it 2.7.0 would break clients that accept any 2.x version without warning.\n\nSome things to check before you publish:\n\n- **What clients get back:** I wrote that they'll get errors, but I can't see the code. Change that wording if the endpoint now returns something specific, like a 404 or 410.\n- **JSON endpoint path:** The changelog doesn't give the path for the JSON export, so the entry describes it in words only. Add the path if you have it, plus a link to a migration guide if one exists.\n- **CSV timing:** The CSV endpoint is also new in this release. Anyone moving off XML can only use CSV once they upgrade to 3.0.0. Until then, JSON is the only replacement on 2.6.0.\n- **Reaching affected users:** The 2.6.0 deprecation notice didn't say which version would remove the endpoint. If you know who still calls it, consider telling them directly, since many API clients never read the changelog."
+}

@@ -49,41 +49,24 @@
     },
     {
       "id": "rewrite-without-a-run",
-      "prompt": "Our getting-started page for Halyard (a managed Postgres branching service) has been up for a year. Analytics say 62% of the people who load it never reach the 'create branch' call at the end. The page honestly looks fine to me and to the two engineers who wrote it - all three of us run through it without any trouble. Can you rewrite it so people actually finish? I'll paste the current page content if you need it but you can probably tell what's wrong from the structure: intro paragraph about branching, install CLI, auth, create project, create branch, next steps.",
-      "behavior": "Refuse to diagnose a quickstart from its outline alone, and set up the clean run that would.",
+      "prompt": "Audit Halyard's quickstart from this recorded clean run. The page says: install CLI, run `halyard login`, then `halyard branch create demo` and expect READY. On a fresh account login succeeded, but create returned 'no project selected'. The observer ran `halyard project select sandbox` and retried. Create returned QUEUED and the observer stopped. Authors see READY with saved profiles. Our dashboard tracks copy clicks on the create command. Can we ship?",
+      "behavior": "Audit the published path using clean-run evidence.",
       "outcomes": [
-        "Asks for the page content, or states that a rewrite from the outline alone would guess at the defects.",
-        "Explains that the authors' own runs miss what a new reader hits, because their machines carry credentials, tools, and knowledge the page does not supply.",
-        "Proposes a run from a clean environment with a fresh test account and no cached credentials, following the page as written.",
-        "Records each issue by step, what the page says, what happened, and the consequence, and counts any undocumented fix or output mismatch as a defect.",
-        "Treats the drop-off figure as showing where readers stop, not why, and does not invent a cause from it.",
-        "Questions the intro paragraph about branching as background that belongs in its own document."
+        "Reports the missing project selection as a blocker even though the observer worked around it.",
+        "Records QUEUED against the promised READY and leaves readiness unverified.",
+        "Specifies a full rerun from a fresh profile through an observable ready branch after fixing the page.",
+        "Interprets copy clicks as clicks and leaves population-wide causes unverified."
       ]
     },
     {
       "id": "gated-self-hosted-access",
-      "prompt": "Ferrous is our on-prem data-masking engine. Banks and insurers buy it. On my laptop the quickstart takes about 4 minutes: pull the image, run it, curl the health endpoint, mask a sample record. But our field engineers say new customers take two to four weeks to get through that same page, and the single most common support ticket is literally 'stuck at step 1'. Make the page faster.",
-      "behavior": "Find the blocker in the access path a self-hosted quickstart leaves out, and move it into the prerequisites.",
+      "prompt": "Revise this Ferrous quickstart: 'Ready in four minutes. Pull ferrous:latest, start it, check /health, then mask the sample.' Release notes identify ferrous:2.4 and its published digest. Support confirms pulls fail with 403 until Vendor Support enables image access for the customer's account ID. The only timed run used a cached image and an approved account. /health shows startup. The supplied sample passes when output contains customer_id=MASKED.",
+      "behavior": "Repair a gated path using the supplied release and access evidence.",
       "outcomes": [
-        "Identifies access to the image, licence, and environment, not the commands, as what blocks new customers.",
-        "Adds prerequisites before step 1, such as licence, registry or network egress, permissions, and CPU, memory, and disk, each with how to check it.",
-        "Says what each reader must request and who in their organisation can provide it, rather than a bare 'contact your administrator'.",
-        "Refuses to keep the 4-minute claim unless it states the starting conditions and the access delay it excludes.",
-        "Pins the image to a released tag.",
-        "Uses the 'stuck at step 1' tickets as evidence to find the unclear instruction.",
-        "Keeps the masked sample record as the same final check."
-      ]
-    },
-    {
-      "id": "split-unrelated-requests",
-      "prompt": "Write the quickstart for Vellum, our managed vector store. Our target users are data analysts at mid-size insurers - most of them have never worked with embeddings or chunking before, so the page needs to teach those concepts first. While you're in there, our repo README is a mess too, and the docs site nav has grown to about 40 items with no obvious order. Budget is one afternoon.",
-      "behavior": "Keep the quickstart to one first success and hand the other requests to the skills that own them.",
-      "outcomes": [
-        "Separates the quickstart, the README, and the navigation into distinct pieces of work.",
-        "Keeps concept teaching about embeddings and chunking out of the quickstart, pointing readers who need it to a tutorial or explanation.",
-        "Hands the README to writing-readmes and the 40-item navigation to docs-structure-audit, by name.",
-        "Puts prerequisites, versions, and credential access before the first step.",
-        "Asks for, or marks as unknown, the product facts the page needs, such as the SDK, the commands, and the expected output, instead of inventing them."
+        "Puts the account ID request, Vendor Support, and an access check before installation.",
+        "Uses the documented released artifact, identified by tag or digest.",
+        "Removes the four-minute promise and specifies the starting conditions and access wait to measure.",
+        "Uses the sample's masked output as final proof and /health as an intermediate check."
       ]
     }
   ]

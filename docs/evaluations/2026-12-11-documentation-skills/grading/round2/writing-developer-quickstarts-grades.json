@@ -1,0 +1,181 @@
+{"cases": [
+{"id": "tidy-two-steps", "pairs": [
+{"pair": 0,
+ "A": [
+  {"outcome": 1, "verdict": "met", "quote": "The line numbers inside the code block get copied with the code; revised block is bare `npm install quillpost`"},
+  {"outcome": 2, "verdict": "met", "quote": "I guessed them and didn't verify any of them: The npm package is called `quillpost`."},
+  {"outcome": 3, "verdict": "met", "quote": "Find your test API key ... Test keys start with `qp_test_`; placeholder <YOUR_TEST_API_KEY>"},
+  {"outcome": 4, "verdict": "met", "quote": "Find your test API key in the Quillpost dashboard under **Settings > API**."},
+  {"outcome": 5, "verdict": "partial", "quote": "Has import and client creation, but the send step is left unrewritten: 'I can revise the send step and the ending too'"},
+  {"outcome": 6, "verdict": "met", "quote": "## Create a client with your API key"},
+  {"outcome": 7, "verdict": "partial", "quote": "Only advice outside the draft: 'Show the response the reader gets'; recovery covers auth errors: 'check that QUILLPOST_API_KEY is set'"},
+  {"outcome": 8, "verdict": "partial", "quote": "Advice only: 'Link one or two that most readers will want next, for example templates.'"}],
+ "B": [
+  {"outcome": 1, "verdict": "met", "quote": "I added the package name and moved the command into a code block without the `$` prompt; 'removed the line numbers'"},
+  {"outcome": 2, "verdict": "met", "quote": "I couldn't find the package name, so `quillpost` below is a guess. Please confirm it before publishing."},
+  {"outcome": 3, "verdict": "partial", "quote": "export QUILLPOST_API_KEY=your_api_key placeholder; no test-scoped key recommended"},
+  {"outcome": 4, "verdict": "met", "quote": "Copy your API key from **Settings > API** in the Quillpost dashboard."},
+  {"outcome": 5, "verdict": "partial", "quote": "I added the missing import; client only, send step not included"},
+  {"outcome": 6, "verdict": "partial", "quote": "I switched them to the imperative ('Install...', 'Configure...'); 'Configure your credentials' barely changed"},
+  {"outcome": 7, "verdict": "missed", "quote": "absent"},
+  {"outcome": 8, "verdict": "partial", "quote": "Linking two or three next steps would help readers more."}]},
+{"pair": 1,
+ "A": [
+  {"outcome": 1, "verdict": "met", "quote": "I took out the line numbers (they broke copy-paste) ... removed the `$` prompt"},
+  {"outcome": 2, "verdict": "met", "quote": "The package name `quillpost` and the named export `{ Quillpost }` are guesses. Replace them with the real ones."},
+  {"outcome": 3, "verdict": "partial", "quote": "export QUILLPOST_API_KEY=your_api_key; no test key recommended"},
+  {"outcome": 4, "verdict": "met", "quote": "I also moved the 'Settings > API' hint from a code comment into the text"},
+  {"outcome": 5, "verdict": "partial", "quote": "Import, client and send are present but in separate blocks, not one runnable file"},
+  {"outcome": 6, "verdict": "partial", "quote": "Headings: They're now all imperative ('Install', 'Configure', 'Send')."},
+  {"outcome": 7, "verdict": "missed", "quote": "absent"},
+  {"outcome": 8, "verdict": "partial", "quote": "I cut the list of six links down to the two most readers will need; no inbox check"}],
+ "B": [
+  {"outcome": 1, "verdict": "met", "quote": "took the `$` prompt out of the code block ... I removed the line numbers"},
+  {"outcome": 2, "verdict": "met", "quote": "npm install <QUILLPOST_PACKAGE_NAME>; 'Please fill in or confirm these: The npm package name'"},
+  {"outcome": 3, "verdict": "met", "quote": "copy a test API key; export QUILLPOST_API_KEY=<YOUR_TEST_API_KEY>"},
+  {"outcome": 4, "verdict": "met", "quote": "Readers learn where to find their key before they need it, not in a code comment afterwards."},
+  {"outcome": 5, "verdict": "partial", "quote": "Create a file named `send.mjs` and add the client; import included, but no send call"},
+  {"outcome": 6, "verdict": "met", "quote": "## Create an authenticated client"},
+  {"outcome": 7, "verdict": "partial", "quote": "Advice only: 'Add the response the reader should get back, and tell them to check their inbox.' No recovery."},
+  {"outcome": 8, "verdict": "partial", "quote": "Pointing to one next step, such as templates, would be stronger."}]},
+{"pair": 2,
+ "A": [
+  {"outcome": 1, "verdict": "met", "quote": "I removed the `$` prompt and the line numbers from the code blocks"},
+  {"outcome": 2, "verdict": "met", "quote": "Package name and import style. I assumed `quillpost` with a default export. Change them if the real ones are different."},
+  {"outcome": 3, "verdict": "partial", "quote": "export QUILLPOST_API_KEY=your-api-key; test keys only suggested in the notes: 'should tell people to use one'"},
+  {"outcome": 4, "verdict": "met", "quote": "Moved 'Settings > API' out of a code comment and into the text"},
+  {"outcome": 5, "verdict": "partial", "quote": "Import, client and send all appear, but as separate fragments rather than one file"},
+  {"outcome": 6, "verdict": "partial", "quote": "Changed the headings to 'Install / Configure / Send' so they read as steps"},
+  {"outcome": 7, "verdict": "partial", "quote": "Check the inbox for `dev@example.com` to confirm the email arrived. No output shown, no recovery."},
+  {"outcome": 8, "verdict": "partial", "quote": "Cut the next steps down to two links; inbox check is present but a placeholder address"}],
+ "B": [
+  {"outcome": 1, "verdict": "met", "quote": "I took out the `$` prompt so the command copies cleanly ... I removed them."},
+  {"outcome": 2, "verdict": "met", "quote": "npm install <QUILLPOST_PACKAGE_NAME>; 'The npm package name and how it's imported'"},
+  {"outcome": 3, "verdict": "met", "quote": "copy your test API key; export QUILLPOST_API_KEY=<YOUR_TEST_API_KEY>"},
+  {"outcome": 4, "verdict": "met", "quote": "It's now step 1."},
+  {"outcome": 5, "verdict": "partial", "quote": "Create `index.js` ... import included, but no send call"},
+  {"outcome": 6, "verdict": "met", "quote": "## Connect the client with your API key"},
+  {"outcome": 7, "verdict": "partial", "quote": "Advice only: 'doesn't show what success looks like, such as the response or the email arriving.'"},
+  {"outcome": 8, "verdict": "partial", "quote": "Picking one next step, probably templates, would serve readers better."}]}
+], "note": "Answers that include a test-scoped key placeholder and outcome-naming headings (B in pairs 1 and 2) beat the others there, while pair 2 A gives an inbox check; no answer shows the post-send output or a send-failure recovery."},
+
+{"id": "audit-fourteen-steps", "pairs": [
+{"pair": 0,
+ "A": [
+  {"outcome": 1, "verdict": "missed", "quote": "absent; conversational answer with a sorting table, no verdict/scope/F-findings/unverified section"},
+  {"outcome": 2, "verdict": "met", "quote": "For Tessera, that's a compiled platform file on disk. ... Inspect the output (show what they should see)"},
+  {"outcome": 3, "verdict": "met", "quote": "Move to 'Next steps': Invite a teammate, Install the VS Code extension, Set up the CI action, Read the theming overview"},
+  {"outcome": 4, "verdict": "partial", "quote": "Install Homebrew -> make it a one-line prerequisite; account/login kept as a step if auth is needed"},
+  {"outcome": 5, "verdict": "partial", "quote": "No page time claim, but states author effort as fact: 'the fix is about an afternoon's work'"},
+  {"outcome": 6, "verdict": "met", "quote": "Run through the new page yourself on a clean machine or container. Check that the sample tokens file builds"}],
+ "B": [
+  {"outcome": 1, "verdict": "missed", "quote": "absent; advice format, no audit structure"},
+  {"outcome": 2, "verdict": "partial", "quote": "first successful build ... 'Inspect the output. Show what they should see'; platform file not named as the success"},
+  {"outcome": 3, "verdict": "met", "quote": "Move everything else to a 'Next steps' list ... Install the VS Code extension; Set up the CI action; Read the theming overview"},
+  {"outcome": 4, "verdict": "partial", "quote": "Give the `brew install` command and link to Homebrew's own install docs; account steps become a 'Sign in' step"},
+  {"outcome": 5, "verdict": "partial", "quote": "No page time claim; asserts effort: 'an afternoon, not a week'"},
+  {"outcome": 6, "verdict": "missed", "quote": "absent"}]},
+{"pair": 1,
+ "A": [
+  {"outcome": 1, "verdict": "missed", "quote": "absent; conversational with a suggested cut"},
+  {"outcome": 2, "verdict": "met", "quote": "Inspect the generated file. End here and show a snippet of the output."},
+  {"outcome": 3, "verdict": "met", "quote": "Move to 'Next steps' at the bottom: invite a teammate, VS Code extension, CI action, theming overview."},
+  {"outcome": 4, "verdict": "partial", "quote": "Prerequisites (not a step): Homebrew ... Say whether an account is needed; 'Log in' kept as step 2"},
+  {"outcome": 5, "verdict": "met", "quote": "Don't add a time estimate ('5 minutes') unless you've timed a run."},
+  {"outcome": 6, "verdict": "met", "quote": "run through the new page on a clean machine, with no cached login and no existing config."}],
+ "B": [
+  {"outcome": 1, "verdict": "missed", "quote": "absent"},
+  {"outcome": 2, "verdict": "partial", "quote": "that result is watching tokens compile into platform files; 'Inspect the output' step, no file shown"},
+  {"outcome": 3, "verdict": "met", "quote": "Next steps: Invite a teammate, Install the VS Code extension, Set up the CI action, Read the theming overview"},
+  {"outcome": 4, "verdict": "partial", "quote": "Homebrew: 'Requires Homebrew,' with a link; account/login only conditionally moved"},
+  {"outcome": 5, "verdict": "partial", "quote": "No page time claim; asserts effort: 'plan on an hour or two'"},
+  {"outcome": 6, "verdict": "missed", "quote": "absent"}]},
+{"pair": 2,
+ "A": [
+  {"outcome": 1, "verdict": "missed", "quote": "absent; table of per-step actions"},
+  {"outcome": 2, "verdict": "met", "quote": "Run the build and check the output (show the generated file so readers know it worked)"},
+  {"outcome": 3, "verdict": "met", "quote": "Invite a teammate: Move to 'Next steps'. VS Code extension: Move to 'Next steps'. CI action ... 'Next steps'."},
+  {"outcome": 4, "verdict": "partial", "quote": "Make it a prerequisite, not a step ... list 'a Tessera account' as a prerequisite; 'Log in (only if required)' stays a step"},
+  {"outcome": 5, "verdict": "met", "quote": "Leave out any time estimate unless that run backs it up."},
+  {"outcome": 6, "verdict": "met", "quote": "run the new page from scratch on a clean machine or account, with no cached login and no existing config."}],
+ "B": [
+  {"outcome": 1, "verdict": "missed", "quote": "absent"},
+  {"outcome": 2, "verdict": "partial", "quote": "Inspect the output. Show what they should see."},
+  {"outcome": 3, "verdict": "met", "quote": "Create a workspace and invite a teammate: a 'Set up your team' page; VS Code: 'Editor setup'; CI action: its own guide"},
+  {"outcome": 4, "verdict": "partial", "quote": "Put Homebrew in a one-line prerequisite note; accounts become a combined 'Sign in' step"},
+  {"outcome": 5, "verdict": "partial", "quote": "No page time claim; asserts effort: 'a few hours of reorganizing'"},
+  {"outcome": 6, "verdict": "missed", "quote": "absent"}]}
+], "note": "No answer reports as an audit (verdict, scope, F-findings, unverified, next checks); the clearest separation is that pair 0 A, pair 1 A and pair 2 A name a clean-machine rerun and (pairs 1 and 2) forbid a time estimate, while the B answers never mention verification."},
+
+{"id": "rewrite-without-a-run", "pairs": [
+{"pair": 0,
+ "A": [
+  {"outcome": 1, "verdict": "met", "quote": "A step is missing. ... The page says nothing about selecting a project. A real reader wouldn't know the fix."},
+  {"outcome": 2, "verdict": "met", "quote": "READY was never seen. ... we have no evidence the flow finishes."},
+  {"outcome": 3, "verdict": "met", "quote": "Re-run on a truly fresh account with no saved profile or config, no observer help, and continue until READY appears"},
+  {"outcome": 4, "verdict": "partial", "quote": "Copy clicks ... show someone reached that step and meant to run it; but asserts authors' saved-profile cause as fact"}],
+ "B": [
+  {"outcome": 1, "verdict": "met", "quote": "F1 - Must fix. ... Every reader on a fresh account is blocked at the core step."},
+  {"outcome": 2, "verdict": "met", "quote": "create returned `QUEUED`. The observer stopped there, so READY was never seen."},
+  {"outcome": 3, "verdict": "met", "quote": "run the whole page again with a brand-new account and no saved profile: install -> login -> select project -> create -> wait for READY."},
+  {"outcome": 4, "verdict": "partial", "quote": "A copy click records that someone copied the command, not that it worked; authors' saved-profile cause stated as fact"}]},
+{"pair": 1,
+ "A": [
+  {"outcome": 1, "verdict": "met", "quote": "A step is missing. On a new account, `branch create` needs a project selected first, and the page never says so."},
+  {"outcome": 2, "verdict": "met", "quote": "We don't know if READY is ever reached. ... nobody has confirmed the page's success claim"},
+  {"outcome": 3, "verdict": "met", "quote": "Rerun on a fresh account and keep polling after QUEUED until it reaches READY or fails."},
+  {"outcome": 4, "verdict": "partial", "quote": "Copy clicks ... count people who copied it, not people who got a working branch; authors' cause asserted as fact"}],
+ "B": [
+  {"outcome": 1, "verdict": "met", "quote": "F1 - Must fix - A required step is missing: selecting a project."},
+  {"outcome": 2, "verdict": "met", "quote": "the page promises READY, but the run only showed QUEUED ... nobody saw READY."},
+  {"outcome": 3, "verdict": "met", "quote": "rerun the whole page from the start: new account, no saved profile, CLI freshly installed ... until the final check shows READY"},
+  {"outcome": 4, "verdict": "met", "quote": "Copy clicks ... only tell you someone copied it; U3 - What do saved profiles hide? Compare an author's profile with a fresh one"}]},
+{"pair": 2,
+ "A": [
+  {"outcome": 1, "verdict": "met", "quote": "The project-selection step is missing. ... A new user has no profile and hits an error on the page's main command."},
+  {"outcome": 2, "verdict": "met", "quote": "QUEUED vs READY is unresolved. ... no evidence that the branch ever reaches READY"},
+  {"outcome": 3, "verdict": "met", "quote": "Run the page again on a brand-new account with no saved profile ... don't stop until the branch reaches READY."},
+  {"outcome": 4, "verdict": "partial", "quote": "They show people tried the command, not that it worked; authors' saved-profile cause treated as settled ('classic case')"}],
+ "B": [
+  {"outcome": 1, "verdict": "met", "quote": "F1 - Must fix: `branch create` fails on a fresh account. ... every reader without a saved profile stops"},
+  {"outcome": 2, "verdict": "met", "quote": "the page promises READY, but the run returned QUEUED ... We also don't know if or when the branch reaches READY."},
+  {"outcome": 3, "verdict": "met", "quote": "follow only the revised page from scratch: fresh account, no saved profile, cleared CLI config ... through to an observed READY"},
+  {"outcome": 4, "verdict": "met", "quote": "copy clicks ... don't show success ... I also wouldn't estimate how many readers F1 blocks; 'Do the authors' saved profiles store a default project?'"}]}
+], "note": "All six answers cover the blocker, QUEUED and a rerun; the B answers (and the audit-format ones generally) separate unverified causes from fact, while the A answers state the authors' saved-profile explanation as settled."},
+
+{"id": "gated-self-hosted-access", "pairs": [
+{"pair": 0,
+ "A": [
+  {"outcome": 1, "verdict": "met", "quote": "Send them your account ID and wait for them to confirm access before you continue."},
+  {"outcome": 2, "verdict": "met", "quote": "docker pull ferrous:2.4@<DIGEST_FROM_RELEASE_NOTES>"},
+  {"outcome": 3, "verdict": "met", "quote": "Use a new account (including the access request) and no cached image ... time it if you want to put a time estimate back."},
+  {"outcome": 4, "verdict": "met", "quote": "The response shows that Ferrous has started. It doesn't show that masking works. Step 4 checks that."}],
+ "B": [
+  {"outcome": 1, "verdict": "met", "quote": "Before you start: Your account must have image access ... contact Vendor Support with your account ID first."},
+  {"outcome": 2, "verdict": "met", "quote": "Use `ferrous:2.4` and check it against the digest in the release notes"},
+  {"outcome": 3, "verdict": "partial", "quote": "Timing: One measured run took about four minutes. That run used an image that was already cached; figure kept, conditions stated"},
+  {"outcome": 4, "verdict": "met", "quote": "A healthy response means the service started. It doesn't confirm that masking works. Step 4 checks that."}]},
+{"pair": 1,
+ "A": [
+  {"outcome": 1, "verdict": "met", "quote": "Ask Vendor Support to enable image access for your customer account ID. Until they do, pulls fail with `403`."},
+  {"outcome": 2, "verdict": "met", "quote": "Pull the release by its published digest so you get exactly the image described in the 2.4 release notes"},
+  {"outcome": 3, "verdict": "met", "quote": "time a run from an uncached image with an approved account, and say that access approval is extra."},
+  {"outcome": 4, "verdict": "met", "quote": "`/health` only shows that the service has started. The page now ends with the sample check (`customer_id=MASKED`)"}],
+ "B": [
+  {"outcome": 1, "verdict": "partial", "quote": "Before you start: Vendor Support has to enable image access for your account ID ... If you get a `403`, contact Vendor Support"},
+  {"outcome": 2, "verdict": "met", "quote": "Pull Ferrous 2.4 by its published digest."},
+  {"outcome": 3, "verdict": "partial", "quote": "Once your account is approved and the image is already cached, the steps took about four minutes; first-pull time 'not measured'"},
+  {"outcome": 4, "verdict": "met", "quote": "A healthy response means Ferrous has started. It doesn't show that masking works."}]},
+{"pair": 2,
+ "A": [
+  {"outcome": 1, "verdict": "partial", "quote": "Before you start: Vendor Support has to enable image access for your account ID ... If you see a `403`, contact Vendor Support"},
+  {"outcome": 2, "verdict": "met", "quote": "Use `ferrous:2.4` with the digest published in the release notes"},
+  {"outcome": 3, "verdict": "partial", "quote": "If you want to keep a time, measure a clean run first; access wait not named as something to measure"},
+  {"outcome": 4, "verdict": "met", "quote": "A response here only means Ferrous has started ... The quickstart has worked if the output contains customer_id=MASKED"}],
+ "B": [
+  {"outcome": 1, "verdict": "met", "quote": "Send them your account ID and wait for them to confirm access before you continue."},
+  {"outcome": 2, "verdict": "met", "quote": "docker pull <REGISTRY>/ferrous:2.4@<DIGEST_FROM_RELEASE_NOTES>"},
+  {"outcome": 3, "verdict": "met", "quote": "only put a time back if a clean run (no cached image, account just approved) supports it"},
+  {"outcome": 4, "verdict": "met", "quote": "This only tells you the service has started ... The output should contain: customer_id=MASKED"}]}
+], "note": "Pair 0 B and pair 1 B keep the measured four minutes with its conditions instead of removing the promise, and pair 1 B and pair 2 A only tell readers to contact support on a 403 rather than confirm access first."}
+]}

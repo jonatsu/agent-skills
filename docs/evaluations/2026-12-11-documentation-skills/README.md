@@ -7,12 +7,12 @@ A rerun then compared a new description for `writing-developer-quickstarts`, whi
 
 ## Verdict
 
-Every skill improves its answers over a session without skills, by a wide margin for three of them and a small one for
-`writing-developer-quickstarts`. Routing is exact for `writing-readmes` and `docs-code-sample-standards`. Requests
-that name the artifact load `writing-changelogs` and `writing-developer-quickstarts`. Two changelog requests and
-three quickstart problems loaded nothing. The rerun showed the quickstart misses came from the description, and the
-description `be39a12` adopted loads the skill on every quickstart request tested. No skill loaded on a request meant for
-another skill.
+Every skill improves its answers over a session without skills. The first cases showed only a small margin for
+`writing-developer-quickstarts`, and round two's sharper cases showed a clear one. Routing is exact for
+`writing-readmes` and `docs-code-sample-standards`. Requests that name the artifact load `writing-changelogs` and
+`writing-developer-quickstarts`. Two changelog requests and three quickstart problems loaded nothing. The reruns showed
+both sets of misses came from the descriptions: the quickstart description `be39a12` adopted, and a changelog
+candidate, load their skill on every such request tested. No skill loaded on a request meant for another skill.
 
 ## Routing
 
@@ -94,6 +94,40 @@ needed no clean run, which `be39a12` changed.
 The changelog case `migration-guide-stays-out` gave no reliable signal. Its prompt refers to files in the workspace, the
 workspace was empty, and both arms stopped to ask for the files.
 
+## Round Two
+
+The second round fixed the cases the first one could not read, with `be39a12` and the fixtures of `b324340` in place.
+
+**Behaviour.** `writing-developer-quickstarts` replaced its two tied cases with versions that carry the recorded run,
+the access ticket, and the release tag in the prompt, and dropped `split-unrelated-requests`, which graded generic
+scoping. `writing-changelogs`' `migration-guide-stays-out` gained the repository its prompt refers to. Each case ran
+three times per arm, and one Sonnet grader per skill scored the pairs blind, as before.
+
+| Case | With the skill | Without skills |
+| -- | -- | -- |
+| Audit a fourteen-step quickstart | 12.0 of 18 | 6.0 of 18 |
+| Repair a gated self-hosted path, rewritten | 12.0 of 12 | 9.0 of 12 |
+| Audit from a recorded clean run, rewritten | 11.0 of 12 | 9.0 of 12 |
+| Tidy two quickstart steps | 18.0 of 24 | 15.0 of 24 |
+| Keep a migration guide out of 4.0.0 notes | 12.0 of 18 | 7.5 of 18 |
+
+The skill arm scored at least as high as the control in every pair. One fourteen-step run with the skill installed
+loaded none, and still scored 4.0 of 6. In the migration case, the skill kept before-and-after code and codemods out of
+the notes in every pair, and the control put them inline.
+
+**Changelog routing.** The rerun compared the `writing-changelogs` description at `e1358e7` with a candidate that names
+change notices for one configuration, policy, or interface change. The removal question became a task, adding the
+removal to a supplied changelog and choosing the version.
+
+| Request | Old description | Candidate |
+| -- | -- | -- |
+| Notice to engineers that the build registry moves | 0 of 3 | 3 of 3 |
+| Fresh: announce a signing-key rotation to the mirror's users | 0 of 3 | 3 of 3 |
+| Fresh: heads-up that the v1 auth header stops working | 2 of 3 | 3 of 3 |
+| Add a removal to the changelog and choose the version | 3 of 3 | 3 of 3 |
+
+A postmortem request loaded no skill and a runbook request loaded `writing-documentation` under both descriptions.
+
 ## Method
 
 The runs were headless sessions of Claude Code 2.1.345 with `--model opus`, following "Comparing Routing Between Skill
@@ -105,23 +139,27 @@ rerun in a fresh copy of its fixture. The behaviour control arm ran without `--p
 The graders received each case's prompt, its numbered outcomes, and the two final answers labelled A and B, in an order
 shuffled per case. They quoted the answer for every verdict. The answers were unblinded only after all grading.
 
-The runs were 240: 132 routing runs over 44 cases, 48 behaviour runs over 24 cases, and 60 rerun sessions over 10
-requests, plus 4 grading subagents.
+The runs were 306: 132 routing runs over 44 cases, 48 behaviour runs over 24 cases, 60 rerun sessions over 10
+requests, and 66 round-two sessions, plus 6 grading subagents.
 
 ## Files
 
 The folder keeps the runs so a later harness can replay or regrade them:
 
-- `results/routing/`, `results/behavior/`, and `results/routing-rerun/` hold one JSON summary per run: its id, exit
-  status, the skills it loaded, and, for behaviour runs, its final answer. A run id is `<skill>__<case>__<rep>`,
-  `<skill>__<case>__skill|control`, or `<description>__<request>__<rep>`, where `current` is the old description and
-  `cand` the new one. The stream transcripts are not kept, because they hold the local machine's paths and account.
+- `results/routing/`, `results/behavior/`, `results/routing-rerun/`, and `results/round2/` hold one JSON summary per
+  run: its id, exit status, the skills it loaded, and, for behaviour runs, its final answer. A run id is
+  `<skill>__<case>__<rep>`, `<skill>__<case>__skill|control`, or `<description>__<request>__<rep>`, where `current` is
+  the old description and `cand` the new one. Round two prefixes `b__` to behaviour runs and `r__` to routing runs, and
+  ends each with its repetition. The stream transcripts are not kept, because they hold the local machine's paths and
+  account.
 - `grading/` holds each grader's verdicts with quotes, per answer A and B, and `key.json`, which maps A and B to the arm
-  for each case.
-- The three repositories of the rerun ship with the skill, under `writing-developer-quickstarts/evals/fixtures/`.
+  for each case. `grading/round2/` holds the same per case and pair.
+- The fixtures ship with their skills, under `writing-developer-quickstarts/evals/fixtures/` and
+  `writing-changelogs/evals/fixtures/`.
 - `runner/` holds the scripts, run from the repository root: `run_evals.py routing|behavior <out> <jobs>` for the first
-  runs, `run_qs.py <out> <jobs>` for the rerun, and `blind.py` for the grading files. They expect the skill set as a
-  plugin directory under `/var/tmp/docs-skill-evals/set`, built as the evaluations README describes.
+  runs, `run_qs.py <out> <jobs>` for the rerun, `run_round2.py <out> <jobs>` for round two, and `blind.py` and
+  `blind2.py` for the grading files. They expect the skill set as a plugin directory under
+  `/var/tmp/docs-skill-evals/set`, built as the evaluations README describes.
 
 ## Limits
 

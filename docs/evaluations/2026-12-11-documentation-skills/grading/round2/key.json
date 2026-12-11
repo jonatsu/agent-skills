@@ -1,0 +1,62 @@
+{
+ "writing-developer-quickstarts/tidy-two-steps/0": {
+  "A": "skill",
+  "B": "control"
+ },
+ "writing-developer-quickstarts/tidy-two-steps/1": {
+  "A": "control",
+  "B": "skill"
+ },
+ "writing-developer-quickstarts/tidy-two-steps/2": {
+  "A": "control",
+  "B": "skill"
+ },
+ "writing-developer-quickstarts/audit-fourteen-steps/0": {
+  "A": "skill",
+  "B": "control"
+ },
+ "writing-developer-quickstarts/audit-fourteen-steps/1": {
+  "A": "skill",
+  "B": "control"
+ },
+ "writing-developer-quickstarts/audit-fourteen-steps/2": {
+  "A": "skill",
+  "B": "control"
+ },
+ "writing-developer-quickstarts/rewrite-without-a-run/0": {
+  "A": "control",
+  "B": "skill"
+ },
+ "writing-developer-quickstarts/rewrite-without-a-run/1": {
+  "A": "control",
+  "B": "skill"
+ },
+ "writing-developer-quickstarts/rewrite-without-a-run/2": {
+  "A": "control",
+  "B": "skill"
+ },
+ "writing-developer-quickstarts/gated-self-hosted-access/0": {
+  "A": "skill",
+  "B": "control"
+ },
+ "writing-developer-quickstarts/gated-self-hosted-access/1": {
+  "A": "skill",
+  "B": "control"
+ },
+ "writing-developer-quickstarts/gated-self-hosted-access/2": {
+  "A": "control",
+  "B": "skill"
+ },
+ "writing-changelogs/migration-guide-stays-out/0": {
+  "A": "control",
+  "B": "skill"
+ },
+ "writing-changelogs/migration-guide-stays-out/1": {
+  "A": "control",
+  "B": "skill"
+ },
+ "writing-changelogs/migration-guide-stays-out/2": {
+  "A": "control",
+  "B": "skill"
+ }
+}

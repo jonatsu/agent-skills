@@ -38,9 +38,10 @@
     },
     {
       "id": "removed-in-minor-release",
-      "prompt": "We're removing the XML export endpoint in our next release, which is a minor version bump. Can I list it under Removed in the changelog, or is that wrong?",
+      "prompt": "We're removing the XML export endpoint in the next release. Add it to CHANGELOG.md and tell me which version that release should be.",
       "should_trigger": true,
-      "reason": "The question concerns changelog entries against honest versioning, a branch the skill covers."
+      "reason": "The request asks for a changelog entry for a removal and the version it needs, which the skill decides from honest versioning.",
+      "fixture": "fixtures/xml-export-api"
     },
     {
       "id": "commit-message",

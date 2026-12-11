@@ -1,0 +1,5 @@
+[project]
+name = "ferrymill"
+version = "3.9.2"
+description = "A small Python ORM for PostgreSQL and SQLite."
+requires-python = ">=3.9"
