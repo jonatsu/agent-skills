@@ -274,14 +274,9 @@ the document or skill. Raised 2026-12-11.
 ## Finish the Documentation Skills Restructure
 
 Each kind of documentation work now has one owning skill, and `writing-documentation` routes to them from its
-table. Open items:
+table.
 
-- **Settle the routing misses of `writing-changelogs`.** The
-  [evaluation](docs/evaluations/2026-12-11-documentation-skills/README.md) found that a change notice the request
-  calls a "notice" loaded no skill, and that asking whether a removal in a minor release can go under Removed loaded
-  nothing. Rerun both with a changelog in the workspace before revising the description, as the quickstart rerun did.
-
-Close when these are done and `documentation-architecture` guides a new contributor from the README to the right
+Close when `documentation-architecture` guides a new contributor from the README to the right
 procedure and an agent from `AGENTS.md` to the guidance for the same task. Raised 2026-12-11.
 
 ## Gaps in Existing Skills

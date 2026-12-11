@@ -1,6 +1,6 @@
 ---
 name: writing-changelogs
-description: "Write or rework a changelog, release notes, a release body for a tag, or a change note from commits, pull requests, or tickets, so readers see what shipped, who is affected, and what breaks. Use for CHANGELOG.md in Keep a Changelog or Common Changelog form, a hosted what's-new entry, or a dated changelog for a repository without releases. Not for commit messages (git-commits-and-recovery), an upgrade or migration guide (writing-documentation), or version bumps, tags, and publishing."
+description: "Write or rework a changelog, release notes, a release body for a tag, or a change note or notice that announces one configuration, policy, or interface change to the people it affects, from commits, pull requests, or tickets, so readers see what shipped, who is affected, and what breaks. Use for CHANGELOG.md in Keep a Changelog or Common Changelog form, a hosted what's-new entry, or a dated changelog for a repository without releases. Not for commit messages (git-commits-and-recovery), an upgrade or migration guide (writing-documentation), or version bumps, tags, and publishing."
 license: MIT
 compatibility: The bundled collection script needs bash 3.2 or later and git 2.21 or later; the rest needs no tools.
 metadata:
