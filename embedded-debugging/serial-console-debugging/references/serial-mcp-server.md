@@ -1,9 +1,14 @@
 # The Serial MCP Server
 
-`jonatsu/serial-mcp-server` is a fork of `es617/serial-mcp-server` that adds write pacing, port logs, file sending,
-and scripts. Current known: release `v0.2.4`, checked 2026-10-29 against its source. The command is `serial_mcp`.
-Install it with `pip install git+https://github.com/jonatsu/serial-mcp-server.git`; `pip install serial-mcp-server`
-installs upstream, which lacks these features.
+`jonatsu/serial-mcp-server` is an MCP server for serial ports, with write pacing, port logs, file sending, and
+scripts. Current known: release `v0.4.0`, checked 2026-12-11 against its source. The command is `serial_mcp`, and
+`serial_mcp --version` prints the installed version. Install it with
+`uv tool install git+https://github.com/jonatsu/serial-mcp-server.git@v0.4.0`, or with `pipx install` and the same
+URL. Use pip only inside a virtual environment, because Debian and Ubuntu refuse a pip install into the system Python.
+Do not install `serial-mcp-server` from PyPI: that package is a different project without these features. To run it
+without installing, give the client `uvx --from git+https://github.com/jonatsu/serial-mcp-server@v0.4.0 serial_mcp`
+as its command. `serial.open` and `serial.connections.list` report `server_version`; when it is older than the
+installed release, ask the user to restart the client.
 
 ## Adding It to One Project
 
@@ -51,17 +56,22 @@ the project's ignore file instead.
 Names are shown with the default dot; with the separator set, they use `_`. The server keeps its files in one data
 directory, `.serial_mcp/` by default (`SERIAL_MCP_SPEC_ROOT` moves it), found upwards from the working directory or
 beside the nearest `.git/`. Keep its `logs/` and `traces/` subdirectories out of version control: they hold device
-output, including any password typed into a console.
+output, including any password typed into a console. A call with an argument the tool does not take returns
+`invalid_params` and lists the arguments it takes.
 
-- `serial.list_ports`, `serial.connection_status`, `serial.connections.list`: read-only.
+- `serial.list_ports`, `serial.connection_status`, `serial.connections.list`: read-only. `serial.list_ports` reports
+  each port's `by_id` link, which stays stable across reconnects, so open that path. Its `by_path` link, named after
+  the USB socket, tells identical adapters apart.
 - `serial.open`: opens a port and returns a `connection_id`. Defaults are 115200 baud, 8N1, and `\r\n` line endings;
   `baudrate`, `bytesize`, `parity`, `stopbits`, `encoding`, `newline`, and `exclusive` override them. Opening can assert
-  DTR and RTS and reset the target.
+  DTR and RTS and reset the target. `exclusive` defaults to true, so the open fails with `io_error` while another
+  program holds the port. Share the port with a person through the mirror, or pass `exclusive: false`.
 - `serial.configure`: changes pacing, encoding, or newline on an open connection. Use it instead of reopening, which
   can reset the target.
 - `serial.read`, `serial.readline`, `serial.read_until` (with a `delimiter` and `timeout_ms`): read from the
-  connection's buffer. Reading consumes the buffer, so the server marks these destructive. Keep `max_bytes` near
-  its default of 4096: a large read across a full boot overflows the tool result. The buffer holds 1 MiB and drops
+  connection's buffer. Reading consumes the buffer, so the server marks these destructive. Pass `tail_bytes` to
+  wait through long output, such as a whole boot, and get back only its end; the reply reports the rest as
+  `n_omitted`. While a port log runs, `rx_pos` and `rx_end` locate the bytes in the log. The buffer holds 1 MiB and drops
   the oldest unread bytes beyond that; `serial.connection_status` reports them as `dropped_bytes`.
 - `serial.write`: sends `data`, with `append_newline` and per-call pacing.
 - `serial.send_file`: sends a file of at most 1 MiB from `SERIAL_MCP_FILES_DIR`, by default `.serial_mcp/files/`, with
@@ -79,6 +89,7 @@ output, including any password typed into a console.
 - `serial.trace.status`, `serial.trace.tail`: the call trace, on by default (`SERIAL_MCP_TRACE=0` disables it;
   `SERIAL_MCP_TRACE_PAYLOADS=1` records data too).
 - `serial.spec.*` and `serial.plugin.*`: protocol descriptions and device plugins, for structured protocols.
+  `serial.spec.read` returns the file as `content`, and its front matter as `meta`.
 
 ## Pacing Slow Targets
 
@@ -99,7 +110,7 @@ boot smoke test. The server checks the whole script before sending anything. A r
 writes a result file. While it runs, it blocks writes, control lines, and flushes on its connection, but reads stay
 available. Script files live in `SERIAL_MCP_SCRIPTS_DIR`, by default `.serial_mcp/scripts/`; `serial.script.template`
 returns a starting point. `serial_mcp_script` runs a script without an agent, for example in CI, and exits `0` on
-pass and `1` on fail.
+pass and `1` on fail. On SIGTERM, such as a CI timeout, it still writes its result file, then exits with status 143.
 
 ## Watching Alongside
 
