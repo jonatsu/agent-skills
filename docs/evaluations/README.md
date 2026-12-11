@@ -53,7 +53,9 @@ only the set under test:
    and `skills/` holding every skill folder from `git archive <revision>`, without their `evals/` folders.
 
 2. Copy the case's fixture into a fresh workspace whose path does not name the evaluation, and run this in it.
-   `--setting-sources project` keeps the user's deployed skills and instruction files out of the session.
+   `--setting-sources project` keeps the user's deployed skills and instruction files out of the session. Give every
+   request that names a document a fixture holding it: in an empty workspace the session stops to ask for the
+   document, and the run shows nothing about routing.
 
    ```sh
    claude -p --no-session-persistence --setting-sources project --plugin-dir <set> \

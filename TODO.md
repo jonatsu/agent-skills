@@ -285,9 +285,6 @@ table. Open items:
   `proposed-quickstart-behavior-cases.json` holds two rewrites that carry their evidence in the prompt; run them with
   and without the skill, three times each, and drop `split-unrelated-requests`, which grades generic scoping. Give
   `writing-changelogs`' `migration-guide-stays-out` the files its prompt refers to.
-- **Let activation cases name a fixture.** `checks/skill_checks/eval_cases.schema.json` accepts `fixture` on behaviour
-  and review cases but not on activation cases, so a request that names a page cannot ship with that page. The
-  quickstart rerun's three fixtures sit in the record's `fixtures/` until the schema allows it.
 
 Close when these are done and `documentation-architecture` guides a new contributor from the README to the right
 procedure and an agent from `AGENTS.md` to the guidance for the same task. Raised 2026-12-11.

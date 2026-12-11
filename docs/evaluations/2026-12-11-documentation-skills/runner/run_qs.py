@@ -113,7 +113,11 @@ def run(run_id: str, fixture: str, prompt: str, plugin: Path, out: Path) -> None
     if summary_path.exists():
         return
     workspace = Path(tempfile.mkdtemp(prefix=f"{fixture}-", dir=ROOT / "runs"))
-    shutil.copytree(HERE.parent / "fixtures" / fixture, workspace, dirs_exist_ok=True)
+    shutil.copytree(
+        Path.cwd() / "documentation/writing-developer-quickstarts/evals/fixtures" / fixture,
+        workspace,
+        dirs_exist_ok=True,
+    )
     command = [
         "claude",
         "-p",

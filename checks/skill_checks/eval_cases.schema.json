@@ -142,7 +142,8 @@
         "prompt": { "$ref": "#/$defs/text" },
         "should_trigger": { "type": "boolean" },
         "reason": { "$ref": "#/$defs/text" },
-        "expected_behavior": { "$ref": "#/$defs/texts" }
+        "expected_behavior": { "$ref": "#/$defs/texts" },
+        "fixture": { "$ref": "#/$defs/fixture" }
       }
     }
   }

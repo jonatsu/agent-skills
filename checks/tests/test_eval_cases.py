@@ -68,7 +68,8 @@ def test_accepts_every_case_shape(write_skill: Callable[[str], Path]) -> None:
         "id": "02-mixed",
         "conversation": [{"turn": 1, "user": "Design it.", "expected": "Stops before planning."}],
     }
-    write_cases(skill, [behavior, scripted, REVIEW_CASE, ACTIVATION_CASE])
+    activation = {**ACTIVATION_CASE, "fixture": "fixtures/repo"}
+    write_cases(skill, [behavior, scripted, REVIEW_CASE, activation])
     assert messages(skill) == []
 
 

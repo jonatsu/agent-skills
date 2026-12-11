@@ -3,7 +3,7 @@
   "mode": "client-selected activation",
   "run_contract": {
     "supply_candidate_skill_path": false,
-    "execution": "Register the skill alongside the neighboring documentation skills, including writing-readmes, writing-documentation, and docs-structure-audit. Run only with an authorized model and repetition budget. Record whether the client selected this skill when its trace exposes selection."
+    "execution": "Register the skill alongside the neighboring documentation skills, including writing-readmes, writing-documentation, and docs-structure-audit. Run only with an authorized model and repetition budget. Record whether the client selected this skill when its trace exposes selection. Start each case that names a fixture in a fresh copy of that directory."
   },
   "cases": [
     {
@@ -16,19 +16,22 @@
       "id": "readers-stuck-early",
       "prompt": "Nobody makes it past step 3 of our onboarding docs. Can you figure out why?",
       "should_trigger": true,
-      "reason": "Readers fail before their first working result, without the request naming a quickstart."
+      "reason": "Readers fail before their first working result, without the request naming a quickstart.",
+      "fixture": "fixtures/relay-api"
     },
     {
       "id": "prerequisites-found-midway",
       "prompt": "We keep discovering prerequisites halfway through our setup instructions for the CLI. Fix the page.",
       "should_trigger": true,
-      "reason": "The request concerns prerequisites on a first-success path."
+      "reason": "The request concerns prerequisites on a first-success path.",
+      "fixture": "fixtures/stevedore-cli"
     },
     {
       "id": "clean-machine-review",
       "prompt": "Review this getting-started doc for our Go SDK and tell me what will break on a clean machine.",
       "should_trigger": true,
-      "reason": "The request asks for an audit of a quickstart's path from a clean starting point."
+      "reason": "The request asks for an audit of a quickstart's path from a clean starting point.",
+      "fixture": "fixtures/tern-go"
     },
     {
       "id": "self-hosted-first-run",
@@ -76,43 +79,50 @@
       "id": "support-tickets-hello-world",
       "prompt": "Support keeps getting tickets from people who can't get the hello-world in docs/getting-started.md to send. Find where they fail and fix the page.",
       "should_trigger": true,
-      "reason": "Readers fail on a first-run guide, and the request asks to find the blocking step and fix the page."
+      "reason": "Readers fail on a first-run guide, and the request asks to find the blocking step and fix the page.",
+      "fixture": "fixtures/relay-api"
     },
     {
       "id": "install-page-fresh-laptop",
       "prompt": "New hires say our install page doesn't work on a fresh laptop. Go through docs/setup.md and tell me what's missing.",
       "should_trigger": true,
-      "reason": "The request asks to check a first-run path from a fresh environment for missing prerequisites."
+      "reason": "The request asks to check a first-run path from a fresh environment for missing prerequisites.",
+      "fixture": "fixtures/stevedore-cli"
     },
     {
       "id": "check-before-publish",
       "prompt": "Before we publish docs/getting-started.md, check that someone who has never used Tern can follow it.",
       "should_trigger": true,
-      "reason": "The request asks to audit a getting-started guide for a reader new to the product."
+      "reason": "The request asks to audit a getting-started guide for a reader new to the product.",
+      "fixture": "fixtures/tern-go"
     },
     {
       "id": "readme-install-section",
       "prompt": "The Installation section of README.md still shows the old module path. Fix it.",
       "should_trigger": false,
-      "reason": "Fixing a README section belongs to writing-readmes."
+      "reason": "Fixing a README section belongs to writing-readmes.",
+      "fixture": "fixtures/tern-go"
     },
     {
       "id": "contributor-build-guide",
       "prompt": "Write a guide in docs/ for contributors: how to build Stevedore from source and send a pull request.",
       "should_trigger": false,
-      "reason": "Contributor setup belongs to writing-documentation."
+      "reason": "Contributor setup belongs to writing-documentation.",
+      "fixture": "fixtures/stevedore-cli"
     },
     {
       "id": "samples-compile-in-ci",
       "prompt": "Make every Go code sample in docs/ compile and run in CI so they stop rotting.",
       "should_trigger": false,
-      "reason": "Running code samples in CI belongs to docs-code-sample-standards."
+      "reason": "Running code samples in CI belongs to docs-code-sample-standards.",
+      "fixture": "fixtures/tern-go"
     },
     {
       "id": "setup-pages-ownership",
       "prompt": "Setup information is spread across docs/ and nobody can find it. Which page should own what?",
       "should_trigger": false,
-      "reason": "Deciding which page owns which fact belongs to documentation-architecture."
+      "reason": "Deciding which page owns which fact belongs to documentation-architecture.",
+      "fixture": "fixtures/relay-api"
     }
   ]
 }

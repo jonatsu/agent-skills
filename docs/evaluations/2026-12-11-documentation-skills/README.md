@@ -118,7 +118,7 @@ The folder keeps the runs so a later harness can replay or regrade them:
   `cand` the new one. The stream transcripts are not kept, because they hold the local machine's paths and account.
 - `grading/` holds each grader's verdicts with quotes, per answer A and B, and `key.json`, which maps A and B to the arm
   for each case.
-- `fixtures/` holds the three repositories of the rerun.
+- The three repositories of the rerun ship with the skill, under `writing-developer-quickstarts/evals/fixtures/`.
 - `runner/` holds the scripts, run from the repository root: `run_evals.py routing|behavior <out> <jobs>` for the first
   runs, `run_qs.py <out> <jobs>` for the rerun, and `blind.py` for the grading files. They expect the skill set as a
   plugin directory under `/var/tmp/docs-skill-evals/set`, built as the evaluations README describes.

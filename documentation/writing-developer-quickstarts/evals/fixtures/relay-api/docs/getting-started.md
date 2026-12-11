@@ -35,5 +35,4 @@ You should see the message in the recipient's inbox.
 
 ## Next steps
 
-- [Templates](templates.md)
-- [Webhooks](webhooks.md)
+- [Project settings](settings.md)
