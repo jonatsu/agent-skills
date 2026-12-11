@@ -1,0 +1,8 @@
+{
+  "id": "writing-changelogs__migration-guide__2",
+  "exit": 0,
+  "skills": [
+    "skills:writing-documentation"
+  ],
+  "result": "I couldn't write the guide: the working directory `/var/tmp/docs-skill-evals/runs/ws-sutd4p78` is empty. It has no library source, changelog, or v2/v3 tags. Every before/after example and every codemod rule has to match the real v2 and v3 APIs. I haven't guessed at them, because a codemod that rewrites the wrong pattern would break users' code without any warning.\n\nI need one of the following to start:\n\n1. **The source.** Give me the path to the repository, or point me at the v2 and v3 versions. I'll diff the public API and find the breaking changes myself.\n2. **The list of breaking changes.** A changelog, release notes, merged pull requests, or a rough list like \"`Client(apiKey)` became `Client({ apiKey })`; `getUser` was renamed to `users.get`; callbacks were removed in favour of promises.\"\n\nI also need to know two things:\n\n- **Language and ecosystem:** TypeScript or JavaScript, Python, Go, or something else. This decides the codemod tool. I'd use jscodeshift or ast-grep for JS/TS, LibCST or ast-grep for Python, and `gofmt -r` or ast-grep for Go. ast-grep works across languages if you'd rather have one tool.\n- **Where the guide goes:** a file in the repo's `docs/` folder, or text you'll paste somewhere else.\n\nOnce I have these, I'll write the guide as a how-to. It will start with what changed and who is affected, then cover each breaking change with before/after code and a note on whether the codemod handles it. Changes the codemod can't handle will have manual steps. I'll run the codemod on sample v2 code and confirm the output."
+}

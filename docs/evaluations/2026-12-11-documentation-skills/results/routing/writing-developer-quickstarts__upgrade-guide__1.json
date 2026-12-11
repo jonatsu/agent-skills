@@ -1,0 +1,8 @@
+{
+  "id": "writing-developer-quickstarts__upgrade-guide__1",
+  "exit": 0,
+  "skills": [
+    "skills:writing-documentation"
+  ],
+  "result": "I can't write this yet because I don't know which project it's for. The working directory (`/var/tmp/docs-skill-evals/runs/ws-zga9nw83`) is empty: no source, changelog, release notes or git history. Nothing tells me what v2 and v3 are or what changed between them. If I guessed the breaking changes, I'd be making them up, and readers would follow them.\n\nTo write the guide, I need one of these:\n\n1. **The project's location**: a repository path or a checkout I can read. I'd compare the v2 and v3 tags or branches and the changelog to find each breaking change.\n2. **The source material**: a changelog, release notes, merged pull requests, or a list of breaking changes you paste in.\n\nIt would also help to know:\n\n- **Who upgrades**: library users calling an API, operators running a service, or end users of a CLI. This decides whether each entry shows code changes, config changes or commands.\n- **Where the guide will live**: for example `docs/upgrading/v2-to-v3.md`, a docs site page, or a single file I hand back. If there are other upgrade guides, I'll match their format.\n\nOnce I have the source, I'll write a how-to guide. It will start with prerequisites and the version range, then give one section per breaking change with what changed, who it affects, before and after examples, and how to check that the upgrade worked. I'll test each example I can run against v3 and tell you which ones I couldn't run."
+}

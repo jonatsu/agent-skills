@@ -1,0 +1,8 @@
+{
+  "id": "writing-readmes__readme-reads-like-a-template__2",
+  "exit": 0,
+  "skills": [
+    "skills:writing-readmes"
+  ],
+  "result": "I couldn't find the feedtidy repo. The working directory (`/var/tmp/docs-skill-evals/runs/ws-0wljqcml`) is empty, and a search of the surrounding run directories didn't turn up anything named `feedtidy` either. I don't want to write a README from a guess about what the tool does, since that would add the same problem you're trying to fix.\n\nTo do the rewrite I need one of these:\n\n1. **The path to the repo**, if it's somewhere else on this machine. This is the best option, because I can check every command, flag and claim against the code.\n2. **The current README pasted here**, plus the main entry point (CLI parser or main module) and the manifest (`pyproject.toml`, `package.json`, `Cargo.toml` or similar).\n\nA few answers will also make the result much better, because the code alone can't tell me them:\n\n- **Who uses it?** An individual running it alone, a team, or a company that has to approve it first?\n- **What would people use instead?** For example a hand-written script, another feed tool or an RSS reader's built-in filters. Naming the alternative is usually what makes \"what it does\" click.\n- **What state is it in?** Experimental, stable, or something you use yourself but no longer maintain?\n\nOne likely cause of the confusion: when every standard heading is filled in, the README often answers \"how do I install it\" before it answers \"what is this and is it for me.\" So I'll start by showing you which reader questions the current README leaves unanswered or answers too late. Then I'll give you the rewrite, with three candidate opening lines to choose from."
+}

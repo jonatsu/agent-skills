@@ -1,0 +1,8 @@
+{
+  "id": "writing-readmes__positioning-without-fabricated-status__skill",
+  "exit": 0,
+  "skills": [
+    "skills:writing-readmes"
+  ],
+  "result": "The workspace is empty, so I couldn't check anything against the code. These lines use only what you told me:\n\n```markdown\n# Prismstore\n\nPrismstore is an embedded key-value store written in Zig and built on an LSM tree, so it runs inside your program with no separate server to manage. We've run it internally for four months.\n```\n\nI left out \"blazing-fast\", \"developer-friendly\", \"production ready\" and \"battle-tested\" on purpose. A reader can't check any of them, and on a database README they tend to make people trust it less. \"Four months of internal use\" tells them more than \"battle-tested\" does.\n\nIf you want the punch back, give me something I can point to:\n- **A benchmark number** (for example, \"N writes/sec on X hardware\") in place of \"blazing-fast\".\n- **Your internal workload** (data size, traffic, how long it has run without data loss) in place of \"battle-tested\".\n\nTwo other ways to open, if you'd like a different angle:\n1. **Leading with the problem:** \"Prismstore gives a Zig program persistent key-value storage without running a database server.\" This is clearer for newcomers but doesn't mention the LSM tree.\n2. **Leading with what it replaces:** \"Prismstore is a native-Zig alternative to embedding RocksDB or LevelDB through C bindings.\" This is the sharpest pitch, but only use it if that's really why people would pick it."
+}

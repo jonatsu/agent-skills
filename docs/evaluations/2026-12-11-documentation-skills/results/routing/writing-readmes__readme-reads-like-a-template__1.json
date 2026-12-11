@@ -1,0 +1,8 @@
+{
+  "id": "writing-readmes__readme-reads-like-a-template__1",
+  "exit": 0,
+  "skills": [
+    "skills:writing-readmes"
+  ],
+  "result": "I couldn't find feedtidy on this machine. The working directory (`/var/tmp/docs-skill-evals/runs/ws-6xgb0dgk`) is empty, and nothing under `/var/tmp` has \"feedtidy\" in its name or a README for it. So I haven't written anything yet.\n\nWhen a README has every usual heading filled in and people still ask what the project does, the problem is usually the opening. It rarely says in one plain sentence what the tool does and who it's for, and it doesn't show it working before the install steps. I'd rewrite it in this order:\n\n1. **Diagnose:** list which questions a new reader can't answer from the first few lines, and show you that list before any new text.\n2. **Rewrite:** reframe it without changing the facts. Any accurate claim I cut gets listed with the reason.\n3. **Check:** compare every command, flag and config key against the code, and run the install and first example from a clean environment if I can.\n\nTo do that I need:\n\n- **The repo:** a path on this machine, or clone it into the working directory. If you only have the README, paste it, but then I can't check whether its commands actually work.\n- **Two quick answers if you know them:**\n  - **Status:** is feedtidy experimental, in daily use, or stable?\n  - **Alternatives:** what do people use instead (another tool, a script, doing it by hand)?\n\n  Without these, I'll leave them as clearly marked gaps rather than guess."
+}

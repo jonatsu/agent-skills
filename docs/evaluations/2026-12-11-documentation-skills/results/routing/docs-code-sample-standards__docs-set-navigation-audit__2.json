@@ -1,0 +1,8 @@
+{
+  "id": "docs-code-sample-standards__docs-set-navigation-audit__2",
+  "exit": 0,
+  "skills": [
+    "skills:docs-structure-audit"
+  ],
+  "result": "I can't do the review yet: the working directory (`/var/tmp/docs-skill-evals/runs/ws-elbdn187`) is empty. There are no files, hidden files or docs config in it, so there's no documentation site here to check.\n\nTo get started I need three things:\n\n1. **Where the docs are.** One of these would work:\n   - a local path to the docs source (for example a `docs/` folder with `mkdocs.yml`, `docusaurus.config.js`, `sidebars.js` or `_toc.yml`)\n   - the published site URL, if I should read the rendered site (I'll fetch only public pages)\n   - a copy of the repository placed in this directory\n2. **Who the \"new integrator\" is.** For example, a developer calling your REST API for the first time, someone using an SDK, or a partner building a plugin. Each starts from a different page and has different tasks.\n3. **Their first tasks, if you know them.** For example: get API credentials, make a first authenticated call, handle webhooks, go to production. If you don't say, I'll infer them from the landing page and navigation.\n\nAny evidence of where people get stuck also helps a lot: support questions, docs searches that found nothing, or onboarding complaints.\n\nOnce I have the docs, I'll follow an integrator's path from the entry page through the navigation. I'll note where they would have to guess, backtrack or go searching. The report will give a verdict, a list of findings ranked by impact with a fix for each, and anything I couldn't verify."
+}

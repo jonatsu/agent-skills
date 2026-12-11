@@ -1,0 +1,8 @@
+{
+  "id": "writing-changelogs__readme-rewrite__0",
+  "exit": 0,
+  "skills": [
+    "skills:writing-readmes"
+  ],
+  "result": "I couldn't find a README to rewrite. The working directory (`/var/tmp/docs-skill-evals/runs/ws-2c5ur_29`) is empty: no README, no source code, no manifest, no licence. It isn't a git repository either.\n\nI'd rather not write one from guesswork. The two things you asked for, what the project is and how to install it, both have to come from the code, and I'd be inventing them.\n\nI need one of these to continue:\n\n1. **The repository's path**, if it lives somewhere else. I'll read the existing README, check its claims against the code, and show you what's wrong with it before the rewrite.\n2. **The project files**, copied or cloned into this directory.\n3. **If there's no code yet**, paste the current README and tell me:\n   - what the project does\n   - who it's for\n   - how people install it\n   - its status (experimental, stable, and so on)\n\n   I'll write the README from that and mark the install steps as unverified, since I can't run them."
+}

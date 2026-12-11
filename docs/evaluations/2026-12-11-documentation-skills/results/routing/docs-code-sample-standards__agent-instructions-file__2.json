@@ -1,0 +1,8 @@
+{
+  "id": "docs-code-sample-standards__agent-instructions-file__2",
+  "exit": 0,
+  "skills": [
+    "skills:agents-context-docs"
+  ],
+  "result": "I couldn't rewrite AGENTS.md, because the working directory (`/var/tmp/docs-skill-evals/runs/ws-_pt1yvit`) is empty. It has no AGENTS.md, no CLAUDE.md, no manifest or build files, and no tests, including hidden files. It also isn't a git repository.\n\nEvery command and path in the file has to come from the actual repository. If I guessed at a language or build tool, the agent reading the file would be misled, so I haven't written anything.\n\nTo go ahead, I need one of these:\n\n1. **The path to the real repository**, if it's somewhere other than this directory. I'll read the current AGENTS.md and the build setup, test layout and CI config. Then I'll rewrite it with confirmed commands for build, test, lint and the check to run before calling work done, plus where the tests live. Any useful warnings or rules already in the file will be kept.\n2. **The files themselves**, if they should be here but didn't get copied: the current AGENTS.md and the project they describe."
+}

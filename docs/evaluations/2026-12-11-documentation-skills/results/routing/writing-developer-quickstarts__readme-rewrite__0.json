@@ -1,0 +1,8 @@
+{
+  "id": "writing-developer-quickstarts__readme-rewrite__0",
+  "exit": 0,
+  "skills": [
+    "skills:writing-readmes"
+  ],
+  "result": "I couldn't rewrite the README because the working directory (`/var/tmp/docs-skill-evals/runs/ws-77b3xfbf`) is empty. It has no README, no source code, no manifest and no licence file, including hidden files. It isn't a git repository either. I won't make up what the project does, so I need one of these from you:\n\n1. **The right path.** If the repo is somewhere else, give me its location and I'll read the current README and the code behind it.\n2. **The current README and some context.** If the repo isn't on this machine, paste the README and tell me in a sentence or two what the project does.\n\nIt would also help to know:\n\n- **Who reads it:** a public open-source project, an internal tool for teammates, or a personal or config repo. This decides the README's structure.\n- **Its status:** experimental, in active use, or maintained only.\n- **Alternatives readers might already know.** The README should say why someone would pick this project over them.\n\nOnce I have the repo, I'll explain what the current README leaves unclear, then give you the rewrite. I'll check every command and claim in it against the code, and list anything I couldn't confirm."
+}

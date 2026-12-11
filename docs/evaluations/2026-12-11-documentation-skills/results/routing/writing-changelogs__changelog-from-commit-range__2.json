@@ -1,0 +1,8 @@
+{
+  "id": "writing-changelogs__changelog-from-commit-range__2",
+  "exit": 0,
+  "skills": [
+    "skills:writing-changelogs"
+  ],
+  "result": "I can't write this yet because I don't have the commits. The working directory (`/var/tmp/docs-skill-evals/runs/ws-_c1oxmpr`) is empty and isn't a git repository, so there's no `v2.3.0..v2.4.0` range to read and no existing `CHANGELOG.md` whose format I should match.\n\nWhich of these can you give me?\n\n1. **The repository path** (recommended). With the code, I can check each commit against its diff. That matters most for the \"fix stuff\" commits, since their messages don't say what they changed.\n2. **A pasted log.** For example, the output of:\n   ```sh\n   git log v2.3.0..v2.4.0 --no-merges --format='%h %s%n%b' --stat\n   ```\n   plus the existing `CHANGELOG.md` if you have one. If you can't paste diffs, I'll mark the \"fix stuff\" entries as unverified and ask you what each one does.\n\nOnce I have that, you'll get:\n- the `CHANGELOG.md` section\n- a table linking each entry to its commits\n- a list of commits I left out and why\n- anything you still need to settle\n\nOne thing I'll check while I'm in there: v2.4.0 is a minor release, so it shouldn't contain any breaking or removed entries. If the commits show a break, I'll flag it rather than hide it in the notes."
+}

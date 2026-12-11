@@ -1,0 +1,8 @@
+{
+  "id": "writing-developer-quickstarts__teaching-tutorial__0",
+  "exit": 0,
+  "skills": [
+    "skills:writing-documentation"
+  ],
+  "result": "I can't write this yet because I can't find the SDK. The working directory (`/var/tmp/docs-skill-evals/runs/ws-egky46nf`) is empty: no source, no API docs, no examples. A tutorial built from guessed method names would teach readers calls that don't exist, so I'd like to work from the real SDK.\n\nPlease point me to:\n\n1. **The SDK itself.** A path to the source or package, a link to its API reference, or its name and version if it's published. I'll take class names, method signatures, auth setup and error behaviour from there, and run every step before I write it down.\n2. **What \"chat app\" means here.** For example, real-time messaging between users (channels, presence, message history) or a conversational app backed by a model. The steps and the finished result are different for each.\n3. **The language or platform** the tutorial should use (for example TypeScript in the browser, Node, Python, iOS), if the SDK supports more than one.\n4. **The reader.** My default is a developer who knows the language but hasn't used your SDK. Tell me if it's someone else.\n5. **Where the tutorial goes**, such as a file in a `docs/` tree, a docs site page, or a single Markdown file. If you have existing tutorials, point me to a couple so I can match their style.\n\nOnce I have the SDK (item 1), I can fill in sensible defaults for the rest and tell you which ones I picked."
+}

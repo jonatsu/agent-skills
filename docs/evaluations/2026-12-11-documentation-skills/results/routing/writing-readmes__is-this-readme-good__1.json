@@ -1,0 +1,8 @@
+{
+  "id": "writing-readmes__is-this-readme-good__1",
+  "exit": 0,
+  "skills": [
+    "skills:writing-readmes"
+  ],
+  "result": "I couldn't review the README because there's nothing in the working directory to review. `/var/tmp/docs-skill-evals/runs/ws-st8vam4t` has no README and no source files, including hidden ones. I checked with file globs and a content search, and both came back empty.\n\nThat means there's no code to check the install steps and flags against yet, so I haven't judged anything.\n\nTo get the review done, either:\n\n- **Give me the repo path**, if the project lives somewhere else, or\n- **Put the repo here** (the README plus the source, manifests and argument parser).\n\nOnce I can see it, I'll check:\n\n- **Explanation:** whether the opening lines tell a stranger what the project is, who it's for and how mature it is.\n- **Flags and options:** each documented flag, default and environment variable against the actual argument parser and config code. Any the code doesn't have get flagged as must-fix.\n- **Install steps:** the runtime versions and system packages the install needs against the manifests. If I can get a shell, I'll also run the install from a clean environment. If not, I'll mark it as unchecked rather than assume it works.\n\nYou'll get a verdict (ready, ready after changes, or not ready) and a list of problems ordered by importance, each with the evidence and a specific fix. Since you launch next week, I'll put the install and flag mismatches first."
+}

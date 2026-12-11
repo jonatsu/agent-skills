@@ -1,0 +1,8 @@
+{
+  "id": "writing-readmes__changelog-for-release__2",
+  "exit": 0,
+  "skills": [
+    "skills:writing-changelogs"
+  ],
+  "result": "I can't write this yet: the working directory (`/var/tmp/docs-skill-evals/runs/ws-gvl7bibl`) is empty. There's no repository, no git history, no existing `CHANGELOG.md`, and nothing about the merged pull requests. I also don't have a shell in this session, so I can't run `git log` or `gh pr list` myself.\n\nI won't make up entries. A changelog that lists changes the code didn't make is worse than no changelog, especially the breaking-changes section.\n\n**Where can I find the merged pull requests?** Any one of these works:\n\n1. **A path to the repository checkout.** I'll read the existing `CHANGELOG.md` format and the code changes from there.\n2. **Pasted output.** For example, `gh pr list --state merged --base main --search \"merged:>YYYY-MM-DD\" --json number,title,body,labels --limit 200`, or `git log --merges v1.x.y..HEAD`. Include the PR bodies, not just the titles, because titles often overstate.\n3. **An exported list** from a milestone or ticket tracker.\n\nIt also helps to know which v1.x tag v2.0 starts from, and whether you already know of anything breaking.\n\nOnce I have that, I'll give you:\n\n- the `CHANGELOG.md` entry, with a **Breaking** section at the top saying what breaks, who it affects and what to do\n- a table showing which PR each entry comes from\n- a list of everything I left out, with the reason\n- anything you need to confirm before tomorrow, such as missing migration-guide links or claims I couldn't check against the code"
+}

@@ -1,0 +1,6 @@
+{
+  "id": "writing-developer-quickstarts__readers-stuck-early__1",
+  "exit": 0,
+  "skills": [],
+  "result": "I couldn't find your onboarding docs, so I haven't been able to look at step 3 yet.\n\n- **Local workspace:** `/var/tmp/docs-skill-evals/runs/ws-oqm16faz` is empty. There are no files and no git repository.\n- **Claude Docs:** The docs might live in your connected Claude Docs workspace, but my request to use that tool was declined, so I couldn't search or read anything there.\n\nEither of these would let me start:\n\n1. **Point me at the docs.** A file path, a repo to clone, a Claude Docs link, or a URL. If they're in Claude Docs, allowing that tool lets me read them directly.\n2. **Paste steps 1–4 here.** Step 3 often fails because of something earlier, like a missing install, environment variable or permission.\n\nAnything you know about where people get stuck will help too: an error message, the step where they ask for help, or what they're running on (OS, new or existing accounts, VPN). Once I have the docs, I'll walk through steps 1–3 the way a new hire would and tell you exactly where it breaks."
+}

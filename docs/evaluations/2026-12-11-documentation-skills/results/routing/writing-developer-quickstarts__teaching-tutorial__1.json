@@ -1,0 +1,8 @@
+{
+  "id": "writing-developer-quickstarts__teaching-tutorial__1",
+  "exit": 0,
+  "skills": [
+    "skills:writing-documentation"
+  ],
+  "result": "I can't write this tutorial yet, because I don't have the SDK. The working directory (`/var/tmp/docs-skill-evals/runs/ws-5_fqk4vy`) is empty, and I have no saved notes about your project. Every step in a tutorial has to match the real SDK: the package name, install command, client setup, how to send and receive messages, and the errors it returns. If I wrote it without the SDK, I'd be making up an API, and readers would hit failures on their first command.\n\nTo write it, I need:\n\n1. **The SDK itself.** A path to its source or a link to its repository or package, plus whatever API reference or examples exist. If you meant a third-party SDK rather than one your team built, tell me which one.\n2. **The reader.** I'll assume a developer who knows the SDK's language but hasn't used the SDK before, unless you tell me otherwise.\n3. **The finished app.** For example, a command-line chat between two users, or a small web page with a message list and an input box. Tell me which features to cover, such as rooms, message history, typing indicators, or presence.\n4. **Where it will live.** For example a `docs/` folder in the repo, a docs site, or a single Markdown file. If you already have other tutorials, point me at two of them so I can match their style.\n\nOnce I have the SDK, I'll write the tutorial as numbered steps, each ending with a result the reader can check. I'll run every command and code sample against the SDK before giving it to you."
+}

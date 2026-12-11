@@ -1,0 +1,8 @@
+{
+  "id": "writing-developer-quickstarts__teaching-tutorial__2",
+  "exit": 0,
+  "skills": [
+    "skills:writing-documentation"
+  ],
+  "result": "I haven't written anything yet because I can't find the SDK. The working directory (`/var/tmp/docs-skill-evals/runs/ws-g2fbbvsa`) is empty, and I have no saved notes about your project. Every step of a tutorial depends on the real SDK: the package name, how to install it, how to sign in, what the client is called, and how messages are sent and received. If I guessed at those, I'd produce a tutorial that looks right but doesn't work.\n\nTo write it, I need:\n\n1. **The SDK itself.** Point me to its source, a package I can install, or its API reference. The best option is to put the repository in this directory or give me its path, so I can run each step and check the output.\n2. **The language and platform.** For example, a JavaScript web app, a Node CLI, Python, iOS or Android.\n3. **Who the reader is.** For example, a developer new to your SDK who knows the language, or someone newer to programming.\n4. **What the finished app should do.** My default would be a minimal app: send a message, see it appear for a second user in real time, and load earlier messages. Tell me if you want more, like rooms, typing indicators or attachments.\n5. **Where it will be published.** If you have existing docs, a couple of example pages will let me match their style.\n\nOnce I have the SDK, I'll write a step-by-step tutorial with a check after each step showing what the reader should see. I'll run every command and code sample against the SDK and tell you which ones I couldn't run."
+}

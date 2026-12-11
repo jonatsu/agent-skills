@@ -1,0 +1,8 @@
+{
+  "id": "docs-code-sample-standards__write-tutorial__0",
+  "exit": 0,
+  "skills": [
+    "skills:writing-documentation"
+  ],
+  "result": "I can't write this yet: the working directory (`/var/tmp/docs-skill-evals/runs/ws-7bheah6m`) is empty, so I have no SDK to work from. A webhook tutorial depends on details I'd otherwise have to guess, such as the package name, how the SDK verifies signatures, and what an event object looks like. A tutorial with made-up API calls would fail on the reader's first copy-paste, so I'd rather ask.\n\n**Where can I find the SDK?** Any of these would work:\n- a path to the SDK's source or a checkout of its repo\n- the package name and registry (npm, PyPI, crates.io, etc.) and the version to target\n- existing API docs or reference pages\n\nIf the SDK supports more than one language, tell me which one this tutorial should use.\n\nOnce I have the source, I'll take the rest from it: signature verification, event types, retry and idempotency behaviour, and any local testing tool such as a CLI that forwards events. The tutorial will build up a working receiver step by step, with a checkpoint after each step and a short explanation of why it's needed. I'll also run the code samples before handing it over."
+}

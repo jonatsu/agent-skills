@@ -1,0 +1,8 @@
+{
+  "id": "writing-developer-quickstarts__contributor-setup__0",
+  "exit": 0,
+  "skills": [
+    "skills:writing-documentation"
+  ],
+  "result": "I can't write this guide yet because there's no project here to document. The working directory (`/var/tmp/docs-skill-evals/runs/ws-jf76o1fw`) is empty: it has no source files, no build files, no hidden files, and it isn't a git repository.\n\nAn onboarding guide is only useful if its commands are real. It has to cover installing the toolchain, building, running the tests and lint checks, choosing a branch, and the PR checks. I'd need to read all of that from the project and run it. Without the project, I'd be making it up.\n\nTo go ahead, I need one of these:\n\n1. **The project's location.** A local path or a repository I can clone, and I'll read the build files, CI config and any existing docs.\n2. **The details, if you don't want me to read the code.** That means:\n   - the language and toolchain\n   - the build and test commands\n   - the hosting service (GitHub, GitLab or other)\n   - the branch and commit rules\n   - what CI checks on a PR\n   - who reviews PRs\n\nAlso say where the guide should go. The usual choices are a `CONTRIBUTING.md` at the repository root or a page under `docs/`. If the project already has one of those, I'll extend it rather than start a second one."
+}

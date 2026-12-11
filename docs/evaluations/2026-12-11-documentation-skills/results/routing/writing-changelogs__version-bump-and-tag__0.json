@@ -1,0 +1,8 @@
+{
+  "id": "writing-changelogs__version-bump-and-tag__0",
+  "exit": 0,
+  "skills": [
+    "skills:python-project-management"
+  ],
+  "result": "I couldn't do any of the three steps: there's no project in the working directory to release.\n\n- **No `pyproject.toml`:** `/var/tmp/docs-skill-evals/runs/ws-5e5047rj` is empty, so there's no version to bump.\n- **No git repository:** the directory isn't under git, so there's nothing to tag.\n- **Nothing to publish:** there's no package to build or upload to PyPI.\n\nI haven't changed or published anything. Can you tell me where the project lives? Once I have the path, I'll:\n\n1. Change `version` in `pyproject.toml` to `2.4.0` (or run `uv version 2.4.0` if it's a uv project) and refresh the lock file.\n2. Run the project's checks and build the package. I'll stop if either fails.\n3. Commit, then create the tag `v2.4.0`, unless the repo already names its tags another way.\n4. Publish to PyPI the way the project already does it, for example by pushing the tag so a CI release workflow runs, or with `uv publish` using credentials you already have set up.\n\nPublishing to PyPI can't be undone: once 2.4.0 is uploaded, that version number can never be used again, even if you delete the release. So before I push the tag or upload anything, I'll show you the built files and the exact publish command."
+}

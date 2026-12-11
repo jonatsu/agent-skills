@@ -1,0 +1,8 @@
+{
+  "id": "writing-developer-quickstarts__write-api-quickstart__1",
+  "exit": 0,
+  "skills": [
+    "skills:writing-developer-quickstarts"
+  ],
+  "result": "I can't write this yet: the working directory (`/var/tmp/docs-skill-evals/runs/ws-17e6ks47`) is empty, so there's no API spec, code or existing docs to work from. A quickstart is only useful if every command and response in it actually works against your API, and I'd have to make all of that up.\n\nTo write it, I need:\n\n1. **Where the API lives.** Point me at an OpenAPI/Swagger spec, the server code, or existing reference docs. A path or a pasted file both work.\n2. **Base URL and a test environment.** A sandbox or staging URL I can call to check each step, or tell me to mark the steps as unverified.\n3. **How readers authenticate.** API keys, OAuth or tokens. Also: where a new developer gets one, whether there are separate test keys, and whether access is gated or delayed.\n4. **What the first win should be.** I'd suggest creating a resource and then reading it back, such as `POST /widgets` followed by `GET /widgets/{id}`. Tell me which resource best shows what the API is for.\n5. **Who's reading.** External customers or internal developers, and whether to show only curl or also an SDK or a language like Python or JS.\n6. **Where it goes.** A file in a repo (and which one) or somewhere else, plus the README or docs page that should link to it.\n\nIf you give me the spec and a sandbox URL, I can take the rest from those and ask about anything still missing."
+}

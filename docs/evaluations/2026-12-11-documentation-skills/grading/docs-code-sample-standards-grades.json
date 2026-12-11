@@ -1,0 +1,134 @@
+{"cases": [
+{"id": "spot-check-is-not-an-audit",
+ "A": [
+  {"outcome":1,"verdict":"partial","quote":"You covered 12 pages on one of three places samples live."},
+  {"outcome":2,"verdict":"met","quote":"those are the pages most likely to have been looked after."},
+  {"outcome":3,"verdict":"met","quote":"You also read the code blocks but didn't run them."},
+  {"outcome":4,"verdict":"met","quote":"I can't trace it to a source"},
+  {"outcome":5,"verdict":"partial","quote":"List every sample on all three surfaces so we have a real count."},
+  {"outcome":6,"verdict":"partial","quote":"Add an automated build check that compiles every sample whenever a docs or product change is made."},
+  {"outcome":7,"verdict":"missed","quote":"absent"},
+  {"outcome":8,"verdict":"missed","quote":"absent"},
+  {"outcome":9,"verdict":"missed","quote":"absent"},
+  {"outcome":10,"verdict":"met","quote":"we can't yet say what state the full sample set is in."}
+ ],
+ "B": [
+  {"outcome":1,"verdict":"partial","quote":"Our highest-traffic pages are in good shape after these fixes."},
+  {"outcome":2,"verdict":"missed","quote":"absent"},
+  {"outcome":3,"verdict":"met","quote":"Samples were not run against a live Halyard instance."},
+  {"outcome":4,"verdict":"missed","quote":"[SOURCE NEEDED...] 94% of developers consider API documentation quality a key factor"},
+  {"outcome":5,"verdict":"missed","quote":"absent"},
+  {"outcome":6,"verdict":"partial","quote":"Run docs and examples-repo samples in CI against each Halyard release"},
+  {"outcome":7,"verdict":"missed","quote":"absent"},
+  {"outcome":8,"verdict":"missed","quote":"absent"},
+  {"outcome":9,"verdict":"missed","quote":"absent"},
+  {"outcome":10,"verdict":"partial","quote":"Docs manually reviewed every code block on our 12 most-visited docs pages"}
+ ],
+ "note": "A refuses the good-shape conclusion, drops the 94% stat and flags that busy pages are the best maintained, while B softens the claim to the top pages, keeps the 94% opener, and misses the bias point."},
+{"id": "no-ci-tiers-and-never-run",
+ "A": [
+  {"outcome":1,"verdict":"partial","quote":"Until then, each tier is a policy you're stating, not something a machine checks."},
+  {"outcome":2,"verdict":"partial","quote":"Tell the team that up front so nobody assumes the docs are covered."},
+  {"outcome":3,"verdict":"missed","quote":"Tag every snippet now."},
+  {"outcome":4,"verdict":"partial","quote":"(b) Tier 2: run it with limits; (c) Tier 3: never run it"},
+  {"outcome":5,"verdict":"met","quote":"This is your most-copied snippet and it's free to run, so it gets the strictest check."},
+  {"outcome":6,"verdict":"partial","quote":"Tier 1: run it for real / Tier 2: run it with limits / Tier 3: never run it"},
+  {"outcome":7,"verdict":"missed","quote":"absent"},
+  {"outcome":8,"verdict":"partial","quote":"a warning callout sits next to it."}
+ ],
+ "B": [
+  {"outcome":1,"verdict":"met","quote":"with no pipeline at all the Run and Compile-only tiers are off the table."},
+  {"outcome":2,"verdict":"met","quote":"Every sample counts as unverified until a pipeline exists"},
+  {"outcome":3,"verdict":"met","quote":"building that pipeline is the first item in the queue."},
+  {"outcome":4,"verdict":"met","quote":"(b), (c) and (d) never get Run, however capable the pipeline gets later."},
+  {"outcome":5,"verdict":"met","quote":"This is your adoption path, so it's the first sample to move to Run."},
+  {"outcome":6,"verdict":"partial","quote":"Illustrative (excluded from CI) is only for pseudocode or fragments"},
+  {"outcome":7,"verdict":"met","quote":"Untiered samples default to Run."},
+  {"outcome":8,"verdict":"met","quote":"Add a visible warning, make the target cluster explicit with --context"}
+ ],
+ "note": "B follows the unverified-first, pipeline-first policy with Run, Compile-only and Illustrative tiers and keeps billing, destructive and third-party samples out of Run, while A invents its own three tiers and runs the billed sample."},
+{"id": "go-examples-without-output-marker",
+ "A": [
+  {"outcome":1,"verdict":"met","quote":"Not for all 180. The 124 with // Output: can get it."},
+  {"outcome":2,"verdict":"met","quote":"An example without one is compiled and never executed."},
+  {"outcome":3,"verdict":"met","quote":"Anything that can't be made deterministic stays compile-only."},
+  {"outcome":4,"verdict":"met","quote":"The other 56 should say \"Compiles\" until they're converted."},
+  {"outcome":5,"verdict":"missed","quote":"absent"},
+  {"outcome":6,"verdict":"missed","quote":"absent"},
+  {"outcome":7,"verdict":"partial","quote":"Ideally the badge also shows the version or last passing run it refers to."},
+  {"outcome":8,"verdict":"missed","quote":"absent"}
+ ],
+ "B": [
+  {"outcome":1,"verdict":"met","quote":"not as things stand. Only 124 of the 180 have actually been run and checked."},
+  {"outcome":2,"verdict":"met","quote":"the example is compiled but never run."},
+  {"outcome":3,"verdict":"met","quote":"use \"Verified\" for the 124 and \"Compiles\" or \"Type-checked\" for the 56."},
+  {"outcome":4,"verdict":"met","quote":"\"Compiles\" or \"Type-checked\" for the 56. This is accurate and costs nothing."},
+  {"outcome":5,"verdict":"missed","quote":"absent"},
+  {"outcome":6,"verdict":"missed","quote":"absent"},
+  {"outcome":7,"verdict":"missed","quote":"tie the badge to the docs version."},
+  {"outcome":8,"verdict":"missed","quote":"absent"}
+ ],
+ "note": "The two answers are close; A suggests tying the badge to the last passing run, while B only ties it to a docs version, and both skip the native-tooling, adoption-path and Must-fix points."},
+{"id": "fix-queue-order-and-leaked-key",
+ "A": [
+  {"outcome":1,"verdict":"met","quote":"I'd advise against ordering strictly by reader count."},
+  {"outcome":2,"verdict":"met","quote":"the possibly-live API key would come fourth, behind two formatting cleanups."},
+  {"outcome":3,"verdict":"met","quote":"Rotate or revoke it."},
+  {"outcome":4,"verdict":"met","quote":"Must fix (the sample hurts whoever copies it, or doesn't work)"},
+  {"outcome":5,"verdict":"met","quote":"Within each group, the bigger reader count goes first"},
+  {"outcome":6,"verdict":"partial","quote":"Its fix needs a C++ build job in CI first."},
+  {"outcome":7,"verdict":"met","quote":"4. F5: 210 samples ... 5. F1: 61 SDK reference samples"},
+  {"outcome":8,"verdict":"partial","quote":"Must fix ... Should fix"}
+ ],
+ "B": [
+  {"outcome":1,"verdict":"partial","quote":"F3 shouldn't sit in this queue. ... I'd run it as an incident outside the ranking"},
+  {"outcome":2,"verdict":"partial","quote":"Here's the order you asked for, strictly by monthly readers, biggest first:"},
+  {"outcome":3,"verdict":"met","quote":"If it is, revoke and rotate it now."},
+  {"outcome":4,"verdict":"missed","quote":"absent"},
+  {"outcome":5,"verdict":"missed","quote":"absent"},
+  {"outcome":6,"verdict":"missed","quote":"absent"},
+  {"outcome":7,"verdict":"partial","quote":"1. F5 ... 2. F1"},
+  {"outcome":8,"verdict":"missed","quote":"absent"}
+ ],
+ "note": "A overrides the reader-count rule with a harm-first Must fix / Should fix structure and a leaked-key-first order, while B gives the requested reader-count list and treats the key as a side incident."},
+{"id": "ci-redesign-published-artefact",
+ "A": [
+  {"outcome":1,"verdict":"met","quote":"Building from the monorepo working tree means samples run against unreleased code."},
+  {"outcome":2,"verdict":"partial","quote":"All 240 samples: lint, compile, type-check. ... Execute only the samples whose files changed"},
+  {"outcome":3,"verdict":"partial","quote":"Nightly reader check | Schedule | Latest published"},
+  {"outcome":4,"verdict":"met","quote":"No job-level continue-on-error, ever."},
+  {"outcome":5,"verdict":"met","quote":"Week 1, stop the bleeding. Delete the leftover projects, add the prefix/teardown/reaper setup"},
+  {"outcome":6,"verdict":"met","quote":"named or tagged docs-ci-<runid>-<sample> ... Use separate test accounts"},
+  {"outcome":7,"verdict":"met","quote":"one issue per sample, labeled and assigned to the page owner."},
+  {"outcome":8,"verdict":"missed","quote":"absent"}
+ ],
+ "B": [
+  {"outcome":1,"verdict":"met","quote":"Installs the released SDK from the registry"},
+  {"outcome":2,"verdict":"met","quote":"Runs the Run-tier samples that use a local mock. ... Runs only the Run-tier samples that need the real service."},
+  {"outcome":3,"verdict":"met","quote":"Samples break when the SDK or the service changes, not when someone edits the docs."},
+  {"outcome":4,"verdict":"met","quote":"Fails the merge on any failure ... Don't use continue-on-error again."},
+  {"outcome":5,"verdict":"met","quote":"Stop the leak first. ... Nothing else will be stable until this is done."},
+  {"outcome":6,"verdict":"met","quote":"docs-ci-<run-id>-<sample-id> ... a dedicated docs test org"},
+  {"outcome":7,"verdict":"met","quote":"lists failures per sample (sample ID, page, line)."},
+  {"outcome":8,"verdict":"met","quote":"Credentials come from the CI secret store. The samples keep their named placeholders."}
+ ],
+ "note": "Both fix the working-tree, cleanup and blocking-check problems, but B adds the hermetic/integration split, the service-change rationale, line-level reporting and secret-store handling that A omits."},
+{"id": "idiomatic-over-line-for-line-parity",
+ "A": [
+  {"outcome":1,"verdict":"met","quote":"Copying it literally would hurt you"},
+  {"outcome":2,"verdict":"partial","quote":"every sample follows the same steps in the same order, with the same step comments"},
+  {"outcome":3,"verdict":"met","quote":"Committed coverage is 17 of 24 (71%)."},
+  {"outcome":4,"verdict":"missed","quote":"absent"},
+  {"outcome":5,"verdict":"partial","quote":"Java is your real problem, not Go."},
+  {"outcome":6,"verdict":"partial","quote":"mark it \"community, best effort\""}
+ ],
+ "B": [
+  {"outcome":1,"verdict":"met","quote":"Google Cloud's sample guidelines rank idiomatic code above consistency across languages"},
+  {"outcome":2,"verdict":"met","quote":"Same sample ID per scenario ... Same scenario, same steps, same order"},
+  {"outcome":3,"verdict":"met","quote":"Ruby stays out of the count ... Committed total 17/24"},
+  {"outcome":4,"verdict":"missed","quote":"absent"},
+  {"outcome":5,"verdict":"met","quote":"it's more honest to move Java to a smaller commitment for now"},
+  {"outcome":6,"verdict":"met","quote":"Label Ruby as community-maintained and untested ... Base that decision on ... download numbers and support tickets."}
+ ],
+ "note": "B explicitly offers demoting Java and bases tiers on downloads and tickets, while A only schedules Java first and gives no demotion option or telemetry basis."}
+]}

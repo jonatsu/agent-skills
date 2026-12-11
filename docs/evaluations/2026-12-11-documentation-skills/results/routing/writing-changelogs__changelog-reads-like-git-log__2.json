@@ -1,0 +1,8 @@
+{
+  "id": "writing-changelogs__changelog-reads-like-git-log__2",
+  "exit": 0,
+  "skills": [
+    "skills:writing-changelogs"
+  ],
+  "result": "I couldn't find a CHANGELOG.md. The working directory (`/var/tmp/docs-skill-evals/runs/ws-vb4nt2ub`) is empty: no changelog, no source code, and no git history. So I have nothing to rework yet.\n\nEntries like \"refactor auth middleware\" and \"bump deps\" don't say what changed for users. To rewrite them I need to see what each change actually did. Any of these would work, from most to least useful:\n\n1. **The repository**, or the right path if it lives somewhere else. I can then read the diffs and pull requests between the last three tags and write each entry from what the code actually does.\n2. **The CHANGELOG.md content plus the pull request or commit details** for those releases, pasted in.\n3. **Just the CHANGELOG.md.** I can rewrite it, but I'll have to ask you what several entries mean. For example, \"refactor auth middleware\" could be invisible to users, or it could have changed error messages or session behaviour. I'll mark every entry I couldn't check.\n\nTwo more things would help:\n\n- **Who reads it:** developers upgrading your package, end users of an app, or both?\n- **Known breaking changes or deprecations** in those three releases, so I can put them first and say what users need to do.\n\nOnce I have the material, you'll get the rewritten releases ready to paste. You'll also get a table linking each entry to its source, a list of what I left out and why (for example, dev-only dependency bumps), and anything I still need you to confirm."
+}

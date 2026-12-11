@@ -1,0 +1,6 @@
+{
+  "id": "writing-developer-quickstarts__readers-stuck-early__0",
+  "exit": 0,
+  "skills": [],
+  "result": "I couldn't find your onboarding docs, so I can't tell you why people stop at step 3 yet.\n\n- **Local workspace:** `/var/tmp/docs-skill-evals/runs/ws-iucvkrzc` is empty, with no files and no git repo.\n- **Claude Docs:** a Claude Docs connector is attached, and the docs might be there. My first call to it was waiting on your permission and didn't run.\n\nAny one of these would get me going:\n\n1. **Allow the Claude Docs tools** if the onboarding doc is there. Its name or link would help.\n2. **Give me the path** if the docs are in a repo or folder somewhere else on this machine.\n3. **Paste the doc** into the chat, at least steps 1–4.\n\nOnce I have them, I'll go through steps 1–3 as a new hire would. I'll look for things step 3 needs that earlier steps never set up: access, credentials, installed tools, environment variables, or a value from step 2 that never gets saved. I'll also check for outdated commands, paths or URLs, and for steps that don't say what success looks like. Where I can, I'll run the commands to confirm the failure rather than guess at it. If you know what people report at step 3, such as an error message or \"I didn't know what to do next,\" send that too."
+}

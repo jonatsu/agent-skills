@@ -1,0 +1,8 @@
+{
+  "id": "writing-changelogs__release-body-for-tag__2",
+  "exit": 0,
+  "skills": [
+    "skills:writing-changelogs"
+  ],
+  "result": "I need the 22 bullets first. They weren't in your message, and the working directory is empty, so I have nothing to work from yet.\n\nPlease paste the generated notes as they are, including the PR links and the \"Full Changelog\" compare line. If the repository is available locally or I can reach it with `gh`, give me the path or `owner/repo` instead. Then I can check each PR title against its diff rather than trusting the title.\n\nOnce I have them, I'll give you:\n\n1. **A release body ready to paste.** It will open with a short summary, then any breaking changes, then the remaining changes grouped by what users notice, each with its PR link. CI, test, dev-dependency and other internal changes are left out.\n2. **A traceability table** showing which PR each entry came from.\n3. **An exclusion list** naming each PR I dropped and why.\n4. **Open items** for you to settle, such as unconfirmed breaking changes or missing migration links.\n\nWhen you paste, one question: do you already know of anything in v3.2.0 that is breaking or deprecated? A minor release shouldn't break anything, so if something does, I'll point it out rather than hide it in the list."
+}

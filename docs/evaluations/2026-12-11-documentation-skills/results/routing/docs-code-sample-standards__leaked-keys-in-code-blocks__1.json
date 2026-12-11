@@ -1,0 +1,8 @@
+{
+  "id": "docs-code-sample-standards__leaked-keys-in-code-blocks__1",
+  "exit": 0,
+  "skills": [
+    "skills:docs-code-sample-standards"
+  ],
+  "result": "I couldn't scan anything because the working directory (`/var/tmp/docs-skill-evals/runs/ws-ijzrey7m`) is empty. There's no `docs` folder in it, and no hidden files either.\n\nWhere is the docs folder? A path is enough, or you can start me in that repository. Once I have it, I'll:\n\n1. Run the sample-audit script over every fenced code block. It flags likely secrets without printing the matched text.\n2. Grep the example source files outside Markdown for common key and token patterns, such as `sk-…`, `AKIA…`, `ghp_…`, `xox…`, JWTs, and `Bearer` / `api_key=` assignments.\n3. Open each hit and sort it into one of three groups: looks real, an obvious placeholder, or unclear.\n\nIf any key looks real, I'll tell you before anything else. Deleting it from the page isn't enough, because the key is already exposed through git history and any earlier builds. It needs to be revoked and rotated at the provider. Then we'd swap in a clearly fake value like `YOUR_API_KEY`."
+}

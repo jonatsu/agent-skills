@@ -1,0 +1,11 @@
+[project]
+name = "tally"
+version = "0.3.0"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+tally = "tally.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

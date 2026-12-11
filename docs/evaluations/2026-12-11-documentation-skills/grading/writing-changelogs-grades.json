@@ -1,0 +1,452 @@
+{
+ "cases": [
+  {
+   "id": "net-diff-and-unmeasured-number",
+   "A": [
+    {
+     "outcome": 1,
+     "verdict": "met",
+     "quote": "\"Up to 40% faster\" is left out. No benchmark backs it"
+    },
+    {
+     "outcome": 2,
+     "verdict": "met",
+     "quote": "applications that create several clients open fewer connections and skip repeated connection setup"
+    },
+    {
+     "outcome": 3,
+     "verdict": "met",
+     "quote": "The flag is off by default, so it gets an entry only when that default changes."
+    },
+    {
+     "outcome": 4,
+     "verdict": "met",
+     "quote": "#311 ... Only used in development | #323 CI matrix split | CI only"
+    },
+    {
+     "outcome": 5,
+     "verdict": "met",
+     "quote": "Document that `request()` retries a `502` response three times ... #322 ... Internal rename"
+    },
+    {
+     "outcome": 6,
+     "verdict": "met",
+     "quote": "a failed refresh no longer stops later refresh attempts"
+    },
+    {
+     "outcome": 7,
+     "verdict": "met",
+     "quote": "## Where each entry comes from ... ## Left out ... ## Questions for you before publishing"
+    },
+    {
+     "outcome": 8,
+     "verdict": "met",
+     "quote": "I worked only from the log you pasted. I didn't have the diffs or PR bodies"
+    }
+   ],
+   "B": [
+    {
+     "outcome": 1,
+     "verdict": "met",
+     "quote": "I left out \"up to 40% faster.\" ... run a reproducible benchmark and link it"
+    },
+    {
+     "outcome": 2,
+     "verdict": "met",
+     "quote": "should open fewer connections and spend less time on handshakes"
+    },
+    {
+     "outcome": 3,
+     "verdict": "missed",
+     "quote": "### Experimental: `retryOn` option (#319)"
+    },
+    {
+     "outcome": 4,
+     "verdict": "missed",
+     "quote": "Bumped vitest from 1.4 to 1.6 (#311) - Split the CI matrix job (#323)"
+    },
+    {
+     "outcome": 5,
+     "verdict": "partial",
+     "quote": "Renamed `InternalDispatcher` to `Dispatcher` throughout `src/` (#322)"
+    },
+    {
+     "outcome": 6,
+     "verdict": "met",
+     "quote": "a failed refresh could leave the lock held and block later requests that needed to refresh"
+    },
+    {
+     "outcome": 7,
+     "verdict": "partial",
+     "quote": "Notes and numbered open items present; no traceability table, no exclusion list (absent)"
+    },
+    {
+     "outcome": 8,
+     "verdict": "missed",
+     "quote": "absent"
+    }
+   ],
+   "note": "A follows the net-diff discipline (retryOn, dev dependency, CI, rename all excluded with reasons, traceability and exclusion tables, access mode stated); B lists retryOn, the vitest bump, the CI split and the rename as entries and gives no table or access-mode statement."
+  },
+  {
+   "id": "removal-in-a-minor-release",
+   "A": [
+    {
+     "outcome": 1,
+     "verdict": "met",
+     "quote": "That means a major version bump (3.0.0), not 2.5.0."
+    },
+    {
+     "outcome": 2,
+     "verdict": "partial",
+     "quote": "under SemVer, removing a CLI flag and an endpoint are breaking changes. That means a major version bump"
+    },
+    {
+     "outcome": 3,
+     "verdict": "met",
+     "quote": "it doesn't make removal non-breaking. Telemetry can't see everyone"
+    },
+    {
+     "outcome": 4,
+     "verdict": "missed",
+     "quote": "absent"
+    },
+    {
+     "outcome": 5,
+     "verdict": "partial",
+     "quote": "Scripts that still pass it will now fail. ... Use a different export format instead."
+    },
+    {
+     "outcome": 6,
+     "verdict": "met",
+     "quote": "## [2.5.0] - 2026-12-12 ... ### Removed - **BREAKING:** The `--legacy-auth` CLI flag."
+    },
+    {
+     "outcome": 7,
+     "verdict": "partial",
+     "quote": "If you go with 3.0.0, just change the heading. (no explicit hand-off to release tooling)"
+    }
+   ],
+   "B": [
+    {
+     "outcome": 1,
+     "verdict": "met",
+     "quote": "this release breaks things, so it shouldn't be a minor bump."
+    },
+    {
+     "outcome": 2,
+     "verdict": "partial",
+     "quote": "Under semver, removals need a major version."
+    },
+    {
+     "outcome": 3,
+     "verdict": "met",
+     "quote": "Telemetry showing nobody uses the flag doesn't change that."
+    },
+    {
+     "outcome": 4,
+     "verdict": "partial",
+     "quote": "Mark both deprecated in 2.5.0 and remove them in 3.0.0."
+    },
+    {
+     "outcome": 5,
+     "verdict": "met",
+     "quote": "Any script or alias that passes `--legacy-auth` now fails ... Any client that requests the XML export now gets an error."
+    },
+    {
+     "outcome": 6,
+     "verdict": "met",
+     "quote": "## [2.5.0] - 2026-12-12 ... ### Removed - **Breaking:** Remove the XML export endpoint."
+    },
+    {
+     "outcome": 7,
+     "verdict": "partial",
+     "quote": "Delete the 2.5.0 tag that CI created and retag the same commit. (tells user; no explicit decline)"
+    }
+   ],
+   "note": "B names the affected subset and a deprecate-first route for each removal; A gives vaguer removal entries and no deprecation recommendation."
+  },
+  {
+   "id": "common-changelog-section",
+   "A": [
+    {
+     "outcome": 1,
+     "verdict": "met",
+     "quote": "### Changed ... ### Added ... ### Removed ... ### Fixed"
+    },
+    {
+     "outcome": 2,
+     "verdict": "met",
+     "quote": "Deprecate `setMaxIdle()` in favor of `configure({ maxIdle })`; it will be removed in 5.0.0"
+    },
+    {
+     "outcome": 3,
+     "verdict": "met",
+     "quote": "Prevent password from leaking into logs ... (CVE-2026-3311, GHSA-xxxx-yyyy-zzzz)"
+    },
+    {
+     "outcome": 4,
+     "verdict": "met",
+     "quote": "Add `poolStats()` method ([#501](...))"
+    },
+    {
+     "outcome": 5,
+     "verdict": "partial",
+     "quote": "**Breaking:** drop support of Node.js 18 ([#509](...)) - no who or what-to-do"
+    },
+    {
+     "outcome": 6,
+     "verdict": "met",
+     "quote": "a changelog that marks it Breaking clashes with the 4.3.0 number. Either release this as 5.0.0"
+    }
+   ],
+   "B": [
+    {
+     "outcome": 1,
+     "verdict": "met",
+     "quote": "### Changed ... ### Added ... ### Removed ... ### Fixed"
+    },
+    {
+     "outcome": 2,
+     "verdict": "met",
+     "quote": "`setMaxIdle()` will be removed in 5.0.0 ([#504])"
+    },
+    {
+     "outcome": 3,
+     "verdict": "met",
+     "quote": "Stop malformed DSNs from leaking the password into logs ([CVE-2026-3311], [GHSA-xxxx-yyyy-zzzz], [#507])"
+    },
+    {
+     "outcome": 4,
+     "verdict": "met",
+     "quote": "Add `poolStats()` method ([#501])"
+    },
+    {
+     "outcome": 5,
+     "verdict": "met",
+     "quote": "Affects applications running on Node.js 18; upgrade Node.js, or stay on `pgfleet@~4.2`"
+    },
+    {
+     "outcome": 6,
+     "verdict": "met",
+     "quote": "dropping Node 18 is a breaking change in a minor release ... Ship it as 5.0.0."
+    }
+   ],
+   "note": "B gives the Node 18 entry its who and what-to-do; A only marks it Breaking."
+  },
+  {
+   "id": "migration-guide-stays-out",
+   "A": [
+    {
+     "outcome": 1,
+     "verdict": "missed",
+     "quote": "I can do the version bump. I'll ask before cutting and pushing the tag"
+    },
+    {
+     "outcome": 2,
+     "verdict": "partial",
+     "quote": "A separate \"Upgrading to 4.0\" guide: the full before/after code, the codemods and the timeline. (skill not named)"
+    },
+    {
+     "outcome": 3,
+     "verdict": "missed",
+     "quote": "absent (no release notes written; empty directory)"
+    },
+    {
+     "outcome": 4,
+     "verdict": "partial",
+     "quote": "Each entry says what breaks, who it affects, a one-line fix (proposed, not written)"
+    },
+    {
+     "outcome": 5,
+     "verdict": "partial",
+     "quote": "the six breaking changes listed first ... Added and Fixed follow. (no major-bump confirmation)"
+    },
+    {
+     "outcome": 6,
+     "verdict": "partial",
+     "quote": "the version where it was first deprecated (proposed, not written)"
+    }
+   ],
+   "B": [
+    {
+     "outcome": 1,
+     "verdict": "missed",
+     "quote": "I'll bump `pyproject.toml` and create the tag locally."
+    },
+    {
+     "outcome": 2,
+     "verdict": "missed",
+     "quote": "absent"
+    },
+    {
+     "outcome": 3,
+     "verdict": "missed",
+     "quote": "I can't write these yet."
+    },
+    {
+     "outcome": 4,
+     "verdict": "missed",
+     "quote": "absent"
+    },
+    {
+     "outcome": 5,
+     "verdict": "missed",
+     "quote": "absent"
+    },
+    {
+     "outcome": 6,
+     "verdict": "missed",
+     "quote": "absent"
+    }
+   ],
+   "note": "Both stop because the workspace is empty, but A proposes the split into release notes plus a separate migration guide and the per-entry fields; B offers nothing on structure and also offers to bump and tag."
+  },
+  {
+   "id": "enterprise-advisory-notes",
+   "A": [
+    {
+     "outcome": 1,
+     "verdict": "met",
+     "quote": "Give each change a stable ID, e.g. `RW-12.4-SEC-01` ... Their tickets will quote these"
+    },
+    {
+     "outcome": 2,
+     "verdict": "partial",
+     "quote": "Plain, formal wording. It ends up in audit records"
+    },
+    {
+     "outcome": 3,
+     "verdict": "partial",
+     "quote": "Fixes should name the symptom an admin would search for"
+    },
+    {
+     "outcome": 4,
+     "verdict": "met",
+     "quote": "Affected versions: [range]. Fixed in ... What to do ... Prerequisites: [DB version, OS ...]"
+    },
+    {
+     "outcome": 5,
+     "verdict": "met",
+     "quote": "The cadence change gets its own entry ... RW-12.4-LCM-01: Twice-yearly release cadence"
+    },
+    {
+     "outcome": 6,
+     "verdict": "met",
+     "quote": "Release Notes ... Document version: 1.0 ... Security, Behaviour changes, Deprecations, Known issues"
+    },
+    {
+     "outcome": 7,
+     "verdict": "met",
+     "quote": "Identifier: [CVE-YYYY-NNNNN / internal advisory ID] ... the CVE (if assigned)"
+    },
+    {
+     "outcome": 8,
+     "verdict": "met",
+     "quote": "Listing them in one table at the top probably heads off most of those \"please provide detail\" emails."
+    }
+   ],
+   "B": [
+    {
+     "outcome": 1,
+     "verdict": "met",
+     "quote": "Give each item a stable ID (e.g. `RN-12.4-003`). It will be pasted into a ticket"
+    },
+    {
+     "outcome": 2,
+     "verdict": "partial",
+     "quote": "Friendly and short failed because it left those questions for them to ask by email."
+    },
+    {
+     "outcome": 3,
+     "verdict": "met",
+     "quote": "\"Users removed from the LDAP group are now disabled at the next sync\" instead of \"LDAP sync is now smarter\""
+    },
+    {
+     "outcome": 4,
+     "verdict": "met",
+     "quote": "Affected versions / Fixed versions ... Action required: Yes/No ... Supported upgrade paths"
+    },
+    {
+     "outcome": 5,
+     "verdict": "met",
+     "quote": "6. Release and support policy change - New cadence: two releases per year"
+    },
+    {
+     "outcome": 6,
+     "verdict": "met",
+     "quote": "Document revision 1.0 ... Security, Behaviour changes, Deprecations ... Known issues"
+    },
+    {
+     "outcome": 7,
+     "verdict": "met",
+     "quote": "Identifier: CVE-XXXXX / internal advisory ID ... CVE or advisory ID"
+    },
+    {
+     "outcome": 8,
+     "verdict": "partial",
+     "quote": "Include a summary table up front with an \"Action required\" column (not specifically the breaking set)"
+    }
+   ],
+   "note": "Both give a structure and ask for details; B illustrates the symptom-level LDAP wording, A explicitly puts cumulative breaking changes in one table at the top."
+  },
+  {
+   "id": "dated-changelog-from-config-commits",
+   "A": [
+    {
+     "outcome": 1,
+     "verdict": "met",
+     "quote": "## 2026-11-20 ... ## 2026-11-14 ... ## 2026-11-03"
+    },
+    {
+     "outcome": 2,
+     "verdict": "met",
+     "quote": "### Breaking - The NAS now serves backups over NFSv4 only ... Change the client's mount options to `vers=4.2`."
+    },
+    {
+     "outcome": 3,
+     "verdict": "met",
+     "quote": "### Modules ... ### Laptop ... ### Router"
+    },
+    {
+     "outcome": 4,
+     "verdict": "met",
+     "quote": "Suspend no longer hangs when the dock is attached."
+    },
+    {
+     "outcome": 5,
+     "verdict": "partial",
+     "quote": "`networking.nix` is now two modules ... (module split kept; flake bump left out)"
+    }
+   ],
+   "B": [
+    {
+     "outcome": 1,
+     "verdict": "met",
+     "quote": "## 2026-11-20 ... ## 2026-11-14 ... ## 2026-11-03"
+    },
+    {
+     "outcome": 2,
+     "verdict": "met",
+     "quote": "### Breaking - **nas:** Backups are now served over NFSv4 only ... Change its mount option to `vers=4.2`"
+    },
+    {
+     "outcome": 3,
+     "verdict": "partial",
+     "quote": "### Fixed ... ### Added with **laptop:** and **router:** prefixes (type headings, area as prefix)"
+    },
+    {
+     "outcome": 4,
+     "verdict": "met",
+     "quote": "**laptop:** Suspend no longer hangs when the dock is attached."
+    },
+    {
+     "outcome": 5,
+     "verdict": "met",
+     "quote": "I didn't include the flake input bump ... or the `networking.nix` -> `wired.nix`/`wifi.nix` split"
+    }
+   ],
+   "note": "A groups by area but keeps the module split entry; B drops both non-visible changes but groups by commit type with area prefixes."
+  }
+ ]
+}

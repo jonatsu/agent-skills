@@ -1,0 +1,6 @@
+{
+  "id": "writing-developer-quickstarts__contributor-setup__1",
+  "exit": 0,
+  "skills": [],
+  "result": "I can't write this guide yet because the working directory (`/var/tmp/docs-skill-evals/runs/ws-_4dooxn5`) is empty. It has no source, no build files, no README, and it isn't a git repository. A guide written now would have made-up build commands and PR steps, and anyone following it would get stuck.\n\nTo write a guide people can actually follow, I need the project itself. Any of these would work:\n\n1. **Point me at the repo.** Give me a local path, or clone it into this directory. I'll read the build files, CI config, and existing docs, then write a guide whose commands match what the project really runs.\n2. **Describe the project.** Tell me the language and toolchain, how to build and run tests, the branch and PR conventions, and where the code is hosted. I'll write the guide from that and mark anything I couldn't check.\n\nAlso tell me where the guide should go:\n- a `CONTRIBUTING.md` in the repo root\n- a page under `docs/`\n- a Claude Doc you can share\n\nIf you don't have a preference, I'll write `CONTRIBUTING.md`. It covers prerequisites, setup, build and test, finding a first issue, and making and submitting a PR."
+}

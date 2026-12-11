@@ -1,0 +1,8 @@
+{
+  "id": "writing-readmes__standalone-quickstart__1",
+  "exit": 0,
+  "skills": [
+    "skills:writing-developer-quickstarts"
+  ],
+  "result": "I can't write this yet: the working directory (`/var/tmp/docs-skill-evals/runs/ws-c88776wn`) is empty, so I have no SDK, API, or existing docs to work from. A getting-started page is only useful if every command and expected output is real, so I won't make up package names, endpoints, or sign-up steps.\n\nTo write it, I need the following:\n\n1. **Where the SDK lives.** A repo path, package name (for example `npm install @acme/sdk`), or a link to its existing docs or README.\n2. **Language and runtime.** Which one should the page lead with, and which versions are supported? I'd cover one language well and link out to any others.\n3. **Sign-up and credentials.** Where developers sign up, how they get an API key, and whether there's a test or sandbox key. Also any wait, approval step, or cost before the first call works.\n4. **The first call.** Which call should the page end on? A good one shows the product working, such as creating a resource and reading it back, rather than just a health check. If you don't have a preference, I'll suggest one once I've seen the SDK.\n5. **Where it goes.** Which file path or docs site, and any house style to match.\n\nWith those, I'll write the page in this order: what you'll build and what you need, then sign up and get a test key, install the SDK, set the key as an environment variable, make the call, and check the result. Each step will show the output to expect and how to fix the likeliest failure. If you give me a test account, I'll run the whole path from a clean start before handing it over. Without one, I'll mark which steps haven't been checked."
+}

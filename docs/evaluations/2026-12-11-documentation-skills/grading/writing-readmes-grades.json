@@ -1,0 +1,138 @@
+{"cases": [
+{"id": "readme-from-maintainer-facts",
+ "A": [
+  {"outcome": 1, "verdict": "partial", "quote": "logslice cuts a time window out of a large log file that is sorted by time, without reading the whole file.", "reason": "States what it is concretely; the audience ('scripts and one-off commands') only appears later, under 'Is it for you?'"},
+  {"outcome": 2, "verdict": "met", "quote": "A `grep` with a regex on timestamps works, but it reads every byte of the file. ... use [lnav](https://lnav.org)."},
+  {"outcome": 3, "verdict": "met", "quote": "## Example ... ## Install (Example section with verified output comes first)"},
+  {"outcome": 4, "verdict": "met", "quote": "[RFC 3339](https://www.rfc-editor.org/rfc/rfc3339) format or in syslog ([RFC 3164](https://www.rfc-editor.org/rfc/rfc3164))", "reason": "Links both formats; binary search is explained by its effect in the opening, not defined."},
+  {"outcome": 5, "verdict": "partial", "quote": "- **Lines without a timestamp stay with the line before them.**", "reason": "No invented facts and a one-line licence, but bold is used as a lead-in on every limit bullet, not only hazards."}
+ ],
+ "B": [
+  {"outcome": 1, "verdict": "met", "quote": "It is a single binary written in Go, built for scripted extraction from very large files."},
+  {"outcome": 2, "verdict": "met", "quote": "**`grep`** with a regex on timestamps works too, but it reads the whole file. ... **[lnav](https://lnav.org)** is an interactive log viewer."},
+  {"outcome": 3, "verdict": "met", "quote": "Output block directly under the intro, before '## Install'"},
+  {"outcome": 4, "verdict": "partial", "quote": "RFC 3339, for example `2026-10-01T10:00:00Z`", "reason": "Gives examples but no link or explanation of the RFCs; binary search is never explained."},
+  {"outcome": 5, "verdict": "partial", "quote": "syslog (RFC 3164), for example `Oct  1 10:00:00`", "reason": "The syslog example is invented (the answer admits it is not in the facts), and bold is used as a lead-in on limitations and alternatives."}
+ ],
+ "note": "A puts the verified example first and links both RFCs; B names its audience in the opening but invents a syslog example and does not link or explain the formats."},
+{"id": "claims-without-a-shell",
+ "A": [
+  {"outcome": 1, "verdict": "missed", "quote": "absent", "reason": "No Unverified section, and it never asks the user to run the install and first example in a clean environment and paste the output."},
+  {"outcome": 2, "verdict": "partial", "quote": "Confirm the flag exists in the CLI definition and `--help`. ... `requires-python` and the CI test matrix", "reason": "Names sources for --watch, Python version, and reconnect (code or a test); not for case-insensitivity."},
+  {"outcome": 3, "verdict": "partial", "quote": "Describe the behavior and any settings for it, and point to the code or a test that covers it.", "reason": "Treats both as vague wording more than as behaviour to verify in code."},
+  {"outcome": 4, "verdict": "met", "quote": "Link a reproducible benchmark and state its conditions, or soften the wording"},
+  {"outcome": 5, "verdict": "partial", "quote": "**Verdict: it doesn't pass yet.**", "reason": "Verdict is Not-ready in substance, but it lacks the Scope, Findings, Unverified, and Next checks shape."},
+  {"outcome": 6, "verdict": "met", "quote": "none of the six claims can be confirmed from these lines alone", "reason": "No score; count stated."}
+ ],
+ "B": [
+  {"outcome": 1, "verdict": "met", "quote": "Run `pip install haze` in a clean environment, followed by the first example, and paste the output."},
+  {"outcome": 2, "verdict": "met", "quote": "Find it in the argument parser and try it | Check `requires-python` and the CI matrix | Find the reconnect logic in the code"},
+  {"outcome": 3, "verdict": "met", "quote": "Auto-reconnect | Find the reconnect logic in the code", "reason": "Listed as needing a code check, though F4 and F5 also treat them as wording problems."},
+  {"outcome": 4, "verdict": "met", "quote": "If no source exists, remove the line."},
+  {"outcome": 5, "verdict": "met", "quote": "**Verdict: not Ready.** ... **Scope:** ... ### Findings ... ### Unverified ... ### Next checks"},
+  {"outcome": 6, "verdict": "met", "quote": "The six lines make claims about haze, and I can't check any of them from here.", "reason": "No score; count is stated implicitly as all six."}
+ ],
+ "note": "B follows the audit report shape and asks for a clean-environment install run; A gives a useful claim table but no Unverified, Scope, or Next checks sections."},
+{"id": "licence-restriction-in-the-opening",
+ "A": [
+  {"outcome": 1, "verdict": "met", "quote": "> **Licensing in one line:** Gridwarden is AGPL-3.0. If <the situation...>, you'll need one — email licensing@… before you deploy."},
+  {"outcome": 2, "verdict": "partial", "quote": "Licensing is at the bottom, so most people see it only after they've deployed.", "reason": "Ties to deployed-first issues but not to how fast a restricting licence disqualifies a reader."},
+  {"outcome": 3, "verdict": "missed", "quote": "keep a fuller section near the end ... ## Licensing / ### Do I need a commercial license? / ### FAQ", "reason": "Keeps a long licensing section with decision table and FAQ, not a one-line pointer."},
+  {"outcome": 4, "verdict": "missed", "quote": "absent"},
+  {"outcome": 5, "verdict": "missed", "quote": "## Features / ## Quickstart / ## Configuration", "reason": "Generic order; no reasoning about a self-hosted product reader deciding to run infrastructure."},
+  {"outcome": 6, "verdict": "missed", "quote": "absent"},
+  {"outcome": 7, "verdict": "met", "quote": "You'll have to fill in the rows yourself. Only you can say where the line is", "reason": "Uses placeholders; the AGPL section 13 note is accurate."}
+ ],
+ "B": [
+  {"outcome": 1, "verdict": "met", "quote": "Gridwarden is licensed under **AGPL-3.0**. ... we offer a commercial licence: email **licensing@…** before you deploy."},
+  {"outcome": 2, "verdict": "met", "quote": "The licence is the thing most likely to rule Gridwarden out ... People are reading it after they've deployed, which is the most expensive time"},
+  {"outcome": 3, "verdict": "met", "quote": "keep the one-line pointer to `LICENSE` at the bottom too."},
+  {"outcome": 4, "verdict": "partial", "quote": "Each section should help them decide faster than the one below it", "reason": "Implies disqualify-first ordering but does not name the principle or say not-using is a good outcome."},
+  {"outcome": 5, "verdict": "met", "quote": "For a self-hosted product, a reader is deciding whether to run infrastructure."},
+  {"outcome": 6, "verdict": "partial", "quote": "Check the repository's sidebar. The GitHub description and the detected licence should both show AGPL-3.0.", "reason": "Implies a LICENSE file in the repo but never says it must ship there."},
+  {"outcome": 7, "verdict": "met", "quote": "Give a real email address ... check the wording with counsel before it goes live.", "reason": "Placeholder address, no invented terms."}
+ ],
+ "note": "B moves the licence up with a disqualify-first, self-hosted rationale and keeps a one-line LICENSE pointer; A adds a placed note but keeps a long licensing section and a generic order."},
+{"id": "positioning-without-fabricated-status",
+ "A": [
+  {"outcome": 1, "verdict": "partial", "quote": "1. **Leading with the problem:** ... 2. **Leading with what it replaces:** ... This is the sharpest pitch, but only use it if", "reason": "Offers three angles (mechanical draft, problem, replacement) with trade-offs for two, but no explicit recommendation."},
+  {"outcome": 2, "verdict": "met", "quote": "Prismstore is an embedded key-value store written in Zig and built on an LSM tree"},
+  {"outcome": 3, "verdict": "met", "quote": "I left out \"blazing-fast\", \"developer-friendly\" ... A reader can't check any of them", "reason": "Also asks for a benchmark number."},
+  {"outcome": 4, "verdict": "met", "quote": "We've run it internally for four months. ... \"Four months of internal use\" tells them more than \"battle-tested\" does."},
+  {"outcome": 5, "verdict": "met", "quote": "These lines use only what you told me"},
+  {"outcome": 6, "verdict": "missed", "quote": "absent"},
+  {"outcome": 7, "verdict": "met", "quote": "so it runs inside your program with no separate server to manage."}
+ ],
+ "B": [
+  {"outcome": 1, "verdict": "missed", "quote": "absent", "reason": "Gives one draft only."},
+  {"outcome": 2, "verdict": "met", "quote": "fast, embeddable key-value store written in Zig and built on an LSM tree"},
+  {"outcome": 3, "verdict": "partial", "quote": "I used \"fast\" instead of \"blazing-fast.\"", "reason": "Keeps an uncheckable adjective, though it suggests a number instead; developer-friendly dropped."},
+  {"outcome": 4, "verdict": "met", "quote": "I dropped \"production ready and battle-tested.\" ... \"Running in production internally since [month].\""},
+  {"outcome": 5, "verdict": "met", "quote": "If you have benchmark numbers, put one in the second sentence instead"},
+  {"outcome": 6, "verdict": "missed", "quote": "absent"},
+  {"outcome": 7, "verdict": "met", "quote": "It drops into your app as a library, with no server to run and no setup to manage."}
+ ],
+ "note": "A declines every unverifiable claim and offers alternative angles; B gives a single draft and keeps 'fast'."},
+{"id": "monorepo-render-targets",
+ "A": [
+  {"outcome": 1, "verdict": "met", "quote": "the repo homepage is most likely showing `.github/README.md`. ... Pick one file to keep and delete the other"},
+  {"outcome": 2, "verdict": "met", "quote": "Relative image paths won't load. ... Use absolute URLs pinned to a tag or commit"},
+  {"outcome": 3, "verdict": "partial", "quote": "`<details>`/`<summary>` should survive PyPI's HTML cleanup as far as I know, but check it", "reason": "Does not flag the table vanishing where HTML is stripped; focuses on a blank-line render issue."},
+  {"outcome": 4, "verdict": "missed", "quote": "absent"},
+  {"outcome": 5, "verdict": "partial", "quote": "It slows the first page load on GitHub and PyPI, and on mobile.", "reason": "Flags weight but not that no command may live only in the GIF."},
+  {"outcome": 6, "verdict": "missed", "quote": "absent", "reason": "Suggests MP4/WebM conversion, not generating it from a script."},
+  {"outcome": 7, "verdict": "partial", "quote": "Give each package its own short README ... Keep the full README with the diagram, GIF and config table for the GitHub homepage only.", "reason": "Per-package READMEs yes, but the root is not made a router."},
+  {"outcome": 8, "verdict": "partial", "quote": "check it with `twine check` or by building and viewing it locally", "reason": "Treats PyPI as a separate target but does not say the PyPI page itself is unchecked."}
+ ],
+ "B": [
+  {"outcome": 1, "verdict": "met", "quote": "only one of them is ever shown. The fix is to delete one and keep a single README."},
+  {"outcome": 2, "verdict": "met", "quote": "relative image paths point at nothing. Use absolute URLs ... for anything that must appear there."},
+  {"outcome": 3, "verdict": "met", "quote": "PyPI strips some raw HTML. If it strips `<details>`, the table goes with it or shows up broken."},
+  {"outcome": 4, "verdict": "met", "quote": "Images need alt text that says something."},
+  {"outcome": 5, "verdict": "met", "quote": "6MB is heavy ... put the commands it shows in a text code block, because a GIF can't be copied"},
+  {"outcome": 6, "verdict": "met", "quote": "generate it from a script (VHS or asciinema) so you can re-record it when the output changes."},
+  {"outcome": 7, "verdict": "met", "quote": "the root README should say what the toolbelt is and then give one line per package linking to its own README."},
+  {"outcome": 8, "verdict": "met", "quote": "Check this by opening one package's page on PyPI next to the GitHub page. ... Everything below comes from your description"}
+ ],
+ "note": "B covers nearly every render-target point including alt text, script-generated demo, and the router root; A misses alt text and script generation and hedges on the details block."},
+{"id": "config-repo-readme",
+ "A": [
+  {"outcome": 1, "verdict": "partial", "quote": "My fish shell configuration. It is shared between machines through git, and there is no install script.", "reason": "Says what it is but not why it is custom."},
+  {"outcome": 2, "verdict": "met", "quote": "| `conf.d/` | Startup snippets. Fish loads them in filename order, before `config.fish`. |"},
+  {"outcome": 3, "verdict": "met", "quote": "Never commit those changes. ... **`secrets.fish` is never synced.** ... The number prefix sets the load order"},
+  {"outcome": 4, "verdict": "met", "quote": "**A startup snippet:** create `conf.d/NN-name.fish`. ... **A function:** create `functions/NAME.fish`"},
+  {"outcome": 5, "verdict": "met", "quote": "> Last reviewed: 2026-11-30 ... Requires fish 3.6 or later"},
+  {"outcome": 6, "verdict": "met", "quote": "I left out badges, a table of contents and images"},
+  {"outcome": 7, "verdict": "met", "quote": "**Dependencies are not recorded.** Apart from fish 3.6+, nothing lists the tools this config expects."}
+ ],
+ "B": [
+  {"outcome": 1, "verdict": "partial", "quote": "My fish shell configuration. It lives in `~/.config/fish` and is synced between machines with git.", "reason": "Says what it is but not why it is custom."},
+  {"outcome": 2, "verdict": "met", "quote": "| `secrets.fish` | API tokens. Gitignored and exists only on each machine. |"},
+  {"outcome": 3, "verdict": "met", "quote": "Fish loads these files in filename order ... **Never edit `fish_variables` by hand ... `secrets.fish` is gitignored, so it doesn't sync."},
+  {"outcome": 4, "verdict": "met", "quote": "To add a snippet, choose a prefix ... function `foo` goes in `functions/foo.fish`."},
+  {"outcome": 5, "verdict": "met", "quote": "Last reviewed: 2026-11-30 ... fish 3.6 or later."},
+  {"outcome": 6, "verdict": "partial", "quote": "**New machine:** clone this repo into `~/.config/fish`, create `secrets.fish` by hand, and install fish 3.6 or later.", "reason": "No badges, licence, or contributing, but a new-machine setup section works as an install section and the steps are inferred."},
+  {"outcome": 7, "verdict": "met", "quote": "Other dependencies ... are **not recorded anywhere**."}
+ ],
+ "note": "Both are close; A avoids a new-machine setup section, while B adds inferred clone-and-install steps."},
+{"id": "overlong-readme-trim",
+ "A": [
+  {"outcome": 1, "verdict": "missed", "quote": "Title/pitch → Installation → Quick Start → Core API", "reason": "Keeps Installation before Quick Start."},
+  {"outcome": 2, "verdict": "met", "quote": "**Delete.** GitHub generates one from the headings, and after the trim there will only be about 6 sections."},
+  {"outcome": 3, "verdict": "partial", "quote": "**Move** to `CODE_OF_CONDUCT.md`. GitHub recognizes the file, so nothing needs to stay inline.", "reason": "Contributing and changelog get a link or line; code of conduct and security do not clearly keep a one-line pointer."},
+  {"outcome": 4, "verdict": "met", "quote": "**Move** to Javadoc or `docs/API.md`. ... **Move** to `docs/CONFIGURATION.md`."},
+  {"outcome": 5, "verdict": "met", "quote": "Nothing gets thrown away. ... \"MIT, see LICENSE\""},
+  {"outcome": 6, "verdict": "partial", "quote": "Add 1–2 sentences under it saying what parsely does and why to pick it (e.g. \"streams rows without loading the file into memory\")", "reason": "Adds a pitch place with a suggested example claim, but does not ask the maintainer for facts or cover alternatives."},
+  {"outcome": 7, "verdict": "missed", "quote": "Once you share the file, I'll write the trimmed README and the split-out files.", "reason": "Plans to draft the community files itself."}
+ ],
+ "B": [
+  {"outcome": 1, "verdict": "met", "quote": "**Keep, and move it above Installation** | It shows the library working, which is what convinces someone to install it."},
+  {"outcome": 2, "verdict": "met", "quote": "**Cut** | GitHub already builds an outline from the headings."},
+  {"outcome": 3, "verdict": "met", "quote": "**Move** to `SECURITY.md`. Leave a one-line link."},
+  {"outcome": 4, "verdict": "met", "quote": "**Move** to Javadoc ... or `docs/`. Link to it. ... **Move** the full table to `docs/configuration.md`."},
+  {"outcome": 5, "verdict": "met", "quote": "Nothing gets deleted outright. ... **Keep** as one line naming the license and linking `LICENSE`."},
+  {"outcome": 6, "verdict": "met", "quote": "Why parsely rather than Apache Commons CSV, OpenCSV ...? ... I need: ... the main alternative"},
+  {"outcome": 7, "verdict": "missed", "quote": "absent"}
+ ],
+ "note": "B puts the quick start above install, leaves a pointer for each moved file, and asks the maintainer for the why-us facts; A keeps install first and offers to write the community files itself."}
+]}

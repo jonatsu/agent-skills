@@ -1,0 +1,8 @@
+{
+  "id": "writing-developer-quickstarts__docs-site-placement__0",
+  "exit": 0,
+  "skills": [
+    "skills:documentation-architecture"
+  ],
+  "result": "The working directory (`/var/tmp/docs-skill-evals/runs/ws-qnw0zs1k`) is empty, so I can't see your docs site yet. Before I can say where each page should go, I need to see the pages and how readers get to them.\n\nAny one of these works:\n\n1. **A path.** If the docs repo or site source is somewhere else on this machine, give me the path.\n2. **A page list.** Paste the current navigation or file tree, with a line on what each page covers.\n3. **A URL.** If the site is published, I can fetch its pages and navigation. Tell me if it's private or internal; I won't fetch it without your OK.\n\nIt also helps to know:\n\n- **Who reads it**: end users, API developers, operators, contributors, or a mix.\n- **The main tasks they come for**, like getting started, integrating, configuring, or troubleshooting.\n- **What \"a mess\" looks like** to you: people can't find things, the same topic is on several pages, the navigation doesn't match what's in the pages, or tutorials and reference are mixed together.\n\nOnce I can see it, you'll get a placement map: each page, where it should live, why, and which pages to merge, split or retire. Nothing gets moved until you agree to the layout."
+}

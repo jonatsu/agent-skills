@@ -1,0 +1,6 @@
+{
+  "id": "writing-developer-quickstarts__clean-machine-review__1",
+  "exit": 0,
+  "skills": [],
+  "result": "I can't find the doc to review. You didn't paste or attach it, and the working directory (`/var/tmp/docs-skill-evals/runs/ws-_58klxj7`) is empty.\n\nCould you share it in one of these ways?\n\n- Paste the Markdown into the chat.\n- Give me a file path on this machine.\n- Share a link to the doc if it lives in Claude Docs.\n\nThe SDK's source or `go.mod` would also help, if you have them. With those I can check the doc's commands and code against what the SDK actually provides, not just read it for internal consistency.\n\nOnce I have it, I'll go through it as someone starting from a clean machine. I'll check the stated Go version against `go.mod`, the module path and `go get` command, any imports or symbols that don't exist, and credentials or environment variables the doc assumes but never sets up. I'll also check for missing `go mod init`, steps that depend on files or tools that aren't there, and whether the sample compiles and produces the output the doc promises."
+}

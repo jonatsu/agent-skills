@@ -276,15 +276,18 @@ the document or skill. Raised 2026-12-11.
 Each kind of documentation work now has one owning skill, and `writing-documentation` routes to them from its
 table. Open items:
 
-- **Settle the routing misses of `writing-changelogs` and `writing-developer-quickstarts`.** The
-  [evaluation](docs/evaluations/2026-12-11-documentation-skills.md) found that a change notice called a "notice", and
-  three quickstart problems phrased without the word quickstart, loaded no skill. The quickstart runs had an empty
-  workspace, so first rerun those cases with the document they name in the workspace, then revise a description only
-  for the misses that remain. Decide too whether "test our getting-started instructions in CI" belongs to
-  `docs-code-sample-standards`, which took it every time.
+- **Settle the routing misses of `writing-changelogs`.** The
+  [evaluation](docs/evaluations/2026-12-11-documentation-skills/README.md) found that a change notice the request
+  calls a "notice" loaded no skill, and that asking whether a removal in a minor release can go under Removed loaded
+  nothing. Rerun both with a changelog in the workspace before revising the description, as the quickstart rerun did.
 - **Sharpen the behaviour cases of `writing-developer-quickstarts`.** With and without the skill tied in three of its
-  five cases, so the cases do not yet show what the skill adds. Rewrite them to grade the gaps a session without the
-  skill leaves open. Give `writing-changelogs`' `migration-guide-stays-out` the files its prompt refers to.
+  five cases, because their prompts point at a page the empty workspace lacked. The record's
+  `proposed-quickstart-behavior-cases.json` holds two rewrites that carry their evidence in the prompt; run them with
+  and without the skill, three times each, and drop `split-unrelated-requests`, which grades generic scoping. Give
+  `writing-changelogs`' `migration-guide-stays-out` the files its prompt refers to.
+- **Let activation cases name a fixture.** `checks/skill_checks/eval_cases.schema.json` accepts `fixture` on behaviour
+  and review cases but not on activation cases, so a request that names a page cannot ship with that page. The
+  quickstart rerun's three fixtures sit in the record's `fixtures/` until the schema allows it.
 
 Close when these are done and `documentation-architecture` guides a new contributor from the README to the right
 procedure and an agent from `AGENTS.md` to the guidance for the same task. Raised 2026-12-11.

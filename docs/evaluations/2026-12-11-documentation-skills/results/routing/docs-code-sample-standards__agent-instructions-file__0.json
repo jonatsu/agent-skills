@@ -1,0 +1,8 @@
+{
+  "id": "docs-code-sample-standards__agent-instructions-file__0",
+  "exit": 0,
+  "skills": [
+    "skills:agents-context-docs"
+  ],
+  "result": "I couldn't rewrite AGENTS.md because there isn't one here. The working directory `/var/tmp/docs-skill-evals/runs/ws-d90w9_r6` is completely empty: no `AGENTS.md`, no `CLAUDE.md`, no source code, no build or package files, and no hidden files. It also isn't a git repository.\n\nThe build steps, commands and test locations in an AGENTS.md all have to come from the project itself. With nothing to read, anything I wrote would be guesswork that sends an agent to run commands that don't exist, so I haven't created a file.\n\nTo go ahead, I need one of these:\n\n1. **The right path.** If the project lives somewhere else, give me its root directory. I'll read the existing AGENTS.md, its build files and its test layout, then rewrite it.\n2. **The files here.** Copy or clone the project into this directory and I'll work from it.\n3. **A new project.** If there's no code yet, tell me the language, main tools, and the build and test commands you plan to use. I'll write a short starter AGENTS.md and mark which parts haven't been checked against real code."
+}

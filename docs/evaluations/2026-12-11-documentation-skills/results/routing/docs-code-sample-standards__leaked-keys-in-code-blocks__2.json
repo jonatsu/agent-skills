@@ -1,0 +1,8 @@
+{
+  "id": "docs-code-sample-standards__leaked-keys-in-code-blocks__2",
+  "exit": 0,
+  "skills": [
+    "skills:docs-code-sample-standards"
+  ],
+  "result": "I couldn't find a docs folder, so nothing has been scanned yet. Your working directory (`/var/tmp/docs-skill-evals/runs/ws-f7u6f3oy`) is empty: no files, no `docs/` directory, and no Markdown anywhere under it. The parent `runs/` directory only holds two log files from another run, which aren't your docs.\n\nWhere do your docs live? Give me the absolute path (for example `~/projects/site/docs`) and I'll scan it. Here's what the scan covers:\n\n- **Code blocks in Markdown and MDX files, and any example source files:** I'll look for known key formats: AWS (`AKIA…`), GitHub (`ghp_`, `github_pat_`), Slack (`xox…`), Stripe (`sk_live_`, `rk_live_`), Google (`AIza…`), OpenAI and Anthropic (`sk-…`, `sk-ant-…`), JWTs, private-key blocks, and connection strings with passwords in them. I'll also catch generic `api_key=` / `token:` / `Authorization: Bearer …` assignments that hold long random-looking values.\n- **Telling real keys from placeholders:** each hit gets sorted into one of three groups. Real-looking keys go first. Then come obvious placeholders like `YOUR_API_KEY`, `xxxx` and `<token>`. Last are vendor-documented example values, such as AWS's `AKIAIOSFODNN7EXAMPLE`.\n- **Reporting:** you'll get file and line for every hit, with the secret partly masked in my report. Any key that looks real should be rotated even after it's removed, because it may already be in git history or in a build somewhere."
+}

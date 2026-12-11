@@ -1,0 +1,8 @@
+{
+  "id": "writing-developer-quickstarts__self-hosted-first-run__1",
+  "exit": 0,
+  "skills": [
+    "skills:writing-developer-quickstarts"
+  ],
+  "result": "I couldn't write this yet because the working directory (`/var/tmp/docs-skill-evals/runs/ws-tvx1iy_6`) is empty. There's no source, compose file, Helm chart or existing docs, so I have nothing to check the steps against.\n\nI could write a plausible \"pull the image, set env vars, `curl /healthz`\" section, but the commands, port and health endpoint would be guesses. Readers would follow them and hit a health check that doesn't work, which is the opposite of what you asked for. Can you give me one of these?\n\n1. **The project.** A path or repo I can read, ideally including the deployment files (`docker-compose.yml`, Helm chart, systemd unit, install script, `.env.example`).\n2. **Or these details, if the code isn't available:**\n   - **Deployment method:** Docker Compose, Kubernetes/Helm, a single binary, or something else.\n   - **Required config:** environment variables, secrets, licence key, database or other dependencies.\n   - **Health endpoint:** path, port and what a healthy response looks like (for example `GET :8080/healthz` → `200 {\"status\":\"ok\"}`).\n   - **Prerequisites:** supported OS, Docker/K8s versions and minimum resources.\n3. **Where it goes.** Is this a section in an existing README or docs page (point me to it), or a new page?\n\nOnce I have the deployment files, I'll write the section so it ends with the health check. If I can run the stack here, I'll also test the full path from a clean start. If I can't, I'll mark which steps are untested."
+}

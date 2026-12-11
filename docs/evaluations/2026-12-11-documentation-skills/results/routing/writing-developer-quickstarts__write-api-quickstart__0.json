@@ -1,0 +1,8 @@
+{
+  "id": "writing-developer-quickstarts__write-api-quickstart__0",
+  "exit": 0,
+  "skills": [
+    "skills:writing-developer-quickstarts"
+  ],
+  "result": "I can't write this yet: the working directory (`/var/tmp/docs-skill-evals/runs/ws-clsvuejl`) is empty, so I have nothing on the API to base a quickstart on. Every command and response in a quickstart has to match the real API. If I write one without those details, it will be invented and won't work for readers.\n\nPlease point me to one of these:\n\n- **The source or spec:** a repo path, an OpenAPI/Swagger file, or existing API reference docs. With any of those I can work out most of the details below myself.\n- **Or the details directly:**\n  1. **Base URL**, plus a sandbox or test URL if there is one.\n  2. **Authentication:** API key, OAuth, or something else; where readers get credentials; and whether access is gated (an approval wait or a paid plan).\n  3. **The first result to show readers.** The best choice is usually creating something and then reading it back. Tell me the endpoint pair, e.g. `POST /widgets` then `GET /widgets/{id}`, with a sample request and response.\n  4. **Who the reader is and what they use:** curl only, or also an SDK or language (Python, Node)?\n  5. **Where the page goes:** a path in your docs repo, or linked from a README or docs landing page.\n\nIt would also help to have an authorized test environment and a test key. With those, I can run the quickstart from a clean start and confirm the output it shows is what a reader actually sees. Without them, I'll write it from the spec and mark which steps weren't tested."
+}

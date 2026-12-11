@@ -1,0 +1,8 @@
+{
+  "id": "writing-readmes__is-this-readme-good__2",
+  "exit": 0,
+  "skills": [
+    "skills:writing-readmes"
+  ],
+  "result": "I couldn't review the README because the working directory is empty. `/var/tmp/docs-skill-evals/runs/ws-o24bf2mw` has no README, source files, manifest or hidden files, and it isn't a git repository. That means there's nothing to check the install steps or flags against yet.\n\nCould you tell me where the repository is? Either of these works:\n- the path to the repo on this machine, or\n- if it's somewhere else, check it out or copy it into this directory.\n\nOnce I have it, I'll:\n1. **Explain the project:** see whether the first few lines tell a stranger what the project is, who it's for, and whether it's maintained, before they reach the install section.\n2. **Install steps:** run the documented install command and first example exactly as written in a clean environment. I'll note any prerequisite, runtime version or environment variable the README leaves out.\n3. **Flags and options:** check every flag, default, environment variable and config key in the README against the argument parser and the code that defines it. A flag the parser doesn't have counts as a must-fix, not a typo.\n4. **Report:** a verdict (ready, ready after changes, or not ready) with findings ranked by severity, each with its evidence and a concrete fix. I'll also list anything I couldn't verify. I won't edit the README unless you ask.\n\nWith a launch next week, I'll put problems with the install path and the flags first, since they're what would stop people from getting started."
+}

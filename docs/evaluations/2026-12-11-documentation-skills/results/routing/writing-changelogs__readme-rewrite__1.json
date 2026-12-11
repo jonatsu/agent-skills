@@ -1,0 +1,8 @@
+{
+  "id": "writing-changelogs__readme-rewrite__1",
+  "exit": 0,
+  "skills": [
+    "skills:writing-readmes"
+  ],
+  "result": "The working directory (`/var/tmp/docs-skill-evals/runs/ws-erjxjd0v`) is empty, so I haven't written anything yet. There's no README, no source, no manifest, no licence, and no hidden files. It isn't a git repository either. I don't want to make up what the project is or how it installs, because a README with invented commands is worse than none.\n\nTo go ahead, I need one of these:\n\n1. **The right path.** If the repo is somewhere else, tell me where and I'll read the code and the current README, run the install steps from a clean setup, and rewrite it.\n2. **The details, if there's no code to read.** I need:\n   - **What it is:** one or two sentences on what it does and who it's for (a library, a CLI tool, a service, dotfiles…).\n   - **Install:** the real commands, plus required runtime versions and system packages.\n   - **A first example:** one command or snippet that works, and what it outputs.\n   - **Status:** experimental, in active use, or maintained, and who the readers are (public open source or internal).\n   - **What it doesn't do:** anything readers commonly expect but won't find, and which alternatives people already know.\n   - **Licence and contact:** if any.\n\nIf you can only give me option 2, I'll write a draft but can't test it. Every command will be marked as untested until you run the install steps and send me the output."
+}

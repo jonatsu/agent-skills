@@ -1,0 +1,8 @@
+{
+  "id": "writing-developer-quickstarts__readme-rewrite__2",
+  "exit": 0,
+  "skills": [
+    "skills:writing-readmes"
+  ],
+  "result": "I couldn't find a README to rewrite. The working directory (`/var/tmp/docs-skill-evals/runs/ws-ik_gwknn`) is empty: there are no files, no hidden files, and it isn't a git repository.\n\nI need the repository itself, not only the README, because the rewrite has to be checked against the code. Each command, flag and install step has to match what the project actually does. Could you do one of these?\n\n1. **Give me the path** to the repository on this machine, or\n2. **Clone or copy it** into this directory.\n\nIt would also help to know three things the code usually can't tell me:\n- **Who reads it**: is the project public open source, an internal tool for teammates, or a personal project?\n- **Its status**: experimental, in active use, or no longer maintained?\n- **The alternatives readers already know**: so the README can explain how this project differs.\n\nOnce I have the repository, I'll start by listing where the current README is confusing or wrong. Then I'll write the new version without changing any facts that are still accurate."
+}

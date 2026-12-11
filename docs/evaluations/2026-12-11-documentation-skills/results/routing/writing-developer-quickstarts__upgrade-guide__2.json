@@ -1,0 +1,8 @@
+{
+  "id": "writing-developer-quickstarts__upgrade-guide__2",
+  "exit": 0,
+  "skills": [
+    "skills:writing-documentation"
+  ],
+  "result": "I can't write this guide yet: the working directory (`/var/tmp/docs-skill-evals/runs/ws-0tcuw8de`) is empty, and I don't know what product or library is going from v2 to v3. An upgrade guide is only useful if every breaking change in it is real, so I won't make any up.\n\nTo write it, I need:\n\n1. **The project.** Its name, and where its source lives (a path or a repository I can read).\n2. **The record of what changed.** For example a v2→v3 diff or tag range, a changelog, release notes, or a list of breaking changes from you. If I have the code, I can compare the `v2.x` and `v3.0` tags myself.\n3. **The reader.** Who is upgrading: people calling an API or SDK, people running a CLI or service, or people changing configuration files?\n4. **Where it goes.** A file in the repo (such as `docs/upgrading-to-v3.md`), or a different format.\n\nOnce I have these, I'll write it as a how-to guide. It will list what to check before upgrading, then each breaking change with what it affects, the old and new usage, how to migrate, and how to confirm it worked. I'll test the migration steps against the code where I can, and tell you which ones I couldn't test."
+}

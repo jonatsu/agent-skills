@@ -1,0 +1,8 @@
+{
+  "id": "docs-code-sample-standards__docs-set-navigation-audit__1",
+  "exit": 0,
+  "skills": [
+    "skills:docs-structure-audit"
+  ],
+  "result": "I couldn't start the audit because there's nothing to review here. The working directory (`/var/tmp/docs-skill-evals/runs/ws-d1gi9wg0`) is empty: no files, no hidden files, and no git repository. I don't want to guess at a docs set I can't see.\n\nTo trace a new integrator's path, I need one of these:\n\n1. **The docs source**, such as a local path to the docs repository or folder (Markdown/MDX plus the nav config, for example `mkdocs.yml`, `docusaurus.config.js`/`sidebars.js`, `mint.json` or `_toc.yml`).\n2. **The published site URL**, so I can follow the navigation a new reader actually sees.\n3. **Optional but useful:** support tickets or common integrator questions, search terms that returned nothing, and any known pain points. These are the best evidence that a page is missing.\n\nIt would also help to know:\n- **Who \"new integrator\" means:** for example, a developer calling your REST API, someone installing an SDK, or a partner building a plugin.\n- **Whether you want a site-wide inventory** or only the integrator's path. By default I'd follow the path from the landing page to the first successful API call, then authentication, error handling, and going to production.\n\nOnce I have the source or URL, I'll come back with a verdict, findings ranked by how much they get in a reader's way, and the smallest fixes for each."
+}

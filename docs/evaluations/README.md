@@ -19,10 +19,10 @@ defines the method; this page covers running one here.
 - [`project-quality`](2026-12-04-project-quality.md): behaviour cases and routing before and after the skill.
 - [Repository skill routing](2026-12-05-repository-skill-routing.md): routing of `repo-setup`, `work-tracking-docs`,
   and `agents-context-docs` before and after `89de922`.
-- [Documentation skills](2026-12-11-documentation-skills.md): routing and behaviour of `writing-changelogs`,
+- [Documentation skills](2026-12-11-documentation-skills/README.md): routing and behaviour of `writing-changelogs`,
   `writing-readmes`, `docs-code-sample-standards`, and `writing-developer-quickstarts`.
-- [`test-engineering` routing](2026-12-11-test-engineering-routing.md): whether the always-loaded Code rule keeps the
-  skill from loading.
+- [`test-engineering` routing](2026-12-11-test-engineering-routing/README.md): whether the always-loaded Code
+  rule keeps the skill from loading.
 
 ## Running a Behaviour Evaluation
 

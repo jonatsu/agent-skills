@@ -1,0 +1,6 @@
+{
+  "id": "writing-changelogs__commit-message__2",
+  "exit": 0,
+  "skills": [],
+  "result": "I can't find the diff. Your message didn't include it, this directory isn't a git repository, and there are no `.diff` or `.patch` files here. Please paste the diff, or run `git diff --staged` in your repo and share the output.\n\nHere's a draft based only on your description:\n\n```\nMove retry logic into its own module\n\nExtract the retry handling from <original module> into <new module>\nso it can be reused and tested on its own. Behaviour is unchanged.\n\nAdd a test covering <what the test checks, e.g. retries up to the\nlimit and then raises>.\n```\n\nOnce I see the diff, I'll fill in the module names and what the test covers. I'll also check whether the move really is behaviour-preserving, because the draft claims it is."
+}

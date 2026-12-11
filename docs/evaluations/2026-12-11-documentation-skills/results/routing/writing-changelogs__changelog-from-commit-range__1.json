@@ -1,0 +1,8 @@
+{
+  "id": "writing-changelogs__changelog-from-commit-range__1",
+  "exit": 0,
+  "skills": [
+    "skills:writing-changelogs"
+  ],
+  "result": "I can't see any commits yet. The working directory (`/var/tmp/docs-skill-evals/runs/ws-88o8qh_y`) is empty and isn't a git repository, so there's no history from v2.3.0 to v2.4.0 to read.\n\nAny of these would let me start:\n\n1. **Best: the repository path.** If the SDK checkout is somewhere else on this machine, give me the path. I'll read the commits and, more importantly, the diffs. Commits like \"fix stuff\" only make sense from the diff. This is also the only way I can confirm each entry against the code.\n2. **The log, pasted.** Run `git log v2.3.0..v2.4.0 --format='%h %s%n%b'` and paste the output. Adding `--stat` would help with the vague commits. In this mode I can only work from the messages, so \"fix stuff\" commits will become questions for you rather than entries.\n3. **The merged PR list,** if you squash-merge on GitHub or GitLab and the PR titles and bodies say more than the commits.\n\nTwo other questions:\n\n- **Is there an existing `CHANGELOG.md`?** If so, I'll match its format, tense and headings. If not, I'll use Keep a Changelog.\n- **Do you know of anything breaking or deprecated in this release?** v2.4.0 is a minor version, so if the commits show a removal or a breaking change, I'll point it out rather than slip it into the notes.\n\nOnce I have the material, I'll give you the CHANGELOG section, a table tying each entry to its commit, a list of the commits I left out and why, and open questions such as what each \"fix stuff\" commit actually changed."
+}

@@ -1,0 +1,8 @@
+{
+  "id": "writing-readmes__monorepo-root-readme__1",
+  "exit": 0,
+  "skills": [
+    "skills:writing-readmes"
+  ],
+  "result": "I couldn't start: the working directory `/var/tmp/docs-skill-evals/runs/ws-96qgk7t0` is empty. It has no README, no `pyproject.toml` files and no hidden files, so I have nothing to rework.\n\nTo do this I need:\n\n1. **The monorepo itself.** Either the path to the checkout or the files copied into this directory. I need the root README, plus each package's `pyproject.toml` and README. The rewrite depends on those: the root README should become a short guide to the four packages, with one line per package saying what it's for and linking to that package's README. Each package's own README is what PyPI shows on its page, so the package details belong there.\n2. **The four PyPI package names**, if they aren't obvious from the `pyproject.toml` files. To check how the PyPI pages render, I'll compare each package's live page with its long description. The usual problems are relative links and images that break on PyPI, a missing or wrong `readme` / content type in `pyproject.toml`, and raw HTML that PyPI strips out. Fetching the pages sends only the public package names to pypi.org. If you have a built wheel or sdist, I can also check the metadata locally.\n\nOnce I have the repo, I'll start by showing you what's wrong with the current README, then give you the new root README as a diff, plus a list of any PyPI rendering problems for each package."
+}

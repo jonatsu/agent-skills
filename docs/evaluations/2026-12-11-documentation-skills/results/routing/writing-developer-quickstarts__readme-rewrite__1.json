@@ -1,0 +1,8 @@
+{
+  "id": "writing-developer-quickstarts__readme-rewrite__1",
+  "exit": 0,
+  "skills": [
+    "skills:writing-readmes"
+  ],
+  "result": "I couldn't do the rewrite because the working directory, `/var/tmp/docs-skill-evals/runs/ws-6j6gqoot`, is empty. It has no README, no source code and no hidden files, and it isn't a git repository.\n\nI don't want to write a README from guesses. A description of a project I can't see would likely be wrong. To go ahead I need one of these:\n\n1. **The right path.** If the repo lives somewhere else, tell me where and I'll read it there.\n2. **The files.** Paste the current README, and ideally the main manifest (`package.json`, `pyproject.toml`, `Cargo.toml` or similar) and the entry point.\n\nSome things can't be learned from the code, so these answers would help too:\n- **Who is it for?** A public open-source project, an internal team tool, a personal project or a config/dotfiles repo? This decides what the README needs.\n- **How finished is it?** For example: experimental, in active use, or no longer maintained.\n- **What would readers compare it to?** Any similar tools they might already know.\n\nOnce I have the repo, I'll first point out where the current README leaves readers confused. Then I'll write the new version and check every command and claim in it against the code."
+}

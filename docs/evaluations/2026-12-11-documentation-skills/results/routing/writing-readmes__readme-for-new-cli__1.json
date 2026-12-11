@@ -1,0 +1,8 @@
+{
+  "id": "writing-readmes__readme-for-new-cli__1",
+  "exit": 0,
+  "skills": [
+    "skills:writing-readmes"
+  ],
+  "result": "I can't write this yet: the working directory (`/var/tmp/docs-skill-evals/runs/ws-e8iyr5f3`) is empty. There's no `main.go`, `go.mod`, or anything else here.\n\nA README that gets someone to a working run depends on details I'd have to guess without the code: the module path for `go install`, the flag names, the timestamp formats logslice can read, and the asset names on the releases page. A guessed flag looks real in a README and only fails when someone runs it.\n\nAny of these would let me start:\n\n1. **The files.** Copy `main.go` and `go.mod` into this directory, or give me the path where the repo lives on this machine.\n2. **The repo URL**, if it's public. I'd read the code and the releases page from there. Tell me if you'd rather I didn't fetch it.\n3. **Paste them** into the chat: `main.go`, `go.mod`, and the asset file names from the latest release.\n\nThere are a few things the code can't tell me, so please answer these too:\n\n- **Status:** is it experimental, in daily use by you, or stable?\n- **Alternatives:** what do readers use today instead? For example `grep`/`awk` on timestamps, `sed -n '/start/,/end/p'`, or `lnav`. What does logslice do better?\n- **License:** is there a `LICENSE` file? If not, which license do you want?\n- **Limits:** anything it deliberately doesn't do, such as compressed input, unsorted logs, or certain timestamp formats?\n\nOnce I have the code, I'll check every flag against the parser and run `go install` and a first example in a clean temp directory. I'll only include output I've actually seen."
+}

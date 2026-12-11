@@ -1,0 +1,8 @@
+{
+  "id": "writing-readmes__contributing-and-security-files__2",
+  "exit": 0,
+  "skills": [
+    "skills:common-repo-documents"
+  ],
+  "result": "I didn't write either file yet, because this directory is empty. The working directory is `/var/tmp/docs-skill-evals/runs/ws-f4ned3ws`, and I found no README, no hidden files, no `.github/` and no source code in it. It's also not a git repository.\n\nBoth files have to be built from facts about the project. Without those facts, I'd be making up the parts people actually act on:\n\n- **CONTRIBUTING.md** needs the real check or test command, the commit and branch conventions, and how changes get reviewed.\n- **SECURITY.md** needs a private reporting channel that works today, and whether you publish versioned releases. I'd only add a supported-versions table if you do.\n\nA made-up command or security contact would send people somewhere that doesn't exist, so I stopped here.\n\nTo go ahead, I need one of these:\n\n1. **The right path,** if the repo is somewhere else. I'll read its README, build files and CI config, and take the facts from there.\n2. **The facts themselves,** if you want the files here anyway:\n   - what the project is\n   - where it's hosted (GitHub or elsewhere)\n   - the command a contributor runs before sending a change\n   - how vulnerabilities should be reported: GitHub's private vulnerability reporting, a security email address, or both\n   - whether you'll commit to a response time; if not, I'll leave it out\n\nIf it's on GitHub, I'd suggest private vulnerability reporting as the channel. It's a setting the repository owner has to turn on, so I'd list enabling it as a step for you rather than assume it's already on."
+}

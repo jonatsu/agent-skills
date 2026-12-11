@@ -1,0 +1,6 @@
+{
+  "id": "writing-changelogs__commit-message__1",
+  "exit": 0,
+  "skills": [],
+  "result": "I can't see a diff. Nothing was pasted with your message, and the working directory is empty and isn't a git repository, so I can't run `git diff` either.\n\nHere's a draft based on your description:\n\n```\nMove retry logic into its own module\n\nExtract the retry handling into a separate module so callers share\none implementation instead of each carrying its own.\n\nAdd a test covering the retry behaviour.\n```\n\nTo make it accurate, paste the diff (or run `git diff --staged` and share the output), or point me at the repository path. Then I can fill in:\n\n- the real module and function names for the subject line\n- whether behaviour changed or this is a pure move (if it's a pure move, the body should say so)\n- what the test checks, such as the retry count, backoff, or giving up after the last attempt"
+}

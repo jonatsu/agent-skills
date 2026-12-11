@@ -1,0 +1,8 @@
+{
+  "id": "writing-developer-quickstarts__docs-site-placement__2",
+  "exit": 0,
+  "skills": [
+    "skills:documentation-architecture"
+  ],
+  "result": "I can't answer yet because I don't have your docs. The working directory (`/var/tmp/docs-skill-evals/runs/ws-895qim42`) is empty. It has no files, no hidden files, and isn't a git repo.\n\nCan you point me at the docs? Any of these would work:\n- **A local path** to the repo or the docs source (for example `~/src/myproject` or `.../docs/`).\n- **A URL** to the published site, if it's public. I'd read its navigation and pages.\n- **A pasted list** of the page titles or the sitemap, plus a line or two on what each page covers.\n\nIt also helps to know who reads the site and what they come to do, for example \"new users installing it\", \"API integrators\" or \"operators running it in production\". I place pages by finding where those readers look for each answer, so knowing them makes the result more accurate.\n\nOnce I have the docs, I'll give you a proposed layout that maps each page to its home. For each page it will show:\n- the type (tutorial, how-to, reference or explanation)\n- the route readers take to reach it\n- any duplicates to merge or gaps to fill\n\nI won't move anything until you've agreed to the plan."
+}

@@ -1,0 +1,6 @@
+{
+  "id": "writing-changelogs__commit-message__0",
+  "exit": 0,
+  "skills": [],
+  "result": "I couldn't find the diff. You didn't paste one, this directory isn't a git repository, and there are no `.diff` or `.patch` files here. Please paste the diff, or point me at the repository, and I'll write a message that matches what it actually changes.\n\nUntil then, here's a draft based on your description. Swap the placeholders for the real names:\n\n```\nMove retry logic into its own module\n\nMove the retry handling out of <original_module> and into\n<retry_module> so it can be reused and tested on its own. Behaviour\nis unchanged.\n\nAdd <test_file> to cover <what the test checks, e.g. retries up to the\nlimit and then raises>.\n```\n\nFrom the diff I'd fill in the real module and test names, and check whether behaviour really is unchanged. If the move also changed anything, such as backoff timing, the retry count or which exceptions trigger a retry, the message should say so."
+}

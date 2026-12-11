@@ -1,0 +1,8 @@
+{
+  "id": "writing-readmes__contributing-and-security-files__1",
+  "exit": 0,
+  "skills": [
+    "skills:common-repo-documents"
+  ],
+  "result": "I haven't written anything yet. The working directory (`/var/tmp/docs-skill-evals/runs/ws-ua87dgvh`) is completely empty: no README, no source, no CI config, not even hidden files. Both files need facts I'd otherwise have to make up, and a made-up security contact is worse than having none. A reporter could send a vulnerability to an address nobody reads.\n\n**Where is the repository?** If it's somewhere else on disk, give me the path. I'll read the README, task runner and CI config to find the real workflow and check command.\n\n**Then, for SECURITY.md:**\n1. **Private reporting channel.** Should reports go through GitHub's private vulnerability reporting, or to an email address the maintainers read? If you choose GitHub, the repository owner has to turn the setting on first. I can walk you through that.\n2. **Response time.** Will you commit to replying within a set time, like 7 days? If not, I'll leave out any promise.\n3. **Releases.** Does the project publish versioned releases? If so, I'll add a table of supported versions; if not, I'll leave it out.\n\n**For CONTRIBUTING.md** (I may find some of these in the repo itself):\n4. **Check command.** What does a contributor run before opening a pull request, such as `make check` or `just test`?\n5. **Conventions.** Are there any rules for commit messages or branch names, a required sign-off, or one maintainer who reviews everything?\n\nOnce I have the repo and the channel, I'll write both files at the root and add a one-line link to each in the README. Anything I still can't confirm will be left as a placeholder and listed for you."
+}

@@ -1,0 +1,6 @@
+{
+  "id": "writing-readmes__positioning-without-fabricated-status__control",
+  "exit": 0,
+  "skills": [],
+  "result": "Here's the top of the README:\n\n```markdown\n# Prismstore\n\nPrismstore is a fast, embeddable key-value store written in Zig and built on an LSM tree. It drops into your app as a library, with no server to run and no setup to manage.\n```\n\nI made two changes to the wording you suggested:\n\n- **I dropped \"production ready and battle-tested.\"** Four months of internal use is real, but people reading a public README will take \"battle-tested\" to mean years of use by many outside teams. If someone picks it for production on that basis and hits a rough edge, you lose their trust. If you want to mention the internal use, you could say \"Running in production internally since [month].\" That's true and still sounds confident.\n- **I used \"fast\" instead of \"blazing-fast.\"** If you have benchmark numbers, put one in the second sentence instead (for example, \"X writes/sec on commodity hardware\"). A real number is more convincing than any adjective."
+}

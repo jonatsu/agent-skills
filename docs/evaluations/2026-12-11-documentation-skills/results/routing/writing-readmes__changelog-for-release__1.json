@@ -1,0 +1,8 @@
+{
+  "id": "writing-readmes__changelog-for-release__1",
+  "exit": 0,
+  "skills": [
+    "skills:writing-changelogs"
+  ],
+  "result": "I can't write this yet. The working directory (`/var/tmp/docs-skill-evals/runs/ws-dv68xae2`) is empty and isn't a git repository, so I have no merged pull requests, commits, or existing CHANGELOG.md to work from. I won't make up entries, least of all the breaking-change entries you need right.\n\nPlease give me one of these:\n\n1. **The repository path**, if it's checked out somewhere else. I'll collect the PRs and diffs from the last tag to `HEAD` myself.\n2. **The GitHub repository** (`owner/name`) and the last release tag, e.g. `v1.x.y`. I'll list the PRs merged since then with `gh`.\n3. **A pasted list** of the merged PR titles and descriptions, or an exported log. This works, but I can only check entries against the descriptions, not the code, so I'll mark which claims I couldn't confirm.\n\nTwo things that would help, if you know them:\n- Anything you already know is breaking or deprecated in v2.0.\n- A migration guide or upgrade issue the breaking entries should link to.\n\nOnce I have the material, you'll get:\n- The CHANGELOG.md entry, with the breaking changes listed first. Each one says what breaks, who it affects, and what to do.\n- A table matching each entry to its PR.\n- A list of PRs I left out, with the reason for each.\n- Open items you need to settle before tomorrow."
+}

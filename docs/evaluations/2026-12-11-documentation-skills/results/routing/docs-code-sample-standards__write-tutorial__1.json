@@ -1,0 +1,8 @@
+{
+  "id": "docs-code-sample-standards__write-tutorial__1",
+  "exit": 0,
+  "skills": [
+    "skills:writing-documentation"
+  ],
+  "result": "I haven't started writing yet. The working directory (`/var/tmp/docs-skill-evals/runs/ws-wig5ulyg`) is empty, and I have no saved notes about your project, so I can't tell which SDK is \"our SDK.\" Every step of a webhook tutorial depends on details I'd otherwise have to make up: package names, the handler API, how signatures are verified, the event types. A plausible but invented tutorial would teach new users calls that don't exist.\n\nTo write it, I need:\n\n1. **The SDK itself:** a path to its source or docs, or a repository I can read. This is the one thing I can't work around.\n2. **Language and framework:** for example, Python with FastAPI or Node with Express. If the SDK supports several, which one should the tutorial use?\n3. **What the receiver should do by the end:** for example, verify the signature, parse one event type, respond quickly, and handle retries or duplicate deliveries. Is there a specific event you want it built around?\n4. **How the reader tests it locally:** does the SDK or your platform have a CLI or dashboard for sending test events, or should the tutorial use something like a tunnel plus a \"send test webhook\" button?\n5. **Where it will live:** an existing docs set I should match in style, or a standalone Markdown file in this directory?\n\nOnce I have the SDK source (item 1), I can work out most of items 2–4 from it and confirm the rest with you. I'll run each step in a sandbox before it goes into the tutorial, so the checkpoints show what the reader will actually see."
+}

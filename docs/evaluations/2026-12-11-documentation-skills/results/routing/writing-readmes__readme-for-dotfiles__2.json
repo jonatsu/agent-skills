@@ -1,0 +1,8 @@
+{
+  "id": "writing-readmes__readme-for-dotfiles__2",
+  "exit": 0,
+  "skills": [
+    "skills:writing-readmes"
+  ],
+  "result": "I didn't write the README, because I can't find a Neovim config on this machine. `/home/user/.config/nvim` doesn't exist, and there is no `init.lua` or `init.vim` in any folder under `~/.config`. The current working directory is empty too.\n\nI don't want to make up a layout or a list of files not to touch. Getting either wrong would make the README worse than having none. Where does the config actually live?\n\n- **A different location**, for example if `XDG_CONFIG_HOME` is set, or `~/.config/nvim` links into a dotfiles folder. Give me the path.\n- **A dotfiles manager source** (chezmoi, stow, home-manager, a bare git repo). The README should then go in the source folder, and that tool's managed files go on the do-not-touch list.\n- **Another machine.** Paste the output of `tree -a -L 3 ~/.config/nvim` (or `find ~/.config/nvim -maxdepth 3`) and I'll write the README from it.\n\nOnce I can read the folder, I'll check each file before listing it. The README will have:\n- a table of what each file and folder does;\n- which files are generated and must not be hand-edited, such as a plugin manager's `lazy-lock.json` or `plugin/packer_compiled.lua`;\n- the order files load in;\n- how to add a plugin or keymap;\n- how the config syncs between machines.\n\nAlso, I don't have a file-writing tool in this session, so I'll hand the finished file to a helper agent to save. Or I can give you the text to paste in, if you'd rather."
+}

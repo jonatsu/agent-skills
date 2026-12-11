@@ -1,0 +1,8 @@
+{
+  "id": "writing-readmes__is-this-readme-good__0",
+  "exit": 0,
+  "skills": [
+    "skills:writing-readmes"
+  ],
+  "result": "I didn't review anything, because the working directory (`/var/tmp/docs-skill-evals/runs/ws-5r0s2m1y`) is empty. A search that included hidden files found no README, source code, manifest or licence.\n\nSo I can't say yet whether the README explains the project or whether its install steps and flags match the code. To check the flags and steps I need the code itself: the argument parser, the manifests and the entry points. I need the README too.\n\nTo get the review done before launch, either:\n\n1. **Point me at the right place:** the repo may live somewhere else, or not be checked out here yet. Give me the path.\n2. **Or paste the README and the relevant code:** at minimum the CLI or argument-parsing file and the package manifest (for example `pyproject.toml`, `package.json` or `Cargo.toml`).\n\nOnce I have them, I'll:\n- check every command, flag, default and environment variable in the README against where it's defined in the code;\n- check whether a newcomer can tell from the first few lines what the project is, who it's for and what state it's in;\n- tell you whether it's ready, with the problems ranked by how much they matter.\n\nI also have no shell in this session, so I won't be able to run the install steps myself. If you run them in a clean environment and paste the output, I'll include it. Otherwise I'll mark the install path as unverified rather than passed."
+}

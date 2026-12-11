@@ -1,0 +1,8 @@
+{
+  "id": "writing-changelogs__release-body-for-tag__0",
+  "exit": 0,
+  "skills": [
+    "skills:writing-changelogs"
+  ],
+  "result": "I don't have the list yet. You didn't paste it, and the working directory is empty.\n\n**Can you paste the 22 bullets?** It's best if you also tell me the repository (`owner/repo`) and the previous tag. I'll use those to check each PR title against its diff, since titles often overstate what changed.\n\nIf you only paste the bullets, I'll work from the titles and mark which entries I couldn't verify. It also helps if you can tell me:\n\n- who reads the release (people upgrading a dependency, or end users);\n- whether anything in it is breaking or deprecated;\n- whether there's a migration guide to link to.\n\nIf you don't know, I'll make a best guess and list it as an open item.\n\nYou'll get back:\n\n1. a release body you can paste, grouped by impact with any breaking changes first;\n2. a table mapping each entry to its PR;\n3. the list of PRs I left out, such as CI changes or dev-dependency bumps, with the reason for each;\n4. anything you still need to check."
+}

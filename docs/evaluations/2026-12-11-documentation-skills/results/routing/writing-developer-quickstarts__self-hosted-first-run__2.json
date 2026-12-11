@@ -1,0 +1,8 @@
+{
+  "id": "writing-developer-quickstarts__self-hosted-first-run__2",
+  "exit": 0,
+  "skills": [
+    "skills:writing-developer-quickstarts"
+  ],
+  "result": "The working directory (`/var/tmp/docs-skill-evals/runs/ws-0srezvl0`) is empty. There's no code, compose file, Helm chart, or existing docs, so I have nothing to base the steps on. If I wrote the section now I'd be inventing the commands and the health check, and the guide would look fine but fail when someone runs it.\n\nTo write it, I need these facts:\n\n1. **Where the project is.** A repo path, or the files that define the deployment, such as `docker-compose.yml`, a Helm chart, install scripts, or `.env.example`. If you point me at the repo, I can get the rest myself.\n2. **The supported path.** Docker Compose, Kubernetes/Helm, a binary with systemd, or something else, plus the supported OS and versions.\n3. **Prerequisites.** Required tools and versions, licence keys or registry access (and who grants it), ports, and minimum hardware.\n4. **The health check.** The endpoint or command (for example `GET /healthz` on port 8080) and what a healthy response looks like. Real output is best.\n5. **Where the section goes.** The README, a `docs/` page, or somewhere else, and any house style to match.\n\nI'd also like to run the path once in a clean test environment to confirm the commands and the health check output work as written. If I can't, I'll mark which steps weren't verified."
+}

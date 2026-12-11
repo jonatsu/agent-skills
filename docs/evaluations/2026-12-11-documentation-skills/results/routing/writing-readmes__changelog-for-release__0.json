@@ -1,0 +1,8 @@
+{
+  "id": "writing-readmes__changelog-for-release__0",
+  "exit": 0,
+  "skills": [
+    "skills:writing-changelogs"
+  ],
+  "result": "I couldn't write the entry because there's nothing to work from. The working directory (`/var/tmp/docs-skill-evals/runs/ws-87r3m1cm`) is empty: no files, no hidden files, and no git repository. That means no merged pull requests, no commit history and no existing `CHANGELOG.md`. I won't guess at what v2.0 contains. A changelog with made-up entries is worse than none, especially in the breaking-changes section people rely on to upgrade.\n\nAny one of these would let me start:\n\n1. **The repository path**, if it's checked out somewhere else on this machine. I'll collect everything merged since the last tag and read the diffs.\n2. **The GitHub `owner/repo`** (plus the previous release tag if it isn't the latest one). I can pull the merged PRs with `gh`.\n3. **A pasted list** of merged PR titles and descriptions, or a `git log` export. This works, but I won't be able to check the claims against the code, and I'll say so in the notes.\n\nTwo other things would help if you know them:\n- Anything you already know is breaking or deprecated in v2.0, and whether there's a migration guide to link to.\n- Whether the project already has a changelog format I should follow. If not, I'll use Keep a Changelog.\n\nOnce I have the material, you'll get the ready-to-paste entry with breaking changes listed first. For each break I'll say what breaks, who it affects and what to do. You'll also get a table mapping each entry to its PR, a list of PRs I left out and why, and anything you need to confirm before tomorrow."
+}

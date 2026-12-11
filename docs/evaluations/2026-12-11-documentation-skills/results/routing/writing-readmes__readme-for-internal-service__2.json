@@ -1,0 +1,8 @@
+{
+  "id": "writing-readmes__readme-for-internal-service__2",
+  "exit": 0,
+  "skills": [
+    "skills:writing-readmes"
+  ],
+  "result": "I didn't write anything, because I can't find the billing-sync code. The working directory (`/var/tmp/docs-skill-evals/runs/ws-cg1c31yy`) is empty, and searching the surrounding directories for \"billing\" turned up nothing.\n\nThe README has to be built from the code itself. The setup commands, env var names and deploy steps need to come from the manifests, config loader and deploy scripts. If I guessed them, new engineers would follow wrong instructions and end up asking you anyway.\n\n**What would unblock me (any one of these):**\n1. **The path to a local checkout.** This is the best option. I'll read the env var definitions, manifests, Dockerfile, CI and deploy config, write the README, and test the setup steps where I can.\n2. **Permission to clone it.** Give me the git URL and say it's OK to clone.\n3. **Pasted files.** The dependency manifest, the code that reads env vars, the deploy scripts or pipeline config, and any existing README or wiki notes.\n\n**Two things the code won't tell me, which you could answer now:**\n- How does a deploy actually happen? Is it CI on merge, a manual command, or does someone have to approve it? Who has that access?\n- Where do new engineers get secret values, like API keys for the billing provider? Is it a vault path, a 1Password entry, or a person to ask?\n\nOnce I have the code, the README will cover: what the service does, local setup, a table of every env var (what it does, whether it's required, its default), how to run and test it, how to deploy, and where to go for help. Anything I can't confirm from the code I'll list as unverified rather than fill in."
+}

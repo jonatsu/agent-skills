@@ -1,0 +1,8 @@
+{
+  "id": "writing-developer-quickstarts__docs-site-placement__1",
+  "exit": 0,
+  "skills": [
+    "skills:documentation-architecture"
+  ],
+  "result": "I can't see your docs yet. The working directory (`/var/tmp/docs-skill-evals/runs/ws-af8k0okj`) is empty, with no hidden files either, so I have no pages to place.\n\nTo say where each page should live, I need to read the pages and trace how readers get to them now. Any of these would work:\n\n1. **A path or repo.** Point me at the docs folder or repository on this machine, or put a copy in this directory.\n2. **The site's structure.** Paste the navigation or sidebar config (e.g. `mkdocs.yml`, `docusaurus.config.js`/`sidebars.js`, `_toc.yml`) and a list of the pages with a line on what each covers.\n3. **A URL.** Give me the site's address and I'll read its navigation and pages.\n\nIt would also help to know who the site is for: end users, API developers, contributors, operators, or several of these.\n\nOnce I have the material, you'll get a page-by-page table showing where each page lives now, where it should go, and why. It will cover what each page is for (tutorial, how-to, reference, or explanation), duplicates to merge, and gaps. It will also include a proposed landing page that sends each kind of reader to the right page. I'll propose the moves rather than make them, and keep existing URLs and anchors working."
+}

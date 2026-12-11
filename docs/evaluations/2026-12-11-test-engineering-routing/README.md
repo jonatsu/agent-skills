@@ -6,11 +6,11 @@ fixes it.
 
 ## Verdict
 
-The rule decides it. With today's wording, which sends the agent to `coding-standards`' testing reference before a
-test is written, `test-engineering` loaded in 3 of 18 runs, and only when the request asked what tests should cover.
-With the rule saying "Before designing or writing tests, load `test-engineering`", it loaded in 13 of 18. The skill's
-own description matched every request below, so the description alone does not win against a rule that names another
-source.
+The rule decides it, and my instructions now use the second wording. With the earlier wording, which sent the agent
+to `coding-standards`' testing reference before a test is written, `test-engineering` loaded in 3 of 18 runs, and
+only when the request asked what tests should cover. With the rule saying "Before designing or writing tests, load
+`test-engineering`", it loaded in 13 of 18. The skill's own description matched every request below, so the
+description alone does not win against a rule that names another source.
 
 ## Routing
 
@@ -31,10 +31,18 @@ that skill's job, so this route is acceptable.
 ## Method
 
 The runs were headless sessions of Claude Code 2.1.345 with `--model opus`, following "Comparing Routing Between Skill
-Sets" in [README.md](README.md), with the skill set at `e1358e7`. Each session ran in a fresh copy of a small Python
-package: a duration parser, a report renderer, a command-line entry point, and one test file for each module. The rule
-variant reached the session through `--append-system-prompt`, holding the whole Code section of those instructions with
-only its testing sentence changed. The runs were 36.
+Sets" in [the evaluations README](../README.md), with the skill set at `e1358e7`. Each session ran in a fresh copy of
+a small Python package: a duration parser, a report renderer, a command-line entry point, and one test file for each
+module. The rule variant reached the session through `--append-system-prompt`, holding the whole Code section of
+those instructions with only its testing sentence changed. The runs were 36.
+
+## Files
+
+The folder keeps the runs so a later harness can replay them. `results/` holds one JSON summary per run, named
+`<variant>__<request>__<rep>`, where `a` is the earlier rule and `b` the rule naming `test-engineering`; each gives the
+exit status and the skills the run loaded. `runner/` holds `run_te.py <out> <jobs>` and the two rule variants, and
+`fixture/` holds the Python package each run copied. The stream transcripts are not kept, because they hold the local
+machine's paths and account.
 
 ## Limits
 

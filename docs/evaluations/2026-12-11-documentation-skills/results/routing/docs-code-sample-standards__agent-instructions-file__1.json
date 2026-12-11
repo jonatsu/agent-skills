@@ -1,0 +1,8 @@
+{
+  "id": "docs-code-sample-standards__agent-instructions-file__1",
+  "exit": 0,
+  "skills": [
+    "skills:agents-context-docs"
+  ],
+  "result": "I didn't rewrite anything, because the working directory (`/var/tmp/docs-skill-evals/runs/ws-d7vkh5jq`) is empty. It has no `AGENTS.md`, no hidden files, no build manifest and no tests.\n\nA useful `AGENTS.md` lists the real build, test and lint commands and where the tests live, and each one has to be checked against the code. With nothing here to check, I'd be guessing the language, tools and directory layout. An agent that follows made-up commands will waste time or break things.\n\nTo go ahead, I need one of these:\n\n1. **The right path.** If the project lives in another directory, give me that path. I'll read the current `AGENTS.md`, keep the conventions and pitfalls worth keeping, and rebuild it around the commands and test locations I can confirm there.\n2. **The files themselves.** Paste or copy in the current `AGENTS.md` and the build files (for example `package.json`, `pyproject.toml`, `Cargo.toml`, `Makefile` or a `justfile`).\n3. **A new project.** If you're starting from scratch, tell me the language, build tool and test framework you plan to use. I'll write a starting file and mark the commands that can't be confirmed yet."
+}

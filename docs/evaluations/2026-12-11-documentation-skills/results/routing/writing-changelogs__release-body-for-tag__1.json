@@ -1,0 +1,8 @@
+{
+  "id": "writing-changelogs__release-body-for-tag__1",
+  "exit": 0,
+  "skills": [
+    "skills:writing-changelogs"
+  ],
+  "result": "I can't start yet because I don't have the 22 bullets. The working directory is empty and nothing was pasted.\n\n**Please paste GitHub's generated notes for v3.2.0**, including the \"Full Changelog\" compare link at the bottom.\n\nIf you can, also tell me one of these, so I can check each title against what actually changed. PR titles often overstate.\n\n- **Best:** the repository path or `owner/repo`, so I can read the diff for the range.\n- **Otherwise:** say I should work from the titles alone. I'll then list every entry I couldn't check against code as an open item.\n\nOnce I have the list, I'll merge follow-ups and reverts into single outcomes. I'll drop changes users won't notice, like CI, dev dependencies and tests, and list them separately. The rest gets grouped by category, rewritten so each entry starts with what users will notice, with anything breaking first. You'll get:\n\n1. The release body in a paste-ready Markdown block.\n2. A table matching each entry to its PR.\n3. The PRs I left out and why.\n4. Anything you need to decide, such as a breaking change in a minor release or a performance claim with no measurement behind it."
+}

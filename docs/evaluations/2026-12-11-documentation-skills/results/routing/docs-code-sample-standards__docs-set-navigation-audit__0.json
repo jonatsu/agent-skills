@@ -1,0 +1,8 @@
+{
+  "id": "docs-code-sample-standards__docs-set-navigation-audit__0",
+  "exit": 0,
+  "skills": [
+    "skills:docs-structure-audit"
+  ],
+  "result": "I couldn't start the review because there's nothing to review here. The working directory (`/var/tmp/docs-skill-evals/runs/ws-gk0utukh`) is empty, with no files or hidden files at all, and you didn't mention a URL. So I haven't looked at any pages, navigation or structure yet.\n\nTo run the audit, I need:\n\n1. **Where the docs are.** One of these:\n   - a local path to the docs source (Markdown, MDX, Docusaurus, MkDocs, Sphinx and so on), including the nav config such as `sidebars.js` or `mkdocs.yml`;\n   - the URL of the published site;\n   - a repository to clone.\n2. **Who a \"new integrator\" is.** For example, someone calling your REST API, someone using an SDK, or someone building on webhooks. This decides which tasks I walk through.\n3. **Any evidence of where people get stuck, if you have it.** For example, common support questions, searches that found nothing, or tasks you already know are hard to find.\n\nOnce I have the location, I'll start from the landing page and follow the paths a new integrator would take: first API call, authentication, handling errors, webhooks, moving to production. I'll note where a reader has to guess, backtrack or search. You'll get a report with a verdict, findings ranked by how much they block readers, each with one proposed fix, and a list of anything I couldn't confirm. I won't edit the docs unless you ask me to."
+}

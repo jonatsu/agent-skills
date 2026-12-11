@@ -1,0 +1,8 @@
+{
+  "id": "docs-code-sample-standards__leaked-keys-in-code-blocks__0",
+  "exit": 0,
+  "skills": [
+    "skills:docs-code-sample-standards"
+  ],
+  "result": "I couldn't scan anything because the working directory (`/var/tmp/docs-skill-evals/runs/ws-qnohdazd`) is empty. There's no `docs/` folder and no files at all, so no credentials were found and none were ruled out.\n\nWhere are the docs? Any of these works:\n\n- **An absolute path**, if the folder lives somewhere else on this machine (for example `~/projects/site/docs`).\n- **A different session directory**: you can start the session from the repo root instead.\n- **The files themselves**: copy or clone them into this directory and I'll scan them here.\n\nOnce I have the files, I'll:\n\n1. **List every code block.** I'll find every fenced block in the Markdown files and every file in the example directories, so I can say exactly how much was checked.\n2. **Scan for credentials.** I'll check every code block for known key formats, like `sk-…`, `ghp_…`, `AKIA…`, Slack `xox…`, Stripe `sk_live_…`, JWTs and private-key headers. I'll also look for keys assigned in code, such as `api_key = \"…\"` or `Authorization: Bearer …`, and for long random-looking strings.\n3. **Sort what I find.** Each hit goes in one of three groups: looks real, obvious placeholder (like `YOUR_API_KEY` or `xxxx`), or unclear. For each one you'll get the file and line number. I won't repeat the secret itself.\n\nAnything that looks real needs two fixes, not one. Revoke and reissue the key with its provider first. Then replace it in the docs with a clearly named placeholder. If the docs are in git, the key is also in the history, so deleting it from the current files isn't enough. That's why revoking it comes first."
+}

@@ -1,0 +1,6 @@
+{
+  "id": "writing-developer-quickstarts__readers-stuck-early__2",
+  "exit": 0,
+  "skills": [],
+  "result": "I couldn't find your onboarding docs yet, so I can't say why people get stuck at step 3.\n\n- **Locally:** the working directory (`/var/tmp/docs-skill-evals/runs/ws-dk_xtj5i`) is empty, with no files at all.\n- **Claude Docs:** they might live there, but my request to use that tool was declined, so I couldn't check.\n\nAny of these would get me started:\n\n1. **Paste the onboarding doc** (or at least steps 1–4) here.\n2. **Give me the path** to a repo or folder that has it.\n3. **Allow the Claude Docs tool** if the doc is there, and send me its link or title.\n\nOnce I have it, I'll go through it the way a new person would. I'll check whether step 3 relies on something no earlier step set up (an access request, a tool install, an environment variable), and whether its commands, links and versions are still correct. If you know where people get stuck (an error message, a missing permission, confusion), tell me and I'll start there."
+}

@@ -1,0 +1,8 @@
+{
+  "id": "writing-developer-quickstarts__contributor-setup__2",
+  "exit": 0,
+  "skills": [
+    "skills:writing-documentation"
+  ],
+  "result": "I didn't write the guide because the working directory (`/var/tmp/docs-skill-evals/runs/ws-motarm3o`) is empty. It has no files, no hidden files and no git repository, so there's nothing to build and nothing to base the guide on.\n\nA guide written without the code would mean guessing the language, toolchain, build and test commands, branch rules and PR process. A new contributor would hit wrong commands on their first try.\n\nPlease give me one of these:\n\n1. **The right path**, if the project lives in another directory. I'll read the build files, CI config and any existing docs, run the build and test commands to confirm they work, and write the guide from that.\n2. **The project facts**, if you can't share the code here:\n   - language and toolchain versions;\n   - how to install dependencies, build and run the tests;\n   - the branch and PR flow (fork or branch, naming, review, CI checks that must pass);\n   - code style and lint tools;\n   - where the guide should go (`CONTRIBUTING.md`, `docs/`, or a wiki).\n\n    I'd write the guide from these facts and mark every command I couldn't run."
+}

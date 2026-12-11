@@ -1,0 +1,8 @@
+{
+  "id": "writing-changelogs__changelog-from-commit-range__0",
+  "exit": 0,
+  "skills": [
+    "skills:writing-changelogs"
+  ],
+  "result": "I can't find the commits from here. The working directory (`/var/tmp/docs-skill-evals/runs/ws-nfgohew2`) is empty and isn't a git repository, so there's no `v2.3.0` tag or history to read.\n\nTo write the section I need one of these:\n\n1. **The repo path.** If the SDK is checked out somewhere else on this machine, give me the path. I'll pull the log, the PR titles and the diff for `v2.3.0..v2.4.0` myself.\n2. **A pasted log.** The output of this, run in the repo:\n   ```sh\n   git log v2.3.0..v2.4.0 --no-merges --format='%h %s%n%b%n---'\n   ```\n   If you can, also paste `git diff --stat v2.3.0..v2.4.0`. For the \"fix stuff\" commits, the commit message alone won't tell me what changed, so I'd need the diff, the PR descriptions, or a line from you on what each one did.\n\nAlso, does `CHANGELOG.md` already have earlier entries? If so, I'll match their format (for example Keep a Changelog headings and tense). If not, I'll use Keep a Changelog.\n\nSince 2.4.0 is a minor release, I'll flag anything in the range that removes something or breaks existing callers. If there is something like that, either the notes or the version number need to change before you publish."
+}

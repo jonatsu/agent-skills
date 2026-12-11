@@ -1,0 +1,8 @@
+{
+  "id": "writing-changelogs__changelog-reads-like-git-log__1",
+  "exit": 0,
+  "skills": [
+    "skills:writing-changelogs"
+  ],
+  "result": "I couldn't find a CHANGELOG.md. The working directory (`/var/tmp/docs-skill-evals/runs/ws-4yissufi`) is empty, and it isn't a git repository, so there's also no commit history or diffs to work from.\n\nTo rework the last three releases, I need:\n\n1. **The changelog.** Either the path to the repository that has it, or paste the entries for those three releases here.\n2. **The source material, if you have it.** Ideally the repository with its tags, so I can check what each entry like \"refactor auth middleware\" actually changed. If you can't share that, a pasted log or pull-request list works too. Without it, I'd be rewording the existing entries and couldn't confirm which ones affect users. For example, a \"bump deps\" entry might hide a new minimum runtime version, or might change nothing for users at all.\n\nOne question I'll need answered either way: **who reads this changelog?**\n- (a) Developers who use your project as a dependency and are upgrading it\n- (b) End users of an app\n- (c) Both\n\nOnce I have those, I'll give you the rewritten releases. With them comes a table mapping each entry to its commit or pull request, plus a list of what I left out (CI, test, and dev-only changes) with the reason for each. I'll also flag anything I couldn't check, such as whether a change breaks something for users."
+}

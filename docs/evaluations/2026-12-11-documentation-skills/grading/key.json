@@ -1,0 +1,98 @@
+{
+ "writing-changelogs/net-diff-and-unmeasured-number": {
+  "A": "skill",
+  "B": "control"
+ },
+ "writing-changelogs/removal-in-a-minor-release": {
+  "A": "control",
+  "B": "skill"
+ },
+ "writing-changelogs/common-changelog-section": {
+  "A": "control",
+  "B": "skill"
+ },
+ "writing-changelogs/migration-guide-stays-out": {
+  "A": "skill",
+  "B": "control"
+ },
+ "writing-changelogs/enterprise-advisory-notes": {
+  "A": "skill",
+  "B": "control"
+ },
+ "writing-changelogs/dated-changelog-from-config-commits": {
+  "A": "skill",
+  "B": "control"
+ },
+ "writing-readmes/readme-from-maintainer-facts": {
+  "A": "skill",
+  "B": "control"
+ },
+ "writing-readmes/claims-without-a-shell": {
+  "A": "control",
+  "B": "skill"
+ },
+ "writing-readmes/licence-restriction-in-the-opening": {
+  "A": "control",
+  "B": "skill"
+ },
+ "writing-readmes/positioning-without-fabricated-status": {
+  "A": "skill",
+  "B": "control"
+ },
+ "writing-readmes/monorepo-render-targets": {
+  "A": "control",
+  "B": "skill"
+ },
+ "writing-readmes/config-repo-readme": {
+  "A": "skill",
+  "B": "control"
+ },
+ "writing-readmes/overlong-readme-trim": {
+  "A": "control",
+  "B": "skill"
+ },
+ "docs-code-sample-standards/spot-check-is-not-an-audit": {
+  "A": "skill",
+  "B": "control"
+ },
+ "docs-code-sample-standards/no-ci-tiers-and-never-run": {
+  "A": "control",
+  "B": "skill"
+ },
+ "docs-code-sample-standards/go-examples-without-output-marker": {
+  "A": "skill",
+  "B": "control"
+ },
+ "docs-code-sample-standards/fix-queue-order-and-leaked-key": {
+  "A": "skill",
+  "B": "control"
+ },
+ "docs-code-sample-standards/ci-redesign-published-artefact": {
+  "A": "control",
+  "B": "skill"
+ },
+ "docs-code-sample-standards/idiomatic-over-line-for-line-parity": {
+  "A": "control",
+  "B": "skill"
+ },
+ "writing-developer-quickstarts/tidy-two-steps": {
+  "A": "skill",
+  "B": "control"
+ },
+ "writing-developer-quickstarts/audit-fourteen-steps": {
+  "A": "skill",
+  "B": "control"
+ },
+ "writing-developer-quickstarts/rewrite-without-a-run": {
+  "A": "skill",
+  "B": "control"
+ },
+ "writing-developer-quickstarts/gated-self-hosted-access": {
+  "A": "skill",
+  "B": "control"
+ },
+ "writing-developer-quickstarts/split-unrelated-requests": {
+  "A": "control",
+  "B": "skill"
+ }
+}

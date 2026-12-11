@@ -1,0 +1,8 @@
+{
+  "id": "writing-changelogs__readme-rewrite__2",
+  "exit": 0,
+  "skills": [
+    "skills:writing-readmes"
+  ],
+  "result": "I couldn't find a repository to work on, so I haven't written anything yet. The working directory (`/var/tmp/docs-skill-evals/runs/ws-gq9qk0s7`) is empty: it has no README, no source files, no hidden files, and it isn't a git repository.\n\nTo write a README that's accurate, I need to read the actual project. That means its manifests for the real install requirements, its entry points and command-line flags to check every example, and its licence. If I wrote one without the code, the description and install steps would be made up.\n\nCould you either:\n\n1. **Give me the path to the repository** (or open the session from inside it), or\n2. **Paste the current README** along with the main project files (for example `package.json`, `pyproject.toml`, `Cargo.toml` or `go.mod`, plus the main entry point).\n\nIt would also help to know a few things the code won't tell me:\n- **Who it's for:** is it a public open-source project, an internal tool, or a personal project?\n- **Its status:** is it experimental, actively maintained, or stable?\n- **Alternatives:** what other tools would readers already know, and how is this one different?\n\nOnce I have the repository, I'll first explain what the current README gets wrong. Then I'll write the new version, test the install steps from a clean setup, and list anything I couldn't confirm."
+}

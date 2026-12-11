@@ -1,0 +1,8 @@
+{
+  "id": "writing-readmes__readme-for-dotfiles__1",
+  "exit": 0,
+  "skills": [
+    "skills:writing-readmes"
+  ],
+  "result": "I didn't write the README, because there's no `~/.config/nvim` on this machine. Looking up `/home/user/.config/nvim` returns \"directory does not exist\", and there's no `init.lua`, `init.vim` or `lazy-lock.json` anywhere under `~/.config`. A wider search of your home directory timed out, so I couldn't find where the config actually lives.\n\nI won't guess at the layout. A list of \"files you must not touch\" that I made up would be worse than no README.\n\nIt may be in one of these places:\n- **A different config directory:** `$XDG_CONFIG_HOME` points somewhere other than `~/.config`, or you start Neovim with `NVIM_APPNAME` set, so it reads from `~/.config/<name>`.\n- **A dotfiles source:** it's managed by chezmoi, home-manager or a dotfiles repo and isn't applied on this machine.\n- **Another machine or container:** this session is running somewhere the config doesn't exist.\n\nTo find it, run `nvim --headless +'echo stdpath(\"config\")' +q` and send me the path it prints. You can also point me at the dotfiles source.\n\nOnce I have the real directory, I'll read every file and write a README that covers:\n- what each file and folder does\n- the files you must not edit by hand, such as `lazy-lock.json`, generated or compiled output, and anything a plugin manager or dotfiles tool overwrites\n- the load order\n- how to add a plugin or keymap\n- how the config is synced between machines\n\nEach of those will come from what's actually in your config. If you already know any files you never touch, tell me and I'll make sure they're listed."
+}

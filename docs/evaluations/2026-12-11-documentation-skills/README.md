@@ -1,0 +1,132 @@
+# Documentation Skills
+
+Date: 2026-12-11. The evaluation measured the four documentation skills that the restructure up to `a80dd26` created
+or renamed: `writing-changelogs`, `writing-readmes`, `docs-code-sample-standards`, and `writing-developer-quickstarts`.
+It answers two questions: does a request for each skill's job load it, and does the loaded skill change the answer?
+A rerun then compared a new description for `writing-developer-quickstarts`, which `be39a12` adopted.
+
+## Verdict
+
+Every skill improves its answers over a session without skills, by a wide margin for three of them and a small one for
+`writing-developer-quickstarts`. Routing is exact for `writing-readmes` and `docs-code-sample-standards`. Requests
+that name the artifact load `writing-changelogs` and `writing-developer-quickstarts`. Two changelog requests and
+three quickstart problems loaded nothing. The rerun showed the quickstart misses came from the description, and the
+description `be39a12` adopted loads the skill on every quickstart request tested. No skill loaded on a request meant for
+another skill.
+
+## Routing
+
+Each activation case in the skill's `evals/activation.json` ran three times with the full skill set. A should-trigger
+case counts as met when the skill loaded in at least two of its three runs.
+
+| Skill | Should trigger, met | Should not trigger, stayed out |
+| -- | -- | -- |
+| `docs-code-sample-standards` | 6 of 6 cases | 6 of 6 cases |
+| `writing-readmes` | 6 of 6 cases | 5 of 5 cases |
+| `writing-changelogs` | 4 of 6 cases | 4 of 4 cases |
+| `writing-developer-quickstarts` | 2 of 6 cases | 5 of 5 cases |
+
+The missed cases:
+
+- A notice to engineers that a build cluster moves to a new artifact registry loaded no skill in two runs and
+  `plain-language-writing` in one. The description names change notes, but this request calls it a notice.
+- Asking whether removing an endpoint in a minor release can go under Removed loaded nothing. The session answered
+  from general knowledge, which may be a fair call for a one-question request.
+- "Nobody makes it past step 3 of our onboarding docs", "we keep discovering prerequisites halfway through our setup
+  instructions", and "review this getting-started doc for what will break on a clean machine" loaded nothing. The
+  rerun below settles why.
+- "Our getting started instructions go stale every release. Can we test them in CI?" loaded
+  `docs-code-sample-standards` in all three runs. That skill owns running documentation code in CI, so `be39a12` made
+  this a should-not-trigger case for `writing-developer-quickstarts`.
+
+## Quickstart Routing Rerun
+
+The first run had an empty workspace, so the documents the missed quickstart requests name did not exist. The rerun
+put each request in a small repository holding its page: an email API's onboarding guide whose step 3 needs an owner's
+role, a CLI's setup page that reveals Docker and `jq` midway, and a Go SDK guide that never sets its token. It compared
+the description at `e1358e7` with the one `be39a12` adopted, three runs each, in the full skill set. Three requests were
+written fresh after the new description, to test it on wording it was not drafted against.
+
+| Request | Old description | New description |
+| -- | -- | -- |
+| Nobody makes it past step 3 of the onboarding docs | 0 of 3 | 3 of 3 |
+| Prerequisites turn up halfway through the CLI setup page | 0 of 3 | 3 of 3 |
+| What breaks on a clean machine, Go SDK guide | 2 of 3 | 3 of 3 |
+| Fresh: support tickets say the hello-world fails to send | 3 of 3 | 3 of 3 |
+| Fresh: new hires say the install page fails on a fresh laptop | 0 of 3 | 2 of 3 |
+| Fresh: check a first-time user can follow the guide before publishing | 3 of 3 | 3 of 3 |
+
+Four near misses stayed out of `writing-developer-quickstarts` under both descriptions: a contributor build guide loaded
+`writing-documentation`, Go samples in CI loaded `docs-code-sample-standards`, deciding which page owns setup loaded
+`documentation-architecture`, and fixing a README's install section loaded no skill.
+
+The empty workspace explains only the clean-machine miss. The other two misses came from the description, which named
+readers getting stuck but not stalled steps or hidden prerequisites.
+
+## Behaviour
+
+Each behaviour case in the skill's `evals/behavior.json` ran once with only that skill installed, plus
+`plain-language-writing` for `writing-readmes`, and once with no skills. A Sonnet grader per skill marked each outcome
+met, partial, or missed for both answers, without knowing which answer came from which arm. The score counts met as 1
+and partial as one half.
+
+| Skill | Cases | With the skill | Without skills |
+| -- | -- | -- | -- |
+| `writing-readmes` | 7 | 42.0 of 47 | 28.5 of 47 |
+| `docs-code-sample-standards` | 6 | 37.5 of 48 | 22.0 of 48 |
+| `writing-changelogs` | 6 | 33.0 of 40 | 25.5 of 40 |
+| `writing-developer-quickstarts` | 5 | 24.5 of 32 | 22.0 of 32 |
+
+The skill arm won or tied every case. The largest gaps came where the skill carries a rule the base model lacks:
+
+- `writing-changelogs` kept a version's internal changes out of its notes and refused an unmeasured performance number
+  (8 of 8 outcomes met, against 3).
+- `writing-readmes` checked claims against the render targets of a monorepo (8 of 8, against 2), and gave an audit
+  verdict without a shell to run the commands (6 of 6, against 2).
+- `docs-code-sample-standards` defined test tiers for samples that never run in CI (7 met of 8, against 1), and handled
+  a leaked key inside a fix queue the user wanted ordered by reader count (6 met of 8, against 1).
+
+`writing-developer-quickstarts` tied in three of five cases. It gained on auditing a fourteen-step quickstart and on
+tidying two steps, and both arms missed the same outcomes elsewhere. The tied cases point at a page the empty workspace
+did not hold, so both arms asked for it and scored alike. A review of the tied answers also found that a `Ready` verdict
+needed no clean run, which `be39a12` changed.
+
+The changelog case `migration-guide-stays-out` gave no reliable signal. Its prompt refers to files in the workspace, the
+workspace was empty, and both arms stopped to ask for the files.
+
+## Method
+
+The runs were headless sessions of Claude Code 2.1.345 with `--model opus`, following "Comparing Routing Between Skill
+Sets" in [the evaluations README](../README.md). The skill set held every skill folder at `e1358e7`, without `evals/`.
+Each session had `Read`, `Glob`, `Grep`, and `Skill` allowed, and `Write`, `Edit`, and `Bash` refused. Routing
+sessions stopped after 8 turns and behaviour sessions after 30. The first runs started in a fresh empty folder, and the
+rerun in a fresh copy of its fixture. The behaviour control arm ran without `--plugin-dir` and without `Skill`.
+
+The graders received each case's prompt, its numbered outcomes, and the two final answers labelled A and B, in an order
+shuffled per case. They quoted the answer for every verdict. The answers were unblinded only after all grading.
+
+The runs were 240: 132 routing runs over 44 cases, 48 behaviour runs over 24 cases, and 60 rerun sessions over 10
+requests, plus 4 grading subagents.
+
+## Files
+
+The folder keeps the runs so a later harness can replay or regrade them:
+
+- `results/routing/`, `results/behavior/`, and `results/routing-rerun/` hold one JSON summary per run: its id, exit
+  status, the skills it loaded, and, for behaviour runs, its final answer. A run id is `<skill>__<case>__<rep>`,
+  `<skill>__<case>__skill|control`, or `<description>__<request>__<rep>`, where `current` is the old description and
+  `cand` the new one. The stream transcripts are not kept, because they hold the local machine's paths and account.
+- `grading/` holds each grader's verdicts with quotes, per answer A and B, and `key.json`, which maps A and B to the arm
+  for each case.
+- `fixtures/` holds the three repositories of the rerun.
+- `runner/` holds the scripts, run from the repository root: `run_evals.py routing|behavior <out> <jobs>` for the first
+  runs, `run_qs.py <out> <jobs>` for the rerun, and `blind.py` for the grading files. They expect the skill set as a
+  plugin directory under `/var/tmp/docs-skill-evals/set`, built as the evaluations README describes.
+
+## Limits
+
+Only Claude Code and Opus ran. Routing ran three times per case and behaviour once per case and arm, so a single
+behaviour case can swing by chance. One grader judged each skill, and several of its verdicts were judgement calls it
+named, such as whether a proposal without a finished draft meets an outcome. The empty workspaces limit every case of
+the first runs whose request points at an existing document. The rerun's fresh requests are three, so the new
+description's generalization rests on little evidence.

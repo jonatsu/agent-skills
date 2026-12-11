@@ -1,0 +1,8 @@
+{
+  "id": "writing-developer-quickstarts__upgrade-guide__0",
+  "exit": 0,
+  "skills": [
+    "skills:writing-documentation"
+  ],
+  "result": "I can't write this guide yet because I don't know which project it's for, and I have nothing to take the breaking changes from. The working directory (`/var/tmp/docs-skill-evals/runs/ws-kqvs9fdi`) is empty: there's no code, changelog, release notes or git history. I'm not going to guess at breaking changes, because a migration guide with invented steps would send readers to change the wrong things.\n\nTo write it, I need either:\n\n1. **A source for the changes.** Any of these works:\n   - the repository path, or both versions checked out (so I can diff v2 against v3);\n   - a CHANGELOG or release notes;\n   - a list of the merged pull requests or commits between the two tags; or\n   - a list of the changes pasted here.\n2. **The reader.** For example, people who use the library's API, people who run it as a CLI or service, or people who write plugins for it. This decides what the guide covers and in what order.\n\nIf you can, also tell me:\n\n- where the guide should go, such as `docs/upgrading/v2-to-v3.md` or a single file;\n- whether v3 has deprecation shims or a codemod that readers can rely on; and\n- the minimum runtime or dependency versions v3 needs.\n\nOnce I have the source, I'll write it as a how-to guide. It will start with the prerequisites, then cover each breaking change in turn: what changed, who it affects, a before-and-after example, and how to tell the migration worked. I'll test the examples against the code where I can."
+}

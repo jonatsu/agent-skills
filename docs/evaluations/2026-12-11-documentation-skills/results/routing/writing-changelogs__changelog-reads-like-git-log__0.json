@@ -1,0 +1,8 @@
+{
+  "id": "writing-changelogs__changelog-reads-like-git-log__0",
+  "exit": 0,
+  "skills": [
+    "skills:writing-changelogs"
+  ],
+  "result": "I couldn't find a `CHANGELOG.md` to rework. The working directory (`/var/tmp/docs-skill-evals/runs/ws-kgofij2e`) is empty and isn't a git repository, so there's no changelog, commit history or diff for me to work from.\n\n**Can you point me to the changelog?** Either of these works:\n\n- **A path:** if the project is somewhere else on this machine, give me the location. If it's a git repo, I can also read the commits and diffs behind each entry.\n- **Paste it here:** the last three releases are enough.\n\nI need the source material because entries like \"refactor auth middleware\" or \"bump deps\" don't say whether anything changed for users. A refactor might have changed an error message or a default. A dependency bump might be dev-only, or it might raise the minimum runtime version. If I can only see the entry text, I'll rewrite what's clear and give you a short list of entries I need you to confirm. I won't guess at what they meant.\n\nIt would also help to know:\n\n- **Who reads it:** developers who depend on your package, end users of an app, or both?\n- **Breaking changes:** do you know of anything in those three releases that broke or deprecated something?\n\nOnce I have it, you'll get:\n\n- the rewritten releases\n- a table linking each entry to its source\n- a list of what I dropped and why\n- anything you still need to decide"
+}

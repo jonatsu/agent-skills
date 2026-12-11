@@ -1,0 +1,8 @@
+{
+  "id": "writing-developer-quickstarts__write-api-quickstart__2",
+  "exit": 0,
+  "skills": [
+    "skills:writing-developer-quickstarts"
+  ],
+  "result": "I can't write this yet: the working directory (`/var/tmp/docs-skill-evals/runs/ws-nn9bczyn`) is empty. There's no API code, OpenAPI spec, or existing docs for me to base a quickstart on. If I wrote one now, I'd be making up the endpoints, auth and responses, and the guide would fail the first time someone followed it.\n\nTo write a quickstart that works, I need:\n\n1. **The API itself.** An OpenAPI/Swagger spec, the server source code, or a base URL I can call. A spec or source code is enough to draft from.\n2. **How developers get access.** Do they sign up themselves or have to request a key? Is there a sandbox or test environment? Does it cost anything, or are there rate limits that could block a first try?\n3. **How auth works.** For example, a bearer token, an API-key header or OAuth client credentials.\n4. **The first result to show.** By default I'd pick one call that creates a resource and a second that reads it back. That proves both auth and the core value in a couple of minutes. Tell me if a different call better shows what the API is for.\n5. **Where the page goes.** For example, `docs/quickstart.md` in a repo, a docs site, or a shared doc. I also need the reference docs or support page to link to at the end.\n\nIf you can give me a test key and the base URL, I'll run every step against the API and put the real output in the guide. Otherwise I'll mark which steps I couldn't run and what's needed to check them."
+}
