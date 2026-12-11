@@ -276,10 +276,15 @@ the document or skill. Raised 2026-12-11.
 Each kind of documentation work now has one owning skill, and `writing-documentation` routes to them from its
 table. Open items:
 
-- **Give a GitHub profile README an owner, or keep it out.** `writing-readmes` excludes it, and no skill takes it.
-- **Measure the new descriptions.** Run the activation and behaviour evals of `writing-changelogs`,
-  `writing-readmes`, `docs-code-sample-standards`, and `writing-developer-quickstarts` once a model budget is
-  authorized.
+- **Settle the routing misses of `writing-changelogs` and `writing-developer-quickstarts`.** The
+  [evaluation](docs/evaluations/2026-12-11-documentation-skills.md) found that a change notice called a "notice", and
+  three quickstart problems phrased without the word quickstart, loaded no skill. The quickstart runs had an empty
+  workspace, so first rerun those cases with the document they name in the workspace, then revise a description only
+  for the misses that remain. Decide too whether "test our getting-started instructions in CI" belongs to
+  `docs-code-sample-standards`, which took it every time.
+- **Sharpen the behaviour cases of `writing-developer-quickstarts`.** With and without the skill tied in three of its
+  five cases, so the cases do not yet show what the skill adds. Rewrite them to grade the gaps a session without the
+  skill leaves open. Give `writing-changelogs`' `migration-guide-stays-out` the files its prompt refers to.
 
 Close when these are done and `documentation-architecture` guides a new contributor from the README to the right
 procedure and an agent from `AGENTS.md` to the guidance for the same task. Raised 2026-12-11.
