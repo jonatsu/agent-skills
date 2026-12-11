@@ -22,7 +22,7 @@ Confirm the task is about the sample corpus before you start. Route elsewhere wh
 - one zero-to-first-success page: `writing-developer-quickstarts`;
 - a tutorial or how-to guide, rather than the samples inside it: `writing-documentation`;
 - where content lives across a docs site: `documentation-architecture`;
-- the structure and coverage of a whole developer docs set: `docs-structure-audit`;
+- the structure and coverage of a whole docs set: `docs-structure-audit`;
 - documentation whose reader is a coding agent: `agents-context-docs`;
 - a review of the product's own source, not a published sample: `change-review`.
 

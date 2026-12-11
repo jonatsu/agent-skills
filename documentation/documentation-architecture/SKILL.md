@@ -1,6 +1,6 @@
 ---
 name: documentation-architecture
-description: "Design, restructure, or audit how a project's documentation is organized for people and agents: which documents exist, where each one lives, how readers reach it from a README, docs site, or AGENTS.md, and who owns each fact. Use when deciding where a new document goes or what to call it, proposing a docs layout, fixing docs that agents or readers route to wrongly, or checking whether docs are still true: stale claims, duplicated facts, and plans whose status misleads. Not for writing one document (writing-documentation), auditing an existing developer docs set's navigation and coverage (docs-structure-audit), or the content of AGENTS.md or CLAUDE.md (agents-context-docs)."
+description: "Design, restructure, or audit how a project's documentation is organized for people and agents: which documents exist, where each one lives, how readers reach it from a README, docs site, or AGENTS.md, and who owns each fact. Use when deciding where a new document goes or what to call it, proposing a docs layout, fixing docs that agents route to wrongly, or checking whether docs are still true: stale claims, duplicated facts, and plans whose status misleads. Not for writing one document (writing-documentation), auditing how people find and use an existing docs set (docs-structure-audit), or the content of AGENTS.md or CLAUDE.md (agents-context-docs)."
 license: MIT
 metadata:
   author: Joonas Onatsu
@@ -21,7 +21,7 @@ This skill owns how a project's documentation is organized: which documents exis
 each lives, how people reach it from a README, docs landing page, or site navigation, how agents reach it from the
 always-loaded instruction file (the `AGENTS.md` or `CLAUDE.md` an agent loads in every session), when to shard, whether
 the documents still tell the truth, and how the whole is measured. Writing one document belongs to
-`writing-documentation`, and auditing an existing developer docs set from its readers' paths belongs to
+`writing-documentation`, and auditing how people find and use an existing docs set belongs to
 `docs-structure-audit`. Instruction-file internals (writing and maintaining
 `AGENTS.md`/`CLAUDE.md` content, scoped instructions, `llms.txt`) belong to `agents-context-docs`; invoke it as the
 executor for those files. Extracting a repeated procedure into a skill belongs to `skill-forge`.
@@ -42,7 +42,8 @@ existing repository's established conventions outrank this skill's defaults.
 - **Restructure:** an existing docs set misroutes, bloats, or mixes genres unmarked. Diagnose against the model
   below before moving anything; propose structural moves rather than silently applying them, and preserve
   stable anchors other documents cite. Carry out agreed moves as "Improve an Existing Set in Place" describes.
-- **Audit:** assess navigation efficiency and coverage without assuming edits are wanted. Run the checker (below), read
+- **Audit:** assess how agents route through the docs and what the decision records cover, without assuming edits are
+  wanted. How people find and use the docs is `docs-structure-audit`'s audit. Run the checker (below), read
   [references/walk-test.md](references/walk-test.md) for the behavioral measurement, and delegate instruction-file
   internals to the `agents-context-docs` skill's audit branch. Coverage is a separate question from navigation, and the
   walk test cannot ask it: compare the decisions the repository visibly made (framework and dependency choices, data

@@ -1,6 +1,6 @@
 ---
 name: docs-structure-audit
-description: Audit the structure, navigation, and coverage of existing developer documentation in a repository or on a docs site. Use for a docs audit, gap analysis, or reorganization plan. Find scattered onboarding and setup guidance, missing or duplicate pages, and mismatches between navigation and content. Assess whether tutorials, how-to guides, reference, and explanations serve readers, using Diátaxis or the project's existing scheme. Report what readers struggle to find or use and what to fix first. Not for designing a docs layout or placing one document (documentation-architecture), or writing a page (writing-documentation).
+description: Audit the structure, navigation, and coverage of an existing docs set people read, whether for developers, contributors, end users, or operators, in a repository, on a docs site, or in a help centre. Use for a docs audit, gap analysis, or reorganization plan, or when readers cannot find or finish what the docs should cover. Find scattered setup guidance, missing or duplicate pages, and mismatches between navigation and content. Assess whether tutorials, how-to guides, reference, and explanations serve readers, using Diátaxis or the project's existing scheme. Report what readers struggle to find or use and what to fix first. Not for designing a docs layout, placing one document, or how agents route through the docs (documentation-architecture), or writing a page (writing-documentation).
 license: MIT
 metadata:
   author: Joonas Onatsu
@@ -39,6 +39,11 @@ site-wide inventory, migration assessment, or baseline measurement, expand the a
    end to end. Link to shared reference material. Propose a move or split only when it improves a reader's path, and
    account for existing links, anchors, and redirects. For duplicates that disagree, identify who can settle which
    instructions are correct.
+
+For end-user docs, the entry points also include in-product help, help-centre search, and links from error messages.
+Support tickets and searches that found nothing are the strongest evidence of a gap. Check that the docs name
+screens, menus, and settings as the interface labels them now, and that each procedure matches the product version
+the reader runs.
 
 The walk is done when each selected task has a traceable route, an evidenced obstacle, or a named evidence gap.
 

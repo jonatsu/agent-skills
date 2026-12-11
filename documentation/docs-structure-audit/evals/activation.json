@@ -11,21 +11,40 @@
       "prompt": "The setup steps are spread between our README, contributor guide, and wiki. Start where a new contributor would and tell me what to fix first.",
       "should_trigger": true,
       "reason": "The request asks to find barriers along an existing contributor path.",
-      "expected_behavior": ["trace contributor setup from its entry point", "recommend one authoritative procedure"]
+      "expected_behavior": [
+        "trace contributor setup from its entry point",
+        "recommend one authoritative procedure"
+      ]
     },
     {
       "id": "sidebar-and-page-coverage",
       "prompt": "We inherited a public API docs site. Compare the sidebar to the pages it actually exposes, especially the guides for webhooks, and tell us what readers cannot find.",
       "should_trigger": true,
       "reason": "The request asks to reconcile navigation with existing content and identify coverage gaps.",
-      "expected_behavior": ["check rendered navigation against available pages", "mark gaps the available evidence cannot establish"]
+      "expected_behavior": [
+        "check rendered navigation against available pages",
+        "mark gaps the available evidence cannot establish"
+      ]
     },
     {
       "id": "inventory-before-migration",
       "prompt": "Before we migrate our SDK docs, inventory the whole set, check where our existing tutorial and reference sections mislead readers, and prioritize changes we can ship separately.",
       "should_trigger": true,
       "reason": "The request asks for a full-set assessment and a reorganization plan.",
-      "expected_behavior": ["use the full-set audit reference", "order proposed work by reader impact"]
+      "expected_behavior": [
+        "use the full-set audit reference",
+        "order proposed work by reader impact"
+      ]
+    },
+    {
+      "id": "help-centre-end-users",
+      "prompt": "Customers keep opening tickets asking how to export their invoices, though our help centre has an article on it. Walk the help centre the way a customer would and tell me why they cannot find it.",
+      "should_trigger": true,
+      "reason": "The request asks to audit how end users find an existing page in a help centre.",
+      "expected_behavior": [
+        "start from in-product help and help-centre search",
+        "use the tickets as evidence of the gap"
+      ]
     },
     {
       "id": "rewrite-one-tutorial",

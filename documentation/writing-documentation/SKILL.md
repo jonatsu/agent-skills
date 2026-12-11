@@ -20,7 +20,7 @@ artifact:
 | Work | Skill |
 | -- | -- |
 | Where a document goes, a docs layout, the docs landing page, or whether docs are still true | `documentation-architecture` |
-| Auditing an existing developer docs set's navigation and coverage | `docs-structure-audit` |
+| Auditing how people find and use an existing docs set | `docs-structure-audit` |
 | A developer quickstart to a first working result | `writing-developer-quickstarts` |
 | README | `writing-readmes` |
 | CONTRIBUTING, SECURITY, CODE_OF_CONDUCT, ROADMAP, and the other common repository documents | `common-repo-documents` |
