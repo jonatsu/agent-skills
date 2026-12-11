@@ -3,7 +3,7 @@
   "mode": "client-selected activation",
   "run_contract": {
     "supply_candidate_skill_path": false,
-    "execution": "Register the skill alongside the neighboring skills, including writing-developer-quickstarts, writing-documentation, documentation-architecture, developer-docs-structure-audit, agents-context-docs, and change-review. Run only with an authorized model and repetition budget. Record whether the client selected this skill when its trace exposes selection."
+    "execution": "Register the skill alongside the neighboring skills, including writing-developer-quickstarts, writing-documentation, documentation-architecture, docs-structure-audit, agents-context-docs, and change-review. Run only with an authorized model and repetition budget. Record whether the client selected this skill when its trace exposes selection."
   },
   "cases": [
     {
@@ -64,7 +64,7 @@
       "id": "docs-set-navigation-audit",
       "prompt": "Review our developer documentation site for gaps: are the right topics covered, is the navigation sensible, and can a new integrator find what they need?",
       "should_trigger": false,
-      "reason": "The request audits the structure and coverage of a developer docs set, which developer-docs-structure-audit owns."
+      "reason": "The request audits the structure and coverage of a developer docs set, which docs-structure-audit owns."
     },
     {
       "id": "agent-instructions-file",

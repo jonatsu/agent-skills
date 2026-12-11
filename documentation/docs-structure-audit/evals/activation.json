@@ -1,5 +1,5 @@
 {
-  "skill_name": "developer-docs-structure-audit",
+  "skill_name": "docs-structure-audit",
   "mode": "client-selected activation",
   "run_contract": {
     "supply_candidate_skill_path": false,

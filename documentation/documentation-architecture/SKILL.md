@@ -1,6 +1,6 @@
 ---
 name: documentation-architecture
-description: "Design, restructure, or audit how a project's documentation is organized for people and agents: which documents exist, where each one lives, how readers reach it from a README, docs site, or AGENTS.md, and who owns each fact. Use when deciding where a new document goes or what to call it, proposing a docs layout, fixing docs that agents or readers route to wrongly, or checking whether docs are still true: stale claims, duplicated facts, and plans whose status misleads. Not for writing one document (writing-documentation), auditing an existing developer docs set's navigation and coverage (developer-docs-structure-audit), or the content of AGENTS.md or CLAUDE.md (agents-context-docs)."
+description: "Design, restructure, or audit how a project's documentation is organized for people and agents: which documents exist, where each one lives, how readers reach it from a README, docs site, or AGENTS.md, and who owns each fact. Use when deciding where a new document goes or what to call it, proposing a docs layout, fixing docs that agents or readers route to wrongly, or checking whether docs are still true: stale claims, duplicated facts, and plans whose status misleads. Not for writing one document (writing-documentation), auditing an existing developer docs set's navigation and coverage (docs-structure-audit), or the content of AGENTS.md or CLAUDE.md (agents-context-docs)."
 license: MIT
 metadata:
   author: Joonas Onatsu
@@ -22,7 +22,7 @@ each lives, how people reach it from a README, docs landing page, or site naviga
 always-loaded instruction file (the `AGENTS.md` or `CLAUDE.md` an agent loads in every session), when to shard, whether
 the documents still tell the truth, and how the whole is measured. Writing one document belongs to
 `writing-documentation`, and auditing an existing developer docs set from its readers' paths belongs to
-`developer-docs-structure-audit`. Instruction-file internals (writing and maintaining
+`docs-structure-audit`. Instruction-file internals (writing and maintaining
 `AGENTS.md`/`CLAUDE.md` content, scoped instructions, `llms.txt`) belong to `agents-context-docs`; invoke it as the
 executor for those files. Extracting a repeated procedure into a skill belongs to `skill-forge`.
 
