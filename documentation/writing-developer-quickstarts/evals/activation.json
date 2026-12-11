@@ -39,8 +39,8 @@
     {
       "id": "stale-in-ci",
       "prompt": "Our getting started instructions go stale every release. Can we test them in CI?",
-      "should_trigger": true,
-      "reason": "The request asks how to keep a verified quickstart path working."
+      "should_trigger": false,
+      "reason": "Running documentation code in CI belongs to docs-code-sample-standards, which claims it and loaded for this request in every run."
     },
     {
       "id": "readme-rewrite",
@@ -71,6 +71,48 @@
       "prompt": "Our docs site is a mess. Where should each page actually live?",
       "should_trigger": false,
       "reason": "The request concerns navigation across a docs set, which docs-structure-audit owns."
+    },
+    {
+      "id": "support-tickets-hello-world",
+      "prompt": "Support keeps getting tickets from people who can't get the hello-world in docs/getting-started.md to send. Find where they fail and fix the page.",
+      "should_trigger": true,
+      "reason": "Readers fail on a first-run guide, and the request asks to find the blocking step and fix the page."
+    },
+    {
+      "id": "install-page-fresh-laptop",
+      "prompt": "New hires say our install page doesn't work on a fresh laptop. Go through docs/setup.md and tell me what's missing.",
+      "should_trigger": true,
+      "reason": "The request asks to check a first-run path from a fresh environment for missing prerequisites."
+    },
+    {
+      "id": "check-before-publish",
+      "prompt": "Before we publish docs/getting-started.md, check that someone who has never used Tern can follow it.",
+      "should_trigger": true,
+      "reason": "The request asks to audit a getting-started guide for a reader new to the product."
+    },
+    {
+      "id": "readme-install-section",
+      "prompt": "The Installation section of README.md still shows the old module path. Fix it.",
+      "should_trigger": false,
+      "reason": "Fixing a README section belongs to writing-readmes."
+    },
+    {
+      "id": "contributor-build-guide",
+      "prompt": "Write a guide in docs/ for contributors: how to build Stevedore from source and send a pull request.",
+      "should_trigger": false,
+      "reason": "Contributor setup belongs to writing-documentation."
+    },
+    {
+      "id": "samples-compile-in-ci",
+      "prompt": "Make every Go code sample in docs/ compile and run in CI so they stop rotting.",
+      "should_trigger": false,
+      "reason": "Running code samples in CI belongs to docs-code-sample-standards."
+    },
+    {
+      "id": "setup-pages-ownership",
+      "prompt": "Setup information is spread across docs/ and nobody can find it. Which page should own what?",
+      "should_trigger": false,
+      "reason": "Deciding which page owns which fact belongs to documentation-architecture."
     }
   ]
 }

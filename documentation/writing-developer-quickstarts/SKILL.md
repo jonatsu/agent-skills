@@ -1,6 +1,6 @@
 ---
 name: writing-developer-quickstarts
-description: "Write, revise, or audit a developer quickstart that gets a reader to one observable first success with a product. Use for getting-started or hello-world guides for an API, SDK, CLI, or self-hosted tool, and when readers get stuck before their first working result. Use writing-readmes for the README, writing-documentation for tutorials and full contributor setup, and docs-structure-audit for navigation or coverage across a docs set."
+description: "Write, revise, or audit developer quickstarts for an API, SDK, CLI, or self-hosted tool. Use when developers need a guide to their first working result, when product onboarding steps stall at a command or hide a prerequisite, or when a first-run guide needs checking from a fresh environment. Use writing-readmes for repository READMEs, writing-documentation for tutorials and contributor setup, docs-structure-audit for navigation across pages, and docs-code-sample-standards for testing code samples in CI."
 license: MIT
 metadata:
   author: Joonas Onatsu
@@ -33,6 +33,11 @@ blocker. Check credential and data handling, fallback access, and who will keep 
 For a revision, walk the current path first where possible. Record what worked and where a new reader got stuck.
 For a new guide, check commands and expected results against the supported product version before drafting.
 
+When readers report getting stuck, or a metric shows them dropping off, find the first blocker before you rewrite.
+Establish what the report or metric counts. Get the page and one concrete failure, then walk the published path from
+a fresh start to the first step that fails as written. Report that step as observed. Keep any claim about how many
+readers it stops, or why, unverified until reader evidence supports it.
+
 1. Open with the result the reader will see and the prerequisites they need. State a time estimate only when a
    timed run supports its scope. Identify any separately timed setup or provisioning.
 2. Give each step an outcome-led heading. State where to run the command or put the file. Use copyable commands
@@ -64,8 +69,10 @@ For an audit, deliver the report. Revise the page when the request includes a re
 under the project's review convention, or use `docs/reviews/YYYY-MM-DD-<subject>.md` when no convention exists.
 
 1. **Verdict**. Use `Ready`, `Ready after changes`, or `Not ready`. Follow it with one sentence answering whether
-   the quickstart gets the intended reader to its promised result. Use `Ready` when no Must fix finding is open.
-   Use `Ready after changes` when the fixes are sufficient. Use `Not ready` when the path needs rework or a decision.
+   the quickstart gets the intended reader to its promised result. Use `Ready` only when a clean run covers the path
+   to the promised result and no Must fix finding is open. Without that run, use `Ready after changes` and make the
+   run a Next check. Use `Ready after changes` when the fixes are sufficient. Use `Not ready` when the path needs
+   rework or a decision.
 2. **Scope**. Name the page, reader, path, environment, and checks performed.
 3. **Findings**. Order them by impact. Label each `F1`, `F2`, and so on. Give the step, observed evidence,
    consequence, and proposed fix. Mark blockers or misleading success claims as Must fix. Use Should fix for
