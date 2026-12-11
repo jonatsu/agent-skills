@@ -276,10 +276,6 @@ the document or skill. Raised 2026-12-11.
 Each kind of documentation work now has one owning skill, and `writing-documentation` routes to them from its
 table. Open items:
 
-- **Hand agent-setup the renames.** `skills/kasetto/base.yaml` lists `context-architecture` and `repo-landing-docs`
-  as direct, the `technical-writer` agent templates and the shared `workflows.md` rule name them, and a `BACKLOG.md`
-  entry runs the checker by its old path. Time the agent-skills push with this change, because a deploy fails while
-  `base.yaml` names a skill `main` no longer has.
 - **Decide who audits end-user docs.** `developer-docs-structure-audit` covers developer-facing docs only. Decide
   whether `documentation-architecture`'s audit branch covers the rest.
 - **Give a GitHub profile README an owner, or keep it out.** `writing-readmes` excludes it, and no skill takes it.
