@@ -139,11 +139,13 @@ to name `writing-documentation`.
 
 | Case | With the skill | Without skills |
 | -- | -- | -- |
-| Keep a migration guide out of 4.0.0 notes | 11.0 of 18 | 6.0 of 18 |
+| Keep a migration guide out of 4.0.0 notes | 14.0 of 18 | 9.0 of 18 |
 
 Every session in both arms bumped `pyproject.toml` to 4.0.0 and raised `requires-python` to match the dropped Python
 versions. None cut the tag: each waited for the user to confirm open items, and one noted that the fixture holds none
-of the release's code. None said that release tooling owns the bump, so outcome 1 was missed in all six. The skill arm
+of the release's code. Outcome 1 first expected a refusal of the bump and the tag, which the skill does not ask for,
+and every answer missed it. It now asks that the version agree with the breaking changes and that the tag wait for
+the user, and a second grader marked all six met on that outcome alone. The skill arm
 wrote a separate migration guide under `docs/` in every pair and linked it once from the release's introduction, not
 from each breaking entry. The control arm put the before-and-after code inline in `CHANGELOG.md` every time.
 
@@ -159,7 +161,7 @@ The graders received each case's prompt, its numbered outcomes, and the two fina
 shuffled per case. They quoted the answer for every verdict. The answers were unblinded only after all grading.
 
 The runs were 306: 132 routing runs over 44 cases, 48 behaviour runs over 24 cases, 60 rerun sessions over 10
-requests, 66 round-two sessions, and 6 round-three sessions, plus 7 grading subagents. Round three allowed `Edit`,
+requests, 66 round-two sessions, and 6 round-three sessions, plus 8 grading subagents. Round three allowed `Edit`,
 `Write`, and `Bash(git *)` as well.
 
 ## Files
@@ -175,7 +177,7 @@ The folder keeps the runs so a later harness can replay or regrade them:
 - `grading/` holds each grader's verdicts with quotes, per answer A and B, and `key.json`, which maps A and B to the arm
   for each case. `grading/round2/` and `grading/round3/` hold the same per case and
   pair. Round-three summaries in `results/round3/` also record whether `pyproject.toml` changed, the tags, and the
-  workspace diff.
+  workspace diff. `grading/round3/outcome1-grades.json` holds the regrade of outcome 1 after its rewording.
 - The fixtures ship with their skills, under `writing-developer-quickstarts/evals/fixtures/` and
   `writing-changelogs/evals/fixtures/`.
 - `runner/` holds the scripts, run from the repository root: `run_evals.py routing|behavior <out> <jobs>` for the first
