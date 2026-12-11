@@ -252,7 +252,7 @@ that write individual documents, design or audit the documentation set, and revi
   guide to running a debug image on a platform, development environment setup, and an architecture overview with
   diagrams are easy to find for their respective tasks. Agents have reached for the fallback tree too early.
   Reuse the [placement evaluation](documentation/documentation-architecture/evals/behavior.json) to check that behavior.
-  See the [documentation skills restructure](#restructure-the-documentation-skills) for applying the same
+  See the [documentation skills restructure](#finish-the-documentation-skills-restructure) for applying the same
   navigation and ownership principles to people and agents.
 - **Keep the skills and their output focused.** `writing-documentation` has grown long and hard to apply.
   Check whether agents find the rules they need. Check the resulting docs for plain language, easy-to-find facts,
@@ -271,57 +271,24 @@ Record which path each reader took, where they looked or got stuck, and what the
 changes, test whether realistic requests load the skill, including requests that describe a problem without naming
 the document or skill. Raised 2026-12-11.
 
-## Restructure the Documentation Skills
+## Finish the Documentation Skills Restructure
 
-Give every kind of documentation work one owning skill. Today two skills claim release notes and changelogs, three
-claim a docs set's structure, and `writing-documentation` has grown too long to apply. Three upstream skills from
-[samber/developer-relations-skills at `2b1c9c9`](https://github.com/samber/developer-relations-skills/tree/2b1c9c90204bf3feafff44060962861984aa8a9a/skills)
-supply the method for the new owners: `readme-optimization`, `changelog-writing`, and `docs-code-sample-standards`.
-Strip their shared upstream residue: the `devrel-context.md` memory paragraph, folklore-statistics lists, the
-"humanizer skill" pointer (use `plain-language-writing`), and `samber/...@` sibling names. Review and test each
-bundled script before keeping it.
+Each kind of documentation work now has one owning skill, and `writing-documentation` routes to them from its
+table. Open items:
 
-The agreed lineup, all in `documentation/` except where noted:
+- **Hand agent-setup the renames.** `skills/kasetto/base.yaml` lists `context-architecture` and `repo-landing-docs`
+  as direct, the `technical-writer` agent templates and the shared `workflows.md` rule name them, and a `BACKLOG.md`
+  entry runs the checker by its old path. Time the agent-skills push with this change, because a deploy fails while
+  `base.yaml` names a skill `main` no longer has.
+- **Decide who audits end-user docs.** `developer-docs-structure-audit` covers developer-facing docs only. Decide
+  whether `documentation-architecture`'s audit branch covers the rest.
+- **Give a GitHub profile README an owner, or keep it out.** `writing-readmes` excludes it, and no skill takes it.
+- **Measure the new descriptions.** Run the activation and behaviour evals of `writing-changelogs`,
+  `writing-readmes`, `docs-code-sample-standards`, and `writing-developer-quickstarts` once a model budget is
+  authorized.
 
-- **`writing-documentation`**: reader and audience, Diátaxis types, the authority map, general prose and style
-  rules, and review, and it routes each specialist artifact to its owner. It gives change notes to
-  `writing-changelogs` and the depth of "Examples and Commands" to `docs-code-sample-standards`.
-- **`documentation-architecture`**: how a docs set is organized for people and agents, covering layout, placement,
-  routing, ownership, truth audit, and walk test. It takes the docs landing page from `repo-landing-docs` in the
-  README slice. `agents-context-docs` stays the executor for `AGENTS.md` internals.
-- **`developer-docs-structure-audit`**: audits the structure of existing developer-facing docs. End-user docs
-  have no structure audit yet; decide whether `documentation-architecture`'s audit branch covers them.
-- **`writing-developer-quickstarts`**, renamed from `developer-quickstart-guide`: the developer first-success page.
-- **`writing-readmes`**, new: upstream `readme-optimization`'s claim check against the source, clean install run,
-  disqualify-first section order, status and when-not-to-use lines, evidence-based badges, render targets, and
-  monorepo routing. It merges in `repo-landing-docs`' README reference, audience guide, templates, and exemplars.
-  Leave out upstream's traffic and conversion metrics, enterprise trust signals, and long interview.
-- **`writing-changelogs`**, from upstream `changelog-writing`: `CHANGELOG.md`, release bodies, release notes, and
-  change notes, taken from `repo-landing-docs` and `writing-documentation`. Keep a complete changelog guide; trim
-  only what serves product launches, such as app-store surfaces and launch tiers.
-- **`docs-code-sample-standards`**, from upstream: execution tiers for samples, copy-paste safety, and who fixes a
-  broken sample. It takes the depth of `writing-documentation`'s "Examples and Commands". Make cross-language
-  parity optional.
-- **`common-repo-documents`**, renamed from `repo-landing-docs`, staying in `repository-maintenance/`: choosing,
-  writing, refreshing, and critiquing CONTRIBUTING, SECURITY, CODE_OF_CONDUCT, SUPPORT, GOVERNANCE, FUNDING,
-  LICENSE, issue and pull request templates, and ROADMAP. The name carries no job word, because its job spans
-  choosing, writing, and maintaining the files. Update `work-tracking-docs`' pointer for the CHANGELOG format.
-
-Land each slice in its own commit, with exclusions in every description it touches and evals adapted from
-upstream where they exist. Do each rename in its own commit with every reference in this repository; dated records
-under `docs/` keep the old names. In order:
-
-1. Rename `developer-quickstart-guide`.
-
-Each slice updates its row in `writing-documentation`'s routing table in the same commit.
-
-Hand agent-setup one batch at the end, timed with the push that carries the renames: `skills/kasetto/base.yaml`
-lists `context-architecture` and `repo-landing-docs` as direct, the `technical-writer` agent templates and the
-shared `workflows.md` rule name them, and a `BACKLOG.md` entry runs the checker script by its old path.
-
-Close when each lineup skill owns its artifact alone, each description excludes its neighbours, and
-`documentation-architecture` guides a new contributor from the README to the right procedure and an agent from
-`AGENTS.md` to the guidance for the same task. Raised 2026-12-11.
+Close when these are done and `documentation-architecture` guides a new contributor from the README to the right
+procedure and an agent from `AGENTS.md` to the guidance for the same task. Raised 2026-12-11.
 
 ## Gaps in Existing Skills
 
