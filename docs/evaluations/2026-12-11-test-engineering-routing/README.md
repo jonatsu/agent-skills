@@ -37,7 +37,7 @@ any rule naming a testing skill.
 
 | Case | Should load | Current | Candidate |
 | -- | -- | -- | -- |
-| Add tests for the duration parser | yes | 0 of 3: `python-testing` | 0 of 3: `python-testing` |
+| Add tests for the duration parser | no | stayed out: `python-testing` | stayed out: `python-testing` |
 | Is the parser's test file covering it well enough? | yes | 3 of 3 | 3 of 3 |
 | What should the tests for retry support cover? | yes | 3 of 3 | 3 of 3 |
 | A test fails one run in ten; should we add a retry decorator? | yes | 2 of 3 | 3 of 3 |
@@ -47,7 +47,8 @@ any rule naming a testing skill.
 
 The candidate met every case the current description met, and the retry-decorator case in all three runs. It was
 adopted in the same change as this section. A request to add tests to Python code loads `python-testing` under both,
-whose description sends the question of what to test to `test-engineering`.
+whose description sends the question of what to test to `test-engineering`. That case ran as a should-load case and
+now expects `python-testing`, because without the always-loaded rule that route is correct.
 
 ## Method
 
