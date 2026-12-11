@@ -3,7 +3,7 @@
   "mode": "client-selected activation",
   "run_contract": {
     "supply_candidate_skill_path": false,
-    "execution": "Register the skill alongside the neighboring skills, including git-commits-and-recovery, writing-documentation, writing-readmes, and developer-quickstart-guide. Run only with an authorized model and repetition budget. Record whether the client selected this skill when its trace exposes selection."
+    "execution": "Register the skill alongside the neighboring skills, including git-commits-and-recovery, writing-documentation, writing-readmes, and writing-developer-quickstarts. Run only with an authorized model and repetition budget. Record whether the client selected this skill when its trace exposes selection."
   },
   "cases": [
     {

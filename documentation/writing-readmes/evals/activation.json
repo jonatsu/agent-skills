@@ -3,7 +3,7 @@
   "mode": "client-selected activation",
   "run_contract": {
     "supply_candidate_skill_path": false,
-    "execution": "Register the skill alongside the neighboring skills, including common-repo-documents, developer-quickstart-guide, writing-changelogs, documentation-architecture, and writing-documentation. Run only with an authorized model and repetition budget. Record whether the client selected this skill when its trace exposes selection."
+    "execution": "Register the skill alongside the neighboring skills, including common-repo-documents, writing-developer-quickstarts, writing-changelogs, documentation-architecture, and writing-documentation. Run only with an authorized model and repetition budget. Record whether the client selected this skill when its trace exposes selection."
   },
   "cases": [
     {
@@ -64,7 +64,7 @@
       "id": "standalone-quickstart",
       "prompt": "Write a getting-started page for our SDK that takes a developer from signing up to their first successful API call.",
       "should_trigger": false,
-      "reason": "The request asks for a standalone quickstart page, which developer-quickstart-guide owns."
+      "reason": "The request asks for a standalone quickstart page, which writing-developer-quickstarts owns."
     },
     {
       "id": "changelog-for-release",

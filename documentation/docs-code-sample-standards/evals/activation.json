@@ -3,7 +3,7 @@
   "mode": "client-selected activation",
   "run_contract": {
     "supply_candidate_skill_path": false,
-    "execution": "Register the skill alongside the neighboring skills, including developer-quickstart-guide, writing-documentation, documentation-architecture, developer-docs-structure-audit, agents-context-docs, and change-review. Run only with an authorized model and repetition budget. Record whether the client selected this skill when its trace exposes selection."
+    "execution": "Register the skill alongside the neighboring skills, including writing-developer-quickstarts, writing-documentation, documentation-architecture, developer-docs-structure-audit, agents-context-docs, and change-review. Run only with an authorized model and repetition budget. Record whether the client selected this skill when its trace exposes selection."
   },
   "cases": [
     {
@@ -46,7 +46,7 @@
       "id": "write-quickstart-page",
       "prompt": "Write the getting-started page for our new CLI so a reader gets from install to their first successful command in ten minutes.",
       "should_trigger": false,
-      "reason": "The request asks for a quickstart page, which developer-quickstart-guide owns."
+      "reason": "The request asks for a quickstart page, which writing-developer-quickstarts owns."
     },
     {
       "id": "write-tutorial",
