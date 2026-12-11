@@ -276,8 +276,6 @@ the document or skill. Raised 2026-12-11.
 Each kind of documentation work now has one owning skill, and `writing-documentation` routes to them from its
 table. Open items:
 
-- **Decide who audits end-user docs.** `developer-docs-structure-audit` covers developer-facing docs only. Decide
-  whether `documentation-architecture`'s audit branch covers the rest.
 - **Give a GitHub profile README an owner, or keep it out.** `writing-readmes` excludes it, and no skill takes it.
 - **Measure the new descriptions.** Run the activation and behaviour evals of `writing-changelogs`,
   `writing-readmes`, `docs-code-sample-standards`, and `writing-developer-quickstarts` once a model budget is
