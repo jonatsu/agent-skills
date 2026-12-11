@@ -14,7 +14,8 @@ session ends, so it goes into a ledger now. This skill decides what each ledger 
 entries, and closes and prunes them.
 
 - Someone asks to note, park, or add something: follow "Add an Entry".
-- You find a follow-up, deferral, or idea yourself: record it only if it must outlive the current task. Keep an open
+- You find a follow-up, deferral, or idea yourself: first propose its fix with its cost, and do it now when it fits the
+  current task's scope. Record it only if it must outlive the current task. Keep an open
   question of an active draft or plan in that document. In read-only work, report it instead. Otherwise follow "Add an
   Entry", and commit at the work's next checkpoint rather than interrupting it.
 - Someone asks to consolidate, prune, or close items, or your work closes one: follow "Close and Prune".
