@@ -1,0 +1,76 @@
+{
+  "skill_name": "writing-readmes",
+  "mode": "client-selected activation",
+  "run_contract": {
+    "supply_candidate_skill_path": false,
+    "execution": "Register the skill alongside the neighboring skills, including repo-landing-docs, developer-quickstart-guide, writing-changelogs, documentation-architecture, and writing-documentation. Run only with an authorized model and repetition budget. Record whether the client selected this skill when its trace exposes selection."
+  },
+  "cases": [
+    {
+      "id": "readme-for-new-cli",
+      "prompt": "I just open-sourced logslice, a Go CLI that cuts a time window out of huge log files. The repo has a main.go, a go.mod, and a releases page but no README. Write one that gets someone from the repo page to a working run.",
+      "should_trigger": true,
+      "reason": "The request asks for a new README for a public project."
+    },
+    {
+      "id": "readme-reads-like-a-template",
+      "prompt": "Our README for the feedtidy repo has all the usual headings (Features, Installation, Usage, Contributing) and every one of them is filled in, but people still ask what it does. Can you rewrite it so it actually lands?",
+      "should_trigger": true,
+      "reason": "The request asks to rewrite a flat, template-filled README, which is the skill's rewrite branch."
+    },
+    {
+      "id": "readme-for-internal-service",
+      "prompt": "New engineers on our team keep pinging me for setup steps, env vars, and how to deploy the billing-sync service. Write the README for that repo so they stop needing me.",
+      "should_trigger": true,
+      "reason": "The request asks for a README for an internal service, a branch the skill covers."
+    },
+    {
+      "id": "readme-for-dotfiles",
+      "prompt": "I keep forgetting how my ~/.config/nvim folder is laid out and which files I must not touch. Put a README in there that future me can follow.",
+      "should_trigger": true,
+      "reason": "The request asks for a README for a configuration directory."
+    },
+    {
+      "id": "is-this-readme-good",
+      "prompt": "Review the README in this repo before our launch next week. Does it explain the project, and do the install steps and flags it lists actually match the code?",
+      "should_trigger": true,
+      "reason": "The request asks to audit a README, including checking its commands against the code."
+    },
+    {
+      "id": "monorepo-root-readme",
+      "prompt": "Our monorepo publishes four packages to PyPI and the root README tries to document all of them. Rework it so it points people to the right package, and check that the PyPI pages render properly.",
+      "should_trigger": true,
+      "reason": "The request asks for a monorepo root README that routes to packages and renders on a registry."
+    },
+    {
+      "id": "profile-readme",
+      "prompt": "Help me write my GitHub profile README, the one in my username/username repo. I want it to show my projects and a short bio.",
+      "should_trigger": false,
+      "reason": "A profile README is a personal page, not a repository's README, and no skill in this repository covers it."
+    },
+    {
+      "id": "contributing-and-security-files",
+      "prompt": "The repo has a README but no CONTRIBUTING.md or SECURITY.md. Write both, with how to report a vulnerability privately.",
+      "should_trigger": false,
+      "reason": "The request asks for community files, which repo-landing-docs owns."
+    },
+    {
+      "id": "docs-site-layout",
+      "prompt": "Our docs site has 140 pages and no structure. Propose how to lay it out and what the docs landing page should link to.",
+      "should_trigger": false,
+      "reason": "The request asks for a docs site layout and its landing page, which documentation-architecture owns."
+    },
+    {
+      "id": "standalone-quickstart",
+      "prompt": "Write a getting-started page for our SDK that takes a developer from signing up to their first successful API call.",
+      "should_trigger": false,
+      "reason": "The request asks for a standalone quickstart page, which developer-quickstart-guide owns."
+    },
+    {
+      "id": "changelog-for-release",
+      "prompt": "We're releasing v2.0 tomorrow. Write the CHANGELOG.md entry from the merged pull requests and call out what breaks.",
+      "should_trigger": false,
+      "reason": "The request asks for a changelog entry, which writing-changelogs owns."
+    }
+  ]
+}

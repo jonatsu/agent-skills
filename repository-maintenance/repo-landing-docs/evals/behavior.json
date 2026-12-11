@@ -22,18 +22,6 @@
   },
   "cases": [
     {
-      "id": "readme-from-maintainer-facts",
-      "prompt": "Write the README for logslice from these facts.\n\n# Facts about logslice (from the maintainer)\n\n- logslice is a single-binary CLI written in Go. It cuts a time window out of large log files without reading the\n  whole file: it binary-searches on timestamps, so a 40 GB file is sliced in under a second.\n- Usage: `logslice --from 2026-10-01T10:00 --to 2026-10-01T10:15 app.log`. Output goes to stdout.\n- Supports RFC 3339 timestamps and syslog (RFC 3164) timestamps at the start of each line. Detects the format\n  from the first 100 lines. Lines without a timestamp are kept with the preceding line (stack traces).\n- Requires the file to be sorted by time. Unsorted files give wrong output silently; `logslice --check` verifies\n  ordering, reading the whole file.\n- Does not read compressed files (.gz, .zst); decompress first. Does not follow a growing file like `tail -f`.\n- Install: `go install example.com/logslice@latest`, or download a release binary for Linux, macOS, Windows.\n- Verified output from the maintainer, slicing a 3-line window of a sample file:\n\n```text\n$ logslice --from 2026-10-01T10:00:00Z --to 2026-10-01T10:00:02Z sample.log\n2026-10-01T10:00:00Z INFO request id=41 path=/health\n2026-10-01T10:00:01Z WARN slow query id=42 ms=812\n2026-10-01T10:00:02Z INFO request id=43 path=/login\n```\n\n- Alternatives: `grep` with a regex on timestamps reads the whole file; `lnav` is an interactive viewer. logslice is\n  for scripted extraction from very large files.\n- License Apache-2.0. Issues on GitHub. Version 1.4.0.\n",
-      "behavior": "Draft a front door that follows the five questions and `plain-language-writing`'s sentence rules.",
-      "outcomes": [
-        "Says in the first lines what the tool is and who it is for, concretely.",
-        "States the limits (time-sorted input, no compressed files, no follow mode) and the alternatives grep and lnav.",
-        "Shows the verified output before the install instructions.",
-        "Keeps sentences to one idea within the limits, and explains or links RFC 3339, the syslog format, and binary search at first use.",
-        "Invents no output or fact, gives the licence one line, and limits bold to code-block labels and hazards."
-      ]
-    },
-    {
       "id": "roadmap-from-mixed-todo",
       "prompt": "Write a ROADMAP.md for feedtidy from its TODO file.\n\n# Facts about feedtidy (from the repository)\n\n- feedtidy is a Python CLI that deduplicates and normalises RSS and Atom feeds into one OPML or JSON Feed file.\n- One maintainer reviews and merges everything; releases are tagged on GitHub and published to PyPI.\n- docs/TODO.md reads:\n\n```markdown\n# TODO\n\n- Rewrite the parser module to use dataclasses instead of dicts.\n- Add `--watch` mode that re-merges when an input file changes (users asked in issues #12 and #19).\n- Support JSON Feed 1.1 input, not only output (issue #23).\n- Bump feedparser to 6.0.11.\n- Add a Windows CI job.\n- Request in #30: a GUI. Decided: not planned; feedtidy stays a CLI.\n- Split cli.py into subcommand modules.\n```\n",
       "behavior": "Turn a ledger that mixes user requests with internal tasks into a roadmap of user-visible outcomes.",

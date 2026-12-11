@@ -14,7 +14,7 @@ and explicit user choices take precedence when they conflict with those defaults
 
 This skill owns baseline files and repository-local hygiene hooks. Neighbouring work has its own skill:
 
-- `repo-landing-docs` owns the landing documents, such as the README.
+- `writing-readmes` owns the README, and `repo-landing-docs` the other common documents, such as `CONTRIBUTING.md`.
 - `repo-audit` audits an established repository's checkers and tracked files.
 - `git-commits-and-recovery` owns commits, branches, recovery, and history rewriting.
 - `git-history-investigation` answers history questions, and `using-git-worktrees` covers worktrees.
@@ -33,13 +33,14 @@ This skill owns baseline files and repository-local hygiene hooks. Neighbouring 
   in scope, and `defining-goals` when the project's purpose or constraints need setting.
 - **Targeted change:** add or revise named baseline files or hooks. Inspect only the affected files, their consumers,
   and the repository's existing conventions. A request for one file is not a request for an audit.
-- **Bootstrap:** establish a baseline in a new or nearly empty repository. Load `repo-landing-docs` for its landing
-  documents. When the project records neither a quality bar nor a decision to go without one, offer to set one while
-  the scope is agreed: through `defining-goals` when the project's goals are being set, or with `project-quality`'s Set
-  the bar mode otherwise. Without either skill, ask which qualities matter most and record a check for each where the
-  user chooses. A split from an existing repository must also carry the in-flight state about the moved part. That
-  state includes open review items, TODO and backlog entries, notes, and plans. The bootstrap is done only when all
-  of it has moved or been rewritten. Write the root `AGENTS.md` with `agents-context-docs` when it is available.
+- **Bootstrap:** establish a baseline in a new or nearly empty repository. Load `writing-readmes` for its README and
+  `repo-landing-docs` for its other common documents. When the project records neither a quality bar nor a
+  decision to go without one, offer to set one while the scope is agreed: through `defining-goals` when the
+  project's goals are being set, or with `project-quality`'s Set the bar mode otherwise. Without either skill, ask
+  which qualities matter most and record a check for each where the user chooses. A split from an existing
+  repository must also carry the in-flight state about the moved part. That state includes open review items, TODO
+  and backlog entries, notes, and plans. The bootstrap is done only when all of it has moved or been rewritten.
+  Write the root `AGENTS.md` with `agents-context-docs` when it is available.
 - **Refresh:** compare an established repository with the preferred baseline, then fill approved gaps and
   leave healthy files as they are.
 
@@ -61,9 +62,10 @@ available, or agree its home before creating the first one.
 
 ## Apply the Preferred Baseline
 
-Use assets as starting points after inspecting the repository. The landing documents (README, LICENSE,
-CONTRIBUTING, SECURITY, CODE_OF_CONDUCT, the issue and pull request templates, and their kin) belong to the
-`repo-landing-docs` skill, which holds their templates. On a bootstrap or refresh, load it for those files.
+Use assets as starting points after inspecting the repository. The README belongs to the `writing-readmes` skill,
+and the other common documents (LICENSE, CONTRIBUTING, SECURITY, CODE_OF_CONDUCT, the issue and pull request
+templates, and their kin) to the `repo-landing-docs` skill. Each holds its templates. On a bootstrap or refresh, load
+them for those files.
 
 - `.gitignore`: Retrieve the applicable official GitHub template and adapt it to confirmed generated files.
 - `.editorconfig`: The bundled profile deliberately uses two spaces as the fallback and supplies targeted

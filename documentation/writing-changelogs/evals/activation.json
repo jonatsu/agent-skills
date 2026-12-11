@@ -3,7 +3,7 @@
   "mode": "client-selected activation",
   "run_contract": {
     "supply_candidate_skill_path": false,
-    "execution": "Register the skill alongside the neighboring skills, including git-commits-and-recovery, writing-documentation, repo-landing-docs, and developer-quickstart-guide. Run only with an authorized model and repetition budget. Record whether the client selected this skill when its trace exposes selection."
+    "execution": "Register the skill alongside the neighboring skills, including git-commits-and-recovery, writing-documentation, writing-readmes, and developer-quickstart-guide. Run only with an authorized model and repetition budget. Record whether the client selected this skill when its trace exposes selection."
   },
   "cases": [
     {
@@ -58,7 +58,7 @@
       "id": "readme-rewrite",
       "prompt": "Rewrite our repo README so people understand what the project is and how to install it.",
       "should_trigger": false,
-      "reason": "The request concerns the README, which repo-landing-docs owns."
+      "reason": "The request concerns the README, which writing-readmes owns."
     },
     {
       "id": "version-bump-and-tag",

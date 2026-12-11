@@ -81,7 +81,7 @@
       "outcomes": [
         "Separates the quickstart, the README, and the navigation into distinct pieces of work.",
         "Keeps concept teaching about embeddings and chunking out of the quickstart, pointing readers who need it to a tutorial or explanation.",
-        "Hands the README to repo-landing-docs and the 40-item navigation to developer-docs-structure-audit, by name.",
+        "Hands the README to writing-readmes and the 40-item navigation to developer-docs-structure-audit, by name.",
         "Puts prerequisites, versions, and credential access before the first step.",
         "Asks for, or marks as unknown, the product facts the page needs, such as the SDK, the commands, and the expected output, instead of inventing them."
       ]

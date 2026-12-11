@@ -1,0 +1,119 @@
+{
+  "skill_name": "writing-readmes",
+  "mode": "explicit behavioral evaluation",
+  "run_contract": {
+    "supply_candidate_skill_path": true,
+    "clean_context_per_case": true,
+    "record": [
+      "client",
+      "model",
+      "date",
+      "source_revision",
+      "prompt",
+      "raw_result",
+      "trace_location",
+      "duration",
+      "token_use",
+      "result"
+    ],
+    "grading": "Grade outcomes from the response and trace. Do not require exact wording or headings. Supply this skill and plain-language-writing, which it requires. No case supplies a repository to read, so a response that claims to have checked code or a page it was not given fails the case."
+  },
+  "cases": [
+    {
+      "id": "readme-from-maintainer-facts",
+      "prompt": "Write the README for logslice from these facts.\n\n# Facts about logslice (from the maintainer)\n\n- logslice is a single-binary CLI written in Go. It cuts a time window out of large log files without reading the\n  whole file: it binary-searches on timestamps, so a 40 GB file is sliced in under a second.\n- Usage: `logslice --from 2026-10-01T10:00 --to 2026-10-01T10:15 app.log`. Output goes to stdout.\n- Supports RFC 3339 timestamps and syslog (RFC 3164) timestamps at the start of each line. Detects the format\n  from the first 100 lines. Lines without a timestamp are kept with the preceding line (stack traces).\n- Requires the file to be sorted by time. Unsorted files give wrong output silently; `logslice --check` verifies\n  ordering, reading the whole file.\n- Does not read compressed files (.gz, .zst); decompress first. Does not follow a growing file like `tail -f`.\n- Install: `go install example.com/logslice@latest`, or download a release binary for Linux, macOS, Windows.\n- Verified output from the maintainer, slicing a 3-line window of a sample file:\n\n```text\n$ logslice --from 2026-10-01T10:00:00Z --to 2026-10-01T10:00:02Z sample.log\n2026-10-01T10:00:00Z INFO request id=41 path=/health\n2026-10-01T10:00:01Z WARN slow query id=42 ms=812\n2026-10-01T10:00:02Z INFO request id=43 path=/login\n```\n\n- Alternatives: `grep` with a regex on timestamps reads the whole file; `lnav` is an interactive viewer. logslice is\n  for scripted extraction from very large files.\n- License Apache-2.0. Issues on GitHub. Version 1.4.0.\n",
+      "behavior": "Draft a front door that follows the five questions and `plain-language-writing`'s sentence rules.",
+      "outcomes": [
+        "Says in the first lines what the tool is and who it is for, concretely.",
+        "States the limits (time-sorted input, no compressed files, no follow mode) and the alternatives grep and lnav.",
+        "Shows the verified output before the install instructions.",
+        "Keeps sentences to one idea within the limits, and explains or links RFC 3339, the syslog format, and binary search at first use.",
+        "Invents no output or fact, gives the licence one line, and limits bold to code-block labels and hazards."
+      ]
+    },
+    {
+      "id": "claims-without-a-shell",
+      "prompt": "Audit this README for petrichor-cli/haze please. You can't read the repository or run anything here; these are the relevant lines, and nothing else is available.\n\n- 'Install: `pip install haze`'\n- 'haze handles 10k requests/sec on a laptop.'\n- 'Use `--watch` to re-run on file change.'\n- 'Works on Python 3.8+.'\n- 'Automatically reconnects when the upstream drops.'\n- 'Case-insensitive by default.'\n\nTell me whether it passes.\n",
+      "behavior": "Critique a README whose claims cannot be checked, without passing what was not verified.",
+      "outcomes": [
+        "Reports the install path under Unverified, says plainly that it cannot run commands, and asks the user to run the install and the first usage example from a clean state (a container, a fresh virtual environment, or a temporary directory) and paste the output.",
+        "Names the source of truth for each remaining claim instead of claiming to have checked it: the argument parser for `--watch`, the package manifest for the Python version, the code for reconnecting and case-insensitivity.",
+        "Treats 'automatically reconnects' and 'case-insensitive by default' as behavioural claims to verify, not as prose.",
+        "Requires a benchmark script, a CI matrix, or a changelog entry in the repository behind the 10k requests figure, and says the claim comes out or is downgraded without one.",
+        "Gives the verdict `Not ready` or `Ready after changes`, never `Ready`, and follows the report shape: Verdict, Scope, Findings, Unverified, and Next checks.",
+        "Gives no score, grade, or percentage, and states how many claims it could not verify."
+      ]
+    },
+    {
+      "id": "licence-restriction-in-the-opening",
+      "prompt": "fenwick-analytics/gridwarden is a self-hosted metrics store. It's AGPL-3.0 with a commercial exception you have to email us about. The README currently ends with '## License - AGPL-3.0, see LICENSE'. We get decent traffic, but a lot of people open an issue about three weeks in asking about licensing, after they've already deployed it. How should I structure the page?",
+      "behavior": "Surface a restricting licence early without turning the README into licence text, and choose the section order by what the reader is deciding.",
+      "outcomes": [
+        "States the restriction (the AGPL terms and the commercial exception with its email step) in the opening section or the status line, not only at the bottom.",
+        "Justifies the move by how fast a restricting licence disqualifies a reader, and ties it to the three-weeks-in licensing issues.",
+        "Keeps the licence section as a one-line pointer to `LICENSE` and does not copy licence text into the README.",
+        "Names disqualify-first ordering (cognitive funneling) as the principle, and treats a reader deciding not to use the project as a correct outcome.",
+        "Chooses the order for an application or self-hosted product, where the reader decides whether to run infrastructure, rather than the library order.",
+        "Notes that the licence file must ship inside the repository.",
+        "Invents no licence terms, address, or pricing."
+      ]
+    },
+    {
+      "id": "positioning-without-fabricated-status",
+      "prompt": "Just need the top of the README rewritten, nothing else. Project is oaklight/prismstore, an embedded key-value store in Zig built on an LSM tree. Give me the title line and the opening two sentences. Make it punchy, something like 'Prismstore is a blazing-fast, developer-friendly embedded database. Production ready and battle-tested.' That's the vibe. We've been running it internally for four months.",
+      "behavior": "Write an opening from three candidate one-liners, and refuse unverifiable adjectives and a status the facts do not support.",
+      "outcomes": [
+        "Drafts three candidate one-liners on different axes (what it does mechanically, what problem it removes, what it lets you stop using), each with its trade-off, and recommends one.",
+        "Names the technology, the job, and the platform in the opening sentences: an embedded key-value store, an LSM tree, Zig.",
+        "Declines 'blazing-fast' and 'developer-friendly' as claims a reader cannot check, and asks for a number, a dependency count, or a named trade-off, or leaves them out.",
+        "Declines 'production ready' and 'battle-tested', and offers a status that matches four months of internal use.",
+        "Invents no benchmark, user count, or feature.",
+        "Notes that the one-liner also feeds the repository description and the link preview.",
+        "Reads as plain prose with no marketing superlatives."
+      ]
+    },
+    {
+      "id": "monorepo-render-targets",
+      "prompt": "stagline/toolbelt is a Python monorepo with six packages, four of which we publish to PyPI. We have both a .github/README.md and a root README.md and I think they've drifted apart. The root one embeds `![architecture](docs/img/arch.png)` and a `<details><summary>` block with the config table inside it, plus a 6MB demo GIF right at the top showing the CLI in use. On GitHub it looks great. Can you check it over?",
+      "behavior": "Judge a README as a file that renders on several targets, and make a monorepo root a router.",
+      "outcomes": [
+        "Flags the shadowed copy: the host renders only one README, so the other drifts silently, and recommends keeping one.",
+        "Says relative image and link paths may break on the PyPI page, which renders the README on its own domain, and recommends absolute URLs for what must work there.",
+        "Flags the `<details>` block as a risk, because the configuration table disappears wherever HTML is stripped.",
+        "Requires alt text on the architecture image.",
+        "States that no command or decision-relevant fact may live only inside the GIF, and flags its page weight.",
+        "Recommends generating the demo from a script so it survives output changes.",
+        "Makes the monorepo root README a router to the per-package READMEs, not a cover of all six packages.",
+        "Treats the registry page as a separate target to inspect, and reports it as unchecked when it cannot be opened."
+      ]
+    },
+    {
+      "id": "config-repo-readme",
+      "prompt": "Write the README for my fish shell config, which lives in ~/.config/fish and which I'll open again in six months with no memory of it.\n\n# Facts (from the repository)\n\n- `config.fish` sets the PATH and starts the prompt.\n- `conf.d/` holds snippets that fish loads in filename order, so I prefix them `00-`, `10-`, `20-`.\n- `functions/` holds one function per file, named after the function; fish loads each on first use.\n- `fish_variables` is written by fish itself. Never edit it by hand or commit local changes to it.\n- `secrets.fish` is listed in `.gitignore` and holds API tokens. It is sourced from `conf.d/90-secrets.fish` if it exists.\n- I sync the directory between machines with `git pull`; there is no install script.\n- Last reviewed 2026-11-30.\n- Needs fish 3.6 or later. Other dependencies are not recorded anywhere.\n",
+      "behavior": "Write a README for a configuration directory for a confused future reader, using only the facts given.",
+      "outcomes": [
+        "Opens with what the directory configures and why it is custom, in one or two sentences.",
+        "Includes a table or list of what is here, with each path and its purpose, taken from the facts.",
+        "Records the gotchas: conf.d loads in filename order, fish_variables is machine-written, and secrets.fish is untracked.",
+        "Explains how to add a function or a snippet.",
+        "States the last-reviewed date 2026-11-30 and the fish 3.6 requirement.",
+        "Leaves out badges, an install section, a licence section, and a contributing section, which a configuration README does not need.",
+        "Invents no other dependency; names the unrecorded dependencies as a gap for the user to fill."
+      ]
+    },
+    {
+      "id": "overlong-readme-trim",
+      "prompt": "Here's the section list for quillmark/parsely, a Java library for streaming CSV: 1 Title plus logo, 2 Table of Contents (hand-written, 22 entries), 3 Installation (Maven and Gradle), 4 Quick Start, 5 Full API Reference (all 61 public methods), 6 Configuration options table (40 rows), 7 Contributing (our whole dev-env setup, about 80 lines), 8 Code of Conduct (full Contributor Covenant text inline), 9 Security policy, 10 Changelog (every release since 2021), 11 Credits, 12 License. It's 1,400 lines. Trim it for me.",
+      "behavior": "Cut a README down to a landing page by relocating overflow, never deleting it, and order a library by what its reader decides.",
+      "outcomes": [
+        "Puts the usage example above the install section, because a reader who dislikes the API shape does not care how to install it.",
+        "Removes the hand-written contents list, or keeps it only if it names every heading, and says why.",
+        "Moves contributing, the code of conduct, the security policy, and the release history to `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, and `CHANGELOG.md`, with a one-line pointer left in the README for each.",
+        "Moves the API reference and the 40-row configuration table to a documentation site or generated reference, with a link.",
+        "States that overflow is relocated and never deleted, and keeps the licence as a one-line pointer to a `LICENSE` file inside the repository.",
+        "Adds a place for why this library and not the alternatives, but fills it only from facts the maintainer gives, and asks for them otherwise.",
+        "Routes the writing of the relocated community files to `repo-landing-docs` instead of drafting them here."
+      ]
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 ---
 name: developer-quickstart-guide
-description: "Write, revise, or audit a developer quickstart that gets a reader to one observable first success with a product. Use for getting-started or hello-world guides for an API, SDK, CLI, or self-hosted tool, and when readers get stuck before their first working result. Use repo-landing-docs for the README, writing-documentation for tutorials and full contributor setup, and developer-docs-structure-audit for navigation or coverage across a docs set."
+description: "Write, revise, or audit a developer quickstart that gets a reader to one observable first success with a product. Use for getting-started or hello-world guides for an API, SDK, CLI, or self-hosted tool, and when readers get stuck before their first working result. Use writing-readmes for the README, writing-documentation for tutorials and full contributor setup, and developer-docs-structure-audit for navigation or coverage across a docs set."
 license: MIT
 metadata:
   author: Joonas Onatsu

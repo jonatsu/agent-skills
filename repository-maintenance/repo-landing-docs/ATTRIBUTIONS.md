@@ -3,8 +3,8 @@
 - Author: Joonas Onatsu
 - License: `MIT`
 
-The package adapts upstream material, whose MIT license requires its notice to travel with the material; keep
-`LICENSE.upstream` with the skill.
+The README material this skill carried, and the upstream licence notice that travelled with it, moved to
+`writing-readmes`.
 
 ## First-party Sources
 
@@ -21,8 +21,9 @@ order, the `FUNDING.yml` location, keys, and limits, and the issue template `con
 ## Third-party Sources
 
 Nine README files by seven authors were analysed as exemplars of front-door writing. Reading them shaped the
-guidance on opening order, tables of contents, badges, humor, help escalation, and the "Features" list. Every
-finding in `references/exemplars.md` is expressed independently, and nothing was copied.
+README guidance on opening order, tables of contents, badges, humor, help escalation, and the "Features" list,
+which this skill carried until it moved to `writing-readmes`. Every finding was expressed independently, and nothing
+was copied.
 
 ### Azure-Samples: serverless-chat-langchainjs
 
@@ -104,6 +105,7 @@ Exemplar README analysed for structure, opening, prose and tone, formatting, and
 
 The skill supplied two ideas: the empty social-proof pattern, a claim of popularity, speed, or adoption with no
 figure a reader can check, and alt text for every screenshot. The rule was written independently; no text was copied.
+Both ideas served the README and moved with it to `writing-readmes`.
 
 ### ISO: ISO 24495-1:2023, Plain language, Part 1: Governing principles and guidelines
 
@@ -134,9 +136,9 @@ copied.
 - License: `MIT`
 - Version: `011baf4acea99174acb5486a9b662a7e084be63b`
 
-The README project-type taxonomy is adapted from the upstream skill: the four project types, the section-by-audience
-matrix in `references/readme-by-audience.md`, and the per-audience section sets behind the README templates in
-`assets/`, which were rewritten to this skill's placeholder convention.
+The README project-type taxonomy this skill carried was adapted from the upstream skill: the four project types, the
+section-by-audience matrix, and the per-audience section sets behind the README templates. That material moved to
+`writing-readmes`.
 
 ### Olivier Lacan: Keep a Changelog
 

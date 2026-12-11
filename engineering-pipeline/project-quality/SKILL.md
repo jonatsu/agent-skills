@@ -27,7 +27,8 @@ load its specialist if available. Merge the specialist's findings into this repo
 - the structure of the system, its module dependencies and domain boundaries: `architecture-review`;
 - settling or revising unclear or conflicting project goals with the user: `defining-goals`;
 - whether docs are still true, and how the docs are laid out: `documentation-architecture`;
-- the README and other landing documents: `repo-landing-docs`;
+- the README: `writing-readmes`;
+- CONTRIBUTING, SECURITY, and the other common repository documents: `repo-landing-docs`;
 - guides, references, and runbooks: `writing-documentation`;
 - a command-line tool or the project's task commands: `cli-ui-ux`;
 - any other interface people operate: `usability-engineering`, and `accessibility-engineering` when the users call

@@ -93,6 +93,14 @@ Examples of how scope affects placement:
 Walk from the intended entry point to the answer before calling the placement done. Check for misleading labels,
 competing copies, and required steps scattered across pages.
 
+### The Docs Landing Page
+
+A docs landing page, such as `docs/README.md`, `docs/index.md`, or a docs site's home, is the docs set's front door.
+It names the readers the set serves and routes each reader's task to the page that owns it, in the order readers
+arrive: first use, then common tasks, then reference and design. It holds routes, not procedures or facts, so it
+cannot go stale ahead of the pages it links. The README links to it in one line. Walk each reader's first task from
+the landing page before calling it done.
+
 ## Improve an Existing Set in Place
 
 Restructure one reader path at a time. Trace where readers look and fix the first placement or navigation problem

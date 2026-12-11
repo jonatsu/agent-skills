@@ -1,6 +1,6 @@
 ---
 name: writing-documentation
-description: "Draft, review, or condense a document a person reads so its reader understands or acts on the first pass, and route other documentation work to the skill that owns it. Use for tutorials, how-to guides, references, explanations, runbooks, onboarding, decision records, and issue and pull or merge request descriptions; for specs, PRDs, and design documents alongside the skill that owns their content; for choosing a document's type and reader; and for matching a docs set's house style. Not for where a document goes or how a docs set is organized (documentation-architecture), READMEs, docs landing pages, or files such as CONTRIBUTING (repo-landing-docs), changelogs, release notes, and change notes (writing-changelogs), quickstarts (developer-quickstart-guide), or sentence-level editing (plain-language-writing)."
+description: "Draft, review, or condense a document a person reads so its reader understands or acts on the first pass, and route other documentation work to the skill that owns it. Use for tutorials, how-to guides, references, explanations, runbooks, onboarding, decision records, and issue and pull or merge request descriptions; for specs, PRDs, and design documents alongside the skill that owns their content; for choosing a document's type and reader; and for matching a docs set's house style. Not for where a document goes, how a docs set is organized, or its landing page (documentation-architecture), READMEs (writing-readmes), files such as CONTRIBUTING or SECURITY (repo-landing-docs), changelogs, release notes, and change notes (writing-changelogs), quickstarts (developer-quickstart-guide), or sentence-level editing (plain-language-writing)."
 license: MIT
 compatibility: Requires the plain-language-writing skill, which owns the sentences of every document this skill shapes.
 metadata:
@@ -19,10 +19,11 @@ artifact:
 
 | Work | Skill |
 | -- | -- |
-| Where a document goes, a docs layout, or whether docs are still true | `documentation-architecture` |
+| Where a document goes, a docs layout, the docs landing page, or whether docs are still true | `documentation-architecture` |
 | Auditing an existing developer docs set's navigation and coverage | `developer-docs-structure-audit` |
 | A developer quickstart to a first working result | `developer-quickstart-guide` |
-| README, docs landing page, CONTRIBUTING, SECURITY, and other landing files | `repo-landing-docs` |
+| README | `writing-readmes` |
+| CONTRIBUTING, SECURITY, CODE_OF_CONDUCT, ROADMAP, and the other common repository documents | `repo-landing-docs` |
 | CHANGELOG, release notes, release bodies, and change notes | `writing-changelogs` |
 | What a spec must contain | `writing-specs` |
 | What a design must contain | `technical-design` |
