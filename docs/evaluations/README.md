@@ -22,7 +22,7 @@ defines the method; this page covers running one here.
 - [Documentation skills](2026-12-11-documentation-skills/README.md): routing and behaviour of `writing-changelogs`,
   `writing-readmes`, `docs-code-sample-standards`, and `writing-developer-quickstarts`.
 - [`test-engineering` routing](2026-12-11-test-engineering-routing/README.md): whether the always-loaded Code
-  rule keeps the skill from loading.
+  rule keeps the skill from loading, and a comparison of its description on the skill's activation cases.
 
 ## Running a Behaviour Evaluation
 

@@ -14,6 +14,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 HERE = Path(__file__).parent
+FIXTURE = HERE.parents[3] / "testing-and-debugging/test-engineering/evals/fixtures/tally"
 ROOT = Path("/var/tmp/docs-skill-evals")
 FULL_SET = ROOT / "set"
 REQUESTS = {
@@ -32,7 +33,7 @@ def run(run_id: str, prompt: str, rule: Path, out: Path) -> None:
     if summary_path.exists():
         return
     workspace = Path(tempfile.mkdtemp(prefix="tally-", dir=ROOT / "runs"))
-    shutil.copytree(HERE.parent / "fixture", workspace, dirs_exist_ok=True)
+    shutil.copytree(FIXTURE, workspace, dirs_exist_ok=True)
     command = [
         "claude",
         "-p",

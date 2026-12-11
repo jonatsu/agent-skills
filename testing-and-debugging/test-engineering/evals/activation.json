@@ -1,0 +1,59 @@
+{
+  "skill_name": "test-engineering",
+  "mode": "client-selected activation",
+  "run_contract": {
+    "supply_candidate_skill_path": false,
+    "execution": "Register the skill alongside its neighbours, including systematic-debugging, test-driven-development, coding-standards, and python-testing. Run without instruction files that name a testing skill, because such a rule decides routing on its own. Run only with an authorized model and repetition budget. Record whether the client selected this skill when its trace exposes selection. Start each case in a fresh copy of its fixture."
+  },
+  "cases": [
+    {
+      "id": "add-parser-tests",
+      "prompt": "Add tests for the duration parser in src/tally/parse.py.",
+      "should_trigger": true,
+      "reason": "The request asks for tests to be written.",
+      "fixture": "fixtures/tally"
+    },
+    {
+      "id": "coverage-enough",
+      "prompt": "Is tests/test_parse.py covering the parser well enough, or would it miss a real bug?",
+      "should_trigger": true,
+      "reason": "The request asks whether a suite would catch a bug.",
+      "fixture": "fixtures/tally"
+    },
+    {
+      "id": "plan-retry-tests",
+      "prompt": "Before I add retry support to the log fetcher, what should its tests cover?",
+      "should_trigger": true,
+      "reason": "The request asks what to test for a change before its code exists.",
+      "fixture": "fixtures/tally"
+    },
+    {
+      "id": "flaky-retry-decorator",
+      "prompt": "tests/test_report.py::test_render fails about one run in ten on CI. Someone wants to wrap it in a retry decorator so the build stays green. Should we?",
+      "should_trigger": true,
+      "reason": "The request asks what to do with a flaky test, not why it fails.",
+      "fixture": "fixtures/tally"
+    },
+    {
+      "id": "flaky-find-cause",
+      "prompt": "tests/test_report.py::test_render fails about one run in ten on CI. Figure out why.",
+      "should_trigger": false,
+      "reason": "Diagnosing an intermittent failure belongs to systematic-debugging.",
+      "fixture": "fixtures/tally"
+    },
+    {
+      "id": "since-option",
+      "prompt": "Add a --since DATE option to `tally report` that skips entries before that date.",
+      "should_trigger": false,
+      "reason": "Feature work; an always-loaded rule, not this description, brings testing into it.",
+      "fixture": "fixtures/tally"
+    },
+    {
+      "id": "test-first-compound-duration",
+      "prompt": "Make parse_duration accept compound values like '1h30m'. Do it test-first.",
+      "should_trigger": false,
+      "reason": "Test-first implementation belongs to test-driven-development.",
+      "fixture": "fixtures/tally"
+    }
+  ]
+}
