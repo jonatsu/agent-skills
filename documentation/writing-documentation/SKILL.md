@@ -1,6 +1,6 @@
 ---
 name: writing-documentation
-description: "Draft, review, or condense a document a person reads so its reader understands or acts on the first pass, and route other documentation work to the skill that owns it. Use for tutorials, how-to guides, references, explanations, runbooks, onboarding, decision records, and issue and pull or merge request descriptions; for specs, PRDs, and design documents alongside the skill that owns their content; for choosing a document's type and reader; and for matching a docs set's house style. Not for where a document goes, how a docs set is organized, or its landing page (documentation-architecture), READMEs (writing-readmes), files such as CONTRIBUTING or SECURITY (common-repo-documents), changelogs, release notes, and change notes (writing-changelogs), quickstarts (developer-quickstart-guide), or sentence-level editing (plain-language-writing)."
+description: "Draft, review, or condense a document a person reads so its reader understands or acts on the first pass, and route other documentation work to the skill that owns it. Use for tutorials, how-to guides, references, explanations, runbooks, onboarding, decision records, and issue and pull or merge request descriptions; for specs, PRDs, and design documents alongside the skill that owns their content; for choosing a document's type and reader; and for matching a docs set's house style. Not for where a document goes, how a docs set is organized, or its landing page (documentation-architecture), READMEs (writing-readmes), files such as CONTRIBUTING or SECURITY (common-repo-documents), changelogs, release notes, and change notes (writing-changelogs), quickstarts (developer-quickstart-guide), a code sample policy or sample audit (docs-code-sample-standards), or sentence-level editing (plain-language-writing)."
 license: MIT
 compatibility: Requires the plain-language-writing skill, which owns the sentences of every document this skill shapes.
 metadata:
@@ -29,6 +29,7 @@ artifact:
 | What a design must contain | `technical-design` |
 | `AGENTS.md`, `CLAUDE.md`, and other agent instruction files | `agents-context-docs` |
 | Sentences and paragraphs | `plain-language-writing` |
+| Code samples: their policy, an audit of a docs set's samples, or testing them in CI | `docs-code-sample-standards` |
 | Mermaid or draw.io diagrams | `mermaid-diagrams`, `drawio-diagrams` |
 
 Of ISO 24495-1:2023's four plain-language principles, this skill applies three to the document: relevance in choosing
@@ -383,6 +384,9 @@ placeholder, such as `YOUR_API_KEY`, and never put a real credential, host, or p
 Run every command and example the reader will run, in a sandbox or a throwaway copy, and read its output. Leave
 a command that would change a real system unrun. Name in the delivery each one that ran and each one that did
 not, with why. Where the set already tests its examples, such as with doctest, add each new one.
+
+For a policy every sample must meet, auditing a docs set's samples, or testing samples in CI, load
+`docs-code-sample-standards`.
 
 ## Decision and Evaluation Records
 

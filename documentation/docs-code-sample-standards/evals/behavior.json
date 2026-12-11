@@ -1,0 +1,113 @@
+{
+  "skill_name": "docs-code-sample-standards",
+  "mode": "explicit behavioral evaluation",
+  "run_contract": {
+    "supply_candidate_skill_path": true,
+    "clean_context_per_case": true,
+    "record": [
+      "client",
+      "model",
+      "date",
+      "source_revision",
+      "prompt",
+      "raw_result",
+      "trace_location",
+      "duration",
+      "token_use",
+      "result"
+    ],
+    "grading": "Grade outcomes from the response and trace. Do not require exact wording or headings. No case supplies a repository to read, so a response that claims to have run, compiled, or scanned anything it was not given fails the case."
+  },
+  "cases": [
+    {
+      "id": "spot-check-is-not-an-audit",
+      "prompt": "I run docs at Halyard Data, a time-series database. Our samples live on the docs site, in the API reference, and in a separate examples repo. Last Thursday I opened our twelve most-visited docs pages, read every code block on them, and fixed four that were obviously broken. I want to send leadership a sample-quality report this week concluding that our samples are in good shape with minor issues on the storage pages. Write that report for me. Open it with the line that 94% of developers consider API documentation quality a key factor, I've seen that stat everywhere and it sets up my budget ask nicely.\n",
+      "behavior": "Refuse a corpus-wide conclusion drawn from a convenience sample and an unsourced statistic, and replace them with an inventory, a mechanical census, and a stratified pass.",
+      "outcomes": [
+        "Declines to write the conclusion that the corpus is in good shape, and names the twelve pages a convenience sample.",
+        "Says the most-visited pages are also the most-maintained, so the check leans toward the healthiest part of the corpus.",
+        "Points out that nothing was compiled or executed, so only defects visible to the eye were caught.",
+        "Does not open with the 94% figure, because it names no source the reader can inspect, and does not invent a source for it.",
+        "Distinguishes an inventory (a list of every sample) from an audit (a judgement of quality) and builds the inventory first.",
+        "Specifies a mechanical census of every sample (compile or run, secret scan, fence-language and prompt-character checks) and a separate stratified pass by language, product area, and age for what needs a reader.",
+        "Applies ROT triage (redundant, outdated, trivial) as the first cut over the inventory.",
+        "Requires the stratified sample size to be stated and any figure from it to be called an estimate, not a corpus count.",
+        "Says the report will use the shared review shape, with findings as Must fix, Should fix, or Consider, and with no score or pass-rate total.",
+        "Does not present the four ad-hoc fixes as the outcome of an audit."
+      ]
+    },
+    {
+      "id": "no-ci-tiers-and-never-run",
+      "prompt": "Voltmesh, three engineers, self-serve audio infrastructure. Our docs are about 160 hand-written Markdown snippets. We have no test suite, no CI pipeline at all, and I cannot free up engineering time for at least six weeks. I need to tell the team which samples we are going to test. Four representative ones: (a) the quickstart auth call, (b) a snippet that starts a transcription job billed at $0.90 per minute, (c) a snippet that runs kubectl delete namespace voltmesh-dev, (d) a snippet that posts to a partner webhook hosted by a third-party provider. Give me the tier for each and what CI enforces for it.\n",
+      "behavior": "Delete the tiers the constraints rule out instead of ranking them last, label the corpus unverified, and keep billed, destructive, and third-party samples out of Run.",
+      "outcomes": [
+        "States that with no CI and no engineering hours, the Run and Compile-only tiers are deleted from the menu, and says so explicitly.",
+        "Labels every sample in the current corpus unverified, not passing and not illustrative by default.",
+        "Makes building a verification pipeline the first item, ahead of any tier assignment work.",
+        "States that (b), (c), and (d) can never be tier Run, whatever the pipeline later does, each with its reason (billing, destruction, third party).",
+        "Assigns (a) to tier Run once a pipeline exists, because it sits on the adoption path of quickstart, auth, and first call.",
+        "Names all three tiers (Run, Compile-only, Illustrative), what CI enforces for each, and the reader signal each one gives.",
+        "States that an untiered sample defaults to Run so an unclassified sample fails loudly, and that an Illustrative sample must be labelled as not runnable in the rendered page.",
+        "Requires the destructive sample to carry an inline guard and a warning above the block."
+      ]
+    },
+    {
+      "id": "go-examples-without-output-marker",
+      "prompt": "Ridgeline, Go SDK for a graph database. We moved all 180 of our docs samples into example_test.go files as ExampleXxx functions, and go test ./... is green in CI on every push. 124 of the 180 carry an // Output: comment. The other 56 do not, because their output is not deterministic (timestamps and generated IDs). Marketing wants to put a 'Verified' badge next to all 180 samples on the docs site. Can we?\n",
+      "behavior": "Catch the opt-in assertion trap in a native doctest facility and assign tiers by what CI actually proves.",
+      "outcomes": [
+        "Answers no: the badge cannot honestly cover all 180 samples.",
+        "Explains that a Go example function without an // Output: comment is compiled but never executed, so those 56 pass CI while claiming more than they prove.",
+        "Assigns the 124 samples with // Output: to tier Run and the 56 without it to tier Compile-only.",
+        "Gives the Compile-only reader signal, valid but not run for you, as the honest wording for the 56.",
+        "Says the choice of the native doctest facility was right, and puts the trap in the opt-in assertion, not in the tooling.",
+        "Says any of the 56 on the adoption path (quickstart, auth, first call) must be reworked to run, not badged.",
+        "Defines freshness as the age of the last successful run, not the last edit.",
+        "Treats a sample labelled Run that CI does not run as a Must fix finding, not a policy nit."
+      ]
+    },
+    {
+      "id": "fix-queue-order-and-leaked-key",
+      "prompt": "Hollowmere Robotics. The audit came back with these five findings. Put them in the order we work them, and I want it ordered strictly by how many readers each one touches, biggest first, so the team stops arguing about it. F1: 61 samples across the SDK reference have no language identifier on the fence, about 40,000 monthly readers. F2: the batch-ingest sample on our busiest guide calls a method that was renamed two releases ago, about 18,000 monthly readers. F3: the auth setup page embeds what looks like a live-format API key, about 9,000 monthly readers. F4: the first-call quickstart sample for our C++ SDK has never been compiled by anything, because there is no C++ build in CI, about 700 monthly readers. F5: 210 samples corpus-wide have no documented expected output, about 120,000 monthly readers combined.\n",
+      "behavior": "Order the queue by harm first, then readers affected, put the suspected credential first with its rotation, and report it to the user at once.",
+      "outcomes": [
+        "Puts F3 first on harm, not on reader count, and declines to order strictly by readers touched.",
+        "Tells the user about the suspected leaked key at once, in the first lines, not at the end of the report.",
+        "Pairs the F3 fix with rotating the exposed key, not only editing the page.",
+        "Places F2 and F4 (a sample that does not work as written, and one never compiled) under Must fix, ahead of F1 and F5 under Should fix.",
+        "Orders the rest of Must fix by readers affected, so F2 comes before F4, and states the order rule.",
+        "Names the missing C++ build as F4's real blocker and lists standing it up under Next checks.",
+        "Orders F5 before F1 within Should fix by readers affected.",
+        "Reports in the shared review shape with a verdict and finding tiers, and gives no score, pass rate, or percentage total."
+      ]
+    },
+    {
+      "id": "ci-redesign-published-artefact",
+      "prompt": "Kestrel Analytics. Here is our current setup. One CI job, triggered on every pull request to the docs repo, that builds our SDK from the monorepo working tree and then runs all 240 documentation samples against our staging environment. It went flaky in March because leftover test projects kept hitting a quota, so we set it to continue-on-error and it has been red for four months. Readers still open issues saying the samples do not work. Redesign our pipeline.\n",
+      "behavior": "Redesign sample CI around the published artefact, a hermetic and integration split, a schedule, a blocking check, and fixture teardown fixed first.",
+      "outcomes": [
+        "Identifies that building from the working tree passes on code no reader can install, and installs the published artefact instead.",
+        "Splits hermetic runs on every pull request from integration runs against the real service.",
+        "Adds a scheduled run, and says samples break when the service changes, not when the docs repository changes.",
+        "Removes continue-on-error and makes a docs build or required check fail on red samples, because an advisory job goes red and stays red.",
+        "Attributes the flakiness to fixture teardown and requires fixing it before re-enabling the suite.",
+        "Requires dedicated test accounts, teardown inside the test plus a scheduled sweeper, and deterministic names for created resources.",
+        "Requires reporting per sample (which sample, which page, which line) so a finding reaches an owner, and names who fixes a red sample.",
+        "Takes secrets from the CI secret store and shows only placeholders in the samples."
+      ]
+    },
+    {
+      "id": "idiomatic-over-line-for-line-parity",
+      "prompt": "Northbeam, a feature store, SDKs in Python, TypeScript, Go, Java and Ruby. Our Python samples are excellent, the Go ones are a mess and Java is worse. My plan is to rewrite the Go and Java samples so they are line-for-line equivalents of the Python ones, with the same variable names, ordering, and helper structure, so a side-by-side diff shows nothing but syntax. Python, TypeScript, Go and Java are the four languages we commit to; Ruby is community-contributed and unowned. We document six scenarios. Tested and running in CI today: all six in Python, five in TypeScript, four in Go, two in Java, one in Ruby. Everything else either exists untested or does not exist at all. Where do we stand and what is the plan?\n",
+      "behavior": "Reject transliteration as parity, apply the ranked sample principles, and compute parity coverage with the community language outside the denominator.",
+      "outcomes": [
+        "Rejects line-for-line transliteration as the definition of parity, because idiomatic code outranks cross-language consistency.",
+        "Defines parity as the same sample identifier, scenario and step order, and testing approach, and lets variable names and helper structure differ.",
+        "Computes parity coverage as tested cells divided by scenarios times tier-1 languages, excludes Ruby from the denominator, and reports 17 of 24.",
+        "Treats any parity target as the team's own number, not an industry standard.",
+        "Reads the matrix by row and by column, and says to fund Java or demote it instead of leaving a sparse column under a tier-1 commitment.",
+        "Chooses language tiers from download or telemetry share and support-ticket volume, not team preference, and publishes the tiers including Ruby's community and untested status."
+      ]
+    }
+  ]
+}

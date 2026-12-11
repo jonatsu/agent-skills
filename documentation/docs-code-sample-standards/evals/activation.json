@@ -1,0 +1,82 @@
+{
+  "skill_name": "docs-code-sample-standards",
+  "mode": "client-selected activation",
+  "run_contract": {
+    "supply_candidate_skill_path": false,
+    "execution": "Register the skill alongside the neighboring skills, including developer-quickstart-guide, writing-documentation, documentation-architecture, developer-docs-structure-audit, agents-context-docs, and change-review. Run only with an authorized model and repetition budget. Record whether the client selected this skill when its trace exposes selection."
+  },
+  "cases": [
+    {
+      "id": "write-sample-policy",
+      "prompt": "We publish SDK docs for a payments API in Python and Go, and every contributor formats snippets differently. Write us a code sample policy covering what a sample must contain, how we mark placeholders, and who fixes one when it breaks.",
+      "should_trigger": true,
+      "reason": "The request asks for a policy that every published code sample must meet."
+    },
+    {
+      "id": "audit-snippets-across-docs",
+      "prompt": "We have about 400 fenced code blocks across the docs repo in docs/ and no idea how many still work. Audit them and give me a ranked list of what to fix first.",
+      "should_trigger": true,
+      "reason": "The request asks for an audit of an existing sample corpus with a fix queue."
+    },
+    {
+      "id": "should-this-snippet-run-in-ci",
+      "prompt": "This snippet in our guide creates a billable transcription job. Should the docs build run it in CI, or is there a cheaper check that still catches a rename?",
+      "should_trigger": true,
+      "reason": "The request asks which execution tier a sample gets and what CI enforces for it."
+    },
+    {
+      "id": "samples-broken-after-api-change",
+      "prompt": "We shipped a breaking change to the client library last week and now half the code blocks in our guides call methods that no longer exist. How do we find them all and stop this happening again?",
+      "should_trigger": true,
+      "reason": "The request describes samples that stopped working after an API change and asks for detection and prevention."
+    },
+    {
+      "id": "leaked-keys-in-code-blocks",
+      "prompt": "Can you scan our docs folder for API keys or tokens pasted into the code examples? Some of them look real and I want to know before the site goes public.",
+      "should_trigger": true,
+      "reason": "The request asks for a check for leaked credentials in published samples."
+    },
+    {
+      "id": "readers-paste-and-fail",
+      "prompt": "Support says our number one ticket driver is people copying commands off our website that fail. Some blocks start with a dollar sign and some say YOUR_KEY_HERE while others say <API_KEY>. What should we change?",
+      "should_trigger": true,
+      "reason": "The request describes copy-paste failures from inconsistent prompt characters and placeholders, which the sample policy settles."
+    },
+    {
+      "id": "write-quickstart-page",
+      "prompt": "Write the getting-started page for our new CLI so a reader gets from install to their first successful command in ten minutes.",
+      "should_trigger": false,
+      "reason": "The request asks for a quickstart page, which developer-quickstart-guide owns."
+    },
+    {
+      "id": "write-tutorial",
+      "prompt": "Write a tutorial that walks a new user through building a webhook receiver with our SDK, with the reasoning for each step explained.",
+      "should_trigger": false,
+      "reason": "The request asks for a teaching tutorial, which writing-documentation owns, rather than a standard for its samples."
+    },
+    {
+      "id": "where-does-content-live",
+      "prompt": "Our API guides, the README, and the wiki all describe authentication differently. Decide which document should own that content and how the others should point to it.",
+      "should_trigger": false,
+      "reason": "The request asks where content lives across a documentation set, which documentation-architecture owns."
+    },
+    {
+      "id": "docs-set-navigation-audit",
+      "prompt": "Review our developer documentation site for gaps: are the right topics covered, is the navigation sensible, and can a new integrator find what they need?",
+      "should_trigger": false,
+      "reason": "The request audits the structure and coverage of a developer docs set, which developer-docs-structure-audit owns."
+    },
+    {
+      "id": "agent-instructions-file",
+      "prompt": "Rewrite our AGENTS.md so a coding agent knows how to build the project, which commands to run, and where the tests live.",
+      "should_trigger": false,
+      "reason": "The request concerns documentation written for a coding agent, which agents-context-docs owns."
+    },
+    {
+      "id": "review-product-source",
+      "prompt": "Review this pull request that changes the retry logic in our SDK's HTTP client and tell me whether it is safe to merge.",
+      "should_trigger": false,
+      "reason": "The request reviews the product's own source change, which change-review owns."
+    }
+  ]
+}
