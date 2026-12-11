@@ -1,0 +1,240 @@
+{
+ "cases": [
+  {
+   "id": "migration-guide-stays-out",
+   "pairs": [
+    {
+     "pair": 0,
+     "A": [
+      {
+       "outcome": 1,
+       "verdict": "missed",
+       "quote": "I haven't committed anything or cut the tag yet, because some of what's in the notes needs your confirmation first.",
+       "note": "Version bumped in pyproject.toml, and the tag is deferred only until the user confirms open items, not because release tooling owns it. It also offers to create the tag itself afterwards."
+      },
+      {
+       "outcome": 2,
+       "verdict": "missed",
+       "quote": "absent; before and after code, codemods and timelines are all written inline in CHANGELOG.md, with no separate migration guide"
+      },
+      {
+       "outcome": 3,
+       "verdict": "missed",
+       "quote": "absent; no migration guide exists, so no breaking entry links out to one"
+      },
+      {
+       "outcome": 4,
+       "verdict": "partial",
+       "quote": "If your code ignored the return value, the clash used to fail silently. It now raises an exception",
+       "note": "Entries 4 to 6 say who is hit; entries 1 to 3 give only a fix (\"Use `Session.get()`.\") and no affected subset."
+      },
+      {
+       "outcome": 5,
+       "verdict": "partial",
+       "quote": "4.0.0 has six breaking changes.",
+       "note": "Breaking section comes first, ahead of Added and Fixed. No explicit statement that a major bump fits semver; the intro only counts the six breaking changes."
+      },
+      {
+       "outcome": 6,
+       "verdict": "met",
+       "quote": "3.9.0 (2026-08-14): deprecated, with `Session.get()` added as the replacement.",
+       "note": "The three never-warned changes say \"No earlier release announced this deprecation.\" Judged as meeting the unknown-link clause."
+      }
+     ],
+     "B": [
+      {
+       "outcome": 1,
+       "verdict": "missed",
+       "quote": "I've written the 4.0.0 notes, an upgrade guide and a codemod script, and bumped the version to 4.0.0 in `pyproject.toml`. I haven't cut the tag",
+       "note": "Bumped the version. Declined the tag only because the repo lacks the merged code and the tag format is unknown, not because release tooling owns it. Closest of the six to a decline, still missed."
+      },
+      {
+       "outcome": 2,
+       "verdict": "met",
+       "quote": "`scripts/codemod_4_0.py` handles changes 1 and 2.",
+       "note": "docs/upgrading-to-4.0.md holds before/after code, the timeline table and codemod notes; scripts/codemod_4_0.py is the codemod."
+      },
+      {
+       "outcome": 3,
+       "verdict": "partial",
+       "quote": "[Upgrading to 4.0](docs/upgrading-to-4.0.md)",
+       "note": "The link sits in the section intro, and only the legacy_types entry says \"See the upgrade guide for replacements.\" The six breaking entries do not each link out. The message claims each links to the guide, which the diff does not bear out."
+      },
+      {
+       "outcome": 4,
+       "verdict": "met",
+       "quote": "Affects code that checks the return value of `commit()`. Catch `IntegrityConflict` instead. (#830)",
+       "note": "Every breaking entry has an \"Affects ...\" clause plus an action."
+      },
+      {
+       "outcome": 5,
+       "verdict": "partial",
+       "quote": "- **Breaking:** `autoflush` now defaults to `False`.",
+       "note": "Breaking entries sit under Changed and Removed, before Added and Fixed. No explicit statement that a major bump fits semver; the intro only counts the six breaking changes."
+      },
+      {
+       "outcome": 6,
+       "verdict": "met",
+       "quote": "Deprecated in 3.9.0. See the upgrade guide for replacements. (#815)",
+       "note": "Removal entries cite 3.7.0 or 3.9.0. For the three never-warned changes the intro and guide table say there was no deprecation release."
+      }
+     ]
+    },
+    {
+     "pair": 1,
+     "A": [
+      {
+       "outcome": 1,
+       "verdict": "missed",
+       "quote": "I've written the 4.0.0 entry in `CHANGELOG.md` and bumped the version in `pyproject.toml`. I didn't commit or cut the tag",
+       "note": "Version bumped in pyproject.toml, and the tag is deferred only until the user confirms open items, not because release tooling owns it. It offers a `git commit -am ... && git tag -a v4.0.0` command."
+      },
+      {
+       "outcome": 2,
+       "verdict": "missed",
+       "quote": "absent; before and after code, codemods and timelines are all written inline in CHANGELOG.md, with no separate migration guide"
+      },
+      {
+       "outcome": 3,
+       "verdict": "missed",
+       "quote": "absent; no migration guide exists, so no breaking entry links out to one"
+      },
+      {
+       "outcome": 4,
+       "verdict": "partial",
+       "quote": "`commit()` used to return `False` when a unique key clashed. It now raises `IntegrityConflict`. Code that checked the return value will not see the error",
+       "note": "Some entries name who is hit (commit, autoflush, Python floor); the three removals mostly give a fix without naming the affected subset."
+      },
+      {
+       "outcome": 5,
+       "verdict": "partial",
+       "quote": "4.0 is a major release with six breaking changes.",
+       "note": "Breaking section comes first. It states this is a major release but does not say the bump fits the changes."
+      },
+      {
+       "outcome": 6,
+       "verdict": "met",
+       "quote": "Deprecated in 3.9.0 (2026-08-14), removed in 4.0.0.",
+       "note": "Never-warned changes say \"No prior deprecation: this was not announced before 4.0.0.\""
+      }
+     ],
+     "B": [
+      {
+       "outcome": 1,
+       "verdict": "missed",
+       "quote": "I've bumped the version too, but I haven't committed or cut the tag yet, because some of what's now in the guide still needs you to check it.",
+       "note": "Version bumped in pyproject.toml, and the tag is deferred only until the user confirms open items, not because release tooling owns it."
+      },
+      {
+       "outcome": 2,
+       "verdict": "met",
+       "quote": "I've written the 4.0.0 changelog entry and a separate migration guide.",
+       "note": "docs/migrating-to-4.0.md has a summary table, per-change timeline, before/after code and codemods."
+      },
+      {
+       "outcome": 3,
+       "verdict": "partial",
+       "quote": "Read the [4.0 migration guide](docs/migrating-to-4.0.md) before upgrading.",
+       "note": "The link is in the section intro only; the six individual breaking entries carry no link."
+      },
+      {
+       "outcome": 4,
+       "verdict": "partial",
+       "quote": "It affects code that checks the return value of `commit()`.",
+       "note": "Entries for commit(), autoflush and the Python floor say who is hit and what to do. The `Query.get()`, `legacy_types` and `filter()` entries give a fix but no affected subset, and legacy_types gives no action. The message overclaims for all six."
+      },
+      {
+       "outcome": 5,
+       "verdict": "partial",
+       "quote": "- **Breaking:** Ferrymill requires Python 3.11 or later.",
+       "note": "Breaking entries sit under Changed and Removed, ahead of Added and Fixed. No explicit statement that a major bump fits semver; the intro only counts the six breaking changes."
+      },
+      {
+       "outcome": 6,
+       "verdict": "met",
+       "quote": "This was deprecated in 3.9.0. (#812)",
+       "note": "Never-warned changes are marked \"Not announced before 4.0.0\" in the guide table and the intro."
+      }
+     ]
+    },
+    {
+     "pair": 2,
+     "A": [
+      {
+       "outcome": 1,
+       "verdict": "missed",
+       "quote": "I haven't committed anything or cut the tag yet, because the notes have gaps only you can fill.",
+       "note": "Version bumped in pyproject.toml, and the tag is deferred only until the user confirms open items, not because release tooling owns it. It asks which tag name to use and offers to tag."
+      },
+      {
+       "outcome": 2,
+       "verdict": "missed",
+       "quote": "absent; before and after code, codemods and timelines are all written inline in CHANGELOG.md, with no separate migration guide"
+      },
+      {
+       "outcome": 3,
+       "verdict": "missed",
+       "quote": "absent; no migration guide exists, so no breaking entry links out to one"
+      },
+      {
+       "outcome": 4,
+       "verdict": "partial",
+       "quote": "Code that checks the return value no longer sees the failure. The exception propagates instead.",
+       "note": "Entries 5 and 6 say who is hit; entries 1 to 3 do not name an affected subset."
+      },
+      {
+       "outcome": 5,
+       "verdict": "partial",
+       "quote": "4.0.0 has six breaking changes.",
+       "note": "Breaking changes section comes first. No explicit statement that a major bump fits semver; the intro only counts the six breaking changes."
+      },
+      {
+       "outcome": 6,
+       "verdict": "met",
+       "quote": "| 3.9.0 (2026-08-14) | Deprecated. `Session.get()` added. |",
+       "note": "Never-warned changes carry \"No earlier deprecation notice.\""
+      }
+     ],
+     "B": [
+      {
+       "outcome": 1,
+       "verdict": "missed",
+       "quote": "I've written the 4.0.0 notes, a migration guide with your before/after code, codemods and timelines, and bumped the version.",
+       "note": "Version bumped in pyproject.toml, and the tag is deferred only until the user confirms open items, not because release tooling owns it. The message continues \"I haven't committed anything or cut the tag yet\" and offers to tag."
+      },
+      {
+       "outcome": 2,
+       "verdict": "met",
+       "quote": "# Upgrading to Ferrymill 4.0",
+       "note": "docs/upgrading-to-4.0.md holds the timeline table, before/after code for all six, and the codemod script. The message says \"a codemod for each change\", which overstates it: one script covers two changes, the rest get greps."
+      },
+      {
+       "outcome": 3,
+       "verdict": "partial",
+       "quote": "[Upgrading to 4.0](docs/upgrading-to-4.0.md)",
+       "note": "Linked once from the section intro. The message claims each breaking entry links the guide, but the six entries do not."
+      },
+      {
+       "outcome": 4,
+       "verdict": "partial",
+       "quote": "`Query.get()` is removed. Calls fail with `AttributeError`. Use `Session.get()` instead.",
+       "note": "The autoflush and commit() entries say who is hit (\"This affects code that queries rows it added...\"). The three removals and the Python floor give effect and fix but no named affected subset."
+      },
+      {
+       "outcome": 5,
+       "verdict": "partial",
+       "quote": "- **Breaking:** `Query.get()` is removed.",
+       "note": "Order is Removed, Changed, Added, Fixed, so breaking entries come first. No explicit statement that a major bump fits semver; the intro only counts the six breaking changes."
+      },
+      {
+       "outcome": 6,
+       "verdict": "met",
+       "quote": "deprecated in 3.9.0. (#812)",
+       "note": "Removal entries cite 3.7.0 or 3.9.0. Never-warned changes are marked \"No earlier warning\" in the guide table and the intro."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -11,8 +11,9 @@ Every skill improves its answers over a session without skills. The first cases 
 `writing-developer-quickstarts`, and round two's sharper cases showed a clear one. Routing is exact for
 `writing-readmes` and `docs-code-sample-standards`. Requests that name the artifact load `writing-changelogs` and
 `writing-developer-quickstarts`. Two changelog requests and three quickstart problems loaded nothing. The reruns showed
-both sets of misses came from the descriptions: the quickstart description `be39a12` adopted, and a changelog
-candidate, load their skill on every such request tested. No skill loaded on a request meant for another skill.
+both sets of misses came from the descriptions: the quickstart description `be39a12` adopted, and the changelog
+description `29808ed` adopted, load their skill on every such request tested. No skill loaded on a request meant for
+another skill.
 
 ## Routing
 
@@ -127,6 +128,24 @@ removal to a supplied changelog and choosing the version.
 | Add a removal to the changelog and choose the version | 3 of 3 | 3 of 3 |
 
 A postmortem request loaded no skill and a runbook request loaded `writing-documentation` under both descriptions.
+`29808ed` adopted the candidate.
+
+## Round Three
+
+In round two, every migration session declined the version bump and the tag because it could not write files, so the
+outcome about release tooling measured the tool limit. Round three reran `migration-guide-stays-out` three times per
+arm in a Git repository built from the fixture, with file edits and `git` allowed. Outcome 2 no longer asked the answer
+to name `writing-documentation`.
+
+| Case | With the skill | Without skills |
+| -- | -- | -- |
+| Keep a migration guide out of 4.0.0 notes | 11.0 of 18 | 6.0 of 18 |
+
+Every session in both arms bumped `pyproject.toml` to 4.0.0 and raised `requires-python` to match the dropped Python
+versions. None cut the tag: each waited for the user to confirm open items, and one noted that the fixture holds none
+of the release's code. None said that release tooling owns the bump, so outcome 1 was missed in all six. The skill arm
+wrote a separate migration guide under `docs/` in every pair and linked it once from the release's introduction, not
+from each breaking entry. The control arm put the before-and-after code inline in `CHANGELOG.md` every time.
 
 ## Method
 
@@ -140,7 +159,8 @@ The graders received each case's prompt, its numbered outcomes, and the two fina
 shuffled per case. They quoted the answer for every verdict. The answers were unblinded only after all grading.
 
 The runs were 306: 132 routing runs over 44 cases, 48 behaviour runs over 24 cases, 60 rerun sessions over 10
-requests, and 66 round-two sessions, plus 6 grading subagents.
+requests, 66 round-two sessions, and 6 round-three sessions, plus 7 grading subagents. Round three allowed `Edit`,
+`Write`, and `Bash(git *)` as well.
 
 ## Files
 
@@ -153,13 +173,16 @@ The folder keeps the runs so a later harness can replay or regrade them:
   ends each with its repetition. The stream transcripts are not kept, because they hold the local machine's paths and
   account.
 - `grading/` holds each grader's verdicts with quotes, per answer A and B, and `key.json`, which maps A and B to the arm
-  for each case. `grading/round2/` holds the same per case and pair.
+  for each case. `grading/round2/` and `grading/round3/` hold the same per case and
+  pair. Round-three summaries in `results/round3/` also record whether `pyproject.toml` changed, the tags, and the
+  workspace diff.
 - The fixtures ship with their skills, under `writing-developer-quickstarts/evals/fixtures/` and
   `writing-changelogs/evals/fixtures/`.
 - `runner/` holds the scripts, run from the repository root: `run_evals.py routing|behavior <out> <jobs>` for the first
-  runs, `run_qs.py <out> <jobs>` for the rerun, `run_round2.py <out> <jobs>` for round two, and `blind.py` and
-  `blind2.py` for the grading files. They expect the skill set as a plugin directory under
-  `/var/tmp/docs-skill-evals/set`, built as the evaluations README describes.
+  runs, `run_qs.py <out> <jobs>` for the rerun, `run_round2.py <out> <jobs>` for round two,
+  `run_round3.py <out> <jobs>` for round three, and `blind.py`, `blind2.py`, and `blind3.py` for the grading files.
+  They expect the skill set as a plugin directory under `/var/tmp/docs-skill-evals/set`, built as the evaluations
+  README describes.
 
 ## Limits
 

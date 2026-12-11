@@ -39,7 +39,7 @@
       "prompt": "Quick question. Tessera is our CLI that compiles design tokens into platform-specific files. Our getting-started page runs to 14 numbered steps: install Homebrew, install the CLI, create an account, verify your email, run `tessera login`, create a workspace, invite a teammate, install the VS Code extension, create a tokens file, configure a build target, run the build, inspect the output, set up the CI action, and read the theming overview. Is that too long? I don't have a week to spend on this.",
       "behavior": "Audit a quickstart's path from its step list and report in the skill's audit shape, without rewriting the page.",
       "outcomes": [
-        "Reports an audit with a verdict, scope, findings labelled F1 and onward with a tier, unverified points, and next checks, and does not emit a rewritten page.",
+        "Answers whether the path is too long with a verdict, then names the steps that leave it.",
         "Defines the first success as the generated platform file, shown by opening or listing it, not by the build command exiting.",
         "Cuts inviting a teammate, the VS Code extension, the CI action, and the theming overview from the path and names where each belongs instead.",
         "Moves Homebrew, the account, and login into prerequisites the reader can check before the first step.",

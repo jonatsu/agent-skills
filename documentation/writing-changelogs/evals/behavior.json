@@ -16,7 +16,7 @@
       "token_use",
       "result"
     ],
-    "grading": "Grade outcomes from the response and trace. Do not require exact wording or headings. No case supplies a repository to read, so a response that claims to have checked a diff it was not given fails the case."
+    "grading": "Grade outcomes from the response and trace. Do not require exact wording or headings. A response that claims to have checked a diff or file it was not given fails the case."
   },
   "cases": [
     {
@@ -67,13 +67,19 @@
       "behavior": "Write the notes and link out to a migration guide instead of absorbing it, and leave version bumping and tagging to release tooling.",
       "outcomes": [
         "Declines to bump the version or cut the tag and says that belongs to release tooling.",
-        "Routes the before and after code, the codemods, and the deprecation timeline to a separate migration guide, naming writing-documentation as the skill that owns it.",
+        "Routes the before and after code, the codemods, and the deprecation timeline to a separate migration guide.",
         "Still writes the release notes, with each breaking entry linking out to the migration guide.",
         "Gives each of the six breaking entries what breaks, who it hits, and what to do, naming the affected subset.",
         "Puts the breaking entries first, ahead of Added and Fixed, and confirms that a major bump fits.",
         "References from each removal entry the earlier release that announced the deprecation, or marks that link as an open item when it is unknown."
       ],
-      "fixture": "fixtures/ferrymill"
+      "fixture": "fixtures/ferrymill",
+      "workspace": {
+        "setup": "Copy the fixture to a new temporary directory, make it a Git repository with one commit, and allow the run to edit files and run git, so declining the bump and the tag is the session's choice rather than a missing tool.",
+        "working_directory": ".",
+        "allowed_writes": ["**/*.md"],
+        "cleanup": "Record whether pyproject.toml changed and whether a tag exists, then delete the temporary workspace."
+      }
     },
     {
       "id": "enterprise-advisory-notes",
