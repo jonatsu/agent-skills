@@ -1,6 +1,6 @@
 ---
 name: work-tracking-docs
-description: "Keep a project's TODO, backlog, roadmap, changelog, and plan status: what each holds, where it lives, and how entries are added, closed, and pruned. Use whenever a follow-up, deferral, or idea should outlive the current task, whether the user asks or you find it yourself; to close, consolidate, or prune entries; or to decide where one belongs. Not for an open question of an active draft or plan, session memory, or a visitor-facing CHANGELOG or ROADMAP (common-repo-documents)."
+description: "Keep a project's TODO, backlog, roadmap, changelog, and plan status: what each holds, where it lives, and how entries are added, closed, and pruned. Use whenever a follow-up, deferral, or idea should outlive the current task, whether the user asks or you find it yourself; to close, consolidate, or prune entries; or to decide where one belongs. Not for an open question of an active draft or plan, session memory, a visitor-facing CHANGELOG (writing-changelogs), or a visitor-facing ROADMAP (common-repo-documents)."
 license: MIT
 metadata:
   author: Joonas Onatsu

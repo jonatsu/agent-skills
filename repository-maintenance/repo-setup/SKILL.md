@@ -1,6 +1,6 @@
 ---
 name: repo-setup
-description: "Set up a repository's baseline files and hygiene hooks (.gitignore, .editorconfig, .gitattributes, pre-commit with formatter, linter, and secret-scanning hooks). Use before running git init or creating a repository, for a prototype, experiment, or drafting workspace too; when asked to set up, bootstrap, or refresh one; or to add or fix named baseline files or hooks. Not for landing documents alone (common-repo-documents), checker audits (repo-audit), or commits (git-commits-and-recovery)."
+description: "Set up a repository's baseline files and hygiene hooks (.gitignore, .editorconfig, .gitattributes, pre-commit with formatter, linter, and secret-scanning hooks). Use before running git init or creating a repository, for a prototype, experiment, or drafting workspace too; when asked to set up, bootstrap, or refresh one; or to add or fix named baseline files or hooks. Not for a README alone (writing-readmes), other common documents alone (common-repo-documents), checker audits (repo-audit), or commits (git-commits-and-recovery)."
 license: MIT
 metadata:
   author: Joonas Onatsu
