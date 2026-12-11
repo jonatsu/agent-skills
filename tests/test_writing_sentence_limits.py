@@ -2,7 +2,7 @@
 
 `plain-language-writing` holds the canonical procedural and descriptive limits. The other prose skills and the
 agent-facing writing skills restate them, so none depends on an agent also loading `plain-language-writing`.
-`writing-documentation` and `repo-landing-docs` are the exceptions: each requires loading `plain-language-writing`, so
+`writing-documentation` and `common-repo-documents` are the exceptions: each requires loading `plain-language-writing`, so
 neither carries a copy.
 """
 

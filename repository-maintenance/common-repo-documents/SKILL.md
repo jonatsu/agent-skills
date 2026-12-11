@@ -1,5 +1,5 @@
 ---
-name: repo-landing-docs
+name: common-repo-documents
 description: "Choose, write, refresh, or critique a repository's common documents from bundled templates: CONTRIBUTING, SECURITY, CODE_OF_CONDUCT, SUPPORT, GOVERNANCE, FUNDING.yml, ROADMAP, LICENSE, and issue and pull request templates. Use when a repository needs one of these, when deciding which ones a project needs, when they need refreshing, or when someone asks whether one is good. Not for the README (writing-readmes), a standalone quickstart page (developer-quickstart-guide), a CHANGELOG or release notes (writing-changelogs), tutorials, how-tos, references, or runbooks (writing-documentation), for checking whether their claims are still true (documentation-architecture), or for config files and hooks (repo-setup)."
 license: MIT
 compatibility: Requires the plain-language-writing skill, which owns the sentences of every document this skill writes.
@@ -7,7 +7,7 @@ metadata:
   author: Joonas Onatsu
 ---
 
-# Repository Landing Docs
+# Common Repository Documents
 
 Use this skill for the documents a visitor opens with a specific question about a project: how to get a change
 accepted, how to report a vulnerability privately, how they will be treated, where to get help, who decides, where

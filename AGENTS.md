@@ -138,7 +138,7 @@ often, and agents act on these documents. Keep every change passing these checks
   sized to that job, because an agent often loads only one of them. Point to a sibling skill for extra depth,
   never for correctness. When you change a shared rule, update every skill that carries it. The one exception is
   a skill that cannot do its job without a sibling and declares it: it names the sibling in `compatibility` and
-  tells the agent to load it before the step that needs it. `writing-documentation` and `repo-landing-docs`
+  tells the agent to load it before the step that needs it. `writing-documentation` and `common-repo-documents`
   depend on `plain-language-writing` this way, because a document's sentences are that skill's job.
 - Before writing or changing a review skill's report, a Rust code example, or an `ATTRIBUTIONS.md`, read the matching
   section of [docs/skill-conventions.md](docs/skill-conventions.md). The rust-examples check and the attributions hook

@@ -1,6 +1,6 @@
 ---
 name: repo-setup
-description: "Set up a repository's baseline files and hygiene hooks (.gitignore, .editorconfig, .gitattributes, pre-commit with formatter, linter, and secret-scanning hooks). Use before running git init or creating a repository, for a prototype, experiment, or drafting workspace too; when asked to set up, bootstrap, or refresh one; or to add or fix named baseline files or hooks. Not for landing documents alone (repo-landing-docs), checker audits (repo-audit), or commits (git-commits-and-recovery)."
+description: "Set up a repository's baseline files and hygiene hooks (.gitignore, .editorconfig, .gitattributes, pre-commit with formatter, linter, and secret-scanning hooks). Use before running git init or creating a repository, for a prototype, experiment, or drafting workspace too; when asked to set up, bootstrap, or refresh one; or to add or fix named baseline files or hooks. Not for landing documents alone (common-repo-documents), checker audits (repo-audit), or commits (git-commits-and-recovery)."
 license: MIT
 metadata:
   author: Joonas Onatsu
@@ -14,7 +14,7 @@ and explicit user choices take precedence when they conflict with those defaults
 
 This skill owns baseline files and repository-local hygiene hooks. Neighbouring work has its own skill:
 
-- `writing-readmes` owns the README, and `repo-landing-docs` the other common documents, such as `CONTRIBUTING.md`.
+- `writing-readmes` owns the README, and `common-repo-documents` the other common documents, such as `CONTRIBUTING.md`.
 - `repo-audit` audits an established repository's checkers and tracked files.
 - `git-commits-and-recovery` owns commits, branches, recovery, and history rewriting.
 - `git-history-investigation` answers history questions, and `using-git-worktrees` covers worktrees.
@@ -34,7 +34,7 @@ This skill owns baseline files and repository-local hygiene hooks. Neighbouring 
 - **Targeted change:** add or revise named baseline files or hooks. Inspect only the affected files, their consumers,
   and the repository's existing conventions. A request for one file is not a request for an audit.
 - **Bootstrap:** establish a baseline in a new or nearly empty repository. Load `writing-readmes` for its README and
-  `repo-landing-docs` for its other common documents. When the project records neither a quality bar nor a
+  `common-repo-documents` for its other common documents. When the project records neither a quality bar nor a
   decision to go without one, offer to set one while the scope is agreed: through `defining-goals` when the
   project's goals are being set, or with `project-quality`'s Set the bar mode otherwise. Without either skill, ask
   which qualities matter most and record a check for each where the user chooses. A split from an existing
@@ -64,7 +64,7 @@ available, or agree its home before creating the first one.
 
 Use assets as starting points after inspecting the repository. The README belongs to the `writing-readmes` skill,
 and the other common documents (LICENSE, CONTRIBUTING, SECURITY, CODE_OF_CONDUCT, the issue and pull request
-templates, and their kin) to the `repo-landing-docs` skill. Each holds its templates. On a bootstrap or refresh, load
+templates, and their kin) to the `common-repo-documents` skill. Each holds its templates. On a bootstrap or refresh, load
 them for those files.
 
 - `.gitignore`: Retrieve the applicable official GitHub template and adapt it to confirmed generated files.

@@ -112,7 +112,7 @@
         "Moves the API reference and the 40-row configuration table to a documentation site or generated reference, with a link.",
         "States that overflow is relocated and never deleted, and keeps the licence as a one-line pointer to a `LICENSE` file inside the repository.",
         "Adds a place for why this library and not the alternatives, but fills it only from facts the maintainer gives, and asks for them otherwise.",
-        "Routes the writing of the relocated community files to `repo-landing-docs` instead of drafting them here."
+        "Routes the writing of the relocated community files to `common-repo-documents` instead of drafting them here."
       ]
     }
   ]

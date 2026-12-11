@@ -16,7 +16,7 @@ to travel with it: keep `LICENSE.upstream-netbird` with the skill.
 
 Formerly adapted: the README project-type taxonomy, its section-by-audience matrix, and the audience templates. The
 upstream "Reviewing" task also prompted a README staleness check. The current skill carries none of it; the
-`repo-landing-docs` skill carries the adapted material.
+`common-repo-documents` skill carries the adapted material.
 
 ### azu and contributors: Secretlint
 

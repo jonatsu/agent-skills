@@ -1,6 +1,6 @@
 ---
 name: writing-readmes
-description: "Write, rewrite, or audit a repository's README so a stranger learns what the project is, whether it fits, and how to start, with every command and claim checked against the code. Use for a new README, one that reads flat, template-filled, or confusing, one for an internal, personal, or configuration repository, a monorepo root README, or a request to judge whether a README is good. Not for a GitHub profile README, CONTRIBUTING, SECURITY, and other community files (repo-landing-docs), a standalone quickstart (developer-quickstart-guide), a changelog (writing-changelogs), or a docs site and its landing page (documentation-architecture)."
+description: "Write, rewrite, or audit a repository's README so a stranger learns what the project is, whether it fits, and how to start, with every command and claim checked against the code. Use for a new README, one that reads flat, template-filled, or confusing, one for an internal, personal, or configuration repository, a monorepo root README, or a request to judge whether a README is good. Not for a GitHub profile README, CONTRIBUTING, SECURITY, and other community files (common-repo-documents), a standalone quickstart (developer-quickstart-guide), a changelog (writing-changelogs), or a docs site and its landing page (documentation-architecture)."
 license: MIT
 compatibility: Requires the plain-language-writing skill, which owns the sentences of the README. The bundled audit script needs bash 3.2 or later.
 metadata:
@@ -19,7 +19,7 @@ outcome, so do not write that decision away.
 You own the README file: drafting, rewriting, refreshing, and critiquing it. Send the neighbouring jobs to their
 skills, and link their files from the README in one line each.
 
-- `repo-landing-docs` owns `CONTRIBUTING.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md`, `SUPPORT.md`, `GOVERNANCE.md`,
+- `common-repo-documents` owns `CONTRIBUTING.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md`, `SUPPORT.md`, `GOVERNANCE.md`,
   `ROADMAP.md`, `FUNDING.yml`, and the issue and pull request templates.
 - `developer-quickstart-guide` owns a standalone quickstart page. The README keeps a short example that shows the
   project working and links the quickstart.

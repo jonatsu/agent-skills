@@ -40,4 +40,4 @@ the format's own.
 - Version: read on or before 2026-09-09
 
 The skill supplied ideas behind the entry rules for a maintained changelog, which came to this skill from
-`repo-landing-docs`. Nothing was copied.
+`common-repo-documents`. Nothing was copied.

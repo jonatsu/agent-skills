@@ -1,6 +1,6 @@
 ---
 name: work-tracking-docs
-description: "Keep a project's TODO, backlog, roadmap, changelog, and plan status: what each holds, where it lives, and how entries are added, closed, and pruned. Use whenever a follow-up, deferral, or idea should outlive the current task, whether the user asks or you find it yourself; to close, consolidate, or prune entries; or to decide where one belongs. Not for an open question of an active draft or plan, session memory, or a visitor-facing CHANGELOG or ROADMAP (repo-landing-docs)."
+description: "Keep a project's TODO, backlog, roadmap, changelog, and plan status: what each holds, where it lives, and how entries are added, closed, and pruned. Use whenever a follow-up, deferral, or idea should outlive the current task, whether the user asks or you find it yourself; to close, consolidate, or prune entries; or to decide where one belongs. Not for an open question of an active draft or plan, session memory, or a visitor-facing CHANGELOG or ROADMAP (common-repo-documents)."
 license: MIT
 metadata:
   author: Joonas Onatsu
@@ -48,7 +48,7 @@ rejected alternatives. A decision no document owns, such as a declined third-par
 declined or decided list where one exists, never to the TODO.
 
 When multi-session work has no working notes, a short checkpoint at the top of the TODO says where the work
-stands and what comes next. `writing-changelogs` owns the format of a CHANGELOG, and `repo-landing-docs`
+stands and what comes next. `writing-changelogs` owns the format of a CHANGELOG, and `common-repo-documents`
 that of a ROADMAP written for visitors.
 
 ## Add an Entry

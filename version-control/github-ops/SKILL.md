@@ -229,7 +229,7 @@ Skip it for PR, issue, or repository work that never reaches a workflow.
 ## Configure Repository Files and Settings
 
 This skill owns the GitHub-only configuration of a repository: `CODEOWNERS`, `.github/dependabot.yml`, the
-workflows above, and settings changed through the API. `repo-landing-docs` owns the common repository documents,
+workflows above, and settings changed through the API. `common-repo-documents` owns the common repository documents,
 such as `SECURITY.md`. `repo-setup` owns the local configuration files and hooks.
 
 - **`CODEOWNERS`:** GitHub reads it from `.github/`, the root, or `docs/`, and uses the first one it finds. The

@@ -302,17 +302,17 @@ The agreed lineup, all in `documentation/` except where noted:
 - **`docs-code-sample-standards`**, from upstream: execution tiers for samples, copy-paste safety, and who fixes a
   broken sample. It takes the depth of `writing-documentation`'s "Examples and Commands". Make cross-language
   parity optional.
-- **`writing-common-repo-documents`**, renamed from `repo-landing-docs`, staying in `repository-maintenance/`:
-  CONTRIBUTING, SECURITY, CODE_OF_CONDUCT, SUPPORT, GOVERNANCE, FUNDING, LICENSE, issue and pull request
-  templates, and ROADMAP. Update `work-tracking-docs`' pointer for the CHANGELOG format.
+- **`common-repo-documents`**, renamed from `repo-landing-docs`, staying in `repository-maintenance/`: choosing,
+  writing, refreshing, and critiquing CONTRIBUTING, SECURITY, CODE_OF_CONDUCT, SUPPORT, GOVERNANCE, FUNDING,
+  LICENSE, issue and pull request templates, and ROADMAP. The name carries no job word, because its job spans
+  choosing, writing, and maintaining the files. Update `work-tracking-docs`' pointer for the CHANGELOG format.
 
 Land each slice in its own commit, with exclusions in every description it touches and evals adapted from
 upstream where they exist. Do each rename in its own commit with every reference in this repository; dated records
 under `docs/` keep the old names. In order:
 
-1. Add `writing-readmes`, then rename and shrink `repo-landing-docs`.
-2. Add `docs-code-sample-standards`.
-3. Rename `developer-quickstart-guide`.
+1. Add `docs-code-sample-standards`.
+2. Rename `developer-quickstart-guide`.
 
 Each slice updates its row in `writing-documentation`'s routing table in the same commit.
 
