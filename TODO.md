@@ -109,6 +109,17 @@ is unknown; it is installed through mise but has no version set. Candidate fixes
 
 Until then, `AGENTS.md` tells agents to commit only when no subagent is editing the checkout.
 
+## Scenario Walk of a Design Against Real Use
+
+On 2026-12-13, an image-upgrade recipe in openwrt-buildtools refused its normal case: its design stopped on any
+difference between the router and the model, but an upgrade normally runs when the model has changed since the last
+push. Every review had checked the code against the design, and none checked the design against the system's
+realistic state when the command runs. That repository's `AGENTS.md` ("Checks") now requires such a walk for recipes
+that reach a router. Consider making it a step of `review/architecture-review` (and perhaps `change-review`): walk each
+command or flow through its realistic preconditions, such as pending changes, version skew between components, an
+interrupt, and a rollback, and judge whether the design's rules serve the normal case. Closes when the skill carries
+the step, or I decide the repository rule is enough.
+
 ## `ci-cd-pipelines` Matrix Job-Name Length Unverified
 
 A Codex co-review on 2026-12-08 said long `parallel:matrix` values, such as image digests, can push a GitLab job name
