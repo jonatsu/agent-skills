@@ -6,7 +6,7 @@ The companion worked plan is bundled with the `implementation-planning` skill. L
 through the available skill catalog, not a neighboring installation path.
 
 Status: accepted within this example; once implemented, the code wins and this design follows it.
-Format: arc42; no repository design convention exists. Open items: none.
+Format: arc42, agreed with the user; no repository design convention exists. Open items: none.
 
 ## 1. Introduction and Goals
 

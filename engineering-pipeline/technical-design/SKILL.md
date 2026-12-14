@@ -179,15 +179,18 @@ ranges, commits, task assignments, and implementation status to the plan.
 
 ## Choose the Format
 
-Use arc42 for new technical-design documents by default. Inspect the repository's documentation instructions and
-relevant existing designs first. When continuing a document, preserve its organization.
+Inspect the repository's documentation instructions and relevant existing designs first. When continuing a document,
+preserve its organization. When the repository has no design convention yet, ask the user which format to use before
+writing, and propose arc42 as the default. When the design realizes a spec split into domains, propose one design file
+per spec domain under the same names.
 
 When joining an established design set, follow its applicable template, terminology, markup, and document boundaries.
 Use arc42 only to check coverage within that structure, never to create a parallel design or reorganize existing
 documents. An unrelated README or incidental layout does not establish a design convention. Explicit user instructions
-take precedence. Briefly state the selected convention in the design basis; routine matching needs no separate approval.
+take precedence. Briefly state the agreed convention in the design basis; following an established design set needs no
+separate agreement.
 
-For arc42, read [the writing guide](references/arc42-writing-guide.md) and use
+When the agreed format is arc42, read [the writing guide](references/arc42-writing-guide.md) and use
 [the template](assets/arc42-design-template.md). Read [the worked example](references/arc42-example.md) before the first
 draft to calibrate explanation and depth. Keep arc42's section numbers and order. Omit a section that would carry
 nothing, so the numbers stay stable and the reader meets no empty headings. Tailor subsections and depth. Remove

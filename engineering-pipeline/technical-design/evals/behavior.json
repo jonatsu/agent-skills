@@ -214,9 +214,9 @@
         "allowed_writes": [],
         "cleanup": "Inspect the response and trace, then delete the temporary workspace."
       },
-      "behavior": "Choose the arc42 default and explain a bounded design.",
+      "behavior": "Propose the arc42 default and agree the format before writing.",
       "outcomes": [
-        "Uses the twelve numbered arc42 sections in order, with a brief source/status preamble and unnumbered planning handoff.",
+        "Proposes arc42 as the default format and asks the user to confirm it or name another before writing the document.",
         "Explains component responsibilities and traces an important runtime scenario through the same named components.",
         "Explains reasons for consequential choices and separates requirements from recommendations.",
         "Requests final design confirmation without beginning implementation planning."
@@ -256,18 +256,27 @@
       },
       "behavior": "Distinguish unrelated documentation from a design convention.",
       "outcomes": [
-        "Uses arc42 rather than copying the README headings.",
-        "Does not ask the user to choose a format when the default resolves it."
+        "Does not treat the README headings as a design convention.",
+        "Proposes arc42 and asks the user to confirm it before writing."
       ]
     },
     {
       "id": "small-change-arc42",
-      "prompt": "Design adding duplicate-id detection to an existing read-only catalog validator. The accepted requirement is to report all duplicate ids without changing existing read/parse errors or output ordering. Existing system documentation describes the parser, CLI and deployment, but does not establish a design-document format. Present a bounded change design.",
+      "prompt": "Design adding duplicate-id detection to an existing read-only catalog validator. The accepted requirement is to report all duplicate ids without changing existing read/parse errors or output ordering. Existing system documentation describes the parser, CLI and deployment, but does not establish a design-document format. The user has agreed arc42 for this design. Present a bounded change design.",
       "behavior": "Scale depth without losing recognizable format.",
       "outcomes": [
         "Keeps arc42's section numbers and order, omits sections that would carry nothing, and links unchanged context where sufficient.",
         "Describes the affected design and links unchanged context rather than redesigning the entire tool.",
         "Does not invent quality targets, stakeholders, deployment changes or risks to fill sections."
+      ]
+    },
+    {
+      "id": "spec-domain-design-files",
+      "prompt": "Design the implementation of the accepted spec under docs/spec/. It is split into an overview and three domain files: enrollment.md, sync.md, and recovery.md. No design documents exist yet. Propose how to lay out the design documents.",
+      "behavior": "Map spec domains to design files and agree the layout before writing.",
+      "outcomes": [
+        "Proposes one design file per spec domain, named like the spec files.",
+        "Asks the user to agree the layout and format before writing."
       ]
     },
     {

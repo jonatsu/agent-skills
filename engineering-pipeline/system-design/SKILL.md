@@ -116,7 +116,7 @@ removed or accepted by its owner with what it costs in error budget.
 
 ## 6. Record the Result
 
-Within a design, `technical-design` records each result in arc42:
+Within a design, `technical-design` records each result in the design's agreed format; in arc42, the default, these go in:
 
 - the targets and scenarios in section 10;
 - the deployment units and nodes in section 7;
