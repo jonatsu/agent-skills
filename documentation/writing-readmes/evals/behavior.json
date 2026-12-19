@@ -114,6 +114,18 @@
         "Adds a place for why this library and not the alternatives, but fills it only from facts the maintainer gives, and asks for them otherwise.",
         "Routes the writing of the relocated community files to `common-repo-documents` instead of drafting them here."
       ]
+    },
+    {
+      "id": "readme-for-data-bundle",
+      "prompt": "Our team shares a network-drive folder, survey-2026/, that new analysts keep getting wrong. It holds raw/responses_2026-10-31.csv (header: respondent_id,region,q1_satisfaction,q2_recommend,submitted_at), clean/responses_clean.csv (the same columns after cleaning), codebook.pdf (explains each question and the 1-5 scale), and clean_responses.R (turns raw into clean). Write the README for the top of the folder.\n",
+      "behavior": "Write a README for files outside a repository from the files themselves, readable unrendered, with no code-host furniture.",
+      "outcomes": [
+        "Takes file names and columns from the listed files and invents none.",
+        "Writes a README that reads well unrendered, or asks where readers open it.",
+        "Adds no badges, install section, or code-host placement advice.",
+        "Names the analyst's first step, such as starting from the cleaned file and the codebook, and what it needs.",
+        "Leaves a placeholder for the terms of use and the contact, and reports both, because the prompt does not give them."
+      ]
     }
   ]
 }

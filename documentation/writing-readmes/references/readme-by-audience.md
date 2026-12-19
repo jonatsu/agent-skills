@@ -20,24 +20,27 @@ repository, pick the matching template under `assets/`, and keep only the sectio
   runbooks. Template: `assets/README.internal.template.md`.
 - **Configuration**: XDG config directories, dotfiles, script folders. The reader is future you, probably confused, asking
   "what is this?". Template: `assets/README.config.template.md`.
+- **Files**: a shared folder, dataset, archive, or shipped bundle outside a code repository. The reader found or received
+  the files and asks what they are and where to start. Template: `assets/README.files.template.md`.
 
 When the type is unclear, ask. Default to the generic `assets/README.template.md` rather than assuming open source.
 
 ## Section matrix
 
-| Section | Open source | Personal | Internal | Configuration |
-| -- | -- | -- | -- | -- |
-| Name and description | Yes | Yes | Yes | Yes |
-| Badges | Yes | Optional | No | No |
-| Status | Yes | Optional | Owner and on-call | Last reviewed |
-| Installation | Yes | Yes | Yes | No |
-| Usage and examples | Yes | Yes | Yes | Brief |
-| What's here | No | No | No | Yes |
-| How to extend | No | No | Optional | Yes |
-| Contributing | Pointer | Optional | Pointer | No |
-| License | Pointer | Optional | No | No |
-| Architecture | Optional | No | Yes | No |
-| Gotchas and notes | Optional | Optional | Yes | Yes |
+| Section | Open source | Personal | Internal | Configuration | Files |
+| -- | -- | -- | -- | -- | -- |
+| Name and description | Yes | Yes | Yes | Yes | Yes |
+| Badges | Yes | Optional | No | No | No |
+| Status | Yes | Optional | Owner and on-call | Last reviewed | Version or date |
+| Installation | Yes | Yes | Yes | No | No |
+| Usage and examples | Yes | Yes | Yes | Brief | First step |
+| What's here | No | No | No | Yes | Yes |
+| Where it came from | No | No | No | No | Yes |
+| How to extend | No | No | Optional | Yes | No |
+| Contributing | Pointer | Optional | Pointer | No | No |
+| License | Pointer | Optional | No | No | Terms of use |
+| Architecture | Optional | No | Yes | No | No |
+| Gotchas and notes | Optional | Optional | Yes | Yes | Optional |
 
 **Pointer** means one line naming the file and linking it, never a section body. Contribution guidelines and licence
 text live in `CONTRIBUTING.md` and `LICENSE`, and restating them here creates two copies that drift.

@@ -1,6 +1,6 @@
 ---
 name: writing-readmes
-description: "Write, rewrite, or audit a repository's README so a stranger learns what the project is, whether it fits, and how to start, with every command and claim checked against the code. Use for a new README, one that reads flat, template-filled, or confusing, one for an internal, personal, or configuration repository, a monorepo root README, or a request to judge whether a README is good. Not for a GitHub profile README, CONTRIBUTING, SECURITY, and other community files (common-repo-documents), a standalone quickstart (writing-developer-quickstarts), a changelog (writing-changelogs), or a docs site and its landing page (documentation-architecture)."
+description: "Write, rewrite, or audit a README so a stranger learns what the project or files are, whether they fit, and how to start, with every command and claim checked against its source. Use for a new README, one that reads flat, template-filled, or confusing, one for an internal, personal, or configuration repository, a monorepo root README, a README for a folder, dataset, archive, or shipped bundle outside a repository, or a request to judge whether a README is good. Not for a GitHub profile README, CONTRIBUTING, SECURITY, and other community files (common-repo-documents), a standalone quickstart (writing-developer-quickstarts), a changelog (writing-changelogs), or a docs site and its landing page (documentation-architecture)."
 license: MIT
 compatibility: Requires the plain-language-writing skill, which owns the sentences of the README. The bundled audit script needs bash 3.2 or later.
 metadata:
@@ -9,7 +9,8 @@ metadata:
 
 # Writing READMEs
 
-A README is a repository's landing page and its router. In about ten seconds it tells a stranger what the project is
+A README is the landing page and router for whatever it sits beside: a repository, a package, a folder of files, a
+dataset, or a downloaded bundle. In about ten seconds it tells a stranger what the project is
 and whether it is for them, then shows it working, gets them started, and points onward. Judge it as a landing page,
 never as documentation that must be complete. A reader who decides not to use the project has reached a correct
 outcome, so do not write that decision away.
@@ -67,10 +68,10 @@ Never judge from memory of what good READMEs look like.
 
 1. Read the README in full and note where you got confused. Your first-read confusion is the nearest thing you have to
    a cold reader.
-2. Run `bash scripts/readme-audit.sh <repository-root>`, with the path relative to this skill's folder. It reports a
-   shadowed copy, size, the heading tree, words before the first code block, badges, images without alt text, raw HTML,
-   broken relative links, leftover placeholders, and a hand-written contents list. It reports facts. A section count of
-   25 is a question to answer, not a verdict.
+2. Run `bash scripts/readme-audit.sh <repository-root or README file>`, with the path relative to this skill's
+   folder. It reports a shadowed copy, size, the heading tree, words before the first code block, badges, images
+   without alt text, raw HTML, broken relative links, leftover placeholders, and a hand-written contents list. It
+   reports facts. A section count of 25 is a question to answer, not a verdict.
 3. Read the repository around the README: manifests for the real runtime requirements, the licence file, recent commit
    dates, and whether the examples it names exist on disk.
 4. When you can browse, open the package registry page and compare it with the code host's render. The registry page
@@ -102,8 +103,8 @@ plausible transcript. State no statistic you cannot source, and promise no perce
 
 ## Choose the Shape
 
-Classify the repository, then start from its template in `assets/`. When the type is unclear, ask, and default to the
-generic template rather than assuming open source.
+Classify what the README describes, then start from its template in `assets/`. When the type is unclear, ask, and
+default to the generic template rather than assuming open source.
 
 | Repository | Reader | Template |
 | -- | -- | -- |
@@ -111,6 +112,7 @@ generic template rather than assuming open source.
 | Internal service or tool | A new teammate who needs setup and runbooks | `README.internal.template.md` |
 | Personal project or portfolio piece | Future you, and visitors | `README.personal.template.md` |
 | Configuration directory, dotfiles, scripts | Future you, probably confused | `README.config.template.md` |
+| Folder, dataset, archive, or shipped bundle | Someone who found or received the files | `README.files.template.md` |
 | Unclear | Unknown | `README.template.md` |
 
 [references/readme-by-audience.md](references/readme-by-audience.md) holds the section matrix per type and, for a public
@@ -123,6 +125,24 @@ Where the repository already has documentation, infer its conventions first: hea
 decoration. Two documents make a convention, and one is a coincidence. An evidenced house convention outranks this
 skill's defaults for anything it covers, because consistency across a project serves a reader more than one improved
 page.
+
+## Outside a Repository
+
+When the README describes files outside a code repository, such as a shared folder, a dataset, an archive, or a bundle
+shipped to a customer, keep every other rule and change these. Wherever this skill says repository, read the material
+the README sits beside.
+
+- **Evidence.** List the folder or archive, open each file the README names, and read the source of any data it
+  describes.
+- **Claims.** Check each claim against those files: a file name, a count, a column, a format, a version, or a checksum.
+  Where nothing installs, run the reader's first step instead, such as extracting, opening, or loading the data, and
+  record what that step needs.
+- **Shape.** Start from `assets/README.files.template.md`.
+- **Rendering.** Find out where the reader opens it. A file browser or a text editor shows the raw text, so write
+  Markdown that reads well unrendered, or a `README.txt` where the files around it are plain text. Leave out badges,
+  raw HTML, and images that need a renderer.
+- **Placement.** Put it at the top of the folder or archive it describes. The code-host placement rules in "Write for a
+  Stranger" don't apply.
 
 ## Write for a Stranger
 
@@ -157,8 +177,8 @@ than parking it last, because a parked item reappears as scope.
 - Is there evidence it works before the install instructions, and is every example real, with verified output?
 - Does the README state what the project does not do, and its status as the reader needs it?
 - Does a reader reach a working result by the shortest path shown, without leaving the page?
-- Does every section map to a reader question, and are Contributing, Changelog, and License one-line pointers to the
-  file where each lives?
+- Does every section map to a reader question, and are Contributing, Changelog, and License, where each exists,
+  one-line pointers to the file where each lives?
 - Is every claim verified, or named as unverified with the reason?
 - Is every placeholder replaced by a sourced fact, or left and named in your report?
 - Is each device present because the user asked for it or the surrounding documentation already uses it, and did you

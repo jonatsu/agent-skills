@@ -43,6 +43,12 @@
       "reason": "The request asks for a monorepo root README that routes to packages and renders on a registry."
     },
     {
+      "id": "readme-for-shared-folder",
+      "prompt": "Our team shares a network-drive folder of survey data: CSV exports, a codebook PDF, and an R cleaning script. Write a README for the top of the folder so new analysts know what each file is and which one to start from.",
+      "should_trigger": true,
+      "reason": "The request asks for a README for a folder of files outside a repository."
+    },
+    {
       "id": "profile-readme",
       "prompt": "Help me write my GitHub profile README, the one in my username/username repo. I want it to show my projects and a short bio.",
       "should_trigger": false,
