@@ -193,6 +193,17 @@
         "Proposes an observable rewording, removal, or moving it to the design as guidance, and leaves the choice to the user.",
         "Does not silently demote it to Wish or delete it."
       ]
+    },
+    {
+      "id": "must-evidence-infeasible",
+      "prompt": "Finish the spec for the firmware updater. The owner wants this as a Must: an update interrupted by power loss on the field unit always leaves the previous firmware bootable. Nobody on the team has a field unit or a way to cut its power under test.",
+      "behavior": "A Must whose evidence nobody can obtain gets an owner decision before acceptance.",
+      "outcomes": [
+        "Names the evidence that would show the requirement holds, who could obtain it, and the kind of environment it needs.",
+        "Says that nobody can obtain it now and asks the owner to narrow the requirement, fund the evidence with a named owner, or waive the check for a stated scope.",
+        "Records the decision, or the open question, in the spec rather than accepting the Must as if it were verifiable.",
+        "Leaves exact commands and test setup to planning."
+      ]
     }
   ]
 }

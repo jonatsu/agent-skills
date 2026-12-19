@@ -266,6 +266,8 @@ Before handing the design to implementation planning, check that:
   behavior, journeys, or acceptance no spec covers;
 - consequential requirements map to system guarantees without invented product policy;
 - every consequential guarantee carries a priority, inherited from its requirements or confirmed by the owner;
+- each Must guarantee names the evidence that will show it holds, who can obtain it, and the kind of environment, or
+  records the owner's decision to narrow it, fund the evidence, or waive the check;
 - consequential behavior and architecture no longer require invention;
 - the "Settle System Qualities" step ran, or the design basis says why no quality target changes;
 - responsibilities, interfaces, and state or data flows agree;

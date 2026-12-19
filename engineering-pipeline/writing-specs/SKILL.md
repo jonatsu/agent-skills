@@ -173,6 +173,12 @@ Spend acceptance criteria by priority. Every Must has criteria whose evidence co
 not one convenient case. A Should has criteria where a breach would otherwise go unnoticed, and a Wish is judged from
 its own wording.
 
+Before acceptance, record for each Must the evidence that can show it holds, who can obtain it, and the kind of
+environment it needs, such as the target hardware or a production-like load; planning chooses the exact commands and
+setup. When nobody can obtain that evidence, the owner decides: narrow the requirement, fund the evidence with a named
+owner and what it waits on, or waive the named check for a stated scope. Record the decision in the spec, so the plan
+and the conformance review carry it.
+
 Trace each goal in the draft or request to the acceptance criteria that prove it. A goal with no criterion, or a
 criterion that serves no goal, is an open question for the user.
 
@@ -242,6 +248,8 @@ Before asking for acceptance or reporting a review, check each item below.
 - each requirement carries a priority, and a test or conformance review can show that it holds;
 - no requirement restates a case another one already yields, unless the case must bind on its own;
 - each requirement a revision adds cites the source or consequence that needs it;
+- each Must names its evidence, who obtains it, and the kind of environment, or records the owner's decision to
+  narrow it, fund the evidence, or waive the check;
 - important success, error, denial, interruption, and recovery behavior is settled;
 - acceptance criteria cover the consequential behavior without merely restating it;
 - requirements do not contradict each other or verified external constraints;
