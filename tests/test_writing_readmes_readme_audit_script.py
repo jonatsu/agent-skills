@@ -137,6 +137,24 @@ class ReadmeAuditTests(unittest.TestCase):
         self.assertEqual(_line(result.stdout, "FILE:"), f"FILE: {repo}/.github/README.md")
         self.assertIn(f"SHADOWED: {repo}/README.md is never rendered", result.stdout)
 
+    def test_plain_text_readme_is_found_when_no_markdown_readme_exists(self) -> None:
+        folder = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, folder)
+        _write(folder / "README.txt", "# Survey data\n")
+        result = self._run(str(folder))
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(_line(result.stdout, "FILE:"), f"FILE: {folder}/README.txt")
+
+    def test_markdown_readme_wins_over_a_plain_text_one_without_a_shadow_warning(self) -> None:
+        folder = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, folder)
+        _write(folder / "README.md", "# Markdown\n")
+        _write(folder / "README.txt", "# Plain\n")
+        result = self._run(str(folder))
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(_line(result.stdout, "FILE:"), f"FILE: {folder}/README.md")
+        self.assertNotIn("SHADOWED", result.stdout)
+
     def test_relative_links_resolve_from_the_readme_directory(self) -> None:
         repo = Path(tempfile.mkdtemp())
         self.addCleanup(shutil.rmtree, repo)

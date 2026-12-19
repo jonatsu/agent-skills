@@ -134,9 +134,14 @@ the README sits beside.
 
 - **Evidence.** List the folder or archive, open each file the README names, and read the source of any data it
   describes.
+- **Positioning.** Skip the three candidate one-liners, the alternatives, manifests, commit dates, and the registry
+  render, unless the material has a counterpart. Ask instead where the files came from, who keeps them current, and
+  whether a newer or official copy exists.
 - **Claims.** Check each claim against those files: a file name, a count, a column, a format, a version, or a checksum.
   Where nothing installs, run the reader's first step instead, such as extracting, opening, or loading the data, and
   record what that step needs.
+- **Critique.** Judge the reader's first step and what it needs, in place of an install run and a copyable command.
+  The audit script's hints about commands, installing, and registries assume a code project; read them as questions.
 - **Shape.** Start from `assets/README.files.template.md`.
 - **Rendering.** Find out where the reader opens it. A file browser or a text editor shows the raw text, so write
   Markdown that reads well unrendered, or a `README.txt` where the files around it are plain text. Leave out badges,

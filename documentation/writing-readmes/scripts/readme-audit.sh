@@ -6,7 +6,8 @@
 # Usage:
 #   readme-audit.sh [path]
 #
-#   path  a README file, or a repository root to search for README.md in .github/, the root, and docs/ (default: .)
+#   path  a README file, or a directory to search for README.md in .github/, the root, and docs/, then for
+#         README.txt or README at the root (default: .)
 #
 # Read-only: the script reads files and writes only to standard output.
 # Exit codes: 0 ok, 1 no README found, 64 invalid usage.
@@ -44,7 +45,16 @@ if [[ -d "${target}" ]]; then
     fi
   done
   if [[ -z "${file}" ]]; then
-    echo "NO README FOUND under ${root} (.github/, root, docs/)"
+    # A folder outside a code repository often keeps a plain-text README at its top.
+    for candidate in "${root}/README.txt" "${root}/README"; do
+      if [[ -f "${candidate}" ]]; then
+        file="${candidate}"
+        break
+      fi
+    done
+  fi
+  if [[ -z "${file}" ]]; then
+    echo "NO README FOUND under ${root} (.github/, root, docs/, or README.txt or README at the root)"
     exit 1
   fi
 elif [[ -f "${target}" ]]; then
