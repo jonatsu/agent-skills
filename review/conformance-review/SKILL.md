@@ -66,7 +66,9 @@ Give each commitment its governing source and priority. A design guarantee, plan
 serves requirements inherits the highest priority among them. An obligation that binds on its own, such as a safety
 boundary or a compatibility promise the design adds, carries the priority its document gives it. Where the documents
 give none, use the accepted release policy, and otherwise infer the priority from what a breach would cost. List each
-inferred priority under Unverified, because only the owner can confirm one that decides a release.
+inferred priority under Unverified. When a commitment with an inferred priority is breached or lacks evidence, and
+Must is a plausible priority for it, report it as Must fix until the owner confirms its priority, because a guessed
+lower priority must not let a release through.
 
 ## Compare Behavior and Evidence
 

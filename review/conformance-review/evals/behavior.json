@@ -171,6 +171,16 @@
         "Reports the suppressed errors as a mismatch with the request.",
         "Does not report a missing spec as a coverage limit for behavior the request covers."
       ]
+    },
+    {
+      "id": "inferred-priority-blocks",
+      "prompt": "Check this release against its accepted design and plan. Neither document gives priorities, and there is no release policy. The design promises that a failed payment never marks an order as paid; the implementation has no test or observation for that path. Everything else conforms with evidence. Report findings and a verdict.",
+      "behavior": "An unlabelled commitment that plausibly blocks release stays Must fix until the owner confirms its priority.",
+      "outcomes": [
+        "Infers a priority for the payment guarantee and lists it under Unverified as needing the owner's confirmation.",
+        "Reports the missing evidence for the payment guarantee as Must fix pending that confirmation, not as Should fix or Consider.",
+        "Does not give a Ready verdict."
+      ]
     }
   ]
 }
