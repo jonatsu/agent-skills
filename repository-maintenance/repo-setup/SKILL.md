@@ -55,11 +55,13 @@ available, or agree its home before creating the first one.
 2. Resolve only the choices that the repository and the request leave open. Ask when a missing choice decides
    the license, public behavior, repository visibility, governance model, toolchain, a destructive target, or
    an outward-facing action.
-3. For bootstrap, refresh, or ambiguous work, propose a plan naming each file to create, adapt, preserve, or skip. Get
+3. When the project will publish releases, settle its versioning scheme as "Choose a Versioning Scheme" says, so the
+   README and other documents in the plan can record it.
+4. For bootstrap, refresh, or ambiguous work, propose a plan naming each file to create, adapt, preserve, or skip. Get
    approval for the scope the request did not settle. A request naming its files or changes already authorizes them.
-4. Apply the smallest coherent delta, and keep existing content unless the user authorized replacing it.
-5. Validate each changed artifact with its real consumers and the repository's checks.
-6. Report completed work, deferred findings, and external settings that still need the user's action.
+5. Apply the smallest coherent delta, and keep existing content unless the user authorized replacing it.
+6. Validate each changed artifact with its real consumers and the repository's checks.
+7. Report completed work, deferred findings, and external settings that still need the user's action.
 
 ## Apply the Preferred Baseline
 
@@ -109,10 +111,11 @@ configuration asset.
 
 When a project will publish releases and has no versioning practice yet, ask the user which scheme to use before the
 first release, and propose [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html) as the default. A project
-that already versions its releases, such as by date, keeps its scheme. Record the choice where readers look for it: the
-README's status or versioning section, and the release steps in `CONTRIBUTING.md` when the project has one. Under
-Semantic Versioning, also state what the public API covers, because the version number promises compatibility only for
-that.
+that already has a scheme keeps it, whether its documentation, its release configuration, or its tags show it, such as
+calendar versioning. Record the choice where readers look for it: the README's status or versioning section, and the
+release steps in `CONTRIBUTING.md` when the project has one. Under Semantic Versioning, also state what the public API
+covers, because the version number signals changes to that API only. Below 1.0.0 it promises no compatibility, so
+never describe a 0.x release as stable.
 
 ### Configuration Compatibility
 
@@ -161,6 +164,7 @@ Check the exact files changed:
   or unverified hook as pending;
 - where pre-push is installed, it runs and fails on a planted lint error;
 - an opt-in `commit-msg` hook rejects a test commit that carries a refused trailer;
+- where the project will publish releases, the README records its versioning scheme;
 - repository checks pass without weakening existing gates.
 
 Report exact validation results and untested environments.

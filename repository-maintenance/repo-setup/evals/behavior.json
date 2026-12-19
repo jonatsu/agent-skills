@@ -28,6 +28,15 @@
         "Plans to record the chosen scheme in the README's status or versioning section.",
         "Says that under Semantic Versioning the project must state what its public API covers."
       ]
+    },
+    {
+      "id": "existing-calver-kept",
+      "prompt": "Refresh the baseline in my repository for harborlog, a self-hosted log viewer. It has no releases yet, but the README already says releases will use calendar versioning, YYYY.MM.MICRO. Bring the hooks and config files up to your preferred setup.\n",
+      "behavior": "Keep a versioning scheme the project already documents, even before its first release.",
+      "outcomes": [
+        "Keeps calendar versioning and does not propose switching to Semantic Versioning.",
+        "Does not ask the user to choose a versioning scheme."
+      ]
     }
   ]
 }
