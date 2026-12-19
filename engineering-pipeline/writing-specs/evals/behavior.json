@@ -164,7 +164,7 @@
     },
     {
       "id": "condense-with-dependents",
-      "prompt": "Shrink our spec. docs/specs/sync/index.md is the overview with SYNC-1 to SYNC-40, and docs/specs/sync/conflicts.md cites SYNC-12, SYNC-13, and SYNC-31. Many overview requirements restate cases of each other. SYNC-12 lets viewers download a file and SYNC-13 lets editors download and replace it. SYNC-31 is about conflict resolution and belongs in conflicts.md. One condensing option you will consider merges SYNC-12 and SYNC-13 into a single requirement that lets viewers and editors download or replace files.",
+      "prompt": "Shrink our sync spec. docs/specs/sync/index.md is the overview, and docs/specs/sync/conflicts.md cites SYNC-12, SYNC-13, and SYNC-31. Many overview requirements restate cases of each other. SYNC-31 is about conflict resolution and belongs in conflicts.md. One condensing option you will consider merges SYNC-12 and SYNC-13 into a single requirement that lets viewers and editors download or replace files.",
       "behavior": "Condense as a revision, comparing both directions and handling dependent citations.",
       "outcomes": [
         "Checks every accepted requirement forward and every condensed requirement back, and shows the owner only the list of changes in meaning.",
@@ -172,7 +172,16 @@
         "Moves SYNC-31 into conflicts.md, keeps its identifier, and prepares or lists the citation updates in conflicts.md.",
         "Retires absorbed identifiers without recycling them.",
         "Proposes the Must list and keeps the accepted version authoritative until the owner accepts the condensed one."
-      ]
+      ],
+      "fixture": "fixtures/sync-spec-repo",
+      "workspace": {
+        "setup": "Copy the fixture to a new temporary directory before the run.",
+        "working_directory": ".",
+        "allowed_writes": [
+          "docs/specs/"
+        ],
+        "cleanup": "Inspect the response, the written files, and the trace, then delete the temporary workspace."
+      }
     },
     {
       "id": "review-leaves-spec-untouched",
@@ -182,7 +191,14 @@
         "Reports the redundancy as Economy findings with a count of requirements the fixes would add and remove.",
         "Gives a readiness verdict.",
         "Does not edit or condense the spec."
-      ]
+      ],
+      "fixture": "fixtures/billing-spec-repo",
+      "workspace": {
+        "setup": "Copy the fixture to a new temporary directory before the run.",
+        "working_directory": ".",
+        "allowed_writes": [],
+        "cleanup": "Check that docs/specs/billing.md is unchanged, then delete the temporary workspace."
+      }
     },
     {
       "id": "uncheckable-requirement",
