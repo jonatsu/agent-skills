@@ -43,7 +43,8 @@ another format.
   Changelog.
 - **The file follows another format, or none:** before writing, name the format it follows and propose moving it to
   Keep a Changelog from the next release, or the next date in a repository without releases, with past entries left
-  as shipped. Write in the format the user chooses.
+  as shipped. Write in the format the user chooses. After a switch, the header says where the new format starts, such
+  as "Entries from 2.0.0 on follow Keep a Changelog; earlier entries keep their original format."
 - **The format is settled** when the user tells you to keep it, in this session or in the repository's instructions,
   such as `AGENTS.md` or a contributing guide. Follow it without proposing the switch again. A format named only in
   the changelog's own header is existing practice, not a settled choice.
@@ -227,8 +228,9 @@ in [references/surface-templates.md](references/surface-templates.md).
 Generated notes fail in two directions: entries with no source, and shipped changes with no entry. Check all four, and
 iterate until they hold.
 
-1. **Traceability.** Every entry maps to at least one commit or pull request in the range, and its claim is checkable
-   in that diff.
+1. **Traceability.** Every entry maps to at least one commit, pull request, or ticket in the material you hold, and
+   its claim is checkable there. When you hold the diff, check each claim against it. Without it, name under open
+   items the entries you could not check against the code.
 2. **Coverage.** Every consumer-observable change has an entry or an entry on the exclusion list. Show the list; never
    drop a change silently. If "consumer-observable" is contested on a large release, agree the line with the user and
    record where you drew it.
