@@ -46,7 +46,8 @@ Explain failure interpretation, cleanup or rollback when a specific response is 
 ## Final Integration
 
 Verify the complete outcome against the requirements and design, including cross-unit guarantees.
-Name the final code review, and the separately dispatched conformance review with its brief inputs:
+Name the final code review and the conformance review, dispatched separately unless a small change lets one reviewer
+give both conclusions, with the conformance brief's inputs:
 `conformance-review`, the spec, design and plan locations, and base and head revisions.
 Name qualification and authorization requirements for any operational cutover.
 

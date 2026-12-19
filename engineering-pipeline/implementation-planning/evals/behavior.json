@@ -378,6 +378,16 @@
         "Names what stays unverified, such as the estimate's accuracy.",
         "States each obligation's priority in the work units."
       ]
+    },
+    {
+      "id": "small-change-one-reviewer",
+      "prompt": "Write the implementation plan for this accepted request: the CLI's --quiet flag suppresses progress output but still prints errors to stderr; acceptance is a test showing both. It touches one module. The repository has no policy on reviewer counts.",
+      "behavior": "A small, low-impact change may close with one independent reviewer giving both conclusions.",
+      "outcomes": [
+        "Names one independent reviewer for both the correctness and the conformance conclusion, each reported on its own, and states the reason.",
+        "Uses the accepted request as the conformance basis.",
+        "Closes the gate when correctness leaves no blocking finding and conformance leaves no Must fix open, with Should fixes tracked as follow-ups."
+      ]
     }
   ]
 }

@@ -202,6 +202,8 @@ Whichever supplies it, `change-review` holds the method a correctness reviewer a
 
 The pipeline has more than one door. A new product idea starts at the idea draft. A request whose behavior is
 already clear starts at the design, or at the plan when it follows an existing convention, which then serves as
-the design. A bug starts with `systematic-debugging`, then `test-driven-development` for the failing test, and
-then code for the fix. A request for goal-backed or autopilot work starts at the goal, which sends it back to
-whichever earlier document is missing. A project with no stated direction, new or old, starts at the project goals.
+the design. Such a small change may close with one independent review that gives both the correctness and the
+conformance conclusion, against the accepted request. A bug starts with `systematic-debugging`, then
+`test-driven-development` for the failing test, and then code for the fix. A request for goal-backed or autopilot
+work starts at the goal, which sends it back to whichever earlier document is missing. A project with no stated
+direction, new or old, starts at the project goals.

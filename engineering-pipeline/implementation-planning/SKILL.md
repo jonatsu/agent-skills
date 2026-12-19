@@ -230,6 +230,12 @@ spec, design, and plan locations and the base and head revisions. Record its mat
 review record as the code review's. Both close before the gate does, so the conformance review adds a reviewer, not a
 parallel approval path.
 
+The exception is a small, low-impact change with a settled request and acceptance: one independent reviewer may give
+both conclusions, correctness under `change-review` and conformance under `conformance-review`, each reported on its
+own, unless repository policy requires separate reviewers. State that choice and its reason in the plan, as for a
+documented self-review. The gate closes when correctness leaves no blocking finding and conformance leaves no Must fix
+open; each Should fix becomes a tracked follow-up.
+
 By default, plan one focused independent review per substantive unit, then the final integration code review for
 multi-unit changes, and the conformance review whenever an accepted spec, design, or plan governs the outcome. Hand each
 reviewer a compact brief: base and head revisions, the relevant diff and contracts, test evidence, and open findings.

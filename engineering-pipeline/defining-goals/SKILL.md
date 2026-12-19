@@ -94,15 +94,15 @@ when no conflict is left open.
 ## Carry the Closing Check
 
 When a spec, technical design, or implementation plan governs the work, the goal carries the closing check.
-Add the success criterion "a conformance review against those documents finds no material mismatch", and make
+Add the success criterion "a conformance review against those documents leaves no Must fix finding open", and make
 its verification that review's report. Because the loop re-sends the goal at every stop, the check written here
 still reaches the agent at the end of a long run.
 
-Run the review as its own dispatch: a fresh subagent or review lane whose brief names
-`conformance-review` and supplies each governing document with its revision and the delivered change. The
-code reviewer judges correctness and stays on that job, so its report never stands in for this one. A mismatch
-in the code is work for the loop. A mismatch that needs a document changed is a stop condition, because that
-document's owner decides it.
+Run the review as its own dispatch: a fresh subagent or review lane whose brief names `conformance-review` and
+supplies each governing document with its revision and the delivered change. For a small change whose plan lets one
+reviewer give both conclusions, that reviewer's conformance conclusion is the verification. A correctness conclusion
+never stands in for the conformance one. A mismatch in the code is work for the loop. A mismatch that needs a
+document changed is a stop condition, because that document's owner decides it.
 
 ## Write the Condition
 
@@ -111,7 +111,7 @@ it, the pass signal, the closing check when one applies, the boundary that matte
 Some judges read only the transcript and run no tools, so write a condition that recent output alone can
 confirm. Name the command and its pass signal, such as "`pytest tests/auth` exits 0", rather than "auth works".
 The closing check fits in one clause, such as "and a separate conformance review against `docs/design/auth.md`
-reports no material mismatch". Ending with "or stop and report when …, and do not continue or retry after such a
+leaves no Must fix finding open". Ending with "or stop and report when …, and do not continue or retry after such a
 stop" lets a judge recognize a goal that cannot be met; without it, a judge keeps rejecting a run that can only
 wait for the user.
 
