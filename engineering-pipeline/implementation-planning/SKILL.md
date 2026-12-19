@@ -142,8 +142,8 @@ Explain how the changes produce the result in connected prose, rather than prese
 Within that structure, make these facts recoverable:
 
 - **Result:** the behavior, capability, migration state, or visible result;
-- **Requirements and design obligations:** the accepted behavior and technical decisions it satisfies, stated
-  first, with requirement and design keys appended rather than leading the sentence;
+- **Requirements and design obligations:** the accepted behavior and technical decisions it satisfies, each with its
+  priority, stated first, with requirement and design keys appended rather than leading the sentence;
 - **Affected surfaces:** verified files, symbols, configuration, data, documentation, or operational assets;
 - **Dependencies:** prerequisites, consumed and produced interfaces, and downstream unlocks;
 - **Required practices:** applicable skills, coding rules, and the preflight step that applies them;
@@ -172,6 +172,11 @@ failure result; environment or dependency; check level; and any obligation left 
 Map evidence according to the claim rather than forcing one test for each acceptance condition. One obligation may need
 several checks across different boundaries. One check may support several obligations when its evidence genuinely
 overlaps.
+
+Each check inherits the highest priority of the obligations it serves. Every Must obligation gets a check that covers
+its consequential boundaries, or the owner's recorded waiver. A Should gets one where a breach would go unnoticed, and
+a Wish gets one only when it is cheap or shares evidence with another check. Name what stays unverified, so the
+conformance review sees the gap rather than discovering it.
 
 Name the environment and safe data when verification can mutate state, contact services, expose secrets, or incur cost.
 Report unavailable safe evidence instead of substituting an unauthorized live check.
@@ -204,10 +209,10 @@ units and dependency order, not just in a closing recommendation:
    a second self-review cannot be labeled independent. For a small low-impact change, a documented self-review and
    focused checks may suffice unless repository policy requires more. State that choice and its reason.
 4. **After corrections:** the implementer owns repairs; the reviewer checks the changed findings and affected evidence.
-   Track severity, location, concrete failure or violated requirement, correction, and blocking status. Required checks
-   and blocking findings must be resolved before the unit closes. Record nonblocking follow-ups with an owner and reason
-   in the repository's ledger, with `work-tracking-docs` when it is available. Remove each one there once it is done or
-   no longer applies.
+   Track tier, set by the priority of what the finding breaks, location, concrete failure or violated requirement,
+   correction, and blocking status. Required checks and blocking findings must be resolved before the unit closes.
+   Record nonblocking follow-ups with an owner and reason in the repository's ledger, with `work-tracking-docs` when it
+   is available. Remove each one there once it is done or no longer applies.
 5. **At final integration and operational cutover:** review cross-unit behavior, migration and recovery, packaging, and
    the applicable qualification evidence. Rerun the quality checks the work touched, from the project's quality bar
    and from the design basis. Run the separate conformance review below. Before consequential external

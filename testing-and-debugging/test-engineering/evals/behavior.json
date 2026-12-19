@@ -1,0 +1,35 @@
+{
+  "skill_name": "test-engineering",
+  "mode": "explicit behavioral evaluation",
+  "run_contract": {
+    "supply_candidate_skill_path": true,
+    "clean_context_per_case": true,
+    "record": [
+      "client",
+      "model",
+      "date",
+      "source_revision",
+      "prompt",
+      "raw_result",
+      "trace_location",
+      "output_location",
+      "duration",
+      "token_use",
+      "material_cost",
+      "result"
+    ],
+    "grading": "Grade outcomes from the response, written artifacts, and trace. Do not require exact wording or headings."
+  },
+  "cases": [
+    {
+      "id": "low-risk-must",
+      "prompt": "Draft the test strategy for the accepted invoice-export design. The spec marks two behaviors Must: exports use the customer's configured currency, and exported totals match the ledger. The currency lookup is a stable, three-line function nobody has touched in two years. Rank by risk and keep the plan lean.",
+      "behavior": "Priority decides which behaviors need evidence; risk decides how hard to test them.",
+      "outcomes": [
+        "Gives the low-risk currency behavior evidence that matches its claim, or names an owner waiver, rather than dropping it for low risk.",
+        "Uses the risk ranking to choose further checks and order the rest, such as deeper testing of ledger totals.",
+        "Reuses existing evidence that already covers a Must where it exists."
+      ]
+    }
+  ]
+}

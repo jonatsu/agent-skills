@@ -44,6 +44,11 @@ functions, events, schemas), the error paths that interface admits to, and the i
 
 Risk = likelihood of being wrong x blast radius when it is. Neither factor alone ranks anything.
 
+When a spec or design gives priorities, priority decides which behaviors need evidence before release, and risk
+decides how hard to test each one. Every Must behavior needs evidence that matches its claim, or the owner's recorded
+waiver, however low its risk. Reuse evidence that already covers it, and let the risk ranking choose further checks
+and order the rest.
+
 Likelihood rises with: recent change, high churn, concurrency, weak types at the boundary, hand-rolled
 parsing, sequencing and retries, cache invalidation, anything with a clock or a timezone, and code no current
 author wrote.

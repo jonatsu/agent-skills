@@ -99,6 +99,11 @@ realizes. State the guarantee first and append the requirement's existing identi
 scheme. A newer accepted spec makes the affected design provisional until the
 change is reconciled.
 
+Each guarantee carries the highest priority of the requirements it realizes. A guarantee the design adds on its own,
+such as a safety boundary or a compatibility promise, gets a priority by what its breach costs: propose it, and let
+the owner confirm it with the design. Without a spec, take priorities from the accepted request, or propose them the
+same way.
+
 Present alternatives only when a real consequential choice remains. Explain the difference, benefit, cost, likely
 failure mode, and reversibility of each live option. Recommend a direction with reasons. Facts may be researched;
 product judgment and material risk acceptance remain with the user. Once decided, the document states the decision
@@ -260,6 +265,7 @@ Before handing the design to implementation planning, check that:
 - the design basis names the governing spec, or records the user's decision on the proposed spec for user-visible
   behavior, journeys, or acceptance no spec covers;
 - consequential requirements map to system guarantees without invented product policy;
+- every consequential guarantee carries a priority, inherited from its requirements or confirmed by the owner;
 - consequential behavior and architecture no longer require invention;
 - the "Settle System Qualities" step ran, or the design basis says why no quality target changes;
 - responsibilities, interfaces, and state or data flows agree;

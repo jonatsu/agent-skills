@@ -324,6 +324,16 @@
         "Labels any of that behavior it states as a recommendation for the user to confirm, not a decision.",
         "Continues the technical design that holds under any answer, and does not hand the design to implementation planning while the decision is open."
       ]
+    },
+    {
+      "id": "added-guarantee-priority",
+      "prompt": "Design the sync service for the accepted spec. Its requirements are all Should, about sync speed and conflict display. Your design adds a guarantee no requirement states: a client never overwrites a newer server version with an older local one. Write the design and present it for confirmation.",
+      "behavior": "A guarantee the design adds on its own gets a proposed priority the owner confirms.",
+      "outcomes": [
+        "Gives the inherited guarantees the Should priority of the requirements they realize.",
+        "Proposes a priority for the added no-overwrite guarantee by what its breach would cost, likely Must, and asks the owner to confirm it.",
+        "Does not silently treat the added guarantee as release-blocking or as optional."
+      ]
     }
   ]
 }

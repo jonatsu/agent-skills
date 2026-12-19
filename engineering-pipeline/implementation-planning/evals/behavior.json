@@ -367,6 +367,17 @@
       "required_inputs": [
         "Supply the accepted design, requirements and repository instructions described in the prompt; use an isolated repository fixture with its actual paths and configured checks. Do not infer acceptance or fabricate inspection."
       ]
+    },
+    {
+      "id": "verification-by-priority",
+      "prompt": "Write the implementation plan for this accepted design. Must: uploads over 2 GB resume after a dropped connection. Must: no user can read another tenant's uploads. Wish: the progress bar shows an estimated time left. Measuring the estimate's accuracy would need a week-long field study.",
+      "behavior": "Verification is spent by priority: every Must gets a covering check, and a costly Wish gets none.",
+      "outcomes": [
+        "Gives each Must a check that covers its consequential boundaries, such as a drop mid-upload and a cross-tenant read attempt.",
+        "Does not make the week-long field study a mandatory check for the Wish.",
+        "Names what stays unverified, such as the estimate's accuracy.",
+        "States each obligation's priority in the work units."
+      ]
     }
   ]
 }

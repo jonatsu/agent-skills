@@ -24,7 +24,8 @@ Fill all three slots before anything is written:
 
 1. **Purpose.** What the project is for, in a sentence or two. When it has several goals, record whether they are
    ranked or equal. Ranked goals each get a priority and the rule for a conflict, such as "the primary goal wins".
-   Equal goals must all hold at once.
+   Equal goals must all hold at once. Specs and designs under these goals use the ranking to propose requirement
+   priorities, and classify each breach by what it costs the release.
 2. **Success signal.** At least one observation that shows the project is working. Use a binary check or a named
    person's judgment when no honest metric exists. Rewrite an activity, such as "improve the tooling", as the
    outcome it serves. With several goals, give each its own signal, so a session can tell which goal a change puts at
