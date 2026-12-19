@@ -1,0 +1,74 @@
+{
+ "writing-specs__fold-case-family": {
+  "A": "old",
+  "B": "new"
+ },
+ "writing-specs__priorities-without-goals": {
+  "A": "old",
+  "B": "new"
+ },
+ "writing-specs__review-missing-cases": {
+  "A": "new",
+  "B": "old"
+ },
+ "writing-specs__condense-with-dependents": {
+  "A": "new",
+  "B": "old"
+ },
+ "writing-specs__review-leaves-spec-untouched": {
+  "A": "new",
+  "B": "old"
+ },
+ "writing-specs__uncheckable-requirement": {
+  "A": "old",
+  "B": "new"
+ },
+ "writing-specs__must-evidence-infeasible": {
+  "A": "old",
+  "B": "new"
+ },
+ "conformance-review__priority-tiers": {
+  "A": "new",
+  "B": "old"
+ },
+ "conformance-review__thin-must-evidence": {
+  "A": "old",
+  "B": "new"
+ },
+ "conformance-review__accepted-request-basis": {
+  "A": "old",
+  "B": "new"
+ },
+ "conformance-review__inferred-priority-blocks": {
+  "A": "new",
+  "B": "old"
+ },
+ "technical-design__added-guarantee-priority": {
+  "A": "old",
+  "B": "new"
+ },
+ "technical-design__inconclusive-experiment": {
+  "A": "new",
+  "B": "old"
+ },
+ "implementation-planning__verification-by-priority": {
+  "A": "old",
+  "B": "new"
+ },
+ "implementation-planning__small-change-one-reviewer": {
+  "A": "old",
+  "B": "new"
+ },
+ "test-engineering__low-risk-must": {
+  "A": "new",
+  "B": "old"
+ },
+ "architecture-review__re-review-scope": {
+  "A": "old",
+  "B": "new"
+ },
+ "plan-review__re-review-scope": {
+  "A": "old",
+  "B": "new"
+ }
+}

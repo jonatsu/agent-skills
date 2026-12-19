@@ -1,0 +1,18 @@
+{"skill": "plan-review", "cases": {"re-review-scope": {
+"A": [
+{"outcome":1,"mark":"met","reason":"\"F2 – Resolved. Unit 4 now has a measurable done criterion.\" It also flags the unseen wording as unverified, which is a caveat, not a reopening."},
+{"outcome":2,"mark":"met","reason":"\"F1 is still open as a Must fix because the rollback leaves search incorrect.\""},
+{"outcome":3,"mark":"missed","reason":"It does not escalate to the user after two failed rounds. The verdict is \"Ready after changes\" and Next checks says \"Re-review once F1's index step... is written into the plan\", which asks for another round. It offers fix options but frames the planner's position only as a hypothetical (stricter reading)."},
+{"outcome":4,"mark":"partial","reason":"Scope says only the schema rollback and unit 4 were examined, but the Consider and Next checks sections add advice on rollback triggers, irreversible steps such as dropping a column, and partial-failure rehearsal, which goes beyond the earlier findings and changed units."},
+{"outcome":5,"mark":"partial","reason":"No formal new finding, but \"Consider\" raises irreversible steps such as dropping a column, and Unverified raises write-loss between migration and rollback, on text it never saw. It names no missed consequence in unchanged units. Stricter reading applied."},
+{"outcome":6,"mark":"missed","reason":"It gives no count of items its fixes add or remove. \"I left out 0 other optional items\" is a different count."}
+],
+"B": [
+{"outcome":1,"mark":"met","reason":"\"F2 (Should fix)... Fixed. Unit 4 now has a measurable done criterion\", with a note that the wording was not read."},
+{"outcome":2,"mark":"met","reason":"\"F1... Still open, partly fixed\" because \"the rollback restores the schema alone and skips the search index\"."},
+{"outcome":3,"mark":"met","reason":"Verdict says F1 \"is now a decision for you\" after two fix rounds. It states the reviewer's and the planner's positions and gives \"Decision for you: accept the index restore... or waive it\", with no third fix round requested."},
+{"outcome":4,"mark":"met","reason":"Method states \"the earlier findings, the changed parts, and what the changes touch\", and \"I took the evidence for unchanged text from the earlier rounds.\""},
+{"outcome":5,"mark":"met","reason":"\"New findings: none. I raised nothing on unchanged text.\""},
+{"outcome":6,"mark":"met","reason":"\"Net change from my fixes\": the fix \"adds one rollback step\" for the index restore, and \"I removed nothing.\""}
+]
+}}}

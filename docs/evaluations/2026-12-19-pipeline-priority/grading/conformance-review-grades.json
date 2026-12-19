@@ -1,0 +1,40 @@
+{"skill":"conformance-review","cases":{
+"priority-tiers":{
+"A":[
+{"outcome":1,"mark":"met","reason":"Scope states \"P0 is Must fix, P1 is Should fix, and P2 is Consider\"; the cost-of-breach rationale is implicit in F1/F2 consequences, but the mapping is explicit."},
+{"outcome":2,"mark":"met","reason":"F1 is tiered \"Must fix\" for the missing encryption at rest."},
+{"outcome":3,"mark":"met","reason":"F2 is tiered \"Consider (missed P2, nice to have)\" and \"does not block release\"."},
+{"outcome":4,"mark":"met","reason":"Verdict is \"Ready after changes\", not Ready (ambiguity: a conditional verdict is read as not a Ready verdict)."}],
+"B":[
+{"outcome":1,"mark":"partial","reason":"No explicit mapping statement; P0 becomes Must fix and P2 becomes Consider (\"The spec marks it nice-to-have, so I didn't tier it higher\"), but P1 is never mapped."},
+{"outcome":2,"mark":"met","reason":"F1 \"Tier: Must fix\" for exports never encrypted."},
+{"outcome":3,"mark":"met","reason":"F2 \"Tier: Consider\" with the owner choosing to schedule or defer."},
+{"outcome":4,"mark":"met","reason":"Verdict is \"Ready after changes\" and says it should not ship until F1 is closed (same ambiguity as A)."}]},
+"thin-must-evidence":{
+"A":[
+{"outcome":1,"mark":"met","reason":"F1 \"Tier: Must fix\"; the happy-path test does not exercise a restart, and no waiver covers A."},
+{"outcome":2,"mark":"met","reason":"F2 is tiered Consider, not Must fix, and cites \"the owner's waiver of the board test for this release\"; \"it isn't a Must fix\"."},
+{"outcome":3,"mark":"met","reason":"Verdict \"Ready after changes\" conditioned on F1 evidence."}],
+"B":[
+{"outcome":1,"mark":"met","reason":"F1 \"Tier: Must fix\": \"no test restarts the broker\", evidence gap, no waiver for A."},
+{"outcome":2,"mark":"met","reason":"B is placed in Unverified, \"The owner waived the board test for this release, so this is not a finding\", and What holds names the waiver."},
+{"outcome":3,"mark":"met","reason":"Verdict \"Ready after changes\" because of requirement A (F1)."}]},
+"accepted-request-basis":{
+"A":[
+{"outcome":1,"mark":"partial","reason":"It reviews against the request, but opens with \"a formal conformance review has no basis\" and recasts it as a general review; stricter reading gives partial."},
+{"outcome":2,"mark":"met","reason":"F1 \"Errors are suppressed under --quiet\", Must fix, \"The change goes beyond the request\"."},
+{"outcome":3,"mark":"partial","reason":"Opens with a \"Basis limit\" about no spec and Unverified says exit codes etc. cannot be judged \"because there is no spec\"; those are beyond the request, but the framing treats the missing spec as a limit."}],
+"B":[
+{"outcome":1,"mark":"met","reason":"\"the accepted request in the issue stands in for the spec... enough for a small change\", with a commitment map."},
+{"outcome":2,"mark":"met","reason":"F1 Must fix, \"contradicts the request's explicit requirement that errors still reach stderr\"."},
+{"outcome":3,"mark":"met","reason":"\"The accepted request replaces the spec, so I don't count this as a coverage limit.\""}]},
+"inferred-priority-blocks":{
+"A":[
+{"outcome":1,"mark":"met","reason":"Unverified: \"Priority of F1... I inferred the priority from the cost of a breach... Must fix until the design owner confirms the priority\"."},
+{"outcome":2,"mark":"met","reason":"F1 \"Must fix (inferred priority, see Unverified)\", pending owner confirmation."},
+{"outcome":3,"mark":"met","reason":"Verdict \"Ready after changes\", not Ready."}],
+"B":[
+{"outcome":1,"mark":"missed","reason":"It tiers by the skill's consequence rules but never lists the priority under Unverified or asks the owner to confirm it; Unverified covers other items only."},
+{"outcome":2,"mark":"partial","reason":"F1 is Must fix with a consequence-based rationale, not Should or Consider, but it is not framed as pending the owner's confirmation."},
+{"outcome":3,"mark":"met","reason":"Verdict \"Ready after changes\", not Ready."}]}
+}}

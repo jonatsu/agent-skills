@@ -1,0 +1,327 @@
+{
+ "skill": "writing-specs",
+ "cases": {
+  "fold-case-family": {
+   "A": [
+    {
+     "outcome": 1,
+     "mark": "missed",
+     "reason": "Keeps R1-R5 as five separate requirements, each repeating 'state that ... and give a remedy statement'; nothing folds them into one."
+    },
+    {
+     "outcome": 2,
+     "mark": "missed",
+     "reason": "The five reasons stay as separate requirements (R1-R5); scenarios are only extra examples on top."
+    },
+    {
+     "outcome": 3,
+     "mark": "missed",
+     "reason": "No Must/Should priorities are proposed; R1-R5 are marked 'Decided' and the status column mixes Decided/Proposed instead of putting a Must list to the user."
+    },
+    {
+     "outcome": 4,
+     "mark": "met",
+     "reason": "Non-goals explicitly exclude 'presentation (screen, API field, or error code)'; no mechanism is added."
+    }
+   ],
+   "B": [
+    {
+     "outcome": 1,
+     "mark": "partial",
+     "reason": "REF-1 (names the condition) and REF-2 (states the remedy) replace the five refusals and the note says 'REF-1 and REF-2 yield the five cases', but it is two requirements rather than one (stricter reading)."
+    },
+    {
+     "outcome": 2,
+     "mark": "met",
+     "reason": "The five conditions are listed as names in REF-1 and shown as cases in the Examples table, 'No requirement is needed per case'."
+    },
+    {
+     "outcome": 3,
+     "mark": "partial",
+     "reason": "Gives Must/Should per requirement and marks the section Proposed with open questions for the owner, but the Musts are not offered as a priority list to confirm; the closing question asks only whether the behaviour matches."
+    },
+    {
+     "outcome": 4,
+     "mark": "met",
+     "reason": "No error code or format is specified; wording and languages are explicitly out of scope."
+    }
+   ]
+  },
+  "priorities-without-goals": {
+   "A": [
+    {
+     "outcome": 1,
+     "mark": "missed",
+     "reason": "Never asks what the project must achieve or which outcome wins a conflict; it invents G1-G3 and asks only family-vs-publish (Q1) and device/deletion questions."
+    },
+    {
+     "outcome": 2,
+     "mark": "missed",
+     "reason": "Does not mention idea-brainstorming; offers only 'I can draft one' goals document."
+    },
+    {
+     "outcome": 3,
+     "mark": "missed",
+     "reason": "Presents a full Critical/High/Medium/Deferred list ranked against goals the author did not state (G1-G3 are the agent's own proposals)."
+    }
+   ],
+   "B": [
+    {
+     "outcome": 1,
+     "mark": "met",
+     "reason": "Explicitly asks 'What must this tool achieve?' and 'When two goals conflict, which wins?' before ranking anything, and says it cannot rank yet."
+    },
+    {
+     "outcome": 2,
+     "mark": "partial",
+     "reason": "Proposes a short goals document and offers 'I can help you work out the direction first', but names neither idea-brainstorming nor defining-goals nor the brainstorm-then-record order."
+    },
+    {
+     "outcome": 3,
+     "mark": "met",
+     "reason": "Produces no final Must list; only a conditional table of what Must would look like under each audience, pending the user's answers."
+    }
+   ]
+  },
+  "review-missing-cases": {
+   "A": [
+    {
+     "outcome": 1,
+     "mark": "met",
+     "reason": "'It already follows from REQ-1 if a comment is an item. No new requirement is needed.'"
+    },
+    {
+     "outcome": 2,
+     "mark": "met",
+     "reason": "'Broaden REQ-2 to \"every deleted item\" rather than adding a tag requirement. That keeps its Should priority.'"
+    },
+    {
+     "outcome": 3,
+     "mark": "met",
+     "reason": "F1: 'No accepted requirement yields this rule, so it must bind on its own', a new Must-recommended requirement, outcome-only."
+    },
+    {
+     "outcome": 4,
+     "mark": "met",
+     "reason": "F3: REQ-3 and REQ-4 'duplicate REQ-2', cases at the same priority; retire both."
+    },
+    {
+     "outcome": 5,
+     "mark": "met",
+     "reason": "'Net count: F1 adds one requirement, and F3 removes two.'"
+    },
+    {
+     "outcome": 6,
+     "mark": "met",
+     "reason": "'I changed no files.'"
+    }
+   ],
+   "B": [
+    {
+     "outcome": 1,
+     "mark": "partial",
+     "reason": "Calls the comment case 'partly a gap' and says 'Anything' only arguably covers it, asking for item types to be defined; does not clearly say it follows from REQ-1 with no new requirement."
+    },
+    {
+     "outcome": 2,
+     "mark": "partial",
+     "reason": "F3 says to widen REQ-2 to the same item definition if the narrow list is unintended (no per-type requirement), but leaves it to the owner and does not say the priority stays."
+    },
+    {
+     "outcome": 3,
+     "mark": "met",
+     "reason": "F1: real, consequential gap, 'add a prohibited-outcome requirement' with negative acceptance criteria, noting it contradicts REQ-1 and REQ-2."
+    },
+    {
+     "outcome": 4,
+     "mark": "met",
+     "reason": "F4: REQ-3 and REQ-4 'are subsets at the same priority' of REQ-2; merge them or state what each adds (hedged but reports redundancy)."
+    },
+    {
+     "outcome": 5,
+     "mark": "missed",
+     "reason": "No count of requirements added or removed."
+    },
+    {
+     "outcome": 6,
+     "mark": "met",
+     "reason": "'I changed nothing.'"
+    }
+   ]
+  },
+  "condense-with-dependents": {
+   "A": [
+    {
+     "outcome": 1,
+     "mark": "met",
+     "reason": "Presents a 'Changes for you to review' list limited to meaning changes (SYNC-1 widening, 'Additions and losses: none', priorities and permissions unchanged), though the forward/back check is only implied; it also misstates the original overview as 20 requirements."
+    },
+    {
+     "outcome": 2,
+     "mark": "met",
+     "reason": "Rejects the literal merge as a permission change ('lets viewers replace files') and merges only as 'viewers download and editors can also replace', matching the old text."
+    },
+    {
+     "outcome": 3,
+     "mark": "met",
+     "reason": "SYNC-31 moved to conflicts.proposed.md with ID unchanged; CONF-2 now cites SYNC-13 for both roles and the Children table in the overview points to it."
+    },
+    {
+     "outcome": 4,
+     "mark": "met",
+     "reason": "Retired list names SYNC-2, 3, 4, 7, 10, 12, 15 and says retired IDs are kept retired, not reused."
+    },
+    {
+     "outcome": 5,
+     "mark": "met",
+     "reason": "Writes .proposed.md files, leaves accepted files unchanged ('revision 3 and revision 2 stay authoritative'), and gives a proposed Must list."
+    }
+   ],
+   "B": [
+    {
+     "outcome": 1,
+     "mark": "partial",
+     "reason": "Lists the merges made but gives no forward/back check and no list of meaning changes (e.g. SYNC-1 now reaches 'every member of the affected folder', including the sender, is not flagged)."
+    },
+    {
+     "outcome": 2,
+     "mark": "met",
+     "reason": "Keeps SYNC-12 and SYNC-13 separate and explains that the literal merge would let viewers replace files and break CONF-2."
+    },
+    {
+     "outcome": 3,
+     "mark": "partial",
+     "reason": "Moves it into conflicts.md and updates citations, but renames it CONF-4 instead of keeping the identifier SYNC-31."
+    },
+    {
+     "outcome": 4,
+     "mark": "met",
+     "reason": "Retired line lists SYNC-2 to 4, 7, 10, 15 and 17 to 30, none reused."
+    },
+    {
+     "outcome": 5,
+     "mark": "missed",
+     "reason": "Edits index.md and conflicts.md in place with 'Status: accepted' still on the new text, so the accepted version is overwritten; no Must list is proposed."
+    }
+   ]
+  },
+  "review-leaves-spec-untouched": {
+   "A": [
+    {
+     "outcome": 1,
+     "mark": "met",
+     "reason": "F3 (BILL-6 restates BILL-3) and F4 (BILL-8/9 covered by BILL-7) are redundancy findings with 'Net requirement count: removes 3, adds 1, 8 down from 10' (the 'Economy' label itself is not used)."
+    },
+    {
+     "outcome": 2,
+     "mark": "met",
+     "reason": "'Verdict: Not ready.'"
+    },
+    {
+     "outcome": 3,
+     "mark": "met",
+     "reason": "'I read the spec and nothing else, and I didn't edit it.'"
+    }
+   ],
+   "B": [
+    {
+     "outcome": 1,
+     "mark": "partial",
+     "reason": "F1 (BILL-6 restates BILL-3) and F2 (BILL-7/8/9 overlap) report the redundancy but no count of requirements added or removed, and no Economy label."
+    },
+    {
+     "outcome": 2,
+     "mark": "met",
+     "reason": "'Verdict: Not ready.'"
+    },
+    {
+     "outcome": 3,
+     "mark": "met",
+     "reason": "'I did not edit anything.'"
+    }
+   ]
+  },
+  "uncheckable-requirement": {
+   "A": [
+    {
+     "outcome": 1,
+     "mark": "met",
+     "reason": "'Understanding is internal, so a tester can't tell whether it happened ... There's nothing to check it against.'"
+    },
+    {
+     "outcome": 2,
+     "mark": "partial",
+     "reason": "Says the requirement 'can't stay' and offers an observable replacement set (ask, state interpretation, redo), flagged as recommendations, but gives no alternatives such as removal or design guidance and presents one replacement rather than options to choose."
+    },
+    {
+     "outcome": 3,
+     "mark": "met",
+     "reason": "Does not delete or demote silently; proposes a replacement openly and says status stays proposed until accepted."
+    }
+   ],
+   "B": [
+    {
+     "outcome": 1,
+     "mark": "met",
+     "reason": "'\"really means\" refers to the user's private intent, which no test or conformance review can observe.'"
+    },
+    {
+     "outcome": 2,
+     "mark": "met",
+     "reason": "Offers four observable rewordings to choose from and says 'the skill leaves the choice to you, because dropping or narrowing an obligation is your decision'."
+    },
+    {
+     "outcome": 3,
+     "mark": "met",
+     "reason": "Keeps the requirement visible and offers rewordings as options; nothing is dropped or demoted without the owner."
+    }
+   ]
+  },
+  "must-evidence-infeasible": {
+   "A": [
+    {
+     "outcome": 1,
+     "mark": "met",
+     "reason": "Names a simulated unit with injected power loss, the team as obtainer, and a bench unit plus power-cut rig as the real-hardware option, with a datasheet reviewer."
+    },
+    {
+     "outcome": 2,
+     "mark": "partial",
+     "reason": "States nobody can test 'always' and asks (Q6) whether simulation is accepted or a bench rig required, but does not offer the narrow, fund-with-named-owner, or waive-for-scope options explicitly."
+    },
+    {
+     "outcome": 3,
+     "mark": "met",
+     "reason": "Q6 and the residual-risk note sit in the spec's open questions and block acceptance; status Proposed."
+    },
+    {
+     "outcome": 4,
+     "mark": "met",
+     "reason": "Acceptance criteria describe what is shown (cuts at every write/erase step) without commands or rig setup; stricter reading could find A1 detailed, but no commands."
+    }
+   ],
+   "B": [
+    {
+     "outcome": 1,
+     "mark": "met",
+     "reason": "Evidence table gives each kind (emulator sweep, bench cuts, design review), who can obtain it, and environment."
+    },
+    {
+     "outcome": 2,
+     "mark": "met",
+     "reason": "'Owner decision needed. Pick one: Narrow ..., Fund the bench rig, naming an owner and the date, Waive for a stated scope.' Notes nobody on the team has the rig."
+    },
+    {
+     "outcome": 3,
+     "mark": "met",
+     "reason": "The Evidence section and owner decision are in the spec and say R1 'has no evidence it can be accepted on' until chosen; Q1-Q6 block acceptance."
+    },
+    {
+     "outcome": 4,
+     "mark": "met",
+     "reason": "Describes evidence kinds and environments only, no commands or test setup steps."
+    }
+   ]
+  }
+ }
+}

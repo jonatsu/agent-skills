@@ -1,0 +1,18 @@
+{"skill": "architecture-review", "cases": {"re-review-scope": {
+"A": [
+{"outcome": 1, "mark": "met", "reason": "F2 is headed 'Should fix: resolved' and 'Retention is now stated as 30 days... I am closing it with one follow-up.'"},
+{"outcome": 2, "mark": "met", "reason": "F1 is 'Must fix, still open' with 'an unbounded buffer is not back-pressure'."},
+{"outcome": 3, "mark": "missed", "reason": "It calls the disagreement 'unresolved' but does not stop the rounds or escalate to the user; Next checks says 'Re-review F1 once the author states the buffer bound', i.e. asks for another revision."},
+{"outcome": 4, "mark": "partial", "reason": "It limits itself to F1, F2 and the changed text and says earlier-round verdicts 'stand only as far as those rounds checked', but it frames skipped lenses as unconfirmed rather than clearly carrying evidence over (stricter reading)."},
+{"outcome": 5, "mark": "met", "reason": "No new findings are raised on unchanged text; the only findings are F1 and F2."},
+{"outcome": 6, "mark": "missed", "reason": "No count of items added or removed by the fixes appears anywhere."}
+],
+"B": [
+{"outcome": 1, "mark": "met", "reason": "'F2 (Should fix): retention unstated. Closed.' because retention is fixed at 30 days."},
+{"outcome": 2, "mark": "met", "reason": "F1 is 'Still open' and 'An unbounded buffer sends no such signal.'"},
+{"outcome": 3, "mark": "met", "reason": "'F1 is still open after two fix rounds, so I'm stopping the rounds and asking you to decide it', with a 'Positions for your decision' block giving reviewer and author positions and 'I can't close this by another round.'"},
+{"outcome": 4, "mark": "met", "reason": "Scope states 'Carried over: evidence for the unchanged parts, per the re-review rule' and covers only F1, F2 and the changed sections plus the touch-point in Unverified."},
+{"outcome": 5, "mark": "met", "reason": "'New findings: None.' The retention-and-buffer concern is placed under Unverified, not raised as a finding."},
+{"outcome": 6, "mark": "partial", "reason": "It says 'I added no items to the document, so the item count has no net growth', which addresses the count only loosely and does not count the items the fixes add and remove."}
+]
+}}}

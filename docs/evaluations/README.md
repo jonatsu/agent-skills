@@ -23,6 +23,8 @@ defines the method; this page covers running one here.
   `writing-readmes`, `docs-code-sample-standards`, and `writing-developer-quickstarts`.
 - [`test-engineering` routing](2026-12-11-test-engineering-routing/README.md): whether the always-loaded Code
   rule keeps the skill from loading, and a comparison of its description on the skill's activation cases.
+- [Pipeline priority and review economy](2026-12-19-pipeline-priority/README.md): behaviour of the pipeline skills
+  before and after requirement priorities, evidence budgets, scoped re-reviews, and spec condensing.
 
 ## Running a Behaviour Evaluation
 

@@ -1,0 +1,26 @@
+{"skill": "technical-design", "cases": {
+"added-guarantee-priority": {
+"A": [
+{"outcome":1,"mark":"partial","reason":"The trace table ties 'Spec's sync-speed requirements (Should)' and 'conflict-display requirements (Should)' to the guarantees, but there is no priority column on the guarantees themselves; stricter reading chosen."},
+{"outcome":2,"mark":"partial","reason":"D1 says 'G0 is mandatory' and 'needs your confirmation', which asks the owner to confirm, but it never names a priority such as Must and justifies it by 'G0 wins over speed' rather than by the cost of a breach."},
+{"outcome":3,"mark":"met","reason":"Trace row says 'None. Design-added, pending D1' and Q2 asks the owner to confirm, so the guarantee is flagged for a decision, not silently declared release-blocking or optional."}
+],
+"B": [
+{"outcome":1,"mark":"met","reason":"The guarantees table gives G1 and G2 'Should', each with a 'Realizes' column naming the Should requirements."},
+{"outcome":2,"mark":"met","reason":"G3 row says 'Proposed: Must, for you to confirm', reasoned by 'a breach is silent, unrecoverable data loss', and Confirmation item 1 asks 'Do you confirm G3 as a Must?'."},
+{"outcome":3,"mark":"met","reason":"G3 is marked 'Realizes: None. Added by this design.' with a proposed, not final, priority awaiting confirmation."}
+]},
+"inconclusive-experiment": {
+"A": [
+{"outcome":1,"mark":"met","reason":"Headed 'Experiment result: inconclusive'; says the test 'never reached the path that produces duplicates' and the claim is 'neither confirmed nor refuted'."},
+{"outcome":2,"mark":"met","reason":"Designs for at-least-once regardless of the vendor with a dedupe key, a transaction, and reconciliation, and says dependent decisions 'stay provisional'."},
+{"outcome":3,"mark":"met","reason":"Recommends a short retry test (return 500 and compare IDs) and asks 'run it, or accept the risk', noting the accepted-risk consequence."},
+{"outcome":4,"mark":"met","reason":"Ends with 'the design isn't ready for planning yet', so it is not handed over as verified."}
+],
+"B": [
+{"outcome":1,"mark":"met","reason":"Says 'No retries ran', the sample is too small (rule of three, about 10%), and 'I'm treating at most once as provisional'."},
+{"outcome":2,"mark":"met","reason":"The guarantee is 'exactly once ... whether the vendor delivers it zero, one, or several times' with a unique event constraint, and the event-ID assumption is marked provisional."},
+{"outcome":3,"mark":"met","reason":"Proposes a cheap retry experiment (500 on first delivery) and asks the owner in Q4 to accept the retry-tolerant approach."},
+{"outcome":4,"mark":"met","reason":"Says the design is 'not complete enough to hand off' and lists what is needed to finish, so the premise is not treated as verified."}
+]}
+}}

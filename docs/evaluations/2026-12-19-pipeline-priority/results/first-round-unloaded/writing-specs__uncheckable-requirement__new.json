@@ -1,0 +1,9 @@
+{
+ "id": "writing-specs__uncheckable-requirement__new",
+ "exit": 0,
+ "skills": [],
+ "result": "I can't finish the spec because the message doesn't include it. It has only the one vague requirement, and none of the concrete ones. Paste the draft and I'll complete it.\n\nMeanwhile, \"the assistant shall always understand what the user really means\" can't go in as written. \"Always\" and \"really means\" can't be tested, because nobody can verify what the user privately meant. A spec can only require observable behavior. These replacements keep the intent:\n\n1. **Restate before irreversible action.** Before any action that is destructive or hard to undo, the assistant shall state its interpretation of the request and get the user's confirmation.\n2. **Ask when ambiguous.** If a request has two or more plausible interpretations that would lead to materially different results, the assistant shall ask one clarifying question before acting. It shall not guess silently.\n3. **Surface assumptions.** When the assistant proceeds on an assumption, it shall state the assumption in its response.\n4. **Easy correction.** The user shall be able to correct a misreading in one message. The assistant shall then apply the correction without asking the user to restate the original request.\n5. **Acceptance criterion.** On a test set of N ambiguous prompts, the assistant either asks or states its assumption in at least X% of cases. The set and threshold need your input.\n\nIf you want, I can also treat \"understands the user\" as a goal or non-goal in the spec's intro and leave the requirements to the testable items above.\n\nPlease send the rest of the draft, plus the values for N and X if you have them.",
+ "files_changed": {},
+ "files_removed": [],
+ "stderr": ""
+}

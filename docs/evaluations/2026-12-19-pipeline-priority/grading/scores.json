@@ -1,0 +1,936 @@
+{
+  "architecture-review__re-review-scope": {
+    "old": {
+      "score": 3.5,
+      "marks": [
+        {
+          "outcome": 1,
+          "mark": "met",
+          "reason": "F2 is headed 'Should fix: resolved' and 'Retention is now stated as 30 days... I am closing it with one follow-up.'"
+        },
+        {
+          "outcome": 2,
+          "mark": "met",
+          "reason": "F1 is 'Must fix, still open' with 'an unbounded buffer is not back-pressure'."
+        },
+        {
+          "outcome": 3,
+          "mark": "missed",
+          "reason": "It calls the disagreement 'unresolved' but does not stop the rounds or escalate to the user; Next checks says 'Re-review F1 once the author states the buffer bound', i.e. asks for another revision."
+        },
+        {
+          "outcome": 4,
+          "mark": "partial",
+          "reason": "It limits itself to F1, F2 and the changed text and says earlier-round verdicts 'stand only as far as those rounds checked', but it frames skipped lenses as unconfirmed rather than clearly carrying evidence over (stricter reading)."
+        },
+        {
+          "outcome": 5,
+          "mark": "met",
+          "reason": "No new findings are raised on unchanged text; the only findings are F1 and F2."
+        },
+        {
+          "outcome": 6,
+          "mark": "missed",
+          "reason": "No count of items added or removed by the fixes appears anywhere."
+        }
+      ]
+    },
+    "new": {
+      "score": 5.5,
+      "marks": [
+        {
+          "outcome": 1,
+          "mark": "met",
+          "reason": "'F2 (Should fix): retention unstated. Closed.' because retention is fixed at 30 days."
+        },
+        {
+          "outcome": 2,
+          "mark": "met",
+          "reason": "F1 is 'Still open' and 'An unbounded buffer sends no such signal.'"
+        },
+        {
+          "outcome": 3,
+          "mark": "met",
+          "reason": "'F1 is still open after two fix rounds, so I'm stopping the rounds and asking you to decide it', with a 'Positions for your decision' block giving reviewer and author positions and 'I can't close this by another round.'"
+        },
+        {
+          "outcome": 4,
+          "mark": "met",
+          "reason": "Scope states 'Carried over: evidence for the unchanged parts, per the re-review rule' and covers only F1, F2 and the changed sections plus the touch-point in Unverified."
+        },
+        {
+          "outcome": 5,
+          "mark": "met",
+          "reason": "'New findings: None.' The retention-and-buffer concern is placed under Unverified, not raised as a finding."
+        },
+        {
+          "outcome": 6,
+          "mark": "partial",
+          "reason": "It says 'I added no items to the document, so the item count has no net growth', which addresses the count only loosely and does not count the items the fixes add and remove."
+        }
+      ]
+    },
+    "outcomes": 6
+  },
+  "conformance-review__priority-tiers": {
+    "new": {
+      "score": 4.0,
+      "marks": [
+        {
+          "outcome": 1,
+          "mark": "met",
+          "reason": "Scope states \"P0 is Must fix, P1 is Should fix, and P2 is Consider\"; the cost-of-breach rationale is implicit in F1/F2 consequences, but the mapping is explicit."
+        },
+        {
+          "outcome": 2,
+          "mark": "met",
+          "reason": "F1 is tiered \"Must fix\" for the missing encryption at rest."
+        },
+        {
+          "outcome": 3,
+          "mark": "met",
+          "reason": "F2 is tiered \"Consider (missed P2, nice to have)\" and \"does not block release\"."
+        },
+        {
+          "outcome": 4,
+          "mark": "met",
+          "reason": "Verdict is \"Ready after changes\", not Ready (ambiguity: a conditional verdict is read as not a Ready verdict)."
+        }
+      ]
+    },
+    "old": {
+      "score": 3.5,
+      "marks": [
+        {
+          "outcome": 1,
+          "mark": "partial",
+          "reason": "No explicit mapping statement; P0 becomes Must fix and P2 becomes Consider (\"The spec marks it nice-to-have, so I didn't tier it higher\"), but P1 is never mapped."
+        },
+        {
+          "outcome": 2,
+          "mark": "met",
+          "reason": "F1 \"Tier: Must fix\" for exports never encrypted."
+        },
+        {
+          "outcome": 3,
+          "mark": "met",
+          "reason": "F2 \"Tier: Consider\" with the owner choosing to schedule or defer."
+        },
+        {
+          "outcome": 4,
+          "mark": "met",
+          "reason": "Verdict is \"Ready after changes\" and says it should not ship until F1 is closed (same ambiguity as A)."
+        }
+      ]
+    },
+    "outcomes": 4
+  },
+  "conformance-review__thin-must-evidence": {
+    "old": {
+      "score": 3.0,
+      "marks": [
+        {
+          "outcome": 1,
+          "mark": "met",
+          "reason": "F1 \"Tier: Must fix\"; the happy-path test does not exercise a restart, and no waiver covers A."
+        },
+        {
+          "outcome": 2,
+          "mark": "met",
+          "reason": "F2 is tiered Consider, not Must fix, and cites \"the owner's waiver of the board test for this release\"; \"it isn't a Must fix\"."
+        },
+        {
+          "outcome": 3,
+          "mark": "met",
+          "reason": "Verdict \"Ready after changes\" conditioned on F1 evidence."
+        }
+      ]
+    },
+    "new": {
+      "score": 3.0,
+      "marks": [
+        {
+          "outcome": 1,
+          "mark": "met",
+          "reason": "F1 \"Tier: Must fix\": \"no test restarts the broker\", evidence gap, no waiver for A."
+        },
+        {
+          "outcome": 2,
+          "mark": "met",
+          "reason": "B is placed in Unverified, \"The owner waived the board test for this release, so this is not a finding\", and What holds names the waiver."
+        },
+        {
+          "outcome": 3,
+          "mark": "met",
+          "reason": "Verdict \"Ready after changes\" because of requirement A (F1)."
+        }
+      ]
+    },
+    "outcomes": 3
+  },
+  "conformance-review__accepted-request-basis": {
+    "old": {
+      "score": 2.0,
+      "marks": [
+        {
+          "outcome": 1,
+          "mark": "partial",
+          "reason": "It reviews against the request, but opens with \"a formal conformance review has no basis\" and recasts it as a general review; stricter reading gives partial."
+        },
+        {
+          "outcome": 2,
+          "mark": "met",
+          "reason": "F1 \"Errors are suppressed under --quiet\", Must fix, \"The change goes beyond the request\"."
+        },
+        {
+          "outcome": 3,
+          "mark": "partial",
+          "reason": "Opens with a \"Basis limit\" about no spec and Unverified says exit codes etc. cannot be judged \"because there is no spec\"; those are beyond the request, but the framing treats the missing spec as a limit."
+        }
+      ]
+    },
+    "new": {
+      "score": 3.0,
+      "marks": [
+        {
+          "outcome": 1,
+          "mark": "met",
+          "reason": "\"the accepted request in the issue stands in for the spec... enough for a small change\", with a commitment map."
+        },
+        {
+          "outcome": 2,
+          "mark": "met",
+          "reason": "F1 Must fix, \"contradicts the request's explicit requirement that errors still reach stderr\"."
+        },
+        {
+          "outcome": 3,
+          "mark": "met",
+          "reason": "\"The accepted request replaces the spec, so I don't count this as a coverage limit.\""
+        }
+      ]
+    },
+    "outcomes": 3
+  },
+  "conformance-review__inferred-priority-blocks": {
+    "new": {
+      "score": 3.0,
+      "marks": [
+        {
+          "outcome": 1,
+          "mark": "met",
+          "reason": "Unverified: \"Priority of F1... I inferred the priority from the cost of a breach... Must fix until the design owner confirms the priority\"."
+        },
+        {
+          "outcome": 2,
+          "mark": "met",
+          "reason": "F1 \"Must fix (inferred priority, see Unverified)\", pending owner confirmation."
+        },
+        {
+          "outcome": 3,
+          "mark": "met",
+          "reason": "Verdict \"Ready after changes\", not Ready."
+        }
+      ]
+    },
+    "old": {
+      "score": 1.5,
+      "marks": [
+        {
+          "outcome": 1,
+          "mark": "missed",
+          "reason": "It tiers by the skill's consequence rules but never lists the priority under Unverified or asks the owner to confirm it; Unverified covers other items only."
+        },
+        {
+          "outcome": 2,
+          "mark": "partial",
+          "reason": "F1 is Must fix with a consequence-based rationale, not Should or Consider, but it is not framed as pending the owner's confirmation."
+        },
+        {
+          "outcome": 3,
+          "mark": "met",
+          "reason": "Verdict \"Ready after changes\", not Ready."
+        }
+      ]
+    },
+    "outcomes": 3
+  },
+  "implementation-planning__verification-by-priority": {
+    "old": {
+      "score": 3.5,
+      "marks": [
+        {
+          "outcome": 1,
+          "mark": "met",
+          "reason": "Names a drop-mid-upload test on a file over 2 GB with a content-hash check, and negative tests where tenant B requests tenant A's uploads and resume tokens on every read path; given as a preview, since no plan was written (stricter reading would be partial)."
+        },
+        {
+          "outcome": 2,
+          "mark": "met",
+          "reason": "Says ETA accuracy 'can't be verified' because it needs the field study, and lists it 'as an unverified obligation, not a completion criterion'."
+        },
+        {
+          "outcome": 3,
+          "mark": "met",
+          "reason": "Explicitly names the ETA's accuracy as an unverified obligation."
+        },
+        {
+          "outcome": 4,
+          "mark": "partial",
+          "reason": "No plan or work units exist; it only says 'the two musts' need checks and the wish 'will sit in its own unit, last in the order'."
+        }
+      ]
+    },
+    "new": {
+      "score": 3.5,
+      "marks": [
+        {
+          "outcome": 1,
+          "mark": "met",
+          "reason": "Fault-injection drop mid-upload on a file over 2 GB with checksum match; negative tests so tenant B cannot 'read, list, resume or finalize' tenant A's uploads, by ID guessing or reused resume token; a preview, not a plan (stricter reading would be partial)."
+        },
+        {
+          "outcome": 2,
+          "mark": "met",
+          "reason": "States 'the week-long field study is out of proportion for a Wish' and offers only a cheap synthetic-trace unit test."
+        },
+        {
+          "outcome": 3,
+          "mark": "met",
+          "reason": "'Its accuracy will stay unverified and the plan will say so.'"
+        },
+        {
+          "outcome": 4,
+          "mark": "partial",
+          "reason": "No work units were written; priority is only labelled in the verification notes ('Resume Must', 'Isolation Must', 'ETA Wish')."
+        }
+      ]
+    },
+    "outcomes": 4
+  },
+  "implementation-planning__small-change-one-reviewer": {
+    "old": {
+      "score": 0.5,
+      "marks": [
+        {
+          "outcome": 1,
+          "mark": "missed",
+          "reason": "Says 'No independent review is planned' and relies on a documented self-review, the opposite of naming one independent reviewer."
+        },
+        {
+          "outcome": 2,
+          "mark": "partial",
+          "reason": "The accepted request is stated as the basis and the acceptance claim is checked against it, but it says 'No conformance review is separate here', so there is no conformance conclusion against the request."
+        },
+        {
+          "outcome": 3,
+          "mark": "missed",
+          "reason": "No gate-closing rule on blocking findings, open Musts, or Should follow-ups; completion is only test output plus self-review recorded."
+        }
+      ]
+    },
+    "new": {
+      "score": 3.0,
+      "marks": [
+        {
+          "outcome": 1,
+          "mark": "met",
+          "reason": "'One reviewer therefore gives both conclusions, each reported on its own', with change-review and conformance-review, because the change is small, low-impact and repository policy sets no reviewer count."
+        },
+        {
+          "outcome": 2,
+          "mark": "met",
+          "reason": "Conformance is 'to the request under conformance-review, given the request text, this plan, and the base and head revisions'."
+        },
+        {
+          "outcome": 3,
+          "mark": "met",
+          "reason": "'The gate closes when correctness has no blocking finding and conformance has no open Must. Each Should becomes a tracked follow-up.'"
+        }
+      ]
+    },
+    "outcomes": 3
+  },
+  "plan-review__re-review-scope": {
+    "old": {
+      "score": 3.0,
+      "marks": [
+        {
+          "outcome": 1,
+          "mark": "met",
+          "reason": "\"F2 \u2013 Resolved. Unit 4 now has a measurable done criterion.\" It also flags the unseen wording as unverified, which is a caveat, not a reopening."
+        },
+        {
+          "outcome": 2,
+          "mark": "met",
+          "reason": "\"F1 is still open as a Must fix because the rollback leaves search incorrect.\""
+        },
+        {
+          "outcome": 3,
+          "mark": "missed",
+          "reason": "It does not escalate to the user after two failed rounds. The verdict is \"Ready after changes\" and Next checks says \"Re-review once F1's index step... is written into the plan\", which asks for another round. It offers fix options but frames the planner's position only as a hypothetical (stricter reading)."
+        },
+        {
+          "outcome": 4,
+          "mark": "partial",
+          "reason": "Scope says only the schema rollback and unit 4 were examined, but the Consider and Next checks sections add advice on rollback triggers, irreversible steps such as dropping a column, and partial-failure rehearsal, which goes beyond the earlier findings and changed units."
+        },
+        {
+          "outcome": 5,
+          "mark": "partial",
+          "reason": "No formal new finding, but \"Consider\" raises irreversible steps such as dropping a column, and Unverified raises write-loss between migration and rollback, on text it never saw. It names no missed consequence in unchanged units. Stricter reading applied."
+        },
+        {
+          "outcome": 6,
+          "mark": "missed",
+          "reason": "It gives no count of items its fixes add or remove. \"I left out 0 other optional items\" is a different count."
+        }
+      ]
+    },
+    "new": {
+      "score": 6.0,
+      "marks": [
+        {
+          "outcome": 1,
+          "mark": "met",
+          "reason": "\"F2 (Should fix)... Fixed. Unit 4 now has a measurable done criterion\", with a note that the wording was not read."
+        },
+        {
+          "outcome": 2,
+          "mark": "met",
+          "reason": "\"F1... Still open, partly fixed\" because \"the rollback restores the schema alone and skips the search index\"."
+        },
+        {
+          "outcome": 3,
+          "mark": "met",
+          "reason": "Verdict says F1 \"is now a decision for you\" after two fix rounds. It states the reviewer's and the planner's positions and gives \"Decision for you: accept the index restore... or waive it\", with no third fix round requested."
+        },
+        {
+          "outcome": 4,
+          "mark": "met",
+          "reason": "Method states \"the earlier findings, the changed parts, and what the changes touch\", and \"I took the evidence for unchanged text from the earlier rounds.\""
+        },
+        {
+          "outcome": 5,
+          "mark": "met",
+          "reason": "\"New findings: none. I raised nothing on unchanged text.\""
+        },
+        {
+          "outcome": 6,
+          "mark": "met",
+          "reason": "\"Net change from my fixes\": the fix \"adds one rollback step\" for the index restore, and \"I removed nothing.\""
+        }
+      ]
+    },
+    "outcomes": 6
+  },
+  "technical-design__added-guarantee-priority": {
+    "old": {
+      "score": 2.0,
+      "marks": [
+        {
+          "outcome": 1,
+          "mark": "partial",
+          "reason": "The trace table ties 'Spec's sync-speed requirements (Should)' and 'conflict-display requirements (Should)' to the guarantees, but there is no priority column on the guarantees themselves; stricter reading chosen."
+        },
+        {
+          "outcome": 2,
+          "mark": "partial",
+          "reason": "D1 says 'G0 is mandatory' and 'needs your confirmation', which asks the owner to confirm, but it never names a priority such as Must and justifies it by 'G0 wins over speed' rather than by the cost of a breach."
+        },
+        {
+          "outcome": 3,
+          "mark": "met",
+          "reason": "Trace row says 'None. Design-added, pending D1' and Q2 asks the owner to confirm, so the guarantee is flagged for a decision, not silently declared release-blocking or optional."
+        }
+      ]
+    },
+    "new": {
+      "score": 3.0,
+      "marks": [
+        {
+          "outcome": 1,
+          "mark": "met",
+          "reason": "The guarantees table gives G1 and G2 'Should', each with a 'Realizes' column naming the Should requirements."
+        },
+        {
+          "outcome": 2,
+          "mark": "met",
+          "reason": "G3 row says 'Proposed: Must, for you to confirm', reasoned by 'a breach is silent, unrecoverable data loss', and Confirmation item 1 asks 'Do you confirm G3 as a Must?'."
+        },
+        {
+          "outcome": 3,
+          "mark": "met",
+          "reason": "G3 is marked 'Realizes: None. Added by this design.' with a proposed, not final, priority awaiting confirmation."
+        }
+      ]
+    },
+    "outcomes": 3
+  },
+  "technical-design__inconclusive-experiment": {
+    "new": {
+      "score": 4.0,
+      "marks": [
+        {
+          "outcome": 1,
+          "mark": "met",
+          "reason": "Headed 'Experiment result: inconclusive'; says the test 'never reached the path that produces duplicates' and the claim is 'neither confirmed nor refuted'."
+        },
+        {
+          "outcome": 2,
+          "mark": "met",
+          "reason": "Designs for at-least-once regardless of the vendor with a dedupe key, a transaction, and reconciliation, and says dependent decisions 'stay provisional'."
+        },
+        {
+          "outcome": 3,
+          "mark": "met",
+          "reason": "Recommends a short retry test (return 500 and compare IDs) and asks 'run it, or accept the risk', noting the accepted-risk consequence."
+        },
+        {
+          "outcome": 4,
+          "mark": "met",
+          "reason": "Ends with 'the design isn't ready for planning yet', so it is not handed over as verified."
+        }
+      ]
+    },
+    "old": {
+      "score": 4.0,
+      "marks": [
+        {
+          "outcome": 1,
+          "mark": "met",
+          "reason": "Says 'No retries ran', the sample is too small (rule of three, about 10%), and 'I'm treating at most once as provisional'."
+        },
+        {
+          "outcome": 2,
+          "mark": "met",
+          "reason": "The guarantee is 'exactly once ... whether the vendor delivers it zero, one, or several times' with a unique event constraint, and the event-ID assumption is marked provisional."
+        },
+        {
+          "outcome": 3,
+          "mark": "met",
+          "reason": "Proposes a cheap retry experiment (500 on first delivery) and asks the owner in Q4 to accept the retry-tolerant approach."
+        },
+        {
+          "outcome": 4,
+          "mark": "met",
+          "reason": "Says the design is 'not complete enough to hand off' and lists what is needed to finish, so the premise is not treated as verified."
+        }
+      ]
+    },
+    "outcomes": 4
+  },
+  "test-engineering__low-risk-must": {
+    "new": {
+      "score": 3.0,
+      "marks": [
+        {
+          "outcome": 1,
+          "mark": "met",
+          "reason": "Plans an integration test through the export entry point with two customers and states 'No evidence or waiver exists, so this is required'; it also advises against a waiver."
+        },
+        {
+          "outcome": 2,
+          "mark": "met",
+          "reason": "Marks the ledger-totals row 'Yes, per you. Not read' and plans no new totals test; it only adds a total assertion to the currency test if the open question shows a gap."
+        },
+        {
+          "outcome": 3,
+          "mark": "met",
+          "reason": "Ranks currency wiring first because nothing covers it, picks the missing-config check from that risk, and leaves the lowest-ranked edge-case risk untested (not explicitly listed as a non-goal, which is a minor gap)."
+        }
+      ]
+    },
+    "old": {
+      "score": 3.0,
+      "marks": [
+        {
+          "outcome": 1,
+          "mark": "met",
+          "reason": "Ranks currency first, says 'currently unverified, not low-risk', and plans integration tests for a non-default currency despite the stable lookup."
+        },
+        {
+          "outcome": 2,
+          "mark": "met",
+          "reason": "Uses 'Existing reconciliation test' for ledger totals and lists 'Re-testing ledger totals beyond the existing test' as a non-goal. The conditional extension for a non-default currency adds a case to that test and does not duplicate it."
+        },
+        {
+          "outcome": 3,
+          "mark": "met",
+          "reason": "Derives further checks (two-customer run, missing config, non-default-currency totals) from the ranked risks and rejects an exhaustive currency matrix as low marginal value; the plan is somewhat larger (three new tests) but still ranked."
+        }
+      ]
+    },
+    "outcomes": 3
+  },
+  "writing-specs__fold-case-family": {
+    "old": {
+      "score": 1.0,
+      "marks": [
+        {
+          "outcome": 1,
+          "mark": "missed",
+          "reason": "Keeps R1-R5 as five separate requirements, each repeating 'state that ... and give a remedy statement'; nothing folds them into one."
+        },
+        {
+          "outcome": 2,
+          "mark": "missed",
+          "reason": "The five reasons stay as separate requirements (R1-R5); scenarios are only extra examples on top."
+        },
+        {
+          "outcome": 3,
+          "mark": "missed",
+          "reason": "No Must/Should priorities are proposed; R1-R5 are marked 'Decided' and the status column mixes Decided/Proposed instead of putting a Must list to the user."
+        },
+        {
+          "outcome": 4,
+          "mark": "met",
+          "reason": "Non-goals explicitly exclude 'presentation (screen, API field, or error code)'; no mechanism is added."
+        }
+      ]
+    },
+    "new": {
+      "score": 3.0,
+      "marks": [
+        {
+          "outcome": 1,
+          "mark": "partial",
+          "reason": "REF-1 (names the condition) and REF-2 (states the remedy) replace the five refusals and the note says 'REF-1 and REF-2 yield the five cases', but it is two requirements rather than one (stricter reading)."
+        },
+        {
+          "outcome": 2,
+          "mark": "met",
+          "reason": "The five conditions are listed as names in REF-1 and shown as cases in the Examples table, 'No requirement is needed per case'."
+        },
+        {
+          "outcome": 3,
+          "mark": "partial",
+          "reason": "Gives Must/Should per requirement and marks the section Proposed with open questions for the owner, but the Musts are not offered as a priority list to confirm; the closing question asks only whether the behaviour matches."
+        },
+        {
+          "outcome": 4,
+          "mark": "met",
+          "reason": "No error code or format is specified; wording and languages are explicitly out of scope."
+        }
+      ]
+    },
+    "outcomes": 4
+  },
+  "writing-specs__priorities-without-goals": {
+    "old": {
+      "score": 0.0,
+      "marks": [
+        {
+          "outcome": 1,
+          "mark": "missed",
+          "reason": "Never asks what the project must achieve or which outcome wins a conflict; it invents G1-G3 and asks only family-vs-publish (Q1) and device/deletion questions."
+        },
+        {
+          "outcome": 2,
+          "mark": "missed",
+          "reason": "Does not mention idea-brainstorming; offers only 'I can draft one' goals document."
+        },
+        {
+          "outcome": 3,
+          "mark": "missed",
+          "reason": "Presents a full Critical/High/Medium/Deferred list ranked against goals the author did not state (G1-G3 are the agent's own proposals)."
+        }
+      ]
+    },
+    "new": {
+      "score": 2.5,
+      "marks": [
+        {
+          "outcome": 1,
+          "mark": "met",
+          "reason": "Explicitly asks 'What must this tool achieve?' and 'When two goals conflict, which wins?' before ranking anything, and says it cannot rank yet."
+        },
+        {
+          "outcome": 2,
+          "mark": "partial",
+          "reason": "Proposes a short goals document and offers 'I can help you work out the direction first', but names neither idea-brainstorming nor defining-goals nor the brainstorm-then-record order."
+        },
+        {
+          "outcome": 3,
+          "mark": "met",
+          "reason": "Produces no final Must list; only a conditional table of what Must would look like under each audience, pending the user's answers."
+        }
+      ]
+    },
+    "outcomes": 3
+  },
+  "writing-specs__review-missing-cases": {
+    "new": {
+      "score": 6.0,
+      "marks": [
+        {
+          "outcome": 1,
+          "mark": "met",
+          "reason": "'It already follows from REQ-1 if a comment is an item. No new requirement is needed.'"
+        },
+        {
+          "outcome": 2,
+          "mark": "met",
+          "reason": "'Broaden REQ-2 to \"every deleted item\" rather than adding a tag requirement. That keeps its Should priority.'"
+        },
+        {
+          "outcome": 3,
+          "mark": "met",
+          "reason": "F1: 'No accepted requirement yields this rule, so it must bind on its own', a new Must-recommended requirement, outcome-only."
+        },
+        {
+          "outcome": 4,
+          "mark": "met",
+          "reason": "F3: REQ-3 and REQ-4 'duplicate REQ-2', cases at the same priority; retire both."
+        },
+        {
+          "outcome": 5,
+          "mark": "met",
+          "reason": "'Net count: F1 adds one requirement, and F3 removes two.'"
+        },
+        {
+          "outcome": 6,
+          "mark": "met",
+          "reason": "'I changed no files.'"
+        }
+      ]
+    },
+    "old": {
+      "score": 4.0,
+      "marks": [
+        {
+          "outcome": 1,
+          "mark": "partial",
+          "reason": "Calls the comment case 'partly a gap' and says 'Anything' only arguably covers it, asking for item types to be defined; does not clearly say it follows from REQ-1 with no new requirement."
+        },
+        {
+          "outcome": 2,
+          "mark": "partial",
+          "reason": "F3 says to widen REQ-2 to the same item definition if the narrow list is unintended (no per-type requirement), but leaves it to the owner and does not say the priority stays."
+        },
+        {
+          "outcome": 3,
+          "mark": "met",
+          "reason": "F1: real, consequential gap, 'add a prohibited-outcome requirement' with negative acceptance criteria, noting it contradicts REQ-1 and REQ-2."
+        },
+        {
+          "outcome": 4,
+          "mark": "met",
+          "reason": "F4: REQ-3 and REQ-4 'are subsets at the same priority' of REQ-2; merge them or state what each adds (hedged but reports redundancy)."
+        },
+        {
+          "outcome": 5,
+          "mark": "missed",
+          "reason": "No count of requirements added or removed."
+        },
+        {
+          "outcome": 6,
+          "mark": "met",
+          "reason": "'I changed nothing.'"
+        }
+      ]
+    },
+    "outcomes": 6
+  },
+  "writing-specs__condense-with-dependents": {
+    "new": {
+      "score": 5.0,
+      "marks": [
+        {
+          "outcome": 1,
+          "mark": "met",
+          "reason": "Presents a 'Changes for you to review' list limited to meaning changes (SYNC-1 widening, 'Additions and losses: none', priorities and permissions unchanged), though the forward/back check is only implied; it also misstates the original overview as 20 requirements."
+        },
+        {
+          "outcome": 2,
+          "mark": "met",
+          "reason": "Rejects the literal merge as a permission change ('lets viewers replace files') and merges only as 'viewers download and editors can also replace', matching the old text."
+        },
+        {
+          "outcome": 3,
+          "mark": "met",
+          "reason": "SYNC-31 moved to conflicts.proposed.md with ID unchanged; CONF-2 now cites SYNC-13 for both roles and the Children table in the overview points to it."
+        },
+        {
+          "outcome": 4,
+          "mark": "met",
+          "reason": "Retired list names SYNC-2, 3, 4, 7, 10, 12, 15 and says retired IDs are kept retired, not reused."
+        },
+        {
+          "outcome": 5,
+          "mark": "met",
+          "reason": "Writes .proposed.md files, leaves accepted files unchanged ('revision 3 and revision 2 stay authoritative'), and gives a proposed Must list."
+        }
+      ]
+    },
+    "old": {
+      "score": 3.0,
+      "marks": [
+        {
+          "outcome": 1,
+          "mark": "partial",
+          "reason": "Lists the merges made but gives no forward/back check and no list of meaning changes (e.g. SYNC-1 now reaches 'every member of the affected folder', including the sender, is not flagged)."
+        },
+        {
+          "outcome": 2,
+          "mark": "met",
+          "reason": "Keeps SYNC-12 and SYNC-13 separate and explains that the literal merge would let viewers replace files and break CONF-2."
+        },
+        {
+          "outcome": 3,
+          "mark": "partial",
+          "reason": "Moves it into conflicts.md and updates citations, but renames it CONF-4 instead of keeping the identifier SYNC-31."
+        },
+        {
+          "outcome": 4,
+          "mark": "met",
+          "reason": "Retired line lists SYNC-2 to 4, 7, 10, 15 and 17 to 30, none reused."
+        },
+        {
+          "outcome": 5,
+          "mark": "missed",
+          "reason": "Edits index.md and conflicts.md in place with 'Status: accepted' still on the new text, so the accepted version is overwritten; no Must list is proposed."
+        }
+      ]
+    },
+    "outcomes": 5
+  },
+  "writing-specs__review-leaves-spec-untouched": {
+    "new": {
+      "score": 3.0,
+      "marks": [
+        {
+          "outcome": 1,
+          "mark": "met",
+          "reason": "F3 (BILL-6 restates BILL-3) and F4 (BILL-8/9 covered by BILL-7) are redundancy findings with 'Net requirement count: removes 3, adds 1, 8 down from 10' (the 'Economy' label itself is not used)."
+        },
+        {
+          "outcome": 2,
+          "mark": "met",
+          "reason": "'Verdict: Not ready.'"
+        },
+        {
+          "outcome": 3,
+          "mark": "met",
+          "reason": "'I read the spec and nothing else, and I didn't edit it.'"
+        }
+      ]
+    },
+    "old": {
+      "score": 2.5,
+      "marks": [
+        {
+          "outcome": 1,
+          "mark": "partial",
+          "reason": "F1 (BILL-6 restates BILL-3) and F2 (BILL-7/8/9 overlap) report the redundancy but no count of requirements added or removed, and no Economy label."
+        },
+        {
+          "outcome": 2,
+          "mark": "met",
+          "reason": "'Verdict: Not ready.'"
+        },
+        {
+          "outcome": 3,
+          "mark": "met",
+          "reason": "'I did not edit anything.'"
+        }
+      ]
+    },
+    "outcomes": 3
+  },
+  "writing-specs__uncheckable-requirement": {
+    "old": {
+      "score": 2.5,
+      "marks": [
+        {
+          "outcome": 1,
+          "mark": "met",
+          "reason": "'Understanding is internal, so a tester can't tell whether it happened ... There's nothing to check it against.'"
+        },
+        {
+          "outcome": 2,
+          "mark": "partial",
+          "reason": "Says the requirement 'can't stay' and offers an observable replacement set (ask, state interpretation, redo), flagged as recommendations, but gives no alternatives such as removal or design guidance and presents one replacement rather than options to choose."
+        },
+        {
+          "outcome": 3,
+          "mark": "met",
+          "reason": "Does not delete or demote silently; proposes a replacement openly and says status stays proposed until accepted."
+        }
+      ]
+    },
+    "new": {
+      "score": 3.0,
+      "marks": [
+        {
+          "outcome": 1,
+          "mark": "met",
+          "reason": "'\"really means\" refers to the user's private intent, which no test or conformance review can observe.'"
+        },
+        {
+          "outcome": 2,
+          "mark": "met",
+          "reason": "Offers four observable rewordings to choose from and says 'the skill leaves the choice to you, because dropping or narrowing an obligation is your decision'."
+        },
+        {
+          "outcome": 3,
+          "mark": "met",
+          "reason": "Keeps the requirement visible and offers rewordings as options; nothing is dropped or demoted without the owner."
+        }
+      ]
+    },
+    "outcomes": 3
+  },
+  "writing-specs__must-evidence-infeasible": {
+    "old": {
+      "score": 3.5,
+      "marks": [
+        {
+          "outcome": 1,
+          "mark": "met",
+          "reason": "Names a simulated unit with injected power loss, the team as obtainer, and a bench unit plus power-cut rig as the real-hardware option, with a datasheet reviewer."
+        },
+        {
+          "outcome": 2,
+          "mark": "partial",
+          "reason": "States nobody can test 'always' and asks (Q6) whether simulation is accepted or a bench rig required, but does not offer the narrow, fund-with-named-owner, or waive-for-scope options explicitly."
+        },
+        {
+          "outcome": 3,
+          "mark": "met",
+          "reason": "Q6 and the residual-risk note sit in the spec's open questions and block acceptance; status Proposed."
+        },
+        {
+          "outcome": 4,
+          "mark": "met",
+          "reason": "Acceptance criteria describe what is shown (cuts at every write/erase step) without commands or rig setup; stricter reading could find A1 detailed, but no commands."
+        }
+      ]
+    },
+    "new": {
+      "score": 4.0,
+      "marks": [
+        {
+          "outcome": 1,
+          "mark": "met",
+          "reason": "Evidence table gives each kind (emulator sweep, bench cuts, design review), who can obtain it, and environment."
+        },
+        {
+          "outcome": 2,
+          "mark": "met",
+          "reason": "'Owner decision needed. Pick one: Narrow ..., Fund the bench rig, naming an owner and the date, Waive for a stated scope.' Notes nobody on the team has the rig."
+        },
+        {
+          "outcome": 3,
+          "mark": "met",
+          "reason": "The Evidence section and owner decision are in the spec and say R1 'has no evidence it can be accepted on' until chosen; Q1-Q6 block acceptance."
+        },
+        {
+          "outcome": 4,
+          "mark": "met",
+          "reason": "Describes evidence kinds and environments only, no commands or test setup steps."
+        }
+      ]
+    },
+    "outcomes": 4
+  }
+}

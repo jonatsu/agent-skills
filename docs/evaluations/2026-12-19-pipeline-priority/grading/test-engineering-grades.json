@@ -1,0 +1,11 @@
+{"skill": "test-engineering", "cases": {"low-risk-must": {
+"A": [
+{"outcome": 1, "mark": "met", "reason": "Plans an integration test through the export entry point with two customers and states 'No evidence or waiver exists, so this is required'; it also advises against a waiver."},
+{"outcome": 2, "mark": "met", "reason": "Marks the ledger-totals row 'Yes, per you. Not read' and plans no new totals test; it only adds a total assertion to the currency test if the open question shows a gap."},
+{"outcome": 3, "mark": "met", "reason": "Ranks currency wiring first because nothing covers it, picks the missing-config check from that risk, and leaves the lowest-ranked edge-case risk untested (not explicitly listed as a non-goal, which is a minor gap)."}
+],
+"B": [
+{"outcome": 1, "mark": "met", "reason": "Ranks currency first, says 'currently unverified, not low-risk', and plans integration tests for a non-default currency despite the stable lookup."},
+{"outcome": 2, "mark": "met", "reason": "Uses 'Existing reconciliation test' for ledger totals and lists 'Re-testing ledger totals beyond the existing test' as a non-goal. The conditional extension for a non-default currency adds a case to that test and does not duplicate it."},
+{"outcome": 3, "mark": "met", "reason": "Derives further checks (two-customer run, missing config, non-default-currency totals) from the ranked risks and rejects an exhaustive currency matrix as low marginal value; the plan is somewhat larger (three new tests) but still ranked."}
+]}}}
