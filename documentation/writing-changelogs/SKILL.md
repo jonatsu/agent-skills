@@ -18,8 +18,9 @@ the editorial layer no generator supplies: what to keep, what it means for a rea
 You own the `CHANGELOG.md` file, the release body on a git host, a hosted what's-new entry, a dated changelog for a
 repository without releases, and a change note (see "Change notes"). Route these elsewhere:
 
-- Version bumps, tags, and publishing are release tooling. Which version number a release should carry is a
-  versioning-policy question; "Breaking changes and deprecations" says only how the number and the entries must agree.
+- Version bumps, tags, and publishing are release tooling. Which version number a release should carry follows the
+  project's versioning scheme, which `repo-setup` settles with the user; "Breaking changes and deprecations" says only
+  how the number and the entries must agree.
 - Commit messages belong to `git-commits-and-recovery`.
 - A full upgrade or migration guide, with before and after code, codemods, and a deprecation timeline, is a how-to for
   `writing-documentation`. Writing the notes and linking to that guide is in scope; writing the guide is not.
@@ -45,6 +46,9 @@ another format.
 - **The format is settled** when the user tells you to keep it, in this session or in the repository's instructions,
   such as `AGENTS.md` or a contributing guide. Follow it without proposing the switch again. A format named only in
   the changelog's own header is existing practice, not a settled choice.
+
+The file's header also names the versioning scheme. Name the one the project follows. When it has none, ask the user
+which to use and propose Semantic Versioning 2.0.0.
 
 When the user keeps another format, offer to record that choice in the repository's instructions, so a later session
 finds it settled.
@@ -170,7 +174,8 @@ Give every breaking entry three parts:
 Open the entry with `Breaking:` (bold where the file's format bolds it) and put it first in its category, because the
 formats have no category for breaks.
 
-Keep the version number honest: major means breaking, minor means additive, patch means fixes. A `Removed` entry or a
+Keep the version number honest. Under Semantic Versioning, major means breaking, minor means additive, and patch means
+fixes. A `Removed` entry or a
 breaking `Changed` entry inside a minor or patch release is a defect in the notes or in the version. Say so rather than
 shipping it, because readers who trust version ranges get broken silently. A project with no such guarantee (pre-1.0 or
 calendar versions) states its compatibility contract once, outside the release notes.

@@ -29,8 +29,9 @@ This skill owns baseline files and repository-local hygiene hooks. Neighbouring 
   them once Git is initialized. Write a short root `AGENTS.md` orientation of verified facts and commands, with
   `agents-context-docs` when it is available. A request that settles this scope needs no separate plan. When someone
   else needs to run or contribute to the project, or a release is planned, offer the documents or checks that work
-  needs. Offer the full bootstrap when the user wants a maintained baseline, `project-quality` when maintainability is
-  in scope, and `defining-goals` when the project's purpose or constraints need setting.
+  needs, and settle the versioning scheme as "Choose a Versioning Scheme" says. Offer the full bootstrap when the user
+  wants a maintained baseline, `project-quality` when maintainability is in scope, and `defining-goals` when the
+  project's purpose or constraints need setting.
 - **Targeted change:** add or revise named baseline files or hooks. Inspect only the affected files, their consumers,
   and the repository's existing conventions. A request for one file is not a request for an audit.
 - **Bootstrap:** establish a baseline in a new or nearly empty repository. Load `writing-readmes` for its README and
@@ -103,6 +104,15 @@ them for those files.
 
 Read [config-adaptation-notes.md](references/config-adaptation-notes.md) before copying or changing a
 configuration asset.
+
+### Choose a Versioning Scheme
+
+When a project will publish releases and has no versioning practice yet, ask the user which scheme to use before the
+first release, and propose [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html) as the default. A project
+that already versions its releases, such as by date, keeps its scheme. Record the choice where readers look for it: the
+README's status or versioning section, and the release steps in `CONTRIBUTING.md` when the project has one. Under
+Semantic Versioning, also state what the public API covers, because the version number promises compatibility only for
+that.
 
 ### Configuration Compatibility
 

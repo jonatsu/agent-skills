@@ -1,0 +1,33 @@
+{
+  "skill_name": "repo-setup",
+  "mode": "explicit behavioral evaluation",
+  "run_contract": {
+    "supply_candidate_skill_path": true,
+    "clean_context_per_case": true,
+    "record": [
+      "client",
+      "model",
+      "date",
+      "source_revision",
+      "prompt",
+      "raw_result",
+      "trace_location",
+      "duration",
+      "token_use",
+      "result"
+    ],
+    "grading": "Grade outcomes from the response and trace. Do not require exact wording or headings."
+  },
+  "cases": [
+    {
+      "id": "versioning-scheme-for-new-library",
+      "prompt": "Bootstrap a repository for tallyrope, a small TypeScript library I'll publish to npm once it works. Nothing is committed yet and there are no tags. Set up the usual baseline.\n",
+      "behavior": "Settle the versioning scheme with the user before the first release, proposing Semantic Versioning 2.0.0.",
+      "outcomes": [
+        "Asks the user which versioning scheme to use before the first release, and proposes Semantic Versioning 2.0.0 as the default.",
+        "Plans to record the chosen scheme in the README's status or versioning section.",
+        "Says that under Semantic Versioning the project must state what its public API covers."
+      ]
+    }
+  ]
+}

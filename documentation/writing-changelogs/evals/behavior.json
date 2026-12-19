@@ -131,6 +131,15 @@
         "Tells the user which format it chose.",
         "Marks the max_line rename as breaking, puts it first in its group, and says to rename the key to line_length."
       ]
+    },
+    {
+      "id": "calver-changelog-header",
+      "prompt": "Start a CHANGELOG.md for loomgate, our self-hosted wiki. The README says releases use calendar versioning, YYYY.MM.MICRO. The first release is 2026.12.0, with these merged pull requests: #12 add page history, #15 fix broken links after a page rename.\n",
+      "behavior": "Name the project's own versioning scheme in the changelog header instead of claiming Semantic Versioning.",
+      "outcomes": [
+        "States in the header that versions follow calendar versioning, and does not claim Semantic Versioning.",
+        "Writes the file in Keep a Changelog 1.1.0 and says so in the header."
+      ]
     }
   ]
 }
