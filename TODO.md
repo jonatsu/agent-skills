@@ -33,6 +33,26 @@ through `writing-documentation` and the `plain-language-writing` reader-ready pa
 sources or status "throughout" turns into per-sentence noise; carry status in the document's structure instead,
 as `writing-specs` and `technical-design` do.
 
+## Pipeline Priority, Evidence, and Review Economy
+
+Carry the direction in `docs/reviews/2026-12-19-pipeline-priority-and-review-economy.md` into the pipeline: how much a
+commitment matters decides how much it is written down, reviewed, and verified. Without it, specs grow with every
+review round, and conformance treats a minor omission like a broken safety boundary. A peer session condensing a real
+project's specs waits on the first slice. I write every slice's drafts first, have Codex review the whole set once,
+and apply the slices in this order, each in its own commits:
+
+1. The principle in `engineering-pipeline/README.md`, plus `writing-specs` (deriving requirements, priorities,
+   condensing, the review loop) and `conformance-review` (tiering by priority, no `Ready` without Must evidence).
+2. Priority through `defining-goals`, `technical-design`, `implementation-planning`, and `test-engineering`.
+3. Review convergence in the `writing-specs` review, `architecture-review`, `plan-review`, `change-review`,
+   `conformance-review`, and the review stages of `implementation-planning`.
+4. The evidence budget in `writing-specs` and `technical-design`.
+5. The proportional ending for small changes, in `conformance-review` and `implementation-planning`.
+6. The experiment route, in `technical-design`, `idea-brainstorming`, and the README.
+
+Closes when every slice has landed, each skill's eval cases cover its new branch, and the review record's lasting
+facts have moved into the README and the skills, so the record can go.
+
 ## Skills That Do Not Load When Needed
 
 Some skills stay unloaded on work they cover. Each part below has its own measurement or fix.
