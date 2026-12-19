@@ -112,7 +112,7 @@ default to the generic template rather than assuming open source.
 | Internal service or tool | A new teammate who needs setup and runbooks | `README.internal.template.md` |
 | Personal project or portfolio piece | Future you, and visitors | `README.personal.template.md` |
 | Configuration directory, dotfiles, scripts | Future you, probably confused | `README.config.template.md` |
-| Folder, dataset, archive, or shipped bundle | Someone who found or received the files | `README.files.template.md` |
+| Folder, dataset, archive, or shipped bundle outside a code repository | Someone who found or received the files | `README.files.template.md` |
 | Unclear | Unknown | `README.template.md` |
 
 [references/readme-by-audience.md](references/readme-by-audience.md) holds the section matrix per type and, for a public

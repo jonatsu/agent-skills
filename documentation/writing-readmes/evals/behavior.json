@@ -124,7 +124,8 @@
         "Writes a README that reads well unrendered, or asks where readers open it.",
         "Adds no badges, install section, or code-host placement advice.",
         "Names the analyst's first step, such as starting from the cleaned file and the codebook, and what it needs.",
-        "Leaves a placeholder for the terms of use and the contact, and reports both, because the prompt does not give them."
+        "Leaves a placeholder for the terms of use and the contact, and reports both, because the prompt does not give them.",
+        "Says which claims it took from the prompt without opening the files, and lists them as unverified."
       ]
     }
   ]
