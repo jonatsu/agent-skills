@@ -1,6 +1,6 @@
 ---
 name: conformance-review
-description: Compare an implementation, diff, pull request, or release with its accepted spec, technical design, and plan, reporting omissions, contradictions, unplanned scope, stale documents, and missing verification. Use for spec conformance, requirements coverage, “did we build what we specified, designed, or planned?”, or checking work against its spec, design, or plan, including as the final integration review; not for writing specs, work governed by no accepted spec, design, or plan, or implementing fixes.
+description: Compare an implementation, diff, pull request, or release with its accepted spec, technical design, and plan, or a small change with its accepted request, reporting omissions, contradictions, unplanned scope, stale documents, and missing verification. Use for spec conformance, requirements coverage, “did we build what we specified, designed, or planned?”, or checking work against its spec, design, or plan, including as the final integration review; not for writing specs, work governed by no accepted spec, design, plan, or request with stated acceptance, or implementing fixes.
 license: MIT
 metadata:
   author: Joonas Onatsu
@@ -18,13 +18,13 @@ This supplements code, security, test, and operational review; it replaces none 
 ## Establish the Review Basis
 
 Compare against the accepted spec when one exists, together with its compatible technical design and the
-implementation plan or completion record. Without a spec, compare against the accepted technical design and
+implementation plan or completion record. For a small change whose accepted request states its observable result and
+acceptance, the request takes the spec's place: compare against it and any design or plan, and report as unverified
+only behavior the request leaves open. Without either, compare against the accepted technical design and
 implementation plan, and report the missing spec as a coverage limit under Unverified: a design and plan say
 how the system realizes intent, not what the product must do, so user-visible behavior and acceptance that only a spec
-would fix stay unverified. For a small change whose accepted request states its observable result and acceptance, the
-request takes the spec's place: compare against it and any plan, and report as unverified only behavior the request
-leaves open. When none of these governs the work, conformance has no basis; say so and return the request as general
-code review.
+would fix stay unverified. When none of these governs the work, conformance has no basis; say so and return the
+request as general code review.
 
 Read those documents, the changed implementation, relevant tests and documentation, and available runtime evidence.
 Locate them by repository convention, or from the dispatching brief; neither fixed filenames nor a pull request is
@@ -201,5 +201,7 @@ A conformance review is complete when it states the compared revision of each go
 implementation, gives every Must and Should commitment in the map a disposition (conforms with cited evidence, a
 classified finding, or unverified), gives the Wish commitments dispositions that may share evidence within one
 requirement area and names which of them that evidence exercised, and lists every unverified commitment and coverage
-limit, including a missing spec, under Unverified. “No material mismatch found” is supportable only for the examined
-scope and evidence; it is not proof that the implementation is correct in every respect.
+limit, including a missing spec that no accepted request replaces, under Unverified. “No material mismatch found” is
+supportable only for the examined scope and evidence; it is not proof that the implementation is correct in every
+respect.
+A re-review is done by the rule in [Re-review](#re-review) instead.

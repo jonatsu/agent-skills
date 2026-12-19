@@ -219,7 +219,7 @@ units and dependency order, not just in a closing recommendation:
    fix rounds goes to the user instead of a third round, and the unit stays open until they decide.
 5. **At final integration and operational cutover:** review cross-unit behavior, migration and recovery, packaging, and
    the applicable qualification evidence. Rerun the quality checks the work touched, from the project's quality bar
-   and from the design basis. Run the separate conformance review below. Before consequential external
+   and from the design basis. Run the conformance review below. Before consequential external
    actions, review the exact proposed operation and obtain only authorization not already supplied. Unit approval does
    not supply deployment or risk acceptance.
 
@@ -227,7 +227,8 @@ When a unit touches authentication, authorization, secrets, input parsing, deser
 surface, add a `security-review` stage for it, run by someone other than the implementer.
 
 Whenever an accepted spec, design, or plan governs the outcome, the final integration gate includes a
-conformance review. Dispatch it separately from the code review, so the code reviewer stays focused on correctness.
+conformance review. Dispatch it separately from the code review, so the code reviewer stays focused on correctness,
+unless the small-change exception below applies.
 Its reviewer is a fresh subagent, lane, session, or person. Its brief names `conformance-review` and supplies the
 spec, design, and plan locations and the base and head revisions. Record its material findings in the same
 review record as the code review's. Both close before the gate does, so the conformance review adds a reviewer, not a
@@ -291,7 +292,7 @@ exposed:
 - shared preflight references that resolve, and required practices applied through them;
 - review stages placed in the work, reviewers assigned, finding-resolution gates set, and review cost proportionate;
 - verification strong enough for each claim, and a final integration gate that proves the complete behavior and
-  includes the separate conformance review;
+  includes the conformance review, assigned as "Put Review Stages in the Work" says;
 - names the user chose for an earlier shape of the work, such as a folder, command, or tool, re-checked. Ask
   about each name whose reason a revision removed before the first commit. A leftover name reads as if
   the dropped decision still holds;

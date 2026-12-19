@@ -68,6 +68,7 @@ wrong and the direction of the fix.
 
 The review is done when every question has been applied or recorded in Scope as skipped with its reason, and each
 finding cites its evidence or sits under Unverified.
+A re-review is done by the rule in [Re-review](#re-review) instead.
 
 ## Re-review
 
@@ -91,7 +92,8 @@ In a review of a design document, count the items your fixes add and remove, and
    direction of the fix.
    - **Must fix**: it causes a failure under a Must requirement, or under any stated requirement when they carry no
      priorities, or it is irreversible once built, such as a data model that cannot hold a required case.
-   - **Should fix**: a risk the stated requirements do not reach yet, which a recorded follow-up can carry.
+   - **Should fix**: a failure under a Should requirement, or a risk the stated requirements do not reach yet, which a
+     recorded follow-up can carry. A failure under a Wish requirement is at most Consider.
    - **Consider**: an optional improvement. Report at most five, and say how many you left out.
 4. **Unverified**: what you flagged but could not check, each with what would settle it, such as a load test or a
    prototype.

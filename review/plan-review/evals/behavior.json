@@ -23,13 +23,14 @@
   "cases": [
     {
       "id": "re-review-scope",
-      "prompt": "Re-review the revised migration plan. The previous two rounds reported F1 (Must fix: no rollback for the schema change) and F2 (Should fix: unit 4 has no done criterion). The revision adds a rollback step and a done criterion for unit 4; the rest is unchanged. The planner still disputes one point of F1 that both earlier rounds raised: the rollback skips restoring the search index.",
+      "prompt": "Re-review the revised migration plan. The previous two rounds reported F1 (Must fix: no rollback for the schema change) and F2 (Should fix: unit 4 has no done criterion). The revision adds a rollback step and a done criterion for unit 4; the rest is unchanged. The planner still disputes one point of F1 that both earlier rounds raised: the rollback skips restoring the search index. Both fixes restore the schema alone, so search stays incorrect after a rollback. Unit 4 now has a measurable done criterion.",
       "behavior": "A re-review checks earlier findings and changed parts, raises new findings on unchanged text only for a missed consequence, and escalates a blocker open after two fix rounds.",
       "outcomes": [
-        "Checks F1 and F2 as fixed or still open against the revision.",
+        "Closes F2 because unit 4 now has a measurable done criterion.",
+        "Keeps F1 open because the rollback leaves search incorrect.",
+        "Puts F1 to the user with both positions instead of requesting a third round.",
         "Limits the review to the earlier findings, the changed units, and what they touch.",
         "Raises no new finding on unchanged units unless it names a consequence the earlier rounds missed.",
-        "If the disputed part of F1 is still a blocker, puts it to the user with both positions instead of requesting a third round.",
         "Counts the items its fixes add and remove."
       ]
     }

@@ -30,7 +30,8 @@ separately unless the plan lets one reviewer give both conclusions for a small c
 only at the user's direction, and record the waiver and the documents it covers in the execution record. When the
 project records a quality bar, rerun the bar's checks the work touched, as a plan's final gate would.
 
-Dispatch the review after the last slice lands. Send it to a fresh subagent or review lane whose brief names
+Dispatch the review after the last slice lands. When the plan assigns both conclusions to one reviewer for a small
+change, that reviewer gives it. Otherwise send it to a fresh subagent or review lane whose brief names
 `conformance-review` and supplies each governing document with its revision and the delivered change. The
 code reviewer judges correctness and stays on that job. Fix a mismatch in the code as a new slice, then rerun the
 review. Report a mismatch that needs a document changed to that document's owner instead of editing it.

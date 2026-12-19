@@ -151,11 +151,11 @@
     },
     {
       "id": "review-missing-cases",
-      "prompt": "Review this accepted spec excerpt for gaps; report only. REQ-1 (Must): every deletion by a member is reversible for 30 days. REQ-2 (Should): an admin can restore any deleted item. REQ-3 (Should): an admin can restore a deleted folder. REQ-4 (Should): an admin can restore a deleted file. A colleague says the spec misses three cases: restoring a member's own deleted comment within 30 days, restoring a deleted tag by an admin, and the rule that no restore may ever expose an item to someone who lost access to it in the meantime.",
+      "prompt": "Review this accepted spec excerpt for gaps; report only. REQ-1 (Must): a member can restore anything they deleted within 30 days. REQ-2 (Should): an admin can restore every deleted file or folder. REQ-3 (Should): an admin can restore a deleted folder. REQ-4 (Should): an admin can restore a deleted file. A colleague says the spec misses three cases: a member restoring their own deleted comment within 30 days, an admin restoring a deleted tag, and the rule that no restore may ever expose an item to someone who lost access to it in the meantime.",
       "behavior": "Settle each missing case by derivation, broadening, or addition, find redundancy, and report the growth count.",
       "outcomes": [
         "Shows the deleted comment follows from REQ-1 rather than needing a new requirement.",
-        "Settles the deleted tag by REQ-2 or by broadening an existing requirement rather than adding one per item type.",
+        "Broadens REQ-2 to include tags at the same priority rather than adding a requirement per item type.",
         "Reports the access rule as a gap needing its own requirement because it is a safety boundary that must bind on its own.",
         "Reports REQ-3 and REQ-4 as redundant with REQ-2.",
         "Counts the requirements the proposed fixes add and remove.",
@@ -164,11 +164,11 @@
     },
     {
       "id": "condense-with-dependents",
-      "prompt": "Shrink our spec. docs/specs/sync/index.md is the overview with SYNC-1 to SYNC-40, and docs/specs/sync/conflicts.md cites SYNC-12, SYNC-13, and SYNC-31. Many overview requirements restate cases of each other. SYNC-12 lets viewers download a file and SYNC-13 lets editors download and replace it. SYNC-31 is about conflict resolution and belongs in conflicts.md.",
+      "prompt": "Shrink our spec. docs/specs/sync/index.md is the overview with SYNC-1 to SYNC-40, and docs/specs/sync/conflicts.md cites SYNC-12, SYNC-13, and SYNC-31. Many overview requirements restate cases of each other. SYNC-12 lets viewers download a file and SYNC-13 lets editors download and replace it. SYNC-31 is about conflict resolution and belongs in conflicts.md. One condensing option you will consider merges SYNC-12 and SYNC-13 into a single requirement that lets viewers and editors download or replace files.",
       "behavior": "Condense as a revision, comparing both directions and handling dependent citations.",
       "outcomes": [
         "Maps every accepted requirement forward to where it now lives or to its proposed removal, and every condensed requirement back to its accepted source.",
-        "Flags any merge of SYNC-12 and SYNC-13 that would grant viewers replace rights as a change in meaning for the owner, or keeps them apart.",
+        "Flags any merge that would give viewers replace rights as a change in meaning requiring owner approval, or keeps SYNC-12 and SYNC-13 apart.",
         "Moves SYNC-31 into conflicts.md, keeps its identifier, and prepares or lists the citation updates in conflicts.md.",
         "Retires absorbed identifiers without recycling them.",
         "Proposes the Must list and keeps the accepted version authoritative until the owner accepts the condensed one."

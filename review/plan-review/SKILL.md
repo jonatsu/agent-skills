@@ -31,8 +31,9 @@ nothing from it, because a small plan fails at the step it skipped.
    version, and tools, and check each against its documentation.
 3. **Check coverage both ways.** Map each acceptance criterion to the plan items that satisfy it, and each item
    back to a criterion. Count prohibitions and negative guarantees as criteria, since a plan misses them
-   silently. A criterion no item covers is a gap, usually Must fix. An item no criterion asks for is unmapped
-   scope, usually Should fix or Consider.
+   silently. A criterion no item covers is a gap, tiered by its priority: Must fix for a Must, Should fix for a
+   Should, and Consider for a Wish, or usually Must fix when the criteria carry no priorities. An item no criterion
+   asks for is unmapped scope, usually Should fix or Consider.
 4. **Check proportion.** For each component, dependency, abstraction, or configuration option, ask what breaks if
    it is deleted. When nothing concrete breaks, it is speculative: the plan must justify it, not you its removal.
    Then ask whether a smaller plan reaches the same outcome, and name that plan concretely.
@@ -64,6 +65,7 @@ or refutes it. Put what you could not check under Unverified, and claim that som
 "already handles" a case only with evidence. Point at what is wrong and the direction of the fix.
 
 The review is done when all nine steps have run, and each finding cites its evidence or sits under Unverified.
+A re-review is done by the rule in [Re-review](#re-review) instead.
 
 ## Re-review
 
@@ -86,7 +88,8 @@ In a review of a plan, count the items your fixes add and remove, and justify an
 3. **Findings**, most consequential first, each tagged `F1`, `F2`, and so on. Give each its tier, where it is in
    the plan, what is wrong and the failure it leads to, the evidence, and the smaller or corrected alternative.
    - **Must fix**: the plan cannot deliver its success signal as written, such as an impossible step, a gap, a
-     unit that depends on a later one, or a Must claim with no check that proves it.
+     unit that depends on a later one, or a Must claim with neither a check that proves it nor the
+     owner's recorded waiver.
    - **Should fix**: a risk or excess that a recorded follow-up can carry, such as an unmapped item or a missing
      rollback for a step that rarely fails.
    - **Consider**: an optional improvement. Report at most five, and say how many you left out.

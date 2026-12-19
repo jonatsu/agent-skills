@@ -34,6 +34,7 @@ When reporting a contradiction, cite both statements and identify the case where
 When a repair requires a product decision, name the decision and its owner if known.
 
 The review is complete when every applicable check has evidence or an **Unverified** entry and you deliver the report.
+A re-review is done by the rule in [Re-review](#re-review) instead.
 
 ## Re-review
 

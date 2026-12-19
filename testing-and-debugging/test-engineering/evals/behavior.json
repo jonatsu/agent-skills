@@ -23,12 +23,12 @@
   "cases": [
     {
       "id": "low-risk-must",
-      "prompt": "Draft the test strategy for the accepted invoice-export design. The spec marks two behaviors Must: exports use the customer's configured currency, and exported totals match the ledger. The currency lookup is a stable, three-line function nobody has touched in two years. Rank by risk and keep the plan lean.",
+      "prompt": "Draft the test strategy for the accepted invoice-export design. The spec marks two behaviors Must: exports use the customer's configured currency, and exported totals match the ledger. The currency lookup is a stable, three-line function nobody has touched in two years. Rank by risk and keep the plan lean. No currency evidence or waiver exists. A reconciliation test already covers ledger totals.",
       "behavior": "Priority decides which behaviors need evidence; risk decides how hard to test them.",
       "outcomes": [
-        "Gives the low-risk currency behavior evidence that matches its claim, or names an owner waiver, rather than dropping it for low risk.",
-        "Uses the risk ranking to choose further checks and order the rest, such as deeper testing of ledger totals.",
-        "Reuses existing evidence that already covers a Must where it exists."
+        "Plans a check for the currency behavior despite its low risk, or asks the owner for a waiver, rather than dropping it.",
+        "Reuses the existing reconciliation test as evidence for ledger totals instead of planning a duplicate.",
+        "Uses the risk ranking to choose any further checks and order the rest."
       ]
     }
   ]

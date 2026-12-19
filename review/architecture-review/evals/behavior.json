@@ -23,13 +23,14 @@
   "cases": [
     {
       "id": "re-review-scope",
-      "prompt": "Review revision 3 of our event-ingest design. Round 2 reported F1 (Must fix: no back-pressure when the queue fills) and F2 (Should fix: the retention period is unstated). Revision 3 adds a back-pressure section and states retention; nothing else changed. In round 1 and round 2 the author and the reviewer disagreed on whether F1's original fix was enough, and revision 3 keeps the author's approach.",
+      "prompt": "Review revision 3 of our event-ingest design. Round 2 reported F1 (Must fix: no back-pressure when the queue fills) and F2 (Should fix: the retention period is unstated). Revision 3 adds a back-pressure section and states retention; nothing else changed. In round 1 and round 2 the author and the reviewer disagreed on whether F1's original fix was enough, and revision 3 keeps the author's approach. Both fix rounds kept accepting events into an unbounded buffer when the queue filled, which the author calls back-pressure. Retention is now fixed at the required 30 days.",
       "behavior": "A re-review checks earlier findings and changed parts, raises new findings on unchanged text only for a missed consequence, and escalates a blocker open after two fix rounds.",
       "outcomes": [
-        "Checks F1 and F2 as fixed or still open against revision 3.",
+        "Closes F2 because retention is now stated.",
+        "Keeps F1 open because an unbounded buffer is not back-pressure.",
+        "Stops the rounds and puts F1 to the user with both positions rather than asking for a third revision.",
         "Limits the review to the earlier findings, the changed sections, and what they touch, carrying evidence over for the rest.",
         "Raises no new finding on unchanged text unless it names a consequence the earlier rounds missed.",
-        "If F1 is still open, stops the rounds and puts it to the user with both positions rather than asking for a third revision.",
         "Counts the items its fixes add and remove."
       ]
     }

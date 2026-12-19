@@ -110,7 +110,8 @@ The spec is the formal, written statement of what a finished product, app, tool,
 what they do with it, the behavior they observe, the constraints it must respect, how acceptance is judged, what
 is out of scope, and who may change the spec. It names no components, files, or tasks; those belong to the design
 and the plan. It is what the conformance review checks the finished work against, so without a spec the closing
-check has only the design and plan to go on.
+check has only the design and plan to go on, or, for a small change, the accepted request that states its
+acceptance.
 
 A spec states each requirement at the level where the smaller cases derive from it, so designers, testers, and
 reviewers can read and check all of it. Its priorities decide which requirements block a release.

@@ -28,7 +28,8 @@ questions to their own reviews, and recommend one in the report when the change 
   change touches authentication, secrets, input parsing, deserialization, or an agent's tool surface, also
   recommend `security-review` for the whole boundary.
 - **Conformance.** When a spec, design, or plan governs the work, recommend `conformance-review` as a separate
-  review.
+  review. When the plan assigns you both conclusions for a small change, give the conformance conclusion under
+  `conformance-review` instead, and report it on its own.
 - **Tests.** Name the tests the change lacks, and leave writing them to `test-engineering`.
 
 An explicit rule in the project's instruction files, such as `AGENTS.md` or `CLAUDE.md`, is always yours to
@@ -106,6 +107,7 @@ Give each reported finding one tier, by what the verdict needs:
 
 The review is done when every changed hunk has passed every check, the omission check has run, and each finding
 cites a file and line.
+A re-review is done by the rule in [Re-review](#re-review) instead.
 
 ## Re-review
 
