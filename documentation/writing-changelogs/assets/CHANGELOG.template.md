@@ -1,11 +1,11 @@
-<!-- CHANGELOG template for versioned releases. Docs: keepachangelog.com 1.1.0, semver.org.
-Keep only the change types a release has. -->
+<!-- CHANGELOG template for versioned releases. Docs: keepachangelog.com 1.1.0.
+Keep only the change types a release has. Name the project's own versioning scheme, such as
+[Semantic Versioning](https://semver.org/spec/v2.0.0.html) or calendar versioning. -->
 
 # Changelog
 
 Notable changes to this project are listed here, newest first. The format follows
-[Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
-[Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow {{VERSIONING_SCHEME_WITH_LINK}}.
 
 ## [Unreleased]
 

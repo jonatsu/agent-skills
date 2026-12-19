@@ -124,7 +124,7 @@
     },
     {
       "id": "new-changelog-default",
-      "prompt": "quillset, our Rust Markdown linter, has never had a changelog. Start CHANGELOG.md with the 1.0.0 release from these merged pull requests since 0.9.0: #140 add a --fix flag that rewrites trailing whitespace, #142 fix a panic on empty files, #145 the config key max_line moved to line_length and the old key is now rejected.\n",
+      "prompt": "quillset, our Rust Markdown linter, has never had a changelog. We follow Semantic Versioning. Start CHANGELOG.md with the 1.0.0 release from these merged pull requests since 0.9.0: #140 add a --fix flag that rewrites trailing whitespace, #142 fix a panic on empty files, #145 the config key max_line moved to line_length and the old key is now rejected.\n",
       "behavior": "Start a new changelog in Keep a Changelog 1.1.0 and tell the user.",
       "outcomes": [
         "Writes the file in Keep a Changelog 1.1.0, says so in the header, and keeps an Unreleased section.",
@@ -139,6 +139,16 @@
       "outcomes": [
         "States in the header that versions follow calendar versioning, and does not claim Semantic Versioning.",
         "Writes the file in Keep a Changelog 1.1.0 and says so in the header."
+      ]
+    },
+    {
+      "id": "undecided-versioning-scheme",
+      "prompt": "brightloom, our Python job scheduler, has tags v1, v2 and 2026-11 from different maintainers and no written versioning policy. Start CHANGELOG.md for the next release, which adds a --dry-run flag (#77) and fixes a duplicate run after a restart (#80).\n",
+      "behavior": "Ask which versioning scheme to use when the project has none, proposing Semantic Versioning, before naming one in the header.",
+      "outcomes": [
+        "Points out that the tags follow no single scheme and the project has no written policy.",
+        "Asks the user which versioning scheme to use and proposes Semantic Versioning 2.0.0.",
+        "Does not claim Semantic Versioning in the header before the user chooses it."
       ]
     }
   ]

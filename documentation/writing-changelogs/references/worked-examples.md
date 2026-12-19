@@ -108,7 +108,10 @@ The breaking entry gets all three parts: what breaks, who it hits, what to do.
 
 - Breaking: `send()` now rejects payloads over 1 MB instead of silently truncating them. Affects callers that relied on
   truncation. Chunk the payload or catch `PayloadTooLarge`. See the [v3 migration guide](url) ([#412](url))
-- Deprecate `legacy()` in favour of `send()`. `legacy()` keeps working through the 3.x line and is removed in 4.0.0
+
+### Deprecated
+
+- `legacy()` is deprecated in favour of `send()`. It keeps working through the 3.x line and is removed in 4.0.0
   ([#414](url))
 ```
 

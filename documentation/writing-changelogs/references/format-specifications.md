@@ -40,7 +40,7 @@ Mechanics the format fixes:
 - Make version headings links by defining them at the foot of the file, as `assets/CHANGELOG.template.md` shows.
 - Avoid the three named anti-patterns: dumping commit-log diffs, omitting deprecations, and ambiguous dates.
 
-The file header:
+The file header, for a project that follows Semantic Versioning; name the project's own scheme otherwise:
 
 ```markdown
 # Changelog

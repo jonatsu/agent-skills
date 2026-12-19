@@ -42,12 +42,14 @@ another format.
   `assets/CHANGELOG.dated.template.md` for a repository without releases, and tell the user it follows Keep a
   Changelog.
 - **The file follows another format, or none:** before writing, name the format it follows and propose moving it to
-  Keep a Changelog from the next release, with past releases left as shipped. Write in the format the user chooses.
+  Keep a Changelog from the next release, or the next date in a repository without releases, with past entries left
+  as shipped. Write in the format the user chooses.
 - **The format is settled** when the user tells you to keep it, in this session or in the repository's instructions,
   such as `AGENTS.md` or a contributing guide. Follow it without proposing the switch again. A format named only in
   the changelog's own header is existing practice, not a settled choice.
 
-The file's header also names the versioning scheme. Name the one the project follows. When it has none, ask the user
+For a project with versioned releases, the file's header also names the versioning scheme. Name the one the project
+follows. When it has none, ask the user
 which to use and propose Semantic Versioning 2.0.0.
 
 When the user keeps another format, offer to record that choice in the repository's instructions, so a later session
@@ -55,8 +57,8 @@ finds it settled.
 
 ## Interview
 
-Ask one question at a time, with choices where you can. Stop once you know the surface, the reader, and the range; skip
-whatever the repository already answers.
+Ask one question at a time, with choices where you can. Stop once you know the surface, the reader, the range, and,
+for `CHANGELOG.md`, the settled format; skip whatever the repository already answers.
 
 1. Which surface: `CHANGELOG.md`, a git-host release body, a hosted changelog page, an in-product what's-new, an
    advisory, a change note, or several?
@@ -172,7 +174,8 @@ Give every breaking entry three parts:
 ```
 
 Open the entry with `Breaking:` (bold where the file's format bolds it) and put it first in its category, because the
-formats have no category for breaks.
+formats have no category for breaks. In the dated form, an entry opens with its area, then `Breaking:` where it
+applies, then the observable effect.
 
 Keep the version number honest. Under Semantic Versioning, major means breaking, minor means additive, and patch means
 fixes. A `Removed` entry or a
