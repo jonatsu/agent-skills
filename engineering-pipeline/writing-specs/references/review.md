@@ -35,6 +35,15 @@ When a repair requires a product decision, name the decision and its owner if kn
 
 The review is complete when every applicable check has evidence or an **Unverified** entry and you deliver the report.
 
+## Re-review
+
+When the work under review is a revision that an earlier round reviewed, the scope is the earlier findings, the changed
+parts, and what the changes touch; evidence for the rest carries over. Check each earlier finding as fixed or still
+open. Raise a new finding on unchanged text only when it shows a consequence the earlier round missed, and say so in
+the finding. When a blocking finding is still open after two fix rounds, stop the rounds and put it to the user with
+both positions; its gate stays open until they decide. The re-review is done when every earlier finding and every
+changed part has a disposition.
+
 ## Report
 
 1. **Verdict.** Give one verdict and one sentence answering whether the spec is ready for the decision under review.

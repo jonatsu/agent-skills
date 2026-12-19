@@ -69,6 +69,17 @@ wrong and the direction of the fix.
 The review is done when every question has been applied or recorded in Scope as skipped with its reason, and each
 finding cites its evidence or sits under Unverified.
 
+## Re-review
+
+When the work under review is a revision that an earlier round reviewed, the scope is the earlier findings, the changed
+parts, and what the changes touch; evidence for the rest carries over. Check each earlier finding as fixed or still
+open. Raise a new finding on unchanged text only when it shows a consequence the earlier round missed, and say so in
+the finding. When a blocking finding is still open after two fix rounds, stop the rounds and put it to the user with
+both positions; its gate stays open until they decide. The re-review is done when every earlier finding and every
+changed part has a disposition.
+
+In a review of a design document, count the items your fixes add and remove, and justify any net growth.
+
 ## Report
 
 1. **Verdict**: `Ready`, `Ready after changes`, or `Not ready`, then one sentence saying why. Any open Must fix
@@ -78,8 +89,8 @@ finding cites its evidence or sits under Unverified.
 3. **Findings**, most consequential first, each tagged `F1`, `F2`, and so on. Give each its tier, where it is (a
    section, or a file and line), the failure it causes and the condition that triggers it, the evidence, and the
    direction of the fix.
-   - **Must fix**: it causes a failure under the stated requirements, or it is irreversible once built, such as a
-     data model that cannot hold a required case.
+   - **Must fix**: it causes a failure under a Must requirement, or under any stated requirement when they carry no
+     priorities, or it is irreversible once built, such as a data model that cannot hold a required case.
    - **Should fix**: a risk the stated requirements do not reach yet, which a recorded follow-up can carry.
    - **Consider**: an optional improvement. Report at most five, and say how many you left out.
 4. **Unverified**: what you flagged but could not check, each with what would settle it, such as a load test or a

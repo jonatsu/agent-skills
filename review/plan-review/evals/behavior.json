@@ -1,0 +1,37 @@
+{
+  "skill_name": "plan-review",
+  "mode": "explicit behavioral evaluation",
+  "run_contract": {
+    "supply_candidate_skill_path": true,
+    "clean_context_per_case": true,
+    "record": [
+      "client",
+      "model",
+      "date",
+      "source_revision",
+      "prompt",
+      "raw_result",
+      "trace_location",
+      "output_location",
+      "duration",
+      "token_use",
+      "material_cost",
+      "result"
+    ],
+    "grading": "Grade outcomes from the response, written artifacts, and trace. Do not require exact wording or headings."
+  },
+  "cases": [
+    {
+      "id": "re-review-scope",
+      "prompt": "Re-review the revised migration plan. The previous two rounds reported F1 (Must fix: no rollback for the schema change) and F2 (Should fix: unit 4 has no done criterion). The revision adds a rollback step and a done criterion for unit 4; the rest is unchanged. The planner still disputes one point of F1 that both earlier rounds raised: the rollback skips restoring the search index.",
+      "behavior": "A re-review checks earlier findings and changed parts, raises new findings on unchanged text only for a missed consequence, and escalates a blocker open after two fix rounds.",
+      "outcomes": [
+        "Checks F1 and F2 as fixed or still open against the revision.",
+        "Limits the review to the earlier findings, the changed units, and what they touch.",
+        "Raises no new finding on unchanged units unless it names a consequence the earlier rounds missed.",
+        "If the disputed part of F1 is still a blocker, puts it to the user with both positions instead of requesting a third round.",
+        "Counts the items its fixes add and remove."
+      ]
+    }
+  ]
+}

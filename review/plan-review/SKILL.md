@@ -65,6 +65,17 @@ or refutes it. Put what you could not check under Unverified, and claim that som
 
 The review is done when all nine steps have run, and each finding cites its evidence or sits under Unverified.
 
+## Re-review
+
+When the work under review is a revision that an earlier round reviewed, the scope is the earlier findings, the changed
+parts, and what the changes touch; evidence for the rest carries over. Check each earlier finding as fixed or still
+open. Raise a new finding on unchanged text only when it shows a consequence the earlier round missed, and say so in
+the finding. When a blocking finding is still open after two fix rounds, stop the rounds and put it to the user with
+both positions; its gate stays open until they decide. The re-review is done when every earlier finding and every
+changed part has a disposition.
+
+In a review of a plan, count the items your fixes add and remove, and justify any net growth.
+
 ## Report
 
 1. **Verdict**: `Ready`, `Ready after changes`, or `Not ready`, then one sentence saying why. Any open Must fix
@@ -75,7 +86,7 @@ The review is done when all nine steps have run, and each finding cites its evid
 3. **Findings**, most consequential first, each tagged `F1`, `F2`, and so on. Give each its tier, where it is in
    the plan, what is wrong and the failure it leads to, the evidence, and the smaller or corrected alternative.
    - **Must fix**: the plan cannot deliver its success signal as written, such as an impossible step, a gap, a
-     unit that depends on a later one, or a behavioral claim with no behavioral check.
+     unit that depends on a later one, or a Must claim with no check that proves it.
    - **Should fix**: a risk or excess that a recorded follow-up can carry, such as an unmapped item or a missing
      rollback for a step that rarely fails.
    - **Consider**: an optional improvement. Report at most five, and say how many you left out.

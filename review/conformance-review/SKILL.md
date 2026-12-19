@@ -181,6 +181,15 @@ everything in the review or the returned report; post to GitHub, change external
 the user requested that effect. When the report is saved in the repository, put it in
 `docs/reviews/YYYY-MM-DD-<subject>.md`, or in the repository's own home for reviews, never with research notes.
 
+## Re-review
+
+When the work under review is a revision that an earlier round reviewed, the scope is the earlier findings, the changed
+parts, and what the changes touch; evidence for the rest carries over. Check each earlier finding as fixed or still
+open. Raise a new finding on unchanged text only when it shows a consequence the earlier round missed, and say so in
+the finding. When a blocking finding is still open after two fix rounds, stop the rounds and put it to the user with
+both positions; its gate stays open until they decide. The re-review is done when every earlier finding and every
+changed part has a disposition.
+
 ## Preserve Review Authority
 
 Review does not authorize fixes. Report implementation defects before changing code, and route an accepted repair

@@ -107,6 +107,15 @@ Give each reported finding one tier, by what the verdict needs:
 The review is done when every changed hunk has passed every check, the omission check has run, and each finding
 cites a file and line.
 
+## Re-review
+
+When the work under review is a revision that an earlier round reviewed, the scope is the earlier findings, the changed
+parts, and what the changes touch; evidence for the rest carries over. Check each earlier finding as fixed or still
+open. Raise a new finding on unchanged text only when it shows a consequence the earlier round missed, and say so in
+the finding. When a blocking finding is still open after two fix rounds, stop the rounds and put it to the user with
+both positions; its gate stays open until they decide. The re-review is done when every earlier finding and every
+changed part has a disposition.
+
 ## Report
 
 Report in this order:

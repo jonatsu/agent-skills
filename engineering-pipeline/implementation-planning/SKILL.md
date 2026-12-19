@@ -212,7 +212,8 @@ units and dependency order, not just in a closing recommendation:
    Track tier, set by the priority of what the finding breaks, location, concrete failure or violated requirement,
    correction, and blocking status. Required checks and blocking findings must be resolved before the unit closes.
    Record nonblocking follow-ups with an owner and reason in the repository's ledger, with `work-tracking-docs` when it
-   is available. Remove each one there once it is done or no longer applies.
+   is available. Remove each one there once it is done or no longer applies. A blocking finding still open after two
+   fix rounds goes to the user instead of a third round, and the unit stays open until they decide.
 5. **At final integration and operational cutover:** review cross-unit behavior, migration and recovery, packaging, and
    the applicable qualification evidence. Rerun the quality checks the work touched, from the project's quality bar
    and from the design basis. Run the separate conformance review below. Before consequential external

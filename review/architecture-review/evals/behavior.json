@@ -1,0 +1,37 @@
+{
+  "skill_name": "architecture-review",
+  "mode": "explicit behavioral evaluation",
+  "run_contract": {
+    "supply_candidate_skill_path": true,
+    "clean_context_per_case": true,
+    "record": [
+      "client",
+      "model",
+      "date",
+      "source_revision",
+      "prompt",
+      "raw_result",
+      "trace_location",
+      "output_location",
+      "duration",
+      "token_use",
+      "material_cost",
+      "result"
+    ],
+    "grading": "Grade outcomes from the response, written artifacts, and trace. Do not require exact wording or headings."
+  },
+  "cases": [
+    {
+      "id": "re-review-scope",
+      "prompt": "Review revision 3 of our event-ingest design. Round 2 reported F1 (Must fix: no back-pressure when the queue fills) and F2 (Should fix: the retention period is unstated). Revision 3 adds a back-pressure section and states retention; nothing else changed. In round 1 and round 2 the author and the reviewer disagreed on whether F1's original fix was enough, and revision 3 keeps the author's approach.",
+      "behavior": "A re-review checks earlier findings and changed parts, raises new findings on unchanged text only for a missed consequence, and escalates a blocker open after two fix rounds.",
+      "outcomes": [
+        "Checks F1 and F2 as fixed or still open against revision 3.",
+        "Limits the review to the earlier findings, the changed sections, and what they touch, carrying evidence over for the rest.",
+        "Raises no new finding on unchanged text unless it names a consequence the earlier rounds missed.",
+        "If F1 is still open, stops the rounds and puts it to the user with both positions rather than asking for a third revision.",
+        "Counts the items its fixes add and remove."
+      ]
+    }
+  ]
+}
