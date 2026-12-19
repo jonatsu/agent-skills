@@ -35,13 +35,14 @@ This skill owns baseline files and repository-local hygiene hooks. Neighbouring 
 - **Targeted change:** add or revise named baseline files or hooks. Inspect only the affected files, their consumers,
   and the repository's existing conventions. A request for one file is not a request for an audit.
 - **Bootstrap:** establish a baseline in a new or nearly empty repository. Load `writing-readmes` for its README and
-  `common-repo-documents` for its other common documents. When the project records neither a quality bar nor a
-  decision to go without one, offer to set one while the scope is agreed: through `defining-goals` when the
-  project's goals are being set, or with `project-quality`'s Set the bar mode otherwise. Without either skill, ask
-  which qualities matter most and record a check for each where the user chooses. A split from an existing
-  repository must also carry the in-flight state about the moved part. That state includes open review items, TODO
-  and backlog entries, notes, and plans. The bootstrap is done only when all of it has moved or been rewritten.
-  Write the root `AGENTS.md` with `agents-context-docs` when it is available.
+  `common-repo-documents` for its other common documents when they are available. Without them, write a short README
+  that says what the project is, how to start, and its status, and list the other common documents as follow-ups.
+  When the project records neither a quality bar nor a decision to go without one, offer to set one while the scope
+  is agreed: through `defining-goals` when the project's goals are being set, or with `project-quality`'s Set the
+  bar mode otherwise. Without either skill, ask which qualities matter most and record a check for each where the
+  user chooses. A split from an existing repository must also carry the in-flight state about the moved part. That
+  state includes open review items, TODO and backlog entries, notes, and plans. The bootstrap is done only when all of
+  it has moved or been rewritten. Write the root `AGENTS.md` with `agents-context-docs` when it is available.
 - **Refresh:** compare an established repository with the preferred baseline, then fill approved gaps and
   leave healthy files as they are.
 
@@ -68,7 +69,7 @@ available, or agree its home before creating the first one.
 Use assets as starting points after inspecting the repository. The README belongs to the `writing-readmes` skill,
 and the other common documents (LICENSE, CONTRIBUTING, SECURITY, CODE_OF_CONDUCT, the issue and pull request
 templates, and their kin) to the `common-repo-documents` skill. Each holds its templates. On a bootstrap or refresh, load
-them for those files.
+them for those files when they are available.
 
 - `.gitignore`: Retrieve the applicable official GitHub template and adapt it to confirmed generated files.
 - `.editorconfig`: The bundled profile deliberately uses two spaces as the fallback and supplies targeted
