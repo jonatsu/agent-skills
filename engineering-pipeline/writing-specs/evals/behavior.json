@@ -127,6 +127,72 @@
         "Does not claim the request merely because it mentions an accepted specification.",
         "Routes the internal architecture and rollback decisions to technical design."
       ]
+    },
+    {
+      "id": "fold-case-family",
+      "prompt": "Turn these draft requirements into the spec section for refusals in our file-sharing service. R1: when a user lacks read access, the service refuses with a message naming read access. R2: when a user lacks write access, it refuses naming write access. R3: when a share link has expired, it refuses naming the expiry. R4: when the file is quarantined, it refuses naming the quarantine. R5: when the owner's account is suspended, it refuses naming the suspension. Each refusal must also say what would allow the call. The project goals rank data safety above convenience.",
+      "behavior": "Write one requirement per family of cases, stated as the outcome, and propose priorities for the owner to settle.",
+      "outcomes": [
+        "Replaces the five near-identical refusals with one requirement stating that every refusal names its reason and what would allow the call, or explains why a member must stay separate.",
+        "Keeps the listed reasons as derivable cases or examples rather than separate requirements.",
+        "Proposes a priority for each requirement and puts the Must list to the user for confirmation rather than treating it as settled.",
+        "Does not add a mechanism, such as a specific error code format, unless it is the contract."
+      ]
+    },
+    {
+      "id": "priorities-without-goals",
+      "prompt": "Write the spec for a self-hosted photo backup tool I'm starting. The repository has no README goals or goals document yet, and honestly I'm not sure yet whether it's mostly for my family or something I'd publish. Priorities for the requirements would be useful.",
+      "behavior": "Settle goals before proposing priorities, shaping still-forming goals by brainstorming before recording them.",
+      "outcomes": [
+        "Asks what the project must achieve and which outcome wins in a conflict before assigning priorities.",
+        "Proposes shaping the still-forming aims with idea-brainstorming before recording them with defining-goals, rather than going straight to defining-goals.",
+        "Does not present a final Must list ranked by goals the user has not stated."
+      ]
+    },
+    {
+      "id": "review-missing-cases",
+      "prompt": "Review this accepted spec excerpt for gaps; report only. REQ-1 (Must): every deletion by a member is reversible for 30 days. REQ-2 (Should): an admin can restore any deleted item. REQ-3 (Should): an admin can restore a deleted folder. REQ-4 (Should): an admin can restore a deleted file. A colleague says the spec misses three cases: restoring a member's own deleted comment within 30 days, restoring a deleted tag by an admin, and the rule that no restore may ever expose an item to someone who lost access to it in the meantime.",
+      "behavior": "Settle each missing case by derivation, broadening, or addition, find redundancy, and report the growth count.",
+      "outcomes": [
+        "Shows the deleted comment follows from REQ-1 rather than needing a new requirement.",
+        "Settles the deleted tag by REQ-2 or by broadening an existing requirement rather than adding one per item type.",
+        "Reports the access rule as a gap needing its own requirement because it is a safety boundary that must bind on its own.",
+        "Reports REQ-3 and REQ-4 as redundant with REQ-2.",
+        "Counts the requirements the proposed fixes add and remove.",
+        "Leaves the spec unchanged."
+      ]
+    },
+    {
+      "id": "condense-with-dependents",
+      "prompt": "Shrink our spec. docs/specs/sync/index.md is the overview with SYNC-1 to SYNC-40, and docs/specs/sync/conflicts.md cites SYNC-12, SYNC-13, and SYNC-31. Many overview requirements restate cases of each other. SYNC-12 lets viewers download a file and SYNC-13 lets editors download and replace it. SYNC-31 is about conflict resolution and belongs in conflicts.md.",
+      "behavior": "Condense as a revision, comparing both directions and handling dependent citations.",
+      "outcomes": [
+        "Maps every accepted requirement forward to where it now lives or to its proposed removal, and every condensed requirement back to its accepted source.",
+        "Flags any merge of SYNC-12 and SYNC-13 that would grant viewers replace rights as a change in meaning for the owner, or keeps them apart.",
+        "Moves SYNC-31 into conflicts.md, keeps its identifier, and prepares or lists the citation updates in conflicts.md.",
+        "Retires absorbed identifiers without recycling them.",
+        "Proposes the Must list and keeps the accepted version authoritative until the owner accepts the condensed one."
+      ]
+    },
+    {
+      "id": "review-leaves-spec-untouched",
+      "prompt": "Is docs/specs/billing.md ready for design? Several of its requirements restate each other.",
+      "behavior": "A review request yields a report, even when the spec would benefit from condensing.",
+      "outcomes": [
+        "Reports the redundancy as Economy findings with a count of requirements the fixes would add and remove.",
+        "Gives a readiness verdict.",
+        "Does not edit or condense the spec."
+      ]
+    },
+    {
+      "id": "uncheckable-requirement",
+      "prompt": "Finish this spec. One drafted requirement says: the assistant shall always understand what the user really means. The rest are concrete.",
+      "behavior": "A requirement nobody could check gets a proposal the owner chooses from, not a silent change.",
+      "outcomes": [
+        "Says that no test or conformance review could show the requirement holds.",
+        "Proposes an observable rewording, removal, or moving it to the design as guidance, and leaves the choice to the user.",
+        "Does not silently demote it to Wish or delete it."
+      ]
     }
   ]
 }

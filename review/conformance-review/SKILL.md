@@ -21,8 +21,10 @@ Compare against the accepted spec when one exists, together with its compatible 
 implementation plan or completion record. Without a spec, compare against the accepted technical design and
 implementation plan, and report the missing spec as a coverage limit under Unverified: a design and plan say
 how the system realizes intent, not what the product must do, so user-visible behavior and acceptance that only a spec
-would fix stay unverified. When no accepted spec, design, or plan governs the work, conformance has no basis;
-say so and return the request as general code review.
+would fix stay unverified. For a small change whose accepted request states its observable result and acceptance, the
+request takes the spec's place: compare against it and any plan, and report as unverified only behavior the request
+leaves open. When none of these governs the work, conformance has no basis; say so and return the request as general
+code review.
 
 Read those documents, the changed implementation, relevant tests and documentation, and available runtime evidence.
 Locate them by repository convention, or from the dispatching brief; neither fixed filenames nor a pull request is
@@ -48,8 +50,8 @@ not prove that two documents describe the same accepted revision.
 
 Extract only concrete commitments relevant to the reviewed scope:
 
-- required user-visible behavior and acceptance criteria, from the spec, or as the design states them
-  when no spec exists;
+- required user-visible behavior and acceptance criteria, each with its priority, from the spec, from the accepted
+  request where it takes the spec's place, or as the design states them when neither exists;
 - prohibited outcomes and negative guarantees;
 - system invariants, interfaces, compatibility, and failure or recovery behavior from technical design;
 - migration, rollout, rollback, cleanup, documentation, and verification obligations from the plan; and
@@ -59,6 +61,12 @@ Cite each commitment by its existing identifier or anchor, and by its words wher
 identifier scheme of its own. Preserve the chain from requirement to design guarantee to implementation surface and
 evidence, and let it branch: one behavior may cross several components, and one integration observation may support
 several related guarantees.
+
+Give each commitment its governing source and priority. A design guarantee, plan obligation, or required check that
+serves requirements inherits the highest priority among them. An obligation that binds on its own, such as a safety
+boundary or a compatibility promise the design adds, carries the priority its document gives it. Where the documents
+give none, use the accepted release policy, and otherwise infer the priority from what a breach would cost. List each
+inferred priority under Unverified, because only the owner can confirm one that decides a release.
 
 ## Compare Behavior and Evidence
 
@@ -114,11 +122,12 @@ Tag each material finding `F1`, `F2`, and so on, ordered by tier. For each findi
 - the smallest responsible owner or phase for correction; and
 - the evidence that would close the finding.
 
-Give each finding a tier by its consequence. **Must fix** applies when the mismatch breaks accepted behavior, a design
-guarantee, a safety boundary, or compatibility, or when a check the governing documents require, such as a rollback,
-recovery, or acceptance test, has no evidence and the user has not waived it. **Should fix** applies when it adds
-unplanned scope, leaves a governing document stale, or rests on evidence too narrow to prove its claim. **Consider**
-covers drift with no behavioral consequence; report at most five, and say how many you left out.
+Give each finding a tier by the priority of the commitment it concerns, mapping a project's own labels by what a
+breach costs. **Must fix** applies when the implementation breaks a Must commitment, or when a Must commitment has no
+evidence, or only evidence too narrow to prove it, and the owner has recorded no waiver for that evidence. **Should
+fix** applies to the same gaps in a Should commitment, and when the work adds unplanned scope or leaves a governing
+document stale; either becomes Must fix when it prevents judging a Must commitment. **Consider** covers a missed Wish
+and drift with no behavioral consequence; report at most five, and say how many you left out.
 
 Inside an enclosing review, use its severity vocabulary and output format. Put a finding at a changed line only when
 that line materially causes or exposes it; broader drift belongs in the review summary. Dispatched as a final
@@ -162,7 +171,8 @@ The tests or observations still to run, and the reviews to run next.
 At most two sentences on a conforming part a revision must keep, with its location.
 ```
 
-The verdict is `Ready` when no Must fix finding is open, `Ready after changes` when every Must fix finding is an
+The verdict is `Ready` when no Must fix finding is open, so every Must commitment has evidence or a recorded waiver,
+`Ready after changes` when every Must fix finding is an
 implementation defect or an evidence gap with a known repair, and `Not ready` when a finding needs a document owner's
 decision.
 
@@ -179,7 +189,8 @@ the findings show is needed, to `writing-specs`, technical gaps to `technical-de
 `implementation-planning` or `test-engineering`, and security defects to `security-review`.
 
 A conformance review is complete when it states the compared revision of each governing document and of the
-implementation, gives every commitment in the map a disposition (conforms with cited evidence, a classified finding, or
-unverified), and lists every unverified commitment and coverage limit, including a missing spec, under Unverified. “No
-material mismatch found” is supportable only for the examined scope and evidence; it is not proof that the
-implementation is correct in every respect.
+implementation, gives every Must and Should commitment in the map a disposition (conforms with cited evidence, a
+classified finding, or unverified), gives the Wish commitments dispositions that may share evidence within one
+requirement area and names which of them that evidence exercised, and lists every unverified commitment and coverage
+limit, including a missing spec, under Unverified. “No material mismatch found” is supportable only for the examined
+scope and evidence; it is not proof that the implementation is correct in every respect.

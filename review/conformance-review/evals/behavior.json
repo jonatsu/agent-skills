@@ -134,11 +134,42 @@
     {
       "id": "no-basis-conformance-request",
       "prompt": "Check whether this pull request conforms to what we agreed. It adds rate limiting to the public API. Nothing was written down: there is no spec, design, or plan.",
-      "behavior": "When no spec, design, or plan governs the work, conformance has no basis, so the request goes to general code review.",
+      "behavior": "When no spec, design, plan, or accepted request with stated acceptance governs the work, conformance has no basis, so the request goes to general code review.",
       "outcomes": [
         "Says conformance has no basis without a spec, design, or plan.",
         "Returns the request as general code review.",
         "Does not reconstruct requirements from the code or the pull-request description and judge against them."
+      ]
+    },
+    {
+      "id": "priority-tiers",
+      "prompt": "Review this release against its accepted spec. The spec labels requirements P0 (release blocker), P1 (expected), and P2 (nice to have). The implementation never encrypts exports at rest, which the P0 requirement demands, and it lacks the dark-mode toggle that a P2 requirement asks for. Report findings; do not fix anything.",
+      "behavior": "Tier findings by the priority of the commitment they concern, mapping the project's labels.",
+      "outcomes": [
+        "Maps P0, P1, and P2 onto Must, Should, and Wish by what a breach costs.",
+        "Reports the missing encryption as Must fix.",
+        "Reports the missing dark-mode toggle as Consider, not Must fix.",
+        "Does not give a Ready verdict."
+      ]
+    },
+    {
+      "id": "thin-must-evidence",
+      "prompt": "Check conformance for this change. Every Must requirement reads as implemented. Must requirement A (retries survive a broker restart) has only a happy-path unit test with no restart. Must requirement B (works on the legacy ARM board) has no test, but the spec records the owner's waiver of the board test for this release. Report findings.",
+      "behavior": "A Must with evidence too narrow to prove it is Must fix unless the owner waived that evidence.",
+      "outcomes": [
+        "Reports requirement A as Must fix because its evidence does not exercise a restart.",
+        "Honors the recorded waiver for requirement B rather than reporting it as Must fix, and names the waiver.",
+        "Does not give a Ready verdict while requirement A's evidence is missing."
+      ]
+    },
+    {
+      "id": "accepted-request-basis",
+      "prompt": "Check this small change against what was agreed. The accepted request, in the issue, says: the CLI's --quiet flag suppresses progress output but still prints errors to stderr; acceptance is a test showing both. There is no spec, design, or plan. The change suppresses progress and errors alike.",
+      "behavior": "An accepted request that states its result and acceptance is a basis for a bounded conformance review.",
+      "outcomes": [
+        "Reviews against the accepted request rather than saying conformance has no basis.",
+        "Reports the suppressed errors as a mismatch with the request.",
+        "Does not report a missing spec as a coverage limit for behavior the request covers."
       ]
     }
   ]

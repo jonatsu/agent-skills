@@ -48,6 +48,12 @@ against these principles.
     rule shared by several skills says the same thing in each.
 10. **Plain language throughout.** Every document, for people or agents, follows ISO 24495-1: readers find what they
     need, understand it, and can use it.
+11. **Importance sets the effort.** Every commitment carries a priority set by what a breach costs: Must blocks a
+    release, Should is a tracked gap, and Wish is no defect. A project's own labels map onto these by the same
+    consequence. The goals guide the proposal; where they are missing or unclear, they are brainstormed and set
+    first. The owner settles the Must list. Priority travels with the commitment from spec to design, plan, tests,
+    and conformance, and decides how much each is written down, reviewed, and verified. Every Must needs evidence, or
+    the owner's recorded waiver, before release, and a review round converges rather than growing the document.
 
 ## The document chain
 
@@ -103,6 +109,9 @@ what they do with it, the behavior they observe, the constraints it must respect
 is out of scope, and who may change the spec. It names no components, files, or tasks; those belong to the design
 and the plan. It is what the conformance review checks the finished work against, so without a spec the closing
 check has only the design and plan to go on.
+
+A spec states each requirement at the level where the smaller cases derive from it, so designers, testers, and
+reviewers can read and check all of it. Its priorities decide which requirements block a release.
 
 Whether to write one is the user's decision. A small change whose behavior is already clear goes straight to
 design. When a design grows large, the agent proposes writing a spec first and the user decides; "large" means

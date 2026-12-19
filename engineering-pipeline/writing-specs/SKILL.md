@@ -1,6 +1,6 @@
 ---
 name: writing-specs
-description: Write the spec for a product, app, tool, or feature from an accepted direction or bounded request, as a reviewable requirements specification of its actors, user journeys, observable behavior, constraints, acceptance, non-goals, and change authority, or review an existing spec for readiness. Use when writing, refining, or reviewing a spec, PRD, SRS, requirements, user journeys, or acceptance criteria, or when checking requirements for gaps; not for ideation, structural decisions (architecture-review), checking an implementation against its spec (conformance-review), implementation planning, or repository instructions.
+description: Write the spec for a product, app, tool, or feature from an accepted direction or bounded request, as a reviewable requirements specification of its actors, user journeys, observable behavior, constraints, acceptance, non-goals, and change authority, or review an existing spec for readiness or condense one. Use when writing, refining, reviewing, or condensing a spec, PRD, SRS, requirements, user journeys, or acceptance criteria, or when checking requirements for gaps; not for ideation, structural decisions (architecture-review), checking an implementation against its spec (conformance-review), implementation planning, or repository instructions.
 license: MIT
 compatibility: Requires the writing-documentation and plain-language-writing skills, which shape the spec and its sentences.
 metadata:
@@ -19,6 +19,9 @@ intended observable behavior; it does not describe current code merely because t
 
 When asked to judge an existing spec or its requirements, follow [Review a Spec](references/review.md).
 A review request authorizes a report only. Leave the spec untouched and end the review with the report.
+
+A request to shrink or condense a spec asks for a revision, not a review: follow
+[Condense an Oversized Spec](#condense-an-oversized-spec).
 
 ## Establish the Spec Basis
 
@@ -47,10 +50,13 @@ they are one line. A request that already states its outcome supplies the goal; 
 to restate it. When project goals exist, the spec's goals stay inside them. When the spec covers most of what its
 project is for, keep the shared goals once, in the project goals, and let the spec point there and add only its own.
 
-When the work belongs to a project, repository, or component with no stated goals, propose setting them with
-`defining-goals`, and say what the work gains. When the work may stand alone, such as a one-off task, ask once whether it
-belongs to something lasting. When the user declines, record the decline in the spec, and do not propose it again for
-this work.
+When the work belongs to a project, repository, or component with no stated goals, settle them before you propose
+priorities, because a priority ranks a requirement by the goals it serves. Ask what the project must achieve and which
+outcome wins when two conflict. When the user can say, propose recording the answer with `defining-goals`, and say what
+the work gains. When the answer is still forming, shape it with `idea-brainstorming` first, then record it. When the
+work may stand alone, such as a one-off task, ask once whether it belongs to something lasting. When the user declines,
+record the decline in the spec, do not propose it again for this work, and rank by the work's own goals. On an
+unattended run, park the goals question for the owner and propose priorities from the work's own goals.
 
 On an unattended run, nobody can answer a proposal. Make the reversible choice yourself and record it in the ledger as
 a judgment call, or park the question there when only the user can answer it.
@@ -105,9 +111,8 @@ Define only the parts relevant to the outcome:
 
 Write requirements as observable claims. State who encounters what condition and what result must follow. Where the
 project has no form of its own, write each requirement as one sentence in EARS (the Easy Approach to Requirements
-Syntax) with "shall": `When <trigger>, the <system> shall <response>.` Define each priority by its consequence
-("Critical: the customer cannot ship without it"). A Notes field states what the requirement does not cover and stops;
-it never argues for the requirement.
+Syntax) with "shall": `When <trigger>, the <system> shall <response>.` A Notes field states what the requirement does
+not cover and stops; it never argues for the requirement.
 
 Use examples when they settle ambiguity, especially for boundary values, denials, retries, concurrency, ordering, or
 data isolation. An example illustrates a confirmed rule; one that implies an unconfirmed rule is marked provisional
@@ -116,11 +121,57 @@ like the rule itself.
 Quantify only when the metric, method, population, and threshold express real success or a supplied constraint. When
 honest measurement is unavailable, use a binary observation or named human judgment rather than decorative precision.
 
+## Write Requirements the Detail Derives From
+
+Size a spec by who will read it and who will check the implementation against it. A spec that lists every case as its
+own requirement is never read whole and never checked whole. Write each requirement at the level where it covers the
+whole family of cases, stated as the outcome the family protects: "every refusal names its reason and what would allow
+the call", not one requirement per refusal. A designer, tester, or reviewer then derives each smaller case from that
+requirement and the spec's terms. A case earns its own requirement only when no broader requirement yields it, or when
+it must bind on its own, such as an explicit safety boundary. State the outcome rather than a method that achieves it:
+"every action respects the grant as it stands when the action takes effect", not "check the grant again before each
+write". Mechanism, values, and message wording stay out of the spec unless they are themselves the contract, such as a
+mandated protocol, a limit users rely on, or an error text other systems match on.
+
+Give each requirement a priority by what a breach costs. Use the project's own priority scheme where it has one, mapped
+by the same consequences. Otherwise use:
+
+- **Must:** a breach is a defect that blocks a release.
+- **Should:** expected behavior; a breach is a tracked gap.
+- **Wish:** worth having when it is cheap; a breach is no defect.
+
+Rank by the goals the spec stays inside: the project goals, or the work's own goals where the project has none. Keep
+the requirement form for a Wish: its priority says that it is optional. A requirement whose parts would carry
+different priorities splits along that line. Propose the priorities, and confirm the Must list with the complete
+spec, because only the owner can say which strict-sounding requirements are strong wishes. On an unattended run, keep
+accepted priorities and park each new one for the owner.
+
+Keep a requirement only when a test or a conformance review can realistically show that it holds, whatever its
+priority. When nobody could check one, propose an observable rewording, removing it, or moving it to the design as
+guidance, and let the owner choose, because dropping an obligation is the owner's decision.
+
+### Handle a Missing Case
+
+When writing, revising, or reviewing finds a case the spec seems to miss, settle it in this order:
+
+1. Show that it follows from accepted requirements and terms. Clarify that derivation only where a reader would miss
+   it.
+2. Otherwise broaden the closest requirement so that it yields the case, when the broadened requirement keeps its
+   meaning and priority.
+3. Otherwise, or when the case must bind on its own, add a requirement or acceptance criterion, citing the governing
+   source or consequence that needs it.
+
+A priority change is the owner's decision.
+
 ## Define Acceptance Without Designing Tests
 
 Acceptance criteria describe evidence-bearing outcomes, not task completion or source shape. Cover consequential
 positive behavior and negative guarantees. A criterion may use a concrete input and expected output, a state transition,
 an externally observable invariant, or a qualified human judgment.
+
+Spend acceptance criteria by priority. Every Must has criteria whose evidence covers its consequential boundaries,
+not one convenient case. A Should has criteria where a breach would otherwise go unnoticed, and a Wish is judged from
+its own wording.
 
 Trace each goal in the draft or request to the acceptance criteria that prove it. A goal with no criterion, or a
 criterion that serves no goal, is an open question for the user.
@@ -176,12 +227,21 @@ Explain each domain concept, actor role, and external system where the spec firs
 governing sources, and versions once, in the preamble. Lead each sentence with the requirement or behavior, and append
 an identifier only where traceability needs it.
 
+## Condense an Oversized Spec
+
+When the user asks to shrink or condense a spec that has grown past what its readers will read and check, read
+[references/condense.md](references/condense.md) and follow it. Condensing is a revision: the accepted version stays
+authoritative until the owner accepts the condensed one.
+
 ## Spec Quality Checklist
 
 Before asking for acceptance or reporting a review, check each item below.
 
 - purpose, actors, scope, non-goals, and terminology agree;
 - each requirement is observable, necessary, and implementation-neutral at the appropriate boundary;
+- each requirement carries a priority, and a test or conformance review can show that it holds;
+- no requirement restates a case another one already yields, unless the case must bind on its own;
+- each requirement a revision adds cites the source or consequence that needs it;
 - important success, error, denial, interruption, and recovery behavior is settled;
 - acceptance criteria cover the consequential behavior without merely restating it;
 - requirements do not contradict each other or verified external constraints;

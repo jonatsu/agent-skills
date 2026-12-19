@@ -13,7 +13,12 @@ Apply the [Spec Quality Checklist](../SKILL.md#spec-quality-checklist) by inspec
 Use the questions below to locate evidence for each part of the review.
 
 - **Coverage.** Where does the spec cover each obligation in the governing sources and each relevant journey?
-  Use [Specify Observable Behavior](../SKILL.md#specify-observable-behavior) to identify missing cases.
+  Use [Specify Observable Behavior](../SKILL.md#specify-observable-behavior) to find cases the spec seems to miss,
+  and settle each as [Handle a Missing Case](../SKILL.md#handle-a-missing-case) says. Report a gap when no accepted
+  requirement yields the case, or when the case must bind on its own, such as an explicit boundary or the acceptance
+  evidence for a Must.
+- **Economy.** Which requirements could go, merge, fold into a broader requirement, or drop to a lower priority? A
+  review that only adds grows the spec each round.
 - **Consistency.** When two requirements apply to the same case, can both be satisfied?
   Check linked sections and governing constraints for conflicting requirements.
 - **Acceptance.** What evidence would let a tester or qualified reviewer decide whether each requirement passes?
@@ -44,9 +49,13 @@ The review is complete when every applicable check has evidence or an **Unverifi
    Give each finding its tier, location, problem and consequence, evidence, and proposed fix.
    If a published domain rating applies, include it as a field.
 
-   - **Must fix** marks an issue that rules out `Ready`, such as missing acceptance evidence for a required behavior.
+   - **Must fix** marks an issue that rules out `Ready`, such as missing acceptance evidence for a Must requirement, or
+     a defect that makes acceptance unsafe or impossible to decide.
    - **Should fix** marks an issue worth fixing now that may wait for a recorded follow-up.
    - **Consider** marks an optional improvement. Report at most five and say how many you left out.
+
+   Tier a coverage finding by the priority of the requirement it concerns: a gap in a Should is Should fix, and in a
+   Wish, Consider. Count the requirements your proposed fixes add and remove, and justify any net growth.
 
 4. **Unverified.** List concerns the evidence could not settle and give the check that would settle each one.
    If missing evidence prevents a readiness judgment, make that limit explicit in the verdict.
