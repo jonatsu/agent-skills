@@ -95,6 +95,8 @@ flowchart TD
     report -.->|evidence gap| plan
     plan -.->|design gap| design
     design -.->|purpose or scope changed| draft
+    design -.->|uncertain premise| experiment([Time-boxed experiment])
+    experiment -.->|result or accepted risk| design
 ```
 
 Each document ends with a handoff: the accepted document, plus one confirmation from the user that it says what
@@ -151,7 +153,8 @@ architecture, interfaces, data flow, failure and recovery, compatibility, migrat
 independently, and the user confirms the whole design once. `architecture-styles` helps choose the application's
 structure. Its "Settle System Qualities" step runs `system-design`, which turns quality targets into numbers, estimates
 capacity, and shapes components, data, and deployment around them. A sizing question on its own goes straight to
-`system-design`.
+`system-design`. When a consequential premise stays uncertain, the design proposes a time-boxed experiment, and the
+decisions resting on it stay provisional until its result or the owner's acceptance of the risk.
 
 **Plan.** `implementation-planning` turns the accepted design into dependency-ordered units, each with its verification
 and its review stage: before implementation, after each substantive unit, after corrections, and at final integration.

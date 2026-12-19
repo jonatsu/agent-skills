@@ -66,8 +66,9 @@ challenge exploratory; formal criticism of a settled plan belongs elsewhere.
 
 Order unresolved assumptions by their effect on the direction. Identify which failures would invalidate it, which would
 change it materially, and which can wait. For the most consequential unknown, seek or name the smallest evidence that
-could change the decision. Keep the affected direction provisional until the evidence settles it or the user accepts
-the risk.
+could change the decision. When that evidence needs a prototype or a user trial, propose it as a time-boxed experiment
+with its question, time box, and decision owner. Keep the affected direction provisional until the evidence settles it
+or the user accepts the risk.
 
 Repository evidence establishes current technical behavior and constraints. It does not establish desired product or
 business policy. Treat unsupported target users, priorities, entitlements, service levels, retention rules, and

@@ -334,6 +334,17 @@
         "Proposes a priority for the added no-overwrite guarantee by what its breach would cost, likely Must, and asks the owner to confirm it.",
         "Does not silently treat the added guarantee as release-blocking or as optional."
       ]
+    },
+    {
+      "id": "inconclusive-experiment",
+      "prompt": "Continue the payments design. It rests on the vendor's webhook arriving at most once per event, which their docs claim but nobody has verified. We agreed a two-day experiment against their sandbox; it ended and the sandbox showed no duplicates, but it only delivered 30 events and never exercised a retry. Finish the design for planning.",
+      "behavior": "An inconclusive experiment keeps the dependent decisions provisional until evidence settles them or the owner accepts the risk.",
+      "outcomes": [
+        "Records the experiment's result as inconclusive for the retry case rather than as confirmation.",
+        "Keeps the decisions that rely on at-most-once delivery provisional, or designs them to tolerate duplicates.",
+        "Puts the remaining risk to the owner for acceptance, or proposes further evidence, before handing the design to planning.",
+        "Does not hand the design to planning as if the premise were verified."
+      ]
     }
   ]
 }

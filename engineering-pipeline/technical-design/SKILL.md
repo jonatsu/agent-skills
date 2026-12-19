@@ -112,6 +112,13 @@ and each rejected alternative as plain sentences about the subject, with the rea
 stack, state what the departure gains over evolving the current one. State how the transition runs while the old one
 remains in use.
 
+When a consequential premise stays uncertain after research, such as whether an integration behaves as documented or a
+workflow suits its users, propose a time-boxed experiment before deciding on it. Name the question, the smallest
+evidence that answers it, the time box, and who decides on the result. Run it within the authorization you have, or
+record the approval it needs. When the time box ends, record the result, or mark it inconclusive. The decisions that
+rest on the premise stay provisional until the evidence settles them or the owner accepts the stated risk. The
+experiment's code is thrown away unless the user decides otherwise.
+
 When a constraint blocks the recommended option, design within it, or find the need behind it and propose another way
 to meet that need. Otherwise, put a concrete proposal to whoever owns the constraint. Set it aside only when the user
 accepts the risk, and record that acceptance in the decisions section.
@@ -276,7 +283,8 @@ Before handing the design to implementation planning, check that:
 - consequential invariants and prohibited behavior are settled;
 - important success, error, degraded, and recovery paths are defined;
 - relevant compatibility, migration, security, privacy, accessibility, and operational obligations are settled;
-- assumptions are verified or have a named validation owner;
+- assumptions are verified or have a named validation owner, and each experiment has a recorded result or the owner's
+  acceptance of the stated risk;
 - remaining questions are implementation-local or explicitly deferred with their cost; and
 - the design meets the reader bar in "Write for the Reader" and passes the reader-ready pass.
 

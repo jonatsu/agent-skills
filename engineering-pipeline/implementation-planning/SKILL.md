@@ -76,6 +76,9 @@ it. Return missing behavior, architecture, interfaces, failure policy, compatibi
 `technical-design`. Return missing or contradictory intended behavior and acceptance to `writing-specs`. Return
 changed purpose or product scope to `idea-brainstorming`.
 
+When the gap is an uncertain premise that a time-boxed experiment could settle, say so, and return it to
+`technical-design` as an experiment rather than planning around it.
+
 Then plan only what the gaps leave settled. Plan genuinely independent, already-designed branches, and state the limit
 on the blocked ones. **When unresolved consequential design controls all remaining work, stop after reporting the
 gaps.** Resume once the design is settled. Until then, write no conditional plan, decompose no design decision into
