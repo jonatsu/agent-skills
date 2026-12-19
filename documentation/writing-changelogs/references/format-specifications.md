@@ -1,21 +1,21 @@
 # Changelog format specifications
 
-Pick one format, state it at the top of the file, and stay on it. Mixing formats produces changelogs where a category
-means something different every release. A project with releases chooses between Keep a Changelog and Common Changelog.
-A project without releases uses the dated form at the end of this file.
+Keep a Changelog 1.1.0 is the default, and SKILL.md's "Changelog format" says when another format applies. State the
+format at the top of the file and stay on it. Mixing formats produces changelogs where a category means something
+different every release. A project without releases uses Keep a Changelog's groups under date headings, as the dated
+form at the end of this file describes.
 
 ## Contents
 
 - [Keep a Changelog 1.1.0](#keep-a-changelog-110)
 - [Common Changelog](#common-changelog)
-- [Choosing](#choosing)
-- [Mapping between them](#mapping-between-them)
+- [Switching formats](#switching-formats)
 - [Dated form for a repository without releases](#dated-form-for-a-repository-without-releases)
 - [Semantic versioning correspondence](#semantic-versioning-correspondence)
 
 ## Keep a Changelog 1.1.0
 
-The permissive, widely adopted format, and a good default for applications and products. Its guiding principles: a
+The default format: permissive and widely adopted. Its guiding principles: a
 changelog is for humans, not machines; every version has an entry; entries of the same kind are grouped; versions and
 sections are linkable; the latest version comes first; each version shows its release date; and the file says whether
 it follows Semantic Versioning.
@@ -54,8 +54,8 @@ Notable changes to this project are listed here, newest first. The format follow
 
 ## Common Changelog
 
-The stricter, reference-heavy format, and a good default for libraries and SDKs whose readers diff versions. It
-differs from Keep a Changelog in these ways, which decide the choice:
+The stricter, reference-heavy format some libraries and SDKs follow. Write it only when the user has settled on it. It
+differs from Keep a Changelog in these ways:
 
 - It has exactly four groups, in this fixed order: `Changed`, `Added`, `Removed`, `Fixed`. A deprecation and a security
   fix fold into `Changed` and `Fixed`, so the entry text must carry the whole signal.
@@ -84,20 +84,9 @@ development-only dependency updates, minor style changes, and documentation form
 - Fix a crash on empty input ([`53bd922`](https://github.com/owner/name/commit/53bd922))
 ```
 
-## Choosing
+## Switching formats
 
-| Situation | Pick |
-| -- | -- |
-| Library or SDK, readers diff versions, pull requests are the unit of change | Common Changelog |
-| Application or hosted product, mixed audience | Keep a Changelog |
-| The file already follows one | That one; consistency beats the better format |
-| Security advisories appear in the changelog itself | Keep a Changelog, which has the `Security` group |
-| The team wants machine-validated structure | Common Changelog, which has validators |
-| No versioned releases, such as a configuration repository | The dated form below |
-
-## Mapping between them
-
-Use this table when deriving one format from the other, going forward only.
+When the user agrees to move a file to Keep a Changelog, map its groups with this table, going forward only.
 
 | Keep a Changelog | Common Changelog |
 | -- | -- |
@@ -114,12 +103,15 @@ shipped. A rewritten history breaks every deep link into the file.
 ## Dated form for a repository without releases
 
 A repository that ships by applying its main branch (a configuration repository, an internal tool) has no versions to
-head entries. Use `assets/CHANGELOG.dated.template.md`:
+head entries. Use `assets/CHANGELOG.dated.template.md`, which keeps Keep a Changelog's groups and puts a date where a
+version would go:
 
 - Head each entry with the date the change reached the main branch, newest first, as `YYYY-MM-DD`.
-- List breaking changes first under a `Breaking` heading, each with what stops working and what to do about it.
-- Group the rest by the area they touch, such as a host, a module, or a service, not by change type. The reader is often
-  the maintainer, who asks what changed on one machine or module.
+- Group the changes under Keep a Changelog's six groups, keeping only those a date has.
+- Open each entry with the area it touches, such as a host, a module, or a service: "NAS: serves backups over NFSv4
+  only." The reader is often the maintainer, who searches for what changed on one machine or module.
+- Mark a breaking entry `Breaking:` after its area, with what stops working and what to do about it, and put it first
+  in its group.
 - Write the effect the reader sees. Commit subjects may stand as entries only when the repository already keeps them
   that way and they state an effect.
 

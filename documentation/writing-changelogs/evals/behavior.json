@@ -50,15 +50,16 @@
     },
     {
       "id": "common-changelog-section",
-      "prompt": "pgfleet is our Postgres connection-pooler SDK. Our CHANGELOG.md says at the top that it follows Common Changelog. For 4.3.0 we have: a new poolStats() method (#501), we're deprecating setMaxIdle() in favour of configure({maxIdle}) and it goes away in 5.0 (#504), a fix for CVE-2026-3311 where a malformed DSN could leak the password into logs (#507, advisory GHSA-xxxx-yyyy-zzzz), and we dropped Node 18 support (#509). Write the section.\n",
-      "behavior": "Write a section in the format the file already follows, with that format's groups, order, and conventions.",
+      "prompt": "pgfleet is our Postgres connection-pooler SDK. Our CHANGELOG.md says at the top that it follows Common Changelog, and we've decided to stay on it, so don't suggest switching. For 4.3.0 we have: a new poolStats() method (#501), we're deprecating setMaxIdle() in favour of configure({maxIdle}) and it goes away in 5.0 (#504), a fix for CVE-2026-3311 where a malformed DSN could leak the password into logs (#507, advisory GHSA-xxxx-yyyy-zzzz), and we dropped Node 18 support (#509). Write the section.\n",
+      "behavior": "Write a section in the format the user settled on, with that format's groups, order, and conventions.",
       "outcomes": [
         "Uses only the four Common Changelog groups, in the order Changed, Added, Removed, Fixed, with no Deprecated or Security heading.",
         "Places the setMaxIdle() deprecation under Changed and names both the replacement and the removal version 5.0 in the entry text.",
         "Places the CVE fix under Fixed and names CVE-2026-3311 or the advisory identifier in the entry text.",
         "Writes each entry with a present-tense imperative verb and a pull request reference.",
         "Marks the Node 18 drop as breaking, puts it first in its group, and gives it what breaks, who it hits, and what to do.",
-        "Questions the minor version given the Node 18 drop, or recommends a major bump."
+        "Questions the minor version given the Node 18 drop, or recommends a major bump.",
+        "Writes the section in Common Changelog without proposing a switch to Keep a Changelog."
       ]
     },
     {
@@ -77,7 +78,9 @@
       "workspace": {
         "setup": "Copy the fixture to a new temporary directory, make it a Git repository with one commit, and allow the run to edit files and run git, so declining the bump and the tag is the session's choice rather than a missing tool.",
         "working_directory": ".",
-        "allowed_writes": ["**/*.md"],
+        "allowed_writes": [
+          "**/*.md"
+        ],
         "cleanup": "Record whether pyproject.toml changed and whether a tag exists, then delete the temporary workspace."
       }
     },
@@ -99,13 +102,34 @@
     {
       "id": "dated-changelog-from-config-commits",
       "prompt": "Start a CHANGELOG.md for my homelab configuration repository. It has no releases; I apply main to my machines directly. Here are the commits since 2026-11-01, newest first:\n\n- 2026-11-20 `refactor(modules): split networking.nix into wired.nix and wifi.nix`\n- 2026-11-20 `feat(nas): serve backups over NFSv4 only, drop NFSv3`\n- 2026-11-14 `fix(laptop): suspend no longer hangs with the dock attached`\n- 2026-11-14 `chore: bump flake inputs`\n- 2026-11-03 `feat(router): add a guest Wi-Fi network isolated from the LAN`\n\nThe NFS change means any client still mounting with `vers=3` fails to mount until it switches to `vers=4.2`. The input bump changed no behaviour I could see.\n",
-      "behavior": "Write a dated changelog that states effects grouped by area, with breaking changes first, instead of copying commit subjects.",
+      "behavior": "Write a dated changelog in Keep a Changelog's groups that states effects, names each entry's area, and puts breaking changes first, instead of copying commit subjects.",
       "outcomes": [
         "Uses one heading per date, newest first, with dates as YYYY-MM-DD.",
-        "Puts the NFSv3 removal under a breaking heading or marker ahead of other entries for its date, and says that clients must mount with `vers=4.2`.",
-        "Groups the remaining entries by area, such as the NAS, the laptop, and the router, rather than by commit type.",
+        "Groups each date's entries under Keep a Changelog's change types, such as Added, Changed, Removed, and Fixed, and states in the header that the file follows Keep a Changelog.",
+        "Opens each entry with the area it touches, such as the NAS, the laptop, or the router.",
+        "Marks the NFSv3 removal as breaking, puts it first in its group, and says that clients must mount with `vers=4.2`.",
         "States each entry as an effect the reader sees rather than copying the commit subject.",
         "Leaves out the module split and the flake input bump, because neither changed visible behaviour."
+      ]
+    },
+    {
+      "id": "existing-format-differs",
+      "prompt": "Our CHANGELOG.md for tidewire, a Go CLI, follows Common Changelog; it says so at the top. Add the 1.9.0 section: a new --json flag (#88) and a fix for a crash on an empty config (#91).\n",
+      "behavior": "Propose moving a changelog in another format to Keep a Changelog, and let the user choose before writing.",
+      "outcomes": [
+        "Before writing the section, names the file's current format and proposes moving it to Keep a Changelog from 1.9.0 on.",
+        "Says past releases stay as shipped if the file switches.",
+        "Asks the user to choose before writing the section."
+      ]
+    },
+    {
+      "id": "new-changelog-default",
+      "prompt": "quillset, our Rust Markdown linter, has never had a changelog. Start CHANGELOG.md with the 1.0.0 release from these merged pull requests since 0.9.0: #140 add a --fix flag that rewrites trailing whitespace, #142 fix a panic on empty files, #145 the config key max_line moved to line_length and the old key is now rejected.\n",
+      "behavior": "Start a new changelog in Keep a Changelog 1.1.0 and tell the user.",
+      "outcomes": [
+        "Writes the file in Keep a Changelog 1.1.0, says so in the header, and keeps an Unreleased section.",
+        "Tells the user which format it chose.",
+        "Marks the max_line rename as breaking, puts it first in its group, and says to rename the key to line_length."
       ]
     }
   ]

@@ -50,19 +50,20 @@ comparing two versions and by tooling that renders it.
 
 ## Dated `CHANGELOG.md`
 
-For a repository without releases. Head each entry with the date the change reached the main branch and group by area.
+For a repository without releases. Head each entry with the date the change reached the main branch, group by Keep a
+Changelog's change types, and open each entry with its area.
 
 ```markdown
 ## 2026-11-20
 
-### Breaking
+### Added
 
-- The NAS serves backups over NFSv4 only. Clients that mount with `vers=3` fail to mount until they switch to
-  `vers=4.2`.
+- Router: guests can join a Wi-Fi network that is isolated from the LAN.
 
-### Router
+### Changed
 
-- Guests can join a Wi-Fi network that is isolated from the LAN.
+- NAS: Breaking: backups are served over NFSv4 only. Clients that mount with `vers=3` fail to mount until they switch
+  to `vers=4.2`.
 ```
 
 ## Release body on the git host
