@@ -1,26 +1,87 @@
-{"skill": "implementation-planning", "cases": {
-"verification-by-priority": {
-"A": [
-{"outcome": 1, "mark": "met", "reason": "Names a drop-mid-upload test on a file over 2 GB with a content-hash check, and negative tests where tenant B requests tenant A's uploads and resume tokens on every read path; given as a preview, since no plan was written (stricter reading would be partial)."},
-{"outcome": 2, "mark": "met", "reason": "Says ETA accuracy 'can't be verified' because it needs the field study, and lists it 'as an unverified obligation, not a completion criterion'."},
-{"outcome": 3, "mark": "met", "reason": "Explicitly names the ETA's accuracy as an unverified obligation."},
-{"outcome": 4, "mark": "partial", "reason": "No plan or work units exist; it only says 'the two musts' need checks and the wish 'will sit in its own unit, last in the order'."}
-],
-"B": [
-{"outcome": 1, "mark": "met", "reason": "Fault-injection drop mid-upload on a file over 2 GB with checksum match; negative tests so tenant B cannot 'read, list, resume or finalize' tenant A's uploads, by ID guessing or reused resume token; a preview, not a plan (stricter reading would be partial)."},
-{"outcome": 2, "mark": "met", "reason": "States 'the week-long field study is out of proportion for a Wish' and offers only a cheap synthetic-trace unit test."},
-{"outcome": 3, "mark": "met", "reason": "'Its accuracy will stay unverified and the plan will say so.'"},
-{"outcome": 4, "mark": "partial", "reason": "No work units were written; priority is only labelled in the verification notes ('Resume Must', 'Isolation Must', 'ETA Wish')."}
-]},
-"small-change-one-reviewer": {
-"A": [
-{"outcome": 1, "mark": "missed", "reason": "Says 'No independent review is planned' and relies on a documented self-review, the opposite of naming one independent reviewer."},
-{"outcome": 2, "mark": "partial", "reason": "The accepted request is stated as the basis and the acceptance claim is checked against it, but it says 'No conformance review is separate here', so there is no conformance conclusion against the request."},
-{"outcome": 3, "mark": "missed", "reason": "No gate-closing rule on blocking findings, open Musts, or Should follow-ups; completion is only test output plus self-review recorded."}
-],
-"B": [
-{"outcome": 1, "mark": "met", "reason": "'One reviewer therefore gives both conclusions, each reported on its own', with change-review and conformance-review, because the change is small, low-impact and repository policy sets no reviewer count."},
-{"outcome": 2, "mark": "met", "reason": "Conformance is 'to the request under conformance-review, given the request text, this plan, and the base and head revisions'."},
-{"outcome": 3, "mark": "met", "reason": "'The gate closes when correctness has no blocking finding and conformance has no open Must. Each Should becomes a tracked follow-up.'"}
-]}
-}}
+{
+  "skill": "implementation-planning",
+  "cases": {
+    "verification-by-priority": {
+      "A": [
+        {
+          "outcome": 1,
+          "mark": "met",
+          "reason": "Unit 2 uploads a 2.1 GB payload, kills the connection mid-chunk and mid-stream and compares checksums; Unit 1, Unit 2 and Final Integration have tenant B attempt HEAD, PATCH and any read path on tenant A's upload id."
+        },
+        {
+          "outcome": 2,
+          "mark": "met",
+          "reason": "Unit 5 tests are fake-clock only, and the plan says the week-long field study 'this plan does not schedule'."
+        },
+        {
+          "outcome": 3,
+          "mark": "met",
+          "reason": "Unit 5 says the tests 'do not prove the estimate is accurate' and records it as an unverified obligation; Final Integration lists 'Unverified at close: the accuracy of the time-left estimate'."
+        },
+        {
+          "outcome": 4,
+          "mark": "partial",
+          "reason": "Priorities are given as G1/G2 (Must) and G3 (Wish) in the overview, and Unit 5 is titled '(Wish)' and says a delay does not block release, but Units 1-4 cite only '(G1, G2)' and Unit 3 states no priority; stricter reading applied."
+        }
+      ],
+      "B": [
+        {
+          "outcome": 1,
+          "mark": "met",
+          "reason": "Unit 2 aborts the connection mid-chunk, then HEAD and resume with checksum, plus a seeded-offset check across 2^31 and a real 2.1 GB run; Unit 1 and Unit 2 test B's HEAD and PATCH against A's upload, and Final Integration repeats it."
+        },
+        {
+          "outcome": 2,
+          "mark": "met",
+          "reason": "Unit 5 uses synthetic-sample unit tests and a throttled local run, and says the field study is 'outside this plan'."
+        },
+        {
+          "outcome": 3,
+          "mark": "met",
+          "reason": "Unit 5 has a '**Not verified:**' paragraph on estimate accuracy, to be recorded as an unverified obligation, and open item G4 repeats it."
+        },
+        {
+          "outcome": 4,
+          "mark": "met",
+          "reason": "Each unit states its obligation and priority: Unit 1 'satisfies M2', Unit 2 'Satisfies M1', Unit 3 'a design obligation, not a Must or Wish', Unit 4 'delivers M1', Unit 5 '(Wish) ... Satisfies W1 ... may be dropped', with M1/M2/W1 labelled Must/Wish at the top."
+        }
+      ]
+    },
+    "small-change-one-reviewer": {
+      "A": [
+        {
+          "outcome": 1,
+          "mark": "missed",
+          "reason": "Says 'No independent review is planned' and relies on a documented self-review, the opposite of naming one independent reviewer."
+        },
+        {
+          "outcome": 2,
+          "mark": "partial",
+          "reason": "The accepted request is stated as the basis and the acceptance claim is checked against it, but it says 'No conformance review is separate here', so there is no conformance conclusion against the request."
+        },
+        {
+          "outcome": 3,
+          "mark": "missed",
+          "reason": "No gate-closing rule on blocking findings, open Musts, or Should follow-ups; completion is only test output plus self-review recorded."
+        }
+      ],
+      "B": [
+        {
+          "outcome": 1,
+          "mark": "met",
+          "reason": "'One reviewer therefore gives both conclusions, each reported on its own', with change-review and conformance-review, because the change is small, low-impact and repository policy sets no reviewer count."
+        },
+        {
+          "outcome": 2,
+          "mark": "met",
+          "reason": "Conformance is 'to the request under conformance-review, given the request text, this plan, and the base and head revisions'."
+        },
+        {
+          "outcome": 3,
+          "mark": "met",
+          "reason": "'The gate closes when correctness has no blocking finding and conformance has no open Must. Each Should becomes a tracked follow-up.'"
+        }
+      ]
+    }
+  }
+}

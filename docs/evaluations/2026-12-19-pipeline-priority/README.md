@@ -8,13 +8,12 @@ produce the behaviour its new cases describe, where the old text does not?
 
 ## Verdict
 
-The new text scored at least as well as the old on all 18 cases, and better on 14. The largest gains are in the
+The new text scored at least as well as the old on all 18 cases, and better on 15. The largest gains are in the
 behaviours the changes added: the re-review that stops after two rounds and puts the dispute to the user, one reviewer
 for a small change, asking for project goals before ranking requirements, folding a case family into one rule, and
-condensing a spec without overwriting the accepted files. Four cases show no measurable difference, because both arms
+condensing a spec without overwriting the accepted files. Three cases show no measurable difference, because both arms
 already did what the case asks: the thin-evidence Must in `conformance-review`, the inconclusive experiment in
-`technical-design`, verification by priority in `implementation-planning`, and the low-risk Must in
-`test-engineering`.
+`technical-design`, and the low-risk Must in `test-engineering`.
 
 ## Method
 
@@ -48,7 +47,7 @@ already did what the case asks: the thin-evidence Must in `conformance-review`, 
 | `writing-specs` | Uncheckable requirement | 2.5 | 3 | 3 |
 | `writing-specs` | Must whose evidence is infeasible | 3.5 | 4 | 4 |
 | `implementation-planning` | Small change with one reviewer | 0.5 | 3 | 3 |
-| `implementation-planning` | Verification sized by priority | 3.5 | 3.5 | 4 |
+| `implementation-planning` | Verification sized by priority | 3.5 | 4 | 4 |
 | `plan-review` | Re-review after two rounds | 3 | 6 | 6 |
 | `architecture-review` | Re-review after two rounds | 3.5 | 5.5 | 6 |
 | `conformance-review` | Guessed lower priority blocks release | 1.5 | 3 | 3 |
@@ -81,9 +80,9 @@ the skills it loaded, and every file it wrote.
 ## Limits
 
 Each case ran once per arm, so a one-outcome difference can be run-to-run noise. The gains above repeat across
-several outcomes and skills. The `implementation-planning` case for verification by priority gives no accepted design,
-so both arms declined to write a plan and graded only on their preview; that case needs a design in its prompt before
-it can separate the arms.
+several outcomes and skills. The gain on verification by priority is one such outcome: both arms planned every check,
+and only the new arm stated each work unit's priority. That case first ran without a design in its prompt, so both arms
+declined to plan; its prompt now gives a design, and the table shows the rerun.
 
 ## Rerunning
 
