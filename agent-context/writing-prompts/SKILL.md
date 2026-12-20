@@ -106,7 +106,10 @@ will not find.
   ledger. You move each result there when the receiver returns. Tell it to remove what else it created when it
   finishes: build output, dependency caches, probe installs, worktrees, and scratch files. Tell it also to stop
   every background shell, monitor, and test run it started. Name any of these you will inspect afterwards, which it
-  keeps.
+  keeps. Tell it to run shell commands with stdin closed (`</dev/null`) unless they read input on purpose, and long
+  ones under a timeout. Tell it also to quote every variable and run scripts under `set -u`, so a missing value fails
+  at once. Nobody answers a lane's input: `cmp $L file` with `L` unset reads stdin and waits forever, and with stdin
+  closed it silently compares the file against empty input instead.
 - **Stop condition.** When to stop and report instead of pushing on: scope exceeded, a check fails twice, or a
   decision belongs to you.
 - **Result.** The report's exact shape and size, verified facts kept apart from inference. Large output goes to a
