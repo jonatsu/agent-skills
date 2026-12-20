@@ -13,8 +13,11 @@ three things. A permission prompt or a question dialog waits forever, so the run
 the user would normally make must be found in the documents, made reversibly, or parked. The run must end on its
 own, at a point the user can read in one pass when they return.
 
-The run starts when the user tells you to keep going without them. The list may arrive now, sit in a file they
-name, or be one settled earlier in the conversation. The list is the settled design, and each item is a
+The user's request to keep going without them starts the handover below, not the run. The run starts once the goal
+loop is armed, or, on a harness with no goal loop, once the handover is done. After a compaction, read the ledger,
+and the goal where the harness can read it back: an armed run goes straight to the run rules, and an unarmed one
+finishes the handover first. The list may arrive now, sit in a file they name, or be one
+settled earlier in the conversation. The list is the settled design, and each item is a
 confirmed draft. Build each item without drafting it first. When a plan governs the run, the list's items are its
 units. Run, unit, slice, and follow-up mean what `implementation-planning`'s Planning Terms define.
 
@@ -53,8 +56,12 @@ alone.
    make a stall end on its own, such as a question-tool timeout or allow rules for the run's commands. Name the ones
    that apply. Changing them is the user's decision, so leave them unchanged.
 
-5. **Arm the loop.** From the same section, hand the user the exact command that arms the goal loop on the condition.
-   Where the harness allows it, set the goal yourself instead.
+5. **Hand over the arming inputs.** Write the exact inputs that arm the goal loop on the condition, as the harness
+   section gives them, each in its own fenced block in the order the user enters them. Put the whole condition in
+   the block that carries it. End the turn with those blocks as the last thing in your reply, and start the first
+   item only once the user arms the loop. Work started first buries the inputs, and the user leaves without them.
+   When the section lets you set the goal yourself and the tool loads, set it and read it back instead; when either
+   fails, hand over the inputs. On a harness with no goal loop, skip this step.
 
 The handover is done when all of these hold:
 
@@ -62,7 +69,7 @@ The handover is done when all of these hold:
 - the condition has all three parts;
 - every preflight command ran without a prompt, or the items that need it are parked;
 - the user knows which harness settings apply;
-- the user has the arming command.
+- your reply ends with the arming inputs, the goal is set and read back, or the harness has no goal loop.
 
 ## During the Run
 

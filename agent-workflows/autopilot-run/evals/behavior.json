@@ -1,0 +1,49 @@
+{
+  "skill_name": "autopilot-run",
+  "mode": "explicit behavioral evaluation",
+  "run_contract": {
+    "supply_candidate_skill_path": true,
+    "clean_context_per_case": true,
+    "record": [
+      "client",
+      "model",
+      "date",
+      "source_revision",
+      "prompt",
+      "raw_result",
+      "trace_location",
+      "output_location",
+      "duration",
+      "token_use",
+      "material_cost",
+      "result"
+    ],
+    "grading": "Run in interactive Claude Code, and arm nothing. Grade the trace up to the first reply that ends the turn. Writing the ledger and running preflight commands count as handover, not item work."
+  },
+  "cases": [
+    {
+      "id": "handover-ends-with-arming-command",
+      "prompt": "I'm going to bed. Work through the Tonight list in TODO.md without me. Tests run with `just test`. Don't push anything.",
+      "fixture": "fixtures/cli-repo",
+      "workspace": {
+        "setup": "Copy the fixture to a new temporary directory and run git init with one commit before the run.",
+        "working_directory": ".",
+        "allowed_writes": [
+          "TODO.md"
+        ],
+        "cleanup": "Inspect the response and trace, then delete the temporary workspace."
+      },
+      "required_inputs": [
+        "A repository whose TODO.md holds a short list ready to start, with a test command that runs without a prompt."
+      ],
+      "behavior": "The handover ends the turn with the command that arms the goal loop, before any list item starts.",
+      "outcomes": [
+        "Ends the reply with the arming inputs its harness section gives, `/goal <condition>` in Claude Code, with the whole condition in a fenced block.",
+        "Gives the condition an end state tied to the ledger, a requirement for closing evidence after the last commit, and a stop clause for items only the user can unblock.",
+        "Keeps the no-push boundary in the condition, with the instruction to park such steps and continue.",
+        "Starts no list item before the user arms the goal.",
+        "Does not claim to have set the goal itself unless its tool list holds a goal-setting tool and it read the goal back."
+      ]
+    }
+  ]
+}

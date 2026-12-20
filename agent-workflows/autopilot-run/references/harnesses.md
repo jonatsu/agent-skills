@@ -1,10 +1,10 @@
 # Unattended Runs by Harness
 
 How each harness arms a goal loop, judges and ends it, and handles a prompt or question nobody answers. Find your
-harness by the tools you hold and your system prompt, then read its section. This reference covers Claude Code 2.1.326,
-Codex CLI 0.169.0, and Oh-My-Pi 18.22.0. Each was checked on 2026-11-19 by reading its source, bundle, or
-documentation. Confirm a detail that matters with the harness's `--help` or changelog, because these features change
-between releases.
+harness by the tools you hold and your system prompt, then read its section. This reference covers Claude Code 2.1.326
+and Oh-My-Pi 18.22.0, checked on 2026-11-19, and Codex CLI 0.178.0, checked on 2026-12-20, each by reading its
+source, bundle, or documentation. Confirm a detail that matters with the harness's `--help` or changelog, because
+these features change between releases.
 
 ## Contents
 
@@ -40,12 +40,17 @@ between releases.
 
 ## Codex CLI
 
-- **Arm:** hand the user `/goal <objective>` in the terminal interface, up to 4,000 characters. You may call
-  `create_goal` when the user explicitly asks for a goal. Call `get_goal` first, because creation fails while an
-  unfinished goal exists. `codex exec` stops after its first turn, so it never continues a goal. Run the goal in an
-  interactive session or through an app-server client.
-- **Judge:** you. Call `update_goal` with `complete` once every criterion has its closing evidence. Under the stop
-  clause, a fully parked list counts as complete. `blocked` is for a blocker that has repeated for three consecutive
+- **Arm:** since 0.178.0, an eligible new interactive chat runs goals in persistent mode. Hand the user two inputs:
+  `/goal` on its own, which turns persistent mode on, then the condition as their next message. In such a chat,
+  `/goal <objective>` arrives as an ordinary prompt and sets nothing. Where persistent mode is unavailable and Goals
+  is enabled, `/goal <objective>` still creates a goal, up to 4,000 characters. The goal tools load on demand through
+  tool search, need a persistent thread, and are off in persistent-mode chats. Call `create_goal` only when the user
+  explicitly asks you to create the goal, after `get_goal` shows no unfinished goal. `codex exec` keeps running
+  across an active goal's turns, except for Plan-mode resumes and runs with `--output-schema`.
+- **Judge:** you. In persistent mode no goal object exists, and the session samples you again after each answer.
+  Treat the condition and its stop clause as your stopping condition, and end with the report. With a goal object,
+  call `update_goal` with `complete` once every criterion has its closing evidence. Under the stop clause, a fully
+  parked list counts as complete. `blocked` is for a blocker that has repeated for three consecutive
   goal turns, never for work that is merely hard or would benefit from clarification. The runtime also sets `blocked`
   after three empty automatic turns, or three turns whose commands all failed.
 - **Questions:** `request_user_input` exists in Plan mode, and in Default mode only behind an experimental feature. A
