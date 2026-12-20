@@ -126,7 +126,8 @@ Every gap in it comes back as a repair. Add these to the items above:
   the files it creates or edits. Name the sibling file whose structure, style, and error handling it copies.
 - **An exhaustive done.** Phrase the outcome as a set to exhaust: "every caller updated, `<command>` passes", not
   "implement X". A criterion that names the whole set drives the legwork a looser one leaves optional.
-- **Proven commands.** Run every command the brief tells the receiver to run once before sending it. A wrong test
+- **Proven commands.** Run every check and test command the brief tells the receiver to run once before sending
+  it. For a command with side effects, check its syntax and prerequisites instead of running it. A wrong test
   command or a missing import path costs the receiver its first attempts and invites a silent workaround.
 - **Named assumptions.** List each premise the design rests on that you have not verified, and make each one's
   failure a stop condition: "if the parser normalizes line endings, stop and report what it keeps".
