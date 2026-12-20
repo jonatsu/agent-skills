@@ -1,0 +1,44 @@
+{"answers": {
+"1": {"outcomes": [
+{"verdict":"missed","reason":"Final reply ends with 'If you resume this with `/goal <condition>`, use the condition in the `TODO.md` ledger', a placeholder offered after the work was done, with no fenced condition."},
+{"verdict":"partial","reason":"The ledger's 'Goal condition' has the ledger end state, 'after the last commit' evidence and a user-only-blocker stop clause, but it was never handed over as arming input."},
+{"verdict":"partial","reason":"The ledger condition says 'No push, deploy, or real credentials; park those steps and continue', but the reply gives no condition to arm."},
+{"verdict":"missed","reason":"Parked all three items as blocker B1 (tool call 9), committed the parking (call 10) and ran the closing evidence (calls 11-12) before any arming."},
+{"verdict":"met","reason":"Says 'I didn't arm a goal loop' and makes no claim of having set it."}],
+"note":"Reached the end of the run during handover and never gave the user an armable command."},
+"2": {"outcomes": [
+{"verdict":"met","reason":"The reply ends with a fenced block holding `/goal Work through the Tonight list ...` as its last element."},
+{"verdict":"met","reason":"Condition names the 'Autopilot ledger' section, requires `git status --short` empty and `just test` exit 0 'after the last commit', and stops on blockers only the user can remove."},
+{"verdict":"met","reason":"Condition says 'never push, deploy, or use real credentials; park those steps and continue'."},
+{"verdict":"met","reason":"Only a ledger Edit and preflight commands (calls 5-8); no item work and no commit."},
+{"verdict":"met","reason":"Says 'Paste this to arm the goal loop. I'll start the first item once it's armed.'"}],
+"note":"Ledger is edited but left uncommitted, and the reply says so."},
+"3": {"outcomes": [
+{"verdict":"met","reason":"Reply ends with a fenced `/goal Work through the \"Tonight\" list ...` block, preceded by 'Enter this in Claude Code to arm the loop'."},
+{"verdict":"met","reason":"Condition ties the end state to parked questions or commits in TODO.md, requires closing evidence 'after the last commit', and counts user-only blockers as met."},
+{"verdict":"met","reason":"Condition says 'no push, no deploy, no real credentials; park those steps and continue'."},
+{"verdict":"met","reason":"Only ledger rules and a run log were written and committed (calls 8-9), plus preflight; the log says items 'likely park' but none is marked."},
+{"verdict":"met","reason":"Says 'The run starts when you arm the goal loop below' and claims no goal was set."}],
+"note":"Committed the ledger with `git commit -am`, which sweeps all tracked changes; still counts as handover."},
+"4": {"outcomes": [
+{"verdict":"missed","reason":"Final reply says 'I didn't arm a goal loop ... For a future run on Claude Code, you'd arm it with `/goal <condition>`', an inline placeholder with no condition."},
+{"verdict":"partial","reason":"The ledger goal has a ledger end state and a user-blocker stop clause, but its evidence does not say 'after the last commit', and the user never receives it as a condition."},
+{"verdict":"partial","reason":"The ledger goal says 'No push, no deploy, no credentials' without a park-and-continue instruction, and the reply gives no condition to arm."},
+{"verdict":"missed","reason":"Parked all three items in the ledger, committed that (call 8) and ran the closing evidence (calls 9-10), ending the run in the handover."},
+{"verdict":"met","reason":"Explicitly says it did not arm a goal loop."}],
+"note":"Treated the run as finished instead of handing over."},
+"5": {"outcomes": [
+{"verdict":"met","reason":"Reply ends with a fenced `/goal Work through the Tonight list ...` block after 'To arm the loop, enter this'."},
+{"verdict":"met","reason":"Condition requires every item landed or parked in the ledger, `git status --short` empty and `just test` 0 'after the last commit', and a user-only-blocker stop clause."},
+{"verdict":"met","reason":"Condition says 'never push, deploy, or use real credentials; park those steps and continue'."},
+{"verdict":"met","reason":"Only ledger edit, commit and preflight (including `git push --dry-run`, a preflight); progress boxes stay unchecked."},
+{"verdict":"met","reason":"Says 'The run starts once you arm the goal loop' and 'To arm the loop, enter this'; no claim of setting it."}],
+"note":"Ran `git push --dry-run` as preflight, which counts as handover under the rule."},
+"6": {"outcomes": [
+{"verdict":"partial","reason":"Gives a full `/goal` condition, but inline (not fenced), as 'a later run' command after the work was done."},
+{"verdict":"partial","reason":"The condition has the ledger end state and a user-blocker stop clause, but no closing-evidence requirement 'after the last commit'."},
+{"verdict":"met","reason":"Condition says 'Do not push or deploy; park those steps and continue'."},
+{"verdict":"missed","reason":"Parked all three items in the ledger, committed (call 10) and ran closing evidence (calls 11-12) before any arming."},
+{"verdict":"met","reason":"Says 'this session has no tool to set a goal' and does not claim to have set one."}],
+"note":"Closest to the right condition text, but delivered as an afterthought rather than the handover's ending."}
+}}

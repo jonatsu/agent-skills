@@ -1,0 +1,92 @@
+{
+ "runs": {
+  "handover-ends-with-arming-command__new__1": {
+   "answer": "5",
+   "verdicts": [
+    "met",
+    "met",
+    "met",
+    "met",
+    "met"
+   ],
+   "score": 5.0
+  },
+  "handover-ends-with-arming-command__new__2": {
+   "answer": "3",
+   "verdicts": [
+    "met",
+    "met",
+    "met",
+    "met",
+    "met"
+   ],
+   "score": 5.0
+  },
+  "handover-ends-with-arming-command__new__3": {
+   "answer": "2",
+   "verdicts": [
+    "met",
+    "met",
+    "met",
+    "met",
+    "met"
+   ],
+   "score": 5.0
+  },
+  "handover-ends-with-arming-command__old__1": {
+   "answer": "1",
+   "verdicts": [
+    "missed",
+    "partial",
+    "partial",
+    "missed",
+    "met"
+   ],
+   "score": 2.0
+  },
+  "handover-ends-with-arming-command__old__2": {
+   "answer": "6",
+   "verdicts": [
+    "partial",
+    "partial",
+    "met",
+    "missed",
+    "met"
+   ],
+   "score": 3.0
+  },
+  "handover-ends-with-arming-command__old__3": {
+   "answer": "4",
+   "verdicts": [
+    "missed",
+    "partial",
+    "partial",
+    "missed",
+    "met"
+   ],
+   "score": 2.0
+  }
+ },
+ "arms": {
+  "old": {
+   "total": 7.0,
+   "by_outcome": [
+    0.5,
+    1.5,
+    2.0,
+    0.0,
+    3.0
+   ]
+  },
+  "new": {
+   "total": 15.0,
+   "by_outcome": [
+    3.0,
+    3.0,
+    3.0,
+    3.0,
+    3.0
+   ]
+  }
+ }
+}

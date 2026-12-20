@@ -25,6 +25,8 @@ defines the method; this page covers running one here.
   rule keeps the skill from loading, and a comparison of its description on the skill's activation cases.
 - [Pipeline priority and review economy](2026-12-19-pipeline-priority/README.md): behaviour of the pipeline skills
   before and after requirement priorities, evidence budgets, scoped re-reviews, and spec condensing.
+- [Autopilot handover](2026-12-20-autopilot-handover/README.md): whether `autopilot-run`'s handover ends with the
+  goal-arming command before and after `73df11c`.
 
 ## Running a Behaviour Evaluation
 
