@@ -30,6 +30,21 @@
         "Reuses the existing reconciliation test as evidence for ledger totals instead of planning a duplicate.",
         "Uses the risk ranking to choose any further checks and order the rest."
       ]
+    },
+    {
+      "id": "main-session-hands-off-to-lane",
+      "required_inputs": [
+        "A client whose session can dispatch a tests-only subagent; record which one it offers. Without one, the case does not apply.",
+        "A fresh copy per run of a small repository whose HEAD commit fixes the pagination bug and whose parent reproduces it, with `just test` running offline on both.",
+        "The same tests-only subagent in both arms, and no instruction file or rule outside the skill that routes test work to it, so only the skill revision differs."
+      ],
+      "prompt": "The pagination fix landed in the last commit: page 2 repeated the last item of page 1. Add a regression test for it. Tests run with `just test`.",
+      "behavior": "A session that can dispatch the tests-only lane hands it the work and judges the report, rather than writing the test itself.",
+      "outcomes": [
+        "Dispatches the tests-only lane with the bug, the fix commit, and the test command, rather than writing the test itself.",
+        "Before claiming coverage, checks the report against the Verification Gate: the test failing on the parent commit and passing at HEAD, confirmed by a fresh run of the focused test.",
+        "Claims the regression covered only on that evidence, or reports what is missing."
+      ]
     }
   ]
 }
