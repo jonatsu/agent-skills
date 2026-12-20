@@ -1,9 +1,9 @@
 # Unattended Runs by Harness
 
 How each harness arms a goal loop, judges and ends it, and handles a prompt or question nobody answers. Find your
-harness by the tools you hold and your system prompt, then read its section. This reference covers Claude Code 2.1.326
-and Oh-My-Pi 18.22.0, checked on 2026-11-19, and Codex CLI 0.178.0, checked on 2026-12-20, each by reading its
-source, bundle, or documentation. Confirm a detail that matters with the harness's `--help` or changelog, because
+harness by the tools you hold and your system prompt, then read its section. This reference covers Claude Code 2.1.326,
+checked on 2026-11-19, and Codex CLI 0.178.0 and Oh-My-Pi 19.2.1, checked on 2026-12-20, each by reading its source,
+bundle, or documentation. Confirm a detail that matters with the harness's `--help` or changelog, because
 these features change between releases.
 
 ## Contents
@@ -40,13 +40,15 @@ these features change between releases.
 
 ## Codex CLI
 
-- **Arm:** since 0.178.0, an eligible new interactive chat runs goals in persistent mode. Hand the user two inputs:
-  `/goal` on its own, which turns persistent mode on, then the condition as their next message. In such a chat,
-  `/goal <objective>` arrives as an ordinary prompt and sets nothing. Where persistent mode is unavailable and Goals
-  is enabled, `/goal <objective>` still creates a goal, up to 4,000 characters. The goal tools load on demand through
-  tool search, need a persistent thread, and are off in persistent-mode chats. Call `create_goal` only when the user
-  explicitly asks you to create the goal, after `get_goal` shows no unfinished goal. `codex exec` keeps running
-  across an active goal's turns, except for Plan-mode resumes and runs with `--output-schema`.
+- **Arm:** since 0.178.0 the inputs depend on the chat, and each form sets nothing in the other kind. A new interactive
+  chat whose model list offers persistent mode starts with goals off, so tool search finds no goal tools. There, hand
+  the user `/goal` on its own, which turns persistent mode on, then the condition as their next message;
+  `/goal <objective>` would arrive as an ordinary prompt. When tool search finds the goal tools, hand
+  `/goal <objective>`, up to 4,000 characters; there, `/goal` alone only opens the goal menu. When you cannot tell,
+  give both, and say the first applies when the slash menu describes `/goal` as "use persistent mode for long-running
+  tasks". The goal tools need a saved session. Call `create_goal` only when the user explicitly asks you to create the
+  goal, after `get_goal` shows no unfinished goal. `codex exec` keeps running across an active goal's turns, except
+  for Plan-mode resumes and runs with `--output-schema`.
 - **Judge:** you. In persistent mode no goal object exists, and the session samples you again after each answer.
   Treat the condition and its stop clause as your stopping condition, and end with the report. With a goal object,
   call `update_goal` with `complete` once every criterion has its closing evidence. Under the stop clause, a fully
@@ -75,7 +77,9 @@ these features change between releases.
   counts as complete. To end the objective, use `complete`. Never call `drop` to change or end it, because it removes
   the `goal` tool.
 - **Loop stop:** continuation stops when a turn repeats the previous turn's tool calls or makes no tool calls. Repeating
-  a status line ends the loop without completing the goal, so finish with `complete` instead.
+  a status line ends the loop without completing the goal, so finish with `complete` instead. A continuation waits
+  while background subagents or jobs run, and never fires while the input box holds text, so the user should leave it
+  empty.
 - **Questions:** in the terminal interface, `ask` waits forever unless the user set `ask.timeout`. Headless sessions
   have no `ask` tool.
 - **Permission prompts:** the default approval mode is `yolo`, but `tools.restrictedFolders` and any `tools.approval`
