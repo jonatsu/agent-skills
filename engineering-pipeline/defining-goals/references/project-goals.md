@@ -33,6 +33,11 @@ Fill all three slots before anything is written:
 3. **Scope and authority.** What is in, what is explicitly out, and who decides a change to these goals, named as
    the user names them, such as "the user" or a maintainer's role.
 
+Name what a goal or constraint governs by its role, such as "the main router", so a rename leaves the goals true.
+An identifier that changes, such as a device model, hostname, URL, repository name, or file path, goes in the
+document that maps roles to current names, such as the README, and the goals point there. Keep an identifier in the
+goals only when it is the requirement itself, such as the one platform the project must run on.
+
 ## Constraints
 
 A constraint is a limit every change must respect: a platform, a resource ceiling, a licence rule, compatibility with
