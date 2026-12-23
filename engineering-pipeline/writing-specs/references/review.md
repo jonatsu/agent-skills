@@ -23,7 +23,8 @@ Use the questions below to locate evidence for each part of the review.
   Check linked sections and governing constraints for conflicting requirements.
 - **Acceptance.** What evidence would let a tester or qualified reviewer decide whether each requirement passes?
   Use [Define Acceptance Without Designing Tests](../SKILL.md#define-acceptance-without-designing-tests)
-  to trace goals and acceptance criteria in both directions.
+  to trace goals and acceptance criteria in both directions. Check each requirement in the three contexts
+  [Check That the Spec Makes Sense](../SKILL.md#check-that-the-spec-makes-sense) names.
 - **Scope.** Where does the spec draw the boundary for behavior that a reader could reasonably take to be in scope?
   Check that requirements and acceptance criteria respect that boundary and the stated non-goals.
 - **Authority.** Who may accept or change the requirements, and which decisions are still open?

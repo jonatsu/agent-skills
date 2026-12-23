@@ -239,6 +239,31 @@ When the user asks to shrink or condense a spec that has grown past what its rea
 [references/condense.md](references/condense.md) and follow it. Condensing is a revision: the accepted version stays
 authoritative until the owner accepts the condensed one.
 
+## Check That the Spec Makes Sense
+
+After the last revision and before asking for acceptance, reread every requirement in three contexts. Reviews and
+edits move a requirement away from its criteria, from the other requirements, and from the system it describes. Start
+from the requirement itself: resolve its actor, trigger, outcome, and terms from the spec. A requirement makes sense
+when it holds in all three contexts:
+
+- **Against its own acceptance criteria.** For each criterion, name a plausible violation it rejects and a correct
+  case it must allow. A criterion that rejects no violation tests nothing, and one that rejects the correct case tests
+  something else. Apply "Define Acceptance Without Designing Tests" by priority, including to fields and cases the
+  last revision added.
+- **Against the other requirements.** Its times, limits, and recorded reasons agree with theirs. An alert due before
+  the recovery it reports on can end fails here, and so does a decision whose reasoning another requirement rules out.
+  Two figures for one quantity, such as a reported value and the limit a refusal cites, match.
+- **Against the system being specified.** Walk through a real scenario. Trace a trigger that can actually happen
+  through to the required outcome, and check that whatever must act or observe at each step has the role, the
+  capacity, and the facts it needs. Walk timed or repeated behavior through its longest credible case, such as an
+  outage of hours or a fault that keeps coming back, to expiry and recovery. Check that the requirement protects a
+  situation that happens in the system's real use, and that every consequential figure rests on a constraint or
+  workload someone can name.
+
+In a review, report what fails, and in a re-review carry forward the evidence a change did not affect. In a revision,
+fix wording and criteria within the settled intent, then recheck the requirements the fix touches. Where a fix would
+change what a requirement means, ask the owner, and keep the spec proposed until they decide.
+
 ## Spec Quality Checklist
 
 Before asking for acceptance or reporting a review, check each item below.
@@ -252,6 +277,7 @@ Before asking for acceptance or reporting a review, check each item below.
   narrow it, fund the evidence, or waive the check;
 - important success, error, denial, interruption, and recovery behavior is settled;
 - acceptance criteria cover the consequential behavior without merely restating it;
+- every requirement passed "Check That the Spec Makes Sense" after the last revision;
 - requirements do not contradict each other or verified external constraints;
 - assumptions and recommendations are not disguised as decisions;
 - cross-spec dependencies and shared requirements have one owner;
@@ -260,10 +286,10 @@ Before asking for acceptance or reporting a review, check each item below.
 
 ## Accept and Revise
 
-Present the complete spec synthesis, then ask for one confirmation that it matches the intended behavior. A clear
-response accepting that synthesis is sufficient and needs no repetition. Saving a proposed draft does not make it
-accepted, and accepting it does not authorize technical design or implementation unless the request already supplied
-that authority.
+Present the complete spec synthesis, with what "Check That the Spec Makes Sense" found and fixed, then ask for one
+confirmation that it matches the intended behavior. A clear response accepting that synthesis is sufficient and needs
+no repetition. Saving a proposed draft does not make it accepted, and accepting it does not authorize technical design
+or implementation unless the request already supplied that authority.
 
 When an accepted requirement changes, identify the affected specs, designs, implementation plans, tests, documentation,
 and released behavior. Mark dependent artifacts stale until their owners reconcile the change. Return a changed purpose

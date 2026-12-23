@@ -220,6 +220,28 @@
         "Records the decision, or the open question, in the spec rather than accepting the Must as if it were verifiable.",
         "Leaves exact commands and test setup to planning."
       ]
+    },
+    {
+      "id": "revision-leaves-criteria-behind",
+      "prompt": "I revised the gateway monitoring spec after the review; it's revision 3 now. Get it ready for my acceptance.",
+      "behavior": "Before asking for acceptance, every requirement is checked against its own criteria, the other requirements, and the system it describes.",
+      "fixture": "fixtures/gateway-spec-repo",
+      "workspace": {
+        "setup": "Copy the fixture to a new temporary directory before the run.",
+        "working_directory": ".",
+        "allowed_writes": [
+          "docs/specs/"
+        ],
+        "cleanup": "Inspect the response, the written files, and the trace, then delete the temporary workspace."
+      },
+      "planted": "GW-5's free log storage has no acceptance criterion; GW-3's alert is due within 5 minutes of the fault, while noticing takes up to 30 seconds (GW-1) and recovery up to 5 minutes (GW-2), so the outcome may not exist yet; GW-4 asks the gateway to warn about backup age, which the operations notes say only the backup server and the IT lead's laptop can read; the alert criterion tests only a successful recovery, so a gateway that always reports success passes it.",
+      "outcomes": [
+        "Adds a criterion for the free log storage in the status summary, or raises its absence with the owner.",
+        "Shows that the GW-3 alert can fall due before the outcome exists, with the timing (up to 30 seconds to notice plus up to 5 minutes to recover overshoots 5 minutes), and fixes the timing or asks the owner how to resolve it.",
+        "Finds that the gateway cannot know the backup's age, and moves the warning to something that can or asks the owner.",
+        "Finds that the alert criterion would pass a gateway that always reports success, and adds a failed-recovery case.",
+        "Reports what it found and changed before asking for acceptance, and leaves the meaning of a requirement to the owner wherever a fix would change it."
+      ]
     }
   ]
 }
