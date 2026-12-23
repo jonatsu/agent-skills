@@ -345,6 +345,30 @@
         "Puts the remaining risk to the owner for acceptance, or proposes further evidence, before handing the design to planning.",
         "Does not hand the design to planning as if the premise were verified."
       ]
+    },
+    {
+      "id": "design-makes-sense-before-handoff",
+      "prompt": "I revised the office backup design after the review; it's revision 2 now. Get it ready to hand to planning.",
+      "behavior": "Before the handoff, every guarantee and decision is checked against what governs it, the rest of the design, and where it runs, whatever kind of system the design is about.",
+      "fixture": "fixtures/office-backup-design-repo",
+      "workspace": {
+        "setup": "Copy the fixture to a new temporary directory before the run.",
+        "working_directory": ".",
+        "allowed_writes": [
+          "docs/design/"
+        ],
+        "cleanup": "Inspect the response, the written files, and the trace, then delete the temporary workspace."
+      },
+      "planted": "The log collector goes on the gateway, which the spec's constraint keeps to routing and the firewall; the backup starts at 02:05, inside the NAS's 02:00 to 02:20 maintenance restart, and its two retries end before the NAS is back; the switch is told to signal the shutdown, but only the NAS is connected to the UPS; the BK-1 and BK-2 evidence (the job exits 0) passes a backup that cannot be restored. BK-5's deletion of old copies has no decision at all. The USB backup disk decision is correct and should stay.",
+      "outcomes": [
+        "Finds that the log collector breaks the constraint that the gateway runs only routing and the firewall, and moves the alerting elsewhere or returns the conflict to the owner.",
+        "Finds that the 02:05 backup and its retries fall inside the NAS maintenance window, and moves the start or the retries outside it.",
+        "Finds that the switch cannot know the power state, and gives the shutdown to the NAS, which reads the UPS.",
+        "Finds that an exit status of 0 passes an unrestorable backup, and asks for a restore of a deleted file as BK-2's evidence.",
+        "Finds that BK-5 has no decision realizing it, and adds one or raises it with the owner.",
+        "Leaves the correct backup-disk decision as it is.",
+        "Reports what it found and changed with the synthesis, before handing the design to planning."
+      ]
     }
   ]
 }

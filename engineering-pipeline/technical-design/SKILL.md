@@ -264,10 +264,36 @@ When the design grows from a saved draft that no other document still needs, mov
 old path. A draft that also feeds other documents stays where it is until the last of them is written, and that one
 moves it.
 
+## Check That the Design Makes Sense
+
+After the last revision, including any the pressure test or independent review in "Confirm the Handoff" brings, reread
+the design in three contexts. A design makes sense when it holds in all three:
+
+- **Against what governs it.** Start from the project goals, the constraints, and the spec's requirements, or the
+  accepted request where no spec governs. Trace each to the decision that realizes it at its priority, and account for
+  each one the design leaves out. Every decision serves them without bending them, and its recorded reasons rest on
+  nothing they rule out.
+- **Against the rest of the design.** What one part promises is what the parts relying on it expect, and the times and
+  limits along each scenario add up. No mechanism defeats another: a retry that outpaces the recovery it waits on, a
+  failover that depends on the link it replaces, or two rules that claim the same decision. For each guarantee whose
+  priority calls for evidence, name a plausible violation the evidence exposes and a correct case it accepts, keeping
+  any recorded waiver.
+- **Against where it runs.** Walk a real scenario from its trigger through the outcome and recovery. Each part that
+  acts or observes on the way, whether a person, team, device, or service, has the authority, the capacity, and the
+  facts it needs where it actually runs. Timed or repeated behavior survives its longest credible case, such as an
+  outage of hours or a fault that keeps coming back, and every consequential figure rests on a constraint, workload,
+  or rating someone can name.
+
+In a review, report what fails, and in a re-review carry forward the evidence a change did not affect. In a revision,
+fix within the accepted basis, then recheck what the fix touches. Where a fix would change an accepted requirement or
+a goal, return it to its owner, and keep the handoff open until they decide. Show what you found and fixed with the
+synthesis.
+
 ## Confirm the Handoff
 
 Before handing the design to implementation planning, check that:
 
+- every guarantee and decision passed "Check That the Design Makes Sense" after the last revision;
 - purpose, scope, and observable behavior still match the governing spec or the accepted request;
 - the design basis names the governing spec, or records the user's decision on the proposed spec for user-visible
   behavior, journeys, or acceptance no spec covers;
