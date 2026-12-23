@@ -1,6 +1,6 @@
 ---
 name: writing-specs
-description: Write the spec for a product, app, tool, or feature from an accepted direction or bounded request, as a reviewable requirements specification of its actors, user journeys, observable behavior, constraints, acceptance, non-goals, and change authority, or review an existing spec for readiness or condense one. Use when writing, refining, reviewing, or condensing a spec, PRD, SRS, requirements, user journeys, or acceptance criteria, or when checking requirements for gaps; not for ideation, structural decisions (architecture-review), checking an implementation against its spec (conformance-review), implementation planning, or repository instructions.
+description: Write the spec for a product, app, tool, feature, or a system such as a network or hardware setup, from an accepted direction or bounded request, as a reviewable requirements specification of its actors, user journeys, observable behavior, constraints, acceptance, non-goals, and change authority, or review an existing spec for readiness or condense one. Use when writing, refining, reviewing, or condensing a spec, PRD, SRS, requirements, user journeys, or acceptance criteria, or when checking requirements for gaps; not for ideation, structural decisions (architecture-review), checking an implementation against its spec (conformance-review), implementation planning, or repository instructions.
 license: MIT
 compatibility: Requires the writing-documentation and plain-language-writing skills, which shape the spec and its sentences.
 metadata:
@@ -10,10 +10,11 @@ metadata:
 # Writing Specs
 
 Write the spec: the formal, written statement (a requirements specification) of what a finished product, app, tool,
-or feature must do. It states who uses it, what they do with it, the behavior they observe, the constraints it must
-respect, how acceptance is judged, what is out of scope, and who may change the spec. It names no components, files,
-or tasks; the design and the plan own those. Keep it the smallest durable contract that preserves intent. The spec owns
-intended observable behavior; it does not describe current code merely because that code exists.
+feature, or other system, such as a network or a hardware setup, must do. It states who uses it, what they do with
+it, the behavior they observe, the constraints it must respect, how acceptance is judged, what is out of scope, and who
+may change the spec. It names no components, files, or tasks; the design and the plan own those. Keep it the smallest
+durable contract that preserves intent. The spec owns intended observable behavior; it does not describe current code
+merely because that code exists.
 
 ## Review an Existing Spec
 
