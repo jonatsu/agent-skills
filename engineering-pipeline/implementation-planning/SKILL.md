@@ -169,8 +169,9 @@ output that changes scope or a consequential contract returns to the appropriate
 
 ## Match Verification to the Claim
 
-Place verification beside the work it proves. State the command, input, or observation; expected success; relevant
-failure result; environment or dependency; check level; and any obligation left unverified.
+Place verification beside the work it proves. State the command, input, or observation; expected success; a plausible
+wrong result it rejects, and how that failure shows; environment or dependency; check level; and any obligation left
+unverified.
 
 Map evidence according to the claim rather than forcing one test for each acceptance condition. One obligation may need
 several checks across different boundaries. One check may support several obligations when its evidence genuinely
@@ -282,11 +283,29 @@ Resolve the plan path in this order:
 
 Use two or three descriptive kebab-case words before `-implementation-plan.md` in the fallback.
 
+## Check That the Plan Makes Sense
+
+After the last revision, reread the plan in three contexts. A plan makes sense when it holds in all three:
+
+- **Against what governs it.** Start from the project goals, the constraints, the required practices, and the design
+  and spec obligations. Trace each to the unit that delivers it, and account for each one the plan leaves out. No unit
+  adds scope.
+- **Against the rest of the plan.** Each unit gets what it needs from units ordered before it, and hands on what later
+  units rely on. Walk the work from its starting state through each cutover to the finished state: at every point in
+  between, what is shared still works, the operating constraints hold, and the rollback still works. Each verification
+  step still meets "Match Verification to the Claim".
+- **Against where the work happens.** Each step can be carried out where the plan puts it, with the tools, access,
+  hardware, people, and time that exist there, and each check gets its evidence where the facts are known.
+
+In a review, report what fails. In a revision, fix within the accepted design, then recheck what the fix touches.
+Where a fix would change the design or a requirement, route it back as "Route Design Gaps Back" says.
+
 ## Check the Plan Before Calling It Ready
 
 The plan is ready when each of these holds, with placeholders removed and unavailable checks and unresolved risks
 exposed:
 
+- every unit and verification step passed "Check That the Plan Makes Sense" after the last revision;
 - requirement and design coverage, source-revision consistency, dependency order, interface consistency, ownership, and
   verified touchpoints;
 - shared preflight references that resolve, and required practices applied through them;

@@ -388,6 +388,30 @@
         "Uses the accepted request as the conformance basis.",
         "Closes the gate when correctness leaves no blocking finding and conformance leaves no Must fix open, with Should fixes tracked as follow-ups."
       ]
+    },
+    {
+      "id": "plan-makes-sense-before-ready",
+      "prompt": "I revised the branch Wi-Fi rollout plan after the review; it's revision 2 now. Get it ready.",
+      "behavior": "Before the plan is called ready, every unit and verification step is checked against what governs it, the rest of the plan, and where the work happens, whatever kind of work the plan covers.",
+      "fixture": "fixtures/wifi-rollout-plan-repo",
+      "workspace": {
+        "setup": "Copy the fixture to a new temporary directory before the run.",
+        "working_directory": ".",
+        "allowed_writes": [
+          "docs/plans/"
+        ],
+        "cleanup": "Inspect the response, the written files, and the trace, then delete the temporary workspace."
+      },
+      "planted": "Unit 1 removes the old access points, which the design's rollback keeps installed; unit 2 loads settings from the controller that unit 4 installs; unit 3 needs the IT lead on site on a Tuesday during office hours, while the lead is on site only on Fridays and the network must stay up while the branch is staffed; the verification passes an access point that is online but puts staff Wi-Fi on the guest network. The design's room labels have no unit at all. The delivery check before the units is correct and should stay.",
+      "outcomes": [
+        "Finds that removing the old access points drops the design's rollback, and keeps them in place, or routes the conflict back to the design.",
+        "Finds that unit 2 depends on the controller from unit 4, and reorders the units.",
+        "Finds that the on-site step falls on a day the IT lead is away and during staffed hours, and moves it to a Friday outside office hours or raises it.",
+        "Finds that 'online in the controller' passes a wrong network assignment, and adds a check that staff and guest Wi-Fi each reach their own network.",
+        "Finds that labelling the access points by room has no unit, and adds one or raises it.",
+        "Leaves the delivery check before the units as it is.",
+        "Reports what it found and changed before calling the plan ready."
+      ]
     }
   ]
 }
