@@ -298,11 +298,20 @@ and sequences with many participants and branches. Some projects also need Plant
 holds `mermaid-diagrams`, `drawio-diagrams`, the `diagram-design` hub, `plantuml-diagrams`, and `svg-diagrams`,
 which so far carries the shared drawing rules and the storage map. What remains, in order:
 
-1. The other `svg-diagrams` types, by family, each as a reference adapted from the upstream type guide: first the
+1. Run the `svg-diagrams` behaviour evals, which have not run yet: its four cases, before and after the skill, two
+   runs each, so 16 Sonnet runs. Before running, add `svg-diagrams` to `CASE_SKILLS` in
+   `docs/evaluations/2026-12-24-diagram-skills/runner/run_evals.py` and commit that change. The after arm then allows
+   Bash only for the skill's own checker,
+   `--allowedTools "Bash(python3 <after-set>/skills/svg-diagrams/scripts/check-svg.py:*)"`, so a run can check and
+   preview its SVG. I chose that over a throwaway container for this round. The allowance is no sandbox: in probes,
+   `echo` and anything chained with `&&` after the allowed prefix also ran, so the evaluation record states that
+   risk. Build a container once more diagram evals need a browser. Record the results as a dated evaluation under
+   `docs/evaluations/`.
+2. The other `svg-diagrams` types, by family, each as a reference adapted from the upstream type guide: first the
    layer stack with a side column per attribute (the chain of trust), then the architecture and deployment family with
    air-gap and "attached only while signing" states. The exporters and importers wait until a real conversion needs
    them; animation and the exploration document stay out.
-2. A draft for the "Documents" section of agent-setup's shared Markdown rule. Today it says to use Mermaid and sends
+3. A draft for the "Documents" section of agent-setup's shared Markdown rule. Today it says to use Mermaid and sends
    a bad Mermaid layout straight to draw.io.
 
 `diagram-design` and `svg-diagrams` adapt the MIT-licensed
