@@ -6,7 +6,9 @@ Each arm installs every skill under `diagrams/` at its revision, with the evals 
 diagram skills that existed then and nothing else. The request carries no skill hint, so the run also shows which
 skill the request loads. Each run starts in a fresh copy of the case's fixture, or an empty folder, made a Git
 repository with one commit. Bash is not allowed, so a run can render nothing and reach no network; it writes files
-and explains. Each run writes <id>.jsonl (the stream) and <id>.json (final answer, skills loaded, every tool call in
+and explains. The exception is a skill listed in CHECKER: when the arm installs that skill, its cases may run the
+skill's checker through Bash, allowed by command prefix. That allowance is no sandbox, because Claude Code still runs
+read-only builtins such as `echo` and commands chained after the allowed prefix. Each run writes <id>.jsonl (the stream) and <id>.json (final answer, skills loaded, every tool call in
 order with <work-dir> written as <work>, and every file created or changed) into <work-dir>/runs. Runs whose summary
 exists are skipped, so an interrupted batch resumes.
 """
@@ -25,7 +27,9 @@ from pathlib import Path
 
 REPO = Path.cwd()
 GROUP = "diagrams"
-CASE_SKILLS = ("diagram-design", "plantuml-diagrams")
+CASE_SKILLS = ("diagram-design", "plantuml-diagrams", "svg-diagrams")
+# Cases of these skills may run the skill's own checker, and nothing else, through Bash, when the arm installs it.
+CHECKER = {"svg-diagrams": "svg-diagrams/scripts/check-svg.py"}
 GIT_ID = ["-c", "user.name=eval", "-c", "user.email=eval@example.com"]
 
 
@@ -46,12 +50,33 @@ def build_set(work: Path, arm: str, rev: str) -> Path:
     return target
 
 
+def read_file(path: Path) -> str:
+    data = path.read_bytes()
+    try:
+        return data.decode()
+    except UnicodeDecodeError:
+        return f"<binary, {len(data)} bytes>"
+
+
 def snapshot(root: Path) -> dict[str, str]:
     return {
-        str(p.relative_to(root)): p.read_text(errors="replace")
+        str(p.relative_to(root)): read_file(p)
         for p in sorted(root.rglob("*"))
         if p.is_file() and ".git" not in p.relative_to(root).parts
     }
+
+
+def tool_rules(plugin: Path, case_id: str) -> tuple[list[str], list[str]]:
+    """Return the allowed and disallowed tools; Bash is allowed only as the case skill's checker, when installed."""
+    allowed = ["Read", "Glob", "Grep", "Skill", "Write", "Edit"]
+    disallowed = ["Agent", "WebFetch", "WebSearch"]
+    checker = CHECKER.get(case_id.split("--")[0])
+    script = plugin / "skills" / checker if checker else None
+    if script and script.is_file():
+        allowed.append(f"Bash(python3 {script}:*)")
+    else:
+        disallowed.append("Bash")
+    return allowed, disallowed
 
 
 def run(work: Path, run_id: str, prompt: str, plugin: Path, fixture: Path | None) -> None:
@@ -69,6 +94,7 @@ def run(work: Path, run_id: str, prompt: str, plugin: Path, fixture: Path | None
     subprocess.run(["git", "add", "."], cwd=workspace, check=True)
     subprocess.run(["git", *GIT_ID, "commit", "-q", "-m", "Initial commit"], cwd=workspace, check=True)
     before = snapshot(workspace)
+    allowed, disallowed = tool_rules(plugin, run_id.split("__")[0])
     command = [
         "claude",
         "-p",
@@ -84,17 +110,9 @@ def run(work: Path, run_id: str, prompt: str, plugin: Path, fixture: Path | None
         "--max-turns",
         "40",
         "--allowedTools",
-        "Read",
-        "Glob",
-        "Grep",
-        "Skill",
-        "Write",
-        "Edit",
+        *allowed,
         "--disallowedTools",
-        "Agent",
-        "Bash",
-        "WebFetch",
-        "WebSearch",
+        *disallowed,
         "--plugin-dir",
         str(plugin),
         "--",
@@ -126,7 +144,13 @@ def run(work: Path, run_id: str, prompt: str, plugin: Path, fixture: Path | None
                     tool_input = part.get("input", {})
                     if part.get("name") == "Skill":
                         skills.append(str(tool_input.get("skill", "")))
-                    detail = tool_input.get("file_path") or tool_input.get("skill") or tool_input.get("pattern") or ""
+                    detail = (
+                        tool_input.get("file_path")
+                        or tool_input.get("skill")
+                        or tool_input.get("pattern")
+                        or tool_input.get("command")
+                        or ""
+                    )
                     calls.append(f"{part.get('name')}: {str(detail).replace(str(work), '<work>')[:300]}")
         if event.get("type") == "result":
             final = str(event.get("result", ""))
