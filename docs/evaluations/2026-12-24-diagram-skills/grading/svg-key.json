@@ -1,0 +1,26 @@
+{
+ "svg-diagrams--storage-map-from-table": {
+  "1": "svg-diagrams--storage-map-from-table__before__1",
+  "2": "svg-diagrams--storage-map-from-table__after__1",
+  "3": "svg-diagrams--storage-map-from-table__after__2",
+  "4": "svg-diagrams--storage-map-from-table__before__2"
+ },
+ "svg-diagrams--self-contained-file": {
+  "1": "svg-diagrams--self-contained-file__before__2",
+  "2": "svg-diagrams--self-contained-file__before__1",
+  "3": "svg-diagrams--self-contained-file__after__1",
+  "4": "svg-diagrams--self-contained-file__after__2"
+ },
+ "svg-diagrams--project-template": {
+  "1": "svg-diagrams--project-template__after__2",
+  "2": "svg-diagrams--project-template__after__1",
+  "3": "svg-diagrams--project-template__before__1",
+  "4": "svg-diagrams--project-template__before__2"
+ },
+ "svg-diagrams--repair-drawing": {
+  "1": "svg-diagrams--repair-drawing__after__2",
+  "2": "svg-diagrams--repair-drawing__before__1",
+  "3": "svg-diagrams--repair-drawing__before__2",
+  "4": "svg-diagrams--repair-drawing__after__1"
+ }
+}

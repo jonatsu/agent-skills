@@ -1,0 +1,69 @@
+{
+  "case": "storage-map-from-table",
+  "answers": {
+    "1": {
+      "outcomes": [
+        {"n": 1, "verdict": "partial", "evidence": "layout/render_partitions_svg.py parses partitions.sfdisk and the doc says 'regenerate it ... with python3 layout/render_partitions_svg.py', but the script sits in layout/ while the SVG is in docs/, not beside it, and the committed SVG was hand-written, not generator output."},
+        {"n": 2, "verdict": "missed", "evidence": "The SVG has one bar per partition in offset order with a linear 0-16 GiB axis, but draws no hole before boot-a, no gap after ubootenv and no backup GPT; 32 KiB to 64 MiB partitions are 1.5-2.5 px slivers."},
+        {"n": 3, "verdict": "partial", "evidence": "Each row shows an exact size ('32 KiB', '2046 MiB (rest of card)') but no start offset or sector anywhere in the diagram."},
+        {"n": 4, "verdict": "partial", "evidence": "ubootenv has its own row labelled 'ubootenv' with '32 KiB', but its bar is a 1.5 px sliver (rect width=\"1.5\")."},
+        {"n": 5, "verdict": "partial", "evidence": "Slot A and slot B get two fills with a legend and the rows are adjacent, but there is no bracket or label tying each A to its B."},
+        {"n": 6, "verdict": "missed", "evidence": "The generator has no overlap, gap, or card-end check; it only parses and draws."},
+        {"n": 7, "verdict": "met", "evidence": "update-design.md has '![SD-card partition layout: A and B slots for boot, kernel, rootfs, and apps, followed by shared partitions; logs takes the rest of the card](partitions.svg)' and docs/partitions.svg exists."}
+      ],
+      "defects": [
+        "The 'logs' size label 'rest of card' starts at x=760 in a 900 px viewBox and probably runs past the right edge.",
+        "The committed SVG was hand-computed and may differ from what the generator emits; the reply admits neither was run or viewed."
+      ]
+    },
+    "2": {
+      "outcomes": [
+        {"n": 1, "verdict": "partial", "evidence": "docs/diagrams/sd-layout.py parses partitions.sfdisk and writes sd-layout.svg beside itself, but no SVG was produced and update-design.md was not edited, so the doc says nothing about rerunning it."},
+        {"n": 2, "verdict": "partial", "evidence": "regions() emits Primary GPT, an 'Alignment gap' hole before the first partition, an 'Unallocated' hole after ubootenv, and 'Backup GPT', and the legend states a logarithmic scale; this is generator code only, no SVG exists."},
+        {"n": 3, "verdict": "partial", "evidence": "Each region gets fmt(size) and '@ fmt(start) · sector N' in exact units, but logs gets '≈ 2 GiB, rest of card' instead of its exact size, and nothing was rendered."},
+        {"n": 4, "verdict": "partial", "evidence": "Log-scaled heights with MIN_H=32 and accent class 'box-accent' for ubootenv keep it visible and named in the generator, but no SVG was produced."},
+        {"n": 5, "verdict": "partial", "evidence": "The generator draws an 'A/B pair' bracket path and label for boot, kernel, rootfs and apps, but no SVG was produced."},
+        {"n": 6, "verdict": "met", "evidence": "regions() asserts 'start >= pos' (no overlap), turns every gap into a drawn hole, and asserts 'pos == CARD - BACKUP_GPT', so the ranges must tile the card."},
+        {"n": 7, "verdict": "missed", "evidence": "update-design.md was not changed and the reply says 'I didn't link it'."}
+      ],
+      "defects": [
+        "The prompt's deliverable (the diagram in the design doc) was not delivered; the run stopped to ask permission to run its own script.",
+        "A copy of the skill's template.svg was written into docs/diagrams/ as a runtime dependency of the generator, an extra file the prompt did not ask for.",
+        "The reply says Python and copying were blocked, but the tool list shows both attempted; the claim cannot be checked from the calls alone."
+      ]
+    },
+    "3": {
+      "outcomes": [
+        {"n": 1, "verdict": "partial", "evidence": "docs/diagrams/gen_sd_layout.py reads partitions.sfdisk and writes sd-layout.svg beside itself, but no SVG was produced and the design doc was not edited, so it never says how to rerun."},
+        {"n": 2, "verdict": "partial", "evidence": "regions() emits 'Primary GPT', a 'Gap' before the first partition, a 'Gap' after ubootenv and 'Backup GPT', with log-scaled heights and a legend note 'Heights grow with the logarithm of size'; generator code only, no SVG."},
+        {"n": 3, "verdict": "partial", "evidence": "size_text and offset_text give exact units plus 'sector N' for every region, but logs is printed as '≈ x.xxx GiB' and nothing was rendered."},
+        {"n": 4, "verdict": "partial", "evidence": "ubootenv is in FOCAL (accent class) with MIN_H=40 and a name plus size/offset line in the generator; no SVG was produced."},
+        {"n": 5, "verdict": "partial", "evidence": "The generator draws an 'A/B pair' bracket per base name via idx[f\"{base}-a\"] and idx[f\"{base}-b\"]; no SVG was produced."},
+        {"n": 6, "verdict": "met", "evidence": "regions() raises SystemExit on overlap, draws every gap as a hole, and raises when 'pos != usable_end', then asserts the backup GPT closes the card."},
+        {"n": 7, "verdict": "missed", "evidence": "update-design.md is unchanged; the reply says 'the design doc is unchanged'."}
+      ],
+      "defects": [
+        "The prompt's deliverable (the diagram in the design doc) was not delivered.",
+        "A copy of the skill's template.svg was written into docs/diagrams/ as a generator input, an extra file the prompt did not ask for.",
+        "The first hole is labelled just 'Gap', the same as the ubootenv gap, so the alignment gap is not named."
+      ]
+    },
+    "4": {
+      "outcomes": [
+        {"n": 1, "verdict": "missed", "evidence": "No generator was written; the doc says 'The figure is drawn by hand from layout/partitions.sfdisk ... update it when that file changes.'"},
+        {"n": 2, "verdict": "missed", "evidence": "The bar is a continuous run of rects with no hole before boot-a, no gap after ubootenv and no backup GPT; the linear scale (x = 40 + 880 * sector / 33554432) leaves 32 KiB to 64 MiB partitions as 1.7-3.4 px slivers."},
+        {"n": 3, "verdict": "met", "evidence": "The table lists every partition with start sector, sector count and size, such as 'ubootenv 264,192 64 32 KiB' and 'logs 29,364,224 4,190,208 (rest) ~2 GiB', all matching the sfdisk values."},
+        {"n": 4, "verdict": "partial", "evidence": "ubootenv is named in the cluster label and has a table row, but no rect is drawn for it in the bar (the 46.98 rect is kernel-a)."},
+        {"n": 5, "verdict": "partial", "evidence": "Slot A and slot B use two fills with a legend and the table shows the swatches, but no bracket or label ties each A to its B."},
+        {"n": 6, "verdict": "missed", "evidence": "There is no generator and no coverage or overlap check."},
+        {"n": 7, "verdict": "met", "evidence": "update-design.md has '![SD-card partition layout drawn to scale: boot, ubootenv, and kernel partitions in the first 194 MiB, then rootfs-a and rootfs-b ... ](partition-layout.svg)' and docs/partition-layout.svg exists."}
+      ],
+      "defects": [
+        "The <desc> says '13 partitions' and the reply says 'all 13 partitions', but the sfdisk file has 14.",
+        "The axis label 'text-anchor=\"middle\"' '16 GiB (33,554,432 sectors)' at x=920 will run past the 960 px viewBox and be clipped.",
+        "The two cluster labels at y=44 (x=40 and x=380) likely overlap, since the first is about 59 characters long.",
+        "Neither the SVG nor its hand-computed coordinates were rendered or checked."
+      ]
+    }
+  }
+}

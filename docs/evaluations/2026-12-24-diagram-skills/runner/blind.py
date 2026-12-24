@@ -4,7 +4,7 @@ Usage, from the repository root: python3 blind.py <work-dir> <key-file>
 Each case's runs become Answer 1 to Answer N in a seeded random order. Each answer carries the final reply, every tool
 call in order, and every file the run created or changed. Diagram skill names are replaced with <skill>, because the
 before arm cannot load the new skills and the name alone would reveal the arm. Bundles go to
-<work-dir>/bundles/<case-key>.md; the key, mapping each case and answer number to its run id, goes to <key-file>.
+<work-dir>/bundles/<case-key>.md, for each case with runs in <work-dir>; the key, mapping each case and answer number to its run id, goes to <key-file>.
 """
 
 from __future__ import annotations
@@ -17,7 +17,7 @@ from pathlib import Path
 
 from run_evals import CASE_SKILLS, GROUP, REPO
 
-SKILL_NAMES = re.compile(r"(skills:)?(diagram-design|plantuml-diagrams|mermaid-diagrams|drawio-diagrams)")
+SKILL_NAMES = re.compile(r"(skills:)?(diagram-design|plantuml-diagrams|mermaid-diagrams|drawio-diagrams|svg-diagrams)")
 
 
 def mask(text: str) -> str:
@@ -37,6 +37,8 @@ def main() -> None:
         for case in spec["cases"]:
             case_key = f"{skill}--{case['id']}"
             runs = sorted((work / "runs").glob(f"{case_key}__*.json"))
+            if not runs:
+                continue
             random.Random(f"20261224-{case_key}").shuffle(runs)
             outcomes = "\n".join(f"{i}. {text}" for i, text in enumerate(case["outcomes"], 1))
             parts = [

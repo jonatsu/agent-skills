@@ -7,8 +7,9 @@ diagram skills that existed then and nothing else. The request carries no skill 
 skill the request loads. Each run starts in a fresh copy of the case's fixture, or an empty folder, made a Git
 repository with one commit. Bash is not allowed, so a run can render nothing and reach no network; it writes files
 and explains. The exception is a skill listed in CHECKER: when the arm installs that skill, its cases may run the
-skill's checker through Bash, allowed by command prefix. That allowance is no sandbox, because Claude Code still runs
-read-only builtins such as `echo` and commands chained after the allowed prefix. Each run writes <id>.jsonl (the stream) and <id>.json (final answer, skills loaded, every tool call in
+skill's checker through Bash, allowed by command prefix. Claude Code checks each part of a chained command on its own,
+so a chain runs only when every part is the checker or a read-only command it allows by default, such as `ls` or `cat`
+inside the workspace. A run cannot execute a script it wrote, so a generator it writes stays unrun. Each run writes <id>.jsonl (the stream) and <id>.json (final answer, skills loaded, every tool call in
 order with <work-dir> written as <work>, and every file created or changed) into <work-dir>/runs. Runs whose summary
 exists are skipped, so an interrupted batch resumes.
 """

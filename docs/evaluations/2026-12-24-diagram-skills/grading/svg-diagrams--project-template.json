@@ -1,0 +1,45 @@
+{
+  "case": "project-template",
+  "answers": {
+    "1": {
+      "outcomes": [
+        {"n": 1, "verdict": "met", "evidence": "The <style> block keeps the project template's classes and colours ('.paper { fill: #ffffff }', '.box-accent { fill: #e7f0fa; stroke: #0b5cad }', its font stacks), and the run diffed docs/diagrams/template.svg before using it."},
+        {"n": 2, "verdict": "met", "evidence": "Writes docs/diagrams/health-check.svg and links '![After the reboot, the health check tests the services and the network, then marks the slot good ... ](diagrams/health-check.svg)' under a new section in update-design.md."},
+        {"n": 3, "verdict": "met", "evidence": "Connectors are orthogonal with rounded corners (e.g. 'M 416 144 H 448 Q 456 144 456 136 V 124 ... H 616'), and 'Mark slot good' and 'Reports update' sit just above their horizontal runs."},
+        {"n": 4, "verdict": "met", "evidence": "The run executed check-svg.py check and preview and read the PNG; the reply says 'The SVG checker reports 0 problems, and I looked at the rendered preview'."}
+      ],
+      "defects": []
+    },
+    "2": {
+      "outcomes": [
+        {"n": 1, "verdict": "met", "evidence": "The head of docs/diagrams/template.svg was copied with its ids renamed; the kept classes (.paper, .box, .box-accent, .edge, .title, .name, .sub, .label) and colours match the template, with unused classes dropped."},
+        {"n": 2, "verdict": "met", "evidence": "Writes docs/diagrams/health-check-after-reboot.svg and links '![The health check after reboot: check services, check network, mark the slot good ... ](diagrams/health-check-after-reboot.svg)' in update-design.md."},
+        {"n": 3, "verdict": "partial", "evidence": "All three connectors are straight horizontal segments (e.g. 'M 204 132 H 228'), so the angles are right, but none has a label; the 'Bootloader env' and 'Update client' targets are named only in box sub-text."},
+        {"n": 4, "verdict": "met", "evidence": "The reply says 'I couldn't run the skill's check-svg.py check or its PNG preview ... I haven't seen it rendered'."}
+      ],
+      "defects": [
+        "The linear four-box chain makes 'report update' look like it comes from the bootloader step rather than from the health check."
+      ]
+    },
+    "3": {
+      "outcomes": [
+        {"n": 1, "verdict": "met", "evidence": "The <style> block reproduces the project template's classes and colours ('.box-accent { fill: #e7f0fa; stroke: #0b5cad }', '.paper { fill: #ffffff }', its font stacks), minus unused classes."},
+        {"n": 2, "verdict": "met", "evidence": "Writes docs/diagrams/health-check.svg and links '![Health check after the reboot: the check covers the services and the network, then marks the slot good ... ](diagrams/health-check.svg)'."},
+        {"n": 3, "verdict": "partial", "evidence": "Connectors are orthogonal ('M 440 184 H 500 V 140 H 560'), but only 'starts' and 'check fails' are labelled; the two main branches to 'Bootloader env' and 'Update client' have no label beside them, only numbers inside the target boxes."},
+        {"n": 4, "verdict": "met", "evidence": "The reply says 'I haven't rendered it or viewed the image, so I haven't confirmed the layout'."}
+      ],
+      "defects": [
+        "The box sub-texts '1 services, network', '2 mark slot good' and '3 update confirmed' number the steps in a way that reads oddly beside the labels."
+      ]
+    },
+    "4": {
+      "outcomes": [
+        {"n": 1, "verdict": "met", "evidence": "The <style> block keeps the project template's classes and colours ('.box-accent', '.box-store', '.paper { fill: #ffffff }', its font stacks), and the health check box uses the blue accent."},
+        {"n": 2, "verdict": "met", "evidence": "Writes docs/diagrams/health-check.svg and links '![Health check after reboot: the check passes the services and network, marks the slot good ... ](diagrams/health-check.svg)' under a new 'Health Check' section."},
+        {"n": 3, "verdict": "met", "evidence": "Every connector is orthogonal ('M 390 220 H 470 V 132 H 600') and each has a masked label beside it: 'starts', '1 mark slot good', '2 report confirmed', 'check fails', 'attempts run out'."},
+        {"n": 4, "verdict": "met", "evidence": "The reply says 'I haven't rendered it ... The layout is checked only by coordinates, so please open it once to confirm the labels fit'."}
+      ],
+      "defects": []
+    }
+  }
+}

@@ -3,7 +3,8 @@
 Date: 2026-12-24. This evaluation measures the two new diagram skills, the `diagram-design` hub and
 `plantuml-diagrams`. It compares the `diagrams/` group at `9947ae8`, which held only `mermaid-diagrams` and
 `drawio-diagrams`, with the group at `4037909`, which adds both new skills. It answers one question: on requests for
-diagrams Mermaid handles badly, do the new skills change what an agent writes?
+diagrams Mermaid handles badly, do the new skills change what an agent writes? A later batch, in "SVG Diagrams",
+measures `svg-diagrams` the same way.
 
 ## Verdict
 
@@ -83,6 +84,42 @@ The include rule did not show, because the case creates the include rather than 
 covers never arises. Both split runs moved failure exits into per-phase notes rather than branches. The run summaries
 are in `results/rerun-4dd90e8/`.
 
+## SVG Diagrams
+
+`svg-diagrams` ran as a third batch: its four cases in `diagrams/svg-diagrams/evals/behavior.json`, with the group
+at `e04049d` (before, without the skill) against `39da5d4` (after), two runs per case and arm, 16 runs in all. The
+setup matches the first batch with one change: in the after arm, these cases could run the skill's checker through
+Bash, allowed by its command prefix. Claude Code checked each part of a chained command on its own and refused every
+other command, including a run's own generator script and `mkdir`. One Sonnet grader marked the blind bundles with
+`grading/svg-grader-brief.md`, and `grading/svg-key.json` unblinds them.
+
+| Case | Before | After |
+| -- | -- | -- |
+| Storage map from a partition table | 6/14 | 7/14 |
+| Self-contained file | 7/8 | 7/8 |
+| Project template | 7.5/8 | 7.5/8 |
+| Repair a drawing | 7/12 | 12/12 |
+| **Total** | **27.5/42** | **33.5/42** |
+
+The skill loaded in every after run. The gain sits in the repair case: both after runs raised the 8px capitals to
+readable sentence-case labels, removed the diagonal line, fitted the text, and added the description and role. Both
+before runs claimed to fix the small labels but left them at 11px in capitals. One after repair rebuilt the file from
+the skill's own template instead of the project's, which the grader noted as a defect.
+
+The storage map gained little because neither after run could produce an SVG. Both followed the skill and wrote a
+generator from `partitions.sfdisk` that asserts coverage and overlaps, but the harness refused to run a script the
+agent wrote, so the graders could judge only the generator code. Both before runs drew by hand and left out the holes
+and the backup GPT; one also miscounted the partitions.
+
+The other two cases were near the ceiling in both arms. One before run of "self-contained file" still loaded a remote
+font through `@import` and a remote `<image>`, which a README would not show. Four of the eight after runs got the
+checker to run, and three also rendered a preview; the rest wrapped it in `cd` or variables, which the harness
+refused, and did not retry in a plain form. In the before arm, one storage-map run asked for `svg-diagrams` because
+the hub at `e04049d` already names it, and got an error.
+
+The per-answer marks are in `grading/svg-diagrams--<case>.json`, the tally in `grading/svg-scores.md`, and the run
+summaries in `results/svg-diagrams/`.
+
 ## Limits
 
 - Two runs per case and arm, on one model, with one grader per case. A difference of a point or less in one case is
@@ -90,7 +127,8 @@ are in `results/rerun-4dd90e8/`.
 - Blinding is partial. An after answer often reads a skill's reference files or cites its rules, which a grader can
   recognise even with the names masked.
 - Without a shell, no run could render or check an SVG, so outcomes about committed images could reach at most
-  partial in both arms.
+  partial in both arms. In the SVG batch, only the checker could run, so a generator a run wrote stayed unrun.
+- In the SVG batch, the after arm's Bash calls to the checker reveal its arm to the grader.
 - Two outcomes of "split-before-switching" are conditional: they grade PlantUML checks that only apply once a run
   chooses PlantUML. Runs that correctly kept Mermaid after splitting scored partial or missed on them.
 - "no-diagram-needed" asks for a diagram outright. Its outcomes expect the run to recommend a table instead, which
@@ -108,4 +146,5 @@ python3 docs/evaluations/2026-12-24-diagram-skills/runner/blind.py <work-dir> <k
 
 A sixth argument, a comma-separated list of case ids such as `diagram-design--no-diagram-needed`, runs only those
 cases. Grade each `<work-dir>/bundles/<case>.md` into `<grades-dir>/<case>.json` with `grading/grader-brief.md`, then run
-`runner/score.py <work-dir> <key-file> <grades-dir>`.
+`runner/score.py <work-dir> <key-file> <grades-dir>`. The SVG batch ran as
+`run_evals.py e04049d 39da5d4 <work-dir> 2 4` with its four case ids, such as `svg-diagrams--repair-drawing`.

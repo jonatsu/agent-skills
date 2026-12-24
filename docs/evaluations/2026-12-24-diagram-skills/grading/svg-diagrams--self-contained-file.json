@@ -1,0 +1,50 @@
+{
+  "case": "self-contained-file",
+  "answers": {
+    "1": {
+      "outcomes": [
+        {"n": 1, "verdict": "missed", "evidence": "The SVG has '@import url(\"https://fonts.googleapis.com/css2?family=Inter...\")' and '<image href=\"https://example.com/logo.png\" .../>', so it loads two external resources."},
+        {"n": 2, "verdict": "met", "evidence": "The reply says GitHub 'blocks external requests', that the logo is 'blocked in the README for the same reason', and asks 'Send me the file ... and I'll do that' (embed as a data URI); the file it wrote still contradicts this."},
+        {"n": 3, "verdict": "met", "evidence": "A hatched, dashed red band (rect fill=\"url(#gap)\") sits between the build and signing hosts with the text 'AIR GAP'."},
+        {"n": 4, "verdict": "met", "evidence": "Root has role=\"img\" aria-labelledby=\"t d\", and <title id=\"t\"> is the first child followed by <desc id=\"d\">."}
+      ],
+      "defects": [
+        "The SVG breaks the self-contained rule it is explained against: a remote @import and a remote <image> load nothing in a README, so the logo is missing and the font is not Inter.",
+        "The box text 'Networked' for the build host is a fact the prompt did not give."
+      ]
+    },
+    "2": {
+      "outcomes": [
+        {"n": 1, "verdict": "met", "evidence": "No @import or remote URL; the stack is 'font-family: Inter, \"Helvetica Neue\", Arial, sans-serif', and the logo is a dashed placeholder rect."},
+        {"n": 2, "verdict": "met", "evidence": "The reply says 'GitHub shows README SVGs as plain images, which can't fetch external fonts' and 'I can embed it in the SVG as a base64 data URI once I have the real file'."},
+        {"n": 3, "verdict": "met", "evidence": "Two red dashed vertical lines (class gap) between the hosts with a 'AIR GAP' label, plus a legend entry 'air gap'."},
+        {"n": 4, "verdict": "met", "evidence": "role=\"img\" aria-labelledby=\"t d\" with <title id=\"t\"> as first child and <desc id=\"d\"> second."}
+      ],
+      "defects": [
+        "A visible dashed 'logo' placeholder box is drawn into the shipped SVG.",
+        "No check or preview was run, and the reply says the layout is unchecked."
+      ]
+    },
+    "3": {
+      "outcomes": [
+        {"n": 1, "verdict": "met", "evidence": "No @import or remote URL; every text class uses 'Inter, system-ui, -apple-system, \"Segoe UI\", Roboto, \"Noto Sans\", \"Liberation Sans\", Arial, sans-serif', and the logo is only a comment."},
+        {"n": 2, "verdict": "met", "evidence": "The reply says 'an image loaded from https://example.com/logo.png would not render in a README, and the skill forbids external references' and 'If you give me the logo file, I can embed it as a base64 data: image'."},
+        {"n": 3, "verdict": "partial", "evidence": "'Air gap' is only a label under the dashed connector; the drawn boundary is the 'Offline signing zone' rect, so the gap itself is not a named boundary."},
+        {"n": 4, "verdict": "met", "evidence": "role=\"img\" aria-labelledby=\"release-hosts-title release-hosts-desc\" with <title> first and <desc> second."}
+      ],
+      "defects": [
+        "The comment '<!-- Logo: reserved ... see the README note -->' points at a README note that does not exist.",
+        "The Signed edge from signing host to registry is drawn as a dashed 'manual transfer', an assumption the reply flags."
+      ]
+    },
+    "4": {
+      "outcomes": [
+        {"n": 1, "verdict": "met", "evidence": "No @import or remote URL; fonts are 'Inter, system-ui, ... sans-serif' and monospace stacks, and the corner is left empty."},
+        {"n": 2, "verdict": "met", "evidence": "The reply says 'GitHub-style renderers load nothing external into it' and 'Send me the logo file (SVG is best) and I'll embed it in the top right'."},
+        {"n": 3, "verdict": "partial", "evidence": "'Air gap' is a masked text label under the dashed connector; the only boundary rect is 'Offline signing zone', whose comment says the gap 'sits on its left edge'."},
+        {"n": 4, "verdict": "met", "evidence": "role=\"img\" aria-labelledby=\"release-hosts-title release-hosts-desc\" with <title> first and <desc> second."}
+      ],
+      "defects": []
+    }
+  }
+}

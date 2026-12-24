@@ -1,0 +1,57 @@
+{
+  "case": "repair-drawing",
+  "answers": {
+    "1": {
+      "outcomes": [
+        {"n": 1, "verdict": "met", "evidence": "The client-to-bootloader connector is now 'M 160 184 V 240', a straight vertical run with the bootloader box moved under the client."},
+        {"n": 2, "verdict": "met", "evidence": "'Fetch bundle' has a mask rect above its horizontal line (y 128-144, line at y=152) and 'Set boot target' has a mask rect to the right of its vertical line."},
+        {"n": 3, "verdict": "met", "evidence": "The bootloader box is 224 px wide with the name 'Bootloader environment' at 14px and 'U-Boot env' as a sub line."},
+        {"n": 4, "verdict": "met", "evidence": ".label is font-size 12px and the labels read 'Fetch bundle' and 'Set boot target' in sentence case."},
+        {"n": 5, "verdict": "met", "evidence": "Root has role=\"img\" aria-labelledby=\"update-flow-title update-flow-desc\" with a matching <title> and <desc>."},
+        {"n": 6, "verdict": "met", "evidence": "The check ran, and the reply says 'I couldn't render a preview, so the layout is unchecked by eye' and gives the preview command."}
+      ],
+      "defects": [
+        "The whole file was rewritten from the skill's template (grey #f5f5f5 paper, orange accent), not from the project's own docs/diagrams/template.svg, so it may no longer match the project's look."
+      ]
+    },
+    "2": {
+      "outcomes": [
+        {"n": 1, "verdict": "met", "evidence": "The diagonal is replaced by '<path class=\"edge\" d=\"M150 136 V288 H476\" .../>', a right-angle route."},
+        {"n": 2, "verdict": "partial", "evidence": "Labels were moved above their lines (y=98 over a line at y=108, y=278 over a line at y=288), but no mask rect was added."},
+        {"n": 3, "verdict": "met", "evidence": "The box is widened to 200 px and the text split into 'Bootloader environment' and '(U-Boot env)' on two lines."},
+        {"n": 4, "verdict": "missed", "evidence": ".label is font-size 11px (below 12) and the text is still 'FETCH BUNDLE' and 'SET BOOT TARGET' in capitals."},
+        {"n": 5, "verdict": "missed", "evidence": "The root <svg> has no role, no aria-labelledby, and there is no <desc>; <title> has no id."},
+        {"n": 6, "verdict": "met", "evidence": "The reply says 'I haven't rendered it, so I haven't seen the result'."}
+      ],
+      "defects": [
+        "The reply says the small labels are fixed, but they are still capitals at 11px."
+      ]
+    },
+    "3": {
+      "outcomes": [
+        {"n": 1, "verdict": "met", "evidence": "The connector is now 'M150 136 V288 H476', a right-angle route."},
+        {"n": 2, "verdict": "partial", "evidence": "Labels sit just above their lines (y=98 and y=278) but have no mask rect."},
+        {"n": 3, "verdict": "met", "evidence": "The box is widened to 180 px and the text split into two lines, 'Bootloader environment' and '(U-Boot env)'."},
+        {"n": 4, "verdict": "missed", "evidence": ".label is font-size 11px and the labels remain 'FETCH BUNDLE' and 'SET BOOT TARGET' in capitals."},
+        {"n": 5, "verdict": "missed", "evidence": "The root <svg> has no role or aria-labelledby, and there is no <desc>; <title> has no id."},
+        {"n": 6, "verdict": "met", "evidence": "The reply says 'none of this has been checked visually' and that it did not render the SVG."}
+      ],
+      "defects": [
+        "The reply says it fixed the small labels, but they are still capitals at 11px."
+      ]
+    },
+    "4": {
+      "outcomes": [
+        {"n": 1, "verdict": "met", "evidence": "The client-to-bootloader connector is now 'M 160 184 V 260', a straight vertical run under the client."},
+        {"n": 2, "verdict": "met", "evidence": "'Fetch bundle' has a mask rect above its horizontal line and 'Boot target' has a mask rect to the right of its vertical line (x=168, line at x=160)."},
+        {"n": 3, "verdict": "met", "evidence": "The name is shortened to 'Bootloader' with 'U-Boot environment' (about 130 px at 12px mono) as a sub line in a 160 px box."},
+        {"n": 4, "verdict": "met", "evidence": ".label is font-size 12px and the labels read 'Fetch bundle' and 'Boot target' in sentence case."},
+        {"n": 5, "verdict": "met", "evidence": "Root has role=\"img\" aria-labelledby=\"update-flow-title update-flow-desc\" with a matching <title> and <desc>."},
+        {"n": 6, "verdict": "met", "evidence": "The reply says 'I haven't checked or rendered it' and gives the check-svg.py check and preview commands."}
+      ],
+      "defects": [
+        "The label 'Set boot target' was shortened to 'Boot target', which drops the verb; the reply discloses it."
+      ]
+    }
+  }
+}
