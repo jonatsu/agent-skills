@@ -30,7 +30,7 @@ artifact:
 | `AGENTS.md`, `CLAUDE.md`, and other agent instruction files | `agents-context-docs` |
 | Sentences and paragraphs | `plain-language-writing` |
 | Code samples: their policy, an audit of a docs set's samples, or testing them in CI | `docs-code-sample-standards` |
-| Mermaid or draw.io diagrams | `mermaid-diagrams`, `drawio-diagrams` |
+| Choosing a diagram's view and notation, and Mermaid, PlantUML, or draw.io diagrams | `diagram-design`, `mermaid-diagrams`, `plantuml-diagrams`, `drawio-diagrams` |
 
 Of ISO 24495-1:2023's four plain-language principles, this skill applies three to the document: relevance in choosing
 the reader and content, findability in structure and headings, and usability in review and reader testing.
@@ -321,9 +321,10 @@ Add a diagram beside the text it explains when a design or plan covers:
 A design for a small change whose structure fits in a sentence or two needs none.
 
 Use a flowchart for structure and decisions, a sequence diagram for ordered interactions, and a state diagram for
-a lifecycle. In Markdown, use Mermaid unless the set follows another convention. Explain any diagram or
-screenshot the reader must act on, and never rely on color alone. Give every image and diagram a text alternative
-that states what the reader should take from it.
+a lifecycle. Draw it in the notation the docs set already uses; where it has none, use Mermaid inside the Markdown.
+When Mermaid lays a diagram out badly even after splitting it, choose another notation with `diagram-design`.
+Explain any diagram or screenshot the reader must act on, and never rely on color alone. Give every image and diagram
+a text alternative that states what the reader should take from it.
 
 ## Identifiers and Links
 

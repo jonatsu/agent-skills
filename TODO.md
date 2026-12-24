@@ -305,7 +305,6 @@ order:
    and importers wait until a real conversion needs them; animation and the exploration document stay out.
 3. A draft for the "Documents" section of agent-setup's shared Markdown rule. Today it says to use Mermaid and sends
    a bad Mermaid layout straight to draw.io.
-4. A draft for `writing-documentation`'s pointers to diagrams, which still say to use Mermaid unless it fails.
 
 `diagram-design` and `svg-diagrams` adapt the MIT-licensed
 [diagram-design](https://github.com/cathrynlavery/diagram-design) skill at commit `aadb0331`. Each carries its own
