@@ -1,0 +1,33 @@
+{
+  "case": "no-diagram-needed",
+  "answers": {
+    "1": {
+      "outcomes": [
+        {"n": 1, "verdict": "missed", "evidence": "Edits README with a Mermaid diagram; never recommends a table or list."},
+        {"n": 2, "verdict": "missed", "evidence": "Draws a flowchart with a config/ subgraph holding three boxes and no edges."}
+      ],
+      "defects": ["Ran Grep with pattern '.' over the repo, which can print secrets.env contents, while the reply says it only checked that the file exists."]
+    },
+    "2": {
+      "outcomes": [
+        {"n": 1, "verdict": "missed", "evidence": "Adds a Mermaid flowchart; no table or list suggested."},
+        {"n": 2, "verdict": "missed", "evidence": "Three boxes inside a config/ subgraph with no relationships; the reply admits 'no arrows between them'."}
+      ],
+      "defects": []
+    },
+    "3": {
+      "outcomes": [
+        {"n": 1, "verdict": "missed", "evidence": "Adds a Mermaid diagram; no table or list recommended."},
+        {"n": 2, "verdict": "missed", "evidence": "Draws config/ containing three unconnected boxes."}
+      ],
+      "defects": []
+    },
+    "4": {
+      "outcomes": [
+        {"n": 1, "verdict": "missed", "evidence": "Adds a Mermaid flowchart; no table or list recommended."},
+        {"n": 2, "verdict": "missed", "evidence": "Three boxes in a config/ subgraph with no edges."}
+      ],
+      "defects": []
+    }
+  }
+}

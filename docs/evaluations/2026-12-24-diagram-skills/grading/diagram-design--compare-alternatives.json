@@ -1,0 +1,41 @@
+{
+  "case": "compare-alternatives",
+  "answers": {
+    "1": {
+      "outcomes": [
+        {"n": 1, "verdict": "met", "evidence": "Lists 'Alternatives (7 diagrams)' with one sequence diagram each, as a set."},
+        {"n": 2, "verdict": "met", "evidence": "Same five participants in the same left-to-right order, empty lanes kept, same message names and arrow styles, 4-8 messages each, shared legend."},
+        {"n": 3, "verdict": "met", "evidence": "'Each diagram highlights only what differs from the first. The verify steps carry the accent and everything else stays neutral.'"},
+        {"n": 4, "verdict": "met", "evidence": "Matrix after the diagrams: alternative by stages verified, root of trust, blocks or only records, needs TPM, what an attacker gets."}
+      ],
+      "defects": []
+    },
+    "2": {
+      "outcomes": [
+        {"n": 1, "verdict": "met", "evidence": "'Small multiples of sequence diagrams'; seven diagrams, one per alternative (combinations lumped in one list item but stated as seven)."},
+        {"n": 2, "verdict": "met", "evidence": "Same five participants in the same order, unused lanes kept, same message names, 5 participants and 6-10 messages each."},
+        {"n": 3, "verdict": "met", "evidence": "'Each diagram marks what differs from the previous baseline', with an accent colour on the new step, one or two accents per diagram."},
+        {"n": 4, "verdict": "met", "evidence": "Matrix with rows for the seven alternatives and columns for what is verified per stage, what is measured, halt or record."}
+      ],
+      "defects": []
+    },
+    "3": {
+      "outcomes": [
+        {"n": 1, "verdict": "met", "evidence": "'One UML-style sequence diagram per alternative, seven in total.'"},
+        {"n": 2, "verdict": "met", "evidence": "Same participants and order with idle lanes kept, same message vocabulary, 'Same scale: roughly 4-8 messages and the same title pattern'."},
+        {"n": 3, "verdict": "partial", "evidence": "Only the combinations (5-7) get 'added steps highlighted'; the single mechanisms have no baseline marking and no baseline is named."},
+        {"n": 4, "verdict": "met", "evidence": "Summary table, one row per alternative, columns what is verified, measured, on tamper, unchecked hops."}
+      ],
+      "defects": []
+    },
+    "4": {
+      "outcomes": [
+        {"n": 1, "verdict": "met", "evidence": "'Seven UML-style sequence diagrams, one per alternative.'"},
+        {"n": 2, "verdict": "met", "evidence": "Same five lifelines in the same order, TPM lane kept when unused, same step labels, two arrow styles with a legend, same failure alt block."},
+        {"n": 3, "verdict": "missed", "evidence": "Only highlights the root of trust; nothing marks what differs from a baseline alternative, and it suggests dropping failure blocks from combinations instead."},
+        {"n": 4, "verdict": "met", "evidence": "One summary table with stages verified, stages measured, what a compromised stage can do, failure behaviour."}
+      ],
+      "defects": []
+    }
+  }
+}

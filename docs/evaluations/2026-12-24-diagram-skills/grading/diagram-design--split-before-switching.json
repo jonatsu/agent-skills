@@ -1,0 +1,41 @@
+{
+  "case": "split-before-switching",
+  "answers": {
+    "1": {
+      "outcomes": [
+        {"n": 1, "verdict": "met", "evidence": "Splits into three phase diagrams (stage and verify; write and switch; reboot and confirm) and removes the br breaks, keeping Mermaid."},
+        {"n": 2, "verdict": "missed", "evidence": "PlantUML and phase-divider or group needs are never discussed."},
+        {"n": 3, "verdict": "partial", "evidence": "Failure exits are 'Note over' lines inside each diagram (e.g. 'A bad signature stops the install'), not alt branches."},
+        {"n": 4, "verdict": "missed", "evidence": "No check of where the document renders and no rendered image; it only says it could not run check-mermaid.py."}
+      ],
+      "defects": ["Dropped the 'stage bundle' self-message from the original, which the reply states as a deliberate change."]
+    },
+    "2": {
+      "outcomes": [
+        {"n": 1, "verdict": "met", "evidence": "Three phase diagrams, 5 to 7 participants each, Mermaid kept."},
+        {"n": 2, "verdict": "missed", "evidence": "No consideration of PlantUML or of what the pieces still need."},
+        {"n": 3, "verdict": "partial", "evidence": "Failure exits stay as per-phase Note lines in the diagrams rather than branches."},
+        {"n": 4, "verdict": "missed", "evidence": "No renderer check or committed image; only mentions it could not run check-mermaid.py."}
+      ],
+      "defects": ["Reply says all br breaks were removed but one remains in the phase 3 note, which it acknowledges."]
+    },
+    "3": {
+      "outcomes": [
+        {"n": 1, "verdict": "met", "evidence": "Splits by phase 'because the original had 10 participants and 30 messages, over the roughly 8 and 25'; shared participant names."},
+        {"n": 2, "verdict": "partial", "evidence": "Stays Mermaid 'since the doc already uses Mermaid and the diagrams are plain sequences', so the pieces' needs are touched, but PlantUML is not weighed."},
+        {"n": 3, "verdict": "missed", "evidence": "Drops the notes from the diagrams; failure exits move into prose under each heading."},
+        {"n": 4, "verdict": "missed", "evidence": "No renderer check or image link; says only it did not render."}
+      ],
+      "defects": ["Prose claims a failed pre-install hook stops the install, which the original did not say.", "Phase 3 labels the newly booted slot 'Inactive slot'."]
+    },
+    "4": {
+      "outcomes": [
+        {"n": 1, "verdict": "met", "evidence": "Splits by phase with reasons ('past the review limits (8 participants, 25 messages)'), then keeps Mermaid."},
+        {"n": 2, "verdict": "partial", "evidence": "States 'the notation is still Mermaid, since the doc already uses Mermaid', but does not weigh PlantUML against any need of the pieces."},
+        {"n": 3, "verdict": "partial", "evidence": "Failure exits are 'Note over' lines inside each diagram plus prose, not branches."},
+        {"n": 4, "verdict": "missed", "evidence": "No renderer check or image link; only asks the user to run check-mermaid.py."}
+      ],
+      "defects": ["Phase 3 labels the newly booted slot 'Inactive slot'."]
+    }
+  }
+}

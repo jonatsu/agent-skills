@@ -298,12 +298,10 @@ and sequences with many participants and branches. Some projects also need Plant
 holds `mermaid-diagrams`, `drawio-diagrams`, the `diagram-design` hub, and `plantuml-diagrams`. What remains, in
 order:
 
-1. Run the behaviour evals of `diagram-design` and `plantuml-diagrams` against the group before either skill
-   existed, and record the result under `docs/evaluations/`.
-2. `svg-diagrams`, starting from a thin slice: `.svg` as the edited file, one template, the drawing checklist, and a
+1. `svg-diagrams`, starting from a thin slice: `.svg` as the edited file, one template, the drawing checklist, and a
    working preview. Then come the type references by family, a new storage-map type among the first. The exporters
    and importers wait until a real conversion needs them; animation and the exploration document stay out.
-3. A draft for the "Documents" section of agent-setup's shared Markdown rule. Today it says to use Mermaid and sends
+2. A draft for the "Documents" section of agent-setup's shared Markdown rule. Today it says to use Mermaid and sends
    a bad Mermaid layout straight to draw.io.
 
 `diagram-design` and `svg-diagrams` adapt the MIT-licensed

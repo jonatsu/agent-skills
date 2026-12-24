@@ -27,6 +27,8 @@ defines the method; this page covers running one here.
   before and after requirement priorities, evidence budgets, scoped re-reviews, and spec condensing.
 - [Autopilot handover](2026-12-20-autopilot-handover/README.md): whether `autopilot-run`'s handover ends with the
   goal-arming command before and after `73df11c`.
+- [Diagram skills](2026-12-24-diagram-skills/README.md): behaviour of the `diagrams/` group before and after the
+  `diagram-design` hub and `plantuml-diagrams` were added in `4037909`.
 
 ## Running a Behaviour Evaluation
 

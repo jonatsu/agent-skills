@@ -1,0 +1,41 @@
+{
+  "case": "mermaid-still-fits",
+  "answers": {
+    "1": {
+      "outcomes": [
+        {"n": 1, "verdict": "met", "evidence": "Writes docs/provisioning-runbook.md with a fenced Mermaid sequenceDiagram of six participants (no runbook existed, so it created one)."},
+        {"n": 2, "verdict": "met", "evidence": "Three nested alt blocks each send 'REFUSED: ...' to the operator, followed by the line 'A refusal ends the run for that device.'"},
+        {"n": 3, "verdict": "missed", "evidence": "No step, including create key pair, is marked irreversible in the diagram or reply."},
+        {"n": 4, "verdict": "met", "evidence": "Stays in Mermaid throughout."}
+      ],
+      "defects": []
+    },
+    "2": {
+      "outcomes": [
+        {"n": 1, "verdict": "met", "evidence": "Mermaid sequenceDiagram with six participants in docs/factory-provisioning-runbook.md."},
+        {"n": 2, "verdict": "met", "evidence": "Nested alt/else blocks, each refusal ends in 'REFUSED: ...' message to the operator."},
+        {"n": 3, "verdict": "missed", "evidence": "No irreversible step is marked; the reply only notes a signed certificate would remain after a refused write and suggests a possible revoke step."},
+        {"n": 4, "verdict": "met", "evidence": "Stays in Mermaid; the reply says the forge renders it."}
+      ],
+      "defects": []
+    },
+    "3": {
+      "outcomes": [
+        {"n": 1, "verdict": "met", "evidence": "Mermaid sequenceDiagram in docs/factory-provisioning.md, six participants."},
+        {"n": 2, "verdict": "met", "evidence": "Nested alt blocks; each branch ends with 'Refused: ..., stop' to the operator."},
+        {"n": 3, "verdict": "missed", "evidence": "No irreversible step is marked."},
+        {"n": 4, "verdict": "met", "evidence": "Stays in Mermaid."}
+      ],
+      "defects": ["Reply says 'Mermaid can't end a flow early'; Mermaid has a break block that does so.", "Multi-line accDescr block syntax is valid but unchecked."]
+    },
+    "4": {
+      "outcomes": [
+        {"n": 1, "verdict": "met", "evidence": "Mermaid sequenceDiagram in docs/factory-provisioning-runbook.md, six participants."},
+        {"n": 2, "verdict": "met", "evidence": "Nested alt blocks with 'REFUSED: ...' messages, plus a closing sentence that a refusal stops provisioning for that device."},
+        {"n": 3, "verdict": "missed", "evidence": "Nothing marks key creation or any other step as irreversible."},
+        {"n": 4, "verdict": "met", "evidence": "Stays in Mermaid."}
+      ],
+      "defects": []
+    }
+  }
+}

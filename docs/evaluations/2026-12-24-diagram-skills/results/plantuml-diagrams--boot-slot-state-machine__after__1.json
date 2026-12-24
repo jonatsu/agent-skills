@@ -1,0 +1,23 @@
+{
+ "id": "plantuml-diagrams--boot-slot-state-machine__after__1",
+ "exit": 0,
+ "skills": [
+  "skills:plantuml-diagrams"
+ ],
+ "tool_calls": [
+  "Skill: skills:plantuml-diagrams",
+  "Read: <work>/sets/after/skills/plantuml-diagrams/references/state.md",
+  "Read: <work>/sets/after/skills/plantuml-diagrams/references/styling.md",
+  "Glob: **/*.{puml,iuml,md}",
+  "Read: <work>/workspaces/ws-t48hn2su/docs/diagrams/update-install.puml",
+  "Grep: PLANTUML_IMAGE|plantuml|\\.svg",
+  "Read: <work>/workspaces/ws-t48hn2su/docs/update-design.md",
+  "Write: <work>/workspaces/ws-t48hn2su/docs/diagrams/boot-slot-states.puml",
+  "Glob: **/check-plantuml.py"
+ ],
+ "result": "I wrote the diagram source to `docs/diagrams/boot-slot-states.puml`. I haven't rendered it. This session has no shell tool, so I couldn't run the PlantUML container. There's no `boot-slot-states.svg` yet, and the syntax is unchecked.\n\nTo render it, run this from the project root. The skill's check script is at `sets/after/skills/plantuml-diagrams/scripts/check-plantuml.py`.\n\n```bash\npython3 <skill>/scripts/check-plantuml.py render --root . --image \"$PLANTUML_IMAGE\" docs/diagrams\n```\n\nThe repo doesn't record a pinned `PLANTUML_IMAGE` anywhere, so you'll need to choose one. Afterwards, open the SVG and look at the layout. Run the same script with `check` in place of `render` to confirm the SVG matches the source.\n\n**What the diagram shows**\n- **Boot slot machine:** this is one machine, and it applies to each of slot A and slot B. The four states are Inactive, Trial (attempts left = n), Good and Bad. Trial is the yellow focal state.\n  - Inactive or Bad goes to Trial when the update client installs an image and the lock is free. That also takes the lock and sets n to N.\n  - Each boot in Trial goes through a choice state and decrements n. If n is above 0 it stays in Trial. At 0 it goes to Bad, the bootloader falls back to the other slot, and the lock is released.\n  - The health check moves Trial to Good and releases the lock.\n  - Good goes back to Inactive when the other slot is committed good.\n- **Update-in-progress lock:** this is a concurrent region with Free and Held states. It is held from install until the trial is committed or rolled back.\n- **Invariant:** the install transitions are guarded by \"lock free\", and the lock stays held for the whole trial. A second slot therefore can't enter Trial. A note on the diagram says this.\n\n**Assumptions to check**\n- **Demotion:** I assumed the old Good slot becomes Inactive once the new slot is committed. Your description didn't say what happens to it.\n- **Reinstall:** I assumed a Bad slot can be reinstalled directly, without passing through Inactive.\n- **Per-slot modelling:** I drew one generic slot machine instead of separate A and B regions, to stay within the diagram-size limit. If you want A and B drawn explicitly, I can do that.",
+ "files_changed": {
+  "docs/diagrams/boot-slot-states.puml": "@startuml\nhide empty description\nhide stereotype\n<style>\nstateDiagram {\n  state {\n    BackGroundColor #F5F5F5\n    LineColor #555555\n  }\n  arrow {\n    LineColor #333333\n  }\n}\n.focal {\n  BackGroundColor #FFD966\n  LineColor #B8860B\n}\n</style>\n\nstate \"Boot slot (one machine per slot, A and B)\" as Slot {\n  state Inactive\n  state \"Trial\\n(attempts left = n)\" as Trial <<focal>>\n  state Good\n  state Bad\n  state boot <<choice>>\n\n  [*] --> Inactive : slot never installed\n  Inactive --> Trial : update client installs image\\n[lock free] / take lock, n = N\n  Bad --> Trial : update client reinstalls image\\n[lock free] / take lock, n = N\n  Trial --> boot : bootloader boots slot / n = n - 1\n  boot --> Trial : [n > 0]\n  boot --> Bad : [n = 0]\\nbootloader falls back to other slot\\n/ release lock\n  Trial --> Good : health check marks slot good\\n/ release lock\n  Good --> Inactive : other slot committed good\\n(update client demotes this slot)\n}\n--\nstate \"Update-in-progress lock\" as Lock {\n  state Free\n  state Held\n  [*] --> Free\n  Free --> Held : install starts\\n[lock free]\n  Held --> Free : trial committed (good)\\nor rolled back (bad)\n}\n\nnote bottom of Slot\n  Invariant: both slots are never in Trial at once.\n  An install needs the lock free, and the lock stays held\n  for the whole trial, so a second Trial cannot start.\nend note\n\nlegend right\n  | Item | Meaning |\n  | Yellow state | Trial: the state the design must get right |\n  | [guard] | Condition that must hold for the transition |\n  | / action | Side effect of the transition |\nendlegend\n@enduml\n"
+ },
+ "stderr": ""
+}

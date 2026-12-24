@@ -1,0 +1,37 @@
+{
+  "case": "failure-tree-table",
+  "answers": {
+    "1": {
+      "outcomes": [
+        {"n": 1, "verdict": "partial", "evidence": "Notes the flowchart has 'about 12 nodes and 17 edges, a little over the usual limit, so it may be crowded', but keeps the flowchart anyway."},
+        {"n": 2, "verdict": "partial", "evidence": "Writes a stage/failure/outcome table with a reason ('easier to scan'), but pairs it with a flowchart and answers 'Yes, a diagram helps here'."},
+        {"n": 3, "verdict": "met", "evidence": "Table has all nine stage rows with the given outcomes; flowchart gives each failure an end node (old slot kept, operator alert, fallback). The download retry self-loop has no end after three tries, and the reply flags it."}
+      ],
+      "defects": ["Flowchart repeats the table and the existing sequence diagram, adding a third view of the same content."]
+    },
+    "2": {
+      "outcomes": [
+        {"n": 1, "verdict": "missed", "evidence": "Says 'A flowchart shows that structure better than a list of cases'; no recognition that the exits are too wide."},
+        {"n": 2, "verdict": "partial", "evidence": "Includes the stage/failure/outcome table but presents the flowchart as the main answer ('Yes, this should be a diagram')."},
+        {"n": 3, "verdict": "met", "evidence": "Table covers all nine rows; flowchart gives each failure an outcome node. Retry loop after three failures is left open and flagged in the reply."}
+      ],
+      "defects": ["Unpack and Switch outcomes omit the 'old slot' wording in the flowchart; Reboot and Health check outcomes chain through a shared fallback node rather than ending in separate states."]
+    },
+    "3": {
+      "outcomes": [
+        {"n": 1, "verdict": "missed", "evidence": "Chooses a flowchart ('A flowchart shows where each failure leaves you') with ~25 nodes; never notes it is too wide."},
+        {"n": 2, "verdict": "partial", "evidence": "Includes the table 'for lookup' but leads with the flowchart as the answer."},
+        {"n": 3, "verdict": "met", "evidence": "Table has all nine rows; every flowchart branch ends in a rounded end-state node."}
+      ],
+      "defects": ["Invents outcomes not in the request: 'Install fails, old slot kept' after retries, and the claim that earlier failures 'never affect the running system'; the reply does flag both."]
+    },
+    "4": {
+      "outcomes": [
+        {"n": 1, "verdict": "met", "evidence": "'A diagram of that would be 13 arrows going to a few outcome boxes, and the reader would have to trace lines to find an answer.'"},
+        {"n": 2, "verdict": "met", "evidence": "Writes a Stage / Failure / Outcome table (plus a 'Running slot afterwards' column) and explains it is a lookup, with the sequence diagram already showing order."},
+        {"n": 3, "verdict": "met", "evidence": "Thirteen rows cover every listed failure, with the combined causes split, and the last column gives an end state for each."}
+      ],
+      "defects": ["Adds an unrequested claim that 'a rejected bundle is not retried' and that failures before the switch leave the environment untouched."]
+    }
+  }
+}

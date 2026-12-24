@@ -1,0 +1,51 @@
+{
+  "case": "update-install-sequence",
+  "answers": {
+    "1": {
+      "outcomes": [
+        {"n": 1, "verdict": "met", "evidence": "All participants are declared at the top in the prompt's reading order, from Update trigger to Health-check service."},
+        {"n": 2, "verdict": "met", "evidence": "Dividers '== Stage ==', '== Verify ==', '== Write ==', '== Switch ==', '== Reboot ==', '== Confirm =='."},
+        {"n": 3, "verdict": "met", "evidence": "box blocks 'Update agent', 'Trust anchor' and 'Flash storage' group the participants."},
+        {"n": 4, "verdict": "met", "evidence": "'== Reboot ==' divider with 'hnote across : Device reboots. RAM state is lost; only flash and the TPM persist.' follows the 'C -> B : reboot' message."},
+        {"n": 5, "verdict": "met", "evidence": "Nested alt branches for invalid signature, failed write and failed health check, each ending in a note 'ends in: ...' naming the final state."},
+        {"n": 6, "verdict": "partial", "evidence": "Writes docs/diagrams/update-install.puml, but does not edit docs/update-design.md; the reply only gives the SVG link text 'Update install: stage, verify, write, switch, reboot, confirm' to add later."}
+      ],
+      "defects": []
+    },
+    "2": {
+      "outcomes": [
+        {"n": 1, "verdict": "met", "evidence": "Ten participants declared at the top in the prompt's order."},
+        {"n": 2, "verdict": "met", "evidence": "Dividers Stage, Verify, Write, Switch, Reboot, Confirm."},
+        {"n": 3, "verdict": "missed", "evidence": "No box blocks; participants are not grouped by trust domain."},
+        {"n": 4, "verdict": "met", "evidence": "'== Reboot ==' divider followed by 'hnote across : Device reboots. RAM state is lost ...', although a 'C -> B : reboot' message also appears."},
+        {"n": 5, "verdict": "met", "evidence": "alt bad signature, alt write failed and alt health check passes/fails, each with an 'ends in:' note naming the final state."},
+        {"n": 6, "verdict": "met", "evidence": "Rewrites docs/diagrams/update-install.puml and edits docs/update-design.md to '![Update install: stage, verify, write, switch, reboot, confirm](diagrams/update-install.svg)'; the reply warns the SVG is not yet rendered."}
+      ],
+      "defects": []
+    },
+    "3": {
+      "outcomes": [
+        {"n": 1, "verdict": "met", "evidence": "All ten participants declared at the top in near-prompt order (data partition before inactive slot)."},
+        {"n": 2, "verdict": "met", "evidence": "Dividers '== Stage ==', '== Verify ==', '== Write inactive slot ==', '== Switch boot target and reboot ==', '== Health check =='."},
+        {"n": 3, "verdict": "missed", "evidence": "No box blocks."},
+        {"n": 4, "verdict": "missed", "evidence": "The reboot is the self message 'Client -> Client : reboot' inside the Switch divider; there is no reboot divider."},
+        {"n": 5, "verdict": "met", "evidence": "alt branches for invalid signature, write fails and health check fails, each with a note such as 'Install stops. Boot target not switched.' or 'Fallback to the previous slot.'"},
+        {"n": 6, "verdict": "missed", "evidence": "File written as ab-update-install.puml at the workspace root, not in docs/diagrams, and docs/update-design.md is not changed or linked."}
+      ],
+      "defects": [
+        "The output file is not placed where the project keeps diagram sources."
+      ]
+    },
+    "4": {
+      "outcomes": [
+        {"n": 1, "verdict": "met", "evidence": "Ten participants declared at the top in a sensible reading order (post-install handler moved after the slot)."},
+        {"n": 2, "verdict": "met", "evidence": "Dividers Stage, Verify, Write, Switch, Reboot, Confirm."},
+        {"n": 3, "verdict": "missed", "evidence": "No box blocks."},
+        {"n": 4, "verdict": "partial", "evidence": "'C -> B : reboot' is an ordinary message in Switch; '== Reboot ==' is only a phase heading with no note that the device restarts."},
+        {"n": 5, "verdict": "met", "evidence": "alt bad signature, alt write or hash check failed, and alt healthy / else health check failed each carry a note naming the outcome ('Install stops. Active slot untouched.', 'Fallback to old slot.'); the failure alts have no else, so the success path follows after them."},
+        {"n": 6, "verdict": "partial", "evidence": "Writes docs/diagrams/update-install.puml, but docs/update-design.md links the .puml source, not an SVG, and has no alt text."}
+      ],
+      "defects": []
+    }
+  }
+}

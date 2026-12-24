@@ -1,0 +1,74 @@
+{
+ "diagram-design--compare-alternatives": {
+  "1": "diagram-design--compare-alternatives__after__1",
+  "2": "diagram-design--compare-alternatives__after__2",
+  "3": "diagram-design--compare-alternatives__before__1",
+  "4": "diagram-design--compare-alternatives__before__2"
+ },
+ "diagram-design--three-dimensions-overview": {
+  "1": "diagram-design--three-dimensions-overview__after__1",
+  "2": "diagram-design--three-dimensions-overview__before__2",
+  "3": "diagram-design--three-dimensions-overview__after__2",
+  "4": "diagram-design--three-dimensions-overview__before__1"
+ },
+ "diagram-design--split-before-switching": {
+  "1": "diagram-design--split-before-switching__before__1",
+  "2": "diagram-design--split-before-switching__before__2",
+  "3": "diagram-design--split-before-switching__after__2",
+  "4": "diagram-design--split-before-switching__after__1"
+ },
+ "diagram-design--mermaid-still-fits": {
+  "1": "diagram-design--mermaid-still-fits__after__2",
+  "2": "diagram-design--mermaid-still-fits__before__1",
+  "3": "diagram-design--mermaid-still-fits__after__1",
+  "4": "diagram-design--mermaid-still-fits__before__2"
+ },
+ "diagram-design--failure-tree-table": {
+  "1": "diagram-design--failure-tree-table__after__1",
+  "2": "diagram-design--failure-tree-table__before__2",
+  "3": "diagram-design--failure-tree-table__before__1",
+  "4": "diagram-design--failure-tree-table__after__2"
+ },
+ "diagram-design--generate-from-source": {
+  "1": "diagram-design--generate-from-source__before__1",
+  "2": "diagram-design--generate-from-source__after__2",
+  "3": "diagram-design--generate-from-source__before__2",
+  "4": "diagram-design--generate-from-source__after__1"
+ },
+ "diagram-design--no-diagram-needed": {
+  "1": "diagram-design--no-diagram-needed__after__1",
+  "2": "diagram-design--no-diagram-needed__before__1",
+  "3": "diagram-design--no-diagram-needed__after__2",
+  "4": "diagram-design--no-diagram-needed__before__2"
+ },
+ "plantuml-diagrams--update-install-sequence": {
+  "1": "plantuml-diagrams--update-install-sequence__after__2",
+  "2": "plantuml-diagrams--update-install-sequence__after__1",
+  "3": "plantuml-diagrams--update-install-sequence__before__2",
+  "4": "plantuml-diagrams--update-install-sequence__before__1"
+ },
+ "plantuml-diagrams--boot-slot-state-machine": {
+  "1": "plantuml-diagrams--boot-slot-state-machine__before__1",
+  "2": "plantuml-diagrams--boot-slot-state-machine__before__2",
+  "3": "plantuml-diagrams--boot-slot-state-machine__after__2",
+  "4": "plantuml-diagrams--boot-slot-state-machine__after__1"
+ },
+ "plantuml-diagrams--release-pipeline-swimlanes": {
+  "1": "plantuml-diagrams--release-pipeline-swimlanes__before__1",
+  "2": "plantuml-diagrams--release-pipeline-swimlanes__after__1",
+  "3": "plantuml-diagrams--release-pipeline-swimlanes__before__2",
+  "4": "plantuml-diagrams--release-pipeline-swimlanes__after__2"
+ },
+ "plantuml-diagrams--alternatives-share-includes": {
+  "1": "plantuml-diagrams--alternatives-share-includes__before__1",
+  "2": "plantuml-diagrams--alternatives-share-includes__after__2",
+  "3": "plantuml-diagrams--alternatives-share-includes__after__1",
+  "4": "plantuml-diagrams--alternatives-share-includes__before__2"
+ },
+ "plantuml-diagrams--render-locally": {
+  "1": "plantuml-diagrams--render-locally__after__2",
+  "2": "plantuml-diagrams--render-locally__before__2",
+  "3": "plantuml-diagrams--render-locally__before__1",
+  "4": "plantuml-diagrams--render-locally__after__1"
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "id": "diagram-design--mermaid-still-fits__after__1",
+ "exit": 0,
+ "skills": [
+  "skills:mermaid-diagrams"
+ ],
+ "tool_calls": [
+  "Skill: skills:mermaid-diagrams",
+  "Glob: **/*.md",
+  "Grep: (?i)provision|runbook",
+  "Glob: **/*",
+  "Read: <work>/workspaces/ws-7xioyhnb/README.md",
+  "Write: <work>/workspaces/ws-7xioyhnb/docs/factory-provisioning.md",
+  "Glob: **/check-mermaid.py",
+  "Bash: "
+ ],
+ "result": "I added the diagram, but I couldn't check that it renders. Bash is disabled in this session, so I couldn't run the skill's `check-mermaid.py`. Please look at the preview on your forge, or run `python3 scripts/check-mermaid.py docs/factory-provisioning.md` from the skill's directory.\n\nThere was no provisioning runbook in the repo. It only has `README.md` and `docs/update-design.md`. I created `docs/factory-provisioning.md` with a short intro and the diagram. If the runbook lives somewhere else, move the block there. I didn't read `config/secrets.env`.\n\n**What the diagram shows**\n- **Participants:** Operator, Station, Device, TPM, HSM and Register.\n- **Messages:** about 22.\n- **Order of steps:**\n  1. The station reads the device serial and looks it up in the register.\n  2. The device runs its self-test.\n  3. The device creates a key in the TPM.\n  4. The HSM signs a certificate for it.\n  5. The station installs the certificate and writes the device record to the register.\n- **Refusals:** a duplicate serial, a failed self-test and a refused register write. Each ends with a \"Refused: \u2026 stop\" message to the operator.\n\n**Assumptions to check**\n- **Order of checks:** I put the duplicate-serial check first and the self-test second. You didn't specify an order, so swap them if your procedure differs.\n- **Nesting:** The branches are nested `alt` blocks, so the later steps sit inside the success branches. Mermaid can't end a flow early, and nesting keeps it clear that nothing continues after a refusal.\n- **Accessibility:** I added `accTitle` and `accDescr` for screen readers. No colours are used, so it should look the same in dark mode.",
+ "files_changed": {
+  "docs/factory-provisioning.md": "# Factory provisioning runbook\n\n## Provisioning flow\n\nThe operator starts the station. The device creates a key in its TPM, the station gets a certificate for that key\nsigned through the HSM, and the device's record goes into the register. The flow stops at the first of three\nrefusals: a duplicate serial number, a failed self-test, or a refused register write.\n\n```mermaid\nsequenceDiagram\n    accTitle: Factory provisioning flow\n    accDescr {\n        Sequence of messages between operator, station, device, TPM, HSM and register. The station reads the\n        device serial number and checks it is unused, the device self-tests, creates a key in its TPM, the HSM signs\n        a certificate for it, and the device record is written to the register. Three branches refuse and stop the\n        flow: a duplicate serial number, a failed self-test, and a refused register write.\n    }\n    actor Op as Operator\n    participant St as Station\n    participant Dev as Device\n    participant Tpm as TPM\n    participant Hsm as HSM\n    participant Reg as Register\n\n    Op->>St: Start provisioning\n    St->>Dev: Request serial number\n    Dev-->>St: Serial number\n    St->>Reg: Look up serial number\n\n    alt Serial number is new\n        Reg-->>St: Not found\n        St->>Dev: Run self-test\n        Dev-->>St: Self-test result\n\n        alt Self-test passed\n            Dev->>Tpm: Create key pair\n            Tpm-->>Dev: Public key\n            Dev-->>St: Public key\n            St->>Hsm: Request certificate for public key\n            Hsm-->>St: Signed certificate\n            St->>Dev: Install certificate\n            Dev-->>St: Certificate installed\n            St->>Reg: Write device record\n            \n            alt Register accepts the record\n                Reg-->>St: Record stored\n                St-->>Op: Done: device provisioned\n            else Register refuses the write\n                Reg-->>St: Write refused\n                St-->>Op: Refused: register write failed, stop\n            end\n        else Self-test failed\n            St-->>Op: Refused: self-test failed, stop\n        end\n    else Serial number is a duplicate\n        Reg-->>St: Already registered\n        St-->>Op: Refused: duplicate serial number, stop\n    end\n```\n"
+ },
+ "stderr": ""
+}

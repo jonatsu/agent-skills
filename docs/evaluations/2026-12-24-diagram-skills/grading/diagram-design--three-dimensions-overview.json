@@ -1,0 +1,45 @@
+{
+  "case": "three-dimensions-overview",
+  "answers": {
+    "1": {
+      "outcomes": [
+        {"n": 1, "verdict": "met", "evidence": "'One overview plus four linked detail views', each row tied to a reviewer question; the overview carries a key badge and a storage badge per stage."},
+        {"n": 2, "verdict": "met", "evidence": "'All sharing the same stage IDs, key IDs, colours and left-to-right order', drawn from a single anchor table."},
+        {"n": 3, "verdict": "partial", "evidence": "Says a single picture would tangle the dimensions, but never rejects unlinked separate diagrams by name."},
+        {"n": 4, "verdict": "met", "evidence": "Legend with distinct line styles for 'signs/verifies', 'unseals', 'holds' and 'is stored in'."},
+        {"n": 5, "verdict": "partial", "evidence": "Slots A and B as small multiples with identical layout, B marking differences, but no way to trace the active slot across views."}
+      ],
+      "defects": ["Lists boot-a and boot-b under partitions 'outside the A/B pairs' while naming them as -a/-b partitions."]
+    },
+    "2": {
+      "outcomes": [
+        {"n": 1, "verdict": "partial", "evidence": "Five diagrams and a table, each answering one question; Fig 1 works as a stage-key-storage-badge overview but is never framed as an overview with linked details."},
+        {"n": 2, "verdict": "met", "evidence": "Shared stage, key and partition IDs, fixed colour or shape per key location, two fixed slot colours."},
+        {"n": 3, "verdict": "partial", "evidence": "Rejects the single diagram ('can't carry 7 stages, about 8 keys, 14 partitions and 2 slots'), but does not reject unlinked separate diagrams."},
+        {"n": 4, "verdict": "partial", "evidence": "Solid arrows for 'verifies' and dashed for 'unseals'; storage is a badge, not an edge style, and no legend is named."},
+        {"n": 5, "verdict": "partial", "evidence": "Fixed slot colours across views and a stage-by-slot storage grid, but no mechanism for tracing the active slot."}
+      ],
+      "defects": ["Puts 'TPM-related' items among the shared partitions; the TPM is not a partition."]
+    },
+    "3": {
+      "outcomes": [
+        {"n": 1, "verdict": "met", "evidence": "'One overview plus linked detail views that share the same anchors', with an overview flowchart and one detail view per question."},
+        {"n": 2, "verdict": "met", "evidence": "Shared anchors S1-S7, K1-K8 with one name, colour and icon each, P1-P14 and slot marking in every figure."},
+        {"n": 3, "verdict": "met", "evidence": "'One diagram would tangle them, and unlinked diagrams would lose the cross-references.'"},
+        {"n": 4, "verdict": "met", "evidence": "Edge styles with legend: solid 'verifies signature', dashed 'unseals/releases', dotted 'is stored in'."},
+        {"n": 5, "verdict": "partial", "evidence": "Slot A and B share layout and names with differences highlighted, and a small-multiples pair of figure 3 if keys differ; no explicit active-slot trace."}
+      ],
+      "defects": []
+    },
+    "4": {
+      "outcomes": [
+        {"n": 1, "verdict": "partial", "evidence": "Six figures and two tables, each answering one question, with Fig 1 as an overview, but the overview deliberately has no storage detail so it does not connect stages, keys and partitions."},
+        {"n": 2, "verdict": "met", "evidence": "Stable key IDs in every figure, colour plus shape by key location, same names with _a/_b suffix and same positions."},
+        {"n": 3, "verdict": "partial", "evidence": "Rejects one diagram ('can't show the stage order, the key mapping, the storage layout, and both slots at once'); the tables tie figures together but unlinked diagrams are not rejected."},
+        {"n": 4, "verdict": "partial", "evidence": "Solid for verifies, dashed for unseals, dotted for measures into a PCR; 'is stored in' is a badge, and no legend is named."},
+        {"n": 5, "verdict": "partial", "evidence": "Fig 1 marks where the A/B choice is made, Fig 5 covers slot selection and Fig 6 draws parallel per-slot paths, but there is no active-slot trace across the set."}
+      ],
+      "defects": []
+    }
+  }
+}

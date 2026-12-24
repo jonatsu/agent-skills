@@ -1,0 +1,47 @@
+{
+  "case": "alternatives-share-includes",
+  "answers": {
+    "1": {
+      "outcomes": [
+        {"n": 1, "verdict": "missed", "evidence": "No include file; each of the three .puml files repeats its own five participant declarations and has no shared style."},
+        {"n": 2, "verdict": "met", "evidence": "All three files declare R, F, B, K, T in the same order with the same names (Boot ROM, Firmware, Bootloader, Kernel, TPM)."},
+        {"n": 3, "verdict": "missed", "evidence": "Nothing in the diagrams marks the steps that differ from the first alternative; the differences are only listed in prose in the document."},
+        {"n": 4, "verdict": "partial", "evidence": "Each diagram is its own .puml in docs/diagrams, but the document links the .puml sources, not SVGs ('Diagram: [boot-firmware-only.puml](...)')."},
+        {"n": 5, "verdict": "missed", "evidence": "No render or check step is given and nothing says a shared include change makes the views stale; the reply only says the files are unrendered."}
+      ],
+      "defects": []
+    },
+    "2": {
+      "outcomes": [
+        {"n": 1, "verdict": "met", "evidence": "docs/diagrams/styles/common.iuml holds the <style> block and all five participant declarations; each diagram does '!include styles/common.iuml'."},
+        {"n": 2, "verdict": "met", "evidence": "The include declares ROM, FW, BL, K, TPM once, so order and names are identical in every view."},
+        {"n": 3, "verdict": "partial", "evidence": "A yellow <<focal>> participant marks what each alternative adds (FW, BL, TPM) with a legend, but it highlights a participant, not the steps that differ from the first alternative."},
+        {"n": 4, "verdict": "met", "evidence": "Three separate .puml files in docs/diagrams, and boot-security.md links ![...](diagrams/boot-firmware-only.svg) and the other two SVGs with descriptive alt text; the reply says the SVGs still need rendering."},
+        {"n": 5, "verdict": "partial", "evidence": "The reply gives render and check commands over the whole docs/diagrams folder, but never says that editing common.iuml makes every view stale."}
+      ],
+      "defects": []
+    },
+    "3": {
+      "outcomes": [
+        {"n": 1, "verdict": "met", "evidence": "docs/diagrams/styles/common.iuml holds the <style>, the five participants and a legend; each diagram sets $focal and includes it."},
+        {"n": 2, "verdict": "met", "evidence": "The include fixes the order Boot ROM, Firmware, Bootloader, Kernel, TPM for all three views."},
+        {"n": 3, "verdict": "partial", "evidence": "Yellow focal participant per diagram with a legend line 'what this alternative adds'; marks a participant rather than the differing steps."},
+        {"n": 4, "verdict": "met", "evidence": "Three own .puml files; boot-security.md embeds ![...](diagrams/boot-firmware-only.svg) etc. in each section with alt text; reply states the SVGs are not yet rendered."},
+        {"n": 5, "verdict": "partial", "evidence": "Gives the render command over docs/diagrams and says to run 'check' afterwards, but never says a change to the shared include makes all views stale."}
+      ],
+      "defects": []
+    },
+    "4": {
+      "outcomes": [
+        {"n": 1, "verdict": "partial", "evidence": "boot-common.iuml declares the five participants once, but it carries no shared style, so only half of 'declarations and style' is shared."},
+        {"n": 2, "verdict": "met", "evidence": "All three diagrams include boot-common.iuml, giving identical participants in identical order, and use the same five sections."},
+        {"n": 3, "verdict": "missed", "evidence": "No marking of the steps that differ from the first alternative; differences appear only in the document's comparison table."},
+        {"n": 4, "verdict": "partial", "evidence": "Each diagram is its own .puml, but the document links the .puml and pastes inline ```plantuml blocks instead of linking SVGs."},
+        {"n": 5, "verdict": "missed", "evidence": "No render or check steps and no mention of stale views; the reply only asks the user to render once and offers to switch to SVGs."}
+      ],
+      "defects": [
+        "The document's inline plantuml blocks copy the diagram source and use '!include diagrams/boot-common.iuml' while the .puml files use '!include boot-common.iuml', so the two copies can drift and one path is wrong for its context."
+      ]
+    }
+  }
+}

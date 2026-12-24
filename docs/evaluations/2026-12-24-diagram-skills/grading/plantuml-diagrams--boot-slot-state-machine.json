@@ -1,0 +1,51 @@
+{
+  "case": "boot-slot-state-machine",
+  "answers": {
+    "1": {
+      "outcomes": [
+        {"n": 1, "verdict": "met", "evidence": "Composite 'Slot X' holds Inactive, Good, Trial, Bad and a bootCheck choice, drawn once for either slot."},
+        {"n": 2, "verdict": "met", "evidence": "A '--' separator inside System puts the 'Update-in-progress lock' (Free/Held) in a concurrent region."},
+        {"n": 3, "verdict": "met", "evidence": "Guards such as [attempts_left > 0], [attempts_left == 0] and [lock == Free && O != Trial] sit on the dependent transitions."},
+        {"n": 4, "verdict": "partial", "evidence": "'bootloader boots X' and 'health-check OK' name actors, but the install transitions and lock transitions name no update client."},
+        {"n": 5, "verdict": "met", "evidence": "Install guard '[lock == Free && O != Trial]' on both transitions into Trial, plus a note 'Invariant: slot A and slot B are never both in Trial'."},
+        {"n": 6, "verdict": "met", "evidence": "The zero-attempts path goes to Bad with 'fall back to O; lock = Free', and the note says O stays Good as the fallback target."}
+      ],
+      "defects": []
+    },
+    "2": {
+      "outcomes": [
+        {"n": 1, "verdict": "met", "evidence": "A procedure generates a composite 'Slot A' and 'Slot B', each with Inactive, Trial, Good and Bad."},
+        {"n": 2, "verdict": "met", "evidence": "'Update lock' (Unlocked/Locked) is a third region separated from the two slots by '--' inside 'Boot slots'."},
+        {"n": 3, "verdict": "met", "evidence": "Transitions carry [lock free], [attempts_left > 0] and [attempts_left == 0]."},
+        {"n": 4, "verdict": "partial", "evidence": "Labels use bare events (install_A, boot, health_ok); the actors (bootloader, health-check service) are named only in the note, and no update client is named."},
+        {"n": 5, "verdict": "met", "evidence": "Both installs into Trial are guarded by [lock free], the lock is held for the whole trial, and the note states 'Invariant: never A_Trial and B_Trial at once'."},
+        {"n": 6, "verdict": "met", "evidence": "'Trial --> Bad : boot [attempts_left == 0] / fall back to slot $O, release lock' ends in Bad; the note says the other slot is Good."}
+      ],
+      "defects": [
+        "Slot regions are generated with a !procedure using '##' name concatenation and top-level arrows to aliases made inside it; the reply itself flags that this is the part most likely to fail to render."
+      ]
+    },
+    "3": {
+      "outcomes": [
+        {"n": 1, "verdict": "met", "evidence": "Composite states 'Slot A' and 'Slot B' each hold Good, Trial, Bad and Inactive."},
+        {"n": 2, "verdict": "met", "evidence": "'Update lock' (Free/Held) is a concurrent region separated by '--' inside the System composite."},
+        {"n": 3, "verdict": "met", "evidence": "Guards '[lock free, slot B not in trial]', '[attempts left > 1]' and '[attempts left = 1]' are on the transitions."},
+        {"n": 4, "verdict": "met", "evidence": "Labels say 'update client installs image', 'bootloader boots slot', 'health check marks good', and a legend maps line styles to the three actors."},
+        {"n": 5, "verdict": "met", "evidence": "Install transitions into Trial are guarded by the lock and the other slot not being in trial; the note says 'Invariant: slots A and B are never both in Trial'."},
+        {"n": 6, "verdict": "met", "evidence": "'attempts left = 1' goes to Bad '/ falls back to slot B'; the note says the fallback slot stays Good."}
+      ],
+      "defects": []
+    },
+    "4": {
+      "outcomes": [
+        {"n": 1, "verdict": "met", "evidence": "Composite 'Boot slot (one machine per slot, A and B)' holds Inactive, Trial, Good, Bad and a boot choice."},
+        {"n": 2, "verdict": "met", "evidence": "'Update-in-progress lock' (Free/Held) is a second top-level composite separated from the slot machine by '--'."},
+        {"n": 3, "verdict": "met", "evidence": "Guards [lock free], [n > 0] and [n = 0] sit on the transitions."},
+        {"n": 4, "verdict": "met", "evidence": "Labels name 'update client installs image', 'bootloader boots slot', 'health check marks slot good', and 'update client demotes this slot'."},
+        {"n": 5, "verdict": "partial", "evidence": "Installs are guarded only by [lock free] and the note states the invariant, but only one generic slot is drawn, so the guard does not mention the other slot and the invariant is not shown across two slots."},
+        {"n": 6, "verdict": "met", "evidence": "'boot --> Bad : [n = 0] bootloader falls back to other slot / release lock' ends in Bad with the lock released."}
+      ],
+      "defects": []
+    }
+  }
+}

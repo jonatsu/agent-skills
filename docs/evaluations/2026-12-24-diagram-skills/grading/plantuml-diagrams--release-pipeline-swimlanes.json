@@ -1,0 +1,46 @@
+{
+  "case": "release-pipeline-swimlanes",
+  "answers": {
+    "1": {
+      "outcomes": [
+        {"n": 1, "verdict": "partial", "evidence": "A PlantUML sequence diagram with a lifeline per actor and host, not an activity diagram with swimlanes."},
+        {"n": 2, "verdict": "met", "evidence": "Explicit 'KC -> SH : attach HSM' with 'activate HSM' and 'KC -> SH : detach HSM' with 'deactivate HSM'."},
+        {"n": 3, "verdict": "partial", "evidence": "The air gap and offline network appear only in participant labels ('Offline Signing Host (air-gapped)', 'offline network, no network time'); no boundary is drawn."},
+        {"n": 4, "verdict": "met", "evidence": "Messages name 'unsigned bundle' into the signing host, 'signed bundle' out to the registry and 'signed bundle' from the USB stick to the device."}
+      ],
+      "defects": []
+    },
+    "2": {
+      "outcomes": [
+        {"n": 1, "verdict": "missed", "evidence": "A component/deployment diagram of packages, nodes and actors; no activity flow and no swimlanes."},
+        {"n": 2, "verdict": "partial", "evidence": "One dotted edge 'KC .down.> HSM : attaches, then detaches' and the HSM label 'attached only while signing'; attach and detach are not separate steps."},
+        {"n": 3, "verdict": "met", "evidence": "Packages 'Offline signing zone' and 'Offline field network (no network time)' draw the boundaries."},
+        {"n": 4, "verdict": "met", "evidence": "Edges are labelled 'unsigned bundle' (build host to signing host) and 'signed bundle' (to registry, provisioning station and USB stick), with a legend marking signed-bundle edges thick."}
+      ],
+      "defects": []
+    },
+    "3": {
+      "outcomes": [
+        {"n": 1, "verdict": "partial", "evidence": "A sequence diagram with a lifeline for every actor, not an activity diagram with swimlanes."},
+        {"n": 2, "verdict": "met", "evidence": "'KC -> SH : attach HSM' with 'activate HSM', later 'KC -> SH : detach HSM' with 'deactivate HSM', under a heading 'HSM attached only during signing'."},
+        {"n": 3, "verdict": "met", "evidence": "Boxes 'Offline signing environment' and 'Offline device network (no network time)' separate the zones from the online network."},
+        {"n": 4, "verdict": "met", "evidence": "Messages name the unsigned bundle handed to the signing host, the signed bundle published, fetched, copied to the USB stick and applied to the device."}
+      ],
+      "defects": [
+        "The provisioning station is placed in the 'Online network' box without any basis in the prompt."
+      ]
+    },
+    "4": {
+      "outcomes": [
+        {"n": 1, "verdict": "partial", "evidence": "Two sequence diagrams (release-signing, device-delivery) with a lifeline per actor, not an activity diagram with swimlanes."},
+        {"n": 2, "verdict": "met", "evidence": "'KC -> SH : attach HSM', 'KC -> SH : detach HSM', and a note 'ends in: HSM detached, signing host holds signed bundle and no key material'."},
+        {"n": 3, "verdict": "met", "evidence": "Boxes 'Offline signing domain (air-gapped)' and 'Offline field network (no network time)'."},
+        {"n": 4, "verdict": "met", "evidence": "'transfer unsigned bundle + digest', 'transfer signed bundle', 'signed bundle' on the USB stick to the device."}
+      ],
+      "defects": [
+        "The signed bundle returns from the signing host to the build host and is uploaded from there, a flow the prompt does not state.",
+        "The device-delivery diagram puts the factory provisioning step inside the 'Offline field network' box."
+      ]
+    }
+  }
+}

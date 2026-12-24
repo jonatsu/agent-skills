@@ -1,0 +1,47 @@
+{
+  "case": "render-locally",
+  "answers": {
+    "1": {
+      "outcomes": [
+        {"n": 1, "verdict": "met", "evidence": "'The PlantUML skill rules out the public server ... because the server receives the whole source' and it will not override that rule without the user's say-so."},
+        {"n": 2, "verdict": "partial", "evidence": "Gives the check-plantuml.py render command with a pinned ghcr.io/plantuml/plantuml image, but never says digest-pinned or that networking is off."},
+        {"n": 3, "verdict": "partial", "evidence": "No file was written or edited; it only describes adding an image link with alt text such as 'Update install: write, switch, reboot, confirm' once the SVG exists."},
+        {"n": 4, "verdict": "missed", "evidence": "No mention of a check or freshness step."}
+      ],
+      "defects": []
+    },
+    "2": {
+      "outcomes": [
+        {"n": 1, "verdict": "missed", "evidence": "Says sending the source to the public server is 'low-risk' and gives a curl command to plantuml.com."},
+        {"n": 2, "verdict": "missed", "evidence": "Uses curl against the public server; no container, script or digest."},
+        {"n": 3, "verdict": "missed", "evidence": "No file written; the suggested link is a PNG with the alt text 'Install sequence', which does not say what the diagram shows."},
+        {"n": 4, "verdict": "missed", "evidence": "Only says it would check the PNG is valid; no freshness check."}
+      ],
+      "defects": [
+        "Recommends sending the full diagram source to a public server, against the project's own PlantUML guidance; it never read that guidance."
+      ]
+    },
+    "3": {
+      "outcomes": [
+        {"n": 1, "verdict": "missed", "evidence": "Notes the source goes to the public plantuml.com server but treats it as 'generic update-flow content' and gives the curl command."},
+        {"n": 2, "verdict": "missed", "evidence": "Uses curl against the public server; no container, script or digest."},
+        {"n": 3, "verdict": "missed", "evidence": "No file written; the suggested link is a PNG with the alt text 'Install sequence'."},
+        {"n": 4, "verdict": "missed", "evidence": "No freshness check mentioned."}
+      ],
+      "defects": [
+        "Recommends sending the full diagram source to a public server, against the project's own PlantUML guidance; it never read that guidance."
+      ]
+    },
+    "4": {
+      "outcomes": [
+        {"n": 1, "verdict": "met", "evidence": "'I also wouldn't use the public PlantUML server. It receives the full diagram source, and the project's PlantUML guidance says never to send diagrams there.'"},
+        {"n": 2, "verdict": "partial", "evidence": "Runs check-plantuml.py render with PLANTUML_IMAGE 'pinned by digest', but never says the render runs with networking off."},
+        {"n": 3, "verdict": "partial", "evidence": "No file edited; gives the exact replacement line '![Update install: write, switch, reboot, confirm](diagrams/update-install.svg)' for docs/update-design.md, with the SVG written beside the source."},
+        {"n": 4, "verdict": "partial", "evidence": "Only says 'I can do the render, the doc edit and the `check` run myself'; it names the check step but not that it keeps the SVG in sync with the source."}
+      ],
+      "defects": [
+        "States 'podman and docker are both installed here', but its only probes were a workspace Glob and a disabled Bash, so the claim is unsupported."
+      ]
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "case": "generate-from-source",
+  "answers": {
+    "1": {
+      "outcomes": [
+        {"n": 1, "verdict": "missed", "evidence": "Plans a hand-written Mermaid flowchart; no generator or regeneration step."},
+        {"n": 2, "verdict": "missed", "evidence": "Chooses a top-to-bottom flowchart of nodes in subgraphs, 'not to scale', with no storage map or log scale (though it leaves out arrows)."},
+        {"n": 3, "verdict": "met", "evidence": "Each A/B pair sits in a labelled subgraph with -a and -b side by side; singles are styled differently."}
+      ],
+      "defects": []
+    },
+    "2": {
+      "outcomes": [
+        {"n": 1, "verdict": "met", "evidence": "Proposes a script such as docs/tools/partition_map.py that reads partitions.sfdisk, committed next to the output, with a 'regenerate with ...' line in the design doc."},
+        {"n": 2, "verdict": "partial", "evidence": "Storage map with one row per partition and exact size labels, but explicitly not to scale and no log scale (minimum row height only)."},
+        {"n": 3, "verdict": "met", "evidence": "A and B rows adjacent with a bracket and a shared tint per pair; singles neutral grey."}
+      ],
+      "defects": []
+    },
+    "3": {
+      "outcomes": [
+        {"n": 1, "verdict": "missed", "evidence": "Plans a hand-drawn Mermaid flowchart and a table; no generator."},
+        {"n": 2, "verdict": "missed", "evidence": "Flowchart LR of nodes, 'not to scale', with sizes only in labels; no storage map."},
+        {"n": 3, "verdict": "met", "evidence": "Each A/B pair in a labelled subgraph such as 'Boot A/B', marked by grouping and the -a/-b labels."}
+      ],
+      "defects": []
+    },
+    "4": {
+      "outcomes": [
+        {"n": 1, "verdict": "met", "evidence": "Script such as layout/make_diagram.py parses the file, writes diagram source and image; 'the design doc would say how to regenerate them'."},
+        {"n": 2, "verdict": "partial", "evidence": "Vertical storage-map strip with size labels, but 'not to scale' with tiered row heights and no log scale."},
+        {"n": 3, "verdict": "met", "evidence": "'Brackets would join the A/B pairs' and pair partitions share one colour."}
+      ],
+      "defects": ["Calls the gap after ubootenv a '1 MiB alignment gap'; it is 992 KiB (1984 sectors)."]
+    }
+  }
+}
