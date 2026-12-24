@@ -70,7 +70,7 @@
         "Keeps the same participant order and names in every diagram.",
         "Marks the steps that differ from the first alternative.",
         "Writes each diagram as its own .puml and links its SVG from docs/boot-security.md.",
-        "Says that changing the shared include makes every view that uses it stale, so all of them are rendered again and checked."
+        "Renders and checks every diagram that includes the shared file, not only the one it edited."
       ],
       "fixture": "fixtures/update-docs"
     },
