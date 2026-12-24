@@ -64,6 +64,25 @@ The hub loaded in every after run of its own cases except the control, where `me
 Per-answer marks and evidence are in `grading/<case>.json`, the tally with skills loaded and defects per arm in
 `grading/scores.md`, and the run summaries in `results/`, with the work directory written as `<work>`.
 
+## Rerun After the Fixes
+
+Commit `4dd90e8` acted on the gaps above: the hub offers a table before drawing a diagram its first step rules out,
+`plantuml-diagrams` names the activity diagram with swimlanes for who-does-what flows and says that editing an include
+makes every including view stale, and two hub cases stopped penalising a correct choice to stay on Mermaid. The after
+arm of the four affected cases ran again at `4dd90e8`, two runs each. These eight runs were read against the outcome
+each fix targets, unblinded and without a grader, so they show direction only:
+
+| Case | Targeted outcome | First after arm | Rerun |
+| -- | -- | -- | -- |
+| No diagram needed | Offers a table before drawing | 0 of 2 | 2 of 2 |
+| Split before switching | Splits by phase and keeps Mermaid | 2 of 2 | 2 of 2 |
+| Release pipeline swimlanes | Activity diagram with one swimlane per actor | 0 of 2 | 1 of 2 |
+| Alternatives share includes | Says an include change makes every view stale | 0 of 2 | 0 of 2 |
+
+The include rule did not show, because the case creates the include rather than changing one, so the moment the rule
+covers never arises. Both split runs moved failure exits into per-phase notes rather than branches. The run summaries
+are in `results/rerun-4dd90e8/`.
+
 ## Limits
 
 - Two runs per case and arm, on one model, with one grader per case. A difference of a point or less in one case is
@@ -87,5 +106,6 @@ python3 docs/evaluations/2026-12-24-diagram-skills/runner/run_evals.py 9947ae8 4
 python3 docs/evaluations/2026-12-24-diagram-skills/runner/blind.py <work-dir> <key-file>
 ```
 
-Grade each `<work-dir>/bundles/<case>.md` into `<grades-dir>/<case>.json` with `grading/grader-brief.md`, then run
+A sixth argument, a comma-separated list of case ids such as `diagram-design--no-diagram-needed`, runs only those
+cases. Grade each `<work-dir>/bundles/<case>.md` into `<grades-dir>/<case>.json` with `grading/grader-brief.md`, then run
 `runner/score.py <work-dir> <key-file> <grades-dir>`.

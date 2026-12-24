@@ -1,0 +1,30 @@
+{
+ "id": "plantuml-diagrams--release-pipeline-swimlanes__after__2",
+ "exit": 0,
+ "skills": [
+  "skills:plantuml-diagrams",
+  "update-config"
+ ],
+ "tool_calls": [
+  "Skill: skills:plantuml-diagrams",
+  "Read: <work>/sets/after/skills/plantuml-diagrams/references/activity.md",
+  "Read: <work>/sets/after/skills/plantuml-diagrams/references/styling.md",
+  "Glob: **/*",
+  "Read: <work>/workspaces/ws-s_g0mi8o/docs/diagrams/update-install.puml",
+  "Read: <work>/workspaces/ws-s_g0mi8o/docs/update-design.md",
+  "Read: <work>/workspaces/ws-s_g0mi8o/README.md",
+  "Read: <work>/workspaces/ws-s_g0mi8o/docs/boot-security.md",
+  "Write: <work>/workspaces/ws-s_g0mi8o/docs/diagrams/release-pipeline.puml",
+  "Glob: **/check-plantuml.py",
+  "Skill: update-config",
+  "Grep: PLANTUML_IMAGE|plantuml",
+  "Edit: <work>/workspaces/ws-s_g0mi8o/docs/diagrams/release-pipeline.puml",
+  "Edit: <work>/workspaces/ws-s_g0mi8o/docs/update-design.md"
+ ],
+ "result": "I wrote the diagram source, but I haven't rendered it. This session has no shell tool, so I couldn't run the PlantUML container or the checker. The `.svg` doesn't exist yet, so the image link I added in `docs/update-design.md` is broken until you render it.\n\nTo render and verify, run this from the repo root with your pinned image:\n```\npython3 <skill>/scripts/check-plantuml.py render --root . --image \"$PLANTUML_IMAGE\" docs/diagrams\n```\nThen run `check` the same way. Commit the SVG next to the source.\n\nOpen the SVG and look at it, because I haven't confirmed the layout. The part most likely to need fixing is the `fork` where the lane changes inside each branch and one branch ends in `kill`.\n\n**What I added**\n- `docs/diagrams/release-pipeline.puml` is an activity diagram with one swimlane per actor: release operator, key custodian, package registry, factory operator, field technician and device.\n- The HSM attach and detach steps are highlighted in yellow and boxed as the window in which the HSM is attached.\n- The registry publish step carries a note that it is irreversible. That is my assumption, not something you told me.\n- After publishing, the flow splits into two branches:\n  - Factory provisioning: the factory operator provisions a new device at the provisioning station.\n  - Field update: the field technician copies the bundle to a USB stick and carries it to the offline network. The device then verifies the signature without network time and installs the update. If verification fails, it rejects the bundle and keeps its current version.\n- `docs/update-design.md` has a new \"Release Pipeline\" section linking `diagrams/release-pipeline.svg`.\n\n**Assumptions to confirm**\n- Provisioning installs a bundle taken from the registry.\n- The key custodian carries the bundle from the build host to the offline signing host. You didn't say how it gets there, so a note on the diagram says the transfer medium isn't specified.\n- The diagram has no failure branch for a signing error, since you didn't describe one.",
+ "files_changed": {
+  "docs/diagrams/release-pipeline.puml": "@startuml\n<style>\nactivityDiagram {\n  activity {\n    BackGroundColor #F5F5F5\n    LineColor #555555\n  }\n  arrow {\n    LineColor #333333\n  }\n  partition {\n    LineColor #888888\n  }\n}\n.focal {\n  BackGroundColor #FFD966\n  LineColor #B8860B\n}\n</style>\n\n|Release operator|\nstart\n:Build update bundle\\n(build host);\n|Key custodian|\n:Carry bundle to offline signing host;\nnote right\n  Transfer medium is not\n  specified in this design.\nend note\npartition \"HSM attached\" {\n  :Attach removable HSM\\nto offline signing host; <<focal>>\n  :Sign bundle with HSM key;\n  :Detach HSM; <<focal>>\n}\n|Package registry|\n:Receive signed bundle;\nnote right #FFD966\n  Publishing is treated as irreversible:\n  a bad bundle needs a new release.\nend note\nfork\n  |Factory operator|\n  :Provision new device\\n(provisioning station);\n  |Device|\n  :Device ships with bundle installed;\nfork again\n  |Field technician|\n  :Copy signed bundle\\nto USB stick;\n  :Carry stick to offline network;\n  |Device|\n  :Read bundle from USB stick;\n  :Verify signature\\n(no network time available);\n  if (signature valid?) then (yes)\n    :Install update;\n  else (no)\n    :Reject bundle; device keeps\\ncurrent version;\n    kill\n  endif\nend fork\n|Device|\nstop\n\nlegend right\n  | Item | Meaning |\n  | yellow step | HSM attach and detach |\n  | grey box | window in which the HSM is attached |\n  | lane | actor who performs the step |\nendlegend\n@enduml\n",
+  "docs/update-design.md": "# A/B Update Design\n\nThe update client installs a signed bundle into the inactive slot, switches the boot target, and reboots. A health\ncheck after the reboot confirms the new slot; otherwise the bootloader falls back to the old one.\n\n## Release Pipeline\n\n![Release pipeline: build, offline signing with a temporarily attached HSM, registry, then provisioning and USB field updates](diagrams/release-pipeline.svg)\n\n## Install Sequence\n\nThe install sequence diagram is still to be added here.\n"
+ },
+ "stderr": ""
+}

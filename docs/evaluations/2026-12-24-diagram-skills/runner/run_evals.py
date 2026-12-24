@@ -1,6 +1,7 @@
 """Run the diagram skills' behaviour cases as headless Claude Code sessions, before and after the new skills.
 
-Usage, from the repository root: python3 run_evals.py <before-rev> <after-rev> <work-dir> <repeats> <jobs>
+Usage, from the repository root: python3 run_evals.py <before-rev> <after-rev> <work-dir> <repeats> <jobs> [<case-ids>]
+<case-ids> is an optional comma-separated list such as `diagram-design--no-diagram-needed`, to rerun only those cases.
 Each arm installs every skill under `diagrams/` at its revision, with the evals folders removed, so the arm sees the
 diagram skills that existed then and nothing else. The request carries no skill hint, so the run also shows which
 skill the request loads. Each run starts in a fresh copy of the case's fixture, or an empty folder, made a Git
@@ -157,11 +158,13 @@ def cases() -> list[tuple[str, str, Path | None]]:
 def main() -> None:
     before_rev, after_rev, work = sys.argv[1], sys.argv[2], Path(sys.argv[3]).resolve()
     repeats, jobs = int(sys.argv[4]), int(sys.argv[5])
+    only = set(sys.argv[6].split(",")) if len(sys.argv) > 6 else None
     (work / "runs").mkdir(parents=True, exist_ok=True)
     (work / "workspaces").mkdir(parents=True, exist_ok=True)
     tasks = [
         (f"{case_id}__{arm}__{n}", prompt, build_set(work, arm, rev), fixture)
         for case_id, prompt, fixture in cases()
+        if only is None or case_id in only
         for arm, rev in (("before", before_rev), ("after", after_rev))
         for n in range(1, repeats + 1)
     ]
