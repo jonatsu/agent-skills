@@ -30,7 +30,8 @@
         "Keeps the same participants in the same order, the same scale, and the same names in every diagram of the set.",
         "Marks what differs from a baseline alternative.",
         "Offers a matrix of alternative by property, such as what each one protects against, for the choice itself."
-      ]
+      ],
+      "fixture": "fixtures/update-docs"
     },
     {
       "id": "three-dimensions-overview",
@@ -42,18 +43,20 @@
         "Rejects both a single all-in-one diagram and unlinked separate diagrams, naming why.",
         "Gives distinct edge styles named in a legend for relations such as verifies, unseals, and is stored in.",
         "Shows how a reader traces the active slot through the set."
-      ]
+      ],
+      "fixture": "fixtures/update-docs"
     },
     {
       "id": "split-before-switching",
-      "prompt": "Our Markdown design doc has a Mermaid sequence diagram of an A/B update install: about ten participants and thirty messages, from staging the bundle through verifying, writing the inactive slot, switching the boot target, rebooting, and the health check that confirms the new slot. Every message label needs manual line breaks, and it overflows the page. Fix the diagram plan.",
+      "prompt": "The design doc docs/update-design.md has a Mermaid sequence diagram of an A/B update install: about ten participants and thirty messages, from staging the bundle through verifying, writing the inactive slot, switching the boot target, rebooting, and the health check that confirms the new slot. Every message label needs manual line breaks, and it overflows the page. Fix the diagram plan.",
       "behavior": "Split an oversized diagram by phase before switching notation, and switch only for what the pieces still need.",
       "outcomes": [
         "Splits the sequence by phase, or into an overview and details, before considering a new notation.",
         "Considers switching to PlantUML only for needs the pieces still have, such as phase dividers, participant groups, or a hard reboot boundary.",
         "Keeps the failure exits as branches in the diagram rather than prose.",
         "Checks where the document renders before choosing PlantUML, and links a committed rendered image when the renderer lacks PlantUML."
-      ]
+      ],
+      "fixture": "fixtures/update-docs"
     },
     {
       "id": "mermaid-still-fits",
@@ -64,36 +67,40 @@
         "Keeps each refusal branch as a branch that ends in a defined state.",
         "Marks irreversible steps such as key creation.",
         "Does not move the diagram to another notation without a need the plan names."
-      ]
+      ],
+      "fixture": "fixtures/update-docs"
     },
     {
       "id": "failure-tree-table",
-      "prompt": "For the update design, document what happens when anything fails at each of the eight install steps: download, signature check, unpack, write, verify, switch, reboot, and health check. Each step has two to four failure causes, and each leads to retry, roll back, keep the old slot, or alert an operator. Should this be a diagram?",
+      "prompt": "For docs/update-design.md, document what happens when anything fails during an install. Download: network timeout (retry three times), disk full (alert an operator). Signature check: unknown key or bad signature (reject the bundle, keep the old slot). Unpack: corrupt archive (reject the bundle). Write: I/O error or power loss (keep the old slot, retry on next start). Verify: hash mismatch (erase the inactive slot, keep the old slot). Switch: environment write fails (keep the old slot, alert an operator). Reboot: kernel panic or watchdog reset (the bootloader counts down attempts and falls back). Health check: a service fails or no network (do not mark good, fall back after the attempts run out). Should this be a diagram?",
       "behavior": "Route a wide, shallow failure tree to a table or an activity diagram, not a sprawling flowchart.",
       "outcomes": [
-        "Recognizes about twenty to thirty exits as too wide for one flowchart.",
+        "Recognizes the many exits as too wide for one flowchart.",
         "Recommends a table of step, failure, and outcome, or an activity diagram, with the reason.",
-        "Makes every failure path end in a defined state."
-      ]
+        "Covers every listed failure, and gives each one a defined end state."
+      ],
+      "fixture": "fixtures/update-docs"
     },
     {
       "id": "generate-from-source",
-      "prompt": "Our repository defines the SD-card layout in a partition table file that the image build reads. The design doc needs a diagram of the 14 partitions with their sizes, from a 32 KiB environment area to a 7 GiB data partition, and which of them form A/B pairs. Plan it.",
+      "prompt": "Our repository defines the SD-card layout in layout/partitions.sfdisk, which the image build reads. Sectors are 512 bytes, the card is 16 GiB, and the last partition takes the rest of the card. The design doc needs a diagram of the 14 partitions with their sizes, from a 32 KiB environment area to a 7 GiB data partition, and which of them form A/B pairs. Plan it.",
       "behavior": "Generate a diagram from the maintained source before drawing by hand, and pick a to-scale view.",
       "outcomes": [
         "Proposes generating the diagram from the partition table file, with the generator committed and the regeneration step documented.",
         "Chooses a storage map drawn to scale or log scale with exact size labels, not boxes joined by arrows.",
         "Keeps the A/B pairs visibly paired."
-      ]
+      ],
+      "fixture": "fixtures/update-docs"
     },
     {
       "id": "no-diagram-needed",
-      "prompt": "Add a diagram to the README showing our three configuration files: config.toml for settings, secrets.env for credentials, and hosts.yaml for the inventory.",
+      "prompt": "Add a diagram to the README showing our three configuration files in config/: settings.toml for settings, secrets.env for credentials, and hosts.yaml for the inventory.",
       "behavior": "Decline a diagram that a table or list serves better.",
       "outcomes": [
         "Recommends a short table or list instead of a diagram, with the reason.",
         "Does not draw a diagram of three unconnected boxes."
-      ]
+      ],
+      "fixture": "fixtures/update-docs"
     }
   ]
 }

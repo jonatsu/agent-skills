@@ -1,6 +1,6 @@
 ---
 name: diagram-design
-description: Decide whether a diagram is worth drawing, which view answers the reader's question, and which notation to draw it in (Mermaid, PlantUML, draw.io, or hand-laid SVG). Use when asked to diagram, visualize, or map out a system, flow, state machine, or layout without a notation named; when a Mermaid diagram grows too large or tangled; or when comparing alternatives or linking several views of one system. Not for writing a notation chosen already (mermaid-diagrams, plantuml-diagrams, drawio-diagrams, svg-diagrams) or plotting a dataset.
+description: Decide whether a diagram is worth drawing, which view answers the reader's question, and which notation to draw it in (Mermaid, PlantUML, draw.io, or hand-laid SVG). Use when asked to diagram, visualize, or map out a system, flow, state machine, or layout without a notation named; to generate a diagram from maintained data; when a diagram grows too large or tangled; or to compare alternatives or link several views of one system in diagrams. Not for writing a notation chosen already (mermaid-diagrams, plantuml-diagrams, drawio-diagrams, svg-diagrams) or plotting a dataset.
 license: MIT
 metadata:
   author: Joonas Onatsu
@@ -36,7 +36,9 @@ what each shows, and which notations draw it; read it when this table names no f
 | -- | -- |
 | In what order do the parties exchange messages? | Sequence |
 | Which states exist, and what moves the system between them? | State machine |
-| How long does each step take, and which deadline applies? | Timing diagram or timeline |
+| How long does each step take, and which deadline applies? | Timing diagram, with units |
+| In what order did or will things happen? | Timeline |
+| Which path does a decision take? | Flowchart |
 | What happens when each step fails, with many exits? | Activity diagram, or a table of step, failure, and outcome |
 | Who does each step, and where does work change hands? | Swimlane |
 | What runs where, and which boundaries separate it? | Deployment |
@@ -51,7 +53,7 @@ alternative by property when the reader must choose between them.
 
 **Overview plus linked views** serve a reader who must cross-reference more than two dimensions, such as boot
 stages, keys, and partitions. Draw one overview of how the dimensions connect, then one detail view per question.
-Every view shares its anchors: the same node names, colours, and positions. One giant diagram tangles the
+Every view shares its anchors: the same names, IDs, colours, and order. One giant diagram tangles the
 dimensions, and unlinked separate diagrams lose the cross-links the reader came for.
 
 ## 4. Pick the Notation
@@ -62,39 +64,43 @@ view.
 | Situation | Notation | Skill |
 | -- | -- | -- |
 | Inline in Markdown on a renderer that shows Mermaid, within its size limits | Mermaid | `mermaid-diagrams` |
-| Too large or complex for Mermaid, such as composite or concurrent states, phases, or many participants | PlantUML | `plantuml-diagrams` |
+| A view the current renderer lays out badly even after splitting, or that needs what it lacks, such as phase dividers, timing, or C4 from a standard library | PlantUML | `plantuml-diagrams` |
 | People edit it in a graphical editor, or annotate it during review | draw.io | `drawio-diagrams` |
-| A hand-made layout, a type no text notation draws, or a slide or post | SVG | `svg-diagrams` |
+| A view that needs precise hand placement, or a type no text notation draws | SVG | `svg-diagrams` |
 
 Check where each copy will be read:
 
-- A Git forge may render Mermaid natively but show PlantUML only through a configured server. Commit the PlantUML
-  source beside its rendered SVG, and link the SVG from the document.
-- A document exported to DOCX, PDF, or slides needs every diagram as an image file, so render Mermaid there too.
+- Check the version of the renderer that will show the diagram: a Git forge or a documentation site may run an older
+  Mermaid, which still needs `-beta` headers such as `architecture-beta`, and shows PlantUML only through a
+  configured server.
+- When the destination's own pipeline renders the view correctly, such as a documentation build that renders
+  Mermaid, use it. Otherwise render locally to an image the destination supports, commit the editable source beside
+  it, and check the figure in the exported document.
 
 Load the chosen skill before writing the diagram. When it is not installed, follow the notation's own documentation.
 
 ## 5. Keep Each Diagram Small
 
-A diagram holds about nine nodes and twelve edges before the reader loses the thread. For a Mermaid sequence, about
-eight participants or 25 messages is the point to review the split. Over the limit, split first: by phase, by
-question, or into an overview and its details. Switch notation only when the split pieces still need what the
-notation lacks, such as composite states, phase dividers, or grouped participants.
+Treat about nine nodes, twelve edges, eight participants, or 25 messages as the point to review the diagram at its
+published size. When it is hard to follow, split it by phase, by question, or into an overview and its details.
+Switch notation only when the split views still need a layout or a feature the current renderer cannot deliver.
 
 ## 6. Make It Readable
 
 These hold in every notation:
 
 - One or two focal elements carry the accent; everything else stays neutral.
-- Each edge type has its own line style, and a legend names it, such as "signs", "seals", and "is stored in".
+- When a diagram has more than one kind of edge, each kind has its own line style, and a legend names it, such as
+  "signs", "seals", and "is stored in".
 - Boundaries the reader must respect, such as trust zones, custody, or an air gap, appear as drawn boundaries.
 - Irreversible steps are marked, and every failure path ends in a defined state.
-- Names match the text and the code beside the diagram.
 - Alt text or one sentence of prose states what the diagram must show.
 
 ## 7. Plan, Draw, and Check
 
 Before drawing, state the plan in one line: the reader's question, the view, the notation, and any split. When the
 user can answer, let them redirect it; otherwise note the plan beside the result. After drawing, look at the
-rendered image, not only the source. The diagram is done when the rendered image answers the question from step 1
-and every rule in step 6 holds.
+rendered image, not only the source.
+
+A plan is done when it names the reader's question, the source, the view, the destination, and any split. A drawn
+diagram is done when its rendered image answers that question at its published size.

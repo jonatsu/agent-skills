@@ -1,0 +1,4 @@
+# Inventory of test devices
+devices:
+  - name: bench-1
+    address: 192.0.2.10

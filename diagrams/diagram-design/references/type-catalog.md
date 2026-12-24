@@ -1,9 +1,10 @@
 # Diagram Type Catalog
 
-Every diagram type, grouped by family, with what it shows and the Mermaid and PlantUML forms that draw it. A dash
-means the notation has no native form. Hand-laid SVG (`svg-diagrams`) can draw every type, and draw.io can draw any
-of them by hand. The notation columns were read from Mermaid 13.0.0 and PlantUML 1.2026.10; a newer release may
-add types.
+Diagram types grouped by family, with what each shows and the documented Mermaid and PlantUML forms that draw it. A
+dash means the notation has no native form. Hand-laid SVG (`svg-diagrams`) can draw every type, and draw.io can draw
+any of them by hand. The notation columns were read from Mermaid 13.0.0 and PlantUML 1.2026.10. Check support in the
+destination's renderer version: an older Mermaid needs the `-beta` header of a newer type, such as
+`architecture-beta` or `swimlane-beta`, and lacks some types entirely.
 
 ## Contents
 
@@ -29,7 +30,7 @@ add types.
 | Data platform integration | Sources, the core platform, and consumers | `flowchart`, `architecture` | component |
 | Layer stack | Stacked layers, each with what it carries, such as a chain of trust | `block` | — |
 | Exploded view | The parts of one object pulled apart along one axis | — | — |
-| Plan view | One floor or site seen from above at an angle | — | — |
+| Axonometric plan | One floor or site seen from above at an angle | — | — |
 
 ## 2. Behaviour and Process
 
@@ -91,7 +92,8 @@ add types.
 | -- | -- | -- | -- |
 | Bar | Quantities compared across categories | `xychart` | `@startchart` |
 | Line | Trends over time, change between two states, or rank movement | `xychart` | `@startchart` |
-| Scatter | Correlation or distribution of values, including bubble and box plot | — | — |
+| Scatter | Paired numeric observations shown as points, including bubble and box plot variants | — | `@startchart` |
+| Pie | Shares of one whole, for a few parts | `pie` | — |
 | Waterfall | A start total bridged to an end total by signed contributions | — | — |
 | Treemap | Part of a whole where relative size is the story | `treemap` | — |
 | Heatmap | A value per cell of a cross-table | — | — |

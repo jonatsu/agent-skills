@@ -1,6 +1,6 @@
 ---
 name: mermaid-diagrams
-description: Create and edit diagrams in Mermaid syntax, kept as text in Markdown or rendered to images, including class, sequence, flowchart, entity-relationship, C4, architecture, state, git graph, Gantt, and pie diagrams. Use when a request names Mermaid, a Markdown file holds a Mermaid block to write or fix, or Mermaid is the chosen notation. Not for choosing what to diagram or in which notation (diagram-design), or draw.io files (drawio-diagrams).
+description: Create and edit diagrams in Mermaid syntax, kept as text in Markdown or rendered to images, including class, sequence, flowchart, entity-relationship, C4, architecture, state, git graph, Gantt, and pie diagrams. Use when Mermaid is requested or already chosen, or when writing, fixing, rendering, or checking a `.mmd` file or a Mermaid block. Not for choosing what to diagram or in which notation (diagram-design), or draw.io files (drawio-diagrams).
 license: MIT
 metadata:
   author: Leonardo Flores
