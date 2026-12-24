@@ -295,12 +295,13 @@ procedure and an agent from `AGENTS.md` to the guidance for the same task. Raise
 Mermaid lays out large diagrams and complex interactions badly: state machines with composite or concurrent states,
 and sequences with many participants and branches. Some projects also need PlantUML, linked from docs as a committed
 `.puml` source beside its rendered SVG, and hand-laid SVG for presentation-grade diagrams. The `diagrams/` group
-holds `mermaid-diagrams`, `drawio-diagrams`, the `diagram-design` hub, and `plantuml-diagrams`. What remains, in
-order:
+holds `mermaid-diagrams`, `drawio-diagrams`, the `diagram-design` hub, `plantuml-diagrams`, and `svg-diagrams`,
+which so far carries the shared drawing rules and the storage map. What remains, in order:
 
-1. `svg-diagrams`, starting from a thin slice: `.svg` as the edited file, one template, the drawing checklist, and a
-   working preview. Then come the type references by family, a new storage-map type among the first. The exporters
-   and importers wait until a real conversion needs them; animation and the exploration document stay out.
+1. The other `svg-diagrams` types, by family, each as a reference adapted from the upstream type guide: first the
+   layer stack with a side column per attribute (the chain of trust), then the architecture and deployment family with
+   air-gap and "attached only while signing" states. The exporters and importers wait until a real conversion needs
+   them; animation and the exploration document stay out.
 2. A draft for the "Documents" section of agent-setup's shared Markdown rule. Today it says to use Mermaid and sends
    a bad Mermaid layout straight to draw.io.
 
@@ -327,6 +328,17 @@ a table, a diagram generated from source data, and one linked figure exported to
 
 Done when the four skills live in `diagrams/`, each passes its evals, and the shared Markdown rule routes to
 `diagram-design`. Raised 2026-12-24.
+
+## Relative Sizes Instead of Fixed Pixels
+
+Several skills give sizes as fixed pixel values: `svg-diagrams` sets 12 to 20px text and 4px grids, and the
+`plantuml-diagrams`, `drawio-diagrams`, and `mermaid-diagrams` references set font and spacing sizes in pixels too.
+A fixed pixel size reads differently on different screens and page widths, so I want each skill to use relative
+units, such as `em` or `rem`, wherever its medium honours them. Go through every pixel value in every skill, and
+decide per medium what actually scales. An SVG shown as an image scales every unit, `em` included, with its
+`viewBox` and ignores the reader's font settings, so there the lever may be the canvas width against the page
+column instead. Accessibility guidance such as WCAG 1.4.4 (resize text) and 1.4.12 (text spacing) sets the bar.
+Closes when each skill states its sizes in the units its medium scales, or says why pixels stay. Raised 2026-12-24.
 
 ## Gaps in Existing Skills
 
