@@ -21,7 +21,8 @@ or adapt, it is the right one.
 | [`c-and-cpp/`](c-and-cpp/) | C and C++ style and testing |
 | [`shell-scripting/`](shell-scripting/) | Bash and portable POSIX sh scripts |
 | [`ui-ux-design/`](ui-ux-design/) | Command-line interface design, usability, and accessibility |
-| [`documentation/`](documentation/) | Documentation, Markdown rewrapping, diagrams in Mermaid and draw.io, and document conversion |
+| [`documentation/`](documentation/) | Documentation, Markdown rewrapping, and document conversion |
+| [`diagrams/`](diagrams/) | Diagrams in Mermaid and draw.io |
 | [`writing/`](writing/) | Plain-language prose |
 | [`research/`](research/) | Exhaustive research from external sources |
 | [`version-control/`](version-control/) | Git commits and recovery, history investigation, worktrees, and GitHub operations |
