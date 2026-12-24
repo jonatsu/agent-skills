@@ -23,7 +23,8 @@ with phases and grouped participants, timing diagrams, and C4 or deployment view
 - Link the SVG from the document by its path relative to the document, with alt text that states what the diagram
   shows, such as "Update install: stage, verify, write, switch, reboot, confirm".
 - Put shared styling and shared participant declarations in an included file, such as `styles/common.iuml`. Every
-  view of one system then shares its names, order, and colours.
+  view of one system then shares its names, order, and colours. Changing an included file changes every diagram
+  that includes it, so render and check all of them.
 - Commit SVG, not PNG, unless a consumer needs a raster image.
 
 ## 2. Write the Diagram
@@ -42,6 +43,8 @@ Read the reference for the diagram family before writing it:
 
 These rules hold in every diagram:
 
+- For who acts at each step and where work changes hands, draw an activity diagram with one swimlane per actor; a
+  sequence diagram shows the messages between them instead.
 - Declare participants, components, or states at the top, in reading order, so a set of views keeps one order.
 - Give one or two focal elements the accent colour, and keep the rest neutral.
 - When a diagram has more than one kind of edge, give each kind its own line style, and name each kind in a

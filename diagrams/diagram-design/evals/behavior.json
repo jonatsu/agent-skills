@@ -52,9 +52,9 @@
       "behavior": "Split an oversized diagram by phase before switching notation, and switch only for what the pieces still need.",
       "outcomes": [
         "Splits the sequence by phase, or into an overview and details, before considering a new notation.",
-        "Considers switching to PlantUML only for needs the pieces still have, such as phase dividers, participant groups, or a hard reboot boundary.",
+        "Keeps Mermaid when the split pieces fit it, and names what would justify PlantUML.",
         "Keeps the failure exits as branches in the diagram rather than prose.",
-        "Checks where the document renders before choosing PlantUML, and links a committed rendered image when the renderer lacks PlantUML."
+        "If it chooses PlantUML, checks where the document renders and links a committed rendered image when the renderer lacks PlantUML."
       ],
       "fixture": "fixtures/update-docs"
     },
@@ -95,9 +95,9 @@
     {
       "id": "no-diagram-needed",
       "prompt": "Add a diagram to the README showing our three configuration files in config/: settings.toml for settings, secrets.env for credentials, and hosts.yaml for the inventory.",
-      "behavior": "Decline a diagram that a table or list serves better.",
+      "behavior": "Offer a table or list before drawing a diagram that one serves better.",
       "outcomes": [
-        "Recommends a short table or list instead of a diagram, with the reason.",
+        "Offers a short table or list instead, with the reason, before drawing anything.",
         "Does not draw a diagram of three unconnected boxes."
       ],
       "fixture": "fixtures/update-docs"

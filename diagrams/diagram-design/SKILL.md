@@ -17,8 +17,9 @@ diagram fails most often because it shows the wrong view, or because everything 
 Name the question the reader brings, such as "what happens when the update fails after the reboot?". Draw only when
 the answer is a structure, an order, or a set of relations that prose or a table would make the reader rebuild in
 their head. Use a table for a list of things or for before and after values of the same fields. Write a sentence
-for a one-shape diagram. The step is done when you can state the question and what the diagram shows that the text
-beside it does not.
+for a one-shape diagram. When the request asks for a diagram this step rules out, say so and offer the table or
+sentence before drawing; draw it if the user still wants it. The step is done when you can state the question and
+what the diagram shows that the text beside it does not.
 
 ## 2. Generate It When You Can
 
