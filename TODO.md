@@ -290,6 +290,55 @@ table.
 Close when `documentation-architecture` guides a new contributor from the README to the right
 procedure and an agent from `AGENTS.md` to the guidance for the same task. Raised 2026-12-11.
 
+## Diagram Skills Restructure
+
+Mermaid lays out large diagrams and complex interactions badly: state machines with composite or concurrent states,
+and sequences with many participants and branches. Some projects also need PlantUML, linked from docs as a committed
+`.puml` source beside its rendered SVG, and hand-laid SVG for presentation-grade diagrams. A new `diagrams/` group
+holds the diagram skills, in this order:
+
+1. Move `mermaid-diagrams` and `drawio-diagrams` from `documentation/` into `diagrams/`, names unchanged. Their tests
+   find them by name.
+2. `diagram-design`, the hub. It decides whether a diagram earns its place, whether it can be generated from its
+   source of truth, which type fits, and which notation, by where the diagram renders. Its rules cover splitting by
+   phase before switching notation, small multiples with a shared order and scale for comparing alternatives, and an
+   overview plus linked views with shared names, colours, and positions when a reader must cross more than two
+   dimensions. Every diagram also needs alt text or a prose summary. Its type catalog stays short: what each type
+   shows and which notations draw it.
+3. `plantuml-diagrams`, after a proof of rendering from a container, pinned by image digest, with no network and a
+   read-only input mount. Its check re-renders into a temporary file and fails when the committed SVG is missing or
+   differs. The script's tests use a fake renderer, so `just check` needs no container engine. The routing edits to
+   `mermaid-diagrams` land with it.
+4. `svg-diagrams`, starting from a thin slice: `.svg` as the edited file, one template, the drawing checklist, and a
+   working preview. Then come the type references by family, a new storage-map type among the first. The exporters
+   and importers wait until a real conversion needs them; animation and the exploration document stay out.
+5. A draft for the "Documents" section of agent-setup's shared Markdown rule. Today it says to use Mermaid and sends
+   a bad Mermaid layout straight to draw.io.
+
+`diagram-design` and `svg-diagrams` adapt the MIT-licensed
+[diagram-design](https://github.com/cathrynlavery/diagram-design) skill at commit `aadb0331`. Each carries its own
+`ATTRIBUTIONS.md`, the upstream licence, and the notices of every icon set it keeps. The adaptation drops the
+upstream branding and onboarding gate, its client profiles, the issue reporter, the MCP server, and the example
+gallery.
+
+The eval cases come from embedded Linux secure-boot and A/B-update work, described generically:
+
+- an A/B update install sequence of about 10 participants and 30 messages across a reboot (PlantUML);
+- seven alternative boot-security designs compared as small multiples (hub, PlantUML);
+- an A/B boot-slot state machine with an attempt counter and a concurrent update lock (PlantUML);
+- a chain of trust of about 7 stages with each verifier, key, and key location (SVG layer stack);
+- a storage layout of 12 to 15 partitions from KiB to GiB, drawn to scale (SVG storage map);
+- a key and certificate hierarchy in custody zones that reviewers edit (draw.io);
+- a release pipeline across four actors with an air gap (PlantUML swimlanes);
+- a provisioning sequence Mermaid still handles, as a control (Mermaid);
+- the chain of trust, keys, and storage joined in one overview with linked detail views (SVG plus PlantUML).
+
+More cases still to write: deadlines with units in a timing diagram, a failure tree routed to an activity diagram or
+a table, a diagram generated from source data, and one linked figure exported to DOCX or PDF.
+
+Done when the four skills live in `diagrams/`, each passes its evals, and the shared Markdown rule routes to
+`diagram-design`. Raised 2026-12-24.
+
 ## Gaps in Existing Skills
 
 Each part is missing material in a skill that exists, with the sources to fill it from.
