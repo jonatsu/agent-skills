@@ -1,0 +1,19 @@
+@startuml
+participant "Update client" as C
+participant "Inactive slot" as S
+participant "Bootloader env" as E
+participant Bootloader as B
+participant "Health check" as H
+
+== Write ==
+C -> S : write kernel and root filesystem
+C -> S : verify written hashes
+== Switch ==
+C -> E : set boot target to new slot
+== Reboot ==
+B -> E : read boot target
+B -> S : boot new slot
+== Confirm ==
+S -> H : start health check
+H -> E : mark slot good
+@enduml

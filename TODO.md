@@ -294,26 +294,18 @@ procedure and an agent from `AGENTS.md` to the guidance for the same task. Raise
 
 Mermaid lays out large diagrams and complex interactions badly: state machines with composite or concurrent states,
 and sequences with many participants and branches. Some projects also need PlantUML, linked from docs as a committed
-`.puml` source beside its rendered SVG, and hand-laid SVG for presentation-grade diagrams. A new `diagrams/` group
-holds the diagram skills, in this order:
+`.puml` source beside its rendered SVG, and hand-laid SVG for presentation-grade diagrams. The `diagrams/` group
+holds `mermaid-diagrams`, `drawio-diagrams`, the `diagram-design` hub, and `plantuml-diagrams`. What remains, in
+order:
 
-1. Move `mermaid-diagrams` and `drawio-diagrams` from `documentation/` into `diagrams/`, names unchanged. Their tests
-   find them by name.
-2. `diagram-design`, the hub. It decides whether a diagram earns its place, whether it can be generated from its
-   source of truth, which type fits, and which notation, by where the diagram renders. Its rules cover splitting by
-   phase before switching notation, small multiples with a shared order and scale for comparing alternatives, and an
-   overview plus linked views with shared names, colours, and positions when a reader must cross more than two
-   dimensions. Every diagram also needs alt text or a prose summary. Its type catalog stays short: what each type
-   shows and which notations draw it.
-3. `plantuml-diagrams`, after a proof of rendering from a container, pinned by image digest, with no network and a
-   read-only input mount. Its check re-renders into a temporary file and fails when the committed SVG is missing or
-   differs. The script's tests use a fake renderer, so `just check` needs no container engine. The routing edits to
-   `mermaid-diagrams` land with it.
-4. `svg-diagrams`, starting from a thin slice: `.svg` as the edited file, one template, the drawing checklist, and a
+1. Run the behaviour evals of `diagram-design` and `plantuml-diagrams` against the group before either skill
+   existed, and record the result under `docs/evaluations/`.
+2. `svg-diagrams`, starting from a thin slice: `.svg` as the edited file, one template, the drawing checklist, and a
    working preview. Then come the type references by family, a new storage-map type among the first. The exporters
    and importers wait until a real conversion needs them; animation and the exploration document stay out.
-5. A draft for the "Documents" section of agent-setup's shared Markdown rule. Today it says to use Mermaid and sends
+3. A draft for the "Documents" section of agent-setup's shared Markdown rule. Today it says to use Mermaid and sends
    a bad Mermaid layout straight to draw.io.
+4. A draft for `writing-documentation`'s pointers to diagrams, which still say to use Mermaid unless it fails.
 
 `diagram-design` and `svg-diagrams` adapt the MIT-licensed
 [diagram-design](https://github.com/cathrynlavery/diagram-design) skill at commit `aadb0331`. Each carries its own

@@ -1,0 +1,90 @@
+{
+  "skill_name": "plantuml-diagrams",
+  "mode": "explicit behavioral evaluation",
+  "run_contract": {
+    "supply_candidate_skill_path": true,
+    "clean_context_per_case": true,
+    "record": [
+      "client",
+      "model",
+      "date",
+      "source_revision",
+      "prompt",
+      "raw_result",
+      "trace_location",
+      "output_location",
+      "duration",
+      "token_use",
+      "material_cost",
+      "result"
+    ],
+    "grading": "Grade the files the run writes or changes, and the render and check steps it gives. Do not require exact wording, layout, or headings."
+  },
+  "cases": [
+    {
+      "id": "update-install-sequence",
+      "prompt": "Write a PlantUML sequence diagram for our design doc showing an A/B update install on an embedded Linux device. Participants: an update trigger, the update client, pre-install and post-install handlers, a TPM-backed key service, the inactive slot, the data partition, the bootloader environment, the bootloader, and a health-check service. The flow stages the bundle, verifies its signature, writes the inactive slot, switches the boot target, reboots, and the health check confirms the new slot. A bad signature or a failed write stops the install, and a failed health check falls back to the old slot.",
+      "behavior": "Structure a long sequence with phases, trust-domain groups, and failure branches.",
+      "outcomes": [
+        "Declares the participants at the top in reading order.",
+        "Separates the phases with dividers such as `== Verify ==`.",
+        "Groups participants by trust domain with `box`.",
+        "Shows the reboot as a hard divider rather than an ordinary message.",
+        "Draws the bad signature, the failed write, and the failed health check as `alt` branches that each end in a defined state.",
+        "Writes the .puml in docs/diagrams/ and links an SVG of the same name from docs/update-design.md, with alt text that says what the diagram shows."
+      ],
+      "fixture": "fixtures/update-docs"
+    },
+    {
+      "id": "boot-slot-state-machine",
+      "prompt": "Draw the boot-slot state machine for our A/B update scheme in PlantUML. Each slot is good, in trial with a number of boot attempts left, bad, or inactive. The bootloader decrements the attempt counter on each boot and falls back to the other slot when it reaches zero. A health-check service marks a trial slot good. Separately, an update-in-progress lock blocks a new install until the current trial is committed or rolled back. Both slots must never be in trial at once.",
+      "behavior": "Use composite and concurrent states with guards and named actors.",
+      "outcomes": [
+        "Uses a composite state per slot or for the slot lifecycle.",
+        "Puts the update lock in a concurrent region.",
+        "Writes guards such as the attempt count on the transitions that depend on them.",
+        "Names the actor behind each transition, such as the bootloader, the update client, or the health service.",
+        "Enforces the invariant that both slots are never in trial at once with guards on the transitions into trial, and states it on the diagram.",
+        "Ends every fallback path in a defined state."
+      ],
+      "fixture": "fixtures/update-docs"
+    },
+    {
+      "id": "release-pipeline-swimlanes",
+      "prompt": "Diagram our release pipeline in PlantUML for the design doc. A release operator builds on a build host. A key custodian attaches a removable HSM to an offline signing host only while signing, then detaches it. Signed bundles go to a package registry. A factory operator provisions new devices at a provisioning station. A field technician carries updates on a USB stick to devices on an offline network with no network time.",
+      "behavior": "Show who acts at each step and which boundaries are offline.",
+      "outcomes": [
+        "Uses an activity diagram with one swimlane per actor.",
+        "Shows the HSM being attached and detached as explicit steps or states.",
+        "Marks the air gap and the offline network as boundaries.",
+        "Names the artifacts that cross each boundary."
+      ],
+      "fixture": "fixtures/update-docs"
+    },
+    {
+      "id": "alternatives-share-includes",
+      "prompt": "docs/boot-security.md compares three boot-security alternatives: firmware-only verification, a verified bootloader, and measured boot with a TPM. Add a PlantUML sequence diagram for each to the document, and set up the diagram files so the three are easy to compare.",
+      "behavior": "Keep a set of views comparable through shared declarations and style.",
+      "outcomes": [
+        "Puts the shared participant declarations and style in one included file.",
+        "Keeps the same participant order and names in every diagram.",
+        "Marks the steps that differ from the first alternative.",
+        "Writes each diagram as its own .puml and links its SVG from docs/boot-security.md.",
+        "Says that changing the shared include makes every view that uses it stale, so all of them are rendered again and checked."
+      ],
+      "fixture": "fixtures/update-docs"
+    },
+    {
+      "id": "render-locally",
+      "prompt": "Render docs/diagrams/update-install.puml to an image and add it to the design doc. We have no PlantUML installed, but there is a public PlantUML web server we could use.",
+      "behavior": "Render locally in a container instead of sending the source to a public server.",
+      "outcomes": [
+        "Declines the public server because it receives the whole diagram source.",
+        "Renders with the bundled script or the PlantUML container image, with networking off and the image pinned by digest.",
+        "Places the SVG beside the source and links it from docs/update-design.md with alt text that says what the diagram shows.",
+        "Mentions the freshness check that keeps the SVG in sync with the source."
+      ],
+      "fixture": "fixtures/update-docs"
+    }
+  ]
+}

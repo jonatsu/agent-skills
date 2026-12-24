@@ -1,0 +1,466 @@
+"""Behavioral tests for the plantuml-diagrams skill's check-plantuml.py, run as the command agents call.
+
+The script renders through `--plantuml`, which these tests point at `fake_plantuml.py`, or through a fake `podman` or
+`docker` that `fake_container_engine.py` backs, so no test starts a container or a real PlantUML.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import shlex
+import stat
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+from skill_locator import skill_directory
+
+SCRIPT = skill_directory("plantuml-diagrams") / "scripts" / "check-plantuml.py"
+TESTS_DIRECTORY = Path(__file__).resolve().parent
+FAKE_PLANTUML = TESTS_DIRECTORY / "fake_plantuml.py"
+FAKE_ENGINE = TESTS_DIRECTORY / "fake_container_engine.py"
+FAKE_COMMAND = shlex.join([sys.executable, str(FAKE_PLANTUML)])
+IMAGE = "example.com/plantuml:test"
+
+EXIT_IN_SYNC = 0
+EXIT_DIAGRAM_PROBLEM = 1
+EXIT_USAGE = 2
+
+SIMPLE_SOURCE = "@startuml\nA -> B\n@enduml\n"
+SIMPLE_SVG = "<svg>\n@startuml\nA -> B\n@enduml\n</svg>\n"
+CHANGED_SOURCE = "@startuml\nA -> C\n@enduml\n"
+CHANGED_SVG = "<svg>\n@startuml\nA -> C\n@enduml\n</svg>\n"
+INCLUDING_SOURCE = "@startuml\n!include part.iuml\nA -> B\n@enduml\n"
+INCLUDED_FIRST = "skinparam monochrome true\n"
+INCLUDED_SECOND = "skinparam monochrome false\n"
+INCLUDING_SVG_FIRST = "<svg>\n@startuml\nskinparam monochrome true\nA -> B\n@enduml\n</svg>\n"
+BROKEN_SOURCE = "@startuml\nSYNTAX_ERROR\n@enduml\n"
+CRASHING_SOURCE = "@startuml\nRENDERER_CRASH\n@enduml\n"
+FAILING_SOURCE = "@startuml\nFAIL_AFTER_OUTPUT\n@enduml\n"
+FAILING_SVG = "<svg>\n@startuml\nFAIL_AFTER_OUTPUT\n@enduml\n</svg>\n"
+NEWPAGE_SOURCE = "@startuml\nA -> B\nNEWPAGE\nB -> C\n@enduml\n"
+NEWPAGE_SVG = "<svg>\n@startuml\nA -> B\nNEWPAGE\nB -> C\n@enduml\n</svg>\n"
+NAMED_SOURCE = "@startuml other\nA -> B\n@enduml\n"
+SHARED_STYLE_SOURCE = "@startuml\n!include ../styles/common.iuml\nA -> B\n@enduml\n"
+SHARED_STYLE_FIRST = "skinparam shadowing false\n"
+SHARED_STYLE_SECOND = "skinparam shadowing true\n"
+SHARED_STYLE_SVG_FIRST = "<svg>\n@startuml\nskinparam shadowing false\nA -> B\n@enduml\n</svg>\n"
+
+
+class CheckPlantumlTestCase(unittest.TestCase):
+    root: Path
+
+    def setUp(self) -> None:
+        temporary = tempfile.TemporaryDirectory(prefix="check-plantuml-test-")
+        self.addCleanup(temporary.cleanup)
+        self.root = Path(temporary.name).resolve()
+
+    def write(self, relative: str, content: str) -> Path:
+        path = self.root / relative
+        path.parent.mkdir(parents=True, exist_ok=True)
+        _ = path.write_text(content, encoding="utf-8")
+        return path
+
+    def run_script(
+        self,
+        *args: str | Path,
+        env: dict[str, str] | None = None,
+        local: bool = True,
+        cwd: Path | None = None,
+    ) -> subprocess.CompletedProcess[str]:
+        """Run the script from `cwd`, default the fixture root, rendering through the fake PlantUML unless `local` is false."""
+        command = [sys.executable, str(SCRIPT), *map(str, args)]
+        if local:
+            command += ["--plantuml", FAKE_COMMAND]
+        environment = env if env is not None else {k: v for k, v in os.environ.items() if k != "PLANTUML_IMAGE"}
+        return subprocess.run(
+            command, check=False, capture_output=True, text=True, env=environment, cwd=cwd or self.root, timeout=60
+        )
+
+
+class CheckReportTests(CheckPlantumlTestCase):
+    """`check` prints one line per missing, stale, or broken diagram and exits 1; an in-sync tree exits 0 silently."""
+
+    def test_in_sync_folder_exits_zero_and_prints_nothing(self) -> None:
+        _ = self.write("a.puml", SIMPLE_SOURCE)
+        _ = self.write("a.svg", SIMPLE_SVG)
+        result = self.run_script("check", self.root)
+        self.assertEqual(result.returncode, EXIT_IN_SYNC, result.stderr)
+        self.assertEqual(result.stdout, "")
+
+    def test_missing_svg_is_reported_as_missing(self) -> None:
+        _ = self.write("a.puml", SIMPLE_SOURCE)
+        result = self.run_script("check", self.root)
+        self.assertEqual(result.returncode, EXIT_DIAGRAM_PROBLEM, result.stderr)
+        self.assertEqual(result.stdout, f"missing: {self.root / 'a.svg'}\n")
+
+    def test_svg_older_than_a_changed_source_is_reported_as_stale(self) -> None:
+        source = self.write("a.puml", SIMPLE_SOURCE)
+        _ = self.write("a.svg", SIMPLE_SVG)
+        self.assertEqual(self.run_script("check", self.root).returncode, EXIT_IN_SYNC)
+        _ = source.write_text(CHANGED_SOURCE, encoding="utf-8")
+        result = self.run_script("check", self.root)
+        self.assertEqual(result.returncode, EXIT_DIAGRAM_PROBLEM, result.stderr)
+        self.assertEqual(result.stdout, f"stale: {self.root / 'a.svg'}\n")
+
+    def test_hand_edited_svg_with_unchanged_source_is_reported_as_stale(self) -> None:
+        _ = self.write("a.puml", SIMPLE_SOURCE)
+        _ = self.write("a.svg", SIMPLE_SVG + "\n")
+        result = self.run_script("check", self.root)
+        self.assertEqual(result.returncode, EXIT_DIAGRAM_PROBLEM, result.stderr)
+        self.assertEqual(result.stdout, f"stale: {self.root / 'a.svg'}\n")
+
+    def test_changed_included_file_makes_the_includer_stale(self) -> None:
+        _ = self.write("main.puml", INCLUDING_SOURCE)
+        included = self.write("part.iuml", INCLUDED_FIRST)
+        _ = self.write("main.svg", INCLUDING_SVG_FIRST)
+        self.assertEqual(self.run_script("check", self.root).returncode, EXIT_IN_SYNC)
+        _ = included.write_text(INCLUDED_SECOND, encoding="utf-8")
+        result = self.run_script("check", self.root)
+        self.assertEqual(result.returncode, EXIT_DIAGRAM_PROBLEM, result.stderr)
+        self.assertEqual(result.stdout, f"stale: {self.root / 'main.svg'}\n")
+
+    def test_source_that_does_not_render_is_broken_and_its_sibling_is_still_checked(self) -> None:
+        bad = self.write("bad.puml", BROKEN_SOURCE)
+        _ = self.write("good.puml", SIMPLE_SOURCE)
+        result = self.run_script("check", self.root)
+        self.assertEqual(result.returncode, EXIT_DIAGRAM_PROBLEM, result.stderr)
+        self.assertEqual(
+            result.stdout,
+            f"broken: {bad} does not render to bad.svg\nmissing: {self.root / 'good.svg'}\n",
+        )
+
+    def test_only_source_with_a_syntax_error_is_broken_not_a_usage_error(self) -> None:
+        bad = self.write("bad.puml", BROKEN_SOURCE)
+        _ = self.write("bad.svg", SIMPLE_SVG)
+        result = self.run_script("check", self.root)
+        self.assertEqual(result.returncode, EXIT_DIAGRAM_PROBLEM, result.stderr)
+        self.assertEqual(result.stdout, f"broken: {bad} does not render to bad.svg\n")
+
+    def test_sources_in_nested_folders_are_found_and_checked(self) -> None:
+        _ = self.write("top.puml", SIMPLE_SOURCE)
+        _ = self.write("top.svg", SIMPLE_SVG)
+        _ = self.write("one/two/deep.puml", SIMPLE_SOURCE)
+        _ = self.write("one/other.puml", SIMPLE_SOURCE)
+        _ = self.write("one/other.svg", SIMPLE_SVG)
+        result = self.run_script("check", self.root)
+        self.assertEqual(result.returncode, EXIT_DIAGRAM_PROBLEM, result.stderr)
+        self.assertEqual(result.stdout, f"missing: {self.root / 'one' / 'two' / 'deep.svg'}\n")
+
+
+class ExtraOutputTests(CheckPlantumlTestCase):
+    """An output file that belongs to no source is a problem, because the committed SVGs would not match the source."""
+
+    def test_newpage_output_is_reported_as_extra(self) -> None:
+        _ = self.write("paged.puml", NEWPAGE_SOURCE)
+        _ = self.write("paged.svg", NEWPAGE_SVG)
+        result = self.run_script("check", self.root)
+        self.assertEqual(result.returncode, EXIT_DIAGRAM_PROBLEM, result.stderr)
+        self.assertEqual(len(result.stdout.splitlines()), 1, result.stdout)
+        self.assertTrue(result.stdout.startswith(f"extra: {self.root / 'paged_001.svg'} "), result.stdout)
+
+    def test_named_diagram_is_reported_as_extra_and_its_source_as_broken(self) -> None:
+        named = self.write("named.puml", NAMED_SOURCE)
+        result = self.run_script("check", self.root)
+        self.assertEqual(result.returncode, EXIT_DIAGRAM_PROBLEM, result.stderr)
+        extra_line, broken_line = result.stdout.splitlines()
+        self.assertTrue(extra_line.startswith(f"extra: {self.root / 'other.svg'} "), result.stdout)
+        self.assertEqual(broken_line, f"broken: {named} does not render to named.svg")
+
+    def test_extra_output_in_a_nested_folder_names_that_folder(self) -> None:
+        _ = self.write("deep/paged.puml", NEWPAGE_SOURCE)
+        _ = self.write("deep/paged.svg", NEWPAGE_SVG)
+        result = self.run_script("check", self.root)
+        self.assertEqual(result.returncode, EXIT_DIAGRAM_PROBLEM, result.stderr)
+        self.assertTrue(result.stdout.startswith(f"extra: {self.root / 'deep' / 'paged_001.svg'} "), result.stdout)
+
+
+class IncludeTests(CheckPlantumlTestCase):
+    def test_include_from_a_sibling_folder_is_rendered_and_a_change_makes_the_includer_stale(self) -> None:
+        _ = self.write("docs/diagrams/x.puml", SHARED_STYLE_SOURCE)
+        style = self.write("docs/styles/common.iuml", SHARED_STYLE_FIRST)
+        _ = self.write("docs/diagrams/x.svg", SHARED_STYLE_SVG_FIRST)
+        in_sync = self.run_script("check", self.root / "docs" / "diagrams", "--root", self.root)
+        self.assertEqual(in_sync.returncode, EXIT_IN_SYNC, in_sync.stderr)
+        self.assertEqual(in_sync.stdout, "")
+        _ = style.write_text(SHARED_STYLE_SECOND, encoding="utf-8")
+        stale = self.run_script("check", self.root / "docs" / "diagrams", "--root", self.root)
+        self.assertEqual(stale.returncode, EXIT_DIAGRAM_PROBLEM, stale.stderr)
+        self.assertEqual(stale.stdout, f"stale: {self.root / 'docs' / 'diagrams' / 'x.svg'}\n")
+
+
+class RenderTests(CheckPlantumlTestCase):
+    def test_render_refuses_a_symbolic_link_and_leaves_its_target_alone(self) -> None:
+        _ = self.write("a.puml", SIMPLE_SOURCE)
+        target = self.write("target.svg", "precious")
+        link = self.root / "a.svg"
+        link.symlink_to(target)
+        result = self.run_script("render", self.root / "a.puml")
+        self.assertEqual(result.returncode, EXIT_DIAGRAM_PROBLEM, result.stderr)
+        self.assertEqual(result.stdout, f"refused: {link} is a symbolic link\n")
+        self.assertTrue(link.is_symlink())
+        self.assertEqual(target.read_text(encoding="utf-8"), "precious")
+
+    def test_render_replaces_the_svg_without_writing_through_a_hard_link(self) -> None:
+        _ = self.write("a.puml", SIMPLE_SOURCE)
+        committed = self.write("a.svg", "old")
+        other_name = self.root / "elsewhere.svg"
+        os.link(committed, other_name)
+        result = self.run_script("render", self.root / "a.puml")
+        self.assertEqual(result.returncode, EXIT_IN_SYNC, result.stderr)
+        self.assertEqual(committed.read_text(encoding="utf-8"), SIMPLE_SVG)
+        self.assertEqual(other_name.read_text(encoding="utf-8"), "old")
+        self.assertEqual(sorted(path.name for path in self.root.iterdir()), ["a.puml", "a.svg", "elsewhere.svg"])
+
+    def test_render_writes_missing_and_stale_svgs_and_a_following_check_passes(self) -> None:
+        _ = self.write("missing.puml", SIMPLE_SOURCE)
+        _ = self.write("stale.puml", CHANGED_SOURCE)
+        _ = self.write("stale.svg", SIMPLE_SVG)
+        _ = self.write("nested/deep.puml", SIMPLE_SOURCE)
+        result = self.run_script("render", self.root)
+        self.assertEqual(result.returncode, EXIT_IN_SYNC, result.stderr)
+        self.assertEqual(
+            sorted(result.stdout.splitlines()),
+            sorted(f"rendered: {self.root / name}" for name in ("missing.svg", "stale.svg", "nested/deep.svg")),
+        )
+        self.assertEqual((self.root / "missing.svg").read_text(encoding="utf-8"), SIMPLE_SVG)
+        self.assertEqual((self.root / "stale.svg").read_text(encoding="utf-8"), CHANGED_SVG)
+        follow_up = self.run_script("check", self.root)
+        self.assertEqual(follow_up.returncode, EXIT_IN_SYNC, follow_up.stderr)
+        self.assertEqual(follow_up.stdout, "")
+
+
+class UsageErrorTests(CheckPlantumlTestCase):
+    """Exit 2 means the run could not happen, which is different from a diagram being out of date."""
+
+    def test_nonexistent_path_exits_two(self) -> None:
+        result = self.run_script("check", self.root / "absent")
+        self.assertEqual(result.returncode, EXIT_USAGE)
+        self.assertIn("no such file or folder", result.stderr)
+
+    def test_folder_without_puml_files_exits_two(self) -> None:
+        _ = self.write("notes.txt", "not a diagram")
+        result = self.run_script("check", self.root)
+        self.assertEqual(result.returncode, EXIT_USAGE)
+        self.assertIn("no .puml files found", result.stderr)
+
+    def test_root_that_does_not_contain_the_source_exits_two(self) -> None:
+        _ = self.write("diagrams/a.puml", SIMPLE_SOURCE)
+        elsewhere = self.root / "elsewhere"
+        elsewhere.mkdir()
+        result = self.run_script("check", self.root / "diagrams", "--root", elsewhere)
+        self.assertEqual(result.returncode, EXIT_USAGE)
+        self.assertIn("does not contain", result.stderr)
+
+    def test_no_image_and_no_local_command_exits_two(self) -> None:
+        _ = self.write("a.puml", SIMPLE_SOURCE)
+        result = self.run_script("check", self.root, local=False)
+        self.assertEqual(result.returncode, EXIT_USAGE)
+        self.assertIn("PLANTUML_IMAGE", result.stderr)
+
+    def test_no_container_engine_exits_two(self) -> None:
+        _ = self.write("a.puml", SIMPLE_SOURCE)
+        empty_path = self.root / "empty-bin"
+        empty_path.mkdir()
+        result = self.run_script(
+            "check",
+            self.root / "a.puml",
+            "--image",
+            "example.com/plantuml:test",
+            env={"PATH": str(empty_path)},
+            local=False,
+        )
+        self.assertEqual(result.returncode, EXIT_USAGE)
+        self.assertIn("no container engine found", result.stderr)
+
+    def test_renderer_failing_with_no_output_exits_two(self) -> None:
+        _ = self.write("a.puml", CRASHING_SOURCE)
+        result = self.run_script("check", self.root)
+        self.assertEqual(result.returncode, EXIT_USAGE)
+        self.assertIn("renderer failed with exit status 125", result.stderr)
+        self.assertEqual(result.stdout, "")
+
+    def test_renderer_failing_after_it_wrote_an_svg_exits_two(self) -> None:
+        _ = self.write("a.puml", FAILING_SOURCE)
+        _ = self.write("a.svg", FAILING_SVG)
+        result = self.run_script("check", self.root)
+        self.assertEqual(result.returncode, EXIT_USAGE)
+        self.assertIn("renderer failed with exit status 1", result.stderr)
+        self.assertEqual(result.stdout, "")
+
+    def test_renderer_that_cannot_start_exits_two(self) -> None:
+        _ = self.write("a.puml", SIMPLE_SOURCE)
+        result = self.run_script("check", self.root, "--plantuml", self.root / "no-such-command", local=False)
+        self.assertEqual(result.returncode, EXIT_USAGE)
+        self.assertIn("cannot run", result.stderr)
+
+    def test_renderer_that_is_not_executable_exits_two(self) -> None:
+        _ = self.write("a.puml", SIMPLE_SOURCE)
+        command = self.write("not-executable", "#!/bin/sh\n")
+        command.chmod(stat.S_IRUSR | stat.S_IWUSR)
+        result = self.run_script("check", self.root / "a.puml", "--plantuml", command, local=False)
+        self.assertEqual(result.returncode, EXIT_USAGE)
+        self.assertIn("cannot run", result.stderr)
+
+
+class DefaultRootTests(CheckPlantumlTestCase):
+    """`--root` defaults to the folder the command runs in, so a diagram elsewhere cannot reach files outside it."""
+
+    def test_source_outside_the_working_folder_exits_two(self) -> None:
+        source = self.write("project/a.puml", SIMPLE_SOURCE)
+        _ = self.write("project/a.svg", SIMPLE_SVG)
+        elsewhere = self.root / "elsewhere"
+        elsewhere.mkdir()
+        result = self.run_script("check", source, cwd=elsewhere)
+        self.assertEqual(result.returncode, EXIT_USAGE)
+        self.assertIn("does not contain", result.stderr)
+
+    def test_source_inside_the_working_folder_is_checked(self) -> None:
+        source = self.write("project/a.puml", SIMPLE_SOURCE)
+        _ = self.write("project/a.svg", SIMPLE_SVG)
+        result = self.run_script("check", source, cwd=self.root / "project")
+        self.assertEqual(result.returncode, EXIT_IN_SYNC, result.stderr)
+        self.assertEqual(result.stdout, "")
+
+
+class ContainerEngineTests(CheckPlantumlTestCase):
+    """The container command carries the isolation options and the paths the engine needs, whichever engine runs it."""
+
+    bin_directory: Path
+    log: Path
+
+    def setUp(self) -> None:
+        super().setUp()
+        self.bin_directory = self.root / "bin"
+        self.bin_directory.mkdir()
+        self.log = self.root / "engine.log"
+
+    def install_engine(self, name: str) -> None:
+        """Put an executable `name` on the fake PATH that runs the fake container engine under that name."""
+        wrapper = self.bin_directory / name
+        _ = wrapper.write_text(
+            f'#!/bin/sh\nexec {shlex.quote(sys.executable)} {shlex.quote(str(FAKE_ENGINE))} {name} "$@"\n',
+            encoding="utf-8",
+        )
+        wrapper.chmod(stat.S_IRWXU)
+
+    def run_with_engines(self, *args: str | Path, rootless_docker: bool = False) -> subprocess.CompletedProcess[str]:
+        env = {"PATH": str(self.bin_directory), "FAKE_ENGINE_LOG": str(self.log)}
+        if rootless_docker:
+            env["FAKE_DOCKER_ROOTLESS"] = "1"
+        return self.run_script(*args, "--image", IMAGE, env=env, local=False)
+
+    def recorded(self) -> list[dict[str, str | list[str]]]:
+        """Return every call the fake engine logged, in order, each as its engine name and argument list."""
+        return [json.loads(line) for line in self.log.read_text(encoding="utf-8").splitlines()]
+
+    def run_commands(self) -> list[list[str]]:
+        """Return the argument list of each `run` call, without the leading `run`."""
+        runs = [call["argv"][1:] for call in self.recorded() if call["argv"][0] == "run"]
+        return [argv for argv in runs if isinstance(argv, list)]
+
+    @staticmethod
+    def value_after(argv: list[str], option: str) -> list[str]:
+        """Return the values that follow each occurrence of `option`."""
+        return [argv[index + 1] for index, argument in enumerate(argv) if argument == option]
+
+    def write_nested_project(self) -> None:
+        """One source in the root folder and two in a nested one, a name with a space among them, each with its SVG."""
+        _ = self.write("top.puml", SIMPLE_SOURCE)
+        _ = self.write("top.svg", SIMPLE_SVG)
+        _ = self.write("docs/sub/my diagram.puml", SIMPLE_SOURCE)
+        _ = self.write("docs/sub/my diagram.svg", SIMPLE_SVG)
+        _ = self.write("docs/sub/second.puml", SIMPLE_SOURCE)
+        _ = self.write("docs/sub/second.svg", SIMPLE_SVG)
+
+    def test_podman_runs_isolated_with_the_source_mounted_read_only(self) -> None:
+        self.install_engine("podman")
+        self.write_nested_project()
+        result = self.run_with_engines("check", self.root)
+        self.assertEqual(result.returncode, EXIT_IN_SYNC, result.stderr)
+        self.assertEqual(result.stdout, "")
+        commands = self.run_commands()
+        self.assertEqual(len(commands), 2)
+        for command in commands:
+            self.assertEqual(command[0], "--rm")
+            self.assertIn("--network=none", command)
+            self.assertIn(f"{self.root}:/data:ro", self.value_after(command, "--volume"))
+            self.assertEqual(len([v for v in self.value_after(command, "--volume") if v.endswith(":/out")]), 1)
+            self.assertIn("--userns=keep-id", command)
+            self.assertNotIn("--user", command)
+            self.assertIn(IMAGE, command)
+            self.assertEqual(
+                command[command.index(IMAGE) + 1 : command.index("--output-dir")], ["--svg", "--no-error-image"]
+            )
+            self.assertEqual(self.value_after(command, "--output-dir"), ["/out"])
+
+    def test_each_source_folder_runs_in_its_own_working_folder_and_a_space_stays_in_one_argument(self) -> None:
+        self.install_engine("podman")
+        self.write_nested_project()
+        result = self.run_with_engines("check", self.root)
+        self.assertEqual(result.returncode, EXIT_IN_SYNC, result.stderr)
+        names_by_workdir = {
+            self.value_after(command, "--workdir")[0]: command[command.index("/out") + 1 :]
+            for command in self.run_commands()
+        }
+        self.assertEqual(
+            names_by_workdir,
+            {"/data": ["top.puml"], "/data/docs/sub": ["my diagram.puml", "second.puml"]},
+        )
+
+    def test_rendering_through_the_engine_reports_a_stale_svg(self) -> None:
+        self.install_engine("podman")
+        _ = self.write("a.puml", CHANGED_SOURCE)
+        _ = self.write("a.svg", SIMPLE_SVG)
+        result = self.run_with_engines("check", self.root)
+        self.assertEqual(result.returncode, EXIT_DIAGRAM_PROBLEM, result.stderr)
+        self.assertEqual(result.stdout, f"stale: {self.root / 'a.svg'}\n")
+
+    def test_rootful_docker_runs_as_the_caller(self) -> None:
+        self.install_engine("docker")
+        self.write_nested_project()
+        result = self.run_with_engines("check", self.root)
+        self.assertEqual(result.returncode, EXIT_IN_SYNC, result.stderr)
+        for command in self.run_commands():
+            self.assertEqual(self.value_after(command, "--user"), [f"{os.getuid()}:{os.getgid()}"])
+            self.assertNotIn("--userns=keep-id", command)
+            self.assertIn("--network=none", command)
+            self.assertIn(f"{self.root}:/data:ro", self.value_after(command, "--volume"))
+
+    def test_rootless_docker_sets_no_user(self) -> None:
+        self.install_engine("docker")
+        self.write_nested_project()
+        result = self.run_with_engines("check", self.root, rootless_docker=True)
+        self.assertEqual(result.returncode, EXIT_IN_SYNC, result.stderr)
+        self.assertIn("info", [call["argv"][0] for call in self.recorded()])
+        commands = self.run_commands()
+        self.assertEqual(len(commands), 2)
+        for command in commands:
+            self.assertNotIn("--user", command)
+            self.assertNotIn("--userns=keep-id", command)
+            self.assertIn("--network=none", command)
+
+    def test_podman_is_preferred_when_both_engines_are_installed(self) -> None:
+        self.install_engine("docker")
+        self.install_engine("podman")
+        _ = self.write("a.puml", SIMPLE_SOURCE)
+        _ = self.write("a.svg", SIMPLE_SVG)
+        result = self.run_with_engines("check", self.root)
+        self.assertEqual(result.returncode, EXIT_IN_SYNC, result.stderr)
+        self.assertEqual({call["engine"] for call in self.recorded()}, {"podman"})
+
+    def test_engine_option_selects_docker_when_both_are_installed(self) -> None:
+        self.install_engine("docker")
+        self.install_engine("podman")
+        _ = self.write("a.puml", SIMPLE_SOURCE)
+        _ = self.write("a.svg", SIMPLE_SVG)
+        result = self.run_with_engines("check", self.root, "--engine", "docker")
+        self.assertEqual(result.returncode, EXIT_IN_SYNC, result.stderr)
+        self.assertEqual({call["engine"] for call in self.recorded()}, {"docker"})
+
+
+if __name__ == "__main__":
+    unittest.main()
