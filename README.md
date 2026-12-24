@@ -22,7 +22,7 @@ or adapt, it is the right one.
 | [`shell-scripting/`](shell-scripting/) | Bash and portable POSIX sh scripts |
 | [`ui-ux-design/`](ui-ux-design/) | Command-line interface design, usability, and accessibility |
 | [`documentation/`](documentation/) | Documentation, Markdown rewrapping, and document conversion |
-| [`diagrams/`](diagrams/) | Choosing a diagram and its notation, and diagrams in Mermaid, PlantUML, and draw.io |
+| [`diagrams/`](diagrams/) | Choosing a diagram and its notation, and diagrams in Mermaid, PlantUML, draw.io, and hand-laid SVG |
 | [`writing/`](writing/) | Plain-language prose |
 | [`research/`](research/) | Exhaustive research from external sources |
 | [`version-control/`](version-control/) | Git commits and recovery, history investigation, worktrees, and GitHub operations |

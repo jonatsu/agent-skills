@@ -1,0 +1,92 @@
+---
+name: svg-diagrams
+description: Draw, edit, or check diagrams laid out by hand as standalone SVG source files that documents link, for views no text notation lays out well, such as a storage or memory map drawn to scale. Use when the request or the project has chosen hand-drawn SVG, or to edit an .svg diagram written by hand. Not for choosing the view or notation (diagram-design), SVG exported from Mermaid, PlantUML, or draw.io (edit their source with mermaid-diagrams, plantuml-diagrams, or drawio-diagrams), or charts plotted from a dataset.
+license: MIT
+compatibility: Python 3.10 or later for scripts/check-svg.py; its preview needs Firefox or a Chromium-family browser that runs headless.
+metadata:
+  author: Joonas Onatsu
+---
+
+# SVG Diagrams
+
+Draw a diagram as a standalone `.svg` file laid out by hand, for a view no text notation lays out well, such as a
+storage map drawn to scale or a figure that needs precise placement. The `.svg` is both the source you edit and the
+image the document links, so keep it as readable markup that diffs cleanly. Choosing the view and the notation is
+`diagram-design`'s job; load it first when that choice is still open.
+
+## 1. Set Up the File
+
+- Keep each diagram as `<name>.svg` in the folder the project keeps diagrams in, one diagram per file. When the
+  project has none yet, ask the user where diagrams go, suggesting one such as `docs/diagrams/`, and offer to record
+  the answer in the project's instructions, such as its `AGENTS.md`, so every later diagram goes there too. Link it
+  from the document as an image by its path relative to the document, with alt text that states what the diagram
+  must show, as in the example after this list.
+- Start from the project's own `template.svg` when its diagram folder has one; otherwise copy
+  [assets/template.svg](assets/template.svg) there. The template's `<style>` block holds every colour and font as a
+  class, so a project restyles its diagrams by editing its copy, never the installed skill.
+- Keep the file self-contained: no script, event attribute, `foreignObject`, web font, or reference to a file or URL
+  outside it. Renderers show a linked SVG as an image, which loads nothing external and runs no script, and an SVG
+  carrying either is a security risk in a repository.
+- Write one element per line, indented by group, with a comment naming each group, so a diff shows which part
+  changed.
+
+```markdown
+![The SD card's partitions in offset order](diagrams/sd-layout.svg)
+```
+
+## 2. Plan the Layout
+
+Read the reference for the view before drawing:
+
+| View | Reference |
+| -- | -- |
+| Boxes, connectors, labels, legends, and text sizing, in every view | [references/drawing.md](references/drawing.md) |
+| A disk, flash, or memory divided into regions, drawn to scale | [references/storage-map.md](references/storage-map.md) |
+
+- Pick the canvas: about 800px wide for a diagram in the body of a Markdown page, `1280×720` for a full-width page,
+  or the content's bounds rounded up to a multiple of 4 plus a 40px margin on every side. Give `viewBox`, `width`,
+  and `height` the same size.
+- When the layout comes from a maintained source, such as a partition table, write a small generator that emits the
+  SVG, commit it beside the diagram, and say in the document how to rerun it.
+- Treat about nine boxes and twelve connectors as the point to split into an overview and its details.
+
+## 3. Draw
+
+These rules hold in every diagram:
+
+- Put every box origin, width, height, and gap on a 4px grid.
+- Size each box for its longest label at 0.6em per character for sans text and 0.62em for monospace, plus 12px on
+  each side. The reader's system picks the font, so the budget leaves room for a wider one.
+- Keep all text at 12px or more at the size the page shows the image: 20px for the title, 14px for box names, and
+  12px for sublabels, connector labels, and the legend. A page column narrower than the canvas scales everything
+  down, so draw at the column's width, about 800px for a Markdown page on a Git forge, or raise the sizes.
+- Write labels in sentence case, not capitals. Leave at least 8px between any text and a line, a box edge, or other
+  text, and set stacked lines at least 1.3 times the font size apart.
+- Keep text at 4.5:1 contrast against what it sits on, and meaningful lines and box edges at 3:1. The template's
+  colours pass both.
+- Tell kinds apart by more than colour: give each kind of connector its own line style, and focal elements a heavier
+  border.
+- Draw connectors before boxes, so lines sit behind them. Route each connector in right angles with rounded elbows,
+  and put its label on a paper-coloured mask beside the line.
+- Give one or two focal elements the accent class, and keep the rest neutral.
+- When the diagram uses more than one kind of connector or fill, name each kind in a legend strip along the bottom.
+- Make `<title>` the first child of `<svg>` and `<desc>` one sentence about the content, and give the root
+  `role="img"` with `aria-labelledby` naming both.
+
+## 4. Check and Look
+
+Check the files with `python3 scripts/check-svg.py check <diagram-folder-or-files>`, from this skill's folder. It
+exits 1 and names each problem: markup that does not parse, a missing size or `viewBox`, a broken accessible-figure
+contract, a duplicate ID, or anything that breaks self-containment.
+
+Then render the checked SVG as an image, the way a document shows it, into the project's scratch folder, such as
+`.scratch/`, or another place the project agreed, never beside the diagram:
+`python3 scripts/check-svg.py preview <file.svg> <scratch-folder>/preview.png`. Open the PNG and look for each of
+these: text under 12px, crowded, or touching a line or other text; a label away from its connector; a connector that
+crosses a box it does not attach to or ends in empty space; connectors stacked on each other; uneven gaps between
+peers; and content cut at the edge. Fix by restructuring before nudging coordinates, then preview again. When the
+published page shows the image narrower than its width, open the page and check the same things there. When no
+browser is available, report the diagram as checked but not visually reviewed.
+
+A diagram is done when the check passes, every text reads easily at the size the page shows it, the preview shows
+none of those defects, and the document links it with alt text.

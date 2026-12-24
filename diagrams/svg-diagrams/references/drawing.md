@@ -1,0 +1,135 @@
+# Drawing
+
+The markup and rules every hand-laid diagram uses. The classes named here live in the `<style>` block of
+`assets/template.svg`, or of the project's copy of it.
+
+## Contents
+
+- Classes
+- Paint order
+- Boxes
+- Boundaries
+- Connectors
+- Connector labels
+- Grid
+- Text sizing
+- Legend
+- Title and description
+
+## Classes
+
+| Class | Use |
+| -- | -- |
+| `paper`, `mask` | The background, and the opaque patch behind a label or a box |
+| `box` | An ordinary component, step, or region |
+| `box-store` | A store, a state, or a region at rest |
+| `box-accent` | One of the one or two focal elements |
+| `boundary` | A trust zone, custody area, network, or air gap |
+| `edge`, `edge-accent`, `edge-link` | A default connector, the headline path, and a call to an external system |
+| `edge-dashed` | Added to an edge class for an optional, passive, return, or asynchronous connector |
+| `title`, `name`, `sub`, `label` | The diagram title, a box name, a technical sublabel in monospace, and a connector label |
+
+Add a class to the template's `<style>` block before inventing a colour inline, so a restyle reaches it.
+
+## Paint Order
+
+SVG paints in document order, so write the groups in this order: background, title, boundaries, connectors with
+their labels, boxes, legend. Connectors then sit behind boxes, and a box hides any connector stub under its edge.
+
+## Boxes
+
+Draw each box as a `mask` rectangle, the styled rectangle on top of it at `rx="6"`, the name, and an optional
+sublabel:
+
+```svg
+<rect class="mask" x="80" y="216" width="160" height="64" rx="6"/>
+<rect class="box" x="80" y="216" width="160" height="64" rx="6"/>
+<text class="name" x="160" y="242" text-anchor="middle">Update client</text>
+<text class="sub" x="160" y="262" text-anchor="middle">rauc.service</text>
+```
+
+Give boxes of one kind the same height, and line up peers on a shared row or column. Use one shape per kind, so
+the reader learns the code once.
+
+## Boundaries
+
+Draw a boundary as a `boundary` rectangle at least 24px outside the boxes it holds, with its name in `label` class
+inside its top-left corner. Draw it before the connectors, so a connector that crosses it stays visible. A boundary
+that matters for security, such as an air gap or an offline signing zone, gets a name that says so, such as
+"Offline signing zone".
+
+## Connectors
+
+Route every connector in right angles. A straight `<path>` with only `H` or only `V` fits when both ends share a row
+or a column. Otherwise bend with quarter-curves of radius 8, written with `Q`. For a connector that leaves
+rightwards from `(x1, y1)`, turns at the column `xm`, and arrives rightwards at `(x2, y2)` below it:
+
+```svg
+<path class="edge" d="M x1 y1 H xm-8 Q xm y1 xm y1+8 V y2-8 Q xm y2 xm+8 y2 H x2" marker-end="url(#arrow)"/>
+```
+
+Compute the numbers before writing them; SVG takes no arithmetic. When `y2` is above `y1`, swap the signs of the
+vertical offsets: `xm y1-8`, then `V y2+8`. The two bends need 16px of vertical travel and 8px of horizontal run on
+each side of `xm`; when the ends are closer than that, line them up on one row instead, or move a box. The template's
+markers put the arrow's tip exactly at the path's end, so end each connector on the box edge.
+
+Every connector keeps these rules:
+
+1. **Right angles only.** A diagonal connector is a defect. Leave and enter each box perpendicular to its edge, at
+   least 8px from a corner.
+2. **Label gap.** A label sits at least 8px beside its line on a `mask`, never on the line itself.
+3. **No overlap.** Two connectors never share a stroke. Keep parallel runs at least 12px apart along their whole
+   length. Where two must cross, let them cross once at a right angle.
+4. **Separate attach points.** When N connectors use one box edge of length L, put connector k at `L * k / (N + 1)`
+   along it, at least 12px apart.
+5. **No transit behind a box.** Route around a box that is neither end of the connector. When no route exists, dash
+   the connector and put its label at the visible end.
+6. **Label clear of later boxes.** A label's mask never overlaps a box painted after it, because the box would cut
+   the label in half. Put the label on a segment that runs through open space.
+
+Use the markers the template defines: `url(#arrow)` with `edge`, `url(#arrow-accent)` with `edge-accent`, and
+`url(#arrow-link)` with `edge-link`.
+
+## Connector Labels
+
+Keep a label to 14 characters or fewer, in sentence case, centred on its segment. For a horizontal segment at `y`,
+put a 16px-tall mask 24px above it, so its bottom edge sits 8px clear of the line, and the text baseline 12px above
+it. Make the mask as wide as the text plus 4px on each side: at the template's 12px label size, about 7.5px per
+character, so 68px for "Verifies" and 116px for 14 characters.
+
+```svg
+<rect class="mask" x="MID-34" y="Y-24" width="68" height="16" rx="2"/>
+<text class="label" x="MID" y="Y-12" text-anchor="middle">Verifies</text>
+```
+
+Beside a vertical segment, put the label to one side with the same gap. Never rotate a label or set
+`writing-mode`.
+
+## Grid
+
+Put every box origin, width, height, gap, and padding on a 4px grid, so peers line up without measuring. Text
+baselines, label masks, and the offsets inside a bend follow the rules for those parts instead.
+
+## Text Sizing
+
+The reader's system chooses the font from the stack in the template, so a label can come out wider than on your
+screen. Budget 0.6em per character for sans text and 0.62em for monospace: a 14px name of 16 characters needs
+about 136px, plus 12px of padding on each side, so a 160px box. Size type by role: 20px for the title, 14px for box
+names, and 12px for sublabels, connector labels, and the legend. These sizes hold where the page shows the image:
+when a page column is narrower than the canvas, it scales the text down with everything else, so draw the canvas at
+the column's width or raise the sizes. Set stacked lines of text at least 1.3 times the font size apart, such as a
+14px name and a 12px sublabel 20px apart, and keep at least 8px between any text and a line, a box edge, or other
+text.
+
+## Legend
+
+When the diagram uses more than one kind of connector, fill, or boundary, add a legend as a strip along the bottom,
+below a hairline `rule`, with one sample and a short label in sentence case per kind. Leave 60px of canvas for it.
+Keep it out of the diagram area, where it would collide with boxes.
+
+## Title and Description
+
+`<title>` holds the subject's short name, 60 characters or fewer. `<desc>` holds one sentence about the content a
+reader needs without the image, such as "The boot chain from ROM to root file system, with the key that verifies
+each stage". Describe what the diagram says, never its shapes. Give the two elements IDs named after the file, such
+as `boot-chain-title` and `boot-chain-desc`, so two diagrams inlined in one page never share an ID.

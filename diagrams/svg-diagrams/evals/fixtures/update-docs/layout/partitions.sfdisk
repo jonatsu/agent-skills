@@ -1,0 +1,17 @@
+label: gpt
+unit: sectors
+
+boot-a   : start=2048,     size=131072,   type=C12A7328-F81F-11D2-BA4B-00A0C93EC93B, name="boot-a"
+boot-b   : start=133120,   size=131072,   type=C12A7328-F81F-11D2-BA4B-00A0C93EC93B, name="boot-b"
+ubootenv : start=264192,   size=64,       type=0FC63DAF-8483-4772-8E79-3D69D8477DE4, name="ubootenv"
+kernel-a : start=266240,   size=65536,    type=0FC63DAF-8483-4772-8E79-3D69D8477DE4, name="kernel-a"
+kernel-b : start=331776,   size=65536,    type=0FC63DAF-8483-4772-8E79-3D69D8477DE4, name="kernel-b"
+rootfs-a : start=397312,   size=4194304,  type=0FC63DAF-8483-4772-8E79-3D69D8477DE4, name="rootfs-a"
+rootfs-b : start=4591616,  size=4194304,  type=0FC63DAF-8483-4772-8E79-3D69D8477DE4, name="rootfs-b"
+apps-a   : start=8785920,  size=2097152,  type=0FC63DAF-8483-4772-8E79-3D69D8477DE4, name="apps-a"
+apps-b   : start=10883072, size=2097152,  type=0FC63DAF-8483-4772-8E79-3D69D8477DE4, name="apps-b"
+platform : start=12980224, size=524288,   type=0FC63DAF-8483-4772-8E79-3D69D8477DE4, name="platform"
+factory  : start=13504512, size=131072,   type=0FC63DAF-8483-4772-8E79-3D69D8477DE4, name="factory"
+reserved : start=13635584, size=1048576,  type=0FC63DAF-8483-4772-8E79-3D69D8477DE4, name="reserved"
+data     : start=14684160, size=14680064, type=0FC63DAF-8483-4772-8E79-3D69D8477DE4, name="data"
+logs     : start=29364224,                type=0FC63DAF-8483-4772-8E79-3D69D8477DE4, name="logs"
