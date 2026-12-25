@@ -214,6 +214,44 @@ class PageDefectTests(DrawioCheckTestCase):
                 self.assertEqual(result.returncode, EXIT_DEFECTS, result.stderr)
                 self.assertIn(message, result.stdout)
 
+    def test_cells_whose_parents_loop_are_reported(self) -> None:
+        looped = (
+            ROOT_AND_LAYER + VERTEX_A.replace('parent="1"', 'parent="3"') + VERTEX_B.replace('parent="1"', 'parent="2"')
+        )
+        path = self.write("loop.drawio", mxfile(("Page-1", looped)))
+        result = self.run_script("check", path)
+        self.assertEqual(result.returncode, EXIT_DEFECTS, result.stderr)
+        self.assertIn("Page-1: cell '2' is its own ancestor through 2 -> 3 -> 2", result.stdout)
+
+    def test_a_cell_that_is_its_own_parent_is_reported(self) -> None:
+        own_parent = ROOT_AND_LAYER + VERTEX_A.replace('parent="1"', 'parent="2"')
+        path = self.write("self.drawio", mxfile(("Page-1", own_parent)))
+        result = self.run_script("check", path)
+        self.assertEqual(result.returncode, EXIT_DEFECTS, result.stderr)
+        self.assertIn("Page-1: cell '2' is its own ancestor through 2 -> 2", result.stdout)
+
+    def test_nested_containers_are_not_a_parent_loop(self) -> None:
+        container = VERTEX_A  # id 2, on the layer
+        child = VERTEX_B  # id 3, moved into the container
+        grandchild = VERTEX_B.replace('id="3"', 'id="5"')
+        nested = (
+            ROOT_AND_LAYER
+            + container
+            + child.replace('parent="1"', 'parent="2"')
+            + grandchild.replace('parent="1"', 'parent="3"')
+        )
+        path = self.write("nested.drawio", mxfile(("Page-1", nested)))
+        result = self.run_script("check", path)
+        self.assertEqual((result.returncode, result.stdout), (EXIT_CLEAN, ""), result.stderr)
+
+    def test_object_and_userobject_without_an_inner_cell_are_reported(self) -> None:
+        for tag in ("object", "UserObject"):
+            with self.subTest(tag):
+                path = self.write("bare.drawio", mxfile(("Page-1", ROOT_AND_LAYER + f'<{tag} id="2" label="A"/>')))
+                result = self.run_script("check", path)
+                self.assertEqual(result.returncode, EXIT_DEFECTS, result.stderr)
+                self.assertIn(f"<{tag}> '2' wraps no <mxCell>", result.stdout)
+
     def test_model_without_root_element_is_a_defect(self) -> None:
         path = self.write("no-root.drawio", "<mxfile><diagram name='P'><mxGraphModel/></diagram></mxfile>")
         result = self.run_script("check", path)
@@ -313,9 +351,126 @@ class ContainerTests(DrawioCheckTestCase):
         self.assertEqual(result.returncode, EXIT_UNREADABLE)
         self.assertIn("PNG carries no embedded diagram", result.stderr)
 
+    def test_png_text_chunk_with_corrupt_zlib_data_exits_two_without_a_traceback(self) -> None:
+        png = png_with(png_chunk(b"zTXt", b"mxGraphModel\x00\x00this is not zlib data"))
+        result = self.run_script("check", self.write("corrupt.drawio.png", png))
+        self.assertEqual(result.returncode, EXIT_UNREADABLE)
+        self.assertIn("cannot read:", result.stderr)
+        self.assertNotIn("Traceback", result.stderr)
+
+    def test_png_text_chunk_with_an_unknown_compression_method_exits_two(self) -> None:
+        packed = zlib.compress(model(CLEAN_CELLS).encode("utf-8"))
+        known = self.write("method0.drawio.png", png_with(png_chunk(b"zTXt", b"mxGraphModel\x00\x00" + packed)))
+        unknown = self.write("method1.drawio.png", png_with(png_chunk(b"zTXt", b"mxGraphModel\x00\x01" + packed)))
+        self.assertEqual(self.run_script("check", known).returncode, EXIT_CLEAN)
+        result = self.run_script("check", unknown)
+        self.assertEqual(result.returncode, EXIT_UNREADABLE)
+        self.assertIn("unknown compression method", result.stderr)
+
+    def test_png_chunk_that_runs_past_the_end_of_the_file_exits_two(self) -> None:
+        body = b"mxfile\x00" + urllib.parse.quote(mxfile(("Cut off", CLEAN_CELLS)), safe="").encode("ascii")
+        whole = png_chunk(b"tEXt", body)
+        longer_than_the_file = len(body + b"x" * 50).to_bytes(4, "big") + b"tEXt" + body
+        without_its_crc = whole[:-4]
+        for label, chunk in (("length too large", longer_than_the_file), ("crc missing", without_its_crc)):
+            with self.subTest(label):
+                path = self.write("cut.drawio.png", PNG_SIGNATURE + png_chunk(b"IHDR", b"\x00" * 13) + chunk)
+                result = self.run_script("check", path)
+                self.assertEqual(result.returncode, EXIT_UNREADABLE, result.stdout)
+                self.assertIn("runs past the end of the file", result.stderr)
+
+
+# Runs the script's `main` with `MAX_DECODED_BYTES` lowered to argv[2], so the decode cap can be reached without a
+# 64 MiB fixture. The script's path is argv[1]; the rest is its own command line.
+LOWERED_CAP_WRAPPER = """
+import importlib.util
+import sys
+
+spec = importlib.util.spec_from_file_location("drawio_check", sys.argv[1])
+module = importlib.util.module_from_spec(spec)
+sys.modules["drawio_check"] = module
+spec.loader.exec_module(module)
+module.MAX_DECODED_BYTES = int(sys.argv[2])
+sys.exit(module.main(sys.argv[3:]))
+"""
+
+BIG_VALUE = "a" * 5000
+BIG_CELLS = ROOT_AND_LAYER + VERTEX_A.replace('value="A"', f'value="{BIG_VALUE}"')
+
+
+class DecodeCapTests(DrawioCheckTestCase):
+    """A compressed page or PNG chunk that inflates beyond MAX_DECODED_BYTES is refused with exit 2."""
+
+    def run_with_decode_cap(self, cap: int, path: Path) -> subprocess.CompletedProcess[str]:
+        wrapper = self.write("lowered-cap.py", LOWERED_CAP_WRAPPER)
+        return subprocess.run(
+            [sys.executable, "-I", str(wrapper), str(SCRIPT), str(cap), "check", str(path)],
+            check=False,
+            capture_output=True,
+            text=True,
+        )
+
+    def test_a_compressed_page_beyond_the_cap_exits_two(self) -> None:
+        path = self.write("big.drawio", mxfile_compressed("Big", BIG_CELLS))
+        self.assertEqual(self.run_with_decode_cap(100_000, path).returncode, EXIT_CLEAN)
+        result = self.run_with_decode_cap(1_000, path)
+        self.assertEqual(result.returncode, EXIT_UNREADABLE, result.stdout)
+        self.assertIn("decodes to more than 1000 bytes", result.stderr)
+
+    def test_a_png_text_chunk_beyond_the_cap_exits_two(self) -> None:
+        packed = zlib.compress(model(BIG_CELLS).encode("utf-8"))
+        path = self.write("big.drawio.png", png_with(png_chunk(b"zTXt", b"mxGraphModel\x00\x00" + packed)))
+        self.assertEqual(self.run_with_decode_cap(100_000, path).returncode, EXIT_CLEAN)
+        result = self.run_with_decode_cap(1_000, path)
+        self.assertEqual(result.returncode, EXIT_UNREADABLE, result.stdout)
+        self.assertIn("decodes to more than 1000 bytes", result.stderr)
+
 
 class ExtractTests(DrawioCheckTestCase):
     """`extract` writes an uncompressed .drawio file and exits 0, or exits 2 without writing."""
+
+    def test_page_and_file_attributes_survive_extraction_of_plain_pages(self) -> None:
+        body = (
+            '<mxfile host="app.diagrams.net" version="24.0.0" compressed="false">'
+            f'<diagram id="p1" name="First">{model(CLEAN_CELLS)}</diagram>'
+            f'<diagram id="p2" name="Second">{model(CLEAN_CELLS)}</diagram>'
+            "</mxfile>"
+        )
+        source = self.write("plain.drawio", body)
+        output = self.directory / "out.drawio"
+        self.assertEqual(self.run_script("extract", source, "-o", output).returncode, EXIT_CLEAN)
+        written = ET.fromstring(output.read_text(encoding="utf-8"))
+        self.assertEqual(written.attrib, {"host": "app.diagrams.net", "version": "24.0.0"})
+        self.assertEqual(
+            [diagram.attrib for diagram in written.findall("diagram")],
+            [{"id": "p1", "name": "First"}, {"id": "p2", "name": "Second"}],
+        )
+
+    def test_page_and_file_attributes_survive_extraction_of_compressed_pages(self) -> None:
+        body = (
+            '<mxfile host="app.diagrams.net" version="24.0.0" compressed="true">'
+            f'<diagram id="p1" name="First">{compress_page(model(CLEAN_CELLS))}</diagram>'
+            f'<diagram id="p2" name="Second">{compress_page(model(CLEAN_CELLS))}</diagram>'
+            "</mxfile>"
+        )
+        source = self.write("packed.drawio", body)
+        output = self.directory / "out.drawio"
+        self.assertEqual(self.run_script("extract", source, "-o", output).returncode, EXIT_CLEAN)
+        written = ET.fromstring(output.read_text(encoding="utf-8"))
+        self.assertEqual(written.attrib, {"host": "app.diagrams.net", "version": "24.0.0"})
+        self.assertEqual(
+            [diagram.attrib for diagram in written.findall("diagram")],
+            [{"id": "p1", "name": "First"}, {"id": "p2", "name": "Second"}],
+        )
+        self.assertEqual(len(written.findall("./diagram/mxGraphModel/root/mxCell")), 10)
+
+    def test_unwritable_output_exits_two_and_says_so_on_stderr(self) -> None:
+        source = self.write("clean.drawio", mxfile(("Page-1", CLEAN_CELLS)))
+        output = self.directory / "no-such-directory" / "out.drawio"
+        result = self.run_script("extract", source, "-o", output)
+        self.assertEqual(result.returncode, EXIT_UNREADABLE)
+        self.assertIn(f"{output}: cannot write:", result.stderr)
+        self.assertNotIn("Traceback", result.stderr)
 
     def test_compressed_page_is_written_as_plain_xml_and_still_checks_clean(self) -> None:
         source = self.write("packed.drawio", mxfile_compressed("Packed", CLEAN_CELLS))

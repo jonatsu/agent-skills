@@ -18,14 +18,20 @@ import sys
 import urllib.parse
 import xml.etree.ElementTree as ET
 import zlib
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
+# Length, type, and CRC fields around each PNG chunk's data.
+PNG_CHUNK_OVERHEAD = 12
 # The web editor embeds `mxfile` in a tEXt chunk; the desktop CLI embeds `mxGraphModel` in a zTXt chunk.
 PNG_DIAGRAM_KEYS = (b"mxfile", b"mxGraphModel")
+PNG_ZLIB_METHOD = 0
 ROOT_LAYER_ID = "0"
 DEFAULT_LAYER_ID = "1"
+# Far beyond any diagram a person edits; a larger file or decoded page is refused rather than read into memory.
+MAX_FILE_BYTES = 64 * 1024 * 1024
+MAX_DECODED_BYTES = 64 * 1024 * 1024
 
 
 class DiagramReadError(Exception):
@@ -34,20 +40,45 @@ class DiagramReadError(Exception):
 
 @dataclass(frozen=True)
 class Page:
-    """One diagram page: its name and its decoded mxGraphModel element."""
+    """One diagram page: the attributes of its <diagram> element, such as id and name, and its decoded model."""
 
     name: str
     model: ET.Element
+    attributes: dict[str, str] = field(default_factory=dict)
+
+
+@dataclass(frozen=True)
+class DiagramFile:
+    """A decoded diagram file: the attributes of its <mxfile> element and its pages."""
+
+    attributes: dict[str, str]
+    pages: list[Page]
+
+
+def inflate(data: bytes, wbits: int) -> bytes:
+    """Decompress zlib or raw DEFLATE data, refusing output beyond MAX_DECODED_BYTES."""
+    decompressor = zlib.decompressobj(wbits)
+    try:
+        inflated = decompressor.decompress(data, MAX_DECODED_BYTES)
+    except zlib.error as error:
+        raise DiagramReadError(f"compressed data does not decode: {error}") from error
+    if decompressor.unconsumed_tail:
+        raise DiagramReadError(f"compressed data decodes to more than {MAX_DECODED_BYTES} bytes")
+    return inflated
 
 
 def decompress_page(text: str) -> str:
     """Decode a compressed page: Base64, then raw DEFLATE, then URL decoding."""
     try:
-        inflated = zlib.decompress(base64.b64decode(text), -zlib.MAX_WBITS)
-    except (ValueError, zlib.error) as error:
+        decoded = base64.b64decode(text)
+    except ValueError as error:
         raise DiagramReadError(f"compressed page does not decode: {error}") from error
+    try:
+        page = inflate(decoded, -zlib.MAX_WBITS).decode("utf-8")
+    except UnicodeDecodeError as error:
+        raise DiagramReadError(f"compressed page is not UTF-8: {error}") from error
     # unquote, not unquote_plus: draw.io encodes with encodeURIComponent, where "+" is literal.
-    return urllib.parse.unquote(inflated.decode("utf-8"))
+    return urllib.parse.unquote(page)
 
 
 def read_png_diagram(data: bytes) -> str:
@@ -58,16 +89,21 @@ def read_png_diagram(data: bytes) -> str:
     while offset + 8 <= len(data):
         length = int.from_bytes(data[offset : offset + 4], "big")
         kind = data[offset + 4 : offset + 8]
+        end = offset + PNG_CHUNK_OVERHEAD + length
+        if end > len(data):
+            raise DiagramReadError(f"PNG chunk {kind!r} at byte {offset} runs past the end of the file")
         body = data[offset + 8 : offset + 8 + length]
-        offset += 12 + length
+        offset = end
         if kind not in (b"tEXt", b"zTXt"):
             continue
         key, _, value = body.partition(b"\x00")
         if key not in PNG_DIAGRAM_KEYS:
             continue
         if kind == b"zTXt":
-            # A zTXt value starts with one compression-method byte; 0 is zlib.
-            value = zlib.decompress(value[1:])
+            # A zTXt value starts with one compression-method byte; 0, zlib, is the only one PNG defines.
+            if not value or value[0] != PNG_ZLIB_METHOD:
+                raise DiagramReadError("PNG zTXt chunk uses an unknown compression method")
+            value = inflate(value[1:], zlib.MAX_WBITS)
         text = value.decode("latin-1" if kind == b"tEXt" else "utf-8")
         return urllib.parse.unquote(text) if not text.lstrip().startswith("<") else text
     raise DiagramReadError("PNG carries no embedded diagram; export it again with -e")
@@ -75,6 +111,8 @@ def read_png_diagram(data: bytes) -> str:
 
 def read_diagram_text(path: Path) -> str:
     """Return the mxfile or mxGraphModel XML a file holds, from any supported container."""
+    if path.stat().st_size > MAX_FILE_BYTES:
+        raise DiagramReadError(f"file is larger than {MAX_FILE_BYTES} bytes")
     data = path.read_bytes()
     if data.startswith(PNG_SIGNATURE):
         return read_png_diagram(data)
@@ -88,14 +126,14 @@ def read_diagram_text(path: Path) -> str:
     return text
 
 
-def read_pages(path: Path) -> list[Page]:
-    """Parse a file into its pages, decompressing any compressed page."""
+def read_file(path: Path) -> DiagramFile:
+    """Parse a file into its pages, decompressing any compressed page and keeping every attribute."""
     try:
         root = ET.fromstring(read_diagram_text(path))
     except (OSError, UnicodeDecodeError, ET.ParseError) as error:
         raise DiagramReadError(str(error)) from error
     if root.tag == "mxGraphModel":
-        return [Page("(bare model)", root)]
+        return DiagramFile({}, [Page("(bare model)", root)])
     if root.tag != "mxfile":
         raise DiagramReadError(f"root element is <{root.tag}>, expected <mxfile> or <mxGraphModel>")
     pages: list[Page] = []
@@ -110,10 +148,10 @@ def read_pages(path: Path) -> list[Page]:
                 model = ET.fromstring(decompress_page(encoded))
             except ET.ParseError as error:
                 raise DiagramReadError(f"{name}: decompressed page is not XML: {error}") from error
-        pages.append(Page(name, model))
+        pages.append(Page(name, model, dict(diagram.attrib)))
     if not pages:
         raise DiagramReadError("<mxfile> holds no <diagram> page")
-    return pages
+    return DiagramFile(dict(root.attrib), pages)
 
 
 def page_defects(page: Page) -> list[str]:
@@ -140,7 +178,11 @@ def page_defects(page: Page) -> list[str]:
     elif _mx_cell(default_layer).get("parent") != ROOT_LAYER_ID:
         defects.append('cell id="1" must have parent="0"')
     for cell_id, cell in ids.items():
+        if cell.tag != "mxCell" and cell.find("mxCell") is None:
+            defects.append(f"<{cell.tag}> {cell_id!r} wraps no <mxCell>, so it has no parent, style, or geometry")
+            continue
         defects.extend(_cell_defects(cell_id, _mx_cell(cell), ids))
+    defects.extend(_parent_cycles(ids))
     return defects
 
 
@@ -148,6 +190,26 @@ def _mx_cell(cell: ET.Element) -> ET.Element:
     # A cell with custom properties is an <object> or <UserObject> wrapping its <mxCell>.
     inner = cell.find("mxCell")
     return inner if cell.tag != "mxCell" and inner is not None else cell
+
+
+def _parent_cycles(ids: dict[str, ET.Element]) -> list[str]:
+    """Report each cell whose chain of parents loops back on itself instead of reaching the root cell."""
+    parents = {cell_id: _mx_cell(cell).get("parent") for cell_id, cell in ids.items()}
+    reaches_root: set[str] = {ROOT_LAYER_ID}
+    defects: list[str] = []
+    for start in parents:
+        chain: list[str] = []
+        current: str | None = start
+        while current is not None and current in parents and current not in reaches_root and current not in chain:
+            chain.append(current)
+            current = parents[current]
+        if current is not None and current in chain:
+            loop = chain[chain.index(current) :]
+            if loop[0] == start:
+                defects.append(f"cell {start!r} is its own ancestor through {' -> '.join([*loop, start])}")
+        else:
+            reaches_root.update(chain)
+    return defects
 
 
 def _cell_defects(cell_id: str, cell: ET.Element, ids: dict[str, ET.Element]) -> list[str]:
@@ -175,11 +237,16 @@ def _cell_defects(cell_id: str, cell: ET.Element, ids: dict[str, ET.Element]) ->
     return defects
 
 
-def serialize(pages: list[Page]) -> str:
-    """Build an uncompressed mxfile document from decoded pages."""
-    mxfile = ET.Element("mxfile")
-    for page in pages:
-        diagram = ET.SubElement(mxfile, "diagram", name=page.name)
+def serialize(diagram_file: DiagramFile) -> str:
+    """Build an uncompressed mxfile document, keeping the file's and each page's attributes.
+
+    Links between pages name a page by its id, so dropping it would break them when the file is copied back.
+    """
+    mxfile = ET.Element("mxfile", diagram_file.attributes)
+    # A file written uncompressed must not claim to be compressed.
+    _ = mxfile.attrib.pop("compressed", None)
+    for page in diagram_file.pages:
+        diagram = ET.SubElement(mxfile, "diagram", page.attributes or {"name": page.name})
         diagram.append(page.model)
     ET.indent(mxfile)
     return ET.tostring(mxfile, encoding="unicode") + "\n"
@@ -189,7 +256,7 @@ def run_check(paths: list[Path]) -> int:
     status = 0
     for path in paths:
         try:
-            pages = read_pages(path)
+            pages = read_file(path).pages
         except DiagramReadError as error:
             print(f"{path}: cannot read: {error}", file=sys.stderr)
             status = 2
@@ -203,12 +270,16 @@ def run_check(paths: list[Path]) -> int:
 
 def run_extract(path: Path, output: Path) -> int:
     try:
-        pages = read_pages(path)
+        diagram_file = read_file(path)
     except DiagramReadError as error:
         print(f"{path}: cannot read: {error}", file=sys.stderr)
         return 2
-    _ = output.write_text(serialize(pages), encoding="utf-8")
-    print(f"{path} -> {output} ({len(pages)} page(s))")
+    try:
+        _ = output.write_text(serialize(diagram_file), encoding="utf-8")
+    except OSError as error:
+        print(f"{output}: cannot write: {error}", file=sys.stderr)
+        return 2
+    print(f"{path} -> {output} ({len(diagram_file.pages)} page(s))")
     return 0
 
 
