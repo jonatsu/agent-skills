@@ -109,6 +109,21 @@ class CheckMermaidTestCase(unittest.TestCase):
         _ = path.write_text(text, encoding="utf-8")
         return path
 
+    def diagrams_found(self, markdown: str) -> list[tuple[int, str]]:
+        """Return (first source line in the file, source sent to the renderer) for each diagram found."""
+        log = self.directory / "sources.jsonl"
+        log.unlink(missing_ok=True)
+        recorder = self.directory / "recording-mermaidx"
+        _ = recorder.write_text(f"#!{sys.executable}\nLOG = {str(log)!r}\n{RECORDING_MERMAIDX_BODY}", encoding="utf-8")
+        recorder.chmod(recorder.stat().st_mode | stat.S_IXUSR)
+        path = self.write("doc.md", markdown)
+        result = self.run_check(str(path), mermaidx=str(recorder))
+        sources = [json.loads(line) for line in log.read_text(encoding="utf-8").splitlines()] if log.exists() else []
+        lines = [int(line.removeprefix(f"{path}:").split(":")[0]) for line in result.stdout.splitlines()]
+        self.assertEqual(result.returncode, EXIT_FAILED if sources else EXIT_CLEAN, result.stderr)
+        self.assertEqual(len(lines), len(sources), result.stdout)
+        return list(zip(lines, sources, strict=True))
+
     def run_check(
         self,
         *arguments: str,
@@ -235,16 +250,19 @@ class DoesNotCollectTheRenderedSvg(CheckMermaidTestCase):
 
 
 class KeepsDiagramIndentation(CheckMermaidTestCase):
+    """A fence hands the renderer its body with the fence's own indentation removed and any other kept.
+
+    The tests read what the renderer received: a mindmap that arrives intact also renders clean when the checker
+    skipped its fence, so the exit status alone cannot tell the two apart.
+    """
+
     def test_an_unindented_fence_keeps_the_diagram_indentation(self) -> None:
-        path = self.write("mind.md", f"```mermaid\n{MINDMAP}```\n")
-        result = self.run_check(str(path))
-        self.assertEqual((result.returncode, result.stdout), (EXIT_CLEAN, ""), result.stderr)
+        self.assertEqual(self.diagrams_found(f"```mermaid\n{MINDMAP}```\n"), [(2, MINDMAP)])
 
     def test_an_indented_fence_removes_only_its_own_indentation(self) -> None:
         indented = "".join(f"  {line}\n" for line in MINDMAP.splitlines())
-        path = self.write("list.md", f"- A list item:\n\n  ```mermaid\n{indented}  ```\n")
-        result = self.run_check(str(path))
-        self.assertEqual((result.returncode, result.stdout), (EXIT_CLEAN, ""), result.stderr)
+        markdown = f"- A list item:\n\n  ```mermaid\n{indented}  ```\n"
+        self.assertEqual(self.diagrams_found(markdown), [(4, MINDMAP)])
 
     def test_an_unclosed_fence_runs_to_the_end_of_the_file(self) -> None:
         path = self.write("open.md", f"# T\n\n```mermaid\nflowchart LR\n  A --> {BROKEN_WORD}\n")
@@ -268,20 +286,6 @@ sys.exit(1)
 
 class FindsFencedDiagrams(CheckMermaidTestCase):
     """Which fences in a Markdown file are diagrams, what source they hand to the renderer, and on which line."""
-
-    def diagrams_found(self, markdown: str) -> list[tuple[int, str]]:
-        """Return (first source line in the file, source sent to the renderer) for each diagram found."""
-        log = self.directory / "sources.jsonl"
-        recorder = self.directory / "recording-mermaidx"
-        _ = recorder.write_text(f"#!{sys.executable}\nLOG = {str(log)!r}\n{RECORDING_MERMAIDX_BODY}", encoding="utf-8")
-        recorder.chmod(recorder.stat().st_mode | stat.S_IXUSR)
-        path = self.write("doc.md", markdown)
-        result = self.run_check(str(path), mermaidx=str(recorder))
-        sources = [json.loads(line) for line in log.read_text(encoding="utf-8").splitlines()] if log.exists() else []
-        lines = [int(line.removeprefix(f"{path}:").split(":")[0]) for line in result.stdout.splitlines()]
-        self.assertEqual(result.returncode, EXIT_FAILED if sources else EXIT_CLEAN, result.stderr)
-        self.assertEqual(len(lines), len(sources), result.stdout)
-        return list(zip(lines, sources, strict=True))
 
     def test_a_fence_in_a_blockquote_is_a_diagram_without_its_markers(self) -> None:
         markdown = "# T\n> Note:\n>\n> ```mermaid\n> flowchart LR\n>   A --> B\n> ```\n"
@@ -331,6 +335,143 @@ class FindsFencedDiagrams(CheckMermaidTestCase):
     def test_a_line_starting_with_a_marker_outside_a_blockquote_keeps_its_text(self) -> None:
         markdown = "```mermaid\nflowchart LR\n> not a quote\n```\n"
         self.assertEqual(self.diagrams_found(markdown), [(2, "flowchart LR\n> not a quote\n")])
+
+
+class FindsFencedDiagramsInListItems(CheckMermaidTestCase):
+    """A fence inside a list item is a diagram when it sits at the item's content column, however wide the marker.
+
+    CommonMark (https://spec.commonmark.org/0.31.2/#list-items) puts that column after the marker and the one to four
+    spaces that follow it; five or more spaces, or nothing, put it one column after the marker.
+    """
+
+    DIAGRAM = "flowchart LR\n  A --> B\n"
+
+    def fence_in_item(self, first_line: str, indent: int) -> str:
+        """An item whose first line is `first_line`, then a blank line and a mermaid fence indented by `indent`."""
+        pad = " " * indent
+        return f"{first_line}\n\n{pad}```mermaid\n{pad}flowchart LR\n{pad}  A --> B\n{pad}```\n"
+
+    def test_a_fence_at_the_content_column_of_each_marker_is_a_diagram(self) -> None:
+        cases = {
+            "- Text": 2,
+            "* Text": 2,
+            "+ Text": 2,
+            "1. Text": 3,
+            "9) Text": 3,
+            "10. Text": 4,
+            "123456789. Text": 11,
+            "-   Text": 4,
+            "10.  Text": 5,
+            "-     code in the item": 2,
+            "  - Text": 4,
+            "   10. Text": 7,
+        }
+        for first_line, indent in cases.items():
+            with self.subTest(first_line):
+                found = self.diagrams_found(self.fence_in_item(first_line, indent))
+                self.assertEqual(found, [(4, self.DIAGRAM)])
+
+    def test_a_fence_in_a_nested_list_item_follows_both_content_columns(self) -> None:
+        markdown = "- Outer\n\n  10. Inner\n\n      ```mermaid\n      flowchart LR\n        A --> B\n      ```\n"
+        self.assertEqual(self.diagrams_found(markdown), [(6, self.DIAGRAM)])
+
+    def test_a_fence_in_a_list_item_in_a_blockquote_is_a_diagram(self) -> None:
+        markdown = "> 10. Text\n>\n>     ```mermaid\n>     flowchart LR\n>       A --> B\n>     ```\n"
+        self.assertEqual(self.diagrams_found(markdown), [(4, self.DIAGRAM)])
+
+    def test_a_fence_indented_past_the_content_column_keeps_the_extra_indentation_out_of_the_fence(self) -> None:
+        markdown = "- Text\n\n   ```mermaid\n   flowchart LR\n     A --> B\n   ```\n"
+        self.assertEqual(self.diagrams_found(markdown), [(4, self.DIAGRAM)])
+
+    def test_a_less_indented_line_ends_the_item_and_the_fence_inside_it(self) -> None:
+        markdown = "10. Text\n\n    ```mermaid\n    flowchart LR\nplain text\n\n```mermaid\nflowchart TD\n```\n"
+        self.assertEqual(self.diagrams_found(markdown), [(4, "flowchart LR\n"), (8, "flowchart TD\n")])
+
+    def test_a_fence_indented_four_spaces_outside_any_list_is_code_not_a_diagram(self) -> None:
+        markdown = "Text\n\n    ```mermaid\n    flowchart LR\n    ```\n"
+        self.assertEqual(self.diagrams_found(markdown), [])
+
+    def test_a_fence_indented_four_spaces_after_a_thematic_break_is_code_not_a_diagram(self) -> None:
+        markdown = "* * *\n\n    ```mermaid\n    flowchart LR\n    ```\n"
+        self.assertEqual(self.diagrams_found(markdown), [])
+
+    def test_a_number_other_than_one_cannot_start_a_list_inside_a_paragraph(self) -> None:
+        # `10. not a list` continues the paragraph, so the indented line after it continues it too.
+        markdown = "Paragraph\n10. not a list\n    ```mermaid\n    flowchart LR\n    ```\n"
+        self.assertEqual(self.diagrams_found(markdown), [])
+
+    def test_a_number_other_than_one_cannot_start_a_nested_list_inside_a_paragraph_either(self) -> None:
+        markdown = "- Outer\n  10. not an item\n      ```mermaid\n      flowchart LR\n      ```\n"
+        self.assertEqual(self.diagrams_found(markdown), [])
+
+    def test_an_empty_item_followed_by_a_blank_line_ends_so_an_indented_fence_after_it_is_code(self) -> None:
+        markdown = "-\n\n    ```mermaid\n    flowchart LR\n    ```\n"
+        self.assertEqual(self.diagrams_found(markdown), [])
+
+    def test_a_lazy_continuation_line_keeps_the_item_open(self) -> None:
+        markdown = "10. Text\ncontinued lazily\n\n    ```mermaid\n    flowchart LR\n      A --> B\n    ```\n"
+        self.assertEqual(self.diagrams_found(markdown), [(5, self.DIAGRAM)])
+
+
+class SkipsFencesInHtmlComments(CheckMermaidTestCase):
+    """A fence inside an HTML comment block is hidden from readers, so it is not a diagram to check.
+
+    A comment block starts with `<!--` at the start of a line, up to three spaces in, and ends on the first line that
+    holds `-->`, which may be the same line (https://spec.commonmark.org/0.31.2/#html-blocks, start condition 2).
+    """
+
+    def test_a_fence_inside_a_multi_line_comment_is_not_a_diagram(self) -> None:
+        markdown = "<!--\n```mermaid\nflowchart LR\n```\n-->\n"
+        self.assertEqual(self.diagrams_found(markdown), [])
+
+    def test_a_fence_after_the_comment_ends_is_a_diagram(self) -> None:
+        markdown = "<!-- old\n```mermaid\nflowchart LR\n```\n-->\n\n```mermaid\nflowchart TD\n```\n"
+        self.assertEqual(self.diagrams_found(markdown), [(8, "flowchart TD\n")])
+
+    def test_a_comment_that_closes_on_its_opening_line_hides_nothing(self) -> None:
+        markdown = "<!-- note -->\n```mermaid\nflowchart LR\n```\n"
+        self.assertEqual(self.diagrams_found(markdown), [(3, "flowchart LR\n")])
+
+    def test_text_after_the_closing_marker_ends_the_comment_on_that_line(self) -> None:
+        markdown = "<!--\nhidden --> text\n```mermaid\nflowchart LR\n```\n"
+        self.assertEqual(self.diagrams_found(markdown), [(4, "flowchart LR\n")])
+
+    def test_an_unclosed_comment_hides_every_fence_to_the_end_of_the_file(self) -> None:
+        markdown = "<!--\n```mermaid\nflowchart LR\n```\n"
+        self.assertEqual(self.diagrams_found(markdown), [])
+
+    def test_a_comment_indented_three_spaces_still_hides_a_fence(self) -> None:
+        markdown = "   <!--\n```mermaid\nflowchart LR\n```\n-->\n"
+        self.assertEqual(self.diagrams_found(markdown), [])
+
+    def test_a_comment_indented_four_spaces_is_code_and_hides_nothing(self) -> None:
+        markdown = "Text\n\n    <!--\n\n```mermaid\nflowchart LR\n```\n"
+        self.assertEqual(self.diagrams_found(markdown), [(6, "flowchart LR\n")])
+
+    def test_a_comment_inside_a_list_item_or_blockquote_hides_the_fence_in_it(self) -> None:
+        for markdown in (
+            "- Text\n\n  <!--\n  ```mermaid\n  flowchart LR\n  ```\n  -->\n",
+            "> <!--\n> ```mermaid\n> flowchart LR\n> ```\n> -->\n",
+        ):
+            with self.subTest(markdown):
+                self.assertEqual(self.diagrams_found(markdown), [])
+
+    def test_leaving_the_container_ends_the_comment(self) -> None:
+        markdown = "> <!--\n```mermaid\nflowchart LR\n```\n"
+        self.assertEqual(self.diagrams_found(markdown), [(3, "flowchart LR\n")])
+
+    def test_a_comment_marker_inside_another_code_block_is_plain_text(self) -> None:
+        markdown = "```text\n<!--\n```\n\n```mermaid\nflowchart LR\n```\n"
+        self.assertEqual(self.diagrams_found(markdown), [(6, "flowchart LR\n")])
+
+    def test_a_comment_marker_inside_a_diagram_does_not_hide_the_next_fence(self) -> None:
+        markdown = "```mermaid\nflowchart LR\n<!--\n```\n\n```mermaid\nflowchart TD\n```\n"
+        self.assertEqual(self.diagrams_found(markdown), [(2, "flowchart LR\n<!--\n"), (7, "flowchart TD\n")])
+
+    def test_a_comment_that_starts_mid_line_does_not_hide_a_fence(self) -> None:
+        # The fence line interrupts the paragraph that holds the inline comment, so the fence is live.
+        markdown = "Text <!--\n```mermaid\nflowchart LR\n```\n"
+        self.assertEqual(self.diagrams_found(markdown), [(3, "flowchart LR\n")])
 
 
 class RejectsBadInvocations(CheckMermaidTestCase):

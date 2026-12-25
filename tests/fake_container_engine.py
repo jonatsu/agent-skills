@@ -5,10 +5,11 @@ A test installs it as an executable named `podman` or `docker` that calls `fake_
 Every call appends one JSON line, `{"engine": NAME, "argv": ARGS}`, to the file named by `FAKE_ENGINE_LOG`.
 
 - `info` prints the security options a Docker daemon reports, with `rootless` among them when `FAKE_DOCKER_ROOTLESS` is
-  set.
+  set. When `FAKE_ENGINE_INFO_FAILS` is set it prints an error and exits 1 instead, as a daemon that is down does.
 - `run` reads the `--volume` and `--workdir` options the way an engine would, maps the container paths to the host
   folders they mount, and runs the fake PlantUML from `fake_plantuml.py` there, so the SVGs land in the mounted output
-  folder. The image name is ignored.
+  folder. The image name is ignored, unless `FAKE_ENGINE_ENFORCE_IMAGES` is set: then a name that `FAKE_ENGINE_IMAGES`
+  does not list exits 125 with an error and writes nothing, as `--pull=never` makes a real engine do.
 - `image exists NAME` (Podman) and `image inspect NAME` (Docker) succeed only when NAME is one of the images that
   `FAKE_ENGINE_IMAGES` lists, separated by spaces; any other name exits 1 the way each engine reports a missing image.
 """
@@ -25,6 +26,7 @@ import fake_plantuml
 OPTIONS_WITH_VALUE = ("--user", "--volume", "--workdir")
 SECURITY_OPTIONS = "name=seccomp,profile=builtin"
 ROOTLESS_OPTION = "name=rootless"
+RUN_FAILED_STATUS = 125
 
 
 def record(engine: str, argv: list[str]) -> None:
@@ -49,7 +51,11 @@ def run(argv: list[str]) -> int:
                 workdir = value
         else:
             index += 1
-    plantuml_arguments = argv[index + 1 :]  # argv[index] is the image
+    image = argv[index]
+    if os.environ.get("FAKE_ENGINE_ENFORCE_IMAGES") and image not in os.environ.get("FAKE_ENGINE_IMAGES", "").split():
+        print(f"Error: {image}: image not known", file=sys.stderr)
+        return RUN_FAILED_STATUS
+    plantuml_arguments = argv[index + 1 :]
     host_workdir = next(
         mounts[mount] / Path(workdir).relative_to(mount) for mount in mounts if Path(workdir).is_relative_to(mount)
     )
@@ -79,6 +85,9 @@ def main(argv: list[str]) -> int:
     engine, command, *rest = argv
     record(engine, [command, *rest])
     if command == "info":
+        if os.environ.get("FAKE_ENGINE_INFO_FAILS"):
+            print("Cannot connect to the Docker daemon", file=sys.stderr)
+            return 1
         print(f"[{SECURITY_OPTIONS} {ROOTLESS_OPTION}]" if os.environ.get("FAKE_DOCKER_ROOTLESS") else SECURITY_OPTIONS)
         return 0
     if command == "run":

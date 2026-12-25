@@ -274,6 +274,90 @@ class NamedStartLineTests(CheckPlantumlTestCase):
         self.assertEqual(result.stdout, f"named: {named}:1: {NAMED_MESSAGE}\n")
 
 
+class PageNameCollisionTests(CheckPlantumlTestCase):
+    """PlantUML writes extra pages of `a.puml` as `a_001.svg`, so a source named `a_001.puml` cannot be told apart."""
+
+    def collision_line(self, source: Path, owner: str) -> str:
+        return (
+            f"collides: {source}: PlantUML writes extra pages of {owner} as {source.stem}.svg, which is this file's "
+            + "SVG; rename one of the two sources"
+        )
+
+    def test_source_named_like_a_page_of_a_sibling_is_rejected_even_when_its_own_render_fails(self) -> None:
+        _ = self.write("a.puml", NEWPAGE_SOURCE)
+        _ = self.write("a.svg", NEWPAGE_SVG)
+        page = self.write("a_001.puml", BROKEN_SOURCE)
+        _ = self.write("a_001.svg", NEWPAGE_SVG)
+        result = self.run_script("check", self.root)
+        self.assertEqual(result.returncode, EXIT_DIAGRAM_PROBLEM, result.stdout + result.stderr)
+        lines = result.stdout.splitlines()
+        self.assertEqual(lines[0], self.collision_line(page, "a.puml"))
+        self.assertEqual(len(lines), 2, result.stdout)
+        self.assertTrue(lines[1].startswith(f"extra: {self.root / 'a_001.svg'} "), result.stdout)
+
+    def test_rejected_page_named_source_gets_no_svg_and_its_sibling_still_renders(self) -> None:
+        _ = self.write("a.puml", SIMPLE_SOURCE)
+        page = self.write("a_001.puml", SIMPLE_SOURCE)
+        result = self.run_script("render", self.root)
+        self.assertEqual(result.returncode, EXIT_DIAGRAM_PROBLEM, result.stdout + result.stderr)
+        self.assertEqual(
+            sorted(result.stdout.splitlines()),
+            sorted([self.collision_line(page, "a.puml"), f"rendered: {self.root / 'a.svg'}"]),
+        )
+        self.assertEqual(sorted(path.name for path in self.root.iterdir()), ["a.puml", "a.svg", "a_001.puml"])
+
+    def test_page_collision_is_matched_within_one_folder_only(self) -> None:
+        _ = self.write("one/a.puml", SIMPLE_SOURCE)
+        _ = self.write("one/a.svg", SIMPLE_SVG)
+        _ = self.write("two/a_001.puml", SIMPLE_SOURCE)
+        _ = self.write("two/a_001.svg", SIMPLE_SVG)
+        result = self.run_script("check", self.root)
+        self.assertEqual(result.returncode, EXIT_IN_SYNC, result.stdout + result.stderr)
+        self.assertEqual(result.stdout, "")
+
+    def test_stems_that_only_resemble_a_page_name_are_not_rejected(self) -> None:
+        for name in ("a_01", "a_0001", "a_001x", "a-001", "b_001"):
+            _ = self.write(f"{name}.puml", SIMPLE_SOURCE)
+            _ = self.write(f"{name}.svg", SIMPLE_SVG)
+        _ = self.write("a.puml", SIMPLE_SOURCE)
+        _ = self.write("a.svg", SIMPLE_SVG)
+        result = self.run_script("check", self.root)
+        self.assertEqual(result.returncode, EXIT_IN_SYNC, result.stdout + result.stderr)
+        self.assertEqual(result.stdout, "")
+
+
+class OptionLikeNameTests(CheckPlantumlTestCase):
+    """The renderer reads a file name that starts with a dash as an option, so such a source is never passed to it."""
+
+    def test_source_whose_name_starts_with_a_dash_is_rejected_and_its_sibling_still_renders(self) -> None:
+        option_like = self.write("-version.puml", SIMPLE_SOURCE)
+        _ = self.write("plain.puml", SIMPLE_SOURCE)
+        result = self.run_script("render", self.root)
+        self.assertEqual(result.returncode, EXIT_DIAGRAM_PROBLEM, result.stdout + result.stderr)
+        self.assertEqual(
+            sorted(result.stdout.splitlines()),
+            sorted(
+                [
+                    f"option-like: {option_like}: the file name starts with '-', which the renderer would read as "
+                    + "an option; rename the file",
+                    f"rendered: {self.root / 'plain.svg'}",
+                ]
+            ),
+        )
+        self.assertEqual(
+            sorted(path.name for path in self.root.iterdir()), ["-version.puml", "plain.puml", "plain.svg"]
+        )
+
+    def test_dash_inside_a_name_or_a_folder_is_accepted(self) -> None:
+        _ = self.write("a-b.puml", SIMPLE_SOURCE)
+        _ = self.write("a-b.svg", SIMPLE_SVG)
+        _ = self.write("-dir/c.puml", SIMPLE_SOURCE)
+        _ = self.write("-dir/c.svg", SIMPLE_SVG)
+        result = self.run_script("check", self.root)
+        self.assertEqual(result.returncode, EXIT_IN_SYNC, result.stdout + result.stderr)
+        self.assertEqual(result.stdout, "")
+
+
 class IncludeTests(CheckPlantumlTestCase):
     def test_include_from_a_sibling_folder_is_rendered_and_a_change_makes_the_includer_stale(self) -> None:
         _ = self.write("docs/diagrams/x.puml", SHARED_STYLE_SOURCE)
@@ -493,6 +577,7 @@ class ContainerEngineTests(CheckPlantumlTestCase):
         for command in commands:
             self.assertEqual(command[0], "--rm")
             self.assertIn("--network=none", command)
+            self.assertIn("--pull=never", command)
             self.assertIn(f"{self.root}:/data:ro", self.value_after(command, "--volume"))
             self.assertEqual(len([v for v in self.value_after(command, "--volume") if v.endswith(":/out")]), 1)
             self.assertIn("--userns=keep-id", command)
@@ -599,6 +684,7 @@ class ContainerEngineTests(CheckPlantumlTestCase):
             self.assertEqual(self.value_after(command, "--user"), [f"{os.getuid()}:{os.getgid()}"])
             self.assertNotIn("--userns=keep-id", command)
             self.assertIn("--network=none", command)
+            self.assertIn("--pull=never", command)
             self.assertIn(f"{self.root}:/data:ro", self.value_after(command, "--volume"))
 
     def test_rootless_docker_runs_as_container_root(self) -> None:
@@ -613,6 +699,30 @@ class ContainerEngineTests(CheckPlantumlTestCase):
             self.assertEqual(self.value_after(command, "--user"), ["0:0"])
             self.assertNotIn("--userns=keep-id", command)
             self.assertIn("--network=none", command)
+
+    def test_failed_rootless_detection_warns_and_assumes_rootful_mapping(self) -> None:
+        self.install_engine("docker")
+        _ = self.write("a.puml", SIMPLE_SOURCE)
+        _ = self.write("a.svg", SIMPLE_SVG)
+        env = {"PATH": str(self.bin_directory), "FAKE_ENGINE_LOG": str(self.log), "FAKE_ENGINE_INFO_FAILS": "1"}
+        result = self.run_script("check", self.root, "--image", IMAGE, env=env, local=False)
+        self.assertEqual(result.returncode, EXIT_IN_SYNC, result.stdout + result.stderr)
+        self.assertEqual(result.stderr.count("rootless detection failed"), 1, result.stderr)
+        self.assertIn("warning", result.stderr)
+        self.assertIn("assuming rootful user mapping", result.stderr)
+        self.assertIn("Cannot connect to the Docker daemon", result.stderr)
+        (command,) = self.run_commands()
+        self.assertEqual(self.value_after(command, "--user"), [f"{os.getuid()}:{os.getgid()}"])
+
+    def test_successful_rootless_detection_prints_no_warning(self) -> None:
+        self.install_engine("docker")
+        _ = self.write("a.puml", SIMPLE_SOURCE)
+        _ = self.write("a.svg", SIMPLE_SVG)
+        for rootless in (False, True):
+            with self.subTest(rootless=rootless):
+                result = self.run_with_engines("check", self.root, rootless_docker=rootless)
+                self.assertEqual(result.returncode, EXIT_IN_SYNC, result.stdout + result.stderr)
+                self.assertEqual(result.stderr, "")
 
     def test_podman_is_preferred_when_both_engines_are_installed(self) -> None:
         self.install_engine("docker")
@@ -674,6 +784,72 @@ class ContainerEngineTests(CheckPlantumlTestCase):
         self.assertEqual(result.returncode, EXIT_USAGE, result.stdout + result.stderr)
         self.assertIn(build_command("docker"), result.stderr)
         self.assertEqual({call["engine"] for call in self.recorded()}, {"docker"})
+
+    def run_with_absent_image(self, engine: str, image: str) -> subprocess.CompletedProcess[str]:
+        """Render one source with `--image=IMAGE` through an engine that holds no image, as `--pull=never` would find it."""
+        self.install_engine(engine)
+        source = self.write("a.puml", SIMPLE_SOURCE)
+        env = {
+            "PATH": str(self.bin_directory),
+            "FAKE_ENGINE_LOG": str(self.log),
+            "FAKE_ENGINE_ENFORCE_IMAGES": "1",
+            "FAKE_ENGINE_IMAGES": "",
+        }
+        return self.run_script("render", source, f"--image={image}", "--engine", engine, env=env, local=False)
+
+    def test_absent_image_given_by_option_exits_two_and_names_the_pull_command(self) -> None:
+        for engine in ("podman", "docker"):
+            with self.subTest(engine):
+                result = self.run_with_absent_image(engine, "example.com/plantuml:test")
+                self.assertEqual(result.returncode, EXIT_USAGE, result.stdout + result.stderr)
+                self.assertIn(f"{engine} pull example.com/plantuml:test", result.stderr)
+                self.assertFalse((self.root / "a.svg").exists())
+
+    def test_absent_image_given_by_environment_names_the_pull_command(self) -> None:
+        self.install_engine("podman")
+        source = self.write("a.puml", SIMPLE_SOURCE)
+        env = {
+            "PATH": str(self.bin_directory),
+            "FAKE_ENGINE_LOG": str(self.log),
+            "FAKE_ENGINE_ENFORCE_IMAGES": "1",
+            "PLANTUML_IMAGE": IMAGE,
+        }
+        result = self.run_script("render", source, env=env, local=False)
+        self.assertEqual(result.returncode, EXIT_USAGE, result.stdout + result.stderr)
+        self.assertIn(f"podman pull {IMAGE}", result.stderr)
+
+    def test_present_image_given_by_option_renders_with_pulls_forbidden(self) -> None:
+        self.install_engine("podman")
+        source = self.write("a.puml", SIMPLE_SOURCE)
+        env = {
+            "PATH": str(self.bin_directory),
+            "FAKE_ENGINE_LOG": str(self.log),
+            "FAKE_ENGINE_ENFORCE_IMAGES": "1",
+            "FAKE_ENGINE_IMAGES": IMAGE,
+        }
+        result = self.run_script("render", source, f"--image={IMAGE}", env=env, local=False)
+        self.assertEqual(result.returncode, EXIT_IN_SYNC, result.stdout + result.stderr)
+        self.assertEqual(result.stdout, f"rendered: {self.root / 'a.svg'}\n")
+
+    def test_renderer_failure_with_the_image_present_is_not_blamed_on_the_image(self) -> None:
+        self.install_engine("podman")
+        _ = self.write("a.puml", CRASHING_SOURCE)
+        env = {
+            "PATH": str(self.bin_directory),
+            "FAKE_ENGINE_LOG": str(self.log),
+            "FAKE_ENGINE_IMAGES": IMAGE,
+        }
+        result = self.run_script("render", self.root, f"--image={IMAGE}", env=env, local=False)
+        self.assertEqual(result.returncode, EXIT_USAGE, result.stdout + result.stderr)
+        self.assertIn("renderer failed with exit status 125", result.stderr)
+        self.assertNotIn("pull", result.stderr)
+
+    def test_absent_bundled_image_still_gets_the_build_command_not_a_pull(self) -> None:
+        self.install_engine("podman")
+        result = self.run_with_default_image(built_images=())
+        self.assertEqual(result.returncode, EXIT_USAGE, result.stdout + result.stderr)
+        self.assertIn(build_command("podman"), result.stderr)
+        self.assertNotIn("pull", result.stderr)
 
     def test_local_image_prints_no_digest_warning(self) -> None:
         result = self.run_with_image("localhost/my-plantuml:1")

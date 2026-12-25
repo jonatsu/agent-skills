@@ -6,7 +6,8 @@ result with the `<name>.svg` beside its source. Render in a container with netwo
 read-only. By default the container runs the image that `container/Dockerfile`, beside this script's folder, builds as
 `localhost/plantuml-diagrams:<PlantUML version>-<revision>`; the script prints the build command when the image is
 missing. `--image` or `PLANTUML_IMAGE` names another image instead, best pinned by digest; a registry image pinned by
-tag only works but prints a warning. Alternatively, pass a local `plantuml` command with `--plantuml`. Uses only the
+tag only works but prints a warning. The engine never pulls an image during a run, so pull a registry image first; the
+script prints the pull command when it is absent. Alternatively, pass a local `plantuml` command with `--plantuml`. Uses only the
 Python standard library.
 
     check-plantuml.py check [options] PATH...    report missing, stale, and broken diagrams; exit 1 when any is found
@@ -14,12 +15,14 @@ Python standard library.
 
 A PATH is a `.puml` file or a folder searched recursively for `.puml` files. Keep every source and include under
 `--root`, which defaults to the current folder and is mounted read-only. Keep one diagram per file and leave its
-start line, such as `@startuml`, unnamed so the SVG takes the source's basename; a source whose start line has a name
-is reported and not rendered. Split a `newpage` sequence into separate files. The checker reports all other output as
-extra. `render` replaces each SVG atomically and refuses
-symbolic links at its destination.
+start line, such as `@startuml`, unnamed so the SVG takes the source's basename. The checker reports and does not
+render a source in three cases: its start line has a name; its file name starts with `-`, which the renderer would
+read as an option; or its stem is a sibling's stem plus `_` and three digits, such as `a_001.puml` beside `a.puml`,
+because PlantUML writes extra pages of `a.puml` under that name. Split a `newpage` sequence into separate files. The
+checker reports all other output as extra. `render` replaces each SVG atomically and refuses symbolic links at its
+destination.
 
-Exit status: 0 when every diagram is in sync or rendered, 1 when a diagram is named, missing, stale, extra, or does
+Exit status: 0 when every diagram is in sync or rendered, 1 when a diagram is rejected, missing, stale, extra, or does
 not render, 2 on a usage error or when no renderer can run, such as a missing container engine or bundled image.
 """
 
@@ -51,6 +54,8 @@ IMAGE_PRESENCE_COMMANDS = {"podman": ("image", "exists"), "docker": ("image", "i
 DIGEST_PINNED_IMAGE = re.compile(r"[^@\s]+@sha256:[0-9a-f]{64}")
 # A start line such as `@startuml`, `@startmindmap`, or `@startuml(id=x)`, with anything after the keyword captured.
 START_LINE = re.compile(r"\s*@start[a-z]+(?P<rest>.*)", re.IGNORECASE)
+# The stem PlantUML gives the extra pages of a diagram: the diagram's stem, an underscore, and three digits.
+PAGE_SUFFIX = re.compile(r"_[0-9]{3}")
 PLANTUML_COMMENT = "'"
 CONTAINER_SOURCE_ROOT = "/data"
 CONTAINER_OUTPUT_ROOT = "/out"
@@ -146,31 +151,47 @@ def choose_renderer(arguments: argparse.Namespace) -> Renderer:
     return ContainerRenderer(engine, image, timeout, maps_caller_to_root(engine), arguments.selinux_label)
 
 
+def image_is_present(engine: str, image: str) -> bool:
+    """Tell whether the engine's local storage holds the image; raises `OSError` or `TimeoutExpired` when it cannot ask."""
+    present = [engine, *IMAGE_PRESENCE_COMMANDS[Path(engine).name], image]
+    result = subprocess.run(
+        present,
+        stdin=subprocess.DEVNULL,
+        capture_output=True,
+        text=True,
+        timeout=ENGINE_INFO_TIMEOUT_SECONDS,
+        check=False,
+    )
+    return result.returncode == 0
+
+
+def missing_image_message(engine: str, image: str) -> str:
+    """Say how to get an image the engine's local storage lacks: build the bundled one, pull any other."""
+    if image == DEFAULT_IMAGE:
+        build = [engine, "build", "-t", image, "-f", str(CONTAINER_DIRECTORY / "Dockerfile"), str(CONTAINER_DIRECTORY)]
+        return f"image {image} is not built; build it once with: {shlex.join(build)}"
+    return f"image {image} is not in local storage; pull it once with: {shlex.join([engine, 'pull', image])}"
+
+
 def require_built(engine: str, image: str) -> None:
     """Fail with the command that builds the image when the engine's local storage lacks it.
 
-    Only the bundled image gets this check: an image from a registry is pulled by the engine on first use.
+    Only the bundled image gets this check up front: the run never pulls, so `render_all` explains the absence of any
+    other image after a failed run, without asking the engine on the way to a successful one.
     """
-    present = [engine, *IMAGE_PRESENCE_COMMANDS[Path(engine).name], image]
     try:
-        result = subprocess.run(
-            present,
-            stdin=subprocess.DEVNULL,
-            capture_output=True,
-            text=True,
-            timeout=ENGINE_INFO_TIMEOUT_SECONDS,
-            check=False,
-        )
+        present = image_is_present(engine, image)
     except (OSError, subprocess.TimeoutExpired) as error:
         raise UsageError(f"cannot check for image {image} with {engine}: {error}") from error
-    if result.returncode == 0:
-        return
-    build = [engine, "build", "-t", image, "-f", str(CONTAINER_DIRECTORY / "Dockerfile"), str(CONTAINER_DIRECTORY)]
-    raise UsageError(f"image {image} is not built; build it once with: {shlex.join(build)}")
+    if not present:
+        raise UsageError(missing_image_message(engine, image))
 
 
 def maps_caller_to_root(engine: str) -> bool:
-    """Tell whether the engine already runs the container's root as the caller, as rootless Docker does."""
+    """Tell whether the engine already runs the container's root as the caller, as rootless Docker does.
+
+    When Docker cannot answer, warn on stderr and assume rootful user mapping, the default of a daemon run as root.
+    """
     if Path(engine).name != "docker":
         return False
     try:
@@ -182,9 +203,18 @@ def maps_caller_to_root(engine: str) -> bool:
             timeout=ENGINE_INFO_TIMEOUT_SECONDS,
             check=False,
         )
-    except (OSError, subprocess.TimeoutExpired):
-        return False
-    return "rootless" in info.stdout
+    except (OSError, subprocess.TimeoutExpired) as error:
+        reason = str(error)
+    else:
+        if info.returncode == 0:
+            return "rootless" in info.stdout
+        reason = info.stderr.strip() or f"exit status {info.returncode}"
+    print(
+        f"check-plantuml: warning: rootless detection failed ({reason}); assuming rootful user mapping, which "
+        + "can fail to write the output folder under rootless Docker",
+        file=sys.stderr,
+    )
+    return False
 
 
 def render_command(renderer: Renderer, root: Path, folder: Path, output: Path, names: list[str]) -> list[str]:
@@ -196,7 +226,9 @@ def render_command(renderer: Renderer, root: Path, folder: Path, output: Path, n
     workdir = CONTAINER_SOURCE_ROOT if relative == "." else f"{CONTAINER_SOURCE_ROOT}/{relative}"
     caller = ["--user", f"{os.getuid()}:{os.getgid()}"]
     if Path(renderer.engine).name == "podman":
-        # keep-id alone leaves an image's own USER in force, and that user cannot write the caller's output folder.
+        # Observed with Podman 5.7.0 and the bundled image, whose Dockerfile sets `USER plantuml`: `run --userns=keep-id`
+        # alone runs `id` as that user (uid 10001), which cannot write the caller's output folder, and adding
+        # `--user UID:GID` runs it as the caller's uid. The two options together map the caller to itself.
         user = ["--userns=keep-id", *caller]
     elif renderer.rootless:
         # Rootless Docker maps the container's root to the caller; the image's own USER would map to a subordinate id.
@@ -210,6 +242,7 @@ def render_command(renderer: Renderer, root: Path, folder: Path, output: Path, n
         "run",
         "--rm",
         "--network=none",
+        "--pull=never",
         *user,
         "--volume",
         f"{root}:{CONTAINER_SOURCE_ROOT}:ro{source_label}",
@@ -237,7 +270,8 @@ def render_all(renderer: Renderer, root: Path, sources: list[Path], scratch: Pat
     """Render every source into the scratch folder, one renderer run per source folder.
 
     Outputs are matched to sources by file name. That is safe because `named_start_lines` keeps every source whose
-    start line names its output out of the batch, so each SVG a run produces is named after the file it came from.
+    start line names its output out of the batch and `page_name_collisions` keeps every source named like a sibling's
+    extra page out, so each SVG a run produces is named after the file it came from, or is reported as extra.
     """
     by_folder: dict[Path, list[Path]] = defaultdict(list)
     for source in sources:
@@ -250,6 +284,8 @@ def render_all(renderer: Renderer, root: Path, sources: list[Path], scratch: Pat
         result = run_renderer(command, folder, renderer.timeout)
         message = (result.stderr or result.stdout).strip()
         if result.returncode not in RENDER_SUCCESS_STATUSES:
+            if isinstance(renderer, ContainerRenderer):
+                explain_absent_image(renderer)
             raise UsageError(f"renderer failed with exit status {result.returncode}: {message}")
         if result.returncode == PLANTUML_SYNTAX_ERROR and message:
             print(message, file=sys.stderr)
@@ -260,6 +296,19 @@ def render_all(renderer: Renderer, root: Path, sources: list[Path], scratch: Pat
             else:
                 extra.append(folder / produced.name)
     return Renders(fresh, extra)
+
+
+def explain_absent_image(renderer: ContainerRenderer) -> None:
+    """Raise the pull or build command when a failed run was a missing image, which `--pull=never` makes fatal.
+
+    Returns when the image is present or the engine cannot say, so the caller reports the failure as it was.
+    """
+    try:
+        present = image_is_present(renderer.engine, renderer.image)
+    except (OSError, subprocess.TimeoutExpired):
+        return
+    if not present:
+        raise UsageError(missing_image_message(renderer.engine, renderer.image))
 
 
 def named_start_lines(sources: list[Path]) -> dict[Path, int]:
@@ -282,6 +331,22 @@ def named_start_lines(sources: list[Path]) -> dict[Path, int]:
                 named[source] = number
                 break
     return named
+
+
+def page_name_collisions(sources: list[Path]) -> dict[Path, Path]:
+    """Return each source whose stem is a sibling's stem plus `_` and three digits, with that sibling.
+
+    PlantUML writes extra pages of `a.puml` as `a_001.svg`, so a source `a_001.puml` in the same folder would be matched
+    to a page of another diagram.
+    """
+    collisions: dict[Path, Path] = {}
+    for source in sources:
+        for other in sources:
+            is_page_name = source.stem.startswith(other.stem) and PAGE_SUFFIX.fullmatch(source.stem[len(other.stem) :])
+            if other.parent == source.parent and is_page_name:
+                collisions[source] = other
+                break
+    return collisions
 
 
 def run_renderer(command: list[str], folder: Path, timeout: int) -> subprocess.CompletedProcess[str]:
@@ -384,12 +449,25 @@ def main(argv: list[str] | None = None) -> int:
         named = named_start_lines(sources)
         for source, number in named.items():
             print(f"named: {source}:{number}: remove the name after the start line, so the SVG takes the file's name")
-        unnamed = [source for source in sources if source not in named]
-        result = EXIT_DIAGRAM_PROBLEM if named else EXIT_IN_SYNC
-        if unnamed:
+        option_like = [source for source in sources if source.name.startswith("-")]
+        for source in option_like:
+            print(
+                f"option-like: {source}: the file name starts with '-', which the renderer would read as an option; "
+                + "rename the file"
+            )
+        collisions = page_name_collisions(sources)
+        for source, owner in collisions.items():
+            print(
+                f"collides: {source}: PlantUML writes extra pages of {owner.name} as {source.stem}{OUTPUT_SUFFIX}, "
+                + "which is this file's SVG; rename one of the two sources"
+            )
+        rejected = {*named, *collisions, *option_like}
+        renderable = [source for source in sources if source not in rejected]
+        result = EXIT_DIAGRAM_PROBLEM if rejected else EXIT_IN_SYNC
+        if renderable:
             with tempfile.TemporaryDirectory(prefix="check-plantuml-") as scratch:
-                renders = render_all(renderer, root, unnamed, Path(scratch))
-                result = max(result, compare(unnamed, renders, write=arguments.mode == "render"))
+                renders = render_all(renderer, root, renderable, Path(scratch))
+                result = max(result, compare(renderable, renders, write=arguments.mode == "render"))
         return result
     except UsageError as error:
         print(f"check-plantuml: {error}", file=sys.stderr)
