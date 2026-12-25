@@ -22,12 +22,13 @@ image the document links, so keep it as readable markup that diffs cleanly. Choo
   source and export again. For an editable draw.io SVG, extract or open its embedded diagram. If you cannot identify the
   exporter or recover the source, ask for the source before editing.
 
-- Keep each diagram as `<name>.svg` in the folder the project keeps diagrams in, one diagram per file. When the
-  project has none yet, ask the user where diagrams go, suggesting one such as `docs/diagrams/`, and offer to record
-  the answer in the project's instructions, such as its `AGENTS.md`, so every later diagram goes there too. When
-  nobody can answer, as in an unattended run, use the folder you would have suggested and say in your report that it
-  needs the user's confirmation. Link the diagram from the document as an image by its path relative to the
-  document, with alt text that states what the diagram must show, as in the example after this list.
+- Keep each diagram as `<name>.svg` in the folder the user names, or else the one the project keeps diagrams in, one
+  diagram per file. When the project has none yet, ask the user where diagrams go, suggesting one such as
+  `docs/diagrams/`, and offer to record the answer in the project's instructions, such as its `AGENTS.md`, so every
+  later diagram goes there too. When nobody can answer, as in an unattended run, use the folder you would have
+  suggested and say in your report that it needs the user's confirmation. Link the diagram from the document as an
+  image by its path relative to the document, with alt text that states what the diagram must show, as in the
+  example after this list.
 
 - Start from the project's own `template.svg` when its diagram folder has one; otherwise copy
   [assets/template.svg](assets/template.svg) there. The template's `<style>` block holds every colour and font as a
