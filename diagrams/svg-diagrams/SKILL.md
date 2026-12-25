@@ -2,7 +2,7 @@
 name: svg-diagrams
 description: Draw, edit, or check diagrams laid out by hand as standalone SVG source files that documents link, for views no text notation lays out well, such as a storage or memory map drawn to scale. Use when the request or the project has chosen hand-drawn SVG, or to edit an .svg diagram written by hand. Not for choosing the view or notation (diagram-design), SVG exported from Mermaid, PlantUML, or draw.io (edit their source with mermaid-diagrams, plantuml-diagrams, or drawio-diagrams), or charts plotted from a dataset.
 license: MIT
-compatibility: Python 3.10 or later for scripts/check-svg.py; its preview needs Firefox or a Chromium-family browser that runs headless.
+compatibility: Python 3.10 or later for scripts/check-svg.py and scripts/axonometry.py; the check's preview needs Firefox or a Chromium-family browser that runs headless.
 metadata:
   author: Joonas Onatsu
 ---
@@ -58,6 +58,7 @@ Read the reference for the view before drawing:
 | A disk, flash, or memory divided into regions, drawn to scale | [references/storage-map.md](references/storage-map.md) |
 | Layers stacked in one order, each with what it carries, such as a chain of trust | [references/layer-stack.md](references/layer-stack.md) |
 | Components and the links between them, or where each one runs: hosts, zones, replicas, versions | [references/architecture.md](references/architecture.md) |
+| Physical parts pulled apart, or a floor or site seen from above at an angle | [references/axonometric.md](references/axonometric.md) |
 
 - Pick the canvas: about 800px wide for a diagram in the body of a Markdown page, `1280×720` for a full-width page,
   or the content's bounds rounded up to a multiple of 4 plus a 40px margin on every side. Give `viewBox`, `width`,

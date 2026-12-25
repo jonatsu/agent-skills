@@ -13,7 +13,7 @@ notation belong to `mermaid-diagrams`, `plantuml-diagrams`, and `drawio-diagrams
 
 | Tool | What it does here | Tested with |
 | -- | -- | -- |
-| Python | Runs `scripts/check-svg.py` | 3.11.18 (the script allows 3.10 or later) |
+| Python | Runs `scripts/check-svg.py` and the projection helper `scripts/axonometry.py` | 3.11.18 (the scripts allow 3.10 or later) |
 | Firefox | Renders the preview, run headless | 162.0.2 |
 | Chromium-family browser | Renders the preview instead of Firefox | Google Chrome 159.0.8154.112 |
 

@@ -28,6 +28,9 @@ The markup and rules every hand-laid diagram uses. The classes named here live i
 | `boundary` | A trust zone, custody area, network, or air gap |
 | `edge`, `edge-accent`, `edge-link` | A default connector, the headline path, and a call to an external system |
 | `edge-dashed` | Added to an edge class for an optional, passive, return, or asynchronous connector |
+| `face-base`, `face-top`, `face-left`, `face-right` | The opaque base and the three visible faces of a solid in an axonometric view, with `-accent` versions of the faces for the focal part |
+| `outline`, `outline-accent`, `edge-inner` | A solid's silhouette, the focal part's silhouette, and its inner top-front edge |
+| `flat`, `trace`, `leader` | A mark with no thickness on a plate or face, a dashed alignment line, and a label's leader |
 | `title`, `name`, `sub`, `label` | The diagram title, a box name, a technical sublabel in monospace, and a connector label |
 
 Add a class to the template's `<style>` block before inventing a colour inline, so a restyle reaches it.

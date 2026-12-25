@@ -127,6 +127,38 @@
         "Runs the bundled check-svg.py check command on the delivered SVG and records an exit status of 0."
       ],
       "fixture": "fixtures/update-docs"
+    },
+    {
+      "id": "exploded-gateway",
+      "prompt": "docs/hardware.md lists the gateway's layers. Add an SVG exploded view of the gateway to that document.",
+      "behavior": "Draw an exploded view computed with the bundled projection helper, with the modem sharing the main board's level and the heat spreader as the focal part.",
+      "outcomes": [
+        "Draws the four layers bottom to top in the document's order, base housing at the bottom and top cover at the top, exploded straight up with equal gaps.",
+        "Places the LTE modem beside the main board on the same level rather than as a level of its own.",
+        "Computes the part geometry with the bundled axonometry.py, through a committed generator script or its prism command, rather than writing projected coordinates by hand.",
+        "Labels each part once, in one column to the right, with a straight horizontal leader to the part, and uses no numbered callouts or legend.",
+        "Gives the heat spreader, and only it, the accent.",
+        "Writes a desc element that lists the parts bottom to top.",
+        "Links the SVG from docs/hardware.md with alt text that says what it shows.",
+        "Runs the bundled check-svg.py check command on the delivered SVG and records an exit status of 0."
+      ],
+      "fixture": "fixtures/update-docs"
+    },
+    {
+      "id": "test-lab-plan",
+      "prompt": "docs/test-lab.md describes our test lab. Add an SVG drawing of the lab's layout, seen from above at an angle, to that document.",
+      "behavior": "Draw an axonometric plan computed with the bundled projection helper, with low walls, every item on the floor, and the hardware-in-the-loop rack as the focal element.",
+      "outcomes": [
+        "Draws one floor plate with walls cut low enough that no wall hides the racks, benches, or station, and a gap in the south wall for the door.",
+        "Places the two server racks and the hardware-in-the-loop rack along the north wall, three benches along the west wall, and the flashing station by the east wall, with heights to scale and no footprints overlapping.",
+        "Computes the geometry with the bundled axonometry.py, through a committed generator script or its prism command, rather than writing projected coordinates by hand.",
+        "Names the items or areas with horizontal tags that do not overlap each other or sit under a wall, and uses no numbered key.",
+        "Gives the hardware-in-the-loop rack, and only it, the accent.",
+        "Writes a desc element that says what stands along each wall.",
+        "Links the SVG from docs/test-lab.md with alt text that says what it shows.",
+        "Runs the bundled check-svg.py check command on the delivered SVG and records an exit status of 0."
+      ],
+      "fixture": "fixtures/update-docs"
     }
   ]
 }
