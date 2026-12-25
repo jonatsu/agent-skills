@@ -601,7 +601,7 @@ class ContainerEngineTests(CheckPlantumlTestCase):
             self.assertIn("--network=none", command)
             self.assertIn(f"{self.root}:/data:ro", self.value_after(command, "--volume"))
 
-    def test_rootless_docker_sets_no_user(self) -> None:
+    def test_rootless_docker_runs_as_container_root(self) -> None:
         self.install_engine("docker")
         self.write_nested_project()
         result = self.run_with_engines("check", self.root, rootless_docker=True)
@@ -610,7 +610,7 @@ class ContainerEngineTests(CheckPlantumlTestCase):
         commands = self.run_commands()
         self.assertEqual(len(commands), 2)
         for command in commands:
-            self.assertNotIn("--user", command)
+            self.assertEqual(self.value_after(command, "--user"), ["0:0"])
             self.assertNotIn("--userns=keep-id", command)
             self.assertIn("--network=none", command)
 

@@ -199,7 +199,8 @@ def render_command(renderer: Renderer, root: Path, folder: Path, output: Path, n
         # keep-id alone leaves an image's own USER in force, and that user cannot write the caller's output folder.
         user = ["--userns=keep-id", *caller]
     elif renderer.rootless:
-        user = []
+        # Rootless Docker maps the container's root to the caller; the image's own USER would map to a subordinate id.
+        user = ["--user", "0:0"]
     else:
         user = caller
     source_label = ",z" if renderer.selinux_label else ""
