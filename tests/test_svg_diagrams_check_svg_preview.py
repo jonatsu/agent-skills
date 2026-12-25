@@ -382,6 +382,54 @@ class PreviewWriteTests(PreviewTestCase):
         self.assertFalse(png.exists())
 
 
+class PreviewOutputTests(PreviewTestCase):
+    """The output must be a `.png` file other than the SVG, and a canvas must fit the size limit, before any browser runs."""
+
+    def assert_refused_before_the_browser(self, svg: Path, png: Path, message: str) -> None:
+        browser = self.install_browser("chromium")
+        source = svg.read_bytes()
+        listing = self.folder_listing(self.root)
+        result = self.run_preview(svg, png, "--browser", browser)
+        self.assertEqual(result.returncode, EXIT_USAGE, result.stdout + result.stderr)
+        self.assertEqual(result.stdout, "")
+        self.assertIn(message, result.stderr)
+        self.assertEqual(svg.read_bytes(), source)
+        self.assertEqual(self.calls(), [])
+        self.assertEqual(self.folder_listing(self.root), listing)
+
+    def test_the_svg_itself_is_refused_as_the_output(self) -> None:
+        svg = self.write("a.svg", VALID)
+        self.assert_refused_before_the_browser(svg, svg, "must end in .png")
+
+    def test_an_output_that_does_not_end_in_png_is_refused_without_creating_its_folder(self) -> None:
+        svg = self.write("a.svg", VALID)
+        for name in ("out.txt", "out", "newfolder/out.svg", "out.png.bak"):
+            with self.subTest(name):
+                self.assert_refused_before_the_browser(svg, self.root / name, "must end in .png")
+
+    def test_a_png_named_output_that_resolves_to_the_svg_is_refused(self) -> None:
+        svg = self.write("a.png", VALID)
+        (self.root / "sub").mkdir()
+        link = self.root / "link.png"
+        link.symlink_to(svg)
+        for label, target in {
+            "same path": svg,
+            "path through a parent folder": self.root / "sub" / ".." / "a.png",
+            "symbolic link to it": link,
+        }.items():
+            with self.subTest(label):
+                self.assert_refused_before_the_browser(svg, target, "would overwrite the SVG")
+
+    def test_a_canvas_beyond_the_size_limit_never_starts_the_browser_and_keeps_the_old_preview(self) -> None:
+        for width, height in ((20000, 20000), (20_000_000, 1), (1, 20_000_000)):
+            with self.subTest(f"{width}x{height}"):
+                svg = self.write("big.svg", valid_svg(width, height))
+                png = self.root / "out.png"
+                _ = png.write_bytes(b"old")
+                self.assert_refused_before_the_browser(svg, png, "64 MiB preview size limit")
+                self.assertEqual(png.read_bytes(), b"old")
+
+
 class PreviewFailureTests(PreviewTestCase):
     """A browser that does not deliver a correct image exits 2 and leaves an earlier preview as it was."""
 
@@ -464,20 +512,31 @@ class BlankCheckTests(PreviewTestCase):
                 self.assertIn("blank check was skipped", result.stderr)
                 self.assertNotIn(INCOMPLETE_PNG, result.stderr)
 
-    def test_canvas_too_large_to_decode_is_published_with_a_warning_that_names_the_size_limit(self) -> None:
-        result, png = self.publish_preview(valid_svg(20000, 20000), "oversized")
-        self.assertEqual(result.returncode, EXIT_OK, result.stderr)
-        self.assertTrue(png.is_file())
-        self.assertIn("warning", result.stderr)
-        self.assertIn("64 MiB preview size limit", result.stderr)
-        self.assertIn("blank check was skipped", result.stderr)
-
     def test_one_pixel_canvas_is_published_with_a_warning_and_no_blank_check(self) -> None:
         result, png = self.publish_preview(valid_svg(1, 1), "image")
         self.assertEqual(result.returncode, EXIT_OK, result.stderr)
         self.assertEqual(png.read_bytes(), make_png(1, 1))
         self.assertIn("1x1 screenshot", result.stderr)
         self.assertIn("blank check was skipped", result.stderr)
+
+    def test_png_whose_scanline_data_is_short_is_rejected_in_every_format_and_size(self) -> None:
+        # The blank judgment is optional, the structure and scanline data are not: no format or canvas size skips them.
+        cases = {f"short-{name}": (VALID, f"short-{name}") for name in UNREADABLE_FORMATS}
+        cases["short-data"] = (VALID, "short-data")
+        cases["one pixel"] = (valid_svg(1, 1), "short-data")
+        for label, (svg_text, mode) in cases.items():
+            with self.subTest(label):
+                result, png = self.publish_preview(svg_text, mode)
+                self.assertEqual(result.returncode, EXIT_USAGE, result.stdout + result.stderr)
+                self.assertIn(INCOMPLETE_PNG, result.stderr)
+                self.assertFalse(png.exists())
+
+    def test_png_that_decodes_beyond_the_size_limit_in_a_deeper_format_is_rejected(self) -> None:
+        # 16 million RGB pixels in one row fit the 4-byte bound, but 16-bit RGB data needs 96 MB.
+        result, png = self.publish_preview(valid_svg(16_000_000, 1), "deep")
+        self.assertEqual(result.returncode, EXIT_USAGE, result.stdout + result.stderr)
+        self.assertIn("64 MiB preview size limit", result.stderr)
+        self.assertFalse(png.exists())
 
     def test_image_that_is_not_uniform_is_accepted_when_rows_use_the_average_and_paeth_filters(self) -> None:
         result, png = self.publish_preview(VALID, "average-paeth")

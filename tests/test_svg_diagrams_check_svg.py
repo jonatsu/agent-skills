@@ -257,6 +257,20 @@ class ProblemReportTests(SvgTestCase):
             }
         )
 
+    def test_title_and_desc_must_be_in_the_svg_namespace(self) -> None:
+        self.assert_each_reported(
+            {
+                "title in another namespace": (
+                    changed('<title id="t">', '<title xmlns="urn:example:other" id="t">'),
+                    "no <title>",
+                ),
+                "desc in another namespace": (
+                    changed('<desc id="d">', '<desc xmlns="urn:example:other" id="d">'),
+                    "no <desc>",
+                ),
+            }
+        )
+
     def test_aria_labelledby_must_name_both_title_and_desc(self) -> None:
         self.assert_each_reported(
             {
@@ -342,6 +356,55 @@ class ProblemReportTests(SvgTestCase):
                 ),
             }
         )
+
+    def test_css_animation_and_transition(self) -> None:
+        self.assert_each_reported(
+            {
+                "keyframes": (valid_svg(body="<style>@keyframes spin { to { opacity: 0; } }</style>"), "@keyframes"),
+                "prefixed keyframes": (
+                    valid_svg(body="<style>@-webkit-keyframes spin { to { opacity: 0; } }</style>"),
+                    "@-webkit-keyframes",
+                ),
+                "animation in a style block": (
+                    valid_svg(body="<style>.a { animation: spin 1s infinite; }</style>"),
+                    "animation",
+                ),
+                "animation longhand": (
+                    valid_svg(body="<style>.a { ANIMATION-NAME : spin }</style>"),
+                    "animation-name",
+                ),
+                "prefixed animation": (
+                    valid_svg(body="<style>.a { -webkit-animation/**/: spin 1s; }</style>"),
+                    "-webkit-animation",
+                ),
+                "transition in a style block": (
+                    valid_svg(body="<style>.a { transition: opacity 1s; }</style>"),
+                    "transition",
+                ),
+                "transition longhand": (
+                    valid_svg(body="<style>.a { transition-duration: 1s; }</style>"),
+                    "transition-duration",
+                ),
+                "animation in a style attribute": (
+                    valid_svg(body='<rect width="1" height="1" style="animation: spin 1s"/>'),
+                    "animation",
+                ),
+                "transition in a style attribute": (
+                    valid_svg(body='<rect width="1" height="1" style="fill: red; transition: fill 1s"/>'),
+                    "transition",
+                ),
+                "starting style": (
+                    valid_svg(body="<style>@starting-style { .a { opacity: 0; } }</style>"),
+                    "@starting-style",
+                ),
+            }
+        )
+
+    def test_css_names_that_only_resemble_animation_are_not_reported(self) -> None:
+        body = '<style>.animation-box:hover, #transition { fill: red; } .a { --x: 1; }</style><rect class="animation-box"/>'
+        path = self.write("ok.svg", valid_svg(body=body))
+        result = self.run_script("check", path)
+        self.assertEqual((result.returncode, result.stdout), (EXIT_OK, ""), result.stderr)
 
     def test_css_import_font_face_and_escapes(self) -> None:
         self.assert_each_reported(

@@ -3,9 +3,12 @@
 from __future__ import annotations
 
 import base64
+import contextlib
+import os
 import subprocess
 import sys
 import tempfile
+import threading
 import unittest
 import urllib.parse
 import xml.etree.ElementTree as ET
@@ -200,6 +203,21 @@ class PageDefectTests(DrawioCheckTestCase):
             ROOT_AND_LAYER + VERTEX_A.replace('vertex="1"', 'vertex="1" edge="1"'),
             "cell '2' is marked both vertex and edge",
         ),
+        "root cell with a parent": (
+            '<mxCell id="0" parent="1"/><mxCell id="1" parent="0"/>',
+            'root cell id="0" must not have a parent',
+        ),
+        "vertex geometry without as": (
+            ROOT_AND_LAYER + '<mxCell id="2" vertex="1" parent="1"><mxGeometry width="80" height="40"/></mxCell>',
+            "vertex '2' <mxGeometry> must carry as=\"geometry\"",
+        ),
+        "edge geometry with another as": (
+            ROOT_AND_LAYER
+            + VERTEX_A
+            + VERTEX_B
+            + '<mxCell id="4" edge="1" parent="1" source="2" target="3"><mxGeometry relative="1" as="points"/></mxCell>',
+            "edge '4' <mxGeometry> must carry as=\"geometry\"",
+        ),
         "object wrapper without inner geometry": (
             ROOT_AND_LAYER + '<object id="2" label="A"><mxCell vertex="1" parent="1"/></object>',
             "vertex '2' has no <mxGeometry>",
@@ -222,6 +240,13 @@ class PageDefectTests(DrawioCheckTestCase):
         result = self.run_script("check", path)
         self.assertEqual(result.returncode, EXIT_DEFECTS, result.stderr)
         self.assertIn("Page-1: cell '2' is its own ancestor through 2 -> 3 -> 2", result.stdout)
+
+    def test_a_parent_loop_through_the_root_cell_is_reported(self) -> None:
+        looped = '<mxCell id="0" parent="1"/><mxCell id="1" parent="0"/>' + VERTEX_A
+        path = self.write("root-loop.drawio", mxfile(("Page-1", looped)))
+        result = self.run_script("check", path)
+        self.assertEqual(result.returncode, EXIT_DEFECTS, result.stderr)
+        self.assertIn("Page-1: cell '0' is its own ancestor through 0 -> 1 -> 0", result.stdout)
 
     def test_a_cell_that_is_its_own_parent_is_reported(self) -> None:
         own_parent = ROOT_AND_LAYER + VERTEX_A.replace('parent="1"', 'parent="2"')
@@ -319,6 +344,28 @@ class ContainerTests(DrawioCheckTestCase):
         self.assertEqual(result.returncode, EXIT_UNREADABLE)
         self.assertIn("root element is <html>", result.stderr)
 
+    def test_compressed_page_whose_root_is_not_a_model_exits_two(self) -> None:
+        wrapped = f"<wrapper><root>{CLEAN_CELLS}</root></wrapper>"
+        body = f'<mxfile><diagram name="W">{compress_page(wrapped)}</diagram></mxfile>'
+        result = self.run_script("check", self.write("wrapped.drawio", body))
+        self.assertEqual(result.returncode, EXIT_UNREADABLE, result.stdout)
+        self.assertIn("W: decompressed page root is <wrapper>, expected <mxGraphModel>", result.stderr)
+
+    def test_truncated_compressed_page_exits_two(self) -> None:
+        packed = base64.b64decode(compress_page(model(CLEAN_CELLS)))
+        truncated = base64.b64encode(packed[:-1]).decode("ascii")
+        body = f'<mxfile><diagram name="T">{truncated}</diagram></mxfile>'
+        result = self.run_script("check", self.write("truncated.drawio", body))
+        self.assertEqual(result.returncode, EXIT_UNREADABLE, result.stdout)
+        self.assertIn("compressed data is incomplete", result.stderr)
+
+    def test_png_text_chunk_whose_zlib_stream_lacks_its_trailer_exits_two(self) -> None:
+        packed = zlib.compress(model(CLEAN_CELLS).encode("utf-8"))
+        png = png_with(png_chunk(b"zTXt", b"mxGraphModel\x00\x00" + packed[:-4]))
+        result = self.run_script("check", self.write("trailerless.drawio.png", png))
+        self.assertEqual(result.returncode, EXIT_UNREADABLE, result.stdout)
+        self.assertIn("compressed data is incomplete", result.stderr)
+
     def test_editable_svg_is_decoded_from_its_content_attribute(self) -> None:
         body = mxfile(("Svg page", ROOT_AND_LAYER + VERTEX_A + VERTEX_A))
         svg = f'<svg xmlns="http://www.w3.org/2000/svg" content={quoteattr(body)}><g/></svg>'
@@ -380,8 +427,8 @@ class ContainerTests(DrawioCheckTestCase):
                 self.assertIn("runs past the end of the file", result.stderr)
 
 
-# Runs the script's `main` with `MAX_DECODED_BYTES` lowered to argv[2], so the decode cap can be reached without a
-# 64 MiB fixture. The script's path is argv[1]; the rest is its own command line.
+# Runs the script's `main` with module limits lowered, so a cap can be reached without a 64 MiB fixture. The script's
+# path is argv[1], argv[2] is comma-separated NAME=VALUE overrides, and the rest is the script's own command line.
 LOWERED_CAP_WRAPPER = """
 import importlib.util
 import sys
@@ -390,7 +437,9 @@ spec = importlib.util.spec_from_file_location("drawio_check", sys.argv[1])
 module = importlib.util.module_from_spec(spec)
 sys.modules["drawio_check"] = module
 spec.loader.exec_module(module)
-module.MAX_DECODED_BYTES = int(sys.argv[2])
+for assignment in sys.argv[2].split(","):
+    name, _, value = assignment.partition("=")
+    setattr(module, name, int(value))
 sys.exit(module.main(sys.argv[3:]))
 """
 
@@ -401,14 +450,18 @@ BIG_CELLS = ROOT_AND_LAYER + VERTEX_A.replace('value="A"', f'value="{BIG_VALUE}"
 class DecodeCapTests(DrawioCheckTestCase):
     """A compressed page or PNG chunk that inflates beyond MAX_DECODED_BYTES is refused with exit 2."""
 
-    def run_with_decode_cap(self, cap: int, path: Path) -> subprocess.CompletedProcess[str]:
+    def run_with_limits(self, limits: str, path: Path) -> subprocess.CompletedProcess[str]:
         wrapper = self.write("lowered-cap.py", LOWERED_CAP_WRAPPER)
         return subprocess.run(
-            [sys.executable, "-I", str(wrapper), str(SCRIPT), str(cap), "check", str(path)],
+            [sys.executable, "-I", str(wrapper), str(SCRIPT), limits, "check", str(path)],
             check=False,
             capture_output=True,
             text=True,
+            timeout=60,
         )
+
+    def run_with_decode_cap(self, cap: int, path: Path) -> subprocess.CompletedProcess[str]:
+        return self.run_with_limits(f"MAX_DECODED_BYTES={cap}", path)
 
     def test_a_compressed_page_beyond_the_cap_exits_two(self) -> None:
         path = self.write("big.drawio", mxfile_compressed("Big", BIG_CELLS))
@@ -424,6 +477,37 @@ class DecodeCapTests(DrawioCheckTestCase):
         result = self.run_with_decode_cap(1_000, path)
         self.assertEqual(result.returncode, EXIT_UNREADABLE, result.stdout)
         self.assertIn("decodes to more than 1000 bytes", result.stderr)
+
+    def test_pages_that_each_fit_but_together_exceed_the_cap_exit_two(self) -> None:
+        one = self.write("one.drawio", mxfile_compressed("One", BIG_CELLS))
+        body = (
+            f'<mxfile><diagram name="A">{compress_page(model(BIG_CELLS))}</diagram>'
+            f'<diagram name="B">{compress_page(model(BIG_CELLS))}</diagram></mxfile>'
+        )
+        two = self.write("two.drawio", body)
+        page_bytes = len(urllib.parse.quote(model(BIG_CELLS), safe=""))
+        cap = page_bytes + page_bytes // 2
+        self.assertEqual(self.run_with_decode_cap(cap, one).returncode, EXIT_CLEAN)
+        result = self.run_with_decode_cap(cap, two)
+        self.assertEqual(result.returncode, EXIT_UNREADABLE, result.stdout)
+        self.assertIn(f"decodes to more than {cap} bytes", result.stderr)
+
+    def test_a_file_that_is_not_a_regular_file_is_read_no_further_than_the_size_limit(self) -> None:
+        fifo = self.directory / "stream.drawio"
+        os.mkfifo(fifo)
+
+        def feed() -> None:
+            with fifo.open("wb") as stream, contextlib.suppress(BrokenPipeError):
+                _ = stream.write(b"a" * 5000)
+
+        writer = threading.Thread(target=feed)
+        writer.start()
+        try:
+            result = self.run_with_limits("MAX_FILE_BYTES=100", fifo)
+        finally:
+            writer.join(timeout=10)
+        self.assertEqual(result.returncode, EXIT_UNREADABLE, result.stdout)
+        self.assertIn("file is larger than 100 bytes", result.stderr)
 
 
 class ExtractTests(DrawioCheckTestCase):

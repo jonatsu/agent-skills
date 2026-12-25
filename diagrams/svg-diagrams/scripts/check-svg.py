@@ -7,10 +7,11 @@
 A PATH is a `.svg` file or a folder searched recursively for `.svg` files. `check` holds each file to a static,
 self-contained subset of SVG. It reports markup that does not parse; a root whose `width` and `height` are missing,
 not positive, or different from its `viewBox`; a broken accessible-figure contract (`role="img"`, `aria-labelledby`
-naming a `<title>` that comes first and a `<desc>`); duplicate IDs; and anything that loads, runs, or animates: a
-script, an event attribute, a `foreignObject`, an animation element, `xml:base`, a DTD or entity declaration, a
-processing instruction such as a stylesheet link, a CSS `@import`, `@font-face`, or escape, and a reference that is
-neither a fragment (`#id`) nor a PNG, JPEG, GIF, or WebP `data:` image. Comments are ignored.
+naming a `<title>` that comes first and a `<desc>`, both in the SVG namespace); duplicate IDs; and anything that
+loads, runs, or animates: a script, an event attribute, a `foreignObject`, an animation element, a CSS animation or
+transition (`@keyframes`, `@starting-style`, and `animation` or `transition` properties), `xml:base`, a DTD or entity
+declaration, a processing instruction such as a stylesheet link, a CSS `@import`, `@font-face`, or escape, and a
+reference that is neither a fragment (`#id`) nor a PNG, JPEG, GIF, or WebP `data:` image. Comments are ignored.
 
 `preview` checks the SVG first, then renders the bytes it checked as an image inside a generated page, so the browser
 loads nothing external and runs no script, exactly as a document that links the SVG. It runs the browser given with
@@ -18,9 +19,12 @@ loads nothing external and runs no script, exactly as a document that links the 
 chromium-browser, google-chrome, and google-chrome-stable on the path. `--engine` says whether that browser takes
 Firefox or Chromium options; by default a command whose file name contains "firefox" is Firefox. The preview fails
 unless the browser exits 0 and writes a nonblank PNG of the SVG's size, ceiling a fractional size to whole pixels.
-The blank check reads non-interlaced, 8-bit RGB or RGBA screenshots. For any other valid PNG, a 1x1 canvas, or a
-canvas too large to decode, it prints a warning to stderr and publishes the PNG unchecked. The PNG is replaced
-atomically, never through a symbolic link. Uses only the Python standard library.
+The output path must end in `.png` and name a different file than the SVG; the command refuses any other before it
+creates a folder or starts a browser. It also refuses, before it starts a browser, a canvas whose 8-bit RGBA screenshot
+would decode to more than 64 MiB. Whatever its format, the browser's PNG must have whole structure and scanline data.
+The blank check reads non-interlaced, 8-bit RGB or RGBA screenshots; for any other valid PNG or a 1x1 canvas it prints a
+warning to stderr and publishes the PNG without that one judgment. The PNG is replaced atomically, never through a
+symbolic link. Uses only the Python standard library.
 
 Exit status: 0 when every SVG passes or the preview was written, 1 when an SVG has a problem, 2 on a usage error or
 when no browser can produce the preview.
@@ -47,12 +51,16 @@ SVG_NAMESPACE = "http://www.w3.org/2000/svg"
 XLINK_HREF = "{http://www.w3.org/1999/xlink}href"
 XML_BASE = "{http://www.w3.org/XML/1998/namespace}base"
 SVG_SUFFIX = ".svg"
+PNG_SUFFIX = ".png"
 BROWSER_VARIABLE = "SVG_PREVIEW_BROWSER"
 BROWSER_CANDIDATES = ("firefox", "chromium", "chromium-browser", "google-chrome", "google-chrome-stable")
 ENGINES = ("firefox", "chromium")
 DEFAULT_TIMEOUT_SECONDS = 120
 MAX_PREVIEW_MIB = 64
 MAX_PREVIEW_BYTES = MAX_PREVIEW_MIB * 1024 * 1024
+ANIMATION_AT_RULE = re.compile(r"^@(-[a-z]+-)?keyframes$|^@starting-style$")
+# `animation` and `transition` with any vendor prefix and any longhand suffix, as a CSS property name.
+ANIMATION_PROPERTY = re.compile(r"^(-[a-z]+-)?(animation|transition)(-[a-z-]+)?$")
 FORBIDDEN_ELEMENTS = ("script", "foreignObject", "animate", "animateMotion", "animateTransform", "set", "discard")
 COMMENT = re.compile(r"<!--.*?-->", re.DOTALL)
 DECLARATION = re.compile(r"<!(DOCTYPE|ENTITY)", re.IGNORECASE)
@@ -84,6 +92,13 @@ PNG_CHUNK_OVERHEAD = 12
 PNG_COLOUR_NAMES = {0: "grayscale", 2: "RGB", 3: "palette", 4: "grayscale with alpha", 6: "RGBA"}
 PNG_COLOUR_DEPTHS = {0: (1, 2, 4, 8, 16), 2: (8, 16), 3: (1, 2, 4, 8), 4: (8, 16), 6: (8, 16)}
 PNG_READABLE_CHANNELS = {2: 3, 6: 4}
+PNG_CHANNELS = {0: 1, 2: 3, 3: 1, 4: 2, 6: 4}
+# Adam7 passes as (first column, first row, column step, row step).
+PNG_ADAM7_PASSES = ((0, 0, 8, 8), (4, 0, 8, 8), (0, 4, 4, 8), (2, 0, 4, 4), (0, 2, 2, 4), (1, 0, 2, 2), (0, 1, 1, 2))
+# The largest filter type byte a scanline may start with: None, Sub, Up, Average, and Paeth are 0 through 4.
+PNG_MAX_FILTER_TYPE = 4
+# A browser screenshot is 8-bit RGBA at most, so a canvas is sized by that many bytes per pixel plus a filter byte per row.
+PREVIEW_BYTES_PER_PIXEL = 4
 EXIT_OK = 0
 EXIT_DIAGRAM_PROBLEM = 1
 EXIT_USAGE = 2
@@ -168,11 +183,12 @@ def check_accessible_figure(root: ET.Element) -> list[str]:
     if root.get("role") != "img":
         problems.append('the root lacks role="img"')
     children = list(root)
-    if not children or local_name(children[0].tag) != "title":
+    # A <title> or <desc> in another namespace is not the SVG accessibility metadata, so it does not count.
+    if not children or children[0].tag != f"{{{SVG_NAMESPACE}}}title":
         problems.append("<title> is not the first child of <svg>")
     labelled_by = (root.get("aria-labelledby") or "").split()
     for wanted in ("title", "desc"):
-        element = next((child for child in children if local_name(child.tag) == wanted), None)
+        element = next((child for child in children if child.tag == f"{{{SVG_NAMESPACE}}}{wanted}"), None)
         if element is None:
             problems.append(f"the root has no <{wanted}> child")
             continue
@@ -213,11 +229,23 @@ def read_css_url(text: str, start: int) -> tuple[str, str, int] | None:
     return target, target, closing + 1
 
 
+def next_css_character(text: str, position: int) -> str:
+    """Return the next character at or after `position` that is neither CSS whitespace nor inside a comment."""
+    while position < len(text):
+        position = skip_css_space(text, position)
+        if not text.startswith("/*", position):
+            break
+        end = text.find("*/", position + 2)
+        position = len(text) if end == -1 else end + 2
+    return text[position : position + 1]
+
+
 def check_css(text: str, where: str) -> list[str]:
     problems: list[str] = []
     position = 0
     functions: list[str] = []
     unquoted: list[str] = []
+    previous = ""  # the last token that was neither a comment nor whitespace
 
     def check_target(target: str) -> None:
         if target and not is_self_contained_reference(target):
@@ -253,6 +281,17 @@ def check_css(text: str, where: str) -> list[str]:
             continue
         if kind == "name" and name in {"@import", "@font-face"}:
             problems.append(f"{where} uses {name}")
+        if kind == "name" and ANIMATION_AT_RULE.match(name):
+            problems.append(f"{where} uses {name}, which animates")
+        # A property name is followed by a colon; a class, an id, or a pseudo-class named alike is a selector.
+        if (
+            kind == "name"
+            and ANIMATION_PROPERTY.match(name)
+            and previous not in {".", "#", ":"}
+            and next_css_character(text, position) == ":"
+        ):
+            problems.append(f"{where} sets {name}, which animates")
+        previous = name
         if starts_function:
             position += 1  # the opening parenthesis
             if image_argument and name not in CSS_IMAGE_FUNCTIONS | {"type", "url"}:
@@ -361,6 +400,19 @@ def run_check(paths: list[str]) -> int:
     return EXIT_DIAGRAM_PROBLEM if problem_count else EXIT_OK
 
 
+def check_canvas_fits(size: CanvasSize) -> None:
+    """Refuse a canvas whose screenshot could not be decoded within MAX_PREVIEW_BYTES.
+
+    Each screenshot row takes a filter byte and at most PREVIEW_BYTES_PER_PIXEL bytes per pixel, so one bound on
+    their total also bounds the width, the height, and the pixel count.
+    """
+    if size.height * (1 + size.width * PREVIEW_BYTES_PER_PIXEL) > MAX_PREVIEW_BYTES:
+        raise UsageError(
+            f"the {size.width}x{size.height} canvas is too large to preview: "
+            + f"decoding its screenshot would exceed the {MAX_PREVIEW_MIB} MiB preview size limit"
+        )
+
+
 def checked_snapshot(path: Path) -> tuple[bytes, CanvasSize]:
     data, problems = read_svg(path)
     if problems:
@@ -369,7 +421,9 @@ def checked_snapshot(path: Path) -> tuple[bytes, CanvasSize]:
     width = parse_number(root.get("width"))
     height = parse_number(root.get("height"))
     assert width is not None and height is not None, "checked by read_svg"
-    return data, CanvasSize(math.ceil(width), math.ceil(height))
+    size = CanvasSize(math.ceil(width), math.ceil(height))
+    check_canvas_fits(size)
+    return data, size
 
 
 def find_browser(requested: str | None) -> str:
@@ -411,17 +465,32 @@ def browser_command(browser: str, engine: str, profile: Path, size: CanvasSize, 
 class Screenshot:
     """The dimensions, pixel format and compressed scanlines of a browser screenshot.
 
-    `format_name` is set when the PNG is valid but in a format the blank check cannot read, such as "16-bit RGB".
+    `scanlines` holds one (bytes per row including its filter byte, rows) pair for each pass of the image, a single
+    pair unless the image is interlaced. `format_name` is set when the PNG is valid but in a format the blank check
+    cannot read, such as "16-bit RGB".
     """
 
     size: CanvasSize
     channels: int
     compressed: bytes
+    scanlines: tuple[tuple[int, int], ...]
     format_name: str | None = None
 
 
 class BlankCheckSkipped(Exception):
     """The screenshot cannot be tested for blankness, so the preview goes ahead without that test."""
+
+
+def scanline_layout(width: int, height: int, bits_per_pixel: int, interlaced: bool) -> tuple[tuple[int, int], ...]:
+    """Return the (bytes per row including its filter byte, rows) pair of each pass the PNG data holds."""
+    passes = PNG_ADAM7_PASSES if interlaced else ((0, 0, 1, 1),)
+    layout: list[tuple[int, int]] = []
+    for first_column, first_row, column_step, row_step in passes:
+        pass_width = -(-(width - first_column) // column_step)
+        pass_height = -(-(height - first_row) // row_step)
+        if pass_width > 0 and pass_height > 0:
+            layout.append((1 + -(-pass_width * bits_per_pixel // 8), pass_height))
+    return tuple(layout)
 
 
 def parse_png(data: bytes) -> Screenshot | None:
@@ -431,6 +500,7 @@ def parse_png(data: bytes) -> Screenshot | None:
     position = len(PNG_SIGNATURE)
     size: CanvasSize | None = None
     channels = 0
+    scanlines: tuple[tuple[int, int], ...] = ()
     format_name: str | None = None
     compressed = bytearray()
     while position + PNG_CHUNK_OVERHEAD <= len(data):
@@ -454,20 +524,46 @@ def parse_png(data: bytes) -> Screenshot | None:
             if not channels:
                 format_name = f"{depth}-bit {PNG_COLOUR_NAMES[colour]}{', interlaced' if interlace else ''}"
             size = CanvasSize(width, height)
+            scanlines = scanline_layout(width, height, depth * PNG_CHANNELS[colour], bool(interlace))
         elif kind == b"IDAT":
             compressed.extend(body)
         if kind == b"IEND":
             if length == 0 and compressed and position + PNG_CHUNK_OVERHEAD == len(data):
-                return Screenshot(size, channels, bytes(compressed), format_name)
+                return Screenshot(size, channels, bytes(compressed), scanlines, format_name)
             return None
         position += PNG_CHUNK_OVERHEAD + length
     return None
 
 
-def has_pixel_variation(screenshot: Screenshot) -> bool:
-    """Check scanlines against the filtered representation of a uniform image.
+def decode_scanlines(screenshot: Screenshot) -> bytes:
+    """Return the screenshot's decompressed scanlines, after checking that they are whole and well formed.
 
-    Raise BlankCheckSkipped when the check cannot give an answer, and UsageError when the PNG data is damaged.
+    Raise UsageError when they would exceed MAX_PREVIEW_BYTES, or when the data is short, long, unfinished, or has a
+    filter type byte PNG does not define. This holds for every PNG format, whether or not the blank check can read it.
+    """
+    length = sum(row_bytes * rows for row_bytes, rows in screenshot.scanlines)
+    if length > MAX_PREVIEW_BYTES:
+        raise UsageError(f"decoding the screenshot would exceed the {MAX_PREVIEW_MIB} MiB preview size limit")
+    decoder = zlib.decompressobj()
+    try:
+        rows = decoder.decompress(screenshot.compressed, length + 1)
+    except zlib.error as error:
+        raise UsageError("browser wrote an incomplete or invalid PNG") from error
+    if len(rows) != length or not decoder.eof or decoder.unused_data:
+        raise UsageError("browser wrote an incomplete or invalid PNG")
+    offset = 0
+    for row_bytes, row_count in screenshot.scanlines:
+        end = offset + row_bytes * row_count
+        if any(mode > PNG_MAX_FILTER_TYPE for mode in rows[offset:end:row_bytes]):
+            raise UsageError("browser wrote an incomplete or invalid PNG")
+        offset = end
+    return rows
+
+
+def has_pixel_variation(screenshot: Screenshot, rows: bytes) -> bool:
+    """Check decoded scanlines against the filtered representation of a uniform image.
+
+    Raise BlankCheckSkipped when the check cannot give an answer.
     """
     width, height = screenshot.size.width, screenshot.size.height
     if screenshot.format_name:
@@ -480,15 +576,6 @@ def has_pixel_variation(screenshot: Screenshot) -> bool:
     channels = screenshot.channels
     stride = 1 + width * channels
     length = stride * height
-    if length > MAX_PREVIEW_BYTES:
-        raise BlankCheckSkipped(f"decoding the screenshot would exceed the {MAX_PREVIEW_MIB} MiB preview size limit")
-    decoder = zlib.decompressobj()
-    try:
-        rows = decoder.decompress(screenshot.compressed, length + 1)
-    except zlib.error as error:
-        raise UsageError("browser wrote an incomplete or invalid PNG") from error
-    if len(rows) != length or not decoder.eof or decoder.unused_data or any(mode > 4 for mode in rows[::stride]):
-        raise UsageError("browser wrote an incomplete or invalid PNG")
 
     # Every filter leaves the first pixel's channels unchanged on the first row.
     pixel = rows[1 : 1 + channels]
@@ -521,6 +608,10 @@ def run_preview(arguments: argparse.Namespace) -> int:
     png = Path(arguments.png)
     if not svg.is_file():
         raise UsageError(f"{arguments.svg}: no such file")
+    if png.suffix.lower() != PNG_SUFFIX:
+        raise UsageError(f"{arguments.png}: the preview file must end in {PNG_SUFFIX}")
+    if png.resolve() == svg.resolve():
+        raise UsageError(f"{arguments.png}: the preview would overwrite the SVG {arguments.svg}")
     try:
         png.parent.mkdir(parents=True, exist_ok=True)
     except OSError as error:
@@ -568,8 +659,9 @@ def run_preview(arguments: argparse.Namespace) -> int:
             raise UsageError(
                 f"{browser} wrote an image of {actual.width}x{actual.height}, expected {size.width}x{size.height}"
             )
+        rows = decode_scanlines(screenshot)
         try:
-            has_variation = has_pixel_variation(screenshot)
+            has_variation = has_pixel_variation(screenshot, rows)
         except BlankCheckSkipped as skipped:
             print(f"check-svg: warning: {skipped}; the blank check was skipped", file=sys.stderr)
         else:
