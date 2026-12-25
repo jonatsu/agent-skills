@@ -1,6 +1,6 @@
 ---
 name: drawio-diagrams
-description: Create, edit, and export draw.io (diagrams.net) diagrams as .drawio files or editable .drawio.svg and .drawio.png images. Use when a request names draw.io or diagrams.net, a file has one of those extensions, or a diagram must stay editable in draw.io; not for Mermaid kept in Markdown (mermaid-diagrams).
+description: Create, edit, check, and export draw.io (diagrams.net) diagrams as .drawio files or editable .drawio.svg and .drawio.png images, and convert Mermaid into them. Use when a request names draw.io or diagrams.net, a file has one of those extensions, a diagram must stay editable in draw.io, or a draw.io file's XML needs checking or extracting from an image. Not for Mermaid kept in Markdown (mermaid-diagrams).
 license: MIT
 compatibility: Python 3 for the bundled checker. Mermaid conversion, auto-layout, and image export need the draw.io desktop app's command-line interface. The official draw.io MCP server (@drawio/mcp) is optional; it adds shape-style search, page-level file access, and browser previews.
 metadata:
@@ -65,7 +65,8 @@ more reliable than placing cells by hand.
 timeout --kill-after=10 120 drawio -x -f xml -o name.drawio name.mmd
 ```
 
-The `.drawio` is the artifact; delete the `.mmd` once the conversion succeeds. Restyle the result by editing its XML.
+The `.drawio` is the artifact; delete the `.mmd` once the conversion succeeds if you wrote it for the conversion,
+and keep one the project already had. Restyle the result by editing its XML.
 
 **XML route** for everything else: architecture with nested containers, custom shapes, exact placement, or no CLI.
 Read [references/xml-format.md](references/xml-format.md) before writing the first cell. With the CLI available, give

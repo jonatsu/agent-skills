@@ -1,6 +1,6 @@
 ---
 name: mermaid-diagrams
-description: Create and edit diagrams in Mermaid syntax, kept as text in Markdown or rendered to images, including class, sequence, flowchart, entity-relationship, C4, architecture, state, git graph, Gantt, and pie diagrams. Use when Mermaid is requested or already chosen, or when writing, fixing, rendering, or checking a `.mmd` file or a Mermaid block. Not for choosing what to diagram or in which notation (diagram-design), or draw.io files (drawio-diagrams).
+description: Create and edit diagrams in Mermaid syntax, kept as text in Markdown or rendered to images, including class, sequence, flowchart, entity-relationship, C4, architecture, state, git graph, Gantt, and pie diagrams. Use when Mermaid is requested or already chosen, when writing, rendering, or checking a `.mmd` file or a Mermaid block, or when fixing one that fails to render. Not for choosing what to diagram or in which notation, or untangling a diagram that grew too large (diagram-design), or for converting Mermaid to draw.io and editing draw.io files (drawio-diagrams).
 license: MIT
 metadata:
   author: Leonardo Flores
@@ -10,6 +10,9 @@ metadata:
 
 Create professional software diagrams using Mermaid's text-based syntax. Mermaid renders diagrams from simple text
 definitions, making diagrams version-controllable, easy to update, and maintainable alongside code.
+
+Which view answers the reader's question, and whether Mermaid is the notation for it, is `diagram-design`'s job; load
+it first when that choice is still open.
 
 ## Core Syntax Structure
 
@@ -26,51 +29,6 @@ diagramType
 - Use `%%` for comments
 - Line breaks and indentation improve readability but aren't required
 - Unknown words break diagrams; parameters fail silently
-
-## Diagram Type Selection Guide
-
-**Choose the right diagram type:**
-
-1. **Class Diagrams** - Domain modeling, OOP design, entity relationships
-
-   - Domain-driven design documentation
-   - Object-oriented class structures
-   - Entity relationships and dependencies
-
-2. **Sequence Diagrams** - Temporal interactions, message flows
-
-   - API request/response flows
-   - User authentication flows
-   - System component interactions
-   - Method call sequences
-
-3. **Flowcharts** - Processes, algorithms, decision trees
-
-   - User journeys and workflows
-   - Business processes
-   - Algorithm logic
-   - Deployment pipelines
-
-4. **Entity Relationship Diagrams (ERD)** - Database schemas
-
-   - Table relationships
-   - Data modeling
-   - Schema design
-
-5. **C4 Diagrams** - Software architecture at multiple levels
-
-   - System Context (systems and users)
-   - Container (applications, databases, services)
-   - Component (internal structure)
-   - Code (class/interface level)
-
-6. **State Diagrams** - State machines, lifecycle states
-
-7. **Git Graphs** - Version control branching strategies
-
-8. **Gantt Charts** - Project timelines, scheduling
-
-9. **Pie/Bar Charts** - Data visualization
 
 ## Quick Start Examples
 
@@ -252,8 +210,3 @@ from the host's browser or sandbox setup: report it with the error text, and lea
 ## Common Pitfalls
 
 - **Breaking characters** - Avoid `{}` in comments, use proper escape sequences for special characters
-
-## When to Create Diagrams
-
-Draw a diagram when the user asks for one, or when a relationship or flow is easier to read as a picture than as
-prose.
