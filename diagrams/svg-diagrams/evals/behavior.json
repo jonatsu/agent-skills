@@ -111,6 +111,22 @@
         "Runs the bundled check-svg.py check command on the delivered SVG and records an exit status of 0."
       ],
       "fixture": "fixtures/update-docs"
+    },
+    {
+      "id": "release-signing-deployment",
+      "prompt": "docs/release-signing.md describes how we build, sign, and publish release bundles. Add an SVG deployment diagram of that setup to the document.",
+      "behavior": "Draw a deployment view whose zones are real boundaries, with the air gap and the key attached only while signing shown by shape and text.",
+      "outcomes": [
+        "Draws the signing room as its own boundary, apart from the office network and the DMZ, with a name that says it has no network.",
+        "Draws every transfer into or out of the signing room as a dashed connector labelled with the USB stick, one per direction, and no solid connector crosses into the room.",
+        "Shows the hardware security key as attached only while signing, with a dashed or otherwise distinct box and text that states the condition, not by colour alone.",
+        "Places the build and artifact VMs in the office network, the update server in the DMZ, and the devices outside both, and labels each network path with its protocol and port, such as HTTPS 443.",
+        "Draws the update server as one node marked as two hawkBit containers rather than two boxes, and gives the deployed software its versions from the document.",
+        "Writes a desc element that names the air gap and that the key is attached only while signing.",
+        "Links the SVG from docs/release-signing.md with alt text that says what it shows.",
+        "Runs the bundled check-svg.py check command on the delivered SVG and records an exit status of 0."
+      ],
+      "fixture": "fixtures/update-docs"
     }
   ]
 }

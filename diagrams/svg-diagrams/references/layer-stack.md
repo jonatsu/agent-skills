@@ -6,7 +6,7 @@ what one attribute, such as the key or the owner, is for each layer. Draw it wit
 [drawing.md](drawing.md), plus the ones below.
 
 When the layers do not form one order, such as services that call each other in several directions, draw an
-architecture view instead.
+[architecture view](architecture.md) instead.
 
 ## Rows
 

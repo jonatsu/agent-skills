@@ -24,6 +24,7 @@ The markup and rules every hand-laid diagram uses. The classes named here live i
 | `box` | An ordinary component, step, or region |
 | `box-store` | A store, a state, or a region at rest |
 | `box-accent` | One of the one or two focal elements |
+| `box-transient` | A device attached only during one operation, such as a signing key |
 | `boundary` | A trust zone, custody area, network, or air gap |
 | `edge`, `edge-accent`, `edge-link` | A default connector, the headline path, and a call to an external system |
 | `edge-dashed` | Added to an edge class for an optional, passive, return, or asynchronous connector |

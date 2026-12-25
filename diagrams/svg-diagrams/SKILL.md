@@ -57,6 +57,7 @@ Read the reference for the view before drawing:
 | Boxes, connectors, labels, legends, and text sizing, in every view | [references/drawing.md](references/drawing.md) |
 | A disk, flash, or memory divided into regions, drawn to scale | [references/storage-map.md](references/storage-map.md) |
 | Layers stacked in one order, each with what it carries, such as a chain of trust | [references/layer-stack.md](references/layer-stack.md) |
+| Components and the links between them, or where each one runs: hosts, zones, replicas, versions | [references/architecture.md](references/architecture.md) |
 
 - Pick the canvas: about 800px wide for a diagram in the body of a Markdown page, `1280×720` for a full-width page,
   or the content's bounds rounded up to a multiple of 4 plus a 40px margin on every side. Give `viewBox`, `width`,

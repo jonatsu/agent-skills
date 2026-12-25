@@ -23,5 +23,8 @@ the two-bend elbow path and its sign reversal from `references/type-architecture
 the "Accessible SVG contract" section of the upstream `SKILL.md` and `references/primitives-core.md`. The visual
 review list in `SKILL.md` adapts the defect list of the upstream `SKILL.md` render-and-look step.
 `references/layer-stack.md` adapts the full-width rows, the row numbering, and the single focal layer of the upstream
-`references/type-layers.md`; its attribute columns and the links between layers are written for this skill. The
-storage map and `scripts/check-svg.py` are written for this skill.
+`references/type-layers.md`; its attribute columns and the links between layers are written for this skill.
+`references/architecture.md` adapts the view choice, the tier layout, the zones and containment, the deployment
+nodes, and the codebase evidence rules of the upstream `references/type-architecture.md` and
+`references/type-deployment.md`; its air-gap and intermittent-link rules are written for this skill. The storage map
+and `scripts/check-svg.py` are written for this skill.
