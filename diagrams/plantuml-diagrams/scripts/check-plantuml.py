@@ -226,7 +226,9 @@ def render_command(renderer: Renderer, root: Path, folder: Path, output: Path, n
     workdir = CONTAINER_SOURCE_ROOT if relative == "." else f"{CONTAINER_SOURCE_ROOT}/{relative}"
     caller = ["--user", f"{os.getuid()}:{os.getgid()}"]
     if Path(renderer.engine).name == "podman":
-        # keep-id alone leaves an image's own USER in force, and that user cannot write the caller's output folder.
+        # Observed with Podman 5.7.0 and the bundled image, whose Dockerfile sets `USER plantuml`: `run --userns=keep-id`
+        # alone runs `id` as that user (uid 10001), which cannot write the caller's output folder, and adding
+        # `--user UID:GID` runs it as the caller's uid. The two options together map the caller to itself.
         user = ["--userns=keep-id", *caller]
     elif renderer.rootless:
         # Rootless Docker maps the container's root to the caller; the image's own USER would map to a subordinate id.
