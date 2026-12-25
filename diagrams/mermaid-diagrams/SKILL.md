@@ -2,131 +2,43 @@
 name: mermaid-diagrams
 description: Create and edit diagrams in Mermaid syntax, kept as text in Markdown or rendered to images, including class, sequence, flowchart, entity-relationship, C4, architecture, state, git graph, Gantt, and pie diagrams. Use when Mermaid is requested or already chosen, when writing, rendering, or checking a `.mmd` file or a Mermaid block, when fixing one that fails to render, or when repairing an SVG exported from Mermaid by fixing its source. Not for choosing what to diagram or in which notation, or untangling a diagram that grew too large (diagram-design), or for converting Mermaid to draw.io and editing draw.io files (drawio-diagrams).
 license: MIT
-compatibility: Python 3.10 or later and mermaidx on PATH for scripts/check-mermaid.py.
+compatibility: Python 3.10 or later and mermaidx on PATH for scripts/check-mermaid.py; mmdc or mmdg only for exports.
 metadata:
   author: Leonardo Flores
 ---
 
-# Mermaid Diagramming
+# Mermaid Diagrams
 
-Create professional software diagrams using Mermaid's text-based syntax. Mermaid renders diagrams from simple text
-definitions, making diagrams version-controllable, easy to update, and maintainable alongside code.
+Write, check, and export diagrams in Mermaid's text syntax, kept in Markdown or `.mmd` files so they diff like code.
+Which view answers the reader's question, and whether Mermaid suits it, is `diagram-design`'s job; load it first when
+that choice is still open.
 
-Which view answers the reader's question, and whether Mermaid is the notation for it, is `diagram-design`'s job; load
-it first when that choice is still open.
+## Syntax Traps
 
-## Core Syntax Structure
+The first line names the diagram type, such as `flowchart LR` or `sequenceDiagram`. These break a diagram, or change
+it without an error:
 
-All Mermaid diagrams follow this pattern:
+- A misspelled keyword fails the parse, but Mermaid ignores a misspelled configuration key, so check each key against
+  the destination version's configuration reference.
+- A comment is a line of its own that starts with `%%`. Keep `{` away from the `%%`, because `%%{` opens a directive.
+- Quote a label that holds punctuation, as in `A["Retry (3x)"]`, and write a quote or a symbol as an entity code, such
+  as `#quot;` or `#9829;`.
+- Lowercase `end` closes a flowchart subgraph, so a node named end is written `End` or `END`.
 
-```text
-diagramType
-  definition content
-```
+## References
 
-**Key principles:**
+| Diagram | Reference |
+| -- | -- |
+| Classes, relationships, and multiplicity | [references/class-diagrams.md](references/class-diagrams.md) |
+| Messages, activations, and `alt`, `opt`, `par`, and `loop` blocks | [references/sequence-diagrams.md](references/sequence-diagrams.md) |
+| Node shapes, decisions, subgraphs, and styling | [references/flowcharts.md](references/flowcharts.md) |
+| Entities, keys, and cardinality | [references/erd-diagrams.md](references/erd-diagrams.md) |
+| Composite and concurrent states, and splitting a large lifecycle | [references/state-diagrams.md](references/state-diagrams.md) |
+| C4 context, container, and component views | [references/c4-diagrams.md](references/c4-diagrams.md) |
+| Cloud services, infrastructure, and deployments | [references/architecture-diagrams.md](references/architecture-diagrams.md) |
+| Themes, styling, configuration, and layout | [references/advanced-features.md](references/advanced-features.md) |
 
-- First line declares diagram type (e.g., `classDiagram`, `sequenceDiagram`, `flowchart`)
-- Use `%%` for comments
-- Line breaks and indentation improve readability but aren't required
-- Unknown words break diagrams; parameters fail silently
-
-## Quick Start Examples
-
-### Class Diagram (Domain Model)
-
-```mermaid
-classDiagram
-    Title -- Genre
-    Title *-- Season
-    Title *-- Review
-    User --> Review : creates
-
-    class Title {
-        +string name
-        +int releaseYear
-        +play()
-    }
-
-    class Genre {
-        +string name
-        +getTopTitles()
-    }
-```
-
-### Sequence Diagram (API Flow)
-
-```mermaid
-sequenceDiagram
-    participant User
-    participant API
-    participant Database
-
-    User->>API: POST /login
-    API->>Database: Query credentials
-    Database-->>API: Return user data
-    alt Valid credentials
-        API-->>User: 200 OK + JWT token
-    else Invalid credentials
-        API-->>User: 401 Unauthorized
-    end
-```
-
-### Flowchart (User Journey)
-
-```mermaid
-flowchart TD
-    Start([User visits site]) --> Auth{Authenticated?}
-    Auth -->|No| Login[Show login page]
-    Auth -->|Yes| Dashboard[Show dashboard]
-    Login --> Creds[Enter credentials]
-    Creds --> Validate{Valid?}
-    Validate -->|Yes| Dashboard
-    Validate -->|No| Error[Show error]
-    Error --> Login
-```
-
-### ERD (Database Schema)
-
-```mermaid
-erDiagram
-    USER ||--o{ ORDER : places
-    ORDER ||--|{ LINE_ITEM : contains
-    PRODUCT ||--o{ LINE_ITEM : includes
-
-    USER {
-        int id PK
-        string email UK
-        string name
-        datetime created_at
-    }
-
-    ORDER {
-        int id PK
-        int user_id FK
-        decimal total
-        datetime created_at
-    }
-```
-
-## Detailed References
-
-For in-depth guidance on specific diagram types, see:
-
-- **[references/class-diagrams.md](references/class-diagrams.md)** - Domain modeling, relationships (association,
-  composition, aggregation, inheritance), multiplicity, methods/properties
-- **[references/sequence-diagrams.md](references/sequence-diagrams.md)** - Actors, participants, messages (sync/async),
-  activations, loops, alt/opt/par blocks, notes
-- **[references/flowcharts.md](references/flowcharts.md)** - Node shapes, connections, decision logic, subgraphs,
-  styling
-- **[references/erd-diagrams.md](references/erd-diagrams.md)** - Entities, relationships, cardinality, keys, attributes
-- **[references/state-diagrams.md](references/state-diagrams.md)** - Composite and concurrent states, choices, and
-  splitting a large lifecycle
-- **[references/c4-diagrams.md](references/c4-diagrams.md)** - System context, container, component diagrams, boundaries
-- **[references/architecture-diagrams.md](references/architecture-diagrams.md)** - Cloud services, infrastructure, CI/CD
-  deployments
-- **[references/advanced-features.md](references/advanced-features.md)** - Themes, styling, configuration, layout
-  options
+For any other type, such as Gantt, git graph, pie, or timeline, follow its syntax page for the destination's version.
 
 ## Best Practices
 
@@ -151,25 +63,25 @@ flowchart LR
     A --> B
 ```
 
-**Available themes:** default, forest, dark, neutral, base
+Theme, layout, and look options differ between Mermaid 12 and 13, so check the destination's version first, as the
+next section says:
 
-**Layout options:**
-
-- `layout: dagre` (default) - Classic balanced layout
-- `layout: elk` - Advanced layout for complex diagrams (requires integration)
-
-**Look options:**
-
-- `look: classic` - Traditional Mermaid style
-- `look: handDrawn` - Sketch-like appearance
+- Themes: `default`, `neutral`, `dark`, `forest`, and `base` work in both. Mermaid 13 renames v12's `default` theme to
+  `classic`, gives the name `default` to a new theme, and adds the `neo` and `redux` families.
+- Layout: Mermaid 13 lays out with its built-in `layered` engine, and reads v12's `dagre` as the same. `elk` works only
+  where the host registered the ELK layout plugin; elsewhere Mermaid 13 draws with `layered` and warns. Mermaid 12
+  uses ELK by default.
+- Look: Mermaid 12 offers `look: classic`, `handDrawn`, and `neo`. Mermaid 13 ignores `look`: the theme sets the
+  geometry, and hand-drawn output needs its plugin.
 
 ## Check That Every Diagram Renders
 
 A diagram that fails to parse renders as an error box, or as nothing, and nobody notices until a reader does. Before
-delivering, run the bundled check from this skill's directory over every file you wrote a diagram in:
+delivering, run the bundled check from the project over every file you wrote a diagram in, where `<skill-dir>` is this
+skill's folder:
 
 ```bash
-python3 scripts/check-mermaid.py docs/design.md diagrams/flow.mmd
+python3 <skill-dir>/scripts/check-mermaid.py docs/design.md diagrams/flow.mmd
 ```
 
 It renders each fenced `mermaid` block and each `.mmd` file with `mermaidx`, offline and without a browser. Each failure
@@ -191,11 +103,8 @@ interactions](https://mermaid.js.org/syntax/flowchart.html#interaction).
 
 ## Exporting and Rendering
 
-**Native support in:**
-
-- GitHub/GitLab - Automatically renders in Markdown
-- VS Code - With Markdown Mermaid extension
-- Notion, Obsidian, Confluence - Built-in support
+GitHub, GitLab, Obsidian, and Notion render a fenced `mermaid` block in place, each with its own Mermaid version, and
+VS Code needs a Markdown Mermaid extension.
 
 **Export options:**
 
@@ -230,9 +139,5 @@ mmdc -i design.md -o design.out.md                   # one SVG per mermaid block
 stdout, or for the images of a Markdown input. `-c` takes a Mermaid JSON configuration. A browser launch error comes
 from the host's browser or sandbox setup: report it with the error text, and leave the browser's launch options and the
 `-p` Puppeteer configuration to whoever set up the host.
-
-## Common Pitfalls
-
-- **Breaking characters** - Avoid `{}` in comments, use proper escape sequences for special characters
 
 [github-diagrams]: https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/creating-diagrams
