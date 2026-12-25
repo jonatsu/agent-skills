@@ -81,7 +81,7 @@ repos:
           - mdformat-toc==0.5.0
           - mdformat-config==0.2.1
           - mdformat-wikilink==0.3.0
-          - markdown-it-py==4.3.0
+          - markdown-it-py==4.4.0
           - mdit-py-plugins==0.7.0
           - mdurl==0.1.2
           - ruamel.yaml==0.19.1
