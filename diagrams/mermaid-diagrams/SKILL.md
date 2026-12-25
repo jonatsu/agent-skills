@@ -201,8 +201,15 @@ interactions](https://mermaid.js.org/syntax/flowchart.html#interaction).
 
 - [mermaidx](https://github.com/MohammadRaziei/mermaidx) - Offline, with no browser or Node.js:
   `mermaidx -i input.mmd -o output.svg`
+- [mmdg](https://github.com/bvolpato/mermaid-go-renderer) - A native Go port of Mermaid 12.2.0, offline and without a
+  browser, for an export when mermaidx and `mmdc` are missing: `mmdg -i input.mmd -o output.svg`. Its SVGs embed
+  fonts, about five times the size of mermaidx's, and `--no-font-embed` leaves them out. When a diagram uses a feature
+  newer than Mermaid 12.2.0, compare its export with a mermaidx or `mmdc` render.
 - [Mermaid Live Editor](https://mermaid.live) - Online editor with PNG/SVG export
 - Mermaid CLI (`mmdc`): see [Render to a File With mermaid-cli](#render-to-a-file-with-mermaid-cli)
+
+Export with mmdg rather than mmdr (mermaid-rs-renderer): mmdr 0.3.1 exits 0 on broken input and writes empty or
+altered SVGs for several diagram types, so its exit status proves nothing.
 
 ### Render to a File With mermaid-cli
 
