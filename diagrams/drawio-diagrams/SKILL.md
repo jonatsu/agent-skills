@@ -144,6 +144,11 @@ beside an exported image unless the user wants the image alone: image optimizers
 embedded diagram, and the source is then the only editable copy. Run the checker on the exported file to confirm
 the diagram is inside it.
 
+Open the SVG where readers will see it and check every label. Some destinations omit the HTML inside `foreignObject`
+elements. If labels are missing, convert them to SVG text and check the new export there. If a label cannot be
+converted, export a PNG for that destination. See [draw.io's guide to SVG
+labels](https://www.drawio.com/docs/manual/text/svg-labels/).
+
 ## Attributions
 
 See [ATTRIBUTIONS.md](ATTRIBUTIONS.md) for the sources this skill is based on.

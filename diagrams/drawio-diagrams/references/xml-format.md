@@ -42,9 +42,9 @@ and [schema](https://github.com/jgraph/drawio-mcp/blob/8c19abbdc3b214d6141989e5a
 </mxfile>
 ```
 
-Cell `0` is the root and cell `1`, with `parent="0"`, is the default layer. Both are required, and every other cell
-descends from `1`. Ids are strings and must be unique within a page; descriptive ids such as `api-db` make edits and
-reviews easier than numbers. Coordinates are pixels from the top-left corner.
+Cell `0` is the root. Give the default layer, cell `1`, and every extra layer `parent="0"`. Put shapes and edges below
+their layer. Use unique string IDs within each page, such as `api-db`. Coordinates are pixels from the top-left corner.
+See [the draw.io file format](https://www.drawio.com/docs/reference/file-format/#24-root-and-mxcell).
 
 ## Vertices
 
@@ -73,11 +73,9 @@ A child cell sets `parent` to its container's id, and its coordinates become rel
 corner. Make a container with `swimlane;startSize=30;` for a titled box, `group;` for an invisible group, or add
 `container=1;pointerEvents=0;` to any shape.
 
-Place each edge under the innermost container that holds both of its ends; when an end lies outside every
-container, the edge's parent is `1`. An edge filed further out than its ends is laid out in the wrong place by
-`--layout`, and `--normalize` moves it back.
-
-A further layer is another cell with `parent="0"`; cells on that layer use its id as their parent.
+Place each edge under the innermost container that holds both ends. If neither container holds both ends, use the edge's
+layer as its parent. An edge filed further out than its ends is laid out in the wrong place by `--layout`, and
+`--normalize` moves it back.
 
 ## Pages
 
