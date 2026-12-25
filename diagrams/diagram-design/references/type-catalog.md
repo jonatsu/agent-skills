@@ -62,7 +62,9 @@ native form. Draw any of these views by hand in SVG or draw.io. The notation col
 | Story map | A narrative backbone sliced into releases | — | — |
 
 Use `timeline` for the default left-to-right layout. Use explicit `LR` or `TD` on Mermaid 11.14 or later. See [Mermaid's
-timeline syntax](https://mermaid.js.org/syntax/timeline.html#direction-v11-14-0).
+timeline syntax](https://mermaid.js.org/syntax/timeline.html#direction-v11-14-0). PlantUML documents a
+`@startchronology` form, but PlantUML 1.2026.10 rejects the example on its own
+[chronology page](https://plantuml.com/chronology-diagram) (read 2026-12-25), so the catalog lists none.
 
 ```mermaid
 timeline
