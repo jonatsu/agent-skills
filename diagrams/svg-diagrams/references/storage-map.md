@@ -63,8 +63,10 @@ diagram describes and say so, such as `rest of card (≈ 7.3 GiB on 16 GiB)`.
 ## Holes and Tables
 
 - Draw each hole with a dashed `box` outline, named for what it is: alignment gap, unallocated, or unmapped.
-- Draw the primary and backup GPT as their own regions. The backup GPT takes the last 33 sectors of a device with
-  512-byte sectors, so a partition that takes the rest ends before it.
+- Draw the primary and backup GPT as their own regions. The backup GPT takes the last sectors of the device: one for
+  its header plus its entry array, the entry count times the entry size, rounded up to whole sectors. With the usual
+  128 entries of 128 bytes, that is 33 sectors of 512 bytes or 5 of 4096 bytes. Take the count and the sizes from the
+  partition table's header, and end a partition that takes the rest before the backup GPT.
 
 ## Pairs and Focus
 

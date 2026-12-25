@@ -54,7 +54,8 @@ Read the reference for the view before drawing:
 
 These rules hold in every diagram:
 
-- Put every box origin, width, height, and gap on a 4px grid.
+- Put every box origin, width, height, and gap on a 4px grid. A length drawn to scale from data, such as a region in
+  a storage map, keeps its exact proportion instead.
 - Size each box for its longest label at 0.6em per character for sans text and 0.62em for monospace, plus 12px on
   each side. The reader's system picks the font, so the budget leaves room for a wider one.
 - Keep all text at 12px or more at the size the page shows the image: 20px for the title, 14px for box names, and
