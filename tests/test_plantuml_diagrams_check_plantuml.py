@@ -274,6 +274,58 @@ class NamedStartLineTests(CheckPlantumlTestCase):
         self.assertEqual(result.stdout, f"named: {named}:1: {NAMED_MESSAGE}\n")
 
 
+class PageNameCollisionTests(CheckPlantumlTestCase):
+    """PlantUML writes extra pages of `a.puml` as `a_001.svg`, so a source named `a_001.puml` cannot be told apart."""
+
+    def collision_line(self, source: Path, owner: str) -> str:
+        return (
+            f"collides: {source}: PlantUML writes extra pages of {owner} as {source.stem}.svg, which is this file's "
+            + "SVG; rename one of the two sources"
+        )
+
+    def test_source_named_like_a_page_of_a_sibling_is_rejected_even_when_its_own_render_fails(self) -> None:
+        _ = self.write("a.puml", NEWPAGE_SOURCE)
+        _ = self.write("a.svg", NEWPAGE_SVG)
+        page = self.write("a_001.puml", BROKEN_SOURCE)
+        _ = self.write("a_001.svg", NEWPAGE_SVG)
+        result = self.run_script("check", self.root)
+        self.assertEqual(result.returncode, EXIT_DIAGRAM_PROBLEM, result.stdout + result.stderr)
+        lines = result.stdout.splitlines()
+        self.assertEqual(lines[0], self.collision_line(page, "a.puml"))
+        self.assertEqual(len(lines), 2, result.stdout)
+        self.assertTrue(lines[1].startswith(f"extra: {self.root / 'a_001.svg'} "), result.stdout)
+
+    def test_rejected_page_named_source_gets_no_svg_and_its_sibling_still_renders(self) -> None:
+        _ = self.write("a.puml", SIMPLE_SOURCE)
+        page = self.write("a_001.puml", SIMPLE_SOURCE)
+        result = self.run_script("render", self.root)
+        self.assertEqual(result.returncode, EXIT_DIAGRAM_PROBLEM, result.stdout + result.stderr)
+        self.assertEqual(
+            sorted(result.stdout.splitlines()),
+            sorted([self.collision_line(page, "a.puml"), f"rendered: {self.root / 'a.svg'}"]),
+        )
+        self.assertEqual(sorted(path.name for path in self.root.iterdir()), ["a.puml", "a.svg", "a_001.puml"])
+
+    def test_page_collision_is_matched_within_one_folder_only(self) -> None:
+        _ = self.write("one/a.puml", SIMPLE_SOURCE)
+        _ = self.write("one/a.svg", SIMPLE_SVG)
+        _ = self.write("two/a_001.puml", SIMPLE_SOURCE)
+        _ = self.write("two/a_001.svg", SIMPLE_SVG)
+        result = self.run_script("check", self.root)
+        self.assertEqual(result.returncode, EXIT_IN_SYNC, result.stdout + result.stderr)
+        self.assertEqual(result.stdout, "")
+
+    def test_stems_that_only_resemble_a_page_name_are_not_rejected(self) -> None:
+        for name in ("a_01", "a_0001", "a_001x", "a-001", "b_001"):
+            _ = self.write(f"{name}.puml", SIMPLE_SOURCE)
+            _ = self.write(f"{name}.svg", SIMPLE_SVG)
+        _ = self.write("a.puml", SIMPLE_SOURCE)
+        _ = self.write("a.svg", SIMPLE_SVG)
+        result = self.run_script("check", self.root)
+        self.assertEqual(result.returncode, EXIT_IN_SYNC, result.stdout + result.stderr)
+        self.assertEqual(result.stdout, "")
+
+
 class IncludeTests(CheckPlantumlTestCase):
     def test_include_from_a_sibling_folder_is_rendered_and_a_change_makes_the_includer_stale(self) -> None:
         _ = self.write("docs/diagrams/x.puml", SHARED_STYLE_SOURCE)

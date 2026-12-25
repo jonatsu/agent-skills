@@ -15,7 +15,8 @@ Python standard library.
 A PATH is a `.puml` file or a folder searched recursively for `.puml` files. Keep every source and include under
 `--root`, which defaults to the current folder and is mounted read-only. Keep one diagram per file and leave its
 start line, such as `@startuml`, unnamed so the SVG takes the source's basename; a source whose start line has a name
-is reported and not rendered. Split a `newpage` sequence into separate files. The checker reports all other output as
+is reported and not rendered. So is a source whose stem is a sibling's stem plus `_` and three digits, such as
+`a_001.puml` beside `a.puml`, because PlantUML writes extra pages of `a.puml` under that name. Split a `newpage` sequence into separate files. The checker reports all other output as
 extra. `render` replaces each SVG atomically and refuses
 symbolic links at its destination.
 
@@ -51,6 +52,8 @@ IMAGE_PRESENCE_COMMANDS = {"podman": ("image", "exists"), "docker": ("image", "i
 DIGEST_PINNED_IMAGE = re.compile(r"[^@\s]+@sha256:[0-9a-f]{64}")
 # A start line such as `@startuml`, `@startmindmap`, or `@startuml(id=x)`, with anything after the keyword captured.
 START_LINE = re.compile(r"\s*@start[a-z]+(?P<rest>.*)", re.IGNORECASE)
+# The stem PlantUML gives the extra pages of a diagram: the diagram's stem, an underscore, and three digits.
+PAGE_SUFFIX = re.compile(r"_[0-9]{3}")
 PLANTUML_COMMENT = "'"
 CONTAINER_SOURCE_ROOT = "/data"
 CONTAINER_OUTPUT_ROOT = "/out"
@@ -237,7 +240,8 @@ def render_all(renderer: Renderer, root: Path, sources: list[Path], scratch: Pat
     """Render every source into the scratch folder, one renderer run per source folder.
 
     Outputs are matched to sources by file name. That is safe because `named_start_lines` keeps every source whose
-    start line names its output out of the batch, so each SVG a run produces is named after the file it came from.
+    start line names its output out of the batch and `page_name_collisions` keeps every source named like a sibling's
+    extra page out, so each SVG a run produces is named after the file it came from, or is reported as extra.
     """
     by_folder: dict[Path, list[Path]] = defaultdict(list)
     for source in sources:
@@ -282,6 +286,22 @@ def named_start_lines(sources: list[Path]) -> dict[Path, int]:
                 named[source] = number
                 break
     return named
+
+
+def page_name_collisions(sources: list[Path]) -> dict[Path, Path]:
+    """Return each source whose stem is a sibling's stem plus `_` and three digits, with that sibling.
+
+    PlantUML writes extra pages of `a.puml` as `a_001.svg`, so a source `a_001.puml` in the same folder would be matched
+    to a page of another diagram.
+    """
+    collisions: dict[Path, Path] = {}
+    for source in sources:
+        for other in sources:
+            is_page_name = source.stem.startswith(other.stem) and PAGE_SUFFIX.fullmatch(source.stem[len(other.stem) :])
+            if other.parent == source.parent and is_page_name:
+                collisions[source] = other
+                break
+    return collisions
 
 
 def run_renderer(command: list[str], folder: Path, timeout: int) -> subprocess.CompletedProcess[str]:
@@ -384,8 +404,14 @@ def main(argv: list[str] | None = None) -> int:
         named = named_start_lines(sources)
         for source, number in named.items():
             print(f"named: {source}:{number}: remove the name after the start line, so the SVG takes the file's name")
-        unnamed = [source for source in sources if source not in named]
-        result = EXIT_DIAGRAM_PROBLEM if named else EXIT_IN_SYNC
+        collisions = page_name_collisions(sources)
+        for source, owner in collisions.items():
+            print(
+                f"collides: {source}: PlantUML writes extra pages of {owner.name} as {source.stem}{OUTPUT_SUFFIX}, "
+                + "which is this file's SVG; rename one of the two sources"
+            )
+        unnamed = [source for source in sources if source not in named and source not in collisions]
+        result = EXIT_DIAGRAM_PROBLEM if named or collisions else EXIT_IN_SYNC
         if unnamed:
             with tempfile.TemporaryDirectory(prefix="check-plantuml-") as scratch:
                 renders = render_all(renderer, root, unnamed, Path(scratch))
