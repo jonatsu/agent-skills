@@ -29,7 +29,8 @@ alone.
 1. **Create the run ledger.** Name the file that holds the list. Keep progress, judgement calls, and parked
    questions in a run ledger: a working file for this run only, named `autopilot-run-ledger-<YYYY-MM-DD-HHMM>.md`
    with the run's start time. Put it in the project's folder for untracked working files. Where the project has
-   none, create `.scratch/` at the repository root, or in the working directory outside a repository. In a
+   none, ask the user where it goes, recommending `.scratch/` at the repository root, or in the working directory
+   outside a repository, and create the folder only once they agree. In a
    repository, check that Git ignores the ledger. When no ignore rule covers it, add its folder to the file that
    `git rev-parse --git-path info/exclude` names, which changes no tracked file. A tracked ledger leaves run state in
    the project's history and keeps `git status` from coming out clean.
