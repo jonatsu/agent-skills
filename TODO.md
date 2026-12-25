@@ -304,8 +304,6 @@ which so far carries the shared drawing rules and the storage map. What remains,
 2. The smaller gaps the Codex reviews left open:
    - Run the trigger evaluation in `diagram-design/evals/activation.json`, which routes each request to the diagram
      skill that owns it, including "map out a system" with no diagram wanted.
-   - `diagram-design` evals: grade the storage-map coverage, check whether the provisioning case wrongly treats key
-     creation as irreversible, and render-test the type catalog's header aliases.
    - `plantuml-diagrams`: the bundled image renders byte-identical SVGs under Podman and rootful Docker on amd64.
      Still untested: rootless Docker, an arm64 build, and timeout cleanup of a real container.
 3. A draft for the "Documents" section of agent-setup's shared Markdown rule. Today it says to use Mermaid and sends
