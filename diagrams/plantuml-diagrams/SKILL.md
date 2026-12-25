@@ -20,8 +20,9 @@ with phases and grouped participants, timing diagrams, and C4 or deployment view
   file for the question it answers, such as `update-install-phases.puml`. When the project has no diagram folder yet,
   ask the user where diagrams go, suggesting one such as `docs/diagrams/`, and offer to record the answer in the
   project's instructions, such as its `AGENTS.md`, so every later diagram goes there too.
-- Put one diagram in each file. Each source must produce exactly one SVG named after its file: start it with a bare
-  `@startuml`, and split a `newpage` sequence into separate files.
+- Put one diagram in each file. Each source must produce exactly one SVG named after its file: start it with the
+  family's start line and no name after it, such as `@startuml` or `@startnwdiag`, and split a `newpage` sequence into
+  separate files.
 - Link the SVG from the document by its path relative to the document, with alt text that states what the diagram
   shows, such as "Update install: stage, verify, write, switch, reboot, confirm".
 - Put shared styling and shared participant declarations in an included file, such as `styles/common.iuml`. Every

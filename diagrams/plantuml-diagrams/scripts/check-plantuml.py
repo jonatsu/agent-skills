@@ -10,8 +10,8 @@ local `plantuml` command given with `--plantuml`. Uses only the Python standard 
 
 A PATH is a `.puml` file or a folder searched recursively for `.puml` files. Every source and include must sit under
 `--root`, which defaults to the current folder and is mounted read-only. A source must produce exactly one SVG named
-after its file, so keep one diagram per file, give `@startuml` no name of its own, and split a `newpage` sequence into
-separate files; any other output is reported as extra. `render` replaces each SVG atomically and refuses a symbolic
+after its file, so keep one diagram per file, give its start line, such as `@startuml`, no name of its own, and
+split a `newpage` sequence into separate files; any other output is reported as extra. `render` replaces each SVG atomically and refuses a symbolic
 link in its place.
 
 Exit status: 0 when every diagram is in sync or rendered, 1 when a diagram is missing, stale, extra, or does not
@@ -212,7 +212,7 @@ def compare(sources: list[Path], renders: Renders, write: bool) -> int:
     """Report each broken, missing, or stale diagram and each extra output; with `write`, replace missing and stale SVGs."""
     problems = 0
     for output in renders.extra:
-        print(f"extra: {output} belongs to no source; keep one diagram per file and give @startuml no name")
+        print(f"extra: {output} belongs to no source; keep one diagram per file and give its start line no name")
         problems += 1
     for source in sources:
         committed = source.with_suffix(OUTPUT_SUFFIX)

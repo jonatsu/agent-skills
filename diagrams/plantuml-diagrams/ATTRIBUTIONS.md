@@ -8,10 +8,11 @@
 ### PlantUML: documentation
 
 - Source: <https://plantuml.com/>
-- License: `LGPL-3.0`
+- License: `LicenseRef-No-License`
 - Version: `v1.2026.10`
 
-The syntax in `references/` follows the PlantUML documentation. Nothing was copied.
+The website states no license for its documentation, so all rights remain with its authors. The syntax in
+`references/` follows the documentation for this release. Nothing was copied.
 
 ### PlantUML: container image
 
