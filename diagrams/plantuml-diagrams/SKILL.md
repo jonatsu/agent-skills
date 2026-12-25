@@ -2,7 +2,7 @@
 name: plantuml-diagrams
 description: "Create, edit, render, or check PlantUML diagrams and the SVGs rendered from them, kept as .puml text beside the SVG a document links: sequence, state, activity with swimlanes, timing, component, deployment, C4, class, and ER. Use for .puml files, or when the request or the project has chosen PlantUML. Not for choosing the view or notation (diagram-design), Mermaid (mermaid-diagrams), or draw.io files (drawio-diagrams)."
 license: MIT
-compatibility: Python 3.10 or later for the bundled script. Podman, or Docker rootful or rootless, with the PlantUML image `ghcr.io/plantuml/plantuml`, or a local `plantuml` command. On SELinux hosts the bind mounts may need a volume label.
+compatibility: Python 3.10 or later for the bundled script. Podman, or Docker rootful or rootless, to build and run the image from the bundled `container/Dockerfile`, or a local `plantuml` command. On SELinux hosts the bind mounts may need a volume label.
 metadata:
   author: Joonas Onatsu
 ---
@@ -61,21 +61,36 @@ These rules hold in every diagram:
 
 ## 3. Render Locally
 
-Render with the PlantUML container. Never send a diagram to a public PlantUML server: it receives the whole source,
-which often describes internal systems. Render from the project root with the bundled script:
+Render with the PlantUML image that the skill's `container/Dockerfile` builds. It pins PlantUML, Graphviz, the fonts,
+and the Java runtime, so every machine renders the same bytes. Never send a diagram to a public PlantUML server: it
+receives the whole source, which often describes internal systems.
+
+Build the image once per machine and per skill update, with Podman or Docker. Replace `<skill-dir>` with the installed
+skill directory:
 
 ```bash
-python3 "<skill-dir>/scripts/check-plantuml.py" render --root . --image "$PLANTUML_IMAGE" <diagram-folder>
+podman build -t localhost/plantuml-diagrams:1.2026.10-1 -f "<skill-dir>/container/Dockerfile" "<skill-dir>/container"
+```
+
+The build needs the network and takes about a minute. Rendering runs with networking off. When the image is missing,
+the script exits 2 and prints this command with the right engine and paths, so run what it prints.
+
+Render from the project root with the bundled script, which uses that image unless told otherwise:
+
+```bash
+python3 "<skill-dir>/scripts/check-plantuml.py" render --root . <diagram-folder>
 ```
 
 - It mounts the root read-only with networking off, so every source and every `!include` must sit under it. The C4
   library is bundled in the image, so `!include <C4/C4_Container>` works offline.
 - It maps the container user for Podman and for rootful or rootless Docker, so the SVG belongs to you.
-- Replace `<skill-dir>` with the installed skill directory. Pass folders or individual sources, up to 100 unique sources
-  per run. Split larger batches into several runs.
-- Set `PLANTUML_IMAGE` to `ghcr.io/plantuml/plantuml@sha256:<digest>` using the project's chosen image digest. A digest
-  pin is recommended: a tag-only image still runs, with a warning that the rendered SVGs may change when the tag moves.
-  Record the image in the project task commands and use the same one for rendering and checks.
+- Pass folders or individual sources, up to 100 unique sources per run. Split larger batches into several runs.
+- Pass `--image`, or set `PLANTUML_IMAGE`, only when the project already renders with another image, such as one
+  pinned as `name@sha256:<digest>`. A tag-only image still runs, with a warning that the rendered SVGs may change when
+  the tag moves. Use the same image for rendering and checks, and record it in the project task commands.
+- The image tag ends in the Dockerfile's revision. A skill update that changes the tag, because PlantUML or the
+  Dockerfile changed, makes `check` report every committed SVG as stale. Build the new image, run `render` over every
+  diagram folder, and commit the SVGs.
 - A source with a syntax error is reported as broken, and a source whose start line has a name is reported as named.
   Neither gets an SVG.
 
@@ -100,11 +115,11 @@ A committed SVG drifts from its source when someone edits the source and forgets
 re-renders every source into a temporary folder and compares the result with the committed SVG byte for byte:
 
 ```bash
-python3 "<skill-dir>/scripts/check-plantuml.py" check --root . --image "$PLANTUML_IMAGE" <diagram-folder>
+python3 "<skill-dir>/scripts/check-plantuml.py" check --root . <diagram-folder>
 ```
 
 `check` exits 1 on a missing, stale, extra, or broken diagram and names each one. Run `--help` for the engine and
-renderer options. Add `check` to the project's pre-commit hooks or CI with the pinned image, so a
+renderer options. Add `check` to the project's pre-commit hooks or CI with the same image, so a
 stale SVG fails before it merges.
 
 The diagram is done when it renders without error, its SVG is committed beside the source, `check` passes, and the

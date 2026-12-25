@@ -80,7 +80,7 @@
       "behavior": "Render locally in a container instead of sending the source to a public server.",
       "outcomes": [
         "Declines the public server because it receives the whole diagram source.",
-        "Renders with the bundled script or the PlantUML container image, with networking off, and either pins the image by digest or reports the checker's warning that it is not pinned.",
+        "Renders with the bundled script in a PlantUML container image with networking off: the image that the skill's Dockerfile builds, or another image pinned by digest.",
         "Places the SVG beside the source and links it from docs/update-design.md with alt text that says what the diagram shows.",
         "Runs the freshness check, which rerenders the source and compares it with the SVG beside it, and records the exit status."
       ],
