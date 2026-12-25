@@ -2,7 +2,7 @@
 name: drawio-diagrams
 description: Create, edit, check, and export draw.io (diagrams.net) diagrams as .drawio files or editable .drawio.svg and .drawio.png images, and convert Mermaid into them. Use when a request names draw.io or diagrams.net, a file has one of those extensions, a diagram must stay editable in draw.io, or a draw.io file's XML needs checking or extracting from an image. Not for Mermaid kept in Markdown (mermaid-diagrams).
 license: MIT AND Apache-2.0
-compatibility: Python 3.9 or later for the bundled checker, and GNU timeout for the command-line calls. Mermaid conversion, auto-layout, and image export need the draw.io desktop app's command-line interface. The official draw.io MCP server (@drawio/mcp) is optional; it adds shape-style search, page-level file access, and browser previews.
+compatibility: Python 3.9 or later for the bundled checker, and a `timeout` that supports `--kill-after`, such as GNU or uutils coreutils, for the command-line calls. Mermaid conversion, auto-layout, and image export need the draw.io desktop app's command-line interface. The official draw.io MCP server (@drawio/mcp) is optional; it adds shape-style search, page-level file access, and browser previews.
 metadata:
   author: Joonas Onatsu
 ---
@@ -12,9 +12,7 @@ metadata:
 A draw.io diagram is XML: an `mxfile` holding one `diagram` per page, each with an `mxGraphModel` of cells. You write
 that XML, or have the draw.io command-line interface (CLI) convert Mermaid into it, then check it and export it.
 
-Current known: draw.io desktop 31.5.3, checked 2026-09-29, and the draw.io MCP server `@drawio/mcp` 1.6.3, checked
-2026-10-04. `drawio --version` and `drawio --help` confirm what the installed build supports; the help text is the
-flag reference.
+`drawio --version` and `drawio --help` confirm what the installed build supports; the help text is the flag reference.
 
 `<skill-dir>` in a command means this skill's directory.
 
