@@ -297,10 +297,20 @@ and sequences with many participants and branches. Some projects also need Plant
 `.puml` source beside its rendered SVG, and hand-laid SVG for presentation-grade diagrams. The `diagrams/` group
 holds `mermaid-diagrams`, `drawio-diagrams`, the `diagram-design` hub, `plantuml-diagrams`, and `svg-diagrams`,
 which so far carries the shared drawing rules, the storage map, and the layer stack. agent-setup's shared Markdown
-rule routes larger diagrams to `diagram-design` since its commit `6909fca1`. What remains is the other `svg-diagrams`
-types, by family, each as a reference adapted from the upstream type guide: next the architecture and deployment
-family with air-gap and "attached only while signing" states. The exporters and importers wait until a real
-conversion needs them; animation and the exploration document stay out.
+rule routes larger diagrams to `diagram-design` since its commit `6909fca1`. What remains is a hand-drawing reference
+in `svg-diagrams` for each type below, built in family batches, each adapted from the upstream type guide and each
+with its own draft and at least one eval case:
+
+- architecture and deployment, with air-gap and "attached only while signing" states;
+- exploded view and axonometric plan;
+- steps, procedure chart, service blueprint, and story map;
+- pyramid or funnel;
+- access matrix;
+- waterfall, heatmap, polar, and unit grid charts.
+
+These are the types `diagram-design`'s type catalog gives no Mermaid or PlantUML form, plus architecture and
+deployment. SBGN stays out, because I have no use for biological diagrams. The exporters and importers wait until a
+real conversion needs them; animation and the exploration document stay out.
 
 `diagram-design` and `svg-diagrams` adapt the MIT-licensed
 [diagram-design](https://github.com/cathrynlavery/diagram-design) skill at commit `aadb0331`. Each carries its own
@@ -323,7 +333,7 @@ The eval cases come from embedded Linux secure-boot and A/B-update work, describ
 More cases still to write: deadlines with units in a timing diagram, a failure tree routed to an activity diagram or
 a table, a diagram generated from source data, and one linked figure exported to DOCX or PDF.
 
-Done when `svg-diagrams` covers every upstream type family above and passes its evals. Raised 2026-12-24.
+Done when `svg-diagrams` has a reference for every type in the list above and passes its evals. Raised 2026-12-24.
 
 ## Refresh the PlantUML Image Pins
 
@@ -337,8 +347,9 @@ checker's tests and a real render pass. Raised 2026-12-25.
 
 ## Relative Sizes Instead of Fixed Pixels
 
-Several skills give sizes as fixed pixel values: `svg-diagrams` sets 12 to 20px text and 4px grids, and the
-`plantuml-diagrams`, `drawio-diagrams`, and `mermaid-diagrams` references set font and spacing sizes in pixels too.
+Waits on my reference sources, which I am collecting from my bookmarks. Several skills give sizes as fixed pixel
+values: `svg-diagrams` sets 12 to 20px text and 4px grids, and the `plantuml-diagrams`, `drawio-diagrams`, and
+`mermaid-diagrams` references set font and spacing sizes in pixels too.
 A fixed pixel size reads differently on different screens and page widths, so I want each skill to use relative
 units, such as `em` or `rem`, wherever its medium honours them. Go through every pixel value in every skill, and
 decide per medium what actually scales. An SVG shown as an image scales every unit, `em` included, with its
