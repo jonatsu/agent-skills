@@ -413,6 +413,67 @@ class FindsFencedDiagramsInListItems(CheckMermaidTestCase):
         self.assertEqual(self.diagrams_found(markdown), [(5, self.DIAGRAM)])
 
 
+class SkipsFencesInHtmlComments(CheckMermaidTestCase):
+    """A fence inside an HTML comment block is hidden from readers, so it is not a diagram to check.
+
+    A comment block starts with `<!--` at the start of a line, up to three spaces in, and ends on the first line that
+    holds `-->`, which may be the same line (https://spec.commonmark.org/0.31.2/#html-blocks, start condition 2).
+    """
+
+    def test_a_fence_inside_a_multi_line_comment_is_not_a_diagram(self) -> None:
+        markdown = "<!--\n```mermaid\nflowchart LR\n```\n-->\n"
+        self.assertEqual(self.diagrams_found(markdown), [])
+
+    def test_a_fence_after_the_comment_ends_is_a_diagram(self) -> None:
+        markdown = "<!-- old\n```mermaid\nflowchart LR\n```\n-->\n\n```mermaid\nflowchart TD\n```\n"
+        self.assertEqual(self.diagrams_found(markdown), [(8, "flowchart TD\n")])
+
+    def test_a_comment_that_closes_on_its_opening_line_hides_nothing(self) -> None:
+        markdown = "<!-- note -->\n```mermaid\nflowchart LR\n```\n"
+        self.assertEqual(self.diagrams_found(markdown), [(3, "flowchart LR\n")])
+
+    def test_text_after_the_closing_marker_ends_the_comment_on_that_line(self) -> None:
+        markdown = "<!--\nhidden --> text\n```mermaid\nflowchart LR\n```\n"
+        self.assertEqual(self.diagrams_found(markdown), [(4, "flowchart LR\n")])
+
+    def test_an_unclosed_comment_hides_every_fence_to_the_end_of_the_file(self) -> None:
+        markdown = "<!--\n```mermaid\nflowchart LR\n```\n"
+        self.assertEqual(self.diagrams_found(markdown), [])
+
+    def test_a_comment_indented_three_spaces_still_hides_a_fence(self) -> None:
+        markdown = "   <!--\n```mermaid\nflowchart LR\n```\n-->\n"
+        self.assertEqual(self.diagrams_found(markdown), [])
+
+    def test_a_comment_indented_four_spaces_is_code_and_hides_nothing(self) -> None:
+        markdown = "Text\n\n    <!--\n\n```mermaid\nflowchart LR\n```\n"
+        self.assertEqual(self.diagrams_found(markdown), [(6, "flowchart LR\n")])
+
+    def test_a_comment_inside_a_list_item_or_blockquote_hides_the_fence_in_it(self) -> None:
+        for markdown in (
+            "- Text\n\n  <!--\n  ```mermaid\n  flowchart LR\n  ```\n  -->\n",
+            "> <!--\n> ```mermaid\n> flowchart LR\n> ```\n> -->\n",
+        ):
+            with self.subTest(markdown):
+                self.assertEqual(self.diagrams_found(markdown), [])
+
+    def test_leaving_the_container_ends_the_comment(self) -> None:
+        markdown = "> <!--\n```mermaid\nflowchart LR\n```\n"
+        self.assertEqual(self.diagrams_found(markdown), [(3, "flowchart LR\n")])
+
+    def test_a_comment_marker_inside_another_code_block_is_plain_text(self) -> None:
+        markdown = "```text\n<!--\n```\n\n```mermaid\nflowchart LR\n```\n"
+        self.assertEqual(self.diagrams_found(markdown), [(6, "flowchart LR\n")])
+
+    def test_a_comment_marker_inside_a_diagram_does_not_hide_the_next_fence(self) -> None:
+        markdown = "```mermaid\nflowchart LR\n<!--\n```\n\n```mermaid\nflowchart TD\n```\n"
+        self.assertEqual(self.diagrams_found(markdown), [(2, "flowchart LR\n<!--\n"), (7, "flowchart TD\n")])
+
+    def test_a_comment_that_starts_mid_line_does_not_hide_a_fence(self) -> None:
+        # The fence line interrupts the paragraph that holds the inline comment, so the fence is live.
+        markdown = "Text <!--\n```mermaid\nflowchart LR\n```\n"
+        self.assertEqual(self.diagrams_found(markdown), [(3, "flowchart LR\n")])
+
+
 class RejectsBadInvocations(CheckMermaidTestCase):
     def test_missing_renderer_exits_two_and_names_the_install(self) -> None:
         path = self.write("doc.md", BROKEN_MARKDOWN)

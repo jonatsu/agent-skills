@@ -2,7 +2,7 @@
 """Check that every Mermaid diagram in Markdown or .mmd files renders.
 
 Each fenced ``mermaid`` block in a Markdown file, inside a blockquote or a list item too
-but never quoted inside another code block, and each whole .mmd or .mermaid
+but never quoted inside another code block or an HTML comment, and each whole .mmd or .mermaid
 file, is piped to mermaidx (https://github.com/MohammadRaziei/mermaidx), which
 renders offline without a browser. A diagram that fails prints one line on
 stdout, ``path:line: message``, with the line in the file where Mermaid found
@@ -51,10 +51,12 @@ DIAGRAM_SUFFIXES = {".mmd", ".mermaid"}
 # These patterns are matched at a position inside a line, after the markers of the containers that hold it.
 OPENING_FENCE = re.compile(r"(?P<indent> {0,3})(?P<fence>`{3,}|~{3,})(?P<info>.*)$")
 BLOCKQUOTE_MARKER = re.compile(r" {0,3}> ?")
-LIST_MARKER = re.compile(r"(?P<indent> {0,3})(?P<marker>[-+*]|(?P<number>[0-9]{1,9})[.)])(?P<spaces> +|$)(?P<text>.*)")
+LIST_MARKER = re.compile(r"(?P<indent> {0,3})(?P<marker>[-+*]|(?P<number>[0-9]{1,9})[.)])(?P<spaces> +|$)")
 THEMATIC_BREAK = re.compile(r" {0,3}([-*_])(?: *\1){2,} *$")
 ATX_HEADING = re.compile(r" {0,3}#{1,6}(?: |$)")
 SETEXT_UNDERLINE = re.compile(r" {0,3}(?:=+|-+) *$")
+HTML_COMMENT_START = re.compile(r" {0,3}<!--")
+HTML_COMMENT_END = "-->"
 NOT_A_SPACE = re.compile(r"[^ ]")
 # CommonMark counts a list item's content from the first non-space character after its marker, unless five or more
 # spaces follow, which make that content an indented code block.
@@ -140,7 +142,7 @@ def list_item(line: str, position: int, interrupting: bool) -> tuple[int, int] |
     marker = LIST_MARKER.match(line, position)
     if marker is None:
         return None
-    empty = not marker["text"].strip()
+    empty = leading_spaces(line, marker.end())[1]
     if interrupting and (empty or (marker["number"] is not None and int(marker["number"]) != 1)):
         return None
     marker_end = marker.end("marker")
@@ -164,9 +166,10 @@ class MarkdownScanner:
     """Walk the lines of a Markdown text, tracking the containers and the fenced block each line sits in.
 
     A container is a blockquote, stored as 0, or a list item, stored as its content column: a line belongs to it when
-    it carries the quote marker or is indented that far, and an open fence ends with its container. A line that
-    continues a paragraph keeps its containers open, as CommonMark's lazy continuation does. A mermaid fence is a
-    diagram; a fence quoted inside another fence is part of that fence.
+    it carries the quote marker or is indented that far, and an open fence or HTML comment ends with its container. A
+    line that continues a paragraph keeps its containers open, as CommonMark's lazy continuation does. A mermaid fence
+    is a diagram; a fence quoted inside another fence is part of that fence, and so is a fence inside an HTML comment
+    block, which is not a diagram at all.
     """
 
     def __init__(self, path: Path) -> None:
@@ -174,6 +177,7 @@ class MarkdownScanner:
         self.diagrams: list[Diagram] = []
         self.containers: list[int] = []
         self.fence: OpenFence | None = None
+        self.in_comment = False
         self.in_paragraph = False
         # Index of a list item that opened on the previous line with no content; a blank line next ends it.
         self.empty_item: int | None = None
@@ -187,7 +191,7 @@ class MarkdownScanner:
     def feed(self, number: int, line: str) -> None:
         position, matched = self.match_containers(line)
         self.empty_item = None  # only the line right after an empty item can end it
-        in_leaf = self.fence is not None
+        in_leaf = self.fence is not None or self.in_comment
         if matched < len(self.containers):
             if not in_leaf and self.continues_paragraph(line, position):
                 return
@@ -200,6 +204,8 @@ class MarkdownScanner:
                 self.close_leaf()
             else:
                 self.fence.body.append(strip_fence_indent(line[position:], self.fence.indent))
+        elif self.in_comment:
+            self.in_comment = line.find(HTML_COMMENT_END, position) < 0
         elif not in_leaf:
             self.open_blocks(number, line, position)
 
@@ -218,6 +224,9 @@ class MarkdownScanner:
             spaces, blank = leading_spaces(line, position)
             if not blank and spaces < width:
                 return position, matched
+            if blank and self.empty_item is None and 0 not in (remaining := self.containers[matched:]):
+                # A blank line continues every list item left, so skip the loop that deep nesting would make slow.
+                return position + min(spaces, sum(remaining)), len(self.containers)
             position += min(spaces, width)
         return position, len(self.containers)
 
@@ -234,6 +243,7 @@ class MarkdownScanner:
             or opening_fence(line, position)
             or THEMATIC_BREAK.match(line, position)
             or ATX_HEADING.match(line, position)
+            or HTML_COMMENT_START.match(line, position)
         )
 
     def open_blocks(self, number: int, line: str, position: int) -> None:
@@ -266,6 +276,9 @@ class MarkdownScanner:
                 [],
             )
             self.in_paragraph = False
+        elif HTML_COMMENT_START.match(line, position):
+            self.in_comment = line.find(HTML_COMMENT_END, position) < 0
+            self.in_paragraph = False
         else:
             spaces, blank = leading_spaces(line, position)
             indented_code = spaces >= INDENTED_CODE_SPACES and not self.in_paragraph
@@ -273,10 +286,11 @@ class MarkdownScanner:
             self.in_paragraph = not (blank or indented_code or heading)
 
     def close_leaf(self) -> None:
-        """End the open fence, keeping it when it is a mermaid diagram."""
+        """End the open fence, keeping it when it is a mermaid diagram, or the open HTML comment."""
         if self.fence is not None and self.fence.mermaid:
             self.diagrams.append(Diagram(self.path, self.fence.first_line, "\n".join(self.fence.body) + "\n"))
         self.fence = None
+        self.in_comment = False
 
 
 def markdown_diagrams(path: Path, text: str) -> list[Diagram]:
