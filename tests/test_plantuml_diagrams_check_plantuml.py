@@ -326,6 +326,38 @@ class PageNameCollisionTests(CheckPlantumlTestCase):
         self.assertEqual(result.stdout, "")
 
 
+class OptionLikeNameTests(CheckPlantumlTestCase):
+    """The renderer reads a file name that starts with a dash as an option, so such a source is never passed to it."""
+
+    def test_source_whose_name_starts_with_a_dash_is_rejected_and_its_sibling_still_renders(self) -> None:
+        option_like = self.write("-version.puml", SIMPLE_SOURCE)
+        _ = self.write("plain.puml", SIMPLE_SOURCE)
+        result = self.run_script("render", self.root)
+        self.assertEqual(result.returncode, EXIT_DIAGRAM_PROBLEM, result.stdout + result.stderr)
+        self.assertEqual(
+            sorted(result.stdout.splitlines()),
+            sorted(
+                [
+                    f"option-like: {option_like}: the file name starts with '-', which the renderer would read as "
+                    + "an option; rename the file",
+                    f"rendered: {self.root / 'plain.svg'}",
+                ]
+            ),
+        )
+        self.assertEqual(
+            sorted(path.name for path in self.root.iterdir()), ["-version.puml", "plain.puml", "plain.svg"]
+        )
+
+    def test_dash_inside_a_name_or_a_folder_is_accepted(self) -> None:
+        _ = self.write("a-b.puml", SIMPLE_SOURCE)
+        _ = self.write("a-b.svg", SIMPLE_SVG)
+        _ = self.write("-dir/c.puml", SIMPLE_SOURCE)
+        _ = self.write("-dir/c.svg", SIMPLE_SVG)
+        result = self.run_script("check", self.root)
+        self.assertEqual(result.returncode, EXIT_IN_SYNC, result.stdout + result.stderr)
+        self.assertEqual(result.stdout, "")
+
+
 class IncludeTests(CheckPlantumlTestCase):
     def test_include_from_a_sibling_folder_is_rendered_and_a_change_makes_the_includer_stale(self) -> None:
         _ = self.write("docs/diagrams/x.puml", SHARED_STYLE_SOURCE)

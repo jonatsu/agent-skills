@@ -14,13 +14,14 @@ Python standard library.
 
 A PATH is a `.puml` file or a folder searched recursively for `.puml` files. Keep every source and include under
 `--root`, which defaults to the current folder and is mounted read-only. Keep one diagram per file and leave its
-start line, such as `@startuml`, unnamed so the SVG takes the source's basename; a source whose start line has a name
-is reported and not rendered. So is a source whose stem is a sibling's stem plus `_` and three digits, such as
-`a_001.puml` beside `a.puml`, because PlantUML writes extra pages of `a.puml` under that name. Split a `newpage` sequence into separate files. The checker reports all other output as
-extra. `render` replaces each SVG atomically and refuses
-symbolic links at its destination.
+start line, such as `@startuml`, unnamed so the SVG takes the source's basename. The checker reports and does not
+render a source in three cases: its start line has a name; its file name starts with `-`, which the renderer would
+read as an option; or its stem is a sibling's stem plus `_` and three digits, such as `a_001.puml` beside `a.puml`,
+because PlantUML writes extra pages of `a.puml` under that name. Split a `newpage` sequence into separate files. The
+checker reports all other output as extra. `render` replaces each SVG atomically and refuses symbolic links at its
+destination.
 
-Exit status: 0 when every diagram is in sync or rendered, 1 when a diagram is named, missing, stale, extra, or does
+Exit status: 0 when every diagram is in sync or rendered, 1 when a diagram is rejected, missing, stale, extra, or does
 not render, 2 on a usage error or when no renderer can run, such as a missing container engine or bundled image.
 """
 
@@ -404,18 +405,25 @@ def main(argv: list[str] | None = None) -> int:
         named = named_start_lines(sources)
         for source, number in named.items():
             print(f"named: {source}:{number}: remove the name after the start line, so the SVG takes the file's name")
+        option_like = [source for source in sources if source.name.startswith("-")]
+        for source in option_like:
+            print(
+                f"option-like: {source}: the file name starts with '-', which the renderer would read as an option; "
+                + "rename the file"
+            )
         collisions = page_name_collisions(sources)
         for source, owner in collisions.items():
             print(
                 f"collides: {source}: PlantUML writes extra pages of {owner.name} as {source.stem}{OUTPUT_SUFFIX}, "
                 + "which is this file's SVG; rename one of the two sources"
             )
-        unnamed = [source for source in sources if source not in named and source not in collisions]
-        result = EXIT_DIAGRAM_PROBLEM if named or collisions else EXIT_IN_SYNC
-        if unnamed:
+        rejected = {*named, *collisions, *option_like}
+        renderable = [source for source in sources if source not in rejected]
+        result = EXIT_DIAGRAM_PROBLEM if rejected else EXIT_IN_SYNC
+        if renderable:
             with tempfile.TemporaryDirectory(prefix="check-plantuml-") as scratch:
-                renders = render_all(renderer, root, unnamed, Path(scratch))
-                result = max(result, compare(unnamed, renders, write=arguments.mode == "render"))
+                renders = render_all(renderer, root, renderable, Path(scratch))
+                result = max(result, compare(renderable, renders, write=arguments.mode == "render"))
         return result
     except UsageError as error:
         print(f"check-plantuml: {error}", file=sys.stderr)
