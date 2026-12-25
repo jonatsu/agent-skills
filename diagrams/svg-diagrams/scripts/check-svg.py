@@ -7,10 +7,11 @@
 A PATH is a `.svg` file or a folder searched recursively for `.svg` files. `check` holds each file to a static,
 self-contained subset of SVG. It reports markup that does not parse; a root whose `width` and `height` are missing,
 not positive, or different from its `viewBox`; a broken accessible-figure contract (`role="img"`, `aria-labelledby`
-naming a `<title>` that comes first and a `<desc>`); duplicate IDs; and anything that loads, runs, or animates: a
-script, an event attribute, a `foreignObject`, an animation element, `xml:base`, a DTD or entity declaration, a
-processing instruction such as a stylesheet link, a CSS `@import`, `@font-face`, or escape, and a reference that is
-neither a fragment (`#id`) nor a PNG, JPEG, GIF, or WebP `data:` image. Comments are ignored.
+naming a `<title>` that comes first and a `<desc>`, both in the SVG namespace); duplicate IDs; and anything that
+loads, runs, or animates: a script, an event attribute, a `foreignObject`, an animation element, a CSS animation or
+transition (`@keyframes`, `@starting-style`, and `animation` or `transition` properties), `xml:base`, a DTD or entity
+declaration, a processing instruction such as a stylesheet link, a CSS `@import`, `@font-face`, or escape, and a
+reference that is neither a fragment (`#id`) nor a PNG, JPEG, GIF, or WebP `data:` image. Comments are ignored.
 
 `preview` checks the SVG first, then renders the bytes it checked as an image inside a generated page, so the browser
 loads nothing external and runs no script, exactly as a document that links the SVG. It runs the browser given with
@@ -53,6 +54,9 @@ ENGINES = ("firefox", "chromium")
 DEFAULT_TIMEOUT_SECONDS = 120
 MAX_PREVIEW_MIB = 64
 MAX_PREVIEW_BYTES = MAX_PREVIEW_MIB * 1024 * 1024
+ANIMATION_AT_RULE = re.compile(r"^@(-[a-z]+-)?keyframes$|^@starting-style$")
+# `animation` and `transition` with any vendor prefix and any longhand suffix, as a CSS property name.
+ANIMATION_PROPERTY = re.compile(r"^(-[a-z]+-)?(animation|transition)(-[a-z-]+)?$")
 FORBIDDEN_ELEMENTS = ("script", "foreignObject", "animate", "animateMotion", "animateTransform", "set", "discard")
 COMMENT = re.compile(r"<!--.*?-->", re.DOTALL)
 DECLARATION = re.compile(r"<!(DOCTYPE|ENTITY)", re.IGNORECASE)
@@ -168,11 +172,12 @@ def check_accessible_figure(root: ET.Element) -> list[str]:
     if root.get("role") != "img":
         problems.append('the root lacks role="img"')
     children = list(root)
-    if not children or local_name(children[0].tag) != "title":
+    # A <title> or <desc> in another namespace is not the SVG accessibility metadata, so it does not count.
+    if not children or children[0].tag != f"{{{SVG_NAMESPACE}}}title":
         problems.append("<title> is not the first child of <svg>")
     labelled_by = (root.get("aria-labelledby") or "").split()
     for wanted in ("title", "desc"):
-        element = next((child for child in children if local_name(child.tag) == wanted), None)
+        element = next((child for child in children if child.tag == f"{{{SVG_NAMESPACE}}}{wanted}"), None)
         if element is None:
             problems.append(f"the root has no <{wanted}> child")
             continue
@@ -213,11 +218,23 @@ def read_css_url(text: str, start: int) -> tuple[str, str, int] | None:
     return target, target, closing + 1
 
 
+def next_css_character(text: str, position: int) -> str:
+    """Return the next character at or after `position` that is neither CSS whitespace nor inside a comment."""
+    while position < len(text):
+        position = skip_css_space(text, position)
+        if not text.startswith("/*", position):
+            break
+        end = text.find("*/", position + 2)
+        position = len(text) if end == -1 else end + 2
+    return text[position : position + 1]
+
+
 def check_css(text: str, where: str) -> list[str]:
     problems: list[str] = []
     position = 0
     functions: list[str] = []
     unquoted: list[str] = []
+    previous = ""  # the last token that was neither a comment nor whitespace
 
     def check_target(target: str) -> None:
         if target and not is_self_contained_reference(target):
@@ -253,6 +270,17 @@ def check_css(text: str, where: str) -> list[str]:
             continue
         if kind == "name" and name in {"@import", "@font-face"}:
             problems.append(f"{where} uses {name}")
+        if kind == "name" and ANIMATION_AT_RULE.match(name):
+            problems.append(f"{where} uses {name}, which animates")
+        # A property name is followed by a colon; a class, an id, or a pseudo-class named alike is a selector.
+        if (
+            kind == "name"
+            and ANIMATION_PROPERTY.match(name)
+            and previous not in {".", "#", ":"}
+            and next_css_character(text, position) == ":"
+        ):
+            problems.append(f"{where} sets {name}, which animates")
+        previous = name
         if starts_function:
             position += 1  # the opening parenthesis
             if image_argument and name not in CSS_IMAGE_FUNCTIONS | {"type", "url"}:
