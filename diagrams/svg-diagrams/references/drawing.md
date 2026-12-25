@@ -26,14 +26,19 @@ The markup and rules every hand-laid diagram uses. The classes named here live i
 | `box-accent` | One of the one or two focal elements |
 | `box-transient` | A device attached only during one operation, such as a signing key |
 | `boundary` | A trust zone, custody area, network, or air gap |
+| `band` | A scope that holds no traffic, such as a cloud account or project, and its header line |
 | `edge`, `edge-accent`, `edge-link` | A default connector, the headline path, and a call to an external system |
 | `edge-dashed` | Added to an edge class for an optional, passive, return, or asynchronous connector |
 | `face-base`, `face-top`, `face-left`, `face-right` | The opaque base and the three visible faces of a solid in an axonometric view, with `-accent` versions of the faces for the focal part |
-| `outline`, `outline-accent`, `edge-inner` | A solid's silhouette, the focal part's silhouette, and its inner top-front edge |
+| `outline`, `outline-accent`, `edge-inner` | A solid's silhouette, the focal part's silhouette, and a decorative inner line, such as a solid's top-front edge or a rack shelf |
 | `flat`, `trace`, `leader` | A mark with no thickness on a plate or face, a dashed alignment line, and a label's leader |
 | `title`, `name`, `sub`, `label` | The diagram title, a box name, a technical sublabel in monospace, and a connector label |
 
-Add a class to the template's `<style>` block before inventing a colour inline, so a restyle reaches it.
+Add a class to the template's `<style>` block before inventing a colour inline, so a restyle reaches it. When a
+reference names a class the project's template lacks, copy its rule from this skill's
+[template](../assets/template.svg) into the project's template first, in the project's palette; an SVG fills a shape
+whose class has no rule in solid black. Meaningful lines keep 3:1 contrast against what they cross. The face shades
+and `edge-inner` are decorative depth cues, because the outline and the labels carry the meaning.
 
 ## Paint Order
 

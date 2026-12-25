@@ -1,4 +1,26 @@
 #!/usr/bin/env python3
+# MIT License
+#
+# Copyright (c) 2025 Cathryn Lavery
+# Copyright (c) 2026 Joonas Onatsu
+#
+# Permission is hereby granted, free of charge, to any person obtaining a copy
+# of this software and associated documentation files (the "Software"), to deal
+# in the Software without restriction, including without limitation the rights
+# to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+# copies of the Software, and to permit persons to whom the Software is
+# furnished to do so, subject to the following conditions:
+#
+# The above copyright notice and this permission notice shall be included in all
+# copies or substantial portions of the Software.
+#
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+# SOFTWARE.
 """Project model points and rounded prisms into SVG for axonometric diagrams, in a 2:1 dimetric view.
 
     axonometry.py point --origin OX OY X Y Z                     print the SVG point of model point (X, Y, Z)
@@ -17,20 +39,23 @@ the right extreme of the prism at mid-height, where a label's leader starts. `fl
 no thickness lying on the plane at height Z, such as a road or a floor tint, in class `flat` unless `--class` names
 another. Generators can import the module and call `Projection`, `Rect`, `prism`, and `flat` directly.
 
-Uses only the Python standard library. Exit status: 0 on success, 2 on a usage error.
+Uses only the Python standard library. Exit status: 0 on success, 2 on a usage error, such as a number that is not
+finite or a class name that is not a plain CSS identifier.
 
-Adapted from `scripts/axonometry.py` of the MIT-licensed diagram-design skill by Cathryn Lavery; the skill's
-LICENSE.upstream and ATTRIBUTIONS.md carry the notice.
+Adapted from `scripts/axonometry.py` of the diagram-design skill by Cathryn Lavery. The MIT notice above travels
+with every copy of this file, so a project can keep a copy beside its diagram generator.
 """
 
 from __future__ import annotations
 
 import argparse
 import math
+import re
 import sys
 from dataclasses import dataclass
 
 SQRT2 = math.sqrt(2)
+CLASS_NAME = re.compile(r"[A-Za-z_][A-Za-z0-9_-]*")
 EPSILON = 1e-9
 # Outline angles in degrees, measured in the model's x-y plane: 45 is the front corner, which faces the viewer,
 # 135 the left extreme, and -45 the right extreme.
@@ -39,8 +64,8 @@ FRONT, LEFT_EXTREME, RIGHT_EXTREME = 45, 135, -45
 
 def number(value: float) -> str:
     """Format a coordinate with at most two decimals and no trailing zeros."""
-    rounded = round(value, 2) + 0.0
-    return str(int(rounded)) if rounded == int(rounded) else f"{rounded:g}"
+    text = f"{value:.2f}".rstrip("0").rstrip(".")
+    return "0" if text == "-0" else text
 
 
 @dataclass(frozen=True)
@@ -186,6 +211,8 @@ def prism(proj: Projection, rect: Rect, z0: float, z1: float, focal: bool = Fals
 
 def flat(proj: Projection, rect: Rect, z: float, css_class: str = "flat") -> str:
     """One path for a mark with no thickness lying on the plane at height z."""
+    if not CLASS_NAME.fullmatch(css_class):
+        raise ValueError(f"class name must be a plain CSS identifier, got {css_class!r}")
     return f'<path class="{css_class}" d="{outline(proj, rect, z)}"/>'
 
 
@@ -209,8 +236,21 @@ def parse_arguments(argv: list[str]) -> argparse.Namespace:
     return parser.parse_args(argv)
 
 
+def _as_list(value: float | list[float] | None) -> list[float]:
+    if value is None:
+        return []
+    return value if isinstance(value, list) else [value]
+
+
 def main(argv: list[str] | None = None) -> int:
     arguments = parse_arguments(sys.argv[1:] if argv is None else argv)
+    numbers = [
+        value for name in ("origin", "coordinates", "rect", "z") for value in _as_list(getattr(arguments, name, []))
+    ]
+    numbers += [getattr(arguments, "radius", 0)]
+    if not all(math.isfinite(value) for value in numbers):
+        print("axonometry.py: error: every number must be finite", file=sys.stderr)
+        return 2
     proj = Projection(*arguments.origin)
     try:
         if arguments.command == "point":

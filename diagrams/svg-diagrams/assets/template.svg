@@ -9,7 +9,8 @@
       .box { fill: #ffffff; stroke: #2d3142; stroke-width: 1; }
       .box-store { fill: #ececec; stroke: #4f5d75; stroke-width: 1; }
       .box-accent { fill: #f8ebe7; stroke: #bf4520; stroke-width: 2; }
-      .box-transient { fill: #ffffff; stroke: #2d3142; stroke-width: 1; stroke-dasharray: 5 4; }
+      .box-transient { fill: #ffffff; stroke: #2d3142; stroke-width: 1.5; stroke-dasharray: 3 3; }
+      .band { fill: none; stroke: #5a6580; stroke-width: 1; }
       .boundary { fill: none; stroke: #5a6580; stroke-width: 1; stroke-dasharray: 6 4; }
       .edge { fill: none; stroke: #4f5d75; stroke-width: 1.2; }
       .edge-accent { fill: none; stroke: #bf4520; stroke-width: 2; }
@@ -26,7 +27,7 @@
       .outline { fill: none; stroke: #2d3142; stroke-width: 1.2; stroke-linejoin: round; }
       .outline-accent { fill: none; stroke: #bf4520; stroke-width: 1.2; stroke-linejoin: round; }
       .leader { fill: none; stroke: #767884; stroke-width: 0.8; }
-      .trace { fill: none; stroke: #b4b6bd; stroke-width: 0.8; stroke-dasharray: 4 3; }
+      .trace { fill: none; stroke: #767884; stroke-width: 0.8; stroke-dasharray: 4 3; }
       .rule { stroke: #d5d6dc; stroke-width: 1; }
       .title { fill: #2d3142; font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Liberation Sans", Arial, sans-serif; font-size: 20px; font-weight: 600; }
       .name { fill: #2d3142; font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Liberation Sans", Arial, sans-serif; font-size: 14px; font-weight: 600; }

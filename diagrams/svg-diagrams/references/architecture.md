@@ -15,8 +15,9 @@ components form one order, such as the stages of a chain of trust, draw a [layer
 
 ## Layout
 
-- Place every caller before what it calls, left to right or top to bottom, and hold that direction for the whole
-  diagram. A response or a callback then runs against it, which is expected.
+- Let the main flow set the direction, left to right or top to bottom, with its callers before what they call, and
+  hold that direction for the whole diagram. A response, a callback, or a call against the main flow, such as a
+  private service calling a public API, keeps its arrow pointing at its callee wherever that sits.
 - Within that direction, order the columns or rows by tier or trust boundary: the outside world, the public edge,
   the private services, then the stores.
 - Draw stores, such as databases, queues, buckets, and disks, as `box-store`. Give `box-accent` to the one or two
@@ -34,10 +35,11 @@ group boxes, because the reader takes every zone as a boundary something must cr
 - Nest a zone that sits inside another, 24px inside its parent, with a label for each level. Never flatten two
   levels into one label such as "VPC / app subnet", because the nesting is the claim.
 - Draw a scope that holds no traffic, such as a cloud account or project, as a full-width band with its name in a
-  header row under a `rule` line, so it differs in shape from a network boundary even in greyscale.
+  header row, drawn with the `band` class, so it differs in shape from a network boundary even in greyscale.
 - Place a service the provider runs, such as a hosted database or object storage, in the account or project band
-  that owns it, outside every network zone. Draw its private endpoint inside the network zone that reaches it, and
-  connect the two. A hosted database drawn inside a subnet claims the subnet's firewall rules protect it.
+  that owns it, outside every network zone. When the source shows a private endpoint for it, draw that endpoint
+  inside the network zone that reaches it and connect the two; otherwise draw the access path the source shows. A
+  hosted database drawn inside a subnet claims the subnet's firewall rules protect it.
 
 ## Connectors
 
@@ -63,7 +65,9 @@ group boxes, because the reader takes every zone as a boundary something must cr
   Add 20px of box height per line. The versions are why the diagram exists. When the source names an item without
   its version, ask, or write "version unknown" beside it; a box the source names nothing installed on gets no
   version line.
-- Draw a replicated set as one box with its count in the name, such as "API × 3", never as one box per copy.
+- Draw a replicated set as one box with its count in the name, such as "API × 3", never as one box per copy. When
+  the copies run on one host, list them inside that host's box as one installed item with the count, such as
+  `hawkBit 0.5.0 × 2`; draw them as their own box only when they run on different hosts.
 - Keep to six nodes, nine installed items, and eight network paths. Past that, split the diagram by zone.
 
 ## Air Gaps and Intermittent Links
@@ -72,8 +76,9 @@ These two states are usually why a security diagram exists, so show each by shap
 
 - **Air gap.** Draw the offline side as its own boundary, named for what it is, such as "Offline signing room, no
   network". Leave at least 48px between it and any other zone. Draw each transfer across the gap as a dashed
-  `edge` labelled with the medium and who carries it, such as "USB stick, by hand", one per direction. A solid
-  connector across an air gap claims a network link.
+  `edge` labelled with the medium and who carries it, such as "USB, by hand", one per direction. Draw no other
+  connector across the gap: a solid one claims a network link, and a dashed one that is not a carried transfer
+  reads as one.
 - **Attached only during an operation.** A device connected only for one task, such as a hardware security key
   plugged in to sign, or a machine powered on for a key ceremony, gets the `box-transient` class and a sublabel that
   states the condition, such as "Attached only while signing". Dash its connectors too. A solid box claims it is
@@ -94,7 +99,7 @@ or the order of stages in a README is a lead to check, never a connector.
    outside the code you read, draw the side you proved and label the other end external.
 4. Draw every top-level source folder, merge it into a box that names it, or list it as left out.
 5. Check that every path printed in a label exists at that exact path, and put the short commit hash in the title's
-   sublabel, such as "at 1a2b3c4".
+   sublabel, such as "at 1a2b3c4", adding "plus local changes" when the working tree differs from that commit.
 
 Report one line per connector with the file and line that proves it, the folders left out, and anything you could
 not confirm and did not draw.

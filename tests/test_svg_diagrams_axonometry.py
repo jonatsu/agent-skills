@@ -23,6 +23,12 @@ ORIGIN = ["--origin", "100", "50"]
 BOX_RECT = ["--rect", "0", "0", "40", "20"]
 BOX_HEIGHT = ["--z", "0", "10"]
 
+# Origin 0 0 and a 40 by 20 footprint with radius 4, z 0 to 10. The corner centres are front (36, 16), left (4, 16),
+# back (4, 4) and right (36, 4); the arcs have rx = 4 sqrt(2) = 5.66 and ry = 4 / sqrt(2) = 2.83.
+SMALL_ORIGIN = ["--origin", "0", "0"]
+ROUNDED_RECT = ["--rect", "0", "0", "40", "20", "--radius", "4"]
+ARC = "A 5.66 2.83 0 0"
+
 PATH_PATTERN = re.compile(r'<path class="([^"]+)" d="([^"]+)"/>')
 ANCHOR_PATTERN = re.compile(r'<g data-anchor="([^"]+)">')
 NUMBER_PATTERN = re.compile(r"-?\d+(?:\.\d+)?")
@@ -107,6 +113,18 @@ class ProjectionTests(AxonometryTestCase):
         result = self.run_axonometry("point", "--origin", "0", "0", "-0.004", "0", "0")
         self.assertEqual((result.returncode, result.stdout), (EXIT_OK, "0 0\n"), result.stderr)
 
+    def test_point_command_keeps_two_decimals_at_large_magnitudes_and_drops_signed_zero(self) -> None:
+        # y = 0 + 12345.67 / 2 - 0 = 6172.835, which prints as 6172.84; a tiny negative rounds to 0, never -0.
+        cases = {
+            "five digits before the point": (["12345.67", "0", "0"], "12345.67 6172.84"),
+            "seven digits, no exponent": (["1234567.5", "0", "0"], "1234567.5 617283.75"),
+            "tiny negative on both axes": (["-0.001", "0", "0"], "0 0"),
+        }
+        for label, (coordinates, expected) in cases.items():
+            with self.subTest(label):
+                result = self.run_axonometry("point", "--origin", "0", "0", *coordinates)
+                self.assertEqual((result.returncode, result.stdout), (EXIT_OK, expected + "\n"), result.stderr)
+
     def test_projection_iso_gives_the_formula_result_for_importing_generators(self) -> None:
         module = load_module()
         projection = module.Projection(10, 20)
@@ -149,6 +167,28 @@ class FlatMarkTests(AxonometryTestCase):
         numbers = [float(n) for n in NUMBER_PATTERN.findall(paths_of(result.stdout)[0][1])]
         self.assertEqual(set(zip(numbers[0::2], numbers[1::2], strict=True)), set(corners.values()), corners)
 
+    def test_flat_class_accepts_a_plain_css_identifier(self) -> None:
+        for name in ("floor-zone", "_private", "Zone2"):
+            with self.subTest(name):
+                self.assertEqual(self.flat_classes("--class", name), [name])
+
+    def test_flat_class_rejects_anything_else_as_a_usage_error(self) -> None:
+        for name in ("a&b", 'a"b', "1abc", "", "a b", "a\n"):
+            with self.subTest(name):
+                result = self.run_axonometry("flat", *ORIGIN, *BOX_RECT, "--z", "0", "--class", name)
+                self.assertEqual(result.returncode, EXIT_USAGE, result.stdout + result.stderr)
+                self.assertIn("class name", result.stderr)
+                self.assertNotIn("Traceback", result.stderr)
+                self.assertEqual(result.stdout, "")
+
+    def test_flat_function_raises_value_error_for_a_bad_class_name(self) -> None:
+        module = load_module()
+        projection, footprint = module.Projection(0, 0), module.Rect(0, 0, 4, 4)
+        self.assertIn('class="floor-zone"', module.flat(projection, footprint, 0, "floor-zone"))
+        for name in ("a&b", 'a"b', "1abc", ""):
+            with self.subTest(name), self.assertRaises(ValueError):
+                module.flat(projection, footprint, 0, css_class=name)
+
 
 class PrismShapeTests(AxonometryTestCase):
     def test_radius_zero_uses_only_straight_segments(self) -> None:
@@ -175,6 +215,33 @@ class PrismShapeTests(AxonometryTestCase):
         # r = 5: rx = 7.07..., ry = 3.535... prints as 3.54
         paths = self.paths_by_class(*ORIGIN, *BOX_RECT, *BOX_HEIGHT, "--radius", "5")
         self.assertEqual(set(ARC_RADII_PATTERN.findall(paths["outline"])), {("7.07", "3.54")})
+
+    def test_silhouette_and_side_faces_walk_the_outline_with_the_sweep_of_their_direction(self) -> None:
+        # Page point of outline angle t on a corner with centre (cx, cy), at height z:
+        # (cx + r cos t - cy - r sin t, (cx + r cos t + cy + r sin t) / 2 - z). The sweep flag is 1 when the walk
+        # runs to increasing outline angle and 0 when it runs to decreasing angle.
+        #
+        # Silhouette: top 135 to 315 at z 10, down the right extreme, bottom -45 to 135 at z 0, all increasing.
+        # Top: left (-17.66, 0), 180 on the left corner (-16, -2), 180 on the back corner (-4, -8), 270 (4, -8),
+        # 270 on the right corner (36, 8), -45 (37.66, 10). Bottom: -45 (37.66, 20), 0 (36, 22), 0 on the front
+        # corner (24, 28), 90 (16, 28), 90 on the left corner (-16, 12), 135 (-17.66, 10).
+        silhouette = (
+            f"M -17.66 0 {ARC} 1 -16 -2 L -4 -8 {ARC} 1 4 -8 L 36 8 {ARC} 1 37.66 10 "
+            f"L 37.66 20 {ARC} 1 36 22 L 24 28 {ARC} 1 16 28 L -16 12 {ARC} 1 -17.66 10 Z"
+        )
+        # Left face: top 135 to 45 decreasing (sweep 0) via (-16, 2), (16, 18), (20, 18.83); down to the front
+        # bottom (20, 28.83); bottom 45 to 135 increasing (sweep 1) via (16, 28), (-16, 12), (-17.66, 10).
+        left = (
+            f"M -17.66 0 {ARC} 0 -16 2 L 16 18 {ARC} 0 20 18.83 L 20 28.83 {ARC} 1 16 28 L -16 12 {ARC} 1 -17.66 10 Z"
+        )
+        # Right face: top 45 to -45 decreasing (sweep 0) via (24, 18), (36, 12), (37.66, 10); down to (37.66, 20);
+        # bottom -45 to 45 increasing (sweep 1) via (36, 22), (24, 28), (20, 28.83).
+        right = f"M 20 18.83 {ARC} 0 24 18 L 36 12 {ARC} 0 37.66 10 L 37.66 20 {ARC} 1 36 22 L 24 28 {ARC} 1 20 28.83 Z"
+        paths = self.paths_by_class(*SMALL_ORIGIN, *ROUNDED_RECT, *BOX_HEIGHT)
+        self.assertEqual(paths["face-base"], silhouette)
+        self.assertEqual(paths["outline"], silhouette)
+        self.assertEqual(paths["face-left"], left)
+        self.assertEqual(paths["face-right"], right)
 
     def test_paths_come_in_painting_order(self) -> None:
         classes = [css_class for css_class, _ in paths_of(self.prism_output(*ORIGIN, *BOX_RECT, *BOX_HEIGHT))]
@@ -251,6 +318,29 @@ class UsageErrorTests(AxonometryTestCase):
         self.assert_usage_error(["prism", *ORIGIN, *BOX_RECT, "--z", "5", "5"], "z1 > z0")
         self.assert_usage_error(["prism", *ORIGIN, *BOX_RECT, "--z", "6", "5"], "z1 > z0")
 
+    def test_non_finite_numbers_are_a_usage_error_without_a_traceback(self) -> None:
+        # A bare -inf cannot reach the script inside a multi-value option, because argparse reads it as a flag, so
+        # the negative cases use the --option=value form.
+        cases = {
+            "inf origin": ["point", "--origin", "inf", "0", "1", "1", "1"],
+            "nan origin": ["point", "--origin", "0", "nan", "1", "1", "1"],
+            "inf point coordinate": ["point", *ORIGIN, "1", "inf", "1"],
+            "nan point coordinate": ["point", *ORIGIN, "1", "1", "nan"],
+            "inf rect": ["flat", *ORIGIN, "--rect", "0", "0", "inf", "20", "--z", "0"],
+            "nan rect": ["prism", *ORIGIN, "--rect", "0", "nan", "40", "20", *BOX_HEIGHT],
+            "inf flat z": ["flat", *ORIGIN, *BOX_RECT, "--z", "inf"],
+            "-inf flat z": ["flat", *ORIGIN, *BOX_RECT, "--z=-inf"],
+            "inf prism z": ["prism", *ORIGIN, *BOX_RECT, "--z", "0", "inf"],
+            "nan prism z": ["prism", *ORIGIN, *BOX_RECT, "--z", "nan", "10"],
+            "nan radius": ["flat", *ORIGIN, *BOX_RECT, "--z", "0", "--radius", "nan"],
+            "inf radius": ["prism", *ORIGIN, *BOX_RECT, *BOX_HEIGHT, "--radius", "inf"],
+            "-inf radius": ["flat", *ORIGIN, *BOX_RECT, "--z", "0", "--radius=-inf"],
+        }
+        for label, args in cases.items():
+            with self.subTest(label):
+                self.assert_usage_error(args, "finite")
+                self.assertNotIn("Traceback", self.run_axonometry(*args).stderr)
+
     def test_missing_required_option_is_a_usage_error(self) -> None:
         cases = {
             "prism without --rect": (["prism", *ORIGIN, *BOX_HEIGHT], "--rect"),
@@ -297,6 +387,26 @@ class TemplateFitTests(AxonometryTestCase):
         for css_class in sorted(used):
             with self.subTest(css_class):
                 self.assertRegex(template, rf"\.{re.escape(css_class)}(?![\w-])")
+
+
+class LicenceNoticeTests(AxonometryTestCase):
+    def test_script_starts_with_the_mit_notice_naming_the_original_author(self) -> None:
+        lines = AXONOMETRY.read_text(encoding="utf-8").splitlines()
+        header = []
+        for text in lines[1:]:
+            if not text.startswith("#"):
+                break
+            header.append(text.removeprefix("#").strip())
+        notice = " ".join(line for line in header if line)
+        for fragment in (
+            "MIT License",
+            "Copyright (c) 2025 Cathryn Lavery",
+            "Permission is hereby granted, free of charge, to any person obtaining a copy",
+            "The above copyright notice and this permission notice shall be included in all copies",
+            'THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND',
+        ):
+            with self.subTest(fragment):
+                self.assertIn(fragment, notice)
 
 
 if __name__ == "__main__":

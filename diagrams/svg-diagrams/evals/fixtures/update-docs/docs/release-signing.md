@@ -6,7 +6,8 @@ networked machine.
 ## Build
 
 CI runs on `build-01`, a VM in the office network running GitLab Runner 17.6. Each pipeline builds an unsigned update
-bundle and uploads it to `artifacts-01`, a VM in the same network running MinIO RELEASE.2026-11-20.
+bundle and uploads it over HTTPS 9000 to `artifacts-01`, a VM in the same network running MinIO
+RELEASE.2026-11-20.
 
 ## Signing
 

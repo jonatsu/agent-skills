@@ -50,15 +50,18 @@ or transparency.
   `(w + d) / 4` for the largest footprint, and three times the thickest part's height, rounded up to a multiple
   of 4. A housing or a box does not count as the thickest part. When a leader would cross a part, or two labels sit
   closer than 36px, raise the gap in steps of 4; never shrink it to fit the canvas.
-- **Paint order.** Paint the bottom level first. Within a level, paint the parts farther back, with the smaller
-  `x + y`, first. Split a container, such as a housing, in two: its back half before the parts inside it, and its
-  front walls after them.
+- **Paint order.** Paint the bottom level first. Within a level, paint part A before part B when A lies entirely
+  behind B (`A.x1 <= B.x0` or `A.y1 <= B.y0`) and their outlines overlap on screen; sorting by `x + y` alone can
+  paint a rear part over a front one. Split a container, such as a housing, in two: its back half before the parts
+  inside it, and its front walls after them.
 - **Trace lines.** Draw two `trace` lines straight up from the bottom part's left and right extremes to the top
   part's underside, before every part, so the reader sees the parts line up.
 - **Labels.** Put one label per part in one column right of the object: the name in `name` class, one or two
   words, above a sublabel in `sub` class, such as a part number or a material. Run a straight horizontal `leader`
   from a 2px dot at the part's `data-anchor` to 12px short of the column. Leaders never bend, cross a part, or
-  cross each other. Use no numbered callouts and no legend.
+  cross each other. When two parts on one level put their anchors within 36px of the same height, which the gap
+  cannot fix, start one leader higher or lower on its part's right face, or move one part in plan. Use no numbered
+  callouts and no legend.
 - **Focal part.** Give at most one part `--focal`. Never fade the others.
 
 ## Axonometric Plan
@@ -68,12 +71,13 @@ or transparency.
 - **Walls.** Draw walls 6 units thick and cut at desk height, about 22 units, so no wall hides a room. A door is a
   gap in a wall. Where two walls meet, run one through the junction and stop the other at its face.
 - **Furniture and equipment.** Draw benches, racks, cabinets, and buildings as prisms on the plate, with heights to
-  scale with each other. Two footprints never overlap. Draw a tall rack with a shelf line every 14 units, as `flat`
-  marks on its lit face, and run rack rows along `x`, so the reader sees the lit faces and the aisles.
+  scale with each other. Two footprints never overlap. Draw a tall rack with a shelf line every 14 units across its
+  lit face, which lies at `y = y1`: an `edge-inner` path between the projected points `(x0, y1, z)` and
+  `(x1, y1, z)`, from the helper's `point` command. Run rack rows along `x`, so the reader sees the lit faces and
+  the aisles.
 - **Flat marks.** Draw floor zones, paths, and roads as `flat` marks on the plate, with no thickness.
-- **Paint order.** Paint the plate, then the flat marks, then every prism back to front. Paint prism A before
-  prism B when A lies entirely behind B (`A.x1 <= B.x0` or `A.y1 <= B.y0`) and their outlines overlap on screen.
-  Sorting by `x + y` alone paints a long wall over what stands in front of it.
+- **Paint order.** Paint the plate, then the flat marks, then every prism back to front by the rule for one level
+  of an exploded view. Sorting by `x + y` alone paints a long wall over what stands in front of it.
 - **Tags.** Name each room or building with a horizontal tag: the name in `name` class above a sublabel in `sub`
   class, on a `mask` rectangle with a `rule` outline. Put a room's tag on open floor inside the room and a
   building's on its roof, paint every tag after every prism, and never let two tags overlap. Use no leaders and no
