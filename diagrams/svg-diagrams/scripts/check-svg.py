@@ -59,7 +59,14 @@ CSS_STRING = re.compile(r"(['\"])(.*?)\1")
 CSS_IMAGE_DESCRIPTOR = re.compile(r"[0-9.]+(?:x|dppx|dpi|dpcm)\b|type\([^)]*\)|\b(?:ltr|rtl)\b", re.IGNORECASE)
 CSS_FORBIDDEN = (("@import", "uses @import"), ("@font-face", "uses @font-face"), ("\\", "uses a CSS escape"))
 RASTER_DATA_URI = re.compile(r"^data:image/(png|jpeg|gif|webp)[;,]", re.IGNORECASE)
-NUMBER = re.compile(r"^\s*([+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?[0-9]+)?)\s*(px)?\s*$")
+NUMBER_PATTERN = r"[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?[0-9]+)?"
+NUMBER = re.compile(rf"^\s*({NUMBER_PATTERN})\s*(px)?\s*$")
+# The SVG viewBox grammar: four numbers without units, each pair separated by whitespace, one comma, or both.
+VIEW_BOX_SPACE = r"[ \t\n\r]"
+VIEW_BOX_SEPARATOR = rf"(?:{VIEW_BOX_SPACE}*,{VIEW_BOX_SPACE}*|{VIEW_BOX_SPACE}+)"
+VIEW_BOX = re.compile(
+    VIEW_BOX_SPACE + "*" + VIEW_BOX_SEPARATOR.join(f"({NUMBER_PATTERN})" for _ in range(4)) + VIEW_BOX_SPACE + "*"
+)
 PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
 PNG_CHUNK_OVERHEAD = 12
 EXIT_OK = 0
@@ -113,17 +120,26 @@ def parse_number(value: str | None) -> float | None:
     return number if math.isfinite(number) else None
 
 
+def parse_view_box(value: str) -> list[float] | None:
+    """Return the four numbers of a viewBox, or None when it breaks the grammar or holds a non-finite number."""
+    match = VIEW_BOX.fullmatch(value)
+    if not match:
+        return None
+    numbers = [float(group) for group in match.groups()]
+    return numbers if all(math.isfinite(number) for number in numbers) else None
+
+
 def check_root_size(root: ET.Element) -> list[str]:
     view_box = root.get("viewBox")
     if view_box is None:
         return ["the root has no viewBox"]
-    numbers = [parse_number(part) for part in view_box.replace(",", " ").split()]
-    if len(numbers) != 4 or any(number is None for number in numbers):
-        return [f"the viewBox {view_box!r} is not four finite numbers"]
+    numbers = parse_view_box(view_box)
+    if numbers is None:
+        return [f"the viewBox {view_box!r} is not four finite numbers separated by whitespace or a comma"]
     problems: list[str] = []
     for attribute, expected in (("width", numbers[2]), ("height", numbers[3])):
         length = parse_number(root.get(attribute))
-        if expected is None or expected <= 0:
+        if expected <= 0:
             problems.append(f"the viewBox {attribute} is not positive")
         elif length is None:
             problems.append(f"the root has no {attribute} in pixels")
@@ -376,7 +392,10 @@ def run_preview(arguments: argparse.Namespace) -> int:
             raise UsageError(f"{browser} exited {result.returncode}: {detail}")
         if not output.is_file():
             raise UsageError(f"{browser} wrote no image: {detail}")
-        image = output.read_bytes()
+        try:
+            image = output.read_bytes()
+        except OSError as error:
+            raise UsageError(f"cannot read the image {browser} wrote: {error}") from error
         actual = png_size(image)
         if actual is None:
             raise UsageError(f"{browser} wrote an incomplete or invalid PNG")

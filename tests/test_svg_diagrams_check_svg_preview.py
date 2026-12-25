@@ -403,6 +403,12 @@ class PreviewFailureTests(PreviewTestCase):
         self.assertIn("exited 3", result.stderr)
         self.assertIn("the renderer crashed", result.stderr)
 
+    @unittest.skipIf(os.geteuid() == 0, "root reads a file whatever its permissions")
+    def test_image_that_cannot_be_read_exits_two_with_a_message_and_no_traceback(self) -> None:
+        result = self.assert_fails_and_keeps_the_old_png(mode="unreadable")
+        self.assertIn("cannot read the image", result.stderr)
+        self.assertNotIn("Traceback", result.stderr)
+
     def test_browser_that_exits_nonzero_after_writing_a_correct_image_exits_two(self) -> None:
         result = self.assert_fails_and_keeps_the_old_png(mode="image-then-fail")
         self.assertIn("exited 3", result.stderr)

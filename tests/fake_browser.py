@@ -23,6 +23,8 @@ and `--window-size=W,H`; STYLE `chromium` needs `--headless`, `--screenshot=PATH
   exit 0: the file ends early, a chunk checksum is wrong, the image data chunk is missing, the end chunk is missing,
   or the header chunk is not first;
 - `image-then-fail` writes a correct PNG and exits 3;
+- `unreadable` writes a correct PNG, removes every permission from it, and exits 0, so the script finds the file
+  and cannot read it;
 - `sleep` sleeps 30 seconds, then behaves as `image`, so a test with a short timeout sees the command killed.
 """
 
@@ -106,6 +108,13 @@ def screenshot_path(style: str, argv: list[str]) -> str | None:
     return option_value(argv, "--screenshot")
 
 
+def window_size(arguments: list[str]) -> tuple[int, int]:
+    """Return the image size to write: `FAKE_BROWSER_SIZE` when set, else the size the window option gives."""
+    window = next(a for a in arguments if a.startswith(WINDOW_SIZE_PREFIX)).removeprefix(WINDOW_SIZE_PREFIX)
+    width, height = (int(part) for part in os.environ.get("FAKE_BROWSER_SIZE", window).split(","))
+    return width, height
+
+
 def main(argv: list[str]) -> int:
     name, style, arguments = argv[0], argv[1], argv[2:]
     record(name, arguments)
@@ -122,10 +131,13 @@ def main(argv: list[str]) -> int:
     if mode == "garbage":
         _ = Path(target).write_bytes(b"this is not a PNG")
         return 0
+    if mode == "unreadable":
+        _ = Path(target).write_bytes(make_png(*window_size(arguments)))
+        Path(target).chmod(0o000)
+        return 0
     if mode == "sleep":
         time.sleep(SLEEP_SECONDS)
-    window = next(a for a in arguments if a.startswith(WINDOW_SIZE_PREFIX)).removeprefix(WINDOW_SIZE_PREFIX)
-    width, height = (int(part) for part in os.environ.get("FAKE_BROWSER_SIZE", window).split(","))
+    width, height = window_size(arguments)
     _ = Path(target).write_bytes(make_png(width, height, mode if mode in DAMAGES else None))
     return FAIL_STATUS if mode == "image-then-fail" else 0
 

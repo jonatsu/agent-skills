@@ -92,6 +92,22 @@ class CleanSvgTests(SvgTestCase):
         self.assert_clean(changed('height="600"', 'height="6E2"', scientific))
         self.assert_clean(valid_svg(body='<rect width="1" height="1" transform="translate(10,20)"/>'))
 
+    def test_width_and_height_may_still_carry_a_px_unit(self) -> None:
+        self.assert_clean(changed('height="30"', 'height="30px"', changed('width="40"', 'width="40px"')))
+
+    def test_viewbox_may_use_whitespace_one_comma_exponents_and_negative_origins(self) -> None:
+        for view_box in (
+            "0,0,40,30",
+            "0, 0, 40, 30",
+            "0 , 0 , 40 , 30",
+            "  0 0 40 30\t",
+            "0\t0\n40  30",
+            "-10 -5.5 40 30",
+            "-1e1,+.5e0 4e1 3E1",
+        ):
+            with self.subTest(view_box=view_box):
+                self.assert_clean(changed("0 0 40 30", view_box))
+
 
 class ProblemReportTests(SvgTestCase):
     """Each problem class is reported on stdout against the file's path, and the exit status is 1."""
@@ -190,6 +206,22 @@ class ProblemReportTests(SvgTestCase):
                 ),
                 "inf width": (changed('width="40"', 'width="inf"'), "no width"),
                 "nan height": (changed('height="30"', 'height="nan"'), "no height"),
+            }
+        )
+
+    def test_viewbox_that_breaks_the_svg_grammar_is_rejected_although_a_browser_ignores_it(self) -> None:
+        self.assert_each_reported(
+            {
+                "repeated commas": (changed("0 0 40 30", "0,,0,40,30"), "not four finite numbers"),
+                "comma between spaces twice": (changed("0 0 40 30", "0 , , 0 40 30"), "not four finite numbers"),
+                "doubled comma at the end of a pair": (changed("0 0 40 30", "0 0 40,, 30"), "not four finite numbers"),
+                "leading comma": (changed("0 0 40 30", ",0 0 40 30"), "not four finite numbers"),
+                "trailing comma": (changed("0 0 40 30", "0 0 40 30,"), "not four finite numbers"),
+                "units on width and height": (changed("0 0 40 30", "0 0 40px 30px"), "not four finite numbers"),
+                "unit on the origin": (changed("0 0 40 30", "0px 0 40 30"), "not four finite numbers"),
+                "three numbers": (changed("0 0 40 30", "0 0 40"), "not four finite numbers"),
+                "five numbers": (changed("0 0 40 30", "0 0 40 30 5"), "not four finite numbers"),
+                "empty": (changed("0 0 40 30", ""), "not four finite numbers"),
             }
         )
 
