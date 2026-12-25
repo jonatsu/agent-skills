@@ -1,6 +1,4 @@
-# syntax=docker/dockerfile:1
-
-# Renders PlantUML diagrams to SVG that is byte-identical on every machine: every input below is pinned.
+# Renders PlantUML to SVG, byte-identical across machines of one architecture: every input below is pinned.
 # Build:  podman build -t localhost/plantuml-diagrams:1.2026.10-1 -f Dockerfile .   (docker build works the same)
 # Bump the tag's trailing revision (-1) by hand whenever this file changes in a way that can change an SVG.
 
@@ -64,7 +62,7 @@ ARG GRAPHVIZ_VERSION
 
 LABEL org.opencontainers.image.title="plantuml-diagrams" \
       org.opencontainers.image.description="PlantUML ${PLANTUML_VERSION} with Graphviz ${GRAPHVIZ_VERSION} and DejaVu fonts, for reproducible SVG output" \
-      org.opencontainers.image.licenses="MIT AND GPL-3.0-or-later"
+      org.opencontainers.image.licenses="MIT AND GPL-3.0-or-later AND EPL-1.0"
 
 # Fonts decide text widths, and so every layout. Install DejaVu only, and fail the build if any other family appears.
 RUN sed -i "s|^URIs:.*|URIs: https://snapshot.ubuntu.com/ubuntu/${UBUNTU_SNAPSHOT}/|" /etc/apt/sources.list.d/ubuntu.sources \

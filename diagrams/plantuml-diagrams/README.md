@@ -3,9 +3,9 @@
 An Agent Skill for writing, rendering, and checking PlantUML diagrams, kept as `.puml` text beside the SVG that a
 document links. It covers sequence, state, activity, timing, component, deployment, C4, class, and
 entity-relationship diagrams. It renders in a container image that the skill builds from its own
-[Dockerfile](container/Dockerfile), so every machine produces the same SVG bytes, and its checker fails when a
-committed SVG no longer matches its source. An agent follows [SKILL.md](SKILL.md); this file is for the person who
-installs the skill.
+[Dockerfile](container/Dockerfile), so machines of one architecture produce the same SVG bytes, and its checker fails
+when a committed SVG no longer matches its source. An agent follows [SKILL.md](SKILL.md); this file is for the person
+who installs the skill.
 
 Choosing whether to draw a diagram, and in which notation, belongs to the `diagram-design` skill. Mermaid diagrams
 belong to `mermaid-diagrams`, and draw.io files to `drawio-diagrams`.
@@ -39,12 +39,20 @@ Without the image, the checker exits 2 and prints this command with the engine a
 
 The Dockerfile pins every input that can change an SVG: the base image digest, the Ubuntu snapshot date, and the
 PlantUML and Graphviz releases with their SHA-256 values. A comment beside each pin says where to look up a newer one.
-To update, change the pin, then change the image tag to match. The tag ends in the Dockerfile revision, which restarts
-at 1 for a new PlantUML version and otherwise counts up. The tag lives in `DEFAULT_IMAGE` in
-`scripts/check-plantuml.py`, in the Dockerfile's header comment, in [SKILL.md](SKILL.md), and in this file.
+To update:
 
-Every SVG records the PlantUML version, and layout depends on the other pins, so an update makes the checker report
-every committed SVG as stale. Rebuild the image and render every diagram folder again.
+1. Change the pin, using the lookup in the comment beside it. For the base image, pin the digest of its
+   multi-architecture index, never one platform's manifest.
+2. Change the image tag to match. It ends in the Dockerfile revision, which restarts at 1 for a new PlantUML version
+   and otherwise counts up. The tag lives in `DEFAULT_IMAGE` in `scripts/check-plantuml.py`, in the Dockerfile's
+   header comment, in [SKILL.md](SKILL.md), and in this file.
+3. Build the image with Podman and with Docker, render the same diagrams with both, and confirm the SVGs are
+   byte-identical.
+4. Update the versions in the table above and in [ATTRIBUTIONS.md](ATTRIBUTIONS.md).
+
+Every SVG records the PlantUML version, so a new PlantUML release makes the checker report every committed SVG as
+stale. A change to another pin can change the layout, so run `check` over the project's diagrams with the new image
+and render again where it reports stale SVGs.
 
 ## Licence
 

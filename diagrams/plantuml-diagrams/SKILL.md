@@ -62,8 +62,8 @@ These rules hold in every diagram:
 ## 3. Render Locally
 
 Render with the PlantUML image that the skill's `container/Dockerfile` builds. It pins PlantUML, Graphviz, the fonts,
-and the Java runtime, so every machine renders the same bytes. Never send a diagram to a public PlantUML server: it
-receives the whole source, which often describes internal systems.
+and the Java runtime, so machines of one architecture render the same bytes. Never send a diagram to a public
+PlantUML server: it receives the whole source, which often describes internal systems.
 
 Build the image once per machine and per skill update, with Podman or Docker. Replace `<skill-dir>` with the installed
 skill directory:
@@ -88,9 +88,9 @@ python3 "<skill-dir>/scripts/check-plantuml.py" render --root . <diagram-folder>
 - Pass `--image`, or set `PLANTUML_IMAGE`, only when the project already renders with another image, such as one
   pinned as `name@sha256:<digest>`. A tag-only image still runs, with a warning that the rendered SVGs may change when
   the tag moves. Use the same image for rendering and checks, and record it in the project task commands.
-- The image tag ends in the Dockerfile's revision. A skill update that changes the tag, because PlantUML or the
-  Dockerfile changed, makes `check` report every committed SVG as stale. Build the new image, run `render` over every
-  diagram folder, and commit the SVGs.
+- The image tag ends in the Dockerfile's revision. After a skill update that changes the tag, build the new image and
+  run `check` over every diagram folder. A new PlantUML version makes every SVG stale; render the stale ones and commit
+  them.
 - A source with a syntax error is reported as broken, and a source whose start line has a name is reported as named.
   Neither gets an SVG.
 
