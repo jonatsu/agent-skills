@@ -9,6 +9,8 @@ Every call appends one JSON line, `{"engine": NAME, "argv": ARGS}`, to the file 
 - `run` reads the `--volume` and `--workdir` options the way an engine would, maps the container paths to the host
   folders they mount, and runs the fake PlantUML from `fake_plantuml.py` there, so the SVGs land in the mounted output
   folder. The image name is ignored.
+- `image exists NAME` (Podman) and `image inspect NAME` (Docker) succeed only when NAME is one of the images that
+  `FAKE_ENGINE_IMAGES` lists, separated by spaces; any other name exits 1 the way each engine reports a missing image.
 """
 
 from __future__ import annotations
@@ -60,6 +62,19 @@ def run(argv: list[str]) -> int:
     return fake_plantuml.main(translated)
 
 
+def image_command(engine: str, argv: list[str]) -> int:
+    """Answer Podman's `image exists NAME` and Docker's `image inspect NAME` from the images the test says are built."""
+    subcommand, name = argv
+    if subcommand != ("exists" if engine == "podman" else "inspect"):
+        print(f"fake_container_engine: unsupported image command {subcommand}", file=sys.stderr)
+        return 125
+    if name in os.environ.get("FAKE_ENGINE_IMAGES", "").split():
+        return 0
+    if engine == "docker":
+        print(f"Error: No such image: {name}", file=sys.stderr)
+    return 1
+
+
 def main(argv: list[str]) -> int:
     engine, command, *rest = argv
     record(engine, [command, *rest])
@@ -68,6 +83,8 @@ def main(argv: list[str]) -> int:
         return 0
     if command == "run":
         return run(rest)
+    if command == "image":
+        return image_command(engine, rest)
     print(f"fake_container_engine: unsupported command {command}", file=sys.stderr)
     return 1
 

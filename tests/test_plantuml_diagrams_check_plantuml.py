@@ -24,6 +24,24 @@ FAKE_PLANTUML = TESTS_DIRECTORY / "fake_plantuml.py"
 FAKE_ENGINE = TESTS_DIRECTORY / "fake_container_engine.py"
 FAKE_COMMAND = shlex.join([sys.executable, str(FAKE_PLANTUML)])
 IMAGE = "example.com/plantuml@sha256:" + "a" * 64
+DEFAULT_IMAGE = "localhost/plantuml-diagrams:1.2026.10-1"
+SKILL_DIRECTORY = SCRIPT.resolve().parent.parent
+
+
+def build_command(engine: str) -> str:
+    """The command the script prints for building the bundled image with `engine`."""
+    return shlex.join(
+        [
+            engine,
+            "build",
+            "-t",
+            DEFAULT_IMAGE,
+            "-f",
+            str(SKILL_DIRECTORY / "container" / "Dockerfile"),
+            str(SKILL_DIRECTORY / "container"),
+        ]
+    )
+
 
 EXIT_IN_SYNC = 0
 EXIT_DIAGRAM_PROBLEM = 1
@@ -341,11 +359,13 @@ class UsageErrorTests(CheckPlantumlTestCase):
         self.assertEqual(result.returncode, EXIT_USAGE)
         self.assertIn("does not contain", result.stderr)
 
-    def test_no_image_and_no_local_command_exits_two(self) -> None:
+    def test_no_image_no_local_command_and_no_engine_exits_two(self) -> None:
         _ = self.write("a.puml", SIMPLE_SOURCE)
-        result = self.run_script("check", self.root, local=False)
+        empty_path = self.root / "empty-bin"
+        empty_path.mkdir()
+        result = self.run_script("check", self.root, env={"PATH": str(empty_path)}, local=False)
         self.assertEqual(result.returncode, EXIT_USAGE)
-        self.assertIn("PLANTUML_IMAGE", result.stderr)
+        self.assertIn("no container engine found", result.stderr)
 
     def test_no_container_engine_exits_two(self) -> None:
         _ = self.write("a.puml", SIMPLE_SOURCE)
@@ -476,7 +496,8 @@ class ContainerEngineTests(CheckPlantumlTestCase):
             self.assertIn(f"{self.root}:/data:ro", self.value_after(command, "--volume"))
             self.assertEqual(len([v for v in self.value_after(command, "--volume") if v.endswith(":/out")]), 1)
             self.assertIn("--userns=keep-id", command)
-            self.assertNotIn("--user", command)
+            # keep-id alone leaves an image's own USER in force, which cannot write the caller's output folder.
+            self.assertEqual(self.value_after(command, "--user"), [f"{os.getuid()}:{os.getgid()}"])
             self.assertIn(IMAGE, command)
             self.assertEqual(
                 command[command.index(IMAGE) + 1 : command.index("--output-dir")], ["--svg", "--no-error-image"]
@@ -580,7 +601,7 @@ class ContainerEngineTests(CheckPlantumlTestCase):
             self.assertIn("--network=none", command)
             self.assertIn(f"{self.root}:/data:ro", self.value_after(command, "--volume"))
 
-    def test_rootless_docker_sets_no_user(self) -> None:
+    def test_rootless_docker_runs_as_container_root(self) -> None:
         self.install_engine("docker")
         self.write_nested_project()
         result = self.run_with_engines("check", self.root, rootless_docker=True)
@@ -589,7 +610,7 @@ class ContainerEngineTests(CheckPlantumlTestCase):
         commands = self.run_commands()
         self.assertEqual(len(commands), 2)
         for command in commands:
-            self.assertNotIn("--user", command)
+            self.assertEqual(self.value_after(command, "--user"), ["0:0"])
             self.assertNotIn("--userns=keep-id", command)
             self.assertIn("--network=none", command)
 
@@ -610,6 +631,59 @@ class ContainerEngineTests(CheckPlantumlTestCase):
         result = self.run_with_engines("check", self.root, "--engine", "docker")
         self.assertEqual(result.returncode, EXIT_IN_SYNC, result.stderr)
         self.assertEqual({call["engine"] for call in self.recorded()}, {"docker"})
+
+    def run_with_default_image(
+        self, *args: str, built_images: tuple[str, ...] = (DEFAULT_IMAGE,)
+    ) -> subprocess.CompletedProcess[str]:
+        """Check one in-sync source with neither `--image` nor `PLANTUML_IMAGE`, the fake engine holding `built_images`."""
+        _ = self.write("a.puml", SIMPLE_SOURCE)
+        _ = self.write("a.svg", SIMPLE_SVG)
+        env = {
+            "PATH": str(self.bin_directory),
+            "FAKE_ENGINE_LOG": str(self.log),
+            "FAKE_ENGINE_IMAGES": " ".join(built_images),
+        }
+        return self.run_script("check", self.root, *args, env=env, local=False)
+
+    def test_bundled_image_is_the_default_when_no_image_is_given(self) -> None:
+        self.install_engine("podman")
+        result = self.run_with_default_image()
+        self.assertEqual(result.returncode, EXIT_IN_SYNC, result.stdout + result.stderr)
+        self.assertEqual(result.stderr, "")
+        (command,) = self.run_commands()
+        self.assertIn(DEFAULT_IMAGE, command)
+
+    def test_podman_without_the_bundled_image_exits_two_and_gives_the_build_command(self) -> None:
+        self.install_engine("podman")
+        result = self.run_with_default_image(built_images=())
+        self.assertEqual(result.returncode, EXIT_USAGE, result.stdout + result.stderr)
+        self.assertIn(build_command("podman"), result.stderr)
+        self.assertEqual(self.run_commands(), [])
+
+    def test_docker_without_the_bundled_image_exits_two_and_gives_the_build_command(self) -> None:
+        self.install_engine("docker")
+        result = self.run_with_default_image(built_images=())
+        self.assertEqual(result.returncode, EXIT_USAGE, result.stdout + result.stderr)
+        self.assertIn(build_command("docker"), result.stderr)
+        self.assertEqual(self.run_commands(), [])
+
+    def test_missing_bundled_image_is_reported_for_the_engine_the_option_selects(self) -> None:
+        self.install_engine("podman")
+        self.install_engine("docker")
+        result = self.run_with_default_image("--engine", "docker", built_images=())
+        self.assertEqual(result.returncode, EXIT_USAGE, result.stdout + result.stderr)
+        self.assertIn(build_command("docker"), result.stderr)
+        self.assertEqual({call["engine"] for call in self.recorded()}, {"docker"})
+
+    def test_local_image_prints_no_digest_warning(self) -> None:
+        result = self.run_with_image("localhost/my-plantuml:1")
+        self.assertEqual(result.returncode, EXIT_IN_SYNC, result.stdout + result.stderr)
+        self.assertEqual(result.stderr, "")
+
+    def test_image_given_by_option_is_not_checked_for_a_local_copy(self) -> None:
+        result = self.run_with_image("example.com/plantuml:test")
+        self.assertEqual(result.returncode, EXIT_IN_SYNC, result.stdout + result.stderr)
+        self.assertNotIn("image", {call["argv"][0] for call in self.recorded()})
 
 
 if __name__ == "__main__":
