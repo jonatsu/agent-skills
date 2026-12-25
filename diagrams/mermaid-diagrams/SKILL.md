@@ -120,6 +120,8 @@ For in-depth guidance on specific diagram types, see:
 - **[references/flowcharts.md](references/flowcharts.md)** - Node shapes, connections, decision logic, subgraphs,
   styling
 - **[references/erd-diagrams.md](references/erd-diagrams.md)** - Entities, relationships, cardinality, keys, attributes
+- **[references/state-diagrams.md](references/state-diagrams.md)** - Composite and concurrent states, choices, and
+  splitting a large lifecycle
 - **[references/c4-diagrams.md](references/c4-diagrams.md)** - System context, container, component diagrams, boundaries
 - **[references/architecture-diagrams.md](references/architecture-diagrams.md)** - Cloud services, infrastructure, CI/CD
   deployments
