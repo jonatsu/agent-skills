@@ -700,6 +700,30 @@ class ContainerEngineTests(CheckPlantumlTestCase):
             self.assertNotIn("--userns=keep-id", command)
             self.assertIn("--network=none", command)
 
+    def test_failed_rootless_detection_warns_and_assumes_rootful_mapping(self) -> None:
+        self.install_engine("docker")
+        _ = self.write("a.puml", SIMPLE_SOURCE)
+        _ = self.write("a.svg", SIMPLE_SVG)
+        env = {"PATH": str(self.bin_directory), "FAKE_ENGINE_LOG": str(self.log), "FAKE_ENGINE_INFO_FAILS": "1"}
+        result = self.run_script("check", self.root, "--image", IMAGE, env=env, local=False)
+        self.assertEqual(result.returncode, EXIT_IN_SYNC, result.stdout + result.stderr)
+        self.assertEqual(result.stderr.count("rootless detection failed"), 1, result.stderr)
+        self.assertIn("warning", result.stderr)
+        self.assertIn("assuming rootful user mapping", result.stderr)
+        self.assertIn("Cannot connect to the Docker daemon", result.stderr)
+        (command,) = self.run_commands()
+        self.assertEqual(self.value_after(command, "--user"), [f"{os.getuid()}:{os.getgid()}"])
+
+    def test_successful_rootless_detection_prints_no_warning(self) -> None:
+        self.install_engine("docker")
+        _ = self.write("a.puml", SIMPLE_SOURCE)
+        _ = self.write("a.svg", SIMPLE_SVG)
+        for rootless in (False, True):
+            with self.subTest(rootless=rootless):
+                result = self.run_with_engines("check", self.root, rootless_docker=rootless)
+                self.assertEqual(result.returncode, EXIT_IN_SYNC, result.stdout + result.stderr)
+                self.assertEqual(result.stderr, "")
+
     def test_podman_is_preferred_when_both_engines_are_installed(self) -> None:
         self.install_engine("docker")
         self.install_engine("podman")

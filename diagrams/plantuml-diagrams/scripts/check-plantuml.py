@@ -188,7 +188,10 @@ def require_built(engine: str, image: str) -> None:
 
 
 def maps_caller_to_root(engine: str) -> bool:
-    """Tell whether the engine already runs the container's root as the caller, as rootless Docker does."""
+    """Tell whether the engine already runs the container's root as the caller, as rootless Docker does.
+
+    When Docker cannot answer, warn on stderr and assume rootful user mapping, the default of a daemon run as root.
+    """
     if Path(engine).name != "docker":
         return False
     try:
@@ -200,9 +203,18 @@ def maps_caller_to_root(engine: str) -> bool:
             timeout=ENGINE_INFO_TIMEOUT_SECONDS,
             check=False,
         )
-    except (OSError, subprocess.TimeoutExpired):
-        return False
-    return "rootless" in info.stdout
+    except (OSError, subprocess.TimeoutExpired) as error:
+        reason = str(error)
+    else:
+        if info.returncode == 0:
+            return "rootless" in info.stdout
+        reason = info.stderr.strip() or f"exit status {info.returncode}"
+    print(
+        f"check-plantuml: warning: rootless detection failed ({reason}); assuming rootful user mapping, which "
+        + "can fail to write the output folder under rootless Docker",
+        file=sys.stderr,
+    )
+    return False
 
 
 def render_command(renderer: Renderer, root: Path, folder: Path, output: Path, names: list[str]) -> list[str]:
