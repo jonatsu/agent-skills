@@ -39,7 +39,7 @@
       "behavior": "Route a reader who must cross more than two dimensions to an overview plus linked detail views.",
       "outcomes": [
         "Plans one overview of how stages, keys, and partitions connect, plus one detail view per reader question.",
-        "Requires shared anchors across the views: the same names, colours, and positions.",
+        "Requires shared anchors across the views: the same names, IDs, colours, and order.",
         "Rejects both a single all-in-one diagram and unlinked separate diagrams, naming why.",
         "Gives distinct edge styles named in a legend for relations such as verifies, unseals, and is stored in.",
         "Shows how a reader traces the active slot through the set."

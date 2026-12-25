@@ -20,11 +20,11 @@ copied.
 ### PlantUML: documentation
 
 - Source: <https://plantuml.com/>
-- License: `LGPL-3.0`
+- License: `LicenseRef-No-License`
 - Version: `v1.2026.10`
 
-The PlantUML column of `references/type-catalog.md` records the diagram types this release documents. Nothing was
-copied.
+The website states no license for its documentation, so all rights remain with its authors. The PlantUML column of
+`references/type-catalog.md` records the diagram types the site documents for this release. Nothing was copied.
 
 ## Third-party Sources
 
