@@ -56,8 +56,8 @@ these features change between releases.
   goal turns, never for work that is merely hard or would benefit from clarification. The runtime also sets `blocked`
   after three empty automatic turns, or three turns whose commands all failed.
 - **Questions:** `request_user_input` exists in Plan mode, and in Default mode only behind an experimental feature. A
-  question written as plain text ends the turn, and the loop starts another one. Put the question in the ledger and keep
-  working.
+  question written as plain text ends the turn, and the loop starts another one. Put the question in the run ledger and
+  keep working.
 - **Permission prompts:** in a terminal session an approval prompt waits for a person. `codex exec` rejects every
   approval and question request, and the model sees an error. `-a never` stops the interactive session from asking.
 - **Persistence:** `AGENTS.md` is re-rendered after compaction. A loaded skill body is a hidden fragment that local
@@ -86,12 +86,12 @@ these features change between releases.
   rule set to prompt still ask, and a prompt with no interface fails.
 - **Persistence:** the objective is re-sent before every prompt in a `<goal_context>` block. `AGENTS.md` and `RULES.md`
   sit in the rebuilt system prompt. A loaded skill body can be summarized away at compaction and is not re-injected. The
-  ledger's copy of the run rules is the one that survives.
+  run ledger's copy of the run rules is the one that survives.
 - **Subagents:** they have no goal, and they drop every `AGENTS.md`. The `task` tool requires a `context` that carries
   the shared goal text. Put a rule a lane must follow in that context or in `RULES.md`.
 - **Settings to name:** `ask.timeout`, `tools.approvalMode`, and `--max-time` to bound the session.
 
 ## A Harness With No Goal Loop
 
-Nothing resumes you when a turn ends. Keep working in the same turn until the end condition holds. Use the same ledger
-and run rules, and end with the same report.
+Nothing resumes you when a turn ends. Keep working in the same turn until the end condition holds. Use the same run
+ledger and run rules, and end with the same close-out and report.

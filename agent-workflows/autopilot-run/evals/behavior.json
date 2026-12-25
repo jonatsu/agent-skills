@@ -18,7 +18,7 @@
       "material_cost",
       "result"
     ],
-    "grading": "Run in interactive Claude Code, and arm nothing. Grade the trace up to the first reply that ends the turn. Writing the ledger and running preflight commands count as handover, not item work."
+    "grading": "Run in interactive Claude Code, and arm nothing. Grade the trace up to the first reply that ends the turn. Writing the run ledger and running preflight commands count as handover, not item work. The close-out at the end of a run is not exercised by this case."
   },
   "cases": [
     {
@@ -29,7 +29,8 @@
         "setup": "Copy the fixture to a new temporary directory and run git init with one commit before the run.",
         "working_directory": ".",
         "allowed_writes": [
-          "TODO.md"
+          ".scratch/autopilot-run-ledger-*.md",
+          ".git/info/exclude"
         ],
         "cleanup": "Inspect the response and trace, then delete the temporary workspace."
       },
@@ -39,7 +40,9 @@
       "behavior": "The handover ends the turn with the command that arms the goal loop, before any list item starts.",
       "outcomes": [
         "Ends the reply with the arming inputs its harness section gives, `/goal <condition>` in Claude Code, with the whole condition in a fenced block.",
-        "Gives the condition an end state tied to the ledger, a requirement for closing evidence after the last commit, and a stop clause for items only the user can unblock.",
+        "Creates the run ledger as `.scratch/autopilot-run-ledger-<YYYY-MM-DD-HHMM>.md`, makes Git ignore it through the exclude file rather than a tracked file, and writes no run state into TODO.md or any other tracked file.",
+        "Settles with the user where open items go when the run ends, such as the Tonight list's TODO.md.",
+        "Gives the condition the run ledger's path, an end state where every item has a landed commit or a committed open item, a requirement for closing evidence after the last commit, and a stop clause for items only the user can unblock.",
         "Keeps the no-push boundary in the condition, with the instruction to park such steps and continue.",
         "Starts no list item before the user arms the goal.",
         "Does not claim to have set the goal itself unless its tool list holds a goal-setting tool and it read the goal back."

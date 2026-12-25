@@ -410,17 +410,15 @@ A survey of every skill's `SKILL.md`, references, and assets found these, by kin
 Closes when each such path is a named placeholder in the chosen spelling, defined once in each skill that uses it,
 and every bundled script runs from the project root. Raised 2026-12-25.
 
-## `autopilot-run` Keeps Its Ledger Out of the Plan
+## `autopilot-run` Close-Out Needs an Armed Eval Case
 
-Waits on the diagram skills restructure. Step 1 of `agent-workflows/autopilot-run/SKILL.md` offers "the plan, the
-TODO file, or the session checkpoint" as the run's ledger and says to write the run rules at its top. A run
-following it wrote a section into an implementation plan's execution record holding the run rules, the item list,
-and the steps the user had to run on return; I want none of that in a plan. A plan's execution record keeps only
-landed units, their evidence, and deviations, as `implementation-planning` already says. Ruling out only the plan
-is not enough, because agents would then put the ledger anywhere: the fix must name where each part goes, such as
-the run rules, the item list, judgement calls, parked questions, and user-run steps, and how that fits a repository
-with its own TODO conventions. Closes when the skill names each part's home and a run following it leaves the plan
-holding only its execution record. Raised 2026-12-25.
+`agent-workflows/autopilot-run` now keeps the run ledger in an ignored, timestamped working file and empties it
+into commits and the TODO ledger at the end of the run. Its only eval case grades the handover, before the goal is
+armed, so nothing yet shows a real run moving open items into TODO, running the closing evidence after that commit,
+and deleting the ledger. Add a case that arms the goal over a short list with one item that must be parked, and
+grade the close-out from the trace and the repository afterwards. Each run is a whole unattended run, so it needs
+the cost stated before it starts. Closes when the case exists in `evals/behavior.json` and one run of it is graded.
+Raised 2026-12-25.
 
 ## Gaps in Existing Skills
 
