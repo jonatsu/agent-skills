@@ -134,14 +134,14 @@ gst-launch-1.0 v4l2src device=/dev/video0 ! videoconvert ! autovideosink
 ## yavta: Low-Level Capture and Control
 
 `yavta` ("yet another V4L2 test application") is a thin wrapper over the raw ioctls, handy when `v4l2-ctl` hides too
-much and you need to poke the buffer path or a sensor control directly.
+much and you need to poke the buffer path or a sensor control directly. Use `<scratch-folder>` for this task's captures.
 
 ```bash
 # Query the device and list its controls
 yavta --list-controls /dev/video0
 
 # Set format, capture N frames with mmap buffers, write each to a file
-yavta -f UYVY -s 640x480 -c10 -n4 -F/tmp/frame-#.bin /dev/video0
+yavta -f UYVY -s 640x480 -c10 -n4 -F"<scratch-folder>/frame-#.bin" /dev/video0
 #   -f format  -s size  -c frame count  -n buffer count  -F filename pattern
 
 # Select test pattern menu entry 1 (V4L2_CID_TEST_PATTERN); entry meanings are driver-specific

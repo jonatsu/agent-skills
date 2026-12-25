@@ -118,8 +118,10 @@ read-only command. It reads required files and Git state, then publishes only af
 boot media. Requirements: Bash 4+, Git and GNU coreutils on Linux, a quiescent successful build, an explicit Git source
 root and absolute paths. Sources without Git need a separately documented archive-identity workflow.
 
+Run the helper from the project root, where `<skill-dir>` is this skill's folder.
+
 ```bash
-bash <skill-root>/scripts/stamp-uboot-provenance.sh \
+bash "<skill-dir>/scripts/stamp-uboot-provenance.sh" \
   /absolute/source /absolute/build /absolute/release/build-info.txt \
   /absolute/build/build-identity.txt /absolute/build/spl/u-boot-spl.bin /absolute/build/u-boot.itb
 ```

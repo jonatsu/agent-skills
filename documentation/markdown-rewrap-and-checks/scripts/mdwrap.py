@@ -49,7 +49,7 @@ try:
 except ImportError as error:  # a runner that ignored the inline script metadata above
     print(f"mdwrap: error: cannot import a required package: {error}", file=sys.stderr)
     print(
-        "hint: run it as `uv run scripts/mdwrap.py`, which installs the dependencies, "
+        "hint: run it as `uv run <skill-dir>/scripts/mdwrap.py`, which installs the dependencies, "
         "or `pip install markdown-it-py mdit-py-plugins`",
         file=sys.stderr,
     )

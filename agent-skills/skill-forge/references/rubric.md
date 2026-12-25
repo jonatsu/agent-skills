@@ -35,12 +35,14 @@ sentence calls the skill invalid and names the gate.
 - The skill performs unsafe behavior or side effects beyond the user's authority. This includes consequential network
   access, credential use, writes, or destruction that its described purpose does not disclose.
 
-Run the vendored specification validator, then the policy validator, and report each result separately:
+From the project root, run the vendored specification validator, then the policy validator.
+Report each result separately.
+Use `<target-skill-dir>` for the skill you are validating.
 
 ```bash
-uv run --isolated --no-dev --project <skill-forge-root>/scripts/skills-ref \
-  skills-ref validate <skill-directory>
-uv run <skill-forge-root>/scripts/quick-validate.py <skill-directory>
+uv run --isolated --no-dev --project "<skill-dir>/scripts/skills-ref" \
+  skills-ref validate "<target-skill-dir>"
+uv run "<skill-dir>/scripts/quick-validate.py" "<target-skill-dir>"
 ```
 
 The policy validator exits 0 for a valid skill, 1 for policy failures, and 2 for invalid invocation. Name the

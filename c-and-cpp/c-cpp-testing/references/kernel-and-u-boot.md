@@ -53,7 +53,7 @@ make kselftest
 Control the run with these variables:
 
 - `TARGETS="size timers"` selects the test directories. `SKIP_TARGETS` excludes some.
-- `O=/tmp/kselftest` writes the output to a separate directory.
+- `O="<scratch-folder>/kselftest"` writes the output under `<scratch-folder>`, this task's temporary folder.
 - `summary=1` prints a summary.
 - `FORCE_TARGETS=1` makes every target build or fail. Without it, the build succeeds when one target builds, so a
   broken target can pass unnoticed.

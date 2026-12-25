@@ -62,21 +62,20 @@ undecided until the code that fills the table, or a runtime observation, settles
 
 ## Retain evidence
 
-Inside an interactive session, choose a fresh output directory with a simple path that radare2 can parse unambiguously.\
-The following `exports` directory must already exist; use a separate directory for each run.
+Before exporting from an interactive session, create `<export-folder>` at a path radare2 can parse.
 
 ```text
-?V > exports/version.txt
-iIj > exports/binary.json
-iSj > exports/sections.json
-isj > exports/symbols.json
-aflj > exports/functions.json
-afij @ 0x8000 > exports/function.info.json
-pdfj @ 0x8000 > exports/function.instructions.json
-agfj @ 0x8000 > exports/function.graph.json
-axtj @ 0x8000 > exports/function.xrefs.json
-pdc @ 0x8000 > exports/function.c
-PS exports/session.r2
+?V > <export-folder>/version.txt
+iIj > <export-folder>/binary.json
+iSj > <export-folder>/sections.json
+isj > <export-folder>/symbols.json
+aflj > <export-folder>/functions.json
+afij @ 0x8000 > <export-folder>/function.info.json
+pdfj @ 0x8000 > <export-folder>/function.instructions.json
+agfj @ 0x8000 > <export-folder>/function.graph.json
+axtj @ 0x8000 > <export-folder>/function.xrefs.json
+pdc @ 0x8000 > <export-folder>/function.c
+PS <export-folder>/session.r2
 ```
 
 Check redirection syntax against the installed version and inspect each file after export. Record the original hash,\

@@ -1,18 +1,20 @@
 # The Probe Guard Hook
 
-`scripts/probe-guard.py`, in this skill's directory, is a pre-tool-use hook that makes the "always ask" tier
+`<skill-dir>/scripts/probe-guard.py`, where `<skill-dir>` is this skill's folder, is a pre-tool-use hook that makes
+the "always ask" tier
 enforced rather than remembered. It reads each shell command an agent is about to run and stops erase, unlock,
 recover, protection, option-byte, and fuse operations until the user approves. Plain flashing and every read, halt,
 and reset pass. It needs only `python3`.
 
 ## When to Install It
 
-Install it in a repository the first time hardware work starts there and the repository lacks it: look for
-`.agents/hooks/probe-guard.py`. It belongs to that project, never to the user's global configuration. Tell the user
+Install it in a repository the first time hardware work starts there and the repository lacks it. Use `<guard-path>`
+for the guard's project-relative path, for example `.agents/hooks/probe-guard.py`. It belongs to that project, never to
+the user's global configuration. Tell the user
 what you are adding, and ask whether they want the files committed or kept out of version control; a personal
 setup may belong in the project's ignore file or in `.claude/settings.local.json`.
 
-1. Copy `scripts/probe-guard.py` from this skill's directory to `.agents/hooks/probe-guard.py` in the project, so the
+1. Copy `<skill-dir>/scripts/probe-guard.py` to `<guard-path>` from the project root, so the
    project keeps working when the skill moves or changes.
 2. Register it for each harness the project uses, as below. Merge into an existing file rather than replacing it.
 3. Tell the user to start a new session, and to approve or trust the hook where the harness asks.
@@ -32,7 +34,7 @@ after the user accepts the workspace trust dialog, alongside the user's own hook
         "hooks": [
           {
             "type": "command",
-            "command": "python3 \"${CLAUDE_PROJECT_DIR}/.agents/hooks/probe-guard.py\" --harness claude"
+            "command": "python3 \"${CLAUDE_PROJECT_DIR}/<guard-path>\" --harness claude"
           }
         ]
       }
@@ -57,7 +59,7 @@ reviews and trusts it in `/hooks`; editing the hook later needs that approval ag
         "hooks": [
           {
             "type": "command",
-            "command": "python3 \"$(git rev-parse --show-toplevel)/.agents/hooks/probe-guard.py\" --harness codex",
+            "command": "python3 \"$(git rev-parse --show-toplevel)/<guard-path>\" --harness codex",
             "statusMessage": "Checking for destructive probe commands"
           }
         ]
@@ -103,7 +105,7 @@ them:
 
 ```bash
 echo '{"tool_name":"Bash","tool_input":{"command":"pyocd erase --chip"}}' \
-  | python3 .agents/hooks/probe-guard.py --harness claude
+  | python3 "<guard-path>" --harness claude
 ```
 
 The command should print an `ask` answer naming `pyocd`. A harmless command such as `pyocd list` prints nothing.

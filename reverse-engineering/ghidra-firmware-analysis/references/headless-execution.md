@@ -48,13 +48,13 @@ suppressing the diagnostic does not resolve the reference.
 
 ## Query an existing program
 
-Use an exact program name, the preserved project, and a fresh export destination. Resolve `skill_scripts` to this\
-package's `scripts` directory from its actual installed location. For the Java exporter:
+Use an exact program name, the preserved project, and a fresh export destination.\
+Use `<skill-dir>` for this skill's folder. For the Java exporter:
 
 ```sh
 "$headless_launcher" "$project_dir" "$project_name" \
     -process "$program_name" -noanalysis -readOnly \
-    -scriptPath "$skill_scripts" \
+    -scriptPath "<skill-dir>/scripts" \
     -postScript DecompileAll.java "$fresh_output_path" \
     -log "$fresh_log_path"
 ```

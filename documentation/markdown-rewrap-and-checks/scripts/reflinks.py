@@ -25,7 +25,7 @@ inside a link's own text is not reported; neither are task-list markers (`[x]`),
 footnote markers (`[^1]`).
 
 The script never runs git. Produce the old version yourself, for example with
-`git show HEAD:docs/guide.md > /tmp/old.md`.
+`git show HEAD:docs/guide.md > <scratch-folder>/old.md`.
 
 Exit status: 0 when nothing differs, 1 when any finding is reported, 2 for a usage error, an unreadable file or a
 missing dependency.
@@ -52,7 +52,7 @@ try:
 except ImportError as error:  # a runner that ignored the inline script metadata above
     print(f"reflinks.py: error: cannot import a required package: {error}", file=sys.stderr)
     print(
-        "hint: run it as `uv run scripts/reflinks.py`, which installs the dependencies",
+        "hint: run it as `uv run <skill-dir>/scripts/reflinks.py`, which installs the dependencies",
         file=sys.stderr,
     )
     sys.exit(2)
@@ -331,8 +331,8 @@ def build_argument_parser() -> argparse.ArgumentParser:
         description="Prove that an inline-to-reference link conversion lost no link or image. "
         "Takes OLD NEW pairs: the version before and the version after.",
         epilog="example:\n"
-        "  git show HEAD:docs/guide.md > /tmp/old.md\n"
-        "  uv run scripts/reflinks.py /tmp/old.md docs/guide.md\n"
+        "  git show HEAD:docs/guide.md > <scratch-folder>/old.md\n"
+        "  uv run <skill-dir>/scripts/reflinks.py <scratch-folder>/old.md docs/guide.md\n"
         "\n"
         "Prints one finding per line as path:line: message. Exits 0 when nothing differs, "
         "1 on findings, 2 on a usage or file error.",

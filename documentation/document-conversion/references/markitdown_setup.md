@@ -10,7 +10,7 @@ New code should use `result.markdown`;
 
 ```bash
 markitdown --version
-python3 <skill-root>/scripts/inspect-installation.py
+python3 <skill-dir>/scripts/inspect-installation.py
 ```
 
 `inspect-installation.py` runs without either converter present and reports both, plus the extras, plugin
@@ -27,8 +27,8 @@ That isolation is not a dead end: **the console script's shebang names the inter
 
 ```bash
 MARKITDOWN_PYTHON=$(head -1 "$(command -v markitdown)" | sed 's|^#!||')
-"$MARKITDOWN_PYTHON" <skill-root>/scripts/inspect-installation.py
-"$MARKITDOWN_PYTHON" <skill-root>/scripts/batch-convert.py documents/ markdown/
+"$MARKITDOWN_PYTHON" <skill-dir>/scripts/inspect-installation.py
+"$MARKITDOWN_PYTHON" <skill-dir>/scripts/batch-convert.py documents/ markdown/
 ```
 
 This needs no second install and no network, and it survives an upgrade because nothing version-specific is
@@ -39,7 +39,7 @@ Check it before relying on it: `inspect-installation.py` under that interpreter 
 ephemeral environment instead:
 
 ```bash
-uv run --with "markitdown[all]" python <skill-root>/scripts/batch-convert.py documents/ markdown/
+uv run --with "markitdown[all]" python <skill-dir>/scripts/batch-convert.py documents/ markdown/
 ```
 
 ## Install

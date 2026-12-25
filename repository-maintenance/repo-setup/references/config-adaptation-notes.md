@@ -64,7 +64,7 @@ adapt it when an established repository already carries deliberate conventions.
 - Give wrapping to one tool. The shipped profile uses mdformat `wrap = "keep"`. Markdownlint supplies the numeric
   ceiling, 120 for prose and headings, and EditorConfig deliberately leaves Markdown line length unset. Adopting the
   profile in a repository with long prose lines reports every one of them at once. Rewrap them with the `markdown-rewrap-and-checks`
-  skill's `mdwrap.py` before the first commit under the hooks.
+  skill's rewrap instructions before the first commit under the hooks.
 - Keep mdformat's line ending at `lf` to agree with the global EditorConfig rule. `keep` leaves CRLF Markdown
   unchanged, so editorconfig-checker fails on every pass while mdformat reports success.
 - Keep an inline code span on one physical line. CommonMark turns its internal line ending into a space, so mdformat

@@ -23,7 +23,7 @@ later block look changed: identical blocks match, and what falls between them pa
 with any surplus reported as missing from NEW or added in NEW.
 
 The script never runs git. Produce the old version yourself, for example with
-`git show HEAD:docs/guide.md > /tmp/old.md`.
+`git show HEAD:docs/guide.md > <scratch-folder>/old.md`.
 
 Prints one finding per line, in document order, with non-printing and non-ASCII characters escaped Python-style
 (`\\u2192`, `\\xa0`, `\\r`) so a swapped look-alike is readable in a terminal. Line numbers are 1-based:
@@ -57,7 +57,7 @@ try:
 except ImportError as error:  # a runner that ignored the inline script metadata above
     print(f"codeblocks.py: error: cannot import a required package: {error}", file=sys.stderr)
     print(
-        "hint: run it as `uv run scripts/codeblocks.py`, which installs the dependencies",
+        "hint: run it as `uv run <skill-dir>/scripts/codeblocks.py`, which installs the dependencies",
         file=sys.stderr,
     )
     sys.exit(2)
@@ -201,8 +201,8 @@ def build_argument_parser() -> argparse.ArgumentParser:
         description="Prove that rewriting a Markdown document left every code block untouched: report each "
         "block that differs between OLD, the version before, and NEW, the version after.",
         epilog="example:\n"
-        "  git show HEAD:docs/guide.md > /tmp/old.md\n"
-        "  uv run scripts/codeblocks.py /tmp/old.md docs/guide.md\n"
+        "  git show HEAD:docs/guide.md > <scratch-folder>/old.md\n"
+        "  uv run <skill-dir>/scripts/codeblocks.py <scratch-folder>/old.md docs/guide.md\n"
         "\n"
         "Prints one line per differing, missing or added block. Exits 0 when every block is identical, 1 when "
         "any differs, 2 on a usage or file error.",

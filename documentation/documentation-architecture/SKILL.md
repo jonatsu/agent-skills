@@ -181,7 +181,8 @@ Five concerns, in order of leverage. Topology is deliberately last.
 
 ## Enforcement
 
-Run `scripts/check-documentation-architecture.py <repository-root>` after any change and resolve every finding. It
+After any change, run `python3 "<skill-dir>/scripts/check-documentation-architecture.py" .` from the project root.
+Use `<skill-dir>` for this skill's folder. Resolve every finding. It
 measures the system level: documents no structural route reaches, routing entries without a trigger condition,
 and line-number references that rot. The default structural route is a list item that links a document: every
 Markdown document link in a list item routes, whether the item opens with the link and says what the document holds
@@ -190,8 +191,8 @@ or opens with the reader's task and ends on the link. Starting an item with `Rea
 continuation lines in the same list paragraph. A trigger-keyed routing table or a standalone Markdown inclusion link
 also routes. Links in prose paragraphs and incidental backticked paths do not establish reachability. See
 [references/writing-rules.md](references/writing-rules.md) for the exact forms and table headers.
-Pair it with the `agents-context-docs` skill's `check-agent-context.py` for the instruction-file level;
-neither substitutes for the other. Propose wiring both into the repository's gates.
+For the instruction-file level, load `agents-context-docs` and follow its bundled check instructions.
+Neither substitutes for the other. Propose wiring both into the repository's gates.
 
 **Run both before calling a restructure done, because they can be made to disagree.** Moving an evidence index
 off the always-loaded file satisfies this checker and, unless that file still routes to the index, orphans every

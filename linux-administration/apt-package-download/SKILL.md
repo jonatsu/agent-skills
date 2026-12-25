@@ -10,7 +10,7 @@ metadata:
 # APT Package Download
 
 Fetch what APT would fetch from a repository, without registering the repository on the host or running its
-package manager against the host's state. The bundled `scripts/apt-fetch.sh` follows APT's own sequence over
+package manager against the host's state. The bundled `apt-fetch.sh` follows APT's own sequence over
 HTTP GET: it reads the signed Release metadata, the Packages index that Release lists, and then each selected
 `.deb`, and it checks every file against the hash its parent lists.
 
@@ -38,6 +38,8 @@ checksums then detect corruption but not tampering, and the report must say so.
 
 ## Run the Script
 
+Run the script from the project root, where `<skill-dir>` is this skill's folder.
+
 Map a `sources.list` line to the arguments: `deb [arch=arm64 signed-by=key.gpg] URI SUITE COMPONENT` becomes
 `-k key.gpg -c COMPONENT URI SUITE arm64`. A suite ending in `/` names a flat repository with no `dists/` tree,
 so pass it unchanged, such as `./`. A deb822 `.sources` file carries the same values as `URIs:`, `Suites:`,
@@ -45,10 +47,11 @@ so pass it unchanged, such as `./`. A deb822 `.sources` file carries the same va
 
 ```sh
 # List what the index offers, as tab-separated name, version, architecture.
-scripts/apt-fetch.sh -k debian.gpg -l https://deb.debian.org/debian bookworm arm64
+sh "<skill-dir>/scripts/apt-fetch.sh" -k debian.gpg -l https://deb.debian.org/debian bookworm arm64
 
 # Download named packages; pin a version when the index carries several.
-scripts/apt-fetch.sh -k vendor.gpg -o ./debs https://example.com/apt stable amd64 tool=2.1.0-1 tool-data
+sh "<skill-dir>/scripts/apt-fetch.sh" -k vendor.gpg -o ./debs \
+  https://example.com/apt stable amd64 tool=2.1.0-1 tool-data
 ```
 
 The script names each verified `.deb` on stdout and reports progress and failures on stderr. It exits 0 when

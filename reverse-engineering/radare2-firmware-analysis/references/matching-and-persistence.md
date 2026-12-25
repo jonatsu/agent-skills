@@ -13,7 +13,7 @@ settings.
 zaf sym.name donor_name  signature for one analysed function
 zg                      generate signatures from analysed functions
 zj                      export signature JSON
-zos exports/donor.sdb   save signature SDB
+zos <export-folder>/donor.sdb   save signature SDB
 zo metadata/donor.sdb   load signature SDB
 z.                      match the current function
 e search.in=bin.sections.x
@@ -38,7 +38,7 @@ signature metadata.
 ```text
 "td struct research_record { unsigned int status; unsigned int count; };"
 tc struct.research_record
-PS exports/session.r2
+PS <export-folder>/session.r2
 ```
 
 Quote a C declaration so its semicolons remain inside one radare2 command. The example tests parser and persistence\

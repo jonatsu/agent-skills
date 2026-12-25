@@ -22,7 +22,7 @@ the project is going, or whether they may use it.
 - `plain-language-writing` owns the sentences. Load it before drafting prose, and finish with its reader-ready pass
   as well as this skill's Before Delivery checks.
 - `markdown-rewrap-and-checks` owns mechanical Markdown work. Where the repository wraps lines with trailing-backslash
-  hard breaks, rewrap a finished document with its `mdwrap.py` rather than by hand.
+  hard breaks, load that skill and follow its rewrap instructions.
 
 A review request splits by what is being judged. "Does it read well" is this skill; "is it still true" is
 `documentation-architecture`'s truth audit. A thorough review wants both.

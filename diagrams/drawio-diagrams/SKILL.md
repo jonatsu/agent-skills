@@ -14,7 +14,7 @@ that XML, or have the draw.io command-line interface (CLI) convert Mermaid into 
 
 `drawio --version` and `drawio --help` confirm what the installed build supports; the help text is the flag reference.
 
-`<skill-dir>` in a command means this skill's directory.
+Run bundled scripts from the project root, where `<skill-dir>` is this skill's folder.
 
 ## 1. Settle the Deliverable
 
@@ -87,14 +87,15 @@ it for plain flowchart, UML, and ER shapes. The tool sends its keywords to draw.
 ## 4. Edit an Existing Diagram
 
 Extract it to plain XML first. A page saved compressed holds Base64 text instead of readable cells, and an image
-hides the diagram inside its metadata:
+hides the diagram inside its metadata. Use `<scratch-folder>` for this task's temporary files.
 
 ```bash
-python3 <skill-dir>/scripts/drawio-check.py extract diagram.drawio.svg -o work.drawio
+python3 "<skill-dir>/scripts/drawio-check.py" extract diagram.drawio.svg -o "<scratch-folder>/work.drawio"
 ```
 
-Edit `work.drawio`. Keep every existing cell id, because edges and layers refer to cells by id. A cell inside a
-container stays positioned relative to that container. Check `work.drawio` with step 5 before it replaces anything.
+Edit `<scratch-folder>/work.drawio`. Keep every existing cell id, because edges and layers refer to cells by id.
+A cell inside a container stays positioned relative to that container.
+Check `<scratch-folder>/work.drawio` with step 5 before it replaces anything.
 Then write it back in the original format: export with `-e` for an image (step 6), passing `-p` with the page the
 document shows, or copy the plain XML over a `.drawio` file.
 
@@ -106,7 +107,7 @@ back. It keeps that page's compression and leaves every other page untouched. Th
 ## 5. Check the Diagram
 
 ```bash
-python3 <skill-dir>/scripts/drawio-check.py check name.drawio
+python3 "<skill-dir>/scripts/drawio-check.py" check name.drawio
 ```
 
 It reports missing root cells, duplicate ids, dangling parents and edge endpoints, and vertices or edges without
@@ -114,11 +115,10 @@ geometry, then exits 1. Fix every reported defect and run it again until it exit
 
 The checker proves structure, not appearance. With the CLI, export a PNG and look at it before delivering:
 overlapping shapes, clipped labels, and edges crossing through shapes show only in the picture. Export a preview of
-every page you changed, with `-p` counting from 1, into the project's scratch folder, such as `.scratch/`, never
-beside the diagram.
+every page you changed, with `-p` counting from 1, into `<scratch-folder>`, never beside the diagram.
 
 ```bash
-timeout --kill-after=10 120 drawio -x -f png -p <page> -b 10 -o <scratch-folder>/preview-<page>.png name.drawio
+timeout --kill-after=10 120 drawio -x -f png -p <page> -b 10 -o "<scratch-folder>/preview-<page>.png" name.drawio
 ```
 
 The step is done when the checker exits 0 and, where the CLI exists, each preview shows every label whole and no

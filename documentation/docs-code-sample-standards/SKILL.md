@@ -101,8 +101,9 @@ setup in one place that other samples link to, instead of repeating it with vari
 
 ## Audit
 
-1. Inventory the corpus. Run `uv run scripts/sample-audit.py <docs-dir> --format summary` from this skill's folder for
-   the counts, and `--format tsv` for the rows. It reads Markdown fences only, never prints matched text, and flags
+1. Inventory the corpus. Run `uv run "<skill-dir>/scripts/sample-audit.py" <docs-dir> --format summary`
+   from the project root for the counts, where `<skill-dir>` is this skill's folder. Use `--format tsv` for the rows.
+   It reads Markdown fences only, never prints matched text, and flags
    candidates you must confirm. List example directories of plain source files by hand, and add each file's last-commit
    date with `git log -1 --format=%cs -- <file>`. The step is done when you can state the corpus size as a count.
 2. Triage with ROT, then assign each sample a tier.

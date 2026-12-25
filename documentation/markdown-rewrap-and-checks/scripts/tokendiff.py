@@ -41,7 +41,7 @@ try:
 except ImportError as error:  # a runner that ignored the inline script metadata above
     print(f"tokendiff.py: error: cannot import a required package: {error}", file=sys.stderr)
     print(
-        "hint: run it as `uv run scripts/tokendiff.py`, which installs the dependencies",
+        "hint: run it as `uv run <skill-dir>/scripts/tokendiff.py`, which installs the dependencies",
         file=sys.stderr,
     )
     sys.exit(2)
@@ -132,8 +132,8 @@ def build_argument_parser() -> argparse.ArgumentParser:
         description="Prove that moving, merging or splitting Markdown documents dropped no words: report each "
         "word token the destination files have fewer occurrences of than the source files.",
         epilog="example:\n"
-        "  uv run scripts/tokendiff.py --from docs/old-guide.md --to docs/guide.md docs/reference.md "
-        "--ignore-file /tmp/deleted-words.txt\n"
+        "  uv run <skill-dir>/scripts/tokendiff.py --from docs/old-guide.md --to docs/guide.md docs/reference.md "
+        "--ignore-file <scratch-folder>/deleted-words.txt\n"
         "\n"
         "Prints `token: lost N of M` per lost token. Exits 0 when nothing is lost, 1 when anything is lost, "
         "2 on a usage or file error.",

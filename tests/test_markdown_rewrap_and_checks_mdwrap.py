@@ -407,7 +407,7 @@ class MdwrapTests(ScriptTestCase):
         result = subprocess.run([sys.executable, "-c", program], check=False, capture_output=True, text=True)
         self.assertEqual(result.returncode, EXIT_ERROR)
         self.assertIn("mdwrap: error: cannot import a required package", result.stderr)
-        self.assertIn("uv run scripts/mdwrap.py", result.stderr)
+        self.assertIn("uv run <skill-dir>/scripts/mdwrap.py", result.stderr)
         self.assertIn("pip install markdown-it-py mdit-py-plugins", result.stderr)
 
     def test_the_script_declares_its_dependencies_inline(self) -> None:

@@ -73,10 +73,11 @@ borderline, say so and give both readings. Check thresholds and new criteria in
 ### Measure Contrast
 
 Compute every contrast ratio before you state or rely on one. Grey pairs look stronger than they measure, so a
-ratio judged by eye is a guess. Run the bundled script from this skill's directory:
+ratio judged by eye is a guess.
+Run the bundled script from the project root, where `<skill-dir>` is this skill's folder.
 
 ```sh
-python3 scripts/contrast.py FOREGROUND BACKGROUND [BACKGROUND ...]
+python3 "<skill-dir>/scripts/contrast.py" FOREGROUND BACKGROUND [BACKGROUND ...]
 ```
 
 For text over an image or a gradient, pass each colour the text crosses as another background; the worst ratio

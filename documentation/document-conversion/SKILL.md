@@ -23,8 +23,7 @@ clean conversion is not evidence that nothing was lost.
 - **MarkItDown**: a Python library and CLI covering everything anydoc does not: images, audio, URLs,
   YouTube, Wikipedia, RSS, Outlook, ZIP, plus an MCP server and Azure extraction.
 
-Paths written as `<skill-root>/…` resolve to this skill's own directory, wherever the agent loaded it from.
-Resolve it before running a bundled script; a bare `scripts/…` path only works from inside that directory.
+Run bundled scripts from the project root, where `<skill-dir>` is this skill's folder.
 
 ## Choose the Converter
 
@@ -97,7 +96,7 @@ Check for an existing install and use it when it satisfies the task:
 
 ```bash
 markitdown --version
-python3 <skill-root>/scripts/inspect-installation.py
+python3 <skill-dir>/scripts/inspect-installation.py
 ```
 
 `inspect-installation.py` reports both converters and runs with neither present. When no suitable MarkItDown
@@ -190,14 +189,14 @@ every other interpreter. Derive the one that can import it from the console scri
 `references/markitdown_setup.md` shows:
 
 ```bash
-python <skill-root>/scripts/batch-convert.py documents/ markdown/ \
+python <skill-dir>/scripts/batch-convert.py documents/ markdown/ \
   --recursive --extensions .pdf .docx .pptx .xlsx --manifest markdown/manifest.json
 ```
 
 Existing outputs are skipped unless `--overwrite` is given. Plugins stay disabled unless `--plugins` is set,
 and audio formats that can invoke external transcription require `--allow-external-services`.
 
-`scripts/convert-literature.py` converts a PDF collection with YAML front-matter provenance and can organize
+`<skill-dir>/scripts/convert-literature.py` converts a PDF collection with YAML front-matter provenance and can organize
 output by a year inferred from filenames such as `Smith_2025_Title.pdf`. Recipes are in
 `references/workflows.md`.
 

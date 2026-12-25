@@ -76,8 +76,10 @@ for `CHANGELOG.md`, the settled format; skip whatever the repository already ans
 
 Each step ends on its stated result. Do not start the next step before it holds.
 
-1. **Collect the raw material.** In a repository, run `scripts/collect-release-material.sh --from <ref> --to <ref>`
-   (omit both for the latest tag to `HEAD`). Otherwise take a pasted log, an exported ticket list, or the user's
+1. **Collect the raw material.** In a repository, run this from the project root.
+   Use `<skill-dir>` for this skill's folder.
+   `bash "<skill-dir>/scripts/collect-release-material.sh" --from <ref> --to <ref>`.
+   Omit both flags for the latest tag to `HEAD`. Otherwise take a pasted log, an exported ticket list, or the user's
    description. Say which mode you use, because verification strength depends on it. Done when you hold the commits,
    the pull request titles and bodies, and the diff, or have named which of them you lack.
 2. **Reduce to the net diff.** Collapse fixup, revert, and follow-up commits into the surviving outcome. A commit that

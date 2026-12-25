@@ -12,7 +12,8 @@ Mechanical rewrites and checks for Markdown files, each one a command with a ver
 Markdown and before the repository's own hooks. Wording belongs to `plain-language-writing`, document structure to
 `writing-documentation`, and Mermaid blocks to `mermaid-diagrams`, which carries their render check.
 
-Run each bundled script from this skill's directory with `uv run`, which installs the Markdown parser the script
+Run each bundled script from the project root, where `<skill-dir>` is this skill's folder.
+Use `uv run`, which installs the Markdown parser the script
 declares; plain `python3` works only where `markdown-it-py` and `mdit-py-plugins` are installed. Read a script's
 `--help` before its first call. Each prints one finding per line as `path:line: message`, and exits 0 when it finds
 nothing, 1 when it finds something, and 2 on a usage error or a missing dependency.
@@ -27,8 +28,8 @@ editors that trim whitespace. Where a repository already soft-wraps, keep its co
 Pass `--soft` in a soft-wrapping repository; without it, the script writes hard breaks.
 
 ```bash
-uv run scripts/mdwrap.py docs/guide.md            # list the paragraphs it would rewrap
-uv run scripts/mdwrap.py --write docs/guide.md    # rewrap them in place
+uv run "<skill-dir>/scripts/mdwrap.py" docs/guide.md            # list the paragraphs it would rewrap
+uv run "<skill-dir>/scripts/mdwrap.py" --write docs/guide.md    # rewrap them in place
 ```
 
 Set `--width` to the repository's line limit, such as markdownlint's `line_length`; it defaults to 120. A line counts
@@ -77,11 +78,11 @@ Run it after moving or renaming a file, and after changing a heading. The check 
 
 Converting inline links to reference-style links rewrites every link's source, so a destination, a fragment, or a
 link's text can change unseen. Give `reflinks.py` each file's version from before the conversion and the version
-after; it never runs Git, so produce the old version yourself:
+after; it never runs Git, so produce the old version yourself. Use `<scratch-folder>` for this task's temporary files.
 
 ```bash
-git show HEAD:docs/guide.md > /tmp/guide-old.md
-uv run scripts/reflinks.py /tmp/guide-old.md docs/guide.md
+git show HEAD:docs/guide.md > "<scratch-folder>/guide-old.md"
+uv run "<skill-dir>/scripts/reflinks.py" "<scratch-folder>/guide-old.md" docs/guide.md
 ```
 
 It reports each link lost or added, each definition nothing uses, and each `[label]` with no definition, which
@@ -95,9 +96,10 @@ word tokens in the source files and the destination files, skipping code blocks,
 destinations, and lists every token the destination has fewer of:
 
 ```bash
-git show HEAD:docs/install.md > /tmp/install.md
-git show HEAD:docs/upgrade.md > /tmp/upgrade.md
-uv run scripts/tokendiff.py --from /tmp/install.md /tmp/upgrade.md --to docs/setup.md
+git show HEAD:docs/install.md > "<scratch-folder>/install.md"
+git show HEAD:docs/upgrade.md > "<scratch-folder>/upgrade.md"
+uv run "<skill-dir>/scripts/tokendiff.py" \
+  --from "<scratch-folder>/install.md" "<scratch-folder>/upgrade.md" --to docs/setup.md
 ```
 
 Account for every lost token: restore it, or confirm that its loss was deliberate, such as a removed duplicate or
@@ -111,8 +113,8 @@ continuation, a Unicode symbol swapped for an ASCII look-alike, lost trailing wh
 `tokendiff.py` skips code blocks, so run `codeblocks.py` on the version before and the version after:
 
 ```bash
-git show HEAD:docs/guide.md > /tmp/guide-old.md
-uv run scripts/codeblocks.py /tmp/guide-old.md docs/guide.md
+git show HEAD:docs/guide.md > "<scratch-folder>/guide-old.md"
+uv run "<skill-dir>/scripts/codeblocks.py" "<scratch-folder>/guide-old.md" docs/guide.md
 ```
 
 It compares every fenced and indented block byte for byte, fence lines included, and reports each changed,

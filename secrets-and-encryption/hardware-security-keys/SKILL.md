@@ -66,10 +66,10 @@ agent plans, writes the commands, reads the results, verifies, and records. Most
 ### The Witnessed Log
 
 Give the operator one copy-pasteable block that opens a recorded shell, runs the step, and closes it. Put the log in
-an untracked working folder, such as the task's scratch folder:
+`<scratch-folder>`, the task's untracked temporary folder.
 
 ```bash
-script -q -f -a <work-dir>/<step>.log
+script -q -f -a <scratch-folder>/<step>.log
 <commands>
 exit
 ```

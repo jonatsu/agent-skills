@@ -68,12 +68,14 @@ uv run mypy src/          # use the project's own package path
 staged files, so mypy analyses a different program than a full run does: it cannot see an unstaged caller, and
 it reports errors that disappear on the next full check.
 
+Use `<package-path>` for the project's Python package path.
+
 ```yaml
   - repo: local
     hooks:
       - id: mypy
         name: mypy
-        entry: uv run mypy src/
+        entry: uv run mypy "<package-path>"
         language: system
         types: [python]
         pass_filenames: false

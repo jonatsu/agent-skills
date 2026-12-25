@@ -50,6 +50,8 @@ ARM Thumb decoder smoke test does not establish discovery of every ARM/Thumb tra
 
 ## Discover and export evidence
 
+Use `<export-folder>` for this run's evidence.
+
 Start with exported symbols, entry points, or a justified address. Use `af @ address` for focused function analysis and\
 `aa` when expanding symbol and entry-point coverage. Inspect `aflj`, `afij`, instruction bytes, and graph edges to\
 verify function boundaries. Follow incoming references and data registrations when tracing callers or function-pointer\

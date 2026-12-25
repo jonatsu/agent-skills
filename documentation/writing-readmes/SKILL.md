@@ -68,8 +68,9 @@ Never judge from memory of what good READMEs look like.
 
 1. Read the README in full and note where you got confused. Your first-read confusion is the nearest thing you have to
    a cold reader.
-2. Run `bash scripts/readme-audit.sh <repository-root or README file>`, with the path relative to this skill's
-   folder. It reports a shadowed copy, size, the heading tree, words before the first code block, badges, images
+2. From the project root, run `bash "<skill-dir>/scripts/readme-audit.sh" <repository-root or README file>`,
+   where `<skill-dir>` is this skill's folder. It reports a shadowed copy, size, the heading tree, words before the
+   first code block, badges, images
    without alt text, raw HTML, broken relative links, leftover placeholders, and a hand-written contents list. It
    reports facts. A section count of 25 is a question to answer, not a verdict.
 3. Read the repository around the README: manifests for the real runtime requirements, the licence file, recent commit

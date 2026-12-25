@@ -36,12 +36,12 @@ probe longer than one line, write a script and mount its directory read-only wit
 ## See What a Package Would Install
 
 `apt-get install -s` simulates an install: it prints one `Inst` line per package and changes nothing. Count the lines,
-and search them for the libraries the image should not carry:
+and search them for the libraries the image should not carry. Use `<scratch-folder>` for this task's temporary files.
 
 ```sh
-apt-get install -s --no-install-recommends <pkg> > sim.txt
-grep -c '^Inst' sim.txt
-awk '/^Inst/{print $2}' sim.txt | grep -E 'libx11|libxcb|wayland|libgtk|libqt'
+apt-get install -s --no-install-recommends <pkg> > "<scratch-folder>/sim.txt"
+grep -c '^Inst' "<scratch-folder>/sim.txt"
+awk '/^Inst/{print $2}' "<scratch-folder>/sim.txt" | grep -E 'libx11|libxcb|wayland|libgtk|libqt'
 ```
 
 `apt-cache depends <pkg>` shows the split. `Depends:` lines are mandatory, and `Recommends:` lines are the ones
@@ -122,9 +122,10 @@ source, which needs a compiler and headers. Find those requirements before a bui
 with wheels only:
 
 ```sh
-python3 -m venv /tmp/venv
+python3 -m venv "<scratch-folder>/venv"
 for req in $(sed 's/ //g' requirements.txt); do
-  /tmp/venv/bin/pip download -q --no-deps --only-binary=:all: -d /tmp/wheels "$req" > /dev/null 2>&1 \
+  "<scratch-folder>/venv/bin/pip" download -q --no-deps --only-binary=:all: \
+    -d "<scratch-folder>/wheels" "$req" > /dev/null 2>&1 \
     || echo "no wheel: $req"
 done
 ```
@@ -172,11 +173,11 @@ Test builds leave images, intermediate layers, and stopped containers, and Podma
 build containers:
 
 ```sh
-podman images -a -q --no-trunc | sort -u > images-before.txt
-podman ps -a --external -q --no-trunc | sort -u > containers-before.txt
+podman images -a -q --no-trunc | sort -u > "<scratch-folder>/images-before.txt"
+podman ps -a --external -q --no-trunc | sort -u > "<scratch-folder>/containers-before.txt"
 # ... test builds ...
-comm -13 images-before.txt <(podman images -a -q --no-trunc | sort -u)
-comm -13 containers-before.txt <(podman ps -a --external -q --no-trunc | sort -u)
+comm -13 "<scratch-folder>/images-before.txt" <(podman images -a -q --no-trunc | sort -u)
+comm -13 "<scratch-folder>/containers-before.txt" <(podman ps -a --external -q --no-trunc | sort -u)
 ```
 
 A new ID may belong to other work on the host, so inspect its tags, architecture, and creation time before removing it.

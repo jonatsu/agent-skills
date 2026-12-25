@@ -96,8 +96,8 @@ Check the files from the project root with `python3 <skill-dir>/scripts/check-sv
 where `<skill-dir>` is this skill's folder. It exits 1 and names each problem: markup that does not parse, a missing
 size or `viewBox`, a broken accessible-figure contract, a duplicate ID, or anything that breaks self-containment.
 
-Then render the checked SVG as an image, the way a document shows it, into the project's scratch folder, such as
-`.scratch/`, or another place the project agreed, never beside the diagram:
+Then render the checked SVG as an image, the way a document shows it, into `<scratch-folder>`, the task's temporary
+folder that the project agreed, never beside the diagram:
 `python3 <skill-dir>/scripts/check-svg.py preview <file.svg> <scratch-folder>/preview.png`. Open the PNG and look for
 each of these: text under 12px, crowded, or touching a line or other text; a label away from its connector; a
 connector that crosses a box it does not attach to or ends in empty space; connectors stacked on each other; uneven

@@ -17,7 +17,9 @@ Portable is the default when `metadata.scope` is absent. Portable skills:
 
 - may require a tool intrinsic to their purpose;
 - declare material runtime requirements in `compatibility`;
-- refer to bundled files with relative paths from the skill root;
+- use relative links to bundled files and `<skill-dir>` for this skill's folder in commands;
+- use `<scratch-folder>` for the project's temporary folder for the task;
+- define each path placeholder at its first use;
 - make no assumptions about surrounding paths, configuration, installed tools, clients, or repository
   conventions;
 - check optional surrounding tools before using them; and
@@ -32,8 +34,9 @@ A bundled script ships to machines that have never seen the repository it was wr
 script MUST run from its deployed location with nothing around it but its own package**. The deployment copies the skill
 directory; everything outside it is gone.
 
-- **Resolve paths from the script's own location or from its arguments.** Reaching a sibling inside the same package is
-  correct; walking upward out of the package is not. Take the target directory or file as a command-line argument.
+- **Run bundled scripts from the project root.** Resolve paths from the script's own location or its arguments.
+  Reaching a sibling inside the same package is correct; walking upward out of the package is not.
+  Take the target directory or file as a command-line argument.
   Discovery by climbing parents or by shelling out to a version-control tool is incorrect.
 - **Declare dependencies in the script itself.** Restrict it to the standard library and say so in its module
   docstring. Otherwise carry PEP 723 inline script metadata so a runner resolves them on the spot. Never assume the

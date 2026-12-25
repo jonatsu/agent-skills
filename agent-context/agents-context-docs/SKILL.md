@@ -131,7 +131,8 @@ was not deliberately superseded. Verify referenced paths and commands, link targ
 generated-content boundaries, and the absence of placeholders. Use a fresh or reload-capable session when live
 loading verification is available; otherwise state the limitation.
 
-Then run `scripts/check-agent-context.py <repository-root>`. Resolve every failing finding, and review each advisory
+Then run `python3 "<skill-dir>/scripts/check-agent-context.py" .` from the project root,
+where `<skill-dir>` is this skill's folder. Resolve every failing finding, and review each advisory
 warning. An `area` warning appears only when the root file is over its budget. It names each top-level directory the
 root describes on three or more lines, largest first. Move the largest until the root fits, or state why those lines are
 orientation. The warning counts lines that name a path, so treat it as a candidate: read those lines, and move only the

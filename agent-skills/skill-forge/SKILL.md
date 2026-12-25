@@ -12,7 +12,7 @@ metadata:
 Build and judge Agent Skills. A good skill is the smallest package that reliably changes agent behavior for
 its task, and both modes below serve that one standard.
 
-`<skill-forge-root>` in any command means this skill's directory.
+`<skill-dir>` is this skill's folder.
 
 ## Choose the Mode
 
