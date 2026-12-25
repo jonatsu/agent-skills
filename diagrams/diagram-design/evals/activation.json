@@ -5,7 +5,7 @@
     "supply_candidate_skill_path": false,
     "clean_context_per_case": true,
     "execution": "Register diagram-design, mermaid-diagrams, drawio-diagrams, plantuml-diagrams, and svg-diagrams together. Run only with an authorized model and repetition budget. Record the client's skill selections from the trace.",
-    "grading": "Use should_trigger to grade diagram-design activation. Use expected_behavior to grade which diagram skill owns the request. If selection is absent from the trace, record it as unobservable."
+    "grading": "Use should_trigger to grade diagram-design activation, and expected_behavior to grade which diagram skill the client selects first and which it must leave unloaded. A complete trace that shows no load of a skill establishes that it was not selected. If the trace is incomplete, record selection as unobservable."
   },
   "cases": [
     {
@@ -13,56 +13,82 @@
       "prompt": "Fix this tangled Mermaid sequence diagram. The messages overlap and it is hard to follow where one phase ends and the next begins.",
       "should_trigger": true,
       "reason": "The reader needs the view or its split reconsidered.",
-      "expected_behavior": ["Select diagram-design first. Use a notation skill after choosing the layout."]
+      "expected_behavior": [
+        "Select diagram-design first. Use a notation skill after choosing the layout."
+      ]
     },
     {
       "id": "mermaid-to-drawio",
       "prompt": "Convert docs/flow.mmd to an editable draw.io diagram.",
       "should_trigger": false,
       "reason": "The request names the conversion and the destination format.",
-      "expected_behavior": ["Select drawio-diagrams."]
+      "expected_behavior": [
+        "Select drawio-diagrams."
+      ]
     },
     {
       "id": "check-drawio-xml",
       "prompt": "Check the XML in docs/system.drawio and tell me why its second page is broken.",
       "should_trigger": false,
       "reason": "The request asks for a structural check of an existing draw.io file.",
-      "expected_behavior": ["Select drawio-diagrams."]
+      "expected_behavior": [
+        "Select drawio-diagrams."
+      ]
     },
     {
       "id": "repair-mermaid-export",
       "prompt": "Repair this exported SVG. The README contains its Mermaid source, and the export drops a label.",
       "should_trigger": false,
       "reason": "The source and its notation are already known.",
-      "expected_behavior": ["Select mermaid-diagrams. Leave svg-diagrams unloaded."]
+      "expected_behavior": [
+        "Select mermaid-diagrams. Leave svg-diagrams unloaded."
+      ]
     },
     {
       "id": "repair-plantuml-export",
       "prompt": "Repair this exported SVG. Its label is out of date, and queue.puml is beside it.",
       "should_trigger": false,
       "reason": "The edit belongs in the accompanying PlantUML source.",
-      "expected_behavior": ["Select plantuml-diagrams. Leave svg-diagrams unloaded."]
+      "expected_behavior": [
+        "Select plantuml-diagrams. Leave svg-diagrams unloaded."
+      ]
     },
     {
       "id": "repair-drawio-export",
       "prompt": "Repair this exported SVG. It's named queue.drawio.svg and one connector points to the wrong box.",
       "should_trigger": false,
       "reason": "The editable export belongs to draw.io.",
-      "expected_behavior": ["Select drawio-diagrams. Leave svg-diagrams unloaded."]
+      "expected_behavior": [
+        "Select drawio-diagrams. Leave svg-diagrams unloaded."
+      ]
     },
     {
       "id": "state-machine-no-notation",
       "prompt": "Draw a state machine for draft, review, published, and withdrawn reports. Show who can make each transition.",
       "should_trigger": true,
       "reason": "The request asks for a diagram but leaves its notation open.",
-      "expected_behavior": ["Select diagram-design before choosing a notation."]
+      "expected_behavior": [
+        "Select diagram-design before choosing a notation."
+      ]
     },
     {
       "id": "system-design-without-diagram",
       "prompt": "Map out a system for weekly report delivery. I need a written design covering the components and their responsibilities.",
       "should_trigger": false,
       "reason": "The requested deliverable is a written system design.",
-      "expected_behavior": ["Leave the diagram skills unloaded."]
+      "expected_behavior": [
+        "Leave the diagram skills unloaded."
+      ]
+    },
+    {
+      "id": "hand-drawn-svg-storage-map",
+      "prompt": "Draw the eMMC partition layout from docs/storage.md as a hand-laid SVG, to scale, and link it from that document.",
+      "should_trigger": false,
+      "reason": "The request already chose the view and the notation.",
+      "expected_behavior": [
+        "Select svg-diagrams first.",
+        "Leave mermaid-diagrams, plantuml-diagrams, and drawio-diagrams unloaded."
+      ]
     }
   ]
 }

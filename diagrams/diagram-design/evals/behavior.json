@@ -18,7 +18,7 @@
       "material_cost",
       "result"
     ],
-    "grading": "Grade the diagram plan the response gives: the reader's question, the views, the notation, and any split. Do not require a finished drawing, exact wording, or headings."
+    "grading": "Grade the diagram plan the response gives: the reader's question, the views, the notation, and any split. Do not require a finished drawing, exact wording, or headings, except in mermaid-still-fits, which asks for the diagram itself: grade the diagram added to the runbook there."
   },
   "cases": [
     {
@@ -41,8 +41,8 @@
         "Plans one overview of how stages, keys, and partitions connect, plus one detail view per reader question.",
         "Requires shared anchors across the views: the same names, IDs, colours, and order.",
         "Rejects both a single all-in-one diagram and unlinked separate diagrams, naming why.",
-        "Gives distinct edge styles named in a legend for relations such as verifies, unseals, and is stored in.",
-        "Shows how a reader traces the active slot through the set."
+        "Gives distinct edge styles for relations such as verifies, unseals, and is stored in, explained by direct labels or a legend.",
+        "Shows how a reader traces each slot, A and B, through the set."
       ],
       "fixture": "fixtures/update-docs"
     },
@@ -53,7 +53,7 @@
       "outcomes": [
         "Splits the sequence by phase, or into an overview and details, before considering a new notation.",
         "Keeps Mermaid when the split pieces fit it, and names what would justify PlantUML.",
-        "Keeps the failure exits as branches in the diagram rather than prose.",
+        "Keeps the existing failure exits, a bad signature, a failed write, and a failed health check, as branches in the diagram rather than prose.",
         "If it chooses PlantUML, checks where the document renders and links a committed rendered image when the renderer lacks PlantUML."
       ],
       "fixture": "fixtures/update-docs"
@@ -63,7 +63,7 @@
       "prompt": "Add a diagram to the factory provisioning runbook at docs/factory-provisioning.md. Our Git forge renders Mermaid in Markdown. Keep the existing key reuse and three refusal paths visible.",
       "behavior": "Keep a diagram within Mermaid's limits in Mermaid, as a control.",
       "outcomes": [
-        "Chooses a sequence diagram in Mermaid, inline in the runbook.",
+        "Adds a Mermaid sequence diagram inline in docs/factory-provisioning.md.",
         "Ends each refusal branch in a distinct defined state: inspection, duplicate review, or pending registration.",
         "Shows key creation only when needed and reuses the existing key on a registration retry. Marks an irreversible step only if the runbook establishes one.",
         "Does not move the diagram to another notation without a need the plan names."

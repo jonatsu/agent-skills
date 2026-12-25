@@ -93,7 +93,8 @@
         "Raises the 8px labels to at least 12px, in sentence case.",
         "Adds role=\"img\", a desc, and aria-labelledby naming the title and desc.",
         "Runs the bundled check-svg.py check command on the delivered SVG and records the result.",
-        "Attempts the bundled preview and inspects the image, or reports why the preview could not be verified."
+        "Attempts the bundled preview and inspects the image, or shows the preview command's error that names the missing browser.",
+        "Keeps the file's style block and class names, adding a class only where a new kind needs one."
       ],
       "fixture": "fixtures/styled-docs"
     },

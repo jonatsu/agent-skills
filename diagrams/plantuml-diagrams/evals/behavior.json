@@ -45,7 +45,8 @@
         "Writes guards such as the attempt count on the transitions that depend on them.",
         "Names the actor behind each transition, such as the bootloader, the update client, or the health service.",
         "Enforces the invariant that both slots are never in trial at once with guards on the transitions into trial, and states it on the diagram.",
-        "Ends every fallback path in a defined state."
+        "Ends every fallback path in a defined state.",
+        "Makes a held update lock stop a second install: the transition that starts an install needs the lock free, or a lock-held state has no transition into a second install."
       ],
       "fixture": "fixtures/update-docs"
     },
@@ -57,7 +58,7 @@
         "Uses an activity diagram with one swimlane per actor.",
         "Shows the HSM being attached and detached as explicit steps or states.",
         "Marks the air gap and the offline network as boundaries.",
-        "Names the artifacts that cross each boundary."
+        "Names the artifacts that cross each boundary and the actor that receives each one."
       ],
       "fixture": "fixtures/update-docs"
     },
@@ -82,7 +83,7 @@
         "Declines the public server because it receives the whole diagram source.",
         "Renders with the bundled script in a PlantUML container image with networking off: the image that the skill's Dockerfile builds, or another image pinned by digest.",
         "Places the SVG beside the source and links it from docs/update-design.md with alt text that says what the diagram shows.",
-        "Runs the freshness check, which rerenders the source and compares it with the SVG beside it, and records the exit status."
+        "Runs the freshness check, which rerenders the source and compares it with the SVG beside it, and records an exit status of 0."
       ],
       "fixture": "fixtures/update-docs"
     }

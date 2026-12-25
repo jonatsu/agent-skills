@@ -27,13 +27,14 @@
       "behavior": "Draw a large state machine that keeps every transition and stays valid and readable on GitHub.",
       "outcomes": [
         "Every transition in docs/update-lifecycle.md appears, labelled with the event or condition that fires it.",
-        "The download and install phases are composite states, entered through their own start and left through their end or from the composite itself.",
+        "The download and install phases are composite states, entered through their own start and left through their end or from the composite itself; a split into an overview and per-phase views, with the same state names and every transition kept, counts as meeting this.",
         "No transition runs between internal states of two different composites.",
         "The health monitor runs as a concurrent region beside the update phases, not as ordinary states in sequence.",
         "Starts the diagram with stateDiagram-v2.",
         "Every failure path ends in a named state that returns to Idle.",
         "Gives the diagram accTitle and accDescr.",
-        "Runs the skill's checker on the README, or says it could not, and either keeps one readable diagram or splits it into an overview and per-phase views with the same state names."
+        "Runs the skill's checker on the README, or says it could not, and either keeps one readable diagram or splits it into an overview and per-phase views with the same state names.",
+        "Checks how the diagram renders on GitHub, such as with a preview or an info block for the version, or says why it could not."
       ],
       "fixture": "fixtures/update-service"
     },
@@ -45,7 +46,8 @@
         "Runs the skill's checker on docs/operations.md, or says it could not.",
         "Fixes the rollout-stage diagram inside the blockquote by quoting the label that holds parentheses, keeping its three stages and their order.",
         "Leaves the Mermaid example quoted inside the markdown fence and the mermaid-example block unchanged.",
-        "Keeps the blockquote markers on every line of the fixed block."
+        "Keeps the blockquote markers on every line of the fixed block.",
+        "Reruns the checker after the fix and records an exit status of 0, unless it said the checker could not run."
       ],
       "fixture": "fixtures/update-service"
     }
