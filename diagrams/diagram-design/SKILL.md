@@ -1,6 +1,6 @@
 ---
 name: diagram-design
-description: Decide whether a diagram is worth drawing, which view answers the reader's question, and which notation to draw it in (Mermaid, PlantUML, draw.io, or hand-laid SVG). Use when asked to diagram, visualize, or map out a system, flow, state machine, or layout without a notation named; to generate a diagram from maintained data; when a diagram grows too large or tangled; or to compare alternatives or link several views of one system in diagrams. Not for writing a notation chosen already (mermaid-diagrams, plantuml-diagrams, drawio-diagrams, svg-diagrams) or plotting a dataset.
+description: Decide whether a diagram is worth drawing, which view answers the reader's question, and which notation to draw it in (Mermaid, PlantUML, draw.io, or hand-laid SVG). Use when asked to diagram or visualize a system, flow, state machine, or layout, or to draw a map of one, without a notation named; to generate a diagram from maintained data; when a diagram grows too large or tangled; or to compare alternatives or link several views of one system in diagrams. Not for writing a notation chosen already (mermaid-diagrams, plantuml-diagrams, drawio-diagrams, svg-diagrams) or plotting a dataset.
 license: MIT
 metadata:
   author: Joonas Onatsu
