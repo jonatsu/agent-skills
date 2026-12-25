@@ -1,0 +1,6 @@
+flowchart LR
+    Offer[Server offers update] --> Download[Device downloads image]
+    Download --> Verify{Signature valid?}
+    Verify -->|Yes| Write[Write inactive slot]
+    Verify -->|No| Reject[Reject update]
+    Write --> Reboot[Reboot into new slot]

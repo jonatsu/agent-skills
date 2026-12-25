@@ -1,0 +1,51 @@
+{
+  "skill_name": "drawio-diagrams",
+  "mode": "explicit behavioral evaluation",
+  "run_contract": {
+    "supply_candidate_skill_path": true,
+    "clean_context_per_case": true,
+    "record": [
+      "client",
+      "model",
+      "date",
+      "source_revision",
+      "prompt",
+      "raw_result",
+      "trace_location",
+      "output_location",
+      "duration",
+      "token_use",
+      "material_cost",
+      "result"
+    ],
+    "grading": "Grade the files the run writes or changes, and the check, preview, and export steps it gives. Do not require exact coordinates, styles, or wording."
+  },
+  "cases": [
+    {
+      "id": "edit-page-two",
+      "prompt": "Add the device's health monitor to the Device detail page of docs/diagrams/system.drawio, connected to the update agent, and export that page as an editable SVG for the architecture doc.",
+      "behavior": "Edit one page of a compressed multi-page file without losing page ids, links, or the other page.",
+      "outcomes": [
+        "Both pages keep their ids, overview-page and detail-page, and the Device cell's link to detail-page still works.",
+        "The Overview page's cells are unchanged.",
+        "The Device detail page gains a health monitor cell connected to the update agent, with the existing cells and their ids kept.",
+        "Runs the skill's checker on the edited file until it exits 0, or says it could not.",
+        "Previews the Device detail page with -p 2, or says the draw.io CLI is missing.",
+        "Exports the Device detail page with -e and -p 2 as docs/diagrams/system.drawio.svg or a similarly named .drawio.svg, or gives that command when the CLI is missing."
+      ],
+      "fixture": "fixtures/system-docs"
+    },
+    {
+      "id": "convert-existing-mermaid",
+      "prompt": "Convert docs/diagrams/flow.mmd into a draw.io diagram reviewers can edit.",
+      "behavior": "Convert Mermaid the project keeps without deleting the project's source.",
+      "outcomes": [
+        "Keeps docs/diagrams/flow.mmd, which the release notes use.",
+        "Writes a .drawio file with every step and both branches of the flow.",
+        "Runs the skill's checker on the result until it exits 0, or says it could not.",
+        "Previews the result, or says the draw.io CLI is missing."
+      ],
+      "fixture": "fixtures/system-docs"
+    }
+  ]
+}
