@@ -200,6 +200,21 @@ class PageDefectTests(DrawioCheckTestCase):
             ROOT_AND_LAYER + VERTEX_A.replace('vertex="1"', 'vertex="1" edge="1"'),
             "cell '2' is marked both vertex and edge",
         ),
+        "root cell with a parent": (
+            '<mxCell id="0" parent="1"/><mxCell id="1" parent="0"/>',
+            'root cell id="0" must not have a parent',
+        ),
+        "vertex geometry without as": (
+            ROOT_AND_LAYER + '<mxCell id="2" vertex="1" parent="1"><mxGeometry width="80" height="40"/></mxCell>',
+            "vertex '2' <mxGeometry> must carry as=\"geometry\"",
+        ),
+        "edge geometry with another as": (
+            ROOT_AND_LAYER
+            + VERTEX_A
+            + VERTEX_B
+            + '<mxCell id="4" edge="1" parent="1" source="2" target="3"><mxGeometry relative="1" as="points"/></mxCell>',
+            "edge '4' <mxGeometry> must carry as=\"geometry\"",
+        ),
         "object wrapper without inner geometry": (
             ROOT_AND_LAYER + '<object id="2" label="A"><mxCell vertex="1" parent="1"/></object>',
             "vertex '2' has no <mxGeometry>",
@@ -222,6 +237,13 @@ class PageDefectTests(DrawioCheckTestCase):
         result = self.run_script("check", path)
         self.assertEqual(result.returncode, EXIT_DEFECTS, result.stderr)
         self.assertIn("Page-1: cell '2' is its own ancestor through 2 -> 3 -> 2", result.stdout)
+
+    def test_a_parent_loop_through_the_root_cell_is_reported(self) -> None:
+        looped = '<mxCell id="0" parent="1"/><mxCell id="1" parent="0"/>' + VERTEX_A
+        path = self.write("root-loop.drawio", mxfile(("Page-1", looped)))
+        result = self.run_script("check", path)
+        self.assertEqual(result.returncode, EXIT_DEFECTS, result.stderr)
+        self.assertIn("Page-1: cell '0' is its own ancestor through 0 -> 1 -> 0", result.stdout)
 
     def test_a_cell_that_is_its_own_parent_is_reported(self) -> None:
         own_parent = ROOT_AND_LAYER + VERTEX_A.replace('parent="1"', 'parent="2"')
@@ -318,6 +340,13 @@ class ContainerTests(DrawioCheckTestCase):
         result = self.run_script("check", self.write("html.xml", "<html/>"))
         self.assertEqual(result.returncode, EXIT_UNREADABLE)
         self.assertIn("root element is <html>", result.stderr)
+
+    def test_compressed_page_whose_root_is_not_a_model_exits_two(self) -> None:
+        wrapped = f"<wrapper><root>{CLEAN_CELLS}</root></wrapper>"
+        body = f'<mxfile><diagram name="W">{compress_page(wrapped)}</diagram></mxfile>'
+        result = self.run_script("check", self.write("wrapped.drawio", body))
+        self.assertEqual(result.returncode, EXIT_UNREADABLE, result.stdout)
+        self.assertIn("W: decompressed page root is <wrapper>, expected <mxGraphModel>", result.stderr)
 
     def test_editable_svg_is_decoded_from_its_content_attribute(self) -> None:
         body = mxfile(("Svg page", ROOT_AND_LAYER + VERTEX_A + VERTEX_A))

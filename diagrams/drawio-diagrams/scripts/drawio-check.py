@@ -148,6 +148,8 @@ def read_file(path: Path) -> DiagramFile:
                 model = ET.fromstring(decompress_page(encoded))
             except ET.ParseError as error:
                 raise DiagramReadError(f"{name}: decompressed page is not XML: {error}") from error
+            if model.tag != "mxGraphModel":
+                raise DiagramReadError(f"{name}: decompressed page root is <{model.tag}>, expected <mxGraphModel>")
         pages.append(Page(name, model, dict(diagram.attrib)))
     if not pages:
         raise DiagramReadError("<mxfile> holds no <diagram> page")
@@ -170,8 +172,11 @@ def page_defects(page: Page) -> list[str]:
             defects.append(f"id {cell_id!r} is used twice")
         else:
             ids[cell_id] = cell
-    if ROOT_LAYER_ID not in ids:
+    root_cell = ids.get(ROOT_LAYER_ID)
+    if root_cell is None:
         defects.append('root cell id="0" is missing')
+    elif _mx_cell(root_cell).get("parent") is not None:
+        defects.append('root cell id="0" must not have a parent')
     default_layer = ids.get(DEFAULT_LAYER_ID)
     if default_layer is None:
         defects.append('default layer id="1" is missing')
@@ -193,14 +198,17 @@ def _mx_cell(cell: ET.Element) -> ET.Element:
 
 
 def _parent_cycles(ids: dict[str, ET.Element]) -> list[str]:
-    """Report each cell whose chain of parents loops back on itself instead of reaching the root cell."""
+    """Report each cell whose chain of parents loops back on itself instead of ending at a cell with no parent.
+
+    The root cell is part of the walk, so a loop that runs through it is found too.
+    """
     parents = {cell_id: _mx_cell(cell).get("parent") for cell_id, cell in ids.items()}
-    reaches_root: set[str] = {ROOT_LAYER_ID}
+    ends_at_parentless: set[str] = set()
     defects: list[str] = []
     for start in parents:
         chain: list[str] = []
         current: str | None = start
-        while current is not None and current in parents and current not in reaches_root and current not in chain:
+        while current is not None and current in parents and current not in ends_at_parentless and current not in chain:
             chain.append(current)
             current = parents[current]
         if current is not None and current in chain:
@@ -208,7 +216,7 @@ def _parent_cycles(ids: dict[str, ET.Element]) -> list[str]:
             if loop[0] == start:
                 defects.append(f"cell {start!r} is its own ancestor through {' -> '.join([*loop, start])}")
         else:
-            reaches_root.update(chain)
+            ends_at_parentless.update(chain)
     return defects
 
 
@@ -223,6 +231,9 @@ def _cell_defects(cell_id: str, cell: ET.Element, ids: dict[str, ET.Element]) ->
         defects.append(f"cell {cell_id!r} names missing parent {parent!r}")
     is_vertex, is_edge = cell.get("vertex") == "1", cell.get("edge") == "1"
     geometry = cell.find("mxGeometry")
+    kind = "edge" if is_edge and not is_vertex else "vertex"
+    if (is_vertex or is_edge) and any(child.get("as") != "geometry" for child in cell.findall("mxGeometry")):
+        defects.append(f'{kind} {cell_id!r} <mxGeometry> must carry as="geometry"')
     if is_vertex and is_edge:
         defects.append(f"cell {cell_id!r} is marked both vertex and edge")
     if is_vertex and geometry is None:
