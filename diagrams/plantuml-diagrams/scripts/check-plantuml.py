@@ -2,9 +2,12 @@
 """Render PlantUML sources to SVG, or check that each committed SVG matches its source.
 
 Render the `<name>.puml` sources of each folder into a temporary folder, one renderer run per folder, and compare each
-result with the `<name>.svg` beside its source. Use a PlantUML container image, pinned by digest, with networking off
-and the sources mounted read-only; a tag-only image works but prints a warning. Alternatively, pass a local `plantuml`
-command with `--plantuml`. Uses only the Python standard library.
+result with the `<name>.svg` beside its source. Render in a container with networking off and the sources mounted
+read-only. By default the container runs the image that `container/Dockerfile`, beside this script's folder, builds as
+`localhost/plantuml-diagrams:<PlantUML version>-<revision>`; the script prints the build command when the image is
+missing. `--image` or `PLANTUML_IMAGE` names another image instead, best pinned by digest; a registry image pinned by
+tag only works but prints a warning. Alternatively, pass a local `plantuml` command with `--plantuml`. Uses only the
+Python standard library.
 
     check-plantuml.py check [options] PATH...    report missing, stale, and broken diagrams; exit 1 when any is found
     check-plantuml.py render [options] PATH...   write each source's SVG beside it
@@ -17,7 +20,7 @@ extra. `render` replaces each SVG atomically and refuses
 symbolic links at its destination.
 
 Exit status: 0 when every diagram is in sync or rendered, 1 when a diagram is named, missing, stale, extra, or does
-not render, 2 on a usage error or when no renderer can run.
+not render, 2 on a usage error or when no renderer can run, such as a missing container engine or bundled image.
 """
 
 from __future__ import annotations
@@ -38,6 +41,13 @@ from pathlib import Path
 SOURCE_SUFFIX = ".puml"
 OUTPUT_SUFFIX = ".svg"
 IMAGE_VARIABLE = "PLANTUML_IMAGE"
+# Tag of the image built from `container/Dockerfile`; its trailing number is that file's revision. Change the tag
+# whenever the Dockerfile changes in a way that can change an SVG.
+DEFAULT_IMAGE = "localhost/plantuml-diagrams:1.2026.10-1"
+LOCAL_IMAGE_PREFIX = "localhost/"
+CONTAINER_DIRECTORY = Path(__file__).resolve().parent.parent / "container"
+# Per engine, the arguments that succeed only when an image is in local storage.
+IMAGE_PRESENCE_COMMANDS = {"podman": ("image", "exists"), "docker": ("image", "inspect")}
 DIGEST_PINNED_IMAGE = re.compile(r"[^@\s]+@sha256:[0-9a-f]{64}")
 # A start line such as `@startuml`, `@startmindmap`, or `@startuml(id=x)`, with anything after the keyword captured.
 START_LINE = re.compile(r"\s*@start[a-z]+(?P<rest>.*)", re.IGNORECASE)
@@ -118,12 +128,10 @@ def choose_renderer(arguments: argparse.Namespace) -> Renderer:
     local: str | None = arguments.plantuml
     if local:
         return LocalRenderer(tuple(shlex.split(local)), timeout)
-    image: str | None = arguments.image or os.environ.get(IMAGE_VARIABLE)
-    if not image:
-        raise UsageError(f"no PlantUML image: pass --image or set {IMAGE_VARIABLE}")
+    image: str = arguments.image or os.environ.get(IMAGE_VARIABLE) or DEFAULT_IMAGE
     if image.startswith("-"):
         raise UsageError("PlantUML image must not start with '-', which the container engine would read as an option")
-    if not DIGEST_PINNED_IMAGE.fullmatch(image):
+    if not image.startswith(LOCAL_IMAGE_PREFIX) and not DIGEST_PINNED_IMAGE.fullmatch(image):
         print(
             f"check-plantuml: warning: image {image} is not pinned by digest, so the rendered SVGs may change when "
             + "the tag moves; pin it as name@sha256:<64 lowercase hex characters>",
@@ -133,7 +141,32 @@ def choose_renderer(arguments: argparse.Namespace) -> Renderer:
     engine = requested or next((name for name in ENGINES if shutil.which(name)), None)
     if engine is None or shutil.which(engine) is None:
         raise UsageError(f"no container engine found: install {' or '.join(ENGINES)}, or pass --plantuml")
+    if image == DEFAULT_IMAGE:
+        require_built(engine, image)
     return ContainerRenderer(engine, image, timeout, maps_caller_to_root(engine), arguments.selinux_label)
+
+
+def require_built(engine: str, image: str) -> None:
+    """Fail with the command that builds the image when the engine's local storage lacks it.
+
+    Only the bundled image gets this check: an image from a registry is pulled by the engine on first use.
+    """
+    present = [engine, *IMAGE_PRESENCE_COMMANDS[Path(engine).name], image]
+    try:
+        result = subprocess.run(
+            present,
+            stdin=subprocess.DEVNULL,
+            capture_output=True,
+            text=True,
+            timeout=ENGINE_INFO_TIMEOUT_SECONDS,
+            check=False,
+        )
+    except (OSError, subprocess.TimeoutExpired) as error:
+        raise UsageError(f"cannot check for image {image} with {engine}: {error}") from error
+    if result.returncode == 0:
+        return
+    build = [engine, "build", "-t", image, "-f", str(CONTAINER_DIRECTORY / "Dockerfile"), str(CONTAINER_DIRECTORY)]
+    raise UsageError(f"image {image} is not built; build it once with: {shlex.join(build)}")
 
 
 def maps_caller_to_root(engine: str) -> bool:
@@ -161,12 +194,14 @@ def render_command(renderer: Renderer, root: Path, folder: Path, output: Path, n
         return [*renderer.command, *plantuml_options, "--output-dir", str(output), *names]
     relative = folder.relative_to(root).as_posix()
     workdir = CONTAINER_SOURCE_ROOT if relative == "." else f"{CONTAINER_SOURCE_ROOT}/{relative}"
+    caller = ["--user", f"{os.getuid()}:{os.getgid()}"]
     if Path(renderer.engine).name == "podman":
-        user = ["--userns=keep-id"]
+        # keep-id alone leaves an image's own USER in force, and that user cannot write the caller's output folder.
+        user = ["--userns=keep-id", *caller]
     elif renderer.rootless:
         user = []
     else:
-        user = ["--user", f"{os.getuid()}:{os.getgid()}"]
+        user = caller
     source_label = ",z" if renderer.selinux_label else ""
     output_label = ":z" if renderer.selinux_label else ""
     return [
@@ -327,7 +362,10 @@ def main(argv: list[str] | None = None) -> int:
         metavar="PATH",
         help=f".puml files or folders to search (up to {MAX_SOURCES} sources)",
     )
-    parser.add_argument("--image", help=f"container image, best pinned by digest; default ${IMAGE_VARIABLE}")
+    parser.add_argument(
+        "--image",
+        help=f"container image, best pinned by digest; default ${IMAGE_VARIABLE}, then the bundled image {DEFAULT_IMAGE}",
+    )
     parser.add_argument("--engine", choices=ENGINES, help="container engine; default the first one installed")
     parser.add_argument("--plantuml", help="local PlantUML command to run instead of a container, such as 'plantuml'")
     parser.add_argument(
