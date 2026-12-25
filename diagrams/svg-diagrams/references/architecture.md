@@ -60,8 +60,9 @@ group boxes, because the reader takes every zone as a boundary something must cr
 - Draw one box per host, virtual machine, container, or hosted service. Put its kind in the first sublabel line,
   such as "VM", "Container", or "Hosted", and its host name in the box name.
 - List what is installed on it as further sublabel lines, each with its version, such as `update-server 2.4.1`.
-  Add 20px of box height per line. The versions are why the diagram exists; when the source gives none, ask, or
-  write "version unknown".
+  Add 20px of box height per line. The versions are why the diagram exists. When the source names an item without
+  its version, ask, or write "version unknown" beside it; a box the source names nothing installed on gets no
+  version line.
 - Draw a replicated set as one box with its count in the name, such as "API × 3", never as one box per copy.
 - Keep to six nodes, nine installed items, and eight network paths. Past that, split the diagram by zone.
 
