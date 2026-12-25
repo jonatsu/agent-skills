@@ -302,10 +302,6 @@ which so far carries the shared drawing rules and the storage map. What remains,
    architecture and deployment family with air-gap and "attached only while signing" states. The exporters and
    importers wait until a real conversion needs them; animation and the exploration document stay out.
 2. The smaller gaps the Codex reviews left open:
-   - `mermaid-diagrams` does not load for "repair this exported SVG" when the README holds its Mermaid source: 0 of 3
-     runs of the activation eval at `77fa950` (Claude Code, Sonnet), while the PlantUML and draw.io export cases
-     loaded their skill 3 of 3. Its description never claims an SVG exported from Mermaid. The same run passed every
-     other case at 2 of 3 or better. Done when the case loads `mermaid-diagrams` in at least 2 of 3 runs.
    - `plantuml-diagrams`: the bundled image renders byte-identical SVGs under Podman and rootful Docker on amd64.
      Still untested: rootless Docker, an arm64 build, and timeout cleanup of a real container.
 3. A draft for the "Documents" section of agent-setup's shared Markdown rule. Today it says to use Mermaid and sends
