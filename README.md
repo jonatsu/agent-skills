@@ -15,7 +15,7 @@ or adapt, it is the right one.
 | [`engineering-pipeline/`](engineering-pipeline/) | Taking work from an idea through goals, specs, design, and planning to verified implementation, and `project-quality` for a whole-project review |
 | [`review/`](review/) | Reviewing changes, plans, designs, security, and conformance to a spec |
 | [`testing-and-debugging/`](testing-and-debugging/) | Test strategy, test-first development, and finding a failure's root cause |
-| [`development/`](development/) | Coding standards and structural code search with ast-grep |
+| [`development/`](development/) | Coding standards |
 | [`python/`](python/) | Python style, typing, errors, architecture, async, parallelism, testing, and project tooling |
 | [`rust/`](rust/) | Rust style, errors, async, testing, and Unix processes |
 | [`c-and-cpp/`](c-and-cpp/) | C and C++ style and testing |
