@@ -96,8 +96,9 @@ python3 <skill-dir>/scripts/drawio-check.py extract diagram.drawio.svg -o work.d
 ```
 
 Edit `work.drawio`. Keep every existing cell id, because edges and layers refer to cells by id. A cell inside a
-container stays positioned relative to that container. Then write the result back in the original format: export
-with `-e` for an image (step 6), or copy the plain XML over a `.drawio` file.
+container stays positioned relative to that container. Check `work.drawio` with step 5 before it replaces anything.
+Then write it back in the original format: export with `-e` for an image (step 6), passing `-p` with the page the
+document shows, or copy the plain XML over a `.drawio` file.
 
 For one page of a multi-page `.drawio` file, the MCP server avoids loading the whole file. `list_pages` names the
 pages, `get_page` returns one page as plain `mxGraphModel` XML, and `set_page` writes a single `<mxGraphModel>` element
@@ -139,7 +140,8 @@ timeout --kill-after=10 120 drawio -x -f svg -e -o name.drawio.svg name.drawio
 timeout --kill-after=10 120 drawio -x -f png -e -b 10 -o name.drawio.png name.drawio
 ```
 
-`-p` picks a page, counting from 1; without it an image export takes the first page. Keep the `.drawio` source
+`-p` picks a page, counting from 1; without it an image export takes the first page, so pass the page the document
+shows. Keep the `.drawio` source
 beside an exported image unless the user wants the image alone: image optimizers and some upload paths strip the
 embedded diagram, and the source is then the only editable copy. Run the checker on the exported file to confirm
 the diagram is inside it.
