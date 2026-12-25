@@ -19,7 +19,9 @@ with phases and grouped participants, timing diagrams, and C4 or deployment view
 - Keep each `<name>.puml` beside its rendered `<name>.svg`, in the folder the project keeps diagrams in. Name the
   file for the question it answers, such as `update-install-phases.puml`. When the project has no diagram folder yet,
   ask the user where diagrams go, suggesting one such as `docs/diagrams/`, and offer to record the answer in the
-  project's instructions, such as its `AGENTS.md`, so every later diagram goes there too.
+  project's instructions, such as its `AGENTS.md`, so every later diagram goes there too. When nobody can answer, as
+  in an unattended run, use the folder you would have suggested and say in your report that it needs the user's
+  confirmation.
 - Put one diagram in each file. Each source must produce exactly one SVG named after its file: start it with the
   family's start line and no name after it, such as `@startuml` or `@startnwdiag`, and split a `newpage` sequence into
   separate files.
