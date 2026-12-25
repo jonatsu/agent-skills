@@ -92,14 +92,14 @@ These rules hold in every diagram:
 
 ## 4. Check and Look
 
-Check the files from the project root with `python3 <skill-dir>/scripts/check-svg.py check <diagram-folder-or-files>`,
+Check the files from the project root with `python3 "<skill-dir>/scripts/check-svg.py" check <diagram-folder-or-files>`,
 where `<skill-dir>` is this skill's folder. It exits 1 and names each problem: markup that does not parse, a missing
 size or `viewBox`, a broken accessible-figure contract, a duplicate ID, or anything that breaks self-containment.
 
 Then render the checked SVG as an image, the way a document shows it, into `<scratch-folder>`, the task's temporary
 folder that the project agreed, never beside the diagram:
-`python3 <skill-dir>/scripts/check-svg.py preview <file.svg> <scratch-folder>/preview.png`. Open the PNG and look for
-each of these: text under 12px, crowded, or touching a line or other text; a label away from its connector; a
+`python3 "<skill-dir>/scripts/check-svg.py" preview <file.svg> "<scratch-folder>/preview.png"`. Open the PNG and look
+for each of these: text under 12px, crowded, or touching a line or other text; a label away from its connector; a
 connector that crosses a box it does not attach to or ends in empty space; connectors stacked on each other; uneven
 gaps between peers; and content cut at the edge. Fix by restructuring before nudging coordinates, then preview again.
 When the published page shows the image narrower than its width, open the page and check the same things there. When

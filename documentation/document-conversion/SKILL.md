@@ -96,7 +96,7 @@ Check for an existing install and use it when it satisfies the task:
 
 ```bash
 markitdown --version
-python3 <skill-dir>/scripts/inspect-installation.py
+python3 "<skill-dir>/scripts/inspect-installation.py"
 ```
 
 `inspect-installation.py` reports both converters and runs with neither present. When no suitable MarkItDown
@@ -189,7 +189,7 @@ every other interpreter. Derive the one that can import it from the console scri
 `references/markitdown_setup.md` shows:
 
 ```bash
-python <skill-dir>/scripts/batch-convert.py documents/ markdown/ \
+python "<skill-dir>/scripts/batch-convert.py" documents/ markdown/ \
   --recursive --extensions .pdf .docx .pptx .xlsx --manifest markdown/manifest.json
 ```
 

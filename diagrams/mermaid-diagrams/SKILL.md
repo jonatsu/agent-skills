@@ -81,7 +81,7 @@ delivering, run the bundled check from the project over every file you wrote a d
 skill's folder:
 
 ```bash
-python3 <skill-dir>/scripts/check-mermaid.py docs/design.md diagrams/flow.mmd
+python3 "<skill-dir>/scripts/check-mermaid.py" docs/design.md diagrams/flow.mmd
 ```
 
 It renders each fenced `mermaid` block and each `.mmd` file with `mermaidx`, offline and without a browser. Each failure

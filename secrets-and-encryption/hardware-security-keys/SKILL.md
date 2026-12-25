@@ -69,7 +69,7 @@ Give the operator one copy-pasteable block that opens a recorded shell, runs the
 `<scratch-folder>`, the task's untracked temporary folder.
 
 ```bash
-script -q -f -a <scratch-folder>/<step>.log
+script -q -f -a "<scratch-folder>/<step>.log"
 <commands>
 exit
 ```
