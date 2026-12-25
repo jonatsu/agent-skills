@@ -296,16 +296,11 @@ Mermaid lays out large diagrams and complex interactions badly: state machines w
 and sequences with many participants and branches. Some projects also need PlantUML, linked from docs as a committed
 `.puml` source beside its rendered SVG, and hand-laid SVG for presentation-grade diagrams. The `diagrams/` group
 holds `mermaid-diagrams`, `drawio-diagrams`, the `diagram-design` hub, `plantuml-diagrams`, and `svg-diagrams`,
-which so far carries the shared drawing rules and the storage map. What remains, in order:
-
-1. The other `svg-diagrams` types, by family, each as a reference adapted from the upstream type guide: next the
-   architecture and deployment family with air-gap and "attached only while signing" states. The exporters and
-   importers wait until a real conversion needs them; animation and the exploration document stay out.
-2. The smaller gaps the Codex reviews left open:
-   - `plantuml-diagrams`: the bundled image renders byte-identical SVGs under Podman and rootful Docker on amd64.
-     Still untested: rootless Docker, an arm64 build, and timeout cleanup of a real container.
-3. A draft for the "Documents" section of agent-setup's shared Markdown rule. Today it says to use Mermaid and sends
-   a bad Mermaid layout straight to draw.io.
+which so far carries the shared drawing rules, the storage map, and the layer stack. agent-setup's shared Markdown
+rule routes larger diagrams to `diagram-design` since its commit `6909fca1`. What remains is the other `svg-diagrams`
+types, by family, each as a reference adapted from the upstream type guide: next the architecture and deployment
+family with air-gap and "attached only while signing" states. The exporters and importers wait until a real
+conversion needs them; animation and the exploration document stay out.
 
 `diagram-design` and `svg-diagrams` adapt the MIT-licensed
 [diagram-design](https://github.com/cathrynlavery/diagram-design) skill at commit `aadb0331`. Each carries its own
@@ -328,8 +323,7 @@ The eval cases come from embedded Linux secure-boot and A/B-update work, describ
 More cases still to write: deadlines with units in a timing diagram, a failure tree routed to an activity diagram or
 a table, a diagram generated from source data, and one linked figure exported to DOCX or PDF.
 
-Done when the four skills live in `diagrams/`, each passes its evals, and the shared Markdown rule routes to
-`diagram-design`. Raised 2026-12-24.
+Done when `svg-diagrams` covers every upstream type family above and passes its evals. Raised 2026-12-24.
 
 ## Refresh the PlantUML Image Pins
 
