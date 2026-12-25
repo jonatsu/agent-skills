@@ -65,8 +65,9 @@ When asked how to stop a verified guide from going stale, read the [maintenance 
 
 ## Report an Audit
 
-For an audit, deliver the report. Revise the page when the request includes a revision. Save a requested report
-under the project's review convention, or use `docs/reviews/YYYY-MM-DD-<subject>.md` when no convention exists.
+For an audit, deliver the report. Revise the page when the request includes a revision. Save a requested report as
+`<reviews-folder>/YYYY-MM-DD-<subject>.md`, where `<reviews-folder>` is the project's review convention, `docs/reviews/`
+when none exists.
 
 1. **Verdict**. Use `Ready`, `Ready after changes`, or `Not ready`. Follow it with one sentence answering whether
    the quickstart gets the intended reader to its promised result. Use `Ready` only when a clean run covers the path

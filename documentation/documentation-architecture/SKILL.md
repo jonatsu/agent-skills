@@ -49,11 +49,11 @@ existing repository's established conventions outrank this skill's defaults.
   walk test cannot ask it: compare the decisions the repository visibly made (framework and dependency choices, data
   models, authentication strategies, anything expensive to reverse) against the records in its decisions genre, and
   report an unrecorded one as a gap. Report in the shape that [references/truth-audit.md](references/truth-audit.md)
-  step 6 sets, tiering each finding by its cost to navigation or coverage. In a root file over its budget, the
-  passages about its largest areas are a Should fix finding; their fix is the move into that area's `AGENTS.md`, as
-  the truth audit describes.
-  Record the measurements in a dated review (`docs/reviews/` or the repository's own home for reviews) where the
-  repository keeps evidence or the user asks for one; otherwise the report carries them.
+  step 6 sets, tiering each finding by its cost to navigation or coverage. In a root file over its budget, the passages
+  about its largest areas are a Should fix finding; their fix is the move into that area's `AGENTS.md`, as the truth
+  audit describes. Record the measurements in a dated review (in `<reviews-folder>`, the repository's own home for
+  reviews, `docs/reviews/` when it has none) where the repository keeps evidence or the user asks for one; otherwise the
+  report carries them.
 - **Truth audit:** check whether documents still tell the truth, from one README to the whole tree: stale
   claims, duplicated or unowned facts, copies of volatile facts, misleading status, and knowledge in the wrong
   home. Read [references/truth-audit.md](references/truth-audit.md) and follow its steps; it ends in a report
@@ -217,5 +217,5 @@ efficiency claims are hypotheses.
   why those lines are orientation. The `agents-context-docs` skill's `check-agent-context.py` reports them as `area`
   warnings where it is installed.
 - Structural moves, deferred decisions, and unverified claims are reported explicitly.
-- An audit's measurements sit in a dated review (`docs/reviews/` or the repository's own home for reviews) where the
+- An audit's measurements sit in a dated review (in `<reviews-folder>`) where the
   repository keeps evidence or the user asked for one, and otherwise in the report.

@@ -181,7 +181,8 @@ decision.
 Record conformance as coverage in Scope, or in the enclosing review's summary, not as per-item comments. Deliver
 everything in the review or the returned report; post to GitHub, change external review state, or create files only when
 the user requested that effect. When the report is saved in the repository, put it in
-`docs/reviews/YYYY-MM-DD-<subject>.md`, or in the repository's own home for reviews, never with research notes.
+`<reviews-folder>/YYYY-MM-DD-<subject>.md`, where `<reviews-folder>` is the repository's own home for reviews
+(`docs/reviews/` when it has none), never with research notes.
 
 ## Re-review
 

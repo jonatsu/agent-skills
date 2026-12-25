@@ -236,8 +236,8 @@ Order findings by tier, then by severity. The verdict is `Ready` only when no Mu
 `Ready after changes` when fixing the listed findings needs no rework, and `Not ready` when a fix needs redesign or a
 decision. Report at most five Consider findings, and say how many you left out. When nothing qualifies, report the
 verdict, the scope with its working controls, and the next checks: silence is not a clean result. When the report is
-saved in the repository, put it in `docs/reviews/YYYY-MM-DD-<subject>.md`, or in the repository's own home for reviews,
-never with research notes.
+saved in the repository, put it in `<reviews-folder>/YYYY-MM-DD-<subject>.md`, where `<reviews-folder>` is the
+repository's own home for reviews (`docs/reviews/` when it has none), never with research notes.
 
 ## Fixing, After Approval
 

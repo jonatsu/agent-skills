@@ -60,7 +60,8 @@ The walk is done when each selected task has a traceable route, an evidenced obs
    assignable review step for the observed failure.
 6. **What holds.** Name a specific structure worth preserving, when one matters.
 
-Report observed measurements with their coverage and source. If asked to save the report, use the project's
-review location or `docs/reviews/YYYY-MM-DD-<subject>.md`.
+Report observed measurements with their coverage and source. If asked to save the report, use
+`<reviews-folder>/YYYY-MM-DD-<subject>.md`, where `<reviews-folder>` is the project's review location, `docs/reviews/`
+when it has none.
 
 See [Attributions](ATTRIBUTIONS.md) for the source and license.

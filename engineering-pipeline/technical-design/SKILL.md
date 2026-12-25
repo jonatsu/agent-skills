@@ -252,8 +252,8 @@ Resolve the artifact path in this order:
 3. Follow a governing artifact's companion-document map.
 4. Follow a documented repository convention.
 5. Follow one clear convention established by existing artifacts.
-6. Otherwise propose `docs/design/<name>.md`, its place in `documentation-architecture`'s default layout, and ask
-   once.
+6. Otherwise propose `<design-folder>/<name>.md`, its place in `documentation-architecture`'s default layout, and ask
+   once. `<design-folder>` is the repository's folder for designs, `docs/design/` when it has none.
 7. Outside a repository, ask for a destination.
 
 Use two or three descriptive kebab-case words for the fallback name. Competing conventions, a new

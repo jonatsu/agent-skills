@@ -125,4 +125,5 @@ Report in these parts, in this order:
    location.
 
 A clean result is the verdict, the scope, and the next checks. When the report is saved in the repository, put it in
-`docs/reviews/YYYY-MM-DD-<subject>.md`, or in the repository's own home for reviews, never with research notes.
+`<reviews-folder>/YYYY-MM-DD-<subject>.md`, where `<reviews-folder>` is the repository's own home for reviews
+(`docs/reviews/` when it has none), never with research notes.

@@ -138,8 +138,8 @@ Resolve a saved draft's path in this order:
 3. A governing overview's companion-document map.
 4. A documented repository convention.
 5. One clear convention established by existing plan or design documents.
-6. Otherwise, propose `docs/drafts/<name>-draft.md`, its place in `documentation-architecture`'s default layout, and ask
-   once.
+6. Otherwise, propose `<drafts-folder>/<name>-draft.md`, its place in `documentation-architecture`'s default layout, and
+   ask once. `<drafts-folder>` is the repository's folder for drafts, `docs/drafts/` when it has none.
 7. Outside a repository, ask for a destination.
 
 For the fallback, use two or three descriptive kebab-case words plus `-draft.md`. Reuse an existing file only when it is

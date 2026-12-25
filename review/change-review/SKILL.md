@@ -138,8 +138,8 @@ Report in this order:
 
 A clean change gets the verdict, the scope, and the next checks. Post to a pull request or change its review state only
 when the user asked for that; then `Ready` approves and the other two request changes. When the report is saved in the
-repository, put it in `docs/reviews/YYYY-MM-DD-<subject>.md`, or in the repository's own home for reviews, never with
-research notes.
+repository, put it in `<reviews-folder>/YYYY-MM-DD-<subject>.md`, where `<reviews-folder>` is the repository's own home
+for reviews (`docs/reviews/` when it has none), never with research notes.
 
 ## Attributions
 

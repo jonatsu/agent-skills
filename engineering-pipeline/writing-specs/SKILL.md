@@ -217,7 +217,8 @@ Resolve the artifact path in this order:
 7. Outside a repository, ask for a destination.
 
 Use two or three descriptive kebab-case words for the fallback name. For a modular spec, put the overview at
-`docs/specs/<name>/index.md` and keep children in that folder unless an established convention says otherwise.
+`<specs-folder>/<name>/index.md`, where `<specs-folder>` is the repository's folder for specs, `docs/specs/` when it has
+none, and keep children in that folder unless an established convention says otherwise.
 
 When the spec grows from a saved draft that no other document still needs, move the draft to the resolved path, with
 `git mv` in a Git repository, and rewrite it there as the spec, so its history follows it. Update every link to the old

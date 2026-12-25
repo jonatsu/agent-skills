@@ -145,7 +145,7 @@ Write each finding as:
 - Done when: the plan sits in the archive, and the backlog holds both questions.
 ```
 
-Record the audit in a dated review (`docs/reviews/` or the repository's own home for reviews) where the repository keeps
+Record the audit in a dated review (in `<reviews-folder>`) where the repository keeps
 evidence or the user asks for one.
 
 Then ask which findings to execute. Accept any compact answer, such as `F1 F3`, `all except F4`, or

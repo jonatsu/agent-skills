@@ -133,6 +133,6 @@ The Findings order is the fix queue. Put Must fix before Should fix, and within 
 readers affected. A finding whose fix needs a build or harness stood up first keeps its place, and the missing build
 goes in Next checks. Each finding also names an owner and a fix time when the policy has them.
 
-Leave out scores, grades, pass rates, percentages, and health totals. A count ("32 of 412 samples failed to build") is
-a measurement and stays.
-Save a report under `docs/reviews/YYYY-MM-DD-<subject>.md`, or the repository's own home for reviews.
+Leave out scores, grades, pass rates, percentages, and health totals. A count ("32 of 412 samples failed to build") is a
+measurement and stays. Save a report as `<reviews-folder>/YYYY-MM-DD-<subject>.md`, where `<reviews-folder>` is the
+repository's own home for reviews, `docs/reviews/` when it has none.

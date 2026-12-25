@@ -188,7 +188,8 @@ the interface cannot conform while it stands. A barrier outside the target level
 or major, and **Consider** when it is minor; report at most five Consider findings, and say how many you left out. The
 verdict is `Ready` only when no Must fix finding is open, `Ready after changes` when the listed fixes need no redesign,
 and `Not ready` when they do. When the report is saved in the repository, put it in
-`docs/reviews/YYYY-MM-DD-<subject>.md`, or in the repository's own home for reviews, never with research notes.
+`<reviews-folder>/YYYY-MM-DD-<subject>.md`, where `<reviews-folder>` is the repository's own home for reviews
+(`docs/reviews/` when it has none), never with research notes.
 
 ## Attributions
 

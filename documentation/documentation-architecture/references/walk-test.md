@@ -38,7 +38,7 @@ metrics and the failure-mode mapping.
      route.
    - Verbatim notes on where the agent hesitated, grepped fruitlessly, or asked the user.
 5. **Record.** Record the task set version, client and model versions, the scores, and the defect list below in a dated
-   review (`docs/reviews/` or the repository's own home for reviews) where the repository keeps evidence or the user
+   review (in `<reviews-folder>`) where the repository keeps evidence or the user
    asks for one; otherwise the report carries them, and a later walk test has nothing to compare against.
 
 ## Failure-Mode Mapping

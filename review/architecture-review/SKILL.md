@@ -103,8 +103,8 @@ In a review of a design document, count the items your fixes add and remove, and
 
 When the caller asks for an implementation brief, add it last: the fixes as a dependency-ordered task list that a later
 session can carry out without redoing the reasoning. Write a report file only when the caller asks. When the report is
-saved in the repository, put it in `docs/reviews/YYYY-MM-DD-<subject>.md`, or in the repository's own home for reviews,
-never with research notes.
+saved in the repository, put it in `<reviews-folder>/YYYY-MM-DD-<subject>.md`, where `<reviews-folder>` is the
+repository's own home for reviews (`docs/reviews/` when it has none), never with research notes.
 
 A sound architecture gets the verdict, the scope, and the next checks.
 
