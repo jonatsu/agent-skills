@@ -302,7 +302,18 @@ which so far carries the shared drawing rules and the storage map. What remains,
    layer stack with a side column per attribute (the chain of trust), then the architecture and deployment family with
    air-gap and "attached only while signing" states. The exporters and importers wait until a real conversion needs
    them; animation and the exploration document stay out.
-2. A draft for the "Documents" section of agent-setup's shared Markdown rule. Today it says to use Mermaid and sends
+2. The smaller gaps the Codex reviews left open:
+   - `plantuml-diagrams`: render each source of a folder batch into its own staging folder, so outputs are not
+     matched to sources by filename; name the checker by `<skill-dir>`, stage under an unpredictable name, and pin
+     or pull the container image by digest; add the `:z` mount label recipe for SELinux hosts; make the freshness
+     eval outcome require the rerender, not a mention of it.
+   - `svg-diagrams`: check the allowed CSS subset with a tokenizer instead of regular expressions; add an
+     ordinary-fill sample to `assets/template.svg`; make the eval outcomes require running the checker, and give the
+     storage-map case its exact expected offsets.
+   - `diagram-design`: add a timeline type to the type catalog, render-test its header aliases, and drop its claim
+     to list every type; give the provisioning eval fixture the runbook its prompt names.
+   - `drawio-diagrams`: say in `references/xml-format.md` that extra layers descend directly from cell `0`.
+3. A draft for the "Documents" section of agent-setup's shared Markdown rule. Today it says to use Mermaid and sends
    a bad Mermaid layout straight to draw.io.
 
 `diagram-design` and `svg-diagrams` adapt the MIT-licensed
@@ -339,6 +350,28 @@ decide per medium what actually scales. An SVG shown as an image scales every un
 `viewBox` and ignores the reader's font settings, so there the lever may be the canvas width against the page
 column instead. Accessibility guidance such as WCAG 1.4.4 (resize text) and 1.4.12 (text spacing) sets the bar.
 Closes when each skill states its sizes in the units its medium scales, or says why pixels stay. Raised 2026-12-24.
+
+## Placeholders for Project-Dependent Paths
+
+Some skills tell agents to use a fixed path where the right one depends on the project or the case, such as
+`/tmp/preview.png` or a script path relative to the skill's folder. A fixed path collides between runs, lands
+outside the project's agreed scratch folder, or makes agents `cd` first. I want every such instruction to name
+the path as a placeholder the agent fills in, the way `drawio-diagrams` now writes
+`-o <scratch-folder>/preview-<page>.png` and the diagram skills write `<skill-dir>/scripts/...`. Go through every
+skill's commands and examples for paths that depend on the project, the skill's install location, or the case.
+Closes when each such path is a named placeholder whose meaning the skill states once. Raised 2026-12-25.
+
+## `autopilot-run` Keeps Its Ledger Out of the Plan
+
+Waits on the diagram skills restructure. Step 1 of `agent-workflows/autopilot-run/SKILL.md` offers "the plan, the
+TODO file, or the session checkpoint" as the run's ledger and says to write the run rules at its top. A run
+following it wrote a section into an implementation plan's execution record holding the run rules, the item list,
+and the steps the user had to run on return; I want none of that in a plan. A plan's execution record keeps only
+landed units, their evidence, and deviations, as `implementation-planning` already says. Ruling out only the plan
+is not enough, because agents would then put the ledger anywhere: the fix must name where each part goes, such as
+the run rules, the item list, judgement calls, parked questions, and user-run steps, and how that fits a repository
+with its own TODO conventions. Closes when the skill names each part's home and a run following it leaves the plan
+holding only its execution record. Raised 2026-12-25.
 
 ## Gaps in Existing Skills
 
