@@ -577,6 +577,7 @@ class ContainerEngineTests(CheckPlantumlTestCase):
         for command in commands:
             self.assertEqual(command[0], "--rm")
             self.assertIn("--network=none", command)
+            self.assertIn("--pull=never", command)
             self.assertIn(f"{self.root}:/data:ro", self.value_after(command, "--volume"))
             self.assertEqual(len([v for v in self.value_after(command, "--volume") if v.endswith(":/out")]), 1)
             self.assertIn("--userns=keep-id", command)
@@ -683,6 +684,7 @@ class ContainerEngineTests(CheckPlantumlTestCase):
             self.assertEqual(self.value_after(command, "--user"), [f"{os.getuid()}:{os.getgid()}"])
             self.assertNotIn("--userns=keep-id", command)
             self.assertIn("--network=none", command)
+            self.assertIn("--pull=never", command)
             self.assertIn(f"{self.root}:/data:ro", self.value_after(command, "--volume"))
 
     def test_rootless_docker_runs_as_container_root(self) -> None:
@@ -758,6 +760,72 @@ class ContainerEngineTests(CheckPlantumlTestCase):
         self.assertEqual(result.returncode, EXIT_USAGE, result.stdout + result.stderr)
         self.assertIn(build_command("docker"), result.stderr)
         self.assertEqual({call["engine"] for call in self.recorded()}, {"docker"})
+
+    def run_with_absent_image(self, engine: str, image: str) -> subprocess.CompletedProcess[str]:
+        """Render one source with `--image=IMAGE` through an engine that holds no image, as `--pull=never` would find it."""
+        self.install_engine(engine)
+        source = self.write("a.puml", SIMPLE_SOURCE)
+        env = {
+            "PATH": str(self.bin_directory),
+            "FAKE_ENGINE_LOG": str(self.log),
+            "FAKE_ENGINE_ENFORCE_IMAGES": "1",
+            "FAKE_ENGINE_IMAGES": "",
+        }
+        return self.run_script("render", source, f"--image={image}", "--engine", engine, env=env, local=False)
+
+    def test_absent_image_given_by_option_exits_two_and_names_the_pull_command(self) -> None:
+        for engine in ("podman", "docker"):
+            with self.subTest(engine):
+                result = self.run_with_absent_image(engine, "example.com/plantuml:test")
+                self.assertEqual(result.returncode, EXIT_USAGE, result.stdout + result.stderr)
+                self.assertIn(f"{engine} pull example.com/plantuml:test", result.stderr)
+                self.assertFalse((self.root / "a.svg").exists())
+
+    def test_absent_image_given_by_environment_names_the_pull_command(self) -> None:
+        self.install_engine("podman")
+        source = self.write("a.puml", SIMPLE_SOURCE)
+        env = {
+            "PATH": str(self.bin_directory),
+            "FAKE_ENGINE_LOG": str(self.log),
+            "FAKE_ENGINE_ENFORCE_IMAGES": "1",
+            "PLANTUML_IMAGE": IMAGE,
+        }
+        result = self.run_script("render", source, env=env, local=False)
+        self.assertEqual(result.returncode, EXIT_USAGE, result.stdout + result.stderr)
+        self.assertIn(f"podman pull {IMAGE}", result.stderr)
+
+    def test_present_image_given_by_option_renders_with_pulls_forbidden(self) -> None:
+        self.install_engine("podman")
+        source = self.write("a.puml", SIMPLE_SOURCE)
+        env = {
+            "PATH": str(self.bin_directory),
+            "FAKE_ENGINE_LOG": str(self.log),
+            "FAKE_ENGINE_ENFORCE_IMAGES": "1",
+            "FAKE_ENGINE_IMAGES": IMAGE,
+        }
+        result = self.run_script("render", source, f"--image={IMAGE}", env=env, local=False)
+        self.assertEqual(result.returncode, EXIT_IN_SYNC, result.stdout + result.stderr)
+        self.assertEqual(result.stdout, f"rendered: {self.root / 'a.svg'}\n")
+
+    def test_renderer_failure_with_the_image_present_is_not_blamed_on_the_image(self) -> None:
+        self.install_engine("podman")
+        _ = self.write("a.puml", CRASHING_SOURCE)
+        env = {
+            "PATH": str(self.bin_directory),
+            "FAKE_ENGINE_LOG": str(self.log),
+            "FAKE_ENGINE_IMAGES": IMAGE,
+        }
+        result = self.run_script("render", self.root, f"--image={IMAGE}", env=env, local=False)
+        self.assertEqual(result.returncode, EXIT_USAGE, result.stdout + result.stderr)
+        self.assertIn("renderer failed with exit status 125", result.stderr)
+        self.assertNotIn("pull", result.stderr)
+
+    def test_absent_bundled_image_still_gets_the_build_command_not_a_pull(self) -> None:
+        self.install_engine("podman")
+        result = self.run_with_default_image(built_images=())
+        self.assertEqual(result.returncode, EXIT_USAGE, result.stdout + result.stderr)
+        self.assertIn(build_command("podman"), result.stderr)
+        self.assertNotIn("pull", result.stderr)
 
     def test_local_image_prints_no_digest_warning(self) -> None:
         result = self.run_with_image("localhost/my-plantuml:1")

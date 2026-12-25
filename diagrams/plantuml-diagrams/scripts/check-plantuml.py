@@ -6,7 +6,8 @@ result with the `<name>.svg` beside its source. Render in a container with netwo
 read-only. By default the container runs the image that `container/Dockerfile`, beside this script's folder, builds as
 `localhost/plantuml-diagrams:<PlantUML version>-<revision>`; the script prints the build command when the image is
 missing. `--image` or `PLANTUML_IMAGE` names another image instead, best pinned by digest; a registry image pinned by
-tag only works but prints a warning. Alternatively, pass a local `plantuml` command with `--plantuml`. Uses only the
+tag only works but prints a warning. The engine never pulls an image during a run, so pull a registry image first; the
+script prints the pull command when it is absent. Alternatively, pass a local `plantuml` command with `--plantuml`. Uses only the
 Python standard library.
 
     check-plantuml.py check [options] PATH...    report missing, stale, and broken diagrams; exit 1 when any is found
@@ -150,27 +151,40 @@ def choose_renderer(arguments: argparse.Namespace) -> Renderer:
     return ContainerRenderer(engine, image, timeout, maps_caller_to_root(engine), arguments.selinux_label)
 
 
+def image_is_present(engine: str, image: str) -> bool:
+    """Tell whether the engine's local storage holds the image; raises `OSError` or `TimeoutExpired` when it cannot ask."""
+    present = [engine, *IMAGE_PRESENCE_COMMANDS[Path(engine).name], image]
+    result = subprocess.run(
+        present,
+        stdin=subprocess.DEVNULL,
+        capture_output=True,
+        text=True,
+        timeout=ENGINE_INFO_TIMEOUT_SECONDS,
+        check=False,
+    )
+    return result.returncode == 0
+
+
+def missing_image_message(engine: str, image: str) -> str:
+    """Say how to get an image the engine's local storage lacks: build the bundled one, pull any other."""
+    if image == DEFAULT_IMAGE:
+        build = [engine, "build", "-t", image, "-f", str(CONTAINER_DIRECTORY / "Dockerfile"), str(CONTAINER_DIRECTORY)]
+        return f"image {image} is not built; build it once with: {shlex.join(build)}"
+    return f"image {image} is not in local storage; pull it once with: {shlex.join([engine, 'pull', image])}"
+
+
 def require_built(engine: str, image: str) -> None:
     """Fail with the command that builds the image when the engine's local storage lacks it.
 
-    Only the bundled image gets this check: an image from a registry is pulled by the engine on first use.
+    Only the bundled image gets this check up front: the run never pulls, so `render_all` explains the absence of any
+    other image after a failed run, without asking the engine on the way to a successful one.
     """
-    present = [engine, *IMAGE_PRESENCE_COMMANDS[Path(engine).name], image]
     try:
-        result = subprocess.run(
-            present,
-            stdin=subprocess.DEVNULL,
-            capture_output=True,
-            text=True,
-            timeout=ENGINE_INFO_TIMEOUT_SECONDS,
-            check=False,
-        )
+        present = image_is_present(engine, image)
     except (OSError, subprocess.TimeoutExpired) as error:
         raise UsageError(f"cannot check for image {image} with {engine}: {error}") from error
-    if result.returncode == 0:
-        return
-    build = [engine, "build", "-t", image, "-f", str(CONTAINER_DIRECTORY / "Dockerfile"), str(CONTAINER_DIRECTORY)]
-    raise UsageError(f"image {image} is not built; build it once with: {shlex.join(build)}")
+    if not present:
+        raise UsageError(missing_image_message(engine, image))
 
 
 def maps_caller_to_root(engine: str) -> bool:
@@ -214,6 +228,7 @@ def render_command(renderer: Renderer, root: Path, folder: Path, output: Path, n
         "run",
         "--rm",
         "--network=none",
+        "--pull=never",
         *user,
         "--volume",
         f"{root}:{CONTAINER_SOURCE_ROOT}:ro{source_label}",
@@ -255,6 +270,8 @@ def render_all(renderer: Renderer, root: Path, sources: list[Path], scratch: Pat
         result = run_renderer(command, folder, renderer.timeout)
         message = (result.stderr or result.stdout).strip()
         if result.returncode not in RENDER_SUCCESS_STATUSES:
+            if isinstance(renderer, ContainerRenderer):
+                explain_absent_image(renderer)
             raise UsageError(f"renderer failed with exit status {result.returncode}: {message}")
         if result.returncode == PLANTUML_SYNTAX_ERROR and message:
             print(message, file=sys.stderr)
@@ -265,6 +282,19 @@ def render_all(renderer: Renderer, root: Path, sources: list[Path], scratch: Pat
             else:
                 extra.append(folder / produced.name)
     return Renders(fresh, extra)
+
+
+def explain_absent_image(renderer: ContainerRenderer) -> None:
+    """Raise the pull or build command when a failed run was a missing image, which `--pull=never` makes fatal.
+
+    Returns when the image is present or the engine cannot say, so the caller reports the failure as it was.
+    """
+    try:
+        present = image_is_present(renderer.engine, renderer.image)
+    except (OSError, subprocess.TimeoutExpired):
+        return
+    if not present:
+        raise UsageError(missing_image_message(renderer.engine, renderer.image))
 
 
 def named_start_lines(sources: list[Path]) -> dict[Path, int]:
