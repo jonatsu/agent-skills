@@ -22,8 +22,9 @@ and `--window-size=W,H`; STYLE `chromium` needs `--headless`, `--screenshot=PATH
   Average and Paeth, and exits 0; `blank-average-paeth` does the same without the black pixel;
 - `palette`, `grayscale`, `deep` (16-bit RGB), and `interlaced` write a valid black PNG of the right size in a format
   the blank check cannot read, and exit 0; `bad-colour-type` writes a header with a colour type PNG does not define;
-- `oversized` writes a header and a stub of image data for the right size, so a canvas too large to decode passes
-  every check before the blank check;
+- `short-data` writes an 8-bit RGB header for the right size with far less image data than that size needs, and
+  `short-palette`, `short-grayscale`, `short-deep`, and `short-interlaced` do the same in those formats, so a PNG
+  whose structure is sound but whose scanline data is not passes every check but the data check;
 - `none` exits 0 and writes nothing;
 - `fail` prints an error to stderr, writes nothing, and exits 3;
 - `garbage` writes bytes that are not a PNG and exits 0;
@@ -61,6 +62,10 @@ OTHER_FORMATS = {
     "interlaced": (8, 2, True),
     "bad-colour-type": (8, 5, False),
 }
+SHORT_DATA_FORMATS = {
+    "short-data": (8, 2, False),
+    **{f"short-{name}": spec for name, spec in OTHER_FORMATS.items() if name != "bad-colour-type"},
+}
 CHANNELS = {0: 1, 2: 3, 3: 1, 4: 2, 6: 4}
 # Adam7 passes as (first column, first row, column step, row step).
 ADAM7 = ((0, 0, 8, 8), (4, 0, 8, 8), (0, 4, 4, 8), (2, 0, 4, 4), (0, 2, 2, 4), (1, 0, 2, 2), (0, 1, 1, 2))
@@ -94,9 +99,13 @@ def make_png_of_format(width: int, height: int, depth: int, colour_type: int, in
     return PNG_SIGNATURE + b"".join(chunks)
 
 
-def make_stub_png(width: int, height: int) -> bytes:
-    """Return a PNG with the header of the given size and one row of data, far less than the size needs."""
-    chunks = [png_header(width, height, 8, 2), png_chunk(b"IDAT", zlib.compress(b"\x00")), png_chunk(b"IEND", b"")]
+def make_stub_png(width: int, height: int, depth: int = 8, colour_type: int = 2, interlaced: bool = False) -> bytes:
+    """Return a PNG with the header of the given size and format and one byte of data, far less than it needs."""
+    chunks = [
+        png_header(width, height, depth, colour_type, interlaced),
+        png_chunk(b"IDAT", zlib.compress(b"\x00")),
+        png_chunk(b"IEND", b""),
+    ]
     return PNG_SIGNATURE + b"".join(chunks)
 
 
@@ -230,8 +239,8 @@ def main(argv: list[str]) -> int:
     if mode in OTHER_FORMATS:
         _ = Path(target).write_bytes(make_png_of_format(width, height, *OTHER_FORMATS[mode]))
         return 0
-    if mode == "oversized":
-        _ = Path(target).write_bytes(make_stub_png(width, height))
+    if mode in SHORT_DATA_FORMATS:
+        _ = Path(target).write_bytes(make_stub_png(width, height, *SHORT_DATA_FORMATS[mode]))
         return 0
     if mode in {"average-paeth", "blank-average-paeth"}:
         _ = Path(target).write_bytes(make_average_paeth_png(width, height, blank=mode == "blank-average-paeth"))
