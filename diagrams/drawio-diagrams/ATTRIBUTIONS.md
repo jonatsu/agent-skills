@@ -1,7 +1,9 @@
 # Attributions
 
 - Author: Joonas Onatsu
-- License: `MIT`
+- License: `MIT AND Apache-2.0`
+
+The workflow adapts Apache-2.0 upstream material and was modified from it; keep `LICENSE.upstream` with the skill.
 
 ## First-party Sources
 
@@ -11,9 +13,9 @@
 - License: `Apache-2.0`
 - Version: `c094dff49f0cb6fc227030436cf1d5264a58da5a`
 
-The skill supplied the main ideas of the workflow: converting Mermaid to `.drawio` with the desktop CLI and its
-`--layout` pass, exporting with the diagram embedded under the double extensions, filing an edge under the container
-that holds both its ends, and reaching the Windows app from WSL2. Nothing was copied.
+`SKILL.md` adapts the skill's workflow, rewritten and extended: converting Mermaid to `.drawio` with the desktop CLI
+and its `--layout` pass, then exporting with the diagram embedded under the double extensions. The skill also supplied
+the ideas of filing an edge under the container that holds both its ends and reaching the Windows app from WSL2.
 
 ### JGraph: draw.io XML reference, style reference, and schema
 

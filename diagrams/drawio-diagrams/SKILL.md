@@ -1,7 +1,7 @@
 ---
 name: drawio-diagrams
 description: Create, edit, check, and export draw.io (diagrams.net) diagrams as .drawio files or editable .drawio.svg and .drawio.png images, and convert Mermaid into them. Use when a request names draw.io or diagrams.net, a file has one of those extensions, a diagram must stay editable in draw.io, or a draw.io file's XML needs checking or extracting from an image. Not for Mermaid kept in Markdown (mermaid-diagrams).
-license: MIT
+license: MIT AND Apache-2.0
 compatibility: Python 3 for the bundled checker. Mermaid conversion, auto-layout, and image export need the draw.io desktop app's command-line interface. The official draw.io MCP server (@drawio/mcp) is optional; it adds shape-style search, page-level file access, and browser previews.
 metadata:
   author: Joonas Onatsu
