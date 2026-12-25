@@ -16,20 +16,30 @@ image the document links, so keep it as readable markup that diffs cleanly. Choo
 
 ## 1. Set Up the File
 
+- Before editing an SVG, look beside it and in the referring document for its editable source or generation command.
+  Look for `data-mermaid-version`, PlantUML `plantuml-src` or `SRC` metadata, or embedded draw.io `mxfile` data. For an
+  export, load the matching source skill (`mermaid-diagrams`, `plantuml-diagrams`, or `drawio-diagrams`). Edit the
+  source and export again. For an editable draw.io SVG, extract or open its embedded diagram. If you cannot identify the
+  exporter or recover the source, ask for the source before editing.
+
 - Keep each diagram as `<name>.svg` in the folder the project keeps diagrams in, one diagram per file. When the
   project has none yet, ask the user where diagrams go, suggesting one such as `docs/diagrams/`, and offer to record
   the answer in the project's instructions, such as its `AGENTS.md`, so every later diagram goes there too. When
   nobody can answer, as in an unattended run, use the folder you would have suggested and say in your report that it
   needs the user's confirmation. Link the diagram from the document as an image by its path relative to the
   document, with alt text that states what the diagram must show, as in the example after this list.
+
 - Start from the project's own `template.svg` when its diagram folder has one; otherwise copy
   [assets/template.svg](assets/template.svg) there. The template's `<style>` block holds every colour and font as a
   class, so a project restyles its diagrams by editing its copy, never the installed skill.
+
 - To repair an existing diagram, edit that file and keep its `<style>` block and class names. A repair that needs a
   new layout starts from the project's template, never from this skill's copy when the project has its own.
+
 - Keep the file self-contained: no script, event attribute, `foreignObject`, web font, or reference to a file or URL
   outside it. Renderers show a linked SVG as an image, which loads nothing external and runs no script, and an SVG
   carrying either is a security risk in a repository.
+
 - Write one element per line, indented by group, with a comment naming each group, so a diff shows which part
   changed.
 
@@ -73,7 +83,8 @@ These rules hold in every diagram:
 - Draw connectors before boxes, so lines sit behind them. Route each connector in right angles with rounded elbows,
   and put its label on a paper-coloured mask beside the line.
 - Give one or two focal elements the accent class, and keep the rest neutral.
-- When the diagram uses more than one kind of connector or fill, name each kind in a legend strip along the bottom.
+- Use direct labels or a legend to explain meaningful differences in connectors, fills, and boundaries. Skip the legend
+  when labels or standard notation explain each distinction at viewing size.
 - Make `<title>` the first child of `<svg>` and `<desc>` one sentence about the content, and give the root
   `role="img"` with `aria-labelledby` naming both.
 

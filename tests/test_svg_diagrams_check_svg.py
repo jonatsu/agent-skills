@@ -74,6 +74,13 @@ class CleanSvgTests(SvgTestCase):
         attribute_value = value.replace('"', "&quot;")
         self.assert_clean(valid_svg(body=f'<rect width="1" height="1" style="background: {attribute_value}"/>'))
 
+    def test_css_comments_and_ordinary_strings_can_mention_urls(self) -> None:
+        body = """<style>
+          /* A comment with url(https://example.com/comment.png) and @import */
+          .example { font-family: "url(https://example.com/quoted.png)", sans-serif; }
+        </style>"""
+        self.assert_clean(valid_svg(body=body))
+
     def test_xml_declaration_is_allowed(self) -> None:
         for declaration in ('<?xml version="1.0"?>', '<?xml version="1.0" encoding="UTF-8" standalone="no"?>'):
             with self.subTest(declaration):
@@ -397,6 +404,18 @@ class ProblemReportTests(SvgTestCase):
             }
         )
 
+    def test_css_string_ends_at_a_raw_newline_so_a_later_url_is_still_checked(self) -> None:
+        css = '.a{font-family:"x\n ;background:url(https://evil.example/x.png);} .b{content:""}'
+        self.assert_reported(valid_svg(body=f"<style>{css}</style>"), "https://evil.example/x.png")
+
+    def test_unquoted_css_url_is_raw_text_so_a_comment_opener_inside_it_hides_nothing(self) -> None:
+        css = ".a{background:url(#a/*) ,url(https://evil.example/x) */)}"
+        self.assert_reported(valid_svg(body=f"<style>{css}</style>"), "https://evil.example/x")
+
+    def test_css_url_whose_quoted_string_breaks_at_a_newline_is_reported_as_unterminated(self) -> None:
+        css = '.a{background:url("#a\n);}'
+        self.assert_reported(valid_svg(body=f"<style>{css}</style>"), "unterminated CSS URL")
+
     def test_css_image_functions_pointing_outside_the_file(self) -> None:
         self.assert_each_reported(
             {
@@ -413,6 +432,13 @@ class ProblemReportTests(SvgTestCase):
                 "image-set with a descriptor in a style block": (
                     valid_svg(body="<style>.a { background: image-set('https://example.com/y.png' 2x); }</style>"),
                     "references 'https://example.com/y.png' outside the file",
+                ),
+                "image-set nested in another image function": (
+                    valid_svg(
+                        body='<style>.a { background: cross-fade(image-set("https://example.com/nested.png" 1x), '
+                        "url(#preview)); }</style>"
+                    ),
+                    "references 'https://example.com/nested.png' outside the file",
                 ),
                 "image-set of an unquoted name in a presentation attribute": (
                     valid_svg(body='<rect width="1" height="1" fill="image-set(other.png 1x)"/>'),

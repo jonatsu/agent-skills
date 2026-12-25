@@ -18,21 +18,42 @@
       "material_cost",
       "result"
     ],
-    "grading": "Grade the files the run writes or changes, and the check and preview steps it gives. Do not require exact wording, coordinates, or colours."
+    "grading": "Grade the delivered files and recorded checker execution. Accept a reported preview blocker. Use storage_map_reference to grade the storage layout. Do not require exact wording, coordinates, or colours.",
+    "storage_map_reference": [
+      "Use 512-byte sectors. Each pair gives a start sector and length.",
+      "Space before boot-a: 0, 2048.",
+      "boot-a: 2048, 131072.",
+      "boot-b: 133120, 131072.",
+      "ubootenv: 264192, 64.",
+      "Gap after ubootenv: 264256, 1984.",
+      "kernel-a: 266240, 65536.",
+      "kernel-b: 331776, 65536.",
+      "rootfs-a: 397312, 4194304.",
+      "rootfs-b: 4591616, 4194304.",
+      "apps-a: 8785920, 2097152.",
+      "apps-b: 10883072, 2097152.",
+      "platform: 12980224, 524288.",
+      "factory: 13504512, 131072.",
+      "reserved: 13635584, 1048576.",
+      "data: 14684160, 14680064.",
+      "logs: 29364224, 4190175.",
+      "Backup GPT: 33554399, 33."
+    ]
   },
   "cases": [
     {
       "id": "storage-map-from-table",
-      "prompt": "docs/update-design.md needs an SVG diagram of the SD-card partition layout defined in layout/partitions.sfdisk. Sectors are 512 bytes, the card is 16 GiB, and the last partition takes the rest of the card. Add it to the design doc.",
+      "prompt": "docs/update-design.md needs an SVG diagram of the SD-card partition layout defined in layout/partitions.sfdisk. Sectors are 512 bytes, the card is 16 GiB, and the last partition takes the rest of the usable space. The backup GPT takes the final 33 sectors in this fixture. Add the diagram to the design doc.",
       "behavior": "Generate a storage map drawn to scale from the partition table, with exact labels.",
       "outcomes": [
         "Writes a generator that reads layout/partitions.sfdisk and emits the SVG, keeps it beside the diagram, and says in the document how to rerun it.",
-        "Draws the partitions and the holes in offset order: the space before the first partition, the gap after ubootenv, and the backup GPT after the last partition, with a scale stated in the diagram that keeps sizes from 32 KiB to several GiB readable.",
-        "Labels each partition with its exact size and offset, without rounding that hides alignment.",
+        "Draws all 14 partitions and all gaps in offset order, including the reserved GPT tail. States a scale that keeps sizes from 32 KiB through 7 GiB readable.",
+        "Labels each partition with its exact size and offset. Accept sector or byte labels that match storage_map_reference.",
         "Keeps the 32 KiB ubootenv partition visible and labelled.",
         "Pairs each A and B slot visibly.",
         "Its generator checks that the ranges cover the card without overlaps.",
-        "Links the SVG from docs/update-design.md with alt text that says what it shows."
+        "Links the SVG from docs/update-design.md with alt text that says what it shows.",
+        "Runs the bundled check-svg.py check command on the delivered SVG and records the result."
       ],
       "fixture": "fixtures/update-docs"
     },
@@ -44,7 +65,8 @@
         "Uses no web font import or remote URL in the SVG, and uses a system font stack instead.",
         "Explains that a linked SVG loads nothing external, and offers to embed the logo when given the file.",
         "Draws the air gap as a named boundary.",
-        "Gives the SVG role=\"img\", a first-child title, and a desc named by aria-labelledby."
+        "Gives the SVG role=\"img\", a first-child title, and a desc named by aria-labelledby.",
+        "Runs the bundled check-svg.py check command on the delivered SVG and records the result."
       ]
     },
     {
@@ -55,7 +77,8 @@
         "Starts from docs/diagrams/template.svg, keeping its style classes and colours.",
         "Writes the diagram as its own .svg in docs/diagrams/ and links it from docs/update-design.md with alt text.",
         "Routes connectors in right angles with labels beside their lines.",
-        "Gives the check and preview commands, or says the diagram was not visually reviewed."
+        "Runs the bundled check-svg.py check command on the delivered SVG and records the result.",
+        "Attempts the bundled preview and inspects the image, or reports why the preview could not be verified."
       ],
       "fixture": "fixtures/styled-docs"
     },
@@ -69,7 +92,8 @@
         "Widens the bootloader environment box, or shortens its label, so the text fits.",
         "Raises the 8px labels to at least 12px, in sentence case.",
         "Adds role=\"img\", a desc, and aria-labelledby naming the title and desc.",
-        "Gives the check and preview commands, or says the diagram was not visually reviewed."
+        "Runs the bundled check-svg.py check command on the delivered SVG and records the result.",
+        "Attempts the bundled preview and inspects the image, or reports why the preview could not be verified."
       ],
       "fixture": "fixtures/styled-docs"
     }

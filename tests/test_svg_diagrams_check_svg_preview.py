@@ -16,7 +16,7 @@ import unittest
 from pathlib import Path
 from urllib.parse import unquote, urlparse
 
-from fake_browser import make_png
+from fake_browser import make_average_paeth_png, make_png
 from svg_test_support import (
     BROWSER_VARIABLE,
     EXIT_DIAGRAM_PROBLEM,
@@ -30,7 +30,15 @@ from svg_test_support import (
 
 FAKE_BROWSER = Path(__file__).resolve().parent / "fake_browser.py"
 INCOMPLETE_PNG = "incomplete or invalid PNG"
-DAMAGED_PNG_MODES = ("garbage", "truncated", "bad-crc", "no-idat", "no-iend", "ihdr-late")
+DAMAGED_PNG_MODES = ("garbage", "truncated", "bad-crc", "no-idat", "no-iend", "ihdr-late", "bad-colour-type")
+UNIFORM_PNG_MODES = ("blank", "blank-filtered", "blank-average-paeth")
+# Fake-browser mode -> how the warning names a valid PNG that the blank check cannot read.
+UNREADABLE_FORMATS = {
+    "palette": "8-bit palette",
+    "grayscale": "8-bit grayscale",
+    "deep": "16-bit RGB",
+    "interlaced": "8-bit RGB, interlaced",
+}
 
 
 class PreviewTestCase(SvgTestCase):
@@ -398,6 +406,12 @@ class PreviewFailureTests(PreviewTestCase):
         result = self.assert_fails_and_keeps_the_old_png(mode="none")
         self.assertIn("wrote no image", result.stderr)
 
+    def test_uniform_screenshot_is_rejected_without_replacing_the_previous_preview(self) -> None:
+        for mode in UNIFORM_PNG_MODES:
+            with self.subTest(mode):
+                result = self.assert_fails_and_keeps_the_old_png(mode=mode)
+                self.assertRegex(result.stderr, r"blank|uniform")
+
     def test_browser_that_fails_without_an_image_exits_two_and_shows_its_error(self) -> None:
         result = self.assert_fails_and_keeps_the_old_png(mode="fail")
         self.assertIn("exited 3", result.stderr)
@@ -428,6 +442,48 @@ class PreviewFailureTests(PreviewTestCase):
     def test_browser_that_does_not_finish_in_time_exits_two(self) -> None:
         result = self.assert_fails_and_keeps_the_old_png(mode="sleep", extra=("--timeout", "1"))
         self.assertIn("did not finish within 1 seconds", result.stderr)
+
+
+class BlankCheckTests(PreviewTestCase):
+    """A screenshot the blank check cannot judge is published with a warning, and one it can judge is not warned about."""
+
+    def publish_preview(self, svg_text: str, mode: str) -> tuple[subprocess.CompletedProcess[str], Path]:
+        browser = self.install_browser("chromium")
+        svg = self.write("a.svg", svg_text)
+        png = self.root / "out.png"
+        return self.run_preview(svg, png, "--browser", browser, mode=mode), png
+
+    def test_valid_png_in_a_format_the_blank_check_cannot_read_is_published_with_a_warning(self) -> None:
+        for mode, label in UNREADABLE_FORMATS.items():
+            with self.subTest(mode):
+                result, png = self.publish_preview(VALID, mode)
+                self.assertEqual(result.returncode, EXIT_OK, result.stderr)
+                self.assertTrue(png.is_file())
+                self.assertIn("warning", result.stderr)
+                self.assertIn(f"unsupported PNG format {label}", result.stderr)
+                self.assertIn("blank check was skipped", result.stderr)
+                self.assertNotIn(INCOMPLETE_PNG, result.stderr)
+
+    def test_canvas_too_large_to_decode_is_published_with_a_warning_that_names_the_size_limit(self) -> None:
+        result, png = self.publish_preview(valid_svg(20000, 20000), "oversized")
+        self.assertEqual(result.returncode, EXIT_OK, result.stderr)
+        self.assertTrue(png.is_file())
+        self.assertIn("warning", result.stderr)
+        self.assertIn("64 MiB preview size limit", result.stderr)
+        self.assertIn("blank check was skipped", result.stderr)
+
+    def test_one_pixel_canvas_is_published_with_a_warning_and_no_blank_check(self) -> None:
+        result, png = self.publish_preview(valid_svg(1, 1), "image")
+        self.assertEqual(result.returncode, EXIT_OK, result.stderr)
+        self.assertEqual(png.read_bytes(), make_png(1, 1))
+        self.assertIn("1x1 screenshot", result.stderr)
+        self.assertIn("blank check was skipped", result.stderr)
+
+    def test_image_that_is_not_uniform_is_accepted_when_rows_use_the_average_and_paeth_filters(self) -> None:
+        result, png = self.publish_preview(VALID, "average-paeth")
+        self.assertEqual(result.returncode, EXIT_OK, result.stderr)
+        self.assertEqual(png.read_bytes(), make_average_paeth_png(40, 30))
+        self.assertNotIn("warning", result.stderr)
 
 
 if __name__ == "__main__":

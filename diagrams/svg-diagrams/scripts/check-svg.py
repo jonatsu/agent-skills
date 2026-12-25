@@ -17,8 +17,10 @@ loads nothing external and runs no script, exactly as a document that links the 
 `--browser`, else the `SVG_PREVIEW_BROWSER` environment variable, else the first of firefox, chromium,
 chromium-browser, google-chrome, and google-chrome-stable on the path. `--engine` says whether that browser takes
 Firefox or Chromium options; by default a command whose file name contains "firefox" is Firefox. The preview fails
-unless the browser exits 0 and writes a complete PNG of the SVG's size, ceiling a fractional size to whole pixels.
-The PNG is replaced atomically, never through a symbolic link. Uses only the Python standard library.
+unless the browser exits 0 and writes a nonblank PNG of the SVG's size, ceiling a fractional size to whole pixels.
+The blank check reads non-interlaced, 8-bit RGB or RGBA screenshots. For any other valid PNG, a 1x1 canvas, or a
+canvas too large to decode, it prints a warning to stderr and publishes the PNG unchecked. The PNG is replaced
+atomically, never through a symbolic link. Uses only the Python standard library.
 
 Exit status: 0 when every SVG passes or the preview was written, 1 when an SVG has a problem, 2 on a usage error or
 when no browser can produce the preview.
@@ -49,15 +51,24 @@ BROWSER_VARIABLE = "SVG_PREVIEW_BROWSER"
 BROWSER_CANDIDATES = ("firefox", "chromium", "chromium-browser", "google-chrome", "google-chrome-stable")
 ENGINES = ("firefox", "chromium")
 DEFAULT_TIMEOUT_SECONDS = 120
+MAX_PREVIEW_MIB = 64
+MAX_PREVIEW_BYTES = MAX_PREVIEW_MIB * 1024 * 1024
 FORBIDDEN_ELEMENTS = ("script", "foreignObject", "animate", "animateMotion", "animateTransform", "set", "discard")
 COMMENT = re.compile(r"<!--.*?-->", re.DOTALL)
 DECLARATION = re.compile(r"<!(DOCTYPE|ENTITY)", re.IGNORECASE)
 PROCESSING_INSTRUCTION = re.compile(r"<\?(?!xml[\s?])", re.IGNORECASE)
-CSS_URL = re.compile(r"url\(\s*(['\"]?)(.*?)\1\s*\)", re.IGNORECASE)
-CSS_IMAGE_FUNCTION = re.compile(r"(?:image-set|image)\(([^()]*(?:\([^()]*\)[^()]*)*)\)", re.IGNORECASE)
-CSS_STRING = re.compile(r"(['\"])(.*?)\1")
-CSS_IMAGE_DESCRIPTOR = re.compile(r"[0-9.]+(?:x|dppx|dpi|dpcm)\b|type\([^)]*\)|\b(?:ltr|rtl)\b", re.IGNORECASE)
-CSS_FORBIDDEN = (("@import", "uses @import"), ("@font-face", "uses @font-face"), ("\\", "uses a CSS escape"))
+CSS_SPACE_CHARACTERS = " \t\r\n\f"
+# A raw newline ends a CSS string, so an unterminated string cannot swallow the declarations after it.
+CSS_STRING_PATTERN = r"""\"(?:\\.|[^"\\\n\r\f])*\"|'(?:\\.|[^'\\\n\r\f])*'"""
+CSS_STRING = re.compile(CSS_STRING_PATTERN, re.DOTALL)
+CSS_TOKEN = re.compile(
+    r"""(?P<comment>/\*.*?(?:\*/|\Z))|(?P<space>[ \t\r\n\f]+)|"""
+    rf"""(?P<string>{CSS_STRING_PATTERN})|"""
+    r"""(?P<density>(?:\d+(?:\.\d*)?|\.\d+)(?:dppx|dpcm|dpi|x)(?![\w-]))|"""
+    r"""(?P<name>@?[-_a-z\x80-\U0010ffff][\w-]*)|(?P<symbol>.)""",
+    re.IGNORECASE | re.DOTALL,
+)
+CSS_IMAGE_FUNCTIONS = {"image", "image-set", "-webkit-image-set", "src"}
 RASTER_DATA_URI = re.compile(r"^data:image/(png|jpeg|gif|webp)[;,]", re.IGNORECASE)
 NUMBER_PATTERN = r"[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?[0-9]+)?"
 NUMBER = re.compile(rf"^\s*({NUMBER_PATTERN})\s*(px)?\s*$")
@@ -69,6 +80,10 @@ VIEW_BOX = re.compile(
 )
 PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
 PNG_CHUNK_OVERHEAD = 12
+# The colour types the PNG specification defines, with the bit depths each allows and the channels the blank check reads.
+PNG_COLOUR_NAMES = {0: "grayscale", 2: "RGB", 3: "palette", 4: "grayscale with alpha", 6: "RGBA"}
+PNG_COLOUR_DEPTHS = {0: (1, 2, 4, 8, 16), 2: (8, 16), 3: (1, 2, 4, 8), 4: (8, 16), 6: (8, 16)}
+PNG_READABLE_CHANNELS = {2: 3, 6: 4}
 EXIT_OK = 0
 EXIT_DIAGRAM_PROBLEM = 1
 EXIT_USAGE = 2
@@ -169,23 +184,99 @@ def check_accessible_figure(root: ET.Element) -> list[str]:
     return problems
 
 
+def skip_css_space(text: str, position: int) -> int:
+    while position < len(text) and text[position] in CSS_SPACE_CHARACTERS:
+        position += 1
+    return position
+
+
+def read_css_url(text: str, start: int) -> tuple[str, str, int] | None:
+    """Read what follows `url(` from `start` the way CSS does, as raw text rather than as tokens.
+
+    Return the text between the parentheses, the target it names, and the position after the closing parenthesis.
+    A quoted target must be one complete string; an unquoted one runs to the first `)`, and a `/*` inside it is
+    not a comment. Return None when the URL does not close.
+    """
+    position = skip_css_space(text, start)
+    if text[position : position + 1] in {"'", '"'}:
+        string = CSS_STRING.match(text, position)
+        if string is None:
+            return None
+        closing = skip_css_space(text, string.end())
+        if text[closing : closing + 1] != ")":
+            return None
+        return text[start:closing], string.group()[1:-1], closing + 1
+    closing = text.find(")", position)
+    if closing == -1:
+        return None
+    target = text[position:closing].rstrip(CSS_SPACE_CHARACTERS)
+    return target, target, closing + 1
+
+
 def check_css(text: str, where: str) -> list[str]:
     problems: list[str] = []
-    lowered = text.lower()
-    for token, message in CSS_FORBIDDEN:
-        if token in lowered:
-            problems.append(f"{where} {message}")
-    targets = [match.group(2) for match in CSS_URL.finditer(text)]
-    for function in CSS_IMAGE_FUNCTION.finditer(text):
-        arguments = CSS_IMAGE_DESCRIPTOR.sub("", function.group(1))
-        targets.extend(match.group(2) for match in CSS_STRING.finditer(arguments))
-        leftover = CSS_IMAGE_DESCRIPTOR.sub("", CSS_STRING.sub("", CSS_URL.sub("", arguments)))
-        unquoted = leftover.strip(" ,\t\n")
-        if unquoted:
-            problems.append(f"{where} references the unquoted image {unquoted!r} outside the file")
-    for target in targets:
+    position = 0
+    functions: list[str] = []
+    unquoted: list[str] = []
+
+    def check_target(target: str) -> None:
         if target and not is_self_contained_reference(target):
             problems.append(f"{where} references {target!r} outside the file")
+
+    def report_unquoted() -> None:
+        if unquoted:
+            target = "".join(unquoted)
+            problems.append(f"{where} references the unquoted image {target!r} outside the file")
+            unquoted.clear()
+
+    while position < len(text):
+        token = CSS_TOKEN.match(text, position)
+        assert token is not None, "the symbol alternative matches any character"
+        position = token.end()
+        kind = token.lastgroup
+        value = token.group()
+        name = value.lower()
+        starts_function = kind == "name" and text[token.end() : token.end() + 1] == "("
+        image_argument = bool(functions and functions[-1] in CSS_IMAGE_FUNCTIONS)
+        if kind != "comment" and "\\" in value:
+            problems.append(f"{where} uses a CSS escape")
+        if (
+            image_argument
+            and not starts_function
+            and kind not in {"comment", "space", "string", "density"}
+            and name not in {",", "(", ")", "ltr", "rtl"}
+        ):
+            unquoted.append(value)
+            continue
+        report_unquoted()
+        if kind in {"comment", "space"}:
+            continue
+        if kind == "name" and name in {"@import", "@font-face"}:
+            problems.append(f"{where} uses {name}")
+        if starts_function:
+            position += 1  # the opening parenthesis
+            if image_argument and name not in CSS_IMAGE_FUNCTIONS | {"type", "url"}:
+                problems.append(f"{where} uses unsupported {name}() inside a CSS image reference")
+            if name == "url":
+                url = read_css_url(text, position)
+                if url is None:
+                    problems.append(f"{where} has an unterminated CSS URL")
+                    position = len(text)
+                else:
+                    inside, target, position = url
+                    if "\\" in inside:
+                        problems.append(f"{where} uses a CSS escape")
+                    check_target(target)
+            else:
+                functions.append(name)
+        elif kind == "symbol" and value == "(":
+            functions.append("")
+        elif kind == "symbol" and value == ")":
+            if functions:
+                functions.pop()
+        elif image_argument and kind == "string":
+            check_target(value[1:-1])
+    report_unquoted()
     return problems
 
 
@@ -316,13 +407,32 @@ def browser_command(browser: str, engine: str, profile: Path, size: CanvasSize, 
     ]  # fmt: skip
 
 
-def png_size(data: bytes) -> CanvasSize | None:
-    """Return the size of a complete PNG whose chunks all pass their CRC, or None."""
+@dataclass(frozen=True)
+class Screenshot:
+    """The dimensions, pixel format and compressed scanlines of a browser screenshot.
+
+    `format_name` is set when the PNG is valid but in a format the blank check cannot read, such as "16-bit RGB".
+    """
+
+    size: CanvasSize
+    channels: int
+    compressed: bytes
+    format_name: str | None = None
+
+
+class BlankCheckSkipped(Exception):
+    """The screenshot cannot be tested for blankness, so the preview goes ahead without that test."""
+
+
+def parse_png(data: bytes) -> Screenshot | None:
+    """Read the browser's PNG header and data, checking each chunk's CRC; None means the PNG is malformed."""
     if not data.startswith(PNG_SIGNATURE):
         return None
     position = len(PNG_SIGNATURE)
     size: CanvasSize | None = None
-    seen_data = False
+    channels = 0
+    format_name: str | None = None
+    compressed = bytearray()
     while position + PNG_CHUNK_OVERHEAD <= len(data):
         (length,) = struct.unpack(">I", data[position : position + 4])
         kind = data[position + 4 : position + 8]
@@ -333,14 +443,65 @@ def png_size(data: bytes) -> CanvasSize | None:
         if struct.unpack(">I", crc_bytes)[0] != zlib.crc32(kind + body):
             return None
         if size is None:
-            if kind != b"IHDR" or length < 8:
+            if kind != b"IHDR" or length != 13:
                 return None
-            size = CanvasSize(*struct.unpack(">II", body[:8]))
-        seen_data = seen_data or kind == b"IDAT"
+            width, height, depth, colour, compression, filtering, interlace = struct.unpack(">IIBBBBB", body)
+            if not width or not height or (compression, filtering) != (0, 0) or interlace not in {0, 1}:
+                return None
+            if depth not in PNG_COLOUR_DEPTHS.get(colour, ()):
+                return None
+            channels = PNG_READABLE_CHANNELS.get(colour, 0) if (depth, interlace) == (8, 0) else 0
+            if not channels:
+                format_name = f"{depth}-bit {PNG_COLOUR_NAMES[colour]}{', interlaced' if interlace else ''}"
+            size = CanvasSize(width, height)
+        elif kind == b"IDAT":
+            compressed.extend(body)
         if kind == b"IEND":
-            return size if seen_data else None
+            if length == 0 and compressed and position + PNG_CHUNK_OVERHEAD == len(data):
+                return Screenshot(size, channels, bytes(compressed), format_name)
+            return None
         position += PNG_CHUNK_OVERHEAD + length
     return None
+
+
+def has_pixel_variation(screenshot: Screenshot) -> bool:
+    """Check scanlines against the filtered representation of a uniform image.
+
+    Raise BlankCheckSkipped when the check cannot give an answer, and UsageError when the PNG data is damaged.
+    """
+    width, height = screenshot.size.width, screenshot.size.height
+    if screenshot.format_name:
+        raise BlankCheckSkipped(
+            f"the screenshot is in the unsupported PNG format {screenshot.format_name}, "
+            + "and the check reads only 8-bit non-interlaced RGB or RGBA"
+        )
+    if width == 1 and height == 1:
+        raise BlankCheckSkipped("a 1x1 screenshot has no pixels to compare")
+    channels = screenshot.channels
+    stride = 1 + width * channels
+    length = stride * height
+    if length > MAX_PREVIEW_BYTES:
+        raise BlankCheckSkipped(f"decoding the screenshot would exceed the {MAX_PREVIEW_MIB} MiB preview size limit")
+    decoder = zlib.decompressobj()
+    try:
+        rows = decoder.decompress(screenshot.compressed, length + 1)
+    except zlib.error as error:
+        raise UsageError("browser wrote an incomplete or invalid PNG") from error
+    if len(rows) != length or not decoder.eof or decoder.unused_data or any(mode > 4 for mode in rows[::stride]):
+        raise UsageError("browser wrote an incomplete or invalid PNG")
+
+    # Every filter leaves the first pixel's channels unchanged on the first row.
+    pixel = rows[1 : 1 + channels]
+    solid = pixel * width
+    zeros = bytes(width * channels)
+    sub = pixel + zeros[channels:]
+    half = bytes(value - value // 2 for value in pixel)
+    # Filter modes 0 through 4 are None, Sub, Up, Average and Paeth.
+    first = (solid, sub, solid, pixel + half * (width - 1), sub)
+    later = (solid, sub, zeros, half + zeros[channels:], zeros)
+    if rows[1:stride] != first[rows[0]]:
+        return True
+    return any(rows[offset + 1 : offset + stride] != later[rows[offset]] for offset in range(stride, length, stride))
 
 
 def publish(data: bytes, target: Path) -> None:
@@ -393,16 +554,27 @@ def run_preview(arguments: argparse.Namespace) -> int:
         if not output.is_file():
             raise UsageError(f"{browser} wrote no image: {detail}")
         try:
-            image = output.read_bytes()
+            with output.open("rb") as png_file:
+                image = png_file.read(MAX_PREVIEW_BYTES + 1)
         except OSError as error:
             raise UsageError(f"cannot read the image {browser} wrote: {error}") from error
-        actual = png_size(image)
-        if actual is None:
+        if len(image) > MAX_PREVIEW_BYTES:
+            raise UsageError("browser wrote a PNG larger than the 64 MiB preview limit")
+        screenshot = parse_png(image)
+        if screenshot is None:
             raise UsageError(f"{browser} wrote an incomplete or invalid PNG")
+        actual = screenshot.size
         if actual != size:
             raise UsageError(
                 f"{browser} wrote an image of {actual.width}x{actual.height}, expected {size.width}x{size.height}"
             )
+        try:
+            has_variation = has_pixel_variation(screenshot)
+        except BlankCheckSkipped as skipped:
+            print(f"check-svg: warning: {skipped}; the blank check was skipped", file=sys.stderr)
+        else:
+            if not has_variation:
+                raise UsageError(f"{browser} wrote a blank PNG with uniform pixels")
         try:
             publish(image, png)
         except OSError as error:

@@ -123,9 +123,10 @@ text.
 
 ## Legend
 
-When the diagram uses more than one kind of connector, fill, or boundary, add a legend as a strip along the bottom,
-below a hairline `rule`, with one sample and a short label in sentence case per kind. Leave 60px of canvas for it.
-Keep it out of the diagram area, where it would collide with boxes.
+Explain meaningful differences in connectors, fills, and boundaries with labels or a legend. Skip the legend when labels
+or standard notation explain each distinction at viewing size. Pair meaningful colours with a label, line style, or
+shape. Put the legend below the drawing, under a hairline `rule`, with a sample and short label for each unexplained
+kind. Reserve 60px of canvas for the legend.
 
 ## Title and Description
 

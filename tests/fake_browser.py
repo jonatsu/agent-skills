@@ -16,6 +16,14 @@ and `--window-size=W,H`; STYLE `chromium` needs `--headless`, `--screenshot=PATH
 
 - `image` (the default) writes a PNG to the screenshot path, `W` by `H` pixels as the window size says, or the size
   `FAKE_BROWSER_SIZE` gives as `W,H`, and exits 0;
+- `blank` writes a uniform white PNG and exits 0;
+- `blank-filtered` writes a uniform white RGBA PNG with PNG row filters and exits 0;
+- `average-paeth` writes a white RGBA PNG with one black pixel in the last corner, its rows filtered alternately with
+  Average and Paeth, and exits 0; `blank-average-paeth` does the same without the black pixel;
+- `palette`, `grayscale`, `deep` (16-bit RGB), and `interlaced` write a valid black PNG of the right size in a format
+  the blank check cannot read, and exit 0; `bad-colour-type` writes a header with a colour type PNG does not define;
+- `oversized` writes a header and a stub of image data for the right size, so a canvas too large to decode passes
+  every check before the blank check;
 - `none` exits 0 and writes nothing;
 - `fail` prints an error to stderr, writes nothing, and exits 3;
 - `garbage` writes bytes that are not a PNG and exits 0;
@@ -45,19 +53,100 @@ FAIL_STATUS = 3
 SLEEP_SECONDS = 30
 WINDOW_SIZE_PREFIX = "--window-size="
 DAMAGES = ("truncated", "bad-crc", "no-idat", "no-iend", "ihdr-late")
+# Mode -> (bit depth, colour type, interlaced) of a black image the blank check cannot read.
+OTHER_FORMATS = {
+    "palette": (8, 3, False),
+    "grayscale": (8, 0, False),
+    "deep": (16, 2, False),
+    "interlaced": (8, 2, True),
+    "bad-colour-type": (8, 5, False),
+}
+CHANNELS = {0: 1, 2: 3, 3: 1, 4: 2, 6: 4}
+# Adam7 passes as (first column, first row, column step, row step).
+ADAM7 = ((0, 0, 8, 8), (4, 0, 8, 8), (0, 4, 4, 8), (2, 0, 4, 4), (0, 2, 2, 4), (1, 0, 2, 2), (0, 1, 1, 2))
+AVERAGE = 3
+PAETH = 4
+FILTERED_BYTES_PER_PIXEL = 4
 
 
-def make_png(width: int, height: int, damage: str | None = None) -> bytes:
-    """Return a valid white RGB PNG of the given pixel size, or one with the named damage from `DAMAGES`."""
+def png_chunk(kind: bytes, data: bytes, checksum_flip: int = 0) -> bytes:
+    checksum = zlib.crc32(kind + data) ^ checksum_flip
+    return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", checksum)
 
-    def chunk(kind: bytes, data: bytes, checksum_flip: int = 0) -> bytes:
-        checksum = zlib.crc32(kind + data) ^ checksum_flip
-        return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", checksum)
 
-    header = chunk(b"IHDR", struct.pack(">IIBBBBB", width, height, 8, 2, 0, 0, 0))
-    rows = b"".join(b"\x00" + b"\xff\xff\xff" * width for _ in range(height))
-    data = chunk(b"IDAT", zlib.compress(rows), checksum_flip=1 if damage == "bad-crc" else 0)
-    end = chunk(b"IEND", b"")
+def png_header(width: int, height: int, depth: int, colour_type: int, interlaced: bool = False) -> bytes:
+    return png_chunk(b"IHDR", struct.pack(">IIBBBBB", width, height, depth, colour_type, 0, 0, int(interlaced)))
+
+
+def make_png_of_format(width: int, height: int, depth: int, colour_type: int, interlaced: bool = False) -> bytes:
+    """Return a black PNG of the given size and format, every row filtered with None."""
+    bits_per_pixel = depth * CHANNELS.get(colour_type, 1)
+    passes = ADAM7 if interlaced else ((0, 0, 1, 1),)
+    rows = b""
+    for first_column, first_row, column_step, row_step in passes:
+        pass_width = -(-(width - first_column) // column_step)
+        pass_height = -(-(height - first_row) // row_step)
+        if pass_width > 0 and pass_height > 0:
+            rows += (b"\x00" + bytes(-(-pass_width * bits_per_pixel // 8))) * pass_height
+    palette = [png_chunk(b"PLTE", b"\x00\x00\x00")] if colour_type == 3 else []
+    chunks = [png_header(width, height, depth, colour_type, interlaced), *palette]
+    chunks += [png_chunk(b"IDAT", zlib.compress(rows)), png_chunk(b"IEND", b"")]
+    return PNG_SIGNATURE + b"".join(chunks)
+
+
+def make_stub_png(width: int, height: int) -> bytes:
+    """Return a PNG with the header of the given size and one row of data, far less than the size needs."""
+    chunks = [png_header(width, height, 8, 2), png_chunk(b"IDAT", zlib.compress(b"\x00")), png_chunk(b"IEND", b"")]
+    return PNG_SIGNATURE + b"".join(chunks)
+
+
+def paeth_predictor(left: int, above: int, upper_left: int) -> int:
+    estimate = left + above - upper_left
+    distances = (abs(estimate - left), abs(estimate - above), abs(estimate - upper_left))
+    return (left, above, upper_left)[distances.index(min(distances))]
+
+
+def make_average_paeth_png(width: int, height: int, *, blank: bool = False) -> bytes:
+    """Return a white RGBA PNG, with one black pixel in the last corner unless `blank`, filtered row by row.
+
+    Even rows use Average and odd rows use Paeth, each computed from the unfiltered pixels as an encoder does.
+    """
+    stride = width * FILTERED_BYTES_PER_PIXEL
+    pixels = [bytearray(b"\xff" * stride) for _ in range(height)]
+    if not blank:
+        pixels[-1][-4:] = b"\x00\x00\x00\xff"
+    rows = bytearray()
+    for y, row in enumerate(pixels):
+        above = pixels[y - 1] if y else bytearray(stride)
+        mode = AVERAGE if y % 2 == 0 else PAETH
+        rows.append(mode)
+        for x, value in enumerate(row):
+            left = row[x - FILTERED_BYTES_PER_PIXEL] if x >= FILTERED_BYTES_PER_PIXEL else 0
+            upper_left = above[x - FILTERED_BYTES_PER_PIXEL] if x >= FILTERED_BYTES_PER_PIXEL else 0
+            predictor = (left + above[x]) // 2 if mode == AVERAGE else paeth_predictor(left, above[x], upper_left)
+            rows.append((value - predictor) & 0xFF)
+    chunks = [png_header(width, height, 8, 6), png_chunk(b"IDAT", zlib.compress(bytes(rows))), png_chunk(b"IEND", b"")]
+    return PNG_SIGNATURE + b"".join(chunks)
+
+
+def make_png(
+    width: int, height: int, damage: str | None = None, *, blank: bool = False, blank_filtered: bool = False
+) -> bytes:
+    """Return a PNG of the given size, optionally blank or with the named damage."""
+    color_type = 6 if blank_filtered else 2
+    header = png_header(width, height, 8, color_type)
+    if blank_filtered:
+        # With Sub, only the first pixel contributes white. With Up, each later row repeats the one above.
+        first_row = b"\x01" + b"\xff" * 4 + b"\x00" * (4 * (width - 1))
+        remaining_row = b"\x02" + b"\x00" * (4 * width)
+    else:
+        white = b"\xff\xff\xff"
+        first_pixel = white if blank else b"\x00\x00\x00"
+        first_row = b"\x00" + first_pixel + white * (width - 1)
+        remaining_row = b"\x00" + white * width
+    rows = first_row + remaining_row * (height - 1)
+    data = png_chunk(b"IDAT", zlib.compress(rows), checksum_flip=1 if damage == "bad-crc" else 0)
+    end = png_chunk(b"IEND", b"")
     chunks = {
         "no-idat": [header, end],
         "no-iend": [header, data],
@@ -138,7 +227,24 @@ def main(argv: list[str]) -> int:
     if mode == "sleep":
         time.sleep(SLEEP_SECONDS)
     width, height = window_size(arguments)
-    _ = Path(target).write_bytes(make_png(width, height, mode if mode in DAMAGES else None))
+    if mode in OTHER_FORMATS:
+        _ = Path(target).write_bytes(make_png_of_format(width, height, *OTHER_FORMATS[mode]))
+        return 0
+    if mode == "oversized":
+        _ = Path(target).write_bytes(make_stub_png(width, height))
+        return 0
+    if mode in {"average-paeth", "blank-average-paeth"}:
+        _ = Path(target).write_bytes(make_average_paeth_png(width, height, blank=mode == "blank-average-paeth"))
+        return 0
+    _ = Path(target).write_bytes(
+        make_png(
+            width,
+            height,
+            mode if mode in DAMAGES else None,
+            blank=mode == "blank",
+            blank_filtered=mode == "blank-filtered",
+        )
+    )
     return FAIL_STATUS if mode == "image-then-fail" else 0
 
 
