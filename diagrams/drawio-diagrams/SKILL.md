@@ -114,13 +114,15 @@ It reports missing root cells, duplicate ids, dangling parents and edge endpoint
 geometry, then exits 1. Fix every reported defect and run it again until it exits 0. It reads every format in step 1.
 
 The checker proves structure, not appearance. With the CLI, export a PNG and look at it before delivering:
-overlapping shapes, clipped labels, and edges crossing through shapes show only in the picture.
+overlapping shapes, clipped labels, and edges crossing through shapes show only in the picture. Export a preview of
+every page you changed, with `-p` counting from 1, into the project's scratch folder, such as `.scratch/`, never
+beside the diagram.
 
 ```bash
-timeout --kill-after=10 120 drawio -x -f png -b 10 -o /tmp/preview.png name.drawio
+timeout --kill-after=10 120 drawio -x -f png -p <page> -b 10 -o <scratch-folder>/preview-<page>.png name.drawio
 ```
 
-The step is done when the checker exits 0 and, where the CLI exists, the preview shows every label whole and no
+The step is done when the checker exits 0 and, where the CLI exists, each preview shows every label whole and no
 shape overlapping another. Where readers may use dark mode, every label must also stay readable on a dark
 background.
 
