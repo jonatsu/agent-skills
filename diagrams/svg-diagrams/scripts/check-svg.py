@@ -21,7 +21,8 @@ Firefox or Chromium options; by default a command whose file name contains "fire
 unless the browser exits 0 and writes a nonblank PNG of the SVG's size, ceiling a fractional size to whole pixels.
 The blank check reads non-interlaced, 8-bit RGB or RGBA screenshots. For any other valid PNG, a 1x1 canvas, or a
 canvas too large to decode, it prints a warning to stderr and publishes the PNG unchecked. The PNG is replaced
-atomically, never through a symbolic link. Uses only the Python standard library.
+atomically, never through a symbolic link. The output path must end in `.png` and name a different file than the SVG;
+the command refuses any other before it creates a folder or starts a browser. Uses only the Python standard library.
 
 Exit status: 0 when every SVG passes or the preview was written, 1 when an SVG has a problem, 2 on a usage error or
 when no browser can produce the preview.
@@ -48,6 +49,7 @@ SVG_NAMESPACE = "http://www.w3.org/2000/svg"
 XLINK_HREF = "{http://www.w3.org/1999/xlink}href"
 XML_BASE = "{http://www.w3.org/XML/1998/namespace}base"
 SVG_SUFFIX = ".svg"
+PNG_SUFFIX = ".png"
 BROWSER_VARIABLE = "SVG_PREVIEW_BROWSER"
 BROWSER_CANDIDATES = ("firefox", "chromium", "chromium-browser", "google-chrome", "google-chrome-stable")
 ENGINES = ("firefox", "chromium")
@@ -549,6 +551,10 @@ def run_preview(arguments: argparse.Namespace) -> int:
     png = Path(arguments.png)
     if not svg.is_file():
         raise UsageError(f"{arguments.svg}: no such file")
+    if png.suffix.lower() != PNG_SUFFIX:
+        raise UsageError(f"{arguments.png}: the preview file must end in {PNG_SUFFIX}")
+    if png.resolve() == svg.resolve():
+        raise UsageError(f"{arguments.png}: the preview would overwrite the SVG {arguments.svg}")
     try:
         png.parent.mkdir(parents=True, exist_ok=True)
     except OSError as error:

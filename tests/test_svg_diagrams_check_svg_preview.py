@@ -382,6 +382,45 @@ class PreviewWriteTests(PreviewTestCase):
         self.assertFalse(png.exists())
 
 
+class PreviewOutputTests(PreviewTestCase):
+    """The output must be a `.png` file other than the SVG, or the command refuses it before any browser runs."""
+
+    def assert_refused_before_the_browser(self, svg: Path, png: Path, message: str) -> None:
+        browser = self.install_browser("chromium")
+        source = svg.read_bytes()
+        listing = self.folder_listing(self.root)
+        result = self.run_preview(svg, png, "--browser", browser)
+        self.assertEqual(result.returncode, EXIT_USAGE, result.stdout + result.stderr)
+        self.assertEqual(result.stdout, "")
+        self.assertIn(message, result.stderr)
+        self.assertEqual(svg.read_bytes(), source)
+        self.assertEqual(self.calls(), [])
+        self.assertEqual(self.folder_listing(self.root), listing)
+
+    def test_the_svg_itself_is_refused_as_the_output(self) -> None:
+        svg = self.write("a.svg", VALID)
+        self.assert_refused_before_the_browser(svg, svg, "must end in .png")
+
+    def test_an_output_that_does_not_end_in_png_is_refused_without_creating_its_folder(self) -> None:
+        svg = self.write("a.svg", VALID)
+        for name in ("out.txt", "out", "newfolder/out.svg", "out.png.bak"):
+            with self.subTest(name):
+                self.assert_refused_before_the_browser(svg, self.root / name, "must end in .png")
+
+    def test_a_png_named_output_that_resolves_to_the_svg_is_refused(self) -> None:
+        svg = self.write("a.png", VALID)
+        (self.root / "sub").mkdir()
+        link = self.root / "link.png"
+        link.symlink_to(svg)
+        for label, target in {
+            "same path": svg,
+            "path through a parent folder": self.root / "sub" / ".." / "a.png",
+            "symbolic link to it": link,
+        }.items():
+            with self.subTest(label):
+                self.assert_refused_before_the_browser(svg, target, "would overwrite the SVG")
+
+
 class PreviewFailureTests(PreviewTestCase):
     """A browser that does not deliver a correct image exits 2 and leaves an earlier preview as it was."""
 
