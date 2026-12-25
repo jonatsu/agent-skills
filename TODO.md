@@ -302,7 +302,28 @@ which so far carries the shared drawing rules and the storage map. What remains,
    layer stack with a side column per attribute (the chain of trust), then the architecture and deployment family with
    air-gap and "attached only while signing" states. The exporters and importers wait until a real conversion needs
    them; animation and the exploration document stay out.
-2. The smaller gaps the Codex reviews left open:
+2. The smaller gaps the Codex reviews left open, the first two first:
+   - `mermaid-diagrams`: check the destination's Mermaid version before delivery, with an `info` block on GitHub,
+     and fall back to a locally exported image for what it lacks. A local render proves nothing about an older
+     forge: the unqualified `architecture` header needs Mermaid 13 and `architecture-beta` 11.1, custom icons need
+     packs the host registers, and interactive features depend on the host's security settings.
+   - A trigger evaluation of the rewritten descriptions: "fix this tangled Mermaid", "convert this Mermaid to
+     draw.io", "check this draw.io XML", "repair this exported SVG", and a state-machine request that names no
+     notation, each routed to the skill that owns it.
+   - Exported SVGs: route a Mermaid, PlantUML, or draw.io export back to its source skill, for example by the
+     metadata it embeds, since `svg-diagrams` only takes hand-drawn files.
+   - `drawio-diagrams`: check an exported SVG in its destination, where HTML labels may not render.
+   - Legends: the hub asks for one whenever a diagram mixes edge kinds, and the PlantUML styling reference whenever
+     colour alone tells kinds apart, beyond what its `SKILL.md` asks. Decide when a self-explanatory diagram may skip
+     it; this changes guidance, so it needs a draft.
+   - `diagram-design`: "map out a system" in its description may load it for a design request with no diagram
+     wanted; the trigger evaluation should include that case.
+   - `svg-diagrams`: the preview checks the PNG's size and structure but not its pixels, so a blank screenshot passes.
+   - `plantuml-diagrams`: test with a real container, real file permissions, and timeout cleanup, which only a fake
+     engine exercises now, and bound how many files a folder batch renders.
+   - `mermaid-diagrams`: the checker still captures the renderer's whole error output.
+   - `diagram-design` evals: grade the storage-map coverage, and check whether the provisioning case wrongly treats
+     key creation as irreversible.
    - `plantuml-diagrams`: render each source of a folder batch into its own staging folder, so outputs are not
      matched to sources by filename; name the checker by `<skill-dir>`, stage under an unpredictable name, and pin
      or pull the container image by digest; add the `:z` mount label recipe for SELinux hosts; make the freshness
