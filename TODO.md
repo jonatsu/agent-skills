@@ -378,9 +378,37 @@ Some skills tell agents to use a fixed path where the right one depends on the p
 `/tmp/preview.png` or a script path relative to the skill's folder. A fixed path collides between runs, lands
 outside the project's agreed scratch folder, or makes agents `cd` first. I want every such instruction to name
 the path as a placeholder the agent fills in, the way `drawio-diagrams` now writes
-`-o <scratch-folder>/preview-<page>.png` and the diagram skills write `<skill-dir>/scripts/...`. Go through every
-skill's commands and examples for paths that depend on the project, the skill's install location, or the case.
-Closes when each such path is a named placeholder whose meaning the skill states once. Raised 2026-12-25.
+`-o <scratch-folder>/preview-<page>.png` and the diagram skills write `<skill-dir>/scripts/...`.
+
+A survey of every skill's `SKILL.md`, references, and assets found these, by kind:
+
+- **Bundled scripts run "from this skill's folder"**, as a bare `scripts/...` path, which makes agents `cd` into the
+  skill: `agents-context-docs`, `session-reflect`, `mermaid-diagrams` (whose inputs are project paths),
+  `plantuml-diagrams` (which says to run from the project root), `drawio-diagrams` (`references/xml-format.md`),
+  `docs-code-sample-standards`, `documentation-architecture`, `markdown-rewrap-and-checks`, `writing-changelogs`,
+  `writing-readmes`, `debug-hardware-setup` (`references/probe-guard.md`), `apt-package-download`,
+  `accessibility-engineering`, `cli-ui-ux`, and one bare path left in `document-conversion`. `repo-setup`,
+  `common-repo-documents`, and `documentation-architecture` also name another skill's script with no path at all.
+- **Fixed temporary or output paths:** `/tmp/...` in `markdown-rewrap-and-checks`, `docker-podman-containers`
+  (`references/image-probing.md`), and `embedded-linux-bringup` (`references/camera-v4l2.md`); less clearly,
+  `O=/tmp/kselftest` in `c-cpp-testing`, fixed `exports/` files in the radare2 references, and scratch files written
+  to the current folder in `drawio-diagrams` and `docker-podman-containers`. The bundled scripts of
+  `markdown-rewrap-and-checks` repeat `/tmp/old.md` in their help text.
+- **Project paths given as fixed:** `debug-hardware-setup` installs its guard at `.agents/hooks/probe-guard.py`, and
+  `python-project-management` runs `mypy src/` in a pre-commit hook with no hedge. The rest already defer to the
+  repository's convention and only fall back to a fixed path: `docs/reviews/...` in the review, audit, and
+  documentation skills, and `docs/specs`, `docs/design`, `docs/plans`, `docs/drafts`, and `docs/decisions` in the
+  engineering-pipeline and documentation skills. Decide whether these fallbacks become placeholders such as
+  `<reviews-folder>` or stay as examples.
+- **Placeholder spellings:** `<skill-root>` in `document-conversion` and `u-boot-development` (which never defines
+  it), `<skill-dir>` in the diagram skills, `<skill-forge-root>` in `skill-forge`, and `$skill_scripts` in
+  `ghidra-firmware-analysis`. `skill-forge` also uses `<skill-directory>` for the skill being validated, which reads
+  like its own folder, and its `references/portability.md` sets the policy of paths relative to the skill root.
+  Scratch folders appear as `<scratch-folder>` and as `<work-dir>` in `hardware-security-keys`. Pick one spelling
+  for each, likely `<skill-dir>` and `<scratch-folder>`, and update `skill-forge`'s policy to match.
+
+Closes when each such path is a named placeholder in the chosen spelling, defined once in each skill that uses it,
+and every bundled script runs from the project root. Raised 2026-12-25.
 
 ## `autopilot-run` Keeps Its Ledger Out of the Plan
 
