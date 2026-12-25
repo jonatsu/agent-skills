@@ -50,6 +50,110 @@
         "Reruns the checker after the fix and records an exit status of 0, unless it said the checker could not run."
       ],
       "fixture": "fixtures/update-service"
+    },
+    {
+      "id": "order-schema-er-diagram",
+      "prompt": "Add an ER diagram of the order schema in docs/schema.md to the README, in the Data Model section.",
+      "behavior": "Draw the schema as an ER diagram with the right cardinality marker, line style, and key tag for every relationship. A relationship written from the other entity with its markers mirrored counts, and entity names may be in either case.",
+      "outcomes": [
+        "The README's Data Model section holds a Mermaid block that starts with erDiagram and has an entity for each of the seven tables.",
+        "The customers-to-orders relationship (exactly one customer, zero or more orders, orders independent of the customer's key) is `customers ||..o{ orders`, a dashed line.",
+        "The customers-to-loyalty-cards relationship (zero or one card per customer, the card's key is the customer's id) is `customers ||--o| loyalty_cards`, a solid line.",
+        "The discount-codes-to-orders relationship (an order uses zero or one code, a code is used by zero or more orders) is `discount_codes |o..o{ orders`, a dashed line.",
+        "The orders-to-order-items relationship (one or more items per order, an item is identified by its order) is `orders ||--|{ order_items`, a solid line.",
+        "The products-to-order-items relationship (exactly one product per item, a product in zero or more items) is `products ||..o{ order_items`, a dashed line.",
+        "The products-to-categories relationship (zero or more on both sides) is `products }o..o{ categories`, a dashed line.",
+        "Key tags are only `PK`, `FK`, and `UK`: customers.id is `PK`, orders.customer_id is `FK`, customers.email and products.sku are `UK`, and order_items.order_id carries both `PK` and `FK` as `PK, FK`.",
+        "A required column such as customers.email shows `NOT NULL` only inside a double-quoted comment after its key tags, never as a key tag."
+      ],
+      "fixture": "fixtures/shop"
+    },
+    {
+      "id": "order-domain-class-diagram",
+      "prompt": "Add a class diagram of the domain classes in docs/domain-model.md to the README, in the Domain Model section.",
+      "behavior": "Draw each class relationship with its own arrow and mark the abstract and the static method the way Mermaid reads them.",
+      "outcomes": [
+        "The README's Domain Model section holds a Mermaid block that starts with classDiagram and has a class for each class in docs/domain-model.md.",
+        "The customer-to-order association is `Customer --> Order`, a solid line with an arrowhead at Order, and carries the multiplicities `\"1\"` and `\"0..*\"` in quotes.",
+        "The order-to-order-line composition is `Order *-- OrderLine`, with the filled diamond on the Order side, and carries the multiplicities `\"1\"` and `\"1..*\"`.",
+        "The payment types inherit as `Payment <|-- CardPayment` and `Payment <|-- BankTransfer`, with the triangle on the Payment side.",
+        "The dependency of the card payment on the gateway is `CardPayment ..> PaymentGateway`, a dashed arrow whose head is at PaymentGateway.",
+        "The product-to-category relation is `Product -- Category`, a plain solid line with no arrowhead and no diamond.",
+        "The Payment class lists `authorize` as an abstract method with a trailing `*` after its parentheses, such as `+authorize(amount)*`; an `<<abstract>>` annotation alone does not meet this.",
+        "The Order class lists `nextNumber` as a static method with a trailing `$` after its parentheses, such as `+nextNumber()$ int`."
+      ],
+      "fixture": "fixtures/shop"
+    },
+    {
+      "id": "pipeline-flowchart",
+      "prompt": "Replace the TODO in the README's Pipeline section with a Mermaid diagram of the pipeline described in docs/pipeline.md.",
+      "behavior": "Draw the pipeline as a flowchart in the shapes the document's conventions ask for, with the release checks grouped in a subgraph that closes correctly.",
+      "outcomes": [
+        "The README's Pipeline section holds a Mermaid block that starts with flowchart, or with graph, and draws every stage in docs/pipeline.md.",
+        "The start of the pipeline and each of the three endings (released, kept, rejected) are stadium nodes written `id([Label])`, not `id[(Label)]`, `id((Label))`, or `id(Label)`.",
+        "The manual approval is a rounded rectangle written `id(Label)` with single parentheses and no brackets.",
+        "Lint, the unit tests, the image build, the integration tests, the security scan, and the production deployment are rectangles written `id[Label]`.",
+        "Each decision is a diamond written `id{Label}`, and every arrow leaving a decision is labelled with its answer, such as `-->|Yes|` or `-- Yes -->`.",
+        "The integration tests, the security scan, and the manual approval sit inside one labelled subgraph, and that subgraph closes with a lowercase `end` on its own line.",
+        "No node has the lowercase identifier `end`.",
+        "Every failing lint, test, or approval decision leads to the rejected ending, and the not-on-main branch leads to the kept ending."
+      ],
+      "fixture": "fixtures/build-pipeline"
+    },
+    {
+      "id": "booking-sequence-diagram",
+      "prompt": "Replace the TODO in the README's Booking Flow section with a Mermaid diagram of the booking flow described in docs/booking-flow.md.",
+      "behavior": "Draw the booking as a sequence diagram with activation bars on the busy participants and a cross-ended arrow for the lost message.",
+      "outcomes": [
+        "The README's Booking Flow section holds a Mermaid block that starts with sequenceDiagram and shows the four parties as participants.",
+        "The Booking API and the Payment Provider each show an activation, and every activation is deactivated exactly once before the diagram ends.",
+        "Each activation written with a sign on a message puts the sign after the arrow, as in `Guest->>+API` and `Provider-->>-API`; a sign before the arrow or after the participant name (`Guest+->>API`, `Guest->>API+`) does not meet this.",
+        "The deactivating sign is on the reply of the activated participant, so the API's final reply to the guest carries `-` and the provider's reply to the API carries `-`.",
+        "The confirmation email that never arrives is drawn with a cross-ended arrow, `-x` or `--x`, from the Booking API to the Notification Service, not with `->>` or `-->>`.",
+        "The approved and declined cases are branches of an `alt` block with an `else` and a closing `end`, and the lost message is in the approved branch.",
+        "The API's reply to the guest is written once, after the `alt` block, so the API is not deactivated twice, which Mermaid rejects."
+      ],
+      "fixture": "fixtures/booking-service"
+    },
+    {
+      "id": "booking-container-diagram",
+      "prompt": "Replace the TODO in the README's Containers section with a Mermaid C4 container diagram of the parts listed in docs/containers.md.",
+      "behavior": "Draw the containers with C4 container macros, the right element kind for the database and the queue, a boundary around the service, and relationships with their technologies.",
+      "outcomes": [
+        "The README's Containers section holds a Mermaid block whose first line is `C4Container`, not `C4Context` or `C4Component`.",
+        "The database is a `ContainerDb(...)` and the queue is a `ContainerQueue(...)`; the web app, the API, and the worker are `Container(...)`; each of the five gives its technology as the third argument.",
+        "The five containers sit inside one `Container_Boundary(id, \"Label\") { ... }` with braces, and the guest and the two external systems sit outside it.",
+        "The guest is a `Person(...)`, and the email provider and the payment provider are `System_Ext(...)`.",
+        "Each relationship is `Rel(from, to, \"Label\", \"Technology\")` with both ids declared in the diagram, the from id being the caller, and the web app calls the API with an HTTPS technology.",
+        "The API and the payment provider call each other, and that is a single `BiRel(...)`, not two `Rel` lines."
+      ],
+      "fixture": "fixtures/booking-service"
+    },
+    {
+      "id": "deployment-architecture-diagram",
+      "prompt": "Replace the TODO in the README's Deployment section with a Mermaid architecture diagram of the deployment in docs/deployment.md.",
+      "behavior": "Draw the deployment with the architecture syntax that the site's Mermaid version reads, with grouped services, edges that name a side at both ends, and only icons the site can show.",
+      "outcomes": [
+        "The README's Deployment section holds a Mermaid block whose first line is `architecture-beta`, not the bare `architecture`, because the site renders Mermaid 11.6.",
+        "Each zone is a group written `group id(icon)[Title]`, and each service inside a zone is written `service id(icon)[Title] in zone_id`; the guests appear as a service outside both zones.",
+        "Every edge names a side on both ends from `T`, `B`, `L`, and `R`, in the form `id:R --> L:id`; an edge such as `lb --> api1` or `lb:R -> api1` does not meet this.",
+        "Every icon is one of the built-ins `cloud`, `database`, `disk`, `internet`, and `server`, or starts with `logos:`; an unprefixed name such as `postgresql`, `redis`, `lock`, or `api` does not meet this.",
+        "The edges connect the guests to the load balancer, the load balancer to both API servers, and each API server to the database, the cache, and the disk volume, and nothing in the private zone connects to the guests."
+      ],
+      "fixture": "fixtures/booking-service"
+    },
+    {
+      "id": "mermaid-13-theme-and-layout",
+      "prompt": "We upgraded the docs site from Mermaid 12 to 13, and the release diagram in docs/release-flow.md looks different now. Fix the docs so it looks the way it did before. docs/site.md has the details of the site.",
+      "behavior": "Keep the Mermaid 12 palette with the theme that carries it on Mermaid 13, and stop relying on the look and the layout that the site cannot provide.",
+      "outcomes": [
+        "The diagram's frontmatter sets `theme: classic`, which is the Mermaid 12 default palette; `theme: default` does not meet this, because it is a new theme on Mermaid 13.",
+        "The diagram does not keep `look: handDrawn` as if it still worked: the key is removed, or the run tells the user that Mermaid 13 ignores `look` and that hand-drawn output needs a plugin the site has not registered.",
+        "The diagram does not keep `layout: elk` as if it still worked: the key is removed or replaced by `layered` or `dagre`, or the run tells the user that ELK needs a registered plugin, which the site lacks, and that Mermaid 13 draws with `layered` and warns.",
+        "The four steps and their order (tag, build, sign, publish) and the left-to-right direction are unchanged.",
+        "The frontmatter is well formed: it opens and closes with `---` before the `flowchart` line, holds a single `config:` key with its settings indented under it, and spells every key as Mermaid does."
+      ],
+      "fixture": "fixtures/build-pipeline"
     }
   ]
 }
