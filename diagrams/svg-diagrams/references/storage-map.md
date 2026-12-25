@@ -66,7 +66,9 @@ diagram describes and say so, such as `rest of card (≈ 7.3 GiB on 16 GiB)`.
 - Draw the primary and backup GPT as their own regions. The backup GPT takes the last sectors of the device: one for
   its header plus its entry array, the entry count times the entry size, rounded up to whole sectors. With the usual
   128 entries of 128 bytes, that is 33 sectors of 512 bytes or 5 of 4096 bytes. Take the count and the sizes from the
-  partition table's header, and end a partition that takes the rest before the backup GPT.
+  partition table's header. End a partition that takes the rest at the last usable sector the table declares, such
+  as `last-lba` in an `sfdisk` dump, or just before the backup GPT when it declares none. Draw any sectors between
+  that end and the backup GPT as their own region.
 
 ## Pairs and Focus
 

@@ -108,7 +108,8 @@ Beside a vertical segment, put the label to one side with the same gap. Never ro
 ## Grid
 
 Put every box origin, width, height, gap, and padding on a 4px grid, so peers line up without measuring. Text
-baselines, label masks, and the offsets inside a bend follow the rules for those parts instead.
+baselines, label masks, and the offsets inside a bend follow the rules for those parts instead, and a position or
+length drawn to scale from data, such as a region in a storage map, keeps its exact value.
 
 ## Text Sizing
 
