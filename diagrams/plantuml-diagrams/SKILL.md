@@ -16,12 +16,12 @@ with phases and grouped participants, timing diagrams, and C4 or deployment view
 
 ## 1. Lay Out the Files
 
-- Keep each `<name>.puml` beside its rendered `<name>.svg`, in the folder the project keeps diagrams in. Name the
-  file for the question it answers, such as `update-install-phases.puml`. When the project has no diagram folder yet,
-  ask the user where diagrams go, suggesting one such as `docs/diagrams/`, and offer to record the answer in the
-  project's instructions, such as its `AGENTS.md`, so every later diagram goes there too. When nobody can answer, as
-  in an unattended run, use the folder you would have suggested and say in your report that it needs the user's
-  confirmation.
+- Keep each `<name>.puml` beside its rendered `<name>.svg`, in the folder the user names, or else the one the project
+  keeps diagrams in. Name the file for the question it answers, such as `update-install-phases.puml`. When the
+  project has no diagram folder yet, ask the user where diagrams go, suggesting one such as `docs/diagrams/`, and
+  offer to record the answer in the project's instructions, such as its `AGENTS.md`, so every later diagram goes
+  there too. When nobody can answer, as in an unattended run, use the folder you would have suggested and say in your
+  report that it needs the user's confirmation.
 - Put one diagram in each file. Each source must produce exactly one SVG named after its file: start it with the
   family's start line and no name after it, such as `@startuml` or `@startnwdiag`, and split a `newpage` sequence into
   separate files.
@@ -85,17 +85,21 @@ python3 "<skill-dir>/scripts/check-plantuml.py" render --root . <diagram-folder>
   library is bundled in the image, so `!include <C4/C4_Container>` works offline.
 - It maps the container user for Podman and for rootful or rootless Docker, so the SVG belongs to you.
 - Pass folders or individual sources, up to 100 unique sources per run. Split larger batches into several runs.
+- Rendering never pulls an image. Pull an image from a registry yourself first, with `podman pull <image>` or
+  `docker pull <image>`.
 - Pass `--image`, or set `PLANTUML_IMAGE`, only when the project already renders with another image, such as one
   pinned as `name@sha256:<digest>`. A tag-only image still runs, with a warning that the rendered SVGs may change when
   the tag moves. Use the same image for rendering and checks, and record it in the project task commands.
 - The image tag ends in the Dockerfile's revision. After a skill update that changes the tag, build the new image and
   run `check` over every diagram folder. A new PlantUML version makes every SVG stale; render the stale ones and commit
   them.
-- A source with a syntax error is reported as broken, and a source whose start line has a name is reported as named.
-  Neither gets an SVG.
+- A source with a syntax error is reported as broken. A source is also rejected when its start line has a name, its
+  file name starts with `-`, or its name is another source's page file, such as `a_001.puml` beside `a.puml`. None of
+  these gets an SVG.
 
 When no container engine is available, pass `--plantuml plantuml` to use a local command instead. Its SVGs differ
-from the container's, so use one renderer per project.
+from the container's, so use one renderer per project. `--plantuml` runs PlantUML on the host, outside the container,
+with network and file access. Use it only for sources you trust.
 
 On an SELinux host that denies the bind mounts, add `--selinux-label` to apply the shared `:z` label to both mounts. Set
 `--root` to a dedicated directory holding just the diagrams and includes before opting in to host relabeling.
