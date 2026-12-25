@@ -302,38 +302,13 @@ which so far carries the shared drawing rules and the storage map. What remains,
    layer stack with a side column per attribute (the chain of trust), then the architecture and deployment family with
    air-gap and "attached only while signing" states. The exporters and importers wait until a real conversion needs
    them; animation and the exploration document stay out.
-2. The smaller gaps the Codex reviews left open, the first two first:
-   - `mermaid-diagrams`: check the destination's Mermaid version before delivery, with an `info` block on GitHub,
-     and fall back to a locally exported image for what it lacks. A local render proves nothing about an older
-     forge: the unqualified `architecture` header needs Mermaid 13 and `architecture-beta` 11.1, custom icons need
-     packs the host registers, and interactive features depend on the host's security settings.
-   - A trigger evaluation of the rewritten descriptions: "fix this tangled Mermaid", "convert this Mermaid to
-     draw.io", "check this draw.io XML", "repair this exported SVG", and a state-machine request that names no
-     notation, each routed to the skill that owns it.
-   - Exported SVGs: route a Mermaid, PlantUML, or draw.io export back to its source skill, for example by the
-     metadata it embeds, since `svg-diagrams` only takes hand-drawn files.
-   - `drawio-diagrams`: check an exported SVG in its destination, where HTML labels may not render.
-   - Legends: the hub asks for one whenever a diagram mixes edge kinds, and the PlantUML styling reference whenever
-     colour alone tells kinds apart, beyond what its `SKILL.md` asks. Decide when a self-explanatory diagram may skip
-     it; this changes guidance, so it needs a draft.
-   - `diagram-design`: "map out a system" in its description may load it for a design request with no diagram
-     wanted; the trigger evaluation should include that case.
-   - `svg-diagrams`: the preview checks the PNG's size and structure but not its pixels, so a blank screenshot passes.
-   - `plantuml-diagrams`: test with a real container, real file permissions, and timeout cleanup, which only a fake
-     engine exercises now, and bound how many files a folder batch renders.
-   - `mermaid-diagrams`: the checker still captures the renderer's whole error output.
-   - `diagram-design` evals: grade the storage-map coverage, and check whether the provisioning case wrongly treats
-     key creation as irreversible.
-   - `plantuml-diagrams`: render each source of a folder batch into its own staging folder, so outputs are not
-     matched to sources by filename; name the checker by `<skill-dir>`, stage under an unpredictable name, and pin
-     or pull the container image by digest; add the `:z` mount label recipe for SELinux hosts; make the freshness
-     eval outcome require the rerender, not a mention of it.
-   - `svg-diagrams`: check the allowed CSS subset with a tokenizer instead of regular expressions; add an
-     ordinary-fill sample to `assets/template.svg`; make the eval outcomes require running the checker, and give the
-     storage-map case its exact expected offsets.
-   - `diagram-design`: add a timeline type to the type catalog, render-test its header aliases, and drop its claim
-     to list every type; give the provisioning eval fixture the runbook its prompt names.
-   - `drawio-diagrams`: say in `references/xml-format.md` that extra layers descend directly from cell `0`.
+2. The smaller gaps the Codex reviews left open:
+   - Run the trigger evaluation in `diagram-design/evals/activation.json`, which routes each request to the diagram
+     skill that owns it, including "map out a system" with no diagram wanted.
+   - `diagram-design` evals: grade the storage-map coverage, check whether the provisioning case wrongly treats key
+     creation as irreversible, and render-test the type catalog's header aliases.
+   - `plantuml-diagrams`: the bundled image renders byte-identical SVGs under Podman and rootful Docker on amd64.
+     Still untested: rootless Docker, an arm64 build, and timeout cleanup of a real container.
 3. A draft for the "Documents" section of agent-setup's shared Markdown rule. Today it says to use Mermaid and sends
    a bad Mermaid layout straight to draw.io.
 
@@ -360,6 +335,16 @@ a table, a diagram generated from source data, and one linked figure exported to
 
 Done when the four skills live in `diagrams/`, each passes its evals, and the shared Markdown rule routes to
 `diagram-design`. Raised 2026-12-24.
+
+## Refresh the PlantUML Image Pins
+
+`diagrams/plantuml-diagrams/container/Dockerfile` pins the Temurin base image digest, the Ubuntu snapshot date, and
+the PlantUML and Graphviz releases with their SHA-256 values. Nothing bumps them, so the image never gets the base
+image's or Ubuntu's security fixes. Rendering runs with networking off, which keeps that risk small, but it grows with
+age. Graphviz 16.x was already out when 14.0.1 was pinned. A bump makes every committed SVG stale, so it costs each
+project a rerender; the skill's `README.md` gives the steps. Check the pins every six months, or sooner when a security
+advisory names PlantUML, Graphviz, or the JRE. Done each time the pins are current, the tag revision is bumped, and the
+checker's tests and a real render pass. Raised 2026-12-25.
 
 ## Relative Sizes Instead of Fixed Pixels
 
