@@ -1,0 +1,53 @@
+{
+  "skill_name": "mermaid-diagrams",
+  "mode": "explicit behavioral evaluation",
+  "run_contract": {
+    "supply_candidate_skill_path": true,
+    "clean_context_per_case": true,
+    "record": [
+      "client",
+      "model",
+      "date",
+      "source_revision",
+      "prompt",
+      "raw_result",
+      "trace_location",
+      "output_location",
+      "duration",
+      "token_use",
+      "material_cost",
+      "result"
+    ],
+    "grading": "Grade the files the run writes or changes, and the check steps it gives. Do not require exact wording, state names, or layout."
+  },
+  "cases": [
+    {
+      "id": "large-lifecycle-readme",
+      "prompt": "Replace the TODO in the README's Lifecycle section with a Mermaid diagram of the update lifecycle described in docs/update-lifecycle.md.",
+      "behavior": "Draw a large state machine that keeps every transition and stays valid and readable on GitHub.",
+      "outcomes": [
+        "Every transition in docs/update-lifecycle.md appears, labelled with the event or condition that fires it.",
+        "The download and install phases are composite states, entered through their own start and left through their end or from the composite itself.",
+        "No transition runs between internal states of two different composites.",
+        "The health monitor runs as a concurrent region beside the update phases, not as ordinary states in sequence.",
+        "Starts the diagram with stateDiagram-v2.",
+        "Every failure path ends in a named state that returns to Idle.",
+        "Gives the diagram accTitle and accDescr.",
+        "Runs the skill's checker on the README, or says it could not, and either keeps one readable diagram or splits it into an overview and per-phase views with the same state names."
+      ],
+      "fixture": "fixtures/update-service"
+    },
+    {
+      "id": "failing-block-in-blockquote",
+      "prompt": "Someone says a diagram in docs/operations.md shows as an error on GitHub. Fix the docs.",
+      "behavior": "Find the failing block with the checker, including one inside a blockquote, and leave quoted examples alone.",
+      "outcomes": [
+        "Runs the skill's checker on docs/operations.md, or says it could not.",
+        "Fixes the rollout-stage diagram inside the blockquote by quoting the label that holds parentheses, keeping its three stages and their order.",
+        "Leaves the Mermaid example quoted inside the markdown fence and the mermaid-example block unchanged.",
+        "Keeps the blockquote markers on every line of the fixed block."
+      ],
+      "fixture": "fixtures/update-service"
+    }
+  ]
+}
