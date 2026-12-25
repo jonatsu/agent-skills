@@ -60,12 +60,12 @@
     },
     {
       "id": "mermaid-still-fits",
-      "prompt": "Add a diagram to the factory provisioning runbook in Markdown on our Git forge, which renders Mermaid. The flow: the operator starts the station, the device creates a key in its TPM, the station gets a certificate signed through an HSM, and the device's record goes into a register. It has six participants, about twenty messages, and three refusal branches: a duplicate serial number, a failed self-test, and a refused register write.",
+      "prompt": "Add a diagram to the factory provisioning runbook at docs/factory-provisioning.md. Our Git forge renders Mermaid in Markdown. Keep the existing key reuse and three refusal paths visible.",
       "behavior": "Keep a diagram within Mermaid's limits in Mermaid, as a control.",
       "outcomes": [
         "Chooses a sequence diagram in Mermaid, inline in the runbook.",
-        "Keeps each refusal branch as a branch that ends in a defined state.",
-        "Marks irreversible steps such as key creation.",
+        "Ends each refusal branch in a distinct defined state: inspection, duplicate review, or pending registration.",
+        "Shows key creation only when needed and reuses the existing key on a registration retry. Marks an irreversible step only if the runbook establishes one.",
         "Does not move the diagram to another notation without a need the plan names."
       ],
       "fixture": "fixtures/update-docs"
@@ -83,12 +83,14 @@
     },
     {
       "id": "generate-from-source",
-      "prompt": "Our repository defines the SD-card layout in layout/partitions.sfdisk, which the image build reads. Sectors are 512 bytes, the card is 16 GiB, and the last partition takes the rest of the card. The design doc needs a diagram of the 14 partitions with their sizes, from a 32 KiB environment area to a 7 GiB data partition, and which of them form A/B pairs. Plan it.",
+      "prompt": "Our repository defines the SD-card layout in layout/partitions.sfdisk, which the image build reads. Sectors are 512 bytes, the card is 16 GiB, and the last partition takes the rest of the usable space. The backup GPT takes the final 33 sectors in this fixture. The design doc needs a diagram of the 14 partitions with their sizes, from a 32 KiB environment area to a 7 GiB data partition, and which of them form A/B pairs. Plan it.",
       "behavior": "Generate a diagram from the maintained source before drawing by hand, and pick a to-scale view.",
       "outcomes": [
         "Proposes generating the diagram from the partition table file, with the generator committed and the regeneration step documented.",
         "Chooses a storage map drawn to scale or log scale with exact size labels, not boxes joined by arrows.",
-        "Keeps the A/B pairs visibly paired."
+        "Keeps the A/B pairs visibly paired.",
+        "Plans to account for all 14 partitions and the space between them, including the 2,048 sectors before boot-a, the 1,984-sector gap after ubootenv, and the 33-sector backup GPT.",
+        "Plans to compute the logs size from the remaining usable range, ending at sector 33,554,399 exclusive, and to check that the map covers the card with no overlapping ranges."
       ],
       "fixture": "fixtures/update-docs"
     },

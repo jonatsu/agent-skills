@@ -30,8 +30,8 @@ Hand-draw only what no source holds, and the layout a generator cannot make.
 
 ## 3. Pick the View
 
-Match the reader's question to a view. [references/type-catalog.md](references/type-catalog.md) lists every type,
-what each shows, and which notations draw it; read it when this table names no fit.
+Match the reader's question to a view. When this table has no fit, look up more views in the [type
+catalog](references/type-catalog.md).
 
 | The reader asks | View |
 | -- | -- |
@@ -91,8 +91,9 @@ Switch notation only when the split views still need a layout or a feature the c
 These hold in every notation:
 
 - One or two focal elements carry the accent; everything else stays neutral.
-- When a diagram has more than one kind of edge, each kind has its own line style, and a legend names it, such as
-  "signs", "seals", and "is stored in".
+- Give each kind of edge its own line style. Use direct labels or a legend to name what each kind means. Skip the legend
+  when every meaningful distinction is clear from labels or standard notation at viewing size. Pair meaningful colours
+  with a label, line style, or shape.
 - Boundaries the reader must respect, such as trust zones, custody, or an air gap, appear as drawn boundaries.
 - Irreversible steps are marked, and every failure path ends in a defined state.
 - Alt text or one sentence of prose states what the diagram must show.

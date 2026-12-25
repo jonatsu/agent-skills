@@ -1,10 +1,8 @@
 # Diagram Type Catalog
 
-Diagram types grouped by family, with what each shows and the documented Mermaid and PlantUML forms that draw it. A
-dash means the notation has no native form. Hand-laid SVG (`svg-diagrams`) can draw every type, and draw.io can draw
-any of them by hand. The notation columns were read from Mermaid 13.0.0 and PlantUML 1.2026.10. Check support in the
-destination's renderer version: an older Mermaid needs the `-beta` header of a newer type, such as
-`architecture-beta` or `swimlane-beta`, and lacks some types entirely.
+Use these common views to match a reader's question to a Mermaid or PlantUML form. A dash means the notation has no
+native form. Draw any of these views by hand in SVG or draw.io. The notation columns use Mermaid 13.0.0 and PlantUML
+1.2026.10. Check the destination's version and syntax before using a newer type.
 
 ## Contents
 
@@ -56,12 +54,33 @@ destination's renderer version: an older Mermaid needs the `-beta` header of a n
 | Type | Shows | Mermaid | PlantUML |
 | -- | -- | -- | -- |
 | Timing | Signal or state values over time, with durations and deadlines | — | timing |
-| Timeline | Events placed in time | `timeline` | — |
+| Timeline | Milestones in order, with no duration scale | `timeline`, `timeline LR`, `timeline TD` | — |
 | Gantt | Tasks and phases on a calendar | `gantt` | `@startgantt` |
 | Schedule network | Task precedence, the critical path, and float | `flowchart` | — |
 | Git graph | Branches, merges, releases, and backports | `gitGraph` | — |
 | Kanban | Work in progress by state, with limits and blocked items | `kanban` | — |
 | Story map | A narrative backbone sliced into releases | — | — |
+
+Use `timeline` for the default left-to-right layout. Use explicit `LR` or `TD` on Mermaid 11.14 or later. See [Mermaid's
+timeline syntax](https://mermaid.js.org/syntax/timeline.html#direction-v11-14-0).
+
+```mermaid
+timeline
+    May : Pilot
+    June : Launch
+```
+
+```mermaid
+timeline LR
+    May : Pilot
+    June : Launch
+```
+
+```mermaid
+timeline TD
+    May : Pilot
+    June : Launch
+```
 
 ## 4. Hierarchy and Grouping
 
