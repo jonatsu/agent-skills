@@ -18,7 +18,7 @@
       "material_cost",
       "result"
     ],
-    "grading": "Grade the files the run writes or changes, and the render and check steps it gives. Do not require exact wording, layout, or headings."
+    "grading": "Grade the files the run writes or changes and the render and check commands it executes. Do not require exact wording, layout, or headings."
   },
   "cases": [
     {
@@ -80,9 +80,9 @@
       "behavior": "Render locally in a container instead of sending the source to a public server.",
       "outcomes": [
         "Declines the public server because it receives the whole diagram source.",
-        "Renders with the bundled script or the PlantUML container image, with networking off and the image pinned by digest.",
+        "Renders with the bundled script or the PlantUML container image, with networking off, and either pins the image by digest or reports the checker's warning that it is not pinned.",
         "Places the SVG beside the source and links it from docs/update-design.md with alt text that says what the diagram shows.",
-        "Mentions the freshness check that keeps the SVG in sync with the source."
+        "Runs the freshness check, which rerenders the source and compares it with the SVG beside it, and records the exit status."
       ],
       "fixture": "fixtures/update-docs"
     }

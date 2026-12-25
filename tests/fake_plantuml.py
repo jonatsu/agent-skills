@@ -9,7 +9,8 @@ each `!include FILE` line replaced by that file's text, so a changed source or a
 The SVG is named `<stem>.svg`, as PlantUML names a diagram that has no name of its own. What a source does is decided by
 its text:
 
-- a first line `@startuml NAME` names the diagram, so the SVG is `NAME.svg` instead;
+- a first line `@startuml NAME` names the diagram, so the SVG is `NAME.svg` instead; text after `@startuml` that starts
+  with `'` is a comment, not a name, so the SVG keeps the source's stem;
 - text containing `NEWPAGE` also writes `<name>_001.svg`, the way a `newpage` produces a second page;
 - text containing `SYNTAX_ERROR` produces no SVG, and the command exits 200 after it has handled every source, the way
   PlantUML reports a syntax error;
@@ -52,7 +53,9 @@ def diagram_name(source: Path, text: str) -> str:
     """Return the name PlantUML gives the diagram: the one after `@startuml`, else the source's stem."""
     first_line = text.splitlines()[0] if text else ""
     if first_line.startswith(START_PREFIX):
-        return first_line.removeprefix(START_PREFIX).strip()
+        name = first_line.removeprefix(START_PREFIX).strip()
+        if name and not name.startswith("'"):
+            return name
     return source.stem
 
 

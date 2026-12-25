@@ -102,8 +102,9 @@ Declaring a participant again after the include does not apply a new stereotype,
 
 ## Legends
 
-Put `legend right ... endlegend` in every diagram that has more than one line style or colour. The body takes plain
-text or a table, and it should name each edge kind and the accent colour.
+Give each edge kind a line style and pair meaningful colours with a label, line style, or shape. Skip the legend when
+labels or standard notation explain each distinction at viewing size. Otherwise, use `legend right ... endlegend` with
+plain text or a table to explain the remaining distinctions.
 
 ```plantuml
 @startuml

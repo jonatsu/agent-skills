@@ -1,42 +1,51 @@
 #!/usr/bin/env python3
 """Render PlantUML sources to SVG, or check that each committed SVG matches its source.
 
-Each `<name>.puml` is rendered into a temporary folder and compared byte for byte with the `<name>.svg` beside it.
-Rendering runs in the PlantUML container image with networking off and the sources mounted read-only, or through a
-local `plantuml` command given with `--plantuml`. Uses only the Python standard library.
+Render the `<name>.puml` sources of each folder into a temporary folder, one renderer run per folder, and compare each
+result with the `<name>.svg` beside its source. Use a PlantUML container image, pinned by digest, with networking off
+and the sources mounted read-only; a tag-only image works but prints a warning. Alternatively, pass a local `plantuml`
+command with `--plantuml`. Uses only the Python standard library.
 
     check-plantuml.py check [options] PATH...    report missing, stale, and broken diagrams; exit 1 when any is found
     check-plantuml.py render [options] PATH...   write each source's SVG beside it
 
-A PATH is a `.puml` file or a folder searched recursively for `.puml` files. Every source and include must sit under
-`--root`, which defaults to the current folder and is mounted read-only. A source must produce exactly one SVG named
-after its file, so keep one diagram per file, give its start line, such as `@startuml`, no name of its own, and
-split a `newpage` sequence into separate files; any other output is reported as extra. `render` replaces each SVG atomically and refuses a symbolic
-link in its place.
+A PATH is a `.puml` file or a folder searched recursively for `.puml` files. Keep every source and include under
+`--root`, which defaults to the current folder and is mounted read-only. Keep one diagram per file and leave its
+start line, such as `@startuml`, unnamed so the SVG takes the source's basename; a source whose start line has a name
+is reported and not rendered. Split a `newpage` sequence into separate files. The checker reports all other output as
+extra. `render` replaces each SVG atomically and refuses
+symbolic links at its destination.
 
-Exit status: 0 when every diagram is in sync or rendered, 1 when a diagram is missing, stale, extra, or does not
-render, 2 on a usage error or when no renderer can run.
+Exit status: 0 when every diagram is in sync or rendered, 1 when a diagram is named, missing, stale, extra, or does
+not render, 2 on a usage error or when no renderer can run.
 """
 
 from __future__ import annotations
 
 import argparse
 import os
+import re
 import shlex
 import shutil
 import subprocess
 import sys
 import tempfile
 from collections import defaultdict
+from collections.abc import Iterator
 from dataclasses import dataclass
 from pathlib import Path
 
 SOURCE_SUFFIX = ".puml"
 OUTPUT_SUFFIX = ".svg"
 IMAGE_VARIABLE = "PLANTUML_IMAGE"
+DIGEST_PINNED_IMAGE = re.compile(r"[^@\s]+@sha256:[0-9a-f]{64}")
+# A start line such as `@startuml`, `@startmindmap`, or `@startuml(id=x)`, with anything after the keyword captured.
+START_LINE = re.compile(r"\s*@start[a-z]+(?P<rest>.*)", re.IGNORECASE)
+PLANTUML_COMMENT = "'"
 CONTAINER_SOURCE_ROOT = "/data"
 CONTAINER_OUTPUT_ROOT = "/out"
 ENGINES = ("podman", "docker")
+MAX_SOURCES = 100
 DEFAULT_TIMEOUT_SECONDS = 300
 ENGINE_INFO_TIMEOUT_SECONDS = 30
 PLANTUML_SYNTAX_ERROR = 200
@@ -58,6 +67,7 @@ class ContainerRenderer:
     image: str
     timeout: int
     rootless: bool
+    selinux_label: bool
 
 
 @dataclass(frozen=True)
@@ -75,12 +85,19 @@ def find_sources(paths: list[Path]) -> list[Path]:
     """Return every `.puml` file named or found under the given folders, resolved and sorted."""
     sources: set[Path] = set()
     for path in paths:
+        candidates: Iterator[Path]
         if path.is_dir():
-            sources.update(found.resolve() for found in path.rglob(f"*{SOURCE_SUFFIX}"))
+            candidates = (found for found in path.rglob(f"*{SOURCE_SUFFIX}") if found.is_file())
         elif path.is_file():
-            sources.add(path.resolve())
+            candidates = iter((path,))
         else:
             raise UsageError(f"no such file or folder: {path}")
+        for candidate in candidates:
+            sources.add(candidate.resolve())
+            if len(sources) > MAX_SOURCES:
+                raise UsageError(
+                    f"at most {MAX_SOURCES} {SOURCE_SUFFIX} sources per run; split the paths into several runs"
+                )
     if not sources:
         raise UsageError(f"no {SOURCE_SUFFIX} files found in: {' '.join(str(path) for path in paths)}")
     return sorted(sources)
@@ -103,12 +120,20 @@ def choose_renderer(arguments: argparse.Namespace) -> Renderer:
         return LocalRenderer(tuple(shlex.split(local)), timeout)
     image: str | None = arguments.image or os.environ.get(IMAGE_VARIABLE)
     if not image:
-        raise UsageError(f"no PlantUML image: pass --image or set {IMAGE_VARIABLE}, ideally pinned by digest")
+        raise UsageError(f"no PlantUML image: pass --image or set {IMAGE_VARIABLE}")
+    if image.startswith("-"):
+        raise UsageError("PlantUML image must not start with '-', which the container engine would read as an option")
+    if not DIGEST_PINNED_IMAGE.fullmatch(image):
+        print(
+            f"check-plantuml: warning: image {image} is not pinned by digest, so the rendered SVGs may change when "
+            + "the tag moves; pin it as name@sha256:<64 lowercase hex characters>",
+            file=sys.stderr,
+        )
     requested: str | None = arguments.engine
     engine = requested or next((name for name in ENGINES if shutil.which(name)), None)
     if engine is None or shutil.which(engine) is None:
         raise UsageError(f"no container engine found: install {' or '.join(ENGINES)}, or pass --plantuml")
-    return ContainerRenderer(engine, image, timeout, maps_caller_to_root(engine))
+    return ContainerRenderer(engine, image, timeout, maps_caller_to_root(engine), arguments.selinux_label)
 
 
 def maps_caller_to_root(engine: str) -> bool:
@@ -142,6 +167,8 @@ def render_command(renderer: Renderer, root: Path, folder: Path, output: Path, n
         user = []
     else:
         user = ["--user", f"{os.getuid()}:{os.getgid()}"]
+    source_label = ",z" if renderer.selinux_label else ""
+    output_label = ":z" if renderer.selinux_label else ""
     return [
         renderer.engine,
         "run",
@@ -149,9 +176,9 @@ def render_command(renderer: Renderer, root: Path, folder: Path, output: Path, n
         "--network=none",
         *user,
         "--volume",
-        f"{root}:{CONTAINER_SOURCE_ROOT}:ro",
+        f"{root}:{CONTAINER_SOURCE_ROOT}:ro{source_label}",
         "--volume",
-        f"{output}:{CONTAINER_OUTPUT_ROOT}",
+        f"{output}:{CONTAINER_OUTPUT_ROOT}{output_label}",
         "--workdir",
         workdir,
         renderer.image,
@@ -171,15 +198,18 @@ class Renders:
 
 
 def render_all(renderer: Renderer, root: Path, sources: list[Path], scratch: Path) -> Renders:
-    """Render every source into the scratch folder, one renderer run per source folder."""
+    """Render every source into the scratch folder, one renderer run per source folder.
+
+    Outputs are matched to sources by file name. That is safe because `named_start_lines` keeps every source whose
+    start line names its output out of the batch, so each SVG a run produces is named after the file it came from.
+    """
     by_folder: dict[Path, list[Path]] = defaultdict(list)
     for source in sources:
         by_folder[source.parent].append(source)
     fresh: dict[Path, Path] = {}
     extra: list[Path] = []
-    for index, (folder, folder_sources) in enumerate(sorted(by_folder.items())):
-        output = scratch / str(index)
-        output.mkdir()
+    for folder, folder_sources in sorted(by_folder.items()):
+        output = Path(tempfile.mkdtemp(prefix="folder-", dir=scratch))
         command = render_command(renderer, root, folder, output, [source.name for source in folder_sources])
         result = run_renderer(command, folder, renderer.timeout)
         message = (result.stderr or result.stdout).strip()
@@ -187,13 +217,35 @@ def render_all(renderer: Renderer, root: Path, sources: list[Path], scratch: Pat
             raise UsageError(f"renderer failed with exit status {result.returncode}: {message}")
         if result.returncode == PLANTUML_SYNTAX_ERROR and message:
             print(message, file=sys.stderr)
-        expected = {f"{source.stem}{OUTPUT_SUFFIX}": source for source in folder_sources}
+        expected = {source.with_suffix(OUTPUT_SUFFIX).name: source for source in folder_sources}
         for produced in sorted(output.iterdir()):
-            if produced.name in expected:
+            if produced.name in expected and not produced.is_symlink() and produced.is_file():
                 fresh[expected[produced.name]] = produced
             else:
                 extra.append(folder / produced.name)
     return Renders(fresh, extra)
+
+
+def named_start_lines(sources: list[Path]) -> dict[Path, int]:
+    """Return each source whose start line gives the diagram a name, with that line's number.
+
+    PlantUML names the SVG after such a name instead of the file, so its output could stand in for another source's.
+    """
+    named: dict[Path, int] = {}
+    for source in sources:
+        try:
+            text = source.read_text(encoding="utf-8", errors="replace")
+        except OSError as error:
+            raise UsageError(f"cannot read {source}: {error.strerror}") from error
+        for number, line in enumerate(text.splitlines(), start=1):
+            match = START_LINE.fullmatch(line)
+            if match is None:
+                continue
+            rest = match["rest"].strip()
+            if rest and not rest.startswith(PLANTUML_COMMENT):
+                named[source] = number
+                break
+    return named
 
 
 def run_renderer(command: list[str], folder: Path, timeout: int) -> subprocess.CompletedProcess[str]:
@@ -241,18 +293,46 @@ def compare(sources: list[Path], renders: Renders, write: bool) -> int:
 
 def replace_atomically(fresh: Path, committed: Path) -> None:
     """Copy the fresh SVG beside the committed one, then rename it over it, so a reader never sees half a file."""
-    staging = committed.with_name(f".{committed.name}.tmp")
-    shutil.copyfile(fresh, staging)
-    os.replace(staging, committed)
+    staging: Path | None = None
+    try:
+        try:
+            mode = committed.lstat().st_mode
+        except FileNotFoundError:
+            mode = fresh.stat().st_mode
+        with (
+            fresh.open("rb") as source,
+            tempfile.NamedTemporaryFile(
+                prefix=".plantuml-", suffix=".tmp", dir=committed.parent, delete=False
+            ) as target,
+        ):
+            staging = Path(target.name)
+            shutil.copyfileobj(source, target)
+        staging.chmod(mode & 0o666)
+        os.replace(staging, committed)
+        staging = None
+    except OSError as error:
+        raise UsageError(f"cannot write {committed}: {error.strerror}") from error
+    finally:
+        if staging is not None:
+            staging.unlink(missing_ok=True)
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("mode", choices=("check", "render"), help="compare with the committed SVGs, or write them")
-    parser.add_argument("paths", nargs="+", type=Path, metavar="PATH", help=".puml files or folders to search")
-    parser.add_argument("--image", help=f"container image, pinned by digest; default ${IMAGE_VARIABLE}")
+    parser.add_argument(
+        "paths",
+        nargs="+",
+        type=Path,
+        metavar="PATH",
+        help=f".puml files or folders to search (up to {MAX_SOURCES} sources)",
+    )
+    parser.add_argument("--image", help=f"container image, best pinned by digest; default ${IMAGE_VARIABLE}")
     parser.add_argument("--engine", choices=ENGINES, help="container engine; default the first one installed")
     parser.add_argument("--plantuml", help="local PlantUML command to run instead of a container, such as 'plantuml'")
+    parser.add_argument(
+        "--selinux-label", action="store_true", help="relabel container bind mounts for shared SELinux access"
+    )
     parser.add_argument(
         "--root", type=Path, help="folder mounted read-only, holding every source and include; default the current one"
     )
@@ -262,9 +342,16 @@ def main(argv: list[str] | None = None) -> int:
         sources = find_sources(arguments.paths)
         root = mount_root(sources, arguments.root)
         renderer = choose_renderer(arguments)
-        with tempfile.TemporaryDirectory(prefix="check-plantuml-") as scratch:
-            renders = render_all(renderer, root, sources, Path(scratch))
-            return compare(sources, renders, write=arguments.mode == "render")
+        named = named_start_lines(sources)
+        for source, number in named.items():
+            print(f"named: {source}:{number}: remove the name after the start line, so the SVG takes the file's name")
+        unnamed = [source for source in sources if source not in named]
+        result = EXIT_DIAGRAM_PROBLEM if named else EXIT_IN_SYNC
+        if unnamed:
+            with tempfile.TemporaryDirectory(prefix="check-plantuml-") as scratch:
+                renders = render_all(renderer, root, unnamed, Path(scratch))
+                result = max(result, compare(unnamed, renders, write=arguments.mode == "render"))
+        return result
     except UsageError as error:
         print(f"check-plantuml: {error}", file=sys.stderr)
         return EXIT_USAGE

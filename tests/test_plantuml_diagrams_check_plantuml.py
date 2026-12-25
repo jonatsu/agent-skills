@@ -23,7 +23,7 @@ TESTS_DIRECTORY = Path(__file__).resolve().parent
 FAKE_PLANTUML = TESTS_DIRECTORY / "fake_plantuml.py"
 FAKE_ENGINE = TESTS_DIRECTORY / "fake_container_engine.py"
 FAKE_COMMAND = shlex.join([sys.executable, str(FAKE_PLANTUML)])
-IMAGE = "example.com/plantuml:test"
+IMAGE = "example.com/plantuml@sha256:" + "a" * 64
 
 EXIT_IN_SYNC = 0
 EXIT_DIAGRAM_PROBLEM = 1
@@ -44,6 +44,14 @@ FAILING_SVG = "<svg>\n@startuml\nFAIL_AFTER_OUTPUT\n@enduml\n</svg>\n"
 NEWPAGE_SOURCE = "@startuml\nA -> B\nNEWPAGE\nB -> C\n@enduml\n"
 NEWPAGE_SVG = "<svg>\n@startuml\nA -> B\nNEWPAGE\nB -> C\n@enduml\n</svg>\n"
 NAMED_SOURCE = "@startuml other\nA -> B\n@enduml\n"
+NAMED_MESSAGE = "remove the name after the start line, so the SVG takes the file's name"
+NAMING_B_SOURCE = "@startuml b\nA -> B\n@enduml\n"
+NAMING_A_SOURCE = "@startuml a\nB -> C\n@enduml\n"
+COMMENTED_START_SOURCE = "@startuml ' sequence of the update\nA -> B\n@enduml\n"
+COMMENTED_START_SVG = "<svg>\n@startuml ' sequence of the update\nA -> B\n@enduml\n</svg>\n"
+MIXED_CASE_NAMED_SOURCE = "@StartUML name\nA -> B\n@enduml\n"
+MINDMAP_NAMED_SOURCE = "@startmindmap name\n* root\n@endmindmap\n"
+NAMED_AFTER_COMMENT_SOURCE = "\n' about this diagram\n@startuml name\nA -> B\n@enduml\n"
 SHARED_STYLE_SOURCE = "@startuml\n!include ../styles/common.iuml\nA -> B\n@enduml\n"
 SHARED_STYLE_FIRST = "skinparam shadowing false\n"
 SHARED_STYLE_SECOND = "skinparam shadowing true\n"
@@ -162,13 +170,12 @@ class ExtraOutputTests(CheckPlantumlTestCase):
         self.assertEqual(len(result.stdout.splitlines()), 1, result.stdout)
         self.assertTrue(result.stdout.startswith(f"extra: {self.root / 'paged_001.svg'} "), result.stdout)
 
-    def test_named_diagram_is_reported_as_extra_and_its_source_as_broken(self) -> None:
+    def test_named_diagram_is_reported_with_its_line_and_not_rendered(self) -> None:
         named = self.write("named.puml", NAMED_SOURCE)
-        result = self.run_script("check", self.root)
+        result = self.run_script("render", self.root)
         self.assertEqual(result.returncode, EXIT_DIAGRAM_PROBLEM, result.stderr)
-        extra_line, broken_line = result.stdout.splitlines()
-        self.assertTrue(extra_line.startswith(f"extra: {self.root / 'other.svg'} "), result.stdout)
-        self.assertEqual(broken_line, f"broken: {named} does not render to named.svg")
+        self.assertEqual(result.stdout.splitlines(), [f"named: {named}:1: {NAMED_MESSAGE}"])
+        self.assertEqual(sorted(path.name for path in self.root.iterdir()), ["named.puml"])
 
     def test_extra_output_in_a_nested_folder_names_that_folder(self) -> None:
         _ = self.write("deep/paged.puml", NEWPAGE_SOURCE)
@@ -176,6 +183,77 @@ class ExtraOutputTests(CheckPlantumlTestCase):
         result = self.run_script("check", self.root)
         self.assertEqual(result.returncode, EXIT_DIAGRAM_PROBLEM, result.stderr)
         self.assertTrue(result.stdout.startswith(f"extra: {self.root / 'deep' / 'paged_001.svg'} "), result.stdout)
+
+    def test_named_output_cannot_supply_the_missing_svg_for_another_source(self) -> None:
+        _ = self.write("a.puml", NAMED_SOURCE)
+        _ = self.write("other.puml", BROKEN_SOURCE)
+        result = self.run_script("render", self.root)
+        self.assertEqual(result.returncode, EXIT_DIAGRAM_PROBLEM, result.stderr)
+        self.assertIn(f"named: {self.root / 'a.puml'}:1: ", result.stdout)
+        self.assertIn(f"broken: {self.root / 'other.puml'}", result.stdout)
+        self.assertFalse((self.root / "other.svg").exists())
+
+
+class NamedStartLineTests(CheckPlantumlTestCase):
+    """A name after the start keyword is reported and the source is not rendered; its siblings still are."""
+
+    def test_sources_that_name_each_other_are_both_reported_and_neither_gets_an_svg(self) -> None:
+        a = self.write("a.puml", NAMING_B_SOURCE)
+        b = self.write("b.puml", NAMING_A_SOURCE)
+        result = self.run_script("render", self.root)
+        self.assertEqual(result.returncode, EXIT_DIAGRAM_PROBLEM, result.stderr)
+        self.assertEqual(
+            sorted(result.stdout.splitlines()), [f"named: {a}:1: {NAMED_MESSAGE}", f"named: {b}:1: {NAMED_MESSAGE}"]
+        )
+        self.assertEqual(sorted(path.name for path in self.root.iterdir()), ["a.puml", "b.puml"])
+
+    def test_start_line_followed_only_by_a_comment_is_not_named_and_renders(self) -> None:
+        _ = self.write("a.puml", COMMENTED_START_SOURCE)
+        rendered = self.run_script("render", self.root)
+        self.assertEqual(rendered.returncode, EXIT_IN_SYNC, rendered.stdout + rendered.stderr)
+        self.assertEqual(rendered.stdout, f"rendered: {self.root / 'a.svg'}\n")
+        self.assertEqual((self.root / "a.svg").read_text(encoding="utf-8"), COMMENTED_START_SVG)
+        checked = self.run_script("check", self.root)
+        self.assertEqual(checked.returncode, EXIT_IN_SYNC, checked.stdout + checked.stderr)
+        self.assertEqual(checked.stdout, "")
+
+    def test_start_keyword_is_matched_whatever_its_case(self) -> None:
+        named = self.write("named.puml", MIXED_CASE_NAMED_SOURCE)
+        result = self.run_script("check", self.root)
+        self.assertEqual(result.returncode, EXIT_DIAGRAM_PROBLEM, result.stderr)
+        self.assertEqual(result.stdout, f"named: {named}:1: {NAMED_MESSAGE}\n")
+
+    def test_start_keyword_of_another_diagram_family_is_matched(self) -> None:
+        named = self.write("named.puml", MINDMAP_NAMED_SOURCE)
+        result = self.run_script("check", self.root)
+        self.assertEqual(result.returncode, EXIT_DIAGRAM_PROBLEM, result.stderr)
+        self.assertEqual(result.stdout, f"named: {named}:1: {NAMED_MESSAGE}\n")
+
+    def test_reported_line_is_the_start_line_when_blank_lines_and_comments_come_first(self) -> None:
+        named = self.write("named.puml", NAMED_AFTER_COMMENT_SOURCE)
+        result = self.run_script("check", self.root)
+        self.assertEqual(result.returncode, EXIT_DIAGRAM_PROBLEM, result.stderr)
+        self.assertEqual(result.stdout, f"named: {named}:3: {NAMED_MESSAGE}\n")
+
+    def test_unnamed_source_beside_a_named_one_is_still_rendered(self) -> None:
+        named = self.write("named.puml", NAMED_SOURCE)
+        _ = self.write("plain.puml", SIMPLE_SOURCE)
+        result = self.run_script("render", self.root)
+        self.assertEqual(result.returncode, EXIT_DIAGRAM_PROBLEM, result.stderr)
+        self.assertEqual(
+            sorted(result.stdout.splitlines()),
+            sorted([f"named: {named}:1: {NAMED_MESSAGE}", f"rendered: {self.root / 'plain.svg'}"]),
+        )
+        self.assertEqual((self.root / "plain.svg").read_text(encoding="utf-8"), SIMPLE_SVG)
+        self.assertEqual(sorted(path.name for path in self.root.iterdir()), ["named.puml", "plain.puml", "plain.svg"])
+
+    def test_check_of_an_in_sync_source_beside_a_named_one_reports_only_the_named_line(self) -> None:
+        named = self.write("named.puml", NAMED_SOURCE)
+        _ = self.write("plain.puml", SIMPLE_SOURCE)
+        _ = self.write("plain.svg", SIMPLE_SVG)
+        result = self.run_script("check", self.root)
+        self.assertEqual(result.returncode, EXIT_DIAGRAM_PROBLEM, result.stderr)
+        self.assertEqual(result.stdout, f"named: {named}:1: {NAMED_MESSAGE}\n")
 
 
 class IncludeTests(CheckPlantumlTestCase):
@@ -193,6 +271,14 @@ class IncludeTests(CheckPlantumlTestCase):
 
 
 class RenderTests(CheckPlantumlTestCase):
+    def test_render_leaves_a_neighbour_with_the_old_fixed_temporary_name_alone(self) -> None:
+        source = self.write("a.puml", SIMPLE_SOURCE)
+        neighbour = self.write(".a.svg.tmp", "mine")
+        result = self.run_script("render", source)
+        self.assertEqual(result.returncode, EXIT_IN_SYNC, result.stdout + result.stderr)
+        self.assertEqual(neighbour.read_text(encoding="utf-8"), "mine")
+        self.assertEqual(source.with_suffix(".svg").read_text(encoding="utf-8"), SIMPLE_SVG)
+
     def test_render_refuses_a_symbolic_link_and_leaves_its_target_alone(self) -> None:
         _ = self.write("a.puml", SIMPLE_SOURCE)
         target = self.write("target.svg", "precious")
@@ -269,7 +355,7 @@ class UsageErrorTests(CheckPlantumlTestCase):
             "check",
             self.root / "a.puml",
             "--image",
-            "example.com/plantuml:test",
+            IMAGE,
             env={"PATH": str(empty_path)},
             local=False,
         )
@@ -410,6 +496,70 @@ class ContainerEngineTests(CheckPlantumlTestCase):
             names_by_workdir,
             {"/data": ["top.puml"], "/data/docs/sub": ["my diagram.puml", "second.puml"]},
         )
+
+    def test_over_limit_folder_is_refused_before_the_engine_runs(self) -> None:
+        self.install_engine("podman")
+        for index in range(101):
+            _ = self.write(f"diagrams/diagram-{index}.puml", SIMPLE_SOURCE)
+        result = self.run_with_engines("render", self.root)
+        self.assertEqual(result.returncode, EXIT_USAGE, result.stdout + result.stderr)
+        self.assertIn("at most 100 .puml sources per run; split the paths into several runs", result.stderr)
+        self.assertFalse(self.log.exists())
+
+    def test_exactly_the_limit_of_sources_is_rendered(self) -> None:
+        self.install_engine("podman")
+        for index in range(100):
+            _ = self.write(f"diagrams/diagram-{index}.puml", SIMPLE_SOURCE)
+        result = self.run_with_engines("render", self.root)
+        self.assertEqual(result.returncode, EXIT_IN_SYNC, result.stdout + result.stderr)
+        self.assertEqual(len(self.run_commands()), 1)
+
+    def test_repeated_paths_count_as_one_source_against_the_limit(self) -> None:
+        self.install_engine("podman")
+        source = self.write("a.puml", SIMPLE_SOURCE)
+        result = self.run_with_engines("render", *([source] * 101))
+        self.assertEqual(result.returncode, EXIT_IN_SYNC, result.stdout + result.stderr)
+        self.assertEqual(len(self.run_commands()), 1)
+
+    def run_with_image(self, image: str) -> subprocess.CompletedProcess[str]:
+        """Render one source through the fake Podman with `--image=IMAGE`, which also lets an image start with a dash."""
+        self.install_engine("podman")
+        source = self.write("a.puml", SIMPLE_SOURCE)
+        env = {"PATH": str(self.bin_directory), "FAKE_ENGINE_LOG": str(self.log)}
+        return self.run_script("render", source, f"--image={image}", env=env, local=False)
+
+    def test_container_image_tag_runs_with_one_warning_that_it_is_not_pinned_by_digest(self) -> None:
+        result = self.run_with_image("example.com/plantuml:test")
+        self.assertEqual(result.returncode, EXIT_IN_SYNC, result.stdout + result.stderr)
+        self.assertEqual(result.stderr.count("not pinned by digest"), 1, result.stderr)
+        self.assertIn("warning", result.stderr)
+        self.assertIn("when the tag moves", result.stderr)
+        (command,) = self.run_commands()
+        self.assertIn("example.com/plantuml:test", command)
+
+    def test_container_image_pinned_by_digest_prints_no_warning(self) -> None:
+        result = self.run_with_image(IMAGE)
+        self.assertEqual(result.returncode, EXIT_IN_SYNC, result.stdout + result.stderr)
+        self.assertEqual(result.stderr, "")
+
+    def test_container_image_that_starts_with_a_dash_is_refused_before_the_engine_runs(self) -> None:
+        for image in ("--privileged", "-v", "-" + IMAGE):
+            with self.subTest(image):
+                self.log.unlink(missing_ok=True)
+                result = self.run_with_image(image)
+                self.assertEqual(result.returncode, EXIT_USAGE, result.stdout + result.stderr)
+                self.assertIn("must not start with '-'", result.stderr)
+                self.assertFalse(self.log.exists())
+
+    def test_selinux_label_adds_shared_labels_and_keeps_source_read_only(self) -> None:
+        self.install_engine("podman")
+        source = self.write("a.puml", SIMPLE_SOURCE)
+        result = self.run_with_engines("render", source, "--selinux-label")
+        self.assertEqual(result.returncode, EXIT_IN_SYNC, result.stdout + result.stderr)
+        [command] = self.run_commands()
+        volumes = self.value_after(command, "--volume")
+        self.assertIn(f"{self.root}:/data:ro,z", volumes)
+        self.assertEqual(len([v for v in volumes if v.endswith(":/out:z")]), 1)
 
     def test_rendering_through_the_engine_reports_a_stale_svg(self) -> None:
         self.install_engine("podman")

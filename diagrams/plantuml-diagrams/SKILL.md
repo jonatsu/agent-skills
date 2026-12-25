@@ -52,8 +52,9 @@ These rules hold in every diagram:
   sequence diagram shows the messages between them instead.
 - Declare participants, components, or states at the top, in reading order, so a set of views keeps one order.
 - Give one or two focal elements the accent colour, and keep the rest neutral.
-- When a diagram has more than one kind of edge, give each kind its own line style, and name each kind in a
-  `legend`.
+- Give each kind of edge its own line style. Use direct labels or a `legend` to name what each kind means. Skip the
+  legend when every meaningful distinction is clear from labels or standard notation at viewing size. Pair meaningful
+  colours with a label, line style, or shape.
 - Draw trust, custody, and network boundaries as boxes or packages, not as notes.
 - Mark irreversible steps, and end every failure branch in a defined state.
 - When a diagram needs more than about a dozen participants or states, split it by phase or by question.
@@ -64,18 +65,32 @@ Render with the PlantUML container. Never send a diagram to a public PlantUML se
 which often describes internal systems. Render from the project root with the bundled script:
 
 ```bash
-python3 scripts/check-plantuml.py render --root . --image "$PLANTUML_IMAGE" <diagram-folder>
+python3 "<skill-dir>/scripts/check-plantuml.py" render --root . --image "$PLANTUML_IMAGE" <diagram-folder>
 ```
 
 - It mounts the root read-only with networking off, so every source and every `!include` must sit under it. The C4
   library is bundled in the image, so `!include <C4/C4_Container>` works offline.
 - It maps the container user for Podman and for rootful or rootless Docker, so the SVG belongs to you.
-- Set `PLANTUML_IMAGE` to `ghcr.io/plantuml/plantuml` pinned by digest, and record the pin where the project keeps
-  its task commands. A new PlantUML release changes the SVG bytes, so everyone must render with the same image.
-- A source with a syntax error is reported as broken, and no SVG is written for it.
+- Replace `<skill-dir>` with the installed skill directory. Pass folders or individual sources, up to 100 unique sources
+  per run. Split larger batches into several runs.
+- Set `PLANTUML_IMAGE` to `ghcr.io/plantuml/plantuml@sha256:<digest>` using the project's chosen image digest. A digest
+  pin is recommended: a tag-only image still runs, with a warning that the rendered SVGs may change when the tag moves.
+  Record the image in the project task commands and use the same one for rendering and checks.
+- A source with a syntax error is reported as broken, and a source whose start line has a name is reported as named.
+  Neither gets an SVG.
 
 When no container engine is available, pass `--plantuml plantuml` to use a local command instead. Its SVGs differ
 from the container's, so use one renderer per project.
+
+On an SELinux host that denies the bind mounts, add `--selinux-label` to apply the shared `:z` label to both mounts. Set
+`--root` to a dedicated directory holding just the diagrams and includes before opting in to host relabeling.
+
+```bash
+python3 "<skill-dir>/scripts/check-plantuml.py" render --selinux-label --root docs/diagrams docs/diagrams
+```
+
+See [Podman's `--volume` options](https://docs.podman.io/en/latest/markdown/podman-run.1.html) and [Docker's SELinux
+mount labels](https://docs.docker.com/engine/storage/bind-mounts/#configure-the-selinux-label).
 
 After rendering, open the SVG and look at it: syntax that renders can still lay out badly.
 
@@ -85,7 +100,7 @@ A committed SVG drifts from its source when someone edits the source and forgets
 re-renders every source into a temporary folder and compares the result with the committed SVG byte for byte:
 
 ```bash
-python3 scripts/check-plantuml.py check --root . --image "$PLANTUML_IMAGE" <diagram-folder>
+python3 "<skill-dir>/scripts/check-plantuml.py" check --root . --image "$PLANTUML_IMAGE" <diagram-folder>
 ```
 
 `check` exits 1 on a missing, stale, extra, or broken diagram and names each one. Run `--help` for the engine and
