@@ -39,6 +39,28 @@ if source.startswith("mindmap") and "\n    Child" not in source:
 sys.stdout.write("<svg/>")
 """
 
+# Fails unless its standard output is /dev/null, so the script cannot be collecting the SVG it discards.
+STDOUT_CHECKING_MERMAIDX_BODY = r"""
+import os
+import sys
+sys.stdin.read()
+if not os.path.samestat(os.fstat(1), os.stat(os.devnull)):
+    sys.stderr.write("RuntimeError: Mermaid rendering failed: Error: stdout is not /dev/null\n")
+    sys.exit(1)
+sys.stdout.write("<svg/>")
+"""
+
+# Fails when the source it is given holds a carriage return.
+CARRIAGE_RETURN_REJECTING_MERMAIDX_BODY = r"""
+import sys
+if "\r" in sys.stdin.read():
+    sys.stderr.write("RuntimeError: Mermaid rendering failed: Error: carriage return\n")
+    sys.exit(1)
+"""
+
+# The script refuses a file over 8 MiB; the tests write one just over it and one exactly at it.
+MAX_FILE_BYTES = 8 * 1024 * 1024
+
 BROKEN_WORD = "BROKEN"
 
 # Line numbers matter here: the second fence opens on line 10, so its body starts on line 11.
@@ -72,9 +94,14 @@ class CheckMermaidTestCase(unittest.TestCase):
     def setUp(self) -> None:
         self.directory = Path(tempfile.mkdtemp())
         self.addCleanup(shutil.rmtree, self.directory)
-        self.fake = self.directory / "fake-mermaidx"
-        _ = self.fake.write_text(f"#!{sys.executable}{FAKE_MERMAIDX_BODY}", encoding="utf-8")
-        self.fake.chmod(self.fake.stat().st_mode | stat.S_IXUSR)
+        self.fake = self.install_renderer("fake-mermaidx", FAKE_MERMAIDX_BODY)
+
+    def install_renderer(self, name: str, body: str) -> Path:
+        """Write an executable Python script `name` that stands in for mermaidx, and return its path."""
+        renderer = self.directory / name
+        _ = renderer.write_text(f"#!{sys.executable}{body}", encoding="utf-8")
+        renderer.chmod(renderer.stat().st_mode | stat.S_IXUSR)
+        return renderer
 
     def write(self, name: str, text: str) -> Path:
         path = self.directory / name
@@ -127,6 +154,21 @@ class ChecksDiagrams(CheckMermaidTestCase):
         result = self.run_check(str(path))
         self.assertEqual(result.returncode, EXIT_CLEAN)
         self.assertIn("0 diagram(s) checked", result.stderr)
+
+
+class DoesNotCollectTheRenderedSvg(CheckMermaidTestCase):
+    def test_the_renderer_output_goes_to_dev_null(self) -> None:
+        renderer = self.install_renderer("stdout-checking-mermaidx", STDOUT_CHECKING_MERMAIDX_BODY)
+        path = self.write("doc.md", CLEAN_MARKDOWN)
+        result = self.run_check(str(path), mermaidx=str(renderer))
+        self.assertEqual((result.returncode, result.stdout), (EXIT_CLEAN, ""), result.stderr)
+
+    def test_a_file_with_windows_line_endings_reaches_the_renderer_with_unix_ones(self) -> None:
+        renderer = self.install_renderer("cr-rejecting-mermaidx", CARRIAGE_RETURN_REJECTING_MERMAIDX_BODY)
+        path = self.directory / "flow.mmd"
+        _ = path.write_bytes(b"flowchart LR\r\n  A --> B\r\n")
+        result = self.run_check(str(path), mermaidx=str(renderer))
+        self.assertEqual((result.returncode, result.stdout), (EXIT_CLEAN, ""), result.stderr)
 
 
 class KeepsDiagramIndentation(CheckMermaidTestCase):
@@ -240,6 +282,33 @@ class RejectsBadInvocations(CheckMermaidTestCase):
         result = self.run_check(str(self.directory / "absent.md"))
         self.assertEqual(result.returncode, EXIT_USAGE)
         self.assertIn("cannot read", result.stderr)
+
+    def test_a_file_over_the_size_limit_exits_two_and_names_it_whatever_its_kind(self) -> None:
+        for name in ("big.md", "big.mmd"):
+            with self.subTest(name):
+                path = self.directory / name
+                _ = path.write_bytes(b"x" * (MAX_FILE_BYTES + 1))
+                result = self.run_check(str(path))
+                self.assertEqual(result.returncode, EXIT_USAGE, result.stderr)
+                self.assertEqual(result.stdout, "")
+                self.assertIn(f"cannot read {path}: the file is larger than 8 MiB", result.stderr)
+
+    def test_a_file_exactly_at_the_size_limit_is_read(self) -> None:
+        path = self.directory / "limit.md"
+        _ = path.write_bytes(b"x" * MAX_FILE_BYTES)
+        result = self.run_check(str(path))
+        self.assertEqual(result.returncode, EXIT_CLEAN, result.stderr)
+
+    def test_a_renderer_that_cannot_be_started_exits_two_without_a_traceback(self) -> None:
+        renderer = self.directory / "broken-mermaidx"
+        _ = renderer.write_text("#!/nonexistent/interpreter\n", encoding="utf-8")
+        renderer.chmod(renderer.stat().st_mode | stat.S_IXUSR)
+        path = self.write("doc.md", CLEAN_MARKDOWN)
+        result = self.run_check(str(path), mermaidx=str(renderer))
+        self.assertEqual(result.returncode, EXIT_USAGE, result.stderr)
+        self.assertEqual(result.stdout, "")
+        self.assertIn(f"check-mermaid: error: cannot run {renderer}", result.stderr)
+        self.assertNotIn("Traceback", result.stderr)
 
     def test_no_files_is_a_usage_error(self) -> None:
         result = self.run_check()

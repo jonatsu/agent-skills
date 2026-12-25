@@ -8,10 +8,12 @@ renders offline without a browser. A diagram that fails prints one line on
 stdout, ``path:line: message``, with the line in the file where Mermaid found
 the error. A summary goes to stderr.
 
-Standard library only; mermaidx must be on PATH or named with --mermaidx.
+Standard library only; mermaidx must be on PATH or named with --mermaidx. A file
+larger than 8 MiB is refused, not read.
 
 Exit status: 0 when every diagram renders, 1 when one or more fail, 2 on a usage
-error, a missing file, or a missing mermaidx.
+error, a missing, unreadable, or oversized file, or a mermaidx that is missing or
+cannot be started.
 
 Example:
     python3 check-mermaid.py docs/*.md diagrams/flow.mmd
@@ -20,6 +22,7 @@ Example:
 from __future__ import annotations
 
 import argparse
+import io
 import re
 import shutil
 import subprocess
@@ -34,6 +37,9 @@ EXIT_CLEAN = 0
 EXIT_FAILED = 1
 EXIT_USAGE = 2
 RENDER_TIMEOUT_SECONDS = 60
+# A diagram source is a few kilobytes, and a Markdown document with many diagrams is still far smaller than this.
+# The limit keeps one mistaken argument, such as a log or a disk image, from being read whole into memory.
+MAX_FILE_BYTES = 8 * 1024 * 1024
 DIAGRAM_SUFFIXES = {".mmd", ".mermaid"}
 
 OPENING_FENCE = re.compile(r"^(?P<indent> {0,3})(?P<fence>`{3,}|~{3,})(?P<info>.*)$")
@@ -41,8 +47,9 @@ BLOCKQUOTE_MARKER = re.compile(r"^ {0,3}> ?")
 MERMAID_LANGUAGE = "mermaid"
 PARSE_LINE = re.compile(r"\bon line (\d+)")
 FAILURE_PREFIX = re.compile(r"^.*?Mermaid rendering failed:\s*(?:Error:\s*)?")
-# Quiet, diagram source on stdin, SVG on stdout. The SVG is discarded: mermaidx needs an output to run a full
-# render, and only a full render reaches the errors a parse alone would miss.
+# Quiet, diagram source on stdin, SVG on stdout. The SVG is discarded unread (stdout goes to /dev/null, so none of
+# it is buffered): mermaidx needs an output to run a full render, and only a full render reaches the errors a
+# parse alone would miss.
 RENDER_ARGUMENTS = ("-q", "-i", "-", "-f", "svg", "-o", "-")
 
 
@@ -62,6 +69,14 @@ class Failure:
     path: Path
     line: int
     message: str
+
+
+class FileTooLarge(Exception):
+    """A file is bigger than `MAX_FILE_BYTES`."""
+
+
+class RendererError(Exception):
+    """The renderer could not be started."""
 
 
 def closing_fence_pattern(fence: str) -> re.Pattern[str]:
@@ -139,7 +154,12 @@ def markdown_diagrams(path: Path, text: str) -> list[Diagram]:
 
 def diagrams_in(path: Path) -> list[Diagram]:
     """Return the diagrams a file holds: the whole file for .mmd, the fenced blocks otherwise."""
-    text = path.read_text(encoding="utf-8")
+    with path.open("rb") as handle:
+        data = handle.read(MAX_FILE_BYTES + 1)
+    if len(data) > MAX_FILE_BYTES:
+        raise FileTooLarge(f"the file is larger than {MAX_FILE_BYTES // (1024 * 1024)} MiB")
+    # Decode as read_text does, translating line endings, so a file that arrives with CRLF checks the same as before.
+    text = io.TextIOWrapper(io.BytesIO(data), encoding="utf-8").read()
     if path.suffix.lower() in DIAGRAM_SUFFIXES:
         return [Diagram(path, 1, text)]
     return markdown_diagrams(path, text)
@@ -182,7 +202,8 @@ def render(diagram: Diagram, mermaidx: str) -> Failure | None:
         result = subprocess.run(
             [mermaidx, *RENDER_ARGUMENTS],
             input=diagram.source,
-            capture_output=True,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.PIPE,
             text=True,
             timeout=RENDER_TIMEOUT_SECONDS,
             check=False,
@@ -193,6 +214,8 @@ def render(diagram: Diagram, mermaidx: str) -> Failure | None:
             diagram.first_line,
             f"rendering timed out after {RENDER_TIMEOUT_SECONDS} s",
         )
+    except OSError as error:
+        raise RendererError(f"cannot run {mermaidx}: {error}") from error
     if result.returncode == 0:
         return None
     message, diagram_line = failure_message(result.stderr)
@@ -230,10 +253,14 @@ def main(argv: list[str]) -> int:
     for path in files:
         try:
             diagrams.extend(diagrams_in(path))
-        except (OSError, UnicodeDecodeError) as error:
+        except (OSError, UnicodeDecodeError, FileTooLarge) as error:
             print(f"{PROGRAM}: error: cannot read {path}: {error}", file=sys.stderr)
             return EXIT_USAGE
-    failures = [failure for diagram in diagrams if (failure := render(diagram, mermaidx))]
+    try:
+        failures = [failure for diagram in diagrams if (failure := render(diagram, mermaidx))]
+    except RendererError as error:
+        print(f"{PROGRAM}: error: {error}", file=sys.stderr)
+        return EXIT_USAGE
     for failure in failures:
         print(f"{failure.path}:{failure.line}: {failure.message}")
     print(f"{PROGRAM}: {len(diagrams)} diagram(s) checked, {len(failures)} failed", file=sys.stderr)

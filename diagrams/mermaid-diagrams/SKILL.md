@@ -2,6 +2,7 @@
 name: mermaid-diagrams
 description: Create and edit diagrams in Mermaid syntax, kept as text in Markdown or rendered to images, including class, sequence, flowchart, entity-relationship, C4, architecture, state, git graph, Gantt, and pie diagrams. Use when Mermaid is requested or already chosen, when writing, rendering, or checking a `.mmd` file or a Mermaid block, or when fixing one that fails to render. Not for choosing what to diagram or in which notation, or untangling a diagram that grew too large (diagram-design), or for converting Mermaid to draw.io and editing draw.io files (drawio-diagrams).
 license: MIT
+compatibility: Python 3.10 or later and mermaidx on PATH for scripts/check-mermaid.py.
 metadata:
   author: Leonardo Flores
 ---
