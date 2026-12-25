@@ -10,7 +10,8 @@ Work inside `docs/`: dated records, findings, and the skill conventions.
   and list it in that folder's `README.md`.
 - Write one only for a proper evaluation, review, or research that answers a decision question, such as whether a
   tool could replace one we use and what we would gain. A quick check of one tool or repository gets one line under
-  "Declined Sources" in `research/README.md` instead, with its URL, commit, read date, and reason.
+  "Declined Sources" in `research/README.md` instead, with its URL, commit, read date, and reason. A tool that a
+  skill would run, tested and rejected, goes in that skill's `README.md` instead, so the record travels with the skill.
 - A record stays while a skill, `TODO.md`, an instruction file, or another kept document cites it, or while a pending
   decision will need it and redoing it would cost real work. Once its decision is settled, move its lasting facts to
   their owner (the skill, its `ATTRIBUTIONS.md`, `TODO.md`, or `skill-conventions.md`) and delete it; Git keeps it.

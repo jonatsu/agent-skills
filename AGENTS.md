@@ -85,8 +85,10 @@ uv run --frozen skill-checks --help   # each single check over the whole tree, s
 Adaptable, changeable, and documented come first: people copy these skills into their own setups, agents change them
 often, and agents act on these documents. Keep every change passing these checks:
 
-- A skill copied alone works: no reference leaves its folder, `compatibility` declares every sibling skill it needs,
-  and its licence terms travel with it.
+- A skill copied alone works: no reference leaves its folder, `compatibility` declares every sibling skill and
+  outside tool it needs, and its licence terms travel with it. Notes for the person installing it, such as the tool
+  versions it was tested with and the tools it rejects with the reasons, go in a `README.md` beside its `SKILL.md`,
+  shaped as the Skill READMEs section of [docs/skill-conventions.md](docs/skill-conventions.md) says.
 - A fork gets `just check` green from the README alone, with its own identity. Walk that path again whenever the
   README's setup section changes.
 - Every bundled script has a test under `tests/` that fails when its exit status breaks. The `script-tests` hook

@@ -57,3 +57,15 @@ own home for reviews, never with research notes.
 - Keep a third-party source entry permanently, restated in the past tense once the material is replaced. The
   revisions that carried the material stay in history, so deleting the entry hides a relationship a later
   reader still needs. The author's own absorbed or deleted skills get no entry; no reader can inspect them.
+
+## Skill READMEs
+
+- Give a skill a `README.md` only when its installer needs something `SKILL.md` does not carry: the outside tools it
+  runs and the versions it was tested with, the tools it rejects with the reasons, or an install caveat. An agent
+  never needs the file to do the job, so nothing in it may be an instruction the agent must follow.
+- Open with a short description of what the skill does, for a person: GitHub shows the README first when someone
+  opens the skill's folder. Name the neighbouring skills that own the nearby jobs.
+- Then give a table of the outside tools, each with what it does for the skill and the version tested, or "Not
+  tested". Record each rejected tool with its version or commit, the date, and the observed reason.
+- End with the licence and a pointer to `ATTRIBUTIONS.md`. Leave out the sections a repository README carries, such
+  as installation of the skill itself, contributing, and badges; the root README covers those once.

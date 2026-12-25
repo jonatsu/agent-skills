@@ -420,6 +420,17 @@ grade the close-out from the trace and the repository afterwards. Each run is a 
 the cost stated before it starts. Closes when the case exists in `evals/behavior.json` and one run of it is graded.
 Raised 2026-12-25.
 
+## Add an Installer README to Each Skill That Needs One
+
+`AGENTS.md` now asks for a `README.md` beside `SKILL.md` whenever a skill's installer needs notes that `SKILL.md`
+does not carry, shaped as the Skill READMEs section of `docs/skill-conventions.md` says. Only `mermaid-diagrams` has
+one. Most skills that run an outside tool name it with no tested version, such as the other diagram skills,
+`sops-secrets`, `age-encryption`, and the Nix and Yocto skills, and someone copying one finds a version mismatch only
+when a command fails. Review every skill: add a README where a tool, version, rejected tool, or install caveat needs
+recording, and move any rejected tool now recorded only under `docs/` into its skill's README. Closes when every
+skill whose commands run an outside tool has a README naming the tool, and no rejected tool is recorded only outside
+a skill. Raised 2026-12-25.
+
 ## Gaps in Existing Skills
 
 Each part is missing material in a skill that exists, with the sources to fill it from.
