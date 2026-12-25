@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import shutil
 import stat
 import subprocess
@@ -145,6 +146,86 @@ class KeepsDiagramIndentation(CheckMermaidTestCase):
         result = self.run_check(str(path))
         self.assertEqual(result.returncode, EXIT_FAILED)
         self.assertTrue(result.stdout.startswith(f"{path}:5: "), result.stdout)
+
+
+# Stands in for mermaidx and records what the checker sends it. Every diagram "fails" on its line 1, so the checker
+# prints one `path:line:` per diagram, and that line is the file line the diagram's source starts on.
+RECORDING_MERMAIDX_BODY = r"""
+import json
+import sys
+
+with open(LOG, "a", encoding="utf-8") as log:
+    log.write(json.dumps(sys.stdin.read()) + "\n")
+sys.stderr.write("RuntimeError: Mermaid rendering failed: Error: Parse error on line 1:\n")
+sys.exit(1)
+"""
+
+
+class FindsFencedDiagrams(CheckMermaidTestCase):
+    """Which fences in a Markdown file are diagrams, what source they hand to the renderer, and on which line."""
+
+    def diagrams_found(self, markdown: str) -> list[tuple[int, str]]:
+        """Return (first source line in the file, source sent to the renderer) for each diagram found."""
+        log = self.directory / "sources.jsonl"
+        recorder = self.directory / "recording-mermaidx"
+        _ = recorder.write_text(f"#!{sys.executable}\nLOG = {str(log)!r}\n{RECORDING_MERMAIDX_BODY}", encoding="utf-8")
+        recorder.chmod(recorder.stat().st_mode | stat.S_IXUSR)
+        path = self.write("doc.md", markdown)
+        result = self.run_check(str(path), mermaidx=str(recorder))
+        sources = [json.loads(line) for line in log.read_text(encoding="utf-8").splitlines()] if log.exists() else []
+        lines = [int(line.removeprefix(f"{path}:").split(":")[0]) for line in result.stdout.splitlines()]
+        self.assertEqual(result.returncode, EXIT_FAILED if sources else EXIT_CLEAN, result.stderr)
+        self.assertEqual(len(lines), len(sources), result.stdout)
+        return list(zip(lines, sources, strict=True))
+
+    def test_a_fence_in_a_blockquote_is_a_diagram_without_its_markers(self) -> None:
+        markdown = "# T\n> Note:\n>\n> ```mermaid\n> flowchart LR\n>   A --> B\n> ```\n"
+        self.assertEqual(self.diagrams_found(markdown), [(5, "flowchart LR\n  A --> B\n")])
+
+    def test_a_fence_in_a_nested_blockquote_is_a_diagram_without_its_markers(self) -> None:
+        markdown = "Intro\n> > ```mermaid\n> > flowchart LR\n> >   A --> B\n> > ```\n"
+        self.assertEqual(self.diagrams_found(markdown), [(3, "flowchart LR\n  A --> B\n")])
+
+    def test_the_end_of_a_blockquote_ends_the_fence_inside_it(self) -> None:
+        markdown = "> ```mermaid\n> flowchart LR\nUnquoted paragraph.\n\n```mermaid\nflowchart TD\n```\n"
+        self.assertEqual(
+            self.diagrams_found(markdown),
+            [(2, "flowchart LR\n"), (6, "flowchart TD\n")],
+        )
+
+    def test_a_fence_quoted_inside_a_longer_fence_is_not_a_diagram(self) -> None:
+        lines = [
+            "````markdown",  # 1: a four-backtick fence, so the three-backtick lines below do not close it
+            "```mermaid",  # 2
+            "flowchart LR",  # 3
+            "```",  # 4
+            "````",  # 5
+            "",  # 6
+            "```mermaid",  # 7
+            "flowchart TD",  # 8
+            "```",  # 9
+        ]
+        self.assertEqual(self.diagrams_found("\n".join(lines) + "\n"), [(8, "flowchart TD\n")])
+
+    def test_only_the_mermaid_language_word_makes_a_fence_a_diagram(self) -> None:
+        lines = [
+            "```mermaid-example",  # 1
+            "flowchart LR",  # 2
+            "```",  # 3
+            "",  # 4
+            "```mermaidjs",  # 5
+            "flowchart LR",  # 6
+            "```",  # 7
+            "",  # 8
+            "```mermaid title",  # 9: extra info words after the language word do not matter
+            "flowchart TD",  # 10
+            "```",  # 11
+        ]
+        self.assertEqual(self.diagrams_found("\n".join(lines) + "\n"), [(10, "flowchart TD\n")])
+
+    def test_a_line_starting_with_a_marker_outside_a_blockquote_keeps_its_text(self) -> None:
+        markdown = "```mermaid\nflowchart LR\n> not a quote\n```\n"
+        self.assertEqual(self.diagrams_found(markdown), [(2, "flowchart LR\n> not a quote\n")])
 
 
 class RejectsBadInvocations(CheckMermaidTestCase):

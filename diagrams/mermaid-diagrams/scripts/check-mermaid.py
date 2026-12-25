@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Check that every Mermaid diagram in Markdown or .mmd files renders.
 
-Each fenced ``mermaid`` block in a Markdown file, and each whole .mmd or .mermaid
+Each fenced ``mermaid`` block in a Markdown file, inside a blockquote too but never
+quoted inside another code block, and each whole .mmd or .mermaid
 file, is piped to mermaidx (https://github.com/MohammadRaziei/mermaidx), which
 renders offline without a browser. A diagram that fails prints one line on
 stdout, ``path:line: message``, with the line in the file where Mermaid found
@@ -35,7 +36,9 @@ EXIT_USAGE = 2
 RENDER_TIMEOUT_SECONDS = 60
 DIAGRAM_SUFFIXES = {".mmd", ".mermaid"}
 
-OPENING_FENCE = re.compile(r"^(?P<indent> {0,3})(?P<fence>`{3,}|~{3,})\s*mermaid\b")
+OPENING_FENCE = re.compile(r"^(?P<indent> {0,3})(?P<fence>`{3,}|~{3,})(?P<info>.*)$")
+BLOCKQUOTE_MARKER = re.compile(r"^ {0,3}> ?")
+MERMAID_LANGUAGE = "mermaid"
 PARSE_LINE = re.compile(r"\bon line (\d+)")
 FAILURE_PREFIX = re.compile(r"^.*?Mermaid rendering failed:\s*(?:Error:\s*)?")
 # Quiet, diagram source on stdin, SVG on stdout. The SVG is discarded: mermaidx needs an output to run a full
@@ -75,29 +78,62 @@ def strip_fence_indent(line: str, width: int) -> str:
     return line[min(width, leading) :]
 
 
-def markdown_diagrams(path: Path, text: str) -> list[Diagram]:
-    """Return every fenced mermaid block in a Markdown text.
+def strip_blockquotes(line: str, limit: int | None = None) -> tuple[int, str]:
+    """Remove up to `limit` blockquote markers from the start of a line, all of them when `limit` is None.
 
-    A fence with no closing line runs to the end of the file, as CommonMark specifies.
+    Return how many were removed and the rest of the line.
+    """
+    depth = 0
+    while limit is None or depth < limit:
+        marker = BLOCKQUOTE_MARKER.match(line)
+        if not marker:
+            break
+        line = line[marker.end() :]
+        depth += 1
+    return depth, line
+
+
+def opening_fence(content: str) -> re.Match[str] | None:
+    """Match a line that opens a fenced code block of any language, as CommonMark defines one."""
+    opening = OPENING_FENCE.match(content)
+    # A backtick fence's info string cannot contain a backtick; such a line is inline code, not a fence.
+    if opening and opening["fence"][0] == "`" and "`" in opening["info"]:
+        return None
+    return opening
+
+
+def markdown_diagrams(path: Path, text: str) -> list[Diagram]:
+    """Return every fenced mermaid block in a Markdown text, including one inside a blockquote.
+
+    Every fence is tracked, whatever its language, so a mermaid fence quoted inside another code block is part of
+    that block and never a diagram. A fence ends at its closing line, where its blockquote ends, or at the end of
+    the file, as CommonMark specifies.
     """
     diagrams: list[Diagram] = []
     lines = text.splitlines()
     index = 0
     while index < len(lines):
-        opening = OPENING_FENCE.match(lines[index])
+        depth, content = strip_blockquotes(lines[index])
+        opening = opening_fence(content)
         index += 1
         if not opening:
             continue
-        fence = opening["fence"]
         indent = len(opening["indent"])
-        closing = closing_fence_pattern(fence)
+        closing = closing_fence_pattern(opening["fence"])
         start = index
-        while index < len(lines) and not closing.match(lines[index]):
+        body: list[str] = []
+        while index < len(lines):
+            line_depth, line_content = strip_blockquotes(lines[index], depth)
+            if line_depth < depth:
+                break
+            if closing.match(line_content):
+                index += 1
+                break
+            body.append(strip_fence_indent(line_content, indent))
             index += 1
-        body = [strip_fence_indent(line, indent) for line in lines[start:index]]
-        # `start` indexes the first body line from 0; files number lines from 1.
-        diagrams.append(Diagram(path, start + 1, "\n".join(body) + "\n"))
-        index += 1
+        if opening["info"].split()[:1] == [MERMAID_LANGUAGE]:
+            # `start` indexes the first body line from 0; files number lines from 1.
+            diagrams.append(Diagram(path, start + 1, "\n".join(body) + "\n"))
     return diagrams
 
 

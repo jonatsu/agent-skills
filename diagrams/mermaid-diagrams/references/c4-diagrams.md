@@ -54,6 +54,10 @@ C4Context
 
 ```mermaid
 C4Context
+    System(from, "From")
+    System(to, "To")
+    System(system1, "System 1")
+    System(system2, "System 2")
     Rel(from, to, "Label")
     Rel(from, to, "Label", "Optional Technology")
     BiRel(system1, system2, "Bidirectional")

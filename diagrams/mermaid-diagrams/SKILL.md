@@ -15,7 +15,7 @@ definitions, making diagrams version-controllable, easy to update, and maintaina
 
 All Mermaid diagrams follow this pattern:
 
-```mermaid
+```text
 diagramType
   definition content
 ```

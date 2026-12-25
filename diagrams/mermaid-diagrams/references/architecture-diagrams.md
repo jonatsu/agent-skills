@@ -40,9 +40,10 @@ service {serviceId}({icon})[{title}] (in {parentId})?
 
 ```mermaid
 architecture-beta
-    service api(server)[API Server]
+    group backend(cloud)[Backend]
+    service api(server)[API Server] in backend
     service db(database)[Database]
-    service cache(database)[Cache] in api
+    service cache(database)[Cache] in backend
 ```
 
 ### Edges

@@ -426,8 +426,8 @@ erDiagram
     }
 
     ENROLLMENT {
-        uuid student_id FK PK
-        uuid course_id FK PK
+        uuid student_id PK, FK
+        uuid course_id PK, FK
         date enrolled_date
         varchar grade
     }

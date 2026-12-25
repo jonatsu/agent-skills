@@ -31,6 +31,8 @@ flowchart TD
 config:
   theme: default
 ---
+flowchart LR
+    A --> B
 ```
 
 **Available themes:**
