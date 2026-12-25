@@ -344,8 +344,10 @@ def run_preview(arguments: argparse.Namespace) -> int:
     png = Path(arguments.png)
     if not svg.is_file():
         raise UsageError(f"{arguments.svg}: no such file")
-    if not png.parent.is_dir():
-        raise UsageError(f"{png.parent}: no such folder for the preview")
+    try:
+        png.parent.mkdir(parents=True, exist_ok=True)
+    except OSError as error:
+        raise UsageError(f"{png.parent}: cannot create the folder for the preview: {error.strerror}") from error
     if png.is_symlink():
         raise UsageError(f"{arguments.png}: refusing to replace a symbolic link")
     data, size = checked_snapshot(svg)

@@ -18,12 +18,15 @@ image the document links, so keep it as readable markup that diffs cleanly. Choo
 
 - Keep each diagram as `<name>.svg` in the folder the project keeps diagrams in, one diagram per file. When the
   project has none yet, ask the user where diagrams go, suggesting one such as `docs/diagrams/`, and offer to record
-  the answer in the project's instructions, such as its `AGENTS.md`, so every later diagram goes there too. Link it
-  from the document as an image by its path relative to the document, with alt text that states what the diagram
-  must show, as in the example after this list.
+  the answer in the project's instructions, such as its `AGENTS.md`, so every later diagram goes there too. When
+  nobody can answer, as in an unattended run, use the folder you would have suggested and say in your report that it
+  needs the user's confirmation. Link the diagram from the document as an image by its path relative to the
+  document, with alt text that states what the diagram must show, as in the example after this list.
 - Start from the project's own `template.svg` when its diagram folder has one; otherwise copy
   [assets/template.svg](assets/template.svg) there. The template's `<style>` block holds every colour and font as a
   class, so a project restyles its diagrams by editing its copy, never the installed skill.
+- To repair an existing diagram, edit that file and keep its `<style>` block and class names. A repair that needs a
+  new layout starts from the project's template, never from this skill's copy when the project has its own.
 - Keep the file self-contained: no script, event attribute, `foreignObject`, web font, or reference to a file or URL
   outside it. Renderers show a linked SVG as an image, which loads nothing external and runs no script, and an SVG
   carrying either is a security risk in a repository.
@@ -76,18 +79,18 @@ These rules hold in every diagram:
 
 ## 4. Check and Look
 
-Check the files with `python3 scripts/check-svg.py check <diagram-folder-or-files>`, from this skill's folder. It
-exits 1 and names each problem: markup that does not parse, a missing size or `viewBox`, a broken accessible-figure
-contract, a duplicate ID, or anything that breaks self-containment.
+Check the files from the project root with `python3 <skill-dir>/scripts/check-svg.py check <diagram-folder-or-files>`,
+where `<skill-dir>` is this skill's folder. It exits 1 and names each problem: markup that does not parse, a missing
+size or `viewBox`, a broken accessible-figure contract, a duplicate ID, or anything that breaks self-containment.
 
 Then render the checked SVG as an image, the way a document shows it, into the project's scratch folder, such as
 `.scratch/`, or another place the project agreed, never beside the diagram:
-`python3 scripts/check-svg.py preview <file.svg> <scratch-folder>/preview.png`. Open the PNG and look for each of
-these: text under 12px, crowded, or touching a line or other text; a label away from its connector; a connector that
-crosses a box it does not attach to or ends in empty space; connectors stacked on each other; uneven gaps between
-peers; and content cut at the edge. Fix by restructuring before nudging coordinates, then preview again. When the
-published page shows the image narrower than its width, open the page and check the same things there. When no
-browser is available, report the diagram as checked but not visually reviewed.
+`python3 <skill-dir>/scripts/check-svg.py preview <file.svg> <scratch-folder>/preview.png`. Open the PNG and look for
+each of these: text under 12px, crowded, or touching a line or other text; a label away from its connector; a
+connector that crosses a box it does not attach to or ends in empty space; connectors stacked on each other; uneven
+gaps between peers; and content cut at the edge. Fix by restructuring before nudging coordinates, then preview again.
+When the published page shows the image narrower than its width, open the page and check the same things there. When
+no browser is available, report the diagram as checked but not visually reviewed.
 
 A diagram is done when the check passes, every text reads easily at the size the page shows it, the preview shows
 none of those defects, and the document links it with alt text.

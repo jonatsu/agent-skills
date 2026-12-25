@@ -340,14 +340,22 @@ class PreviewWriteTests(PreviewTestCase):
         self.assertEqual(destination.read_bytes(), b"precious")
         self.assertEqual(self.calls(), [])
 
-    def test_missing_target_folder_exits_two_without_running_the_browser(self) -> None:
+    def test_missing_target_folder_is_created(self) -> None:
         browser = self.install_browser("chromium")
         svg = self.write("a.svg", VALID)
-        result = self.run_preview(svg, self.root / "absent" / "out.png", "--browser", browser)
+        png = self.root / "absent" / "nested" / "out.png"
+        result = self.run_preview(svg, png, "--browser", browser)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertTrue(png.is_file())
+
+    def test_target_folder_that_is_a_file_exits_two_without_running_the_browser(self) -> None:
+        browser = self.install_browser("chromium")
+        svg = self.write("a.svg", VALID)
+        blocker = self.write("blocker", "not a folder")
+        result = self.run_preview(svg, blocker / "out.png", "--browser", browser)
         self.assertEqual(result.returncode, EXIT_USAGE)
-        self.assertIn("no such folder", result.stderr)
+        self.assertIn("cannot create the folder", result.stderr)
         self.assertEqual(self.calls(), [])
-        self.assertFalse((self.root / "absent").exists())
 
     def test_missing_svg_exits_two_without_running_the_browser(self) -> None:
         browser = self.install_browser("chromium")
