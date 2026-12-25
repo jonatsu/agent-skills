@@ -1,6 +1,6 @@
 ---
 name: docker-podman-containers
-description: Build, run, diagnose, and secure Docker and Podman containers and OCI images. Use for Dockerfiles (which Podman also reads), slow builds and the build cache, oversized images, building images for another CPU architecture, dev containers and devcontainer.json, Compose applications, rootless Podman and Quadlet systemd units, container runtime hardening, image scanning, SBOMs, and signing, container build and publish pipelines in CI, or Kubernetes workload hardening. Excludes general Kubernetes cluster administration, general application security review, and general CI/CD pipeline design unrelated to containers.
+description: Work with Docker and Podman, building, running, diagnosing, and securing containers and OCI images, and writing or maintaining Dockerfiles and Containerfiles. Use for slow builds and the build cache, oversized images, building images for another CPU architecture, dev containers and devcontainer.json, Compose applications, rootless Podman and Quadlet systemd units, container runtime hardening, image scanning, SBOMs, and signing, container build and publish pipelines in CI, or Kubernetes workload hardening. Excludes general Kubernetes cluster administration, general application security review, and general CI/CD pipeline design unrelated to containers.
 license: MIT
 compatibility: Requires the container, registry, scanner, or Kubernetes tools used by the target project.
 metadata:
