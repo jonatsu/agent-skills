@@ -13,6 +13,7 @@ agent-setup's `docs/evaluations/skills/2026-09-shared-skill-review.md`, which re
 | Skill | Archived | Why |
 |---|---|---|
 | `anti-rationalization` | 2026-09-02 | Review lite completed 2026-09-07: invalid under current policy, with additional design defects. Remains archived; review and proposed disposition (agent-setup's `docs/evaluations/skills/2026-09-07-archived-skill-review-batch-1.md`). |
+| `ast-grep-structural-search` | 2026-12-25 | Retired at the user's direction because the ast-grep tools are no longer installed. See its `ARCHIVED.md`. |
 | `claude-code-setup-audit` | 2026-09-28 | Retired at the user's direction because it saw no use; it had not been through the description or `writing-for-agents` passes. See its `ARCHIVED.md`. |
 | `code-health/brooks-*` (six skills) | 2026-12-05 | Vendored from brooks-lint and retired from deployment on 2026-12-03; `project-quality` now owns whole-project quality. Review is deferred. See each package's `ARCHIVED.md`. |
 | `design-forge` | 2026-09-02 | Temporarily removed from deployment. Its corpus contract and checker remain archived as reference material. Review is deferred. See its `ARCHIVED.md`. |
