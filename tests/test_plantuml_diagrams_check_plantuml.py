@@ -537,10 +537,20 @@ class ContainerEngineTests(CheckPlantumlTestCase):
         )
         wrapper.chmod(stat.S_IRWXU)
 
-    def run_with_engines(self, *args: str | Path, rootless_docker: bool = False) -> subprocess.CompletedProcess[str]:
+    def run_with_engines(
+        self,
+        *args: str | Path,
+        rootless_docker: bool = False,
+        run_sleeps: bool = False,
+        rm_fails: bool = False,
+    ) -> subprocess.CompletedProcess[str]:
         env = {"PATH": str(self.bin_directory), "FAKE_ENGINE_LOG": str(self.log)}
         if rootless_docker:
             env["FAKE_DOCKER_ROOTLESS"] = "1"
+        if run_sleeps:
+            env["FAKE_ENGINE_RUN_SLEEPS"] = "1"
+        if rm_fails:
+            env["FAKE_ENGINE_RM_FAILS"] = "1"
         return self.run_script(*args, "--image", IMAGE, env=env, local=False)
 
     def recorded(self) -> list[dict[str, str | list[str]]]:
@@ -556,6 +566,11 @@ class ContainerEngineTests(CheckPlantumlTestCase):
     def value_after(argv: list[str], option: str) -> list[str]:
         """Return the values that follow each occurrence of `option`."""
         return [argv[index + 1] for index, argument in enumerate(argv) if argument == option]
+
+    def remove_commands(self) -> list[list[str]]:
+        """Return the argument list of each `rm` call, without the leading `rm`."""
+        removals = [call["argv"][1:] for call in self.recorded() if call["argv"][0] == "rm"]
+        return [argv for argv in removals if isinstance(argv, list)]
 
     def write_nested_project(self) -> None:
         """One source in the root folder and two in a nested one, a name with a space among them, each with its SVG."""
@@ -588,6 +603,47 @@ class ContainerEngineTests(CheckPlantumlTestCase):
                 command[command.index(IMAGE) + 1 : command.index("--output-dir")], ["--svg", "--no-error-image"]
             )
             self.assertEqual(self.value_after(command, "--output-dir"), ["/out"])
+
+    def test_every_container_run_gets_its_own_check_plantuml_name(self) -> None:
+        self.install_engine("podman")
+        self.write_nested_project()
+        result = self.run_with_engines("check", self.root)
+        self.assertEqual(result.returncode, EXIT_IN_SYNC, result.stderr)
+        commands = self.run_commands()
+        self.assertEqual(len(commands), 2)
+        names = [self.value_after(command, "--name") for command in commands]
+        for name in names:
+            self.assertEqual(len(name), 1, commands)
+            self.assertTrue(name[0].startswith("check-plantuml-"), name)
+        self.assertNotEqual(names[0], names[1])
+
+    def test_successful_container_run_removes_nothing(self) -> None:
+        self.install_engine("podman")
+        self.write_nested_project()
+        result = self.run_with_engines("check", self.root)
+        self.assertEqual(result.returncode, EXIT_IN_SYNC, result.stderr)
+        self.assertEqual(self.remove_commands(), [])
+
+    def test_timed_out_container_run_is_removed_by_its_name(self) -> None:
+        self.install_engine("podman")
+        _ = self.write("a.puml", SIMPLE_SOURCE)
+        result = self.run_with_engines("render", self.root, "--timeout", "1", run_sleeps=True)
+        self.assertEqual(result.returncode, EXIT_USAGE, result.stdout + result.stderr)
+        self.assertIn("renderer timed out after 1 s", result.stderr)
+        (command,) = self.run_commands()
+        (name,) = self.value_after(command, "--name")
+        self.assertEqual(self.remove_commands(), [["--force", name]])
+
+    def test_failed_removal_of_a_timed_out_container_warns_with_the_command_and_keeps_the_timeout_exit(self) -> None:
+        self.install_engine("podman")
+        _ = self.write("a.puml", SIMPLE_SOURCE)
+        result = self.run_with_engines("render", self.root, "--timeout", "1", run_sleeps=True, rm_fails=True)
+        self.assertEqual(result.returncode, EXIT_USAGE, result.stdout + result.stderr)
+        self.assertIn("renderer timed out after 1 s", result.stderr)
+        (command,) = self.run_commands()
+        (name,) = self.value_after(command, "--name")
+        self.assertIn(f"could not remove container {name}", result.stderr)
+        self.assertIn(f"podman rm --force {name}", result.stderr)
 
     def test_each_source_folder_runs_in_its_own_working_folder_and_a_space_stays_in_one_argument(self) -> None:
         self.install_engine("podman")

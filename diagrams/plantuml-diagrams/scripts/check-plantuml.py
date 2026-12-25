@@ -36,6 +36,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import uuid
 from collections import defaultdict
 from collections.abc import Iterator
 from dataclasses import dataclass
@@ -60,6 +61,7 @@ PLANTUML_COMMENT = "'"
 CONTAINER_SOURCE_ROOT = "/data"
 CONTAINER_OUTPUT_ROOT = "/out"
 ENGINES = ("podman", "docker")
+CONTAINER_NAME_PREFIX = "check-plantuml-"
 MAX_SOURCES = 100
 DEFAULT_TIMEOUT_SECONDS = 300
 ENGINE_INFO_TIMEOUT_SECONDS = 30
@@ -217,8 +219,18 @@ def maps_caller_to_root(engine: str) -> bool:
     return False
 
 
-def render_command(renderer: Renderer, root: Path, folder: Path, output: Path, names: list[str]) -> list[str]:
-    """Build the command that renders the named sources of one folder into the output folder."""
+def container_name() -> str:
+    """Return a fresh name for one render container, so a run that times out can remove it by that name."""
+    return f"{CONTAINER_NAME_PREFIX}{uuid.uuid4().hex}"
+
+
+def render_command(
+    renderer: Renderer, root: Path, folder: Path, output: Path, names: list[str], name: str = ""
+) -> list[str]:
+    """Build the command that renders the named sources of one folder into the output folder.
+
+    A container run takes `name` as its container name.
+    """
     plantuml_options = ["--svg", "--no-error-image"]
     if isinstance(renderer, LocalRenderer):
         return [*renderer.command, *plantuml_options, "--output-dir", str(output), *names]
@@ -241,6 +253,8 @@ def render_command(renderer: Renderer, root: Path, folder: Path, output: Path, n
         renderer.engine,
         "run",
         "--rm",
+        "--name",
+        name,
         "--network=none",
         "--pull=never",
         *user,
@@ -280,8 +294,18 @@ def render_all(renderer: Renderer, root: Path, sources: list[Path], scratch: Pat
     extra: list[Path] = []
     for folder, folder_sources in sorted(by_folder.items()):
         output = Path(tempfile.mkdtemp(prefix="folder-", dir=scratch))
-        command = render_command(renderer, root, folder, output, [source.name for source in folder_sources])
-        result = run_renderer(command, folder, renderer.timeout)
+        names = [source.name for source in folder_sources]
+        if isinstance(renderer, ContainerRenderer):
+            name = container_name()
+            command = render_command(renderer, root, folder, output, names, name)
+            try:
+                result = run_renderer(command, folder, renderer.timeout)
+            except BaseException:
+                # Killing the engine's client on a timeout or an interrupt leaves the container running.
+                remove_container(renderer.engine, name)
+                raise
+        else:
+            result = run_renderer(render_command(renderer, root, folder, output, names), folder, renderer.timeout)
         message = (result.stderr or result.stdout).strip()
         if result.returncode not in RENDER_SUCCESS_STATUSES:
             if isinstance(renderer, ContainerRenderer):
@@ -309,6 +333,30 @@ def explain_absent_image(renderer: ContainerRenderer) -> None:
         return
     if not present:
         raise UsageError(missing_image_message(renderer.engine, renderer.image))
+
+
+def remove_container(engine: str, name: str) -> None:
+    """Force-remove the named render container, warning on stderr when the engine cannot confirm it is gone."""
+    try:
+        result = subprocess.run(
+            [engine, "rm", "--force", name],
+            stdin=subprocess.DEVNULL,
+            capture_output=True,
+            text=True,
+            timeout=ENGINE_INFO_TIMEOUT_SECONDS,
+            check=False,
+        )
+    except (OSError, subprocess.TimeoutExpired) as error:
+        reason = str(error)
+    else:
+        if result.returncode == 0:
+            return
+        reason = result.stderr.strip() or f"exit status {result.returncode}"
+    print(
+        f"check-plantuml: warning: could not remove container {name} ({reason}); "
+        + f"remove it with: {shlex.join([engine, 'rm', '--force', name])}",
+        file=sys.stderr,
+    )
 
 
 def named_start_lines(sources: list[Path]) -> dict[Path, int]:

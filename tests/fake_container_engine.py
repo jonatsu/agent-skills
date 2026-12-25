@@ -19,14 +19,16 @@ from __future__ import annotations
 import json
 import os
 import sys
+import time
 from pathlib import Path
 
 import fake_plantuml
 
-OPTIONS_WITH_VALUE = ("--user", "--volume", "--workdir")
+OPTIONS_WITH_VALUE = ("--name", "--user", "--volume", "--workdir")
 SECURITY_OPTIONS = "name=seccomp,profile=builtin"
 ROOTLESS_OPTION = "name=rootless"
 RUN_FAILED_STATUS = 125
+RUN_SLEEP_SECONDS = 5
 
 
 def record(engine: str, argv: list[str]) -> None:
@@ -36,6 +38,8 @@ def record(engine: str, argv: list[str]) -> None:
 
 def run(argv: list[str]) -> int:
     """Run the fake PlantUML for a `run` command line, translating container paths to the host folders mounted there."""
+    if os.environ.get("FAKE_ENGINE_RUN_SLEEPS"):
+        time.sleep(RUN_SLEEP_SECONDS)
     mounts: dict[str, Path] = {}
     workdir = "/"
     index = 0
@@ -81,6 +85,14 @@ def image_command(engine: str, argv: list[str]) -> int:
     return 1
 
 
+def remove(argv: list[str]) -> int:
+    """Answer `rm --force NAME`, failing the way an engine does when it cannot remove the container."""
+    if os.environ.get("FAKE_ENGINE_RM_FAILS"):
+        print(f"Error: cannot remove container {argv[-1]}", file=sys.stderr)
+        return 1
+    return 0
+
+
 def main(argv: list[str]) -> int:
     engine, command, *rest = argv
     record(engine, [command, *rest])
@@ -92,6 +104,8 @@ def main(argv: list[str]) -> int:
         return 0
     if command == "run":
         return run(rest)
+    if command == "rm":
+        return remove(rest)
     if command == "image":
         return image_command(engine, rest)
     print(f"fake_container_engine: unsupported command {command}", file=sys.stderr)

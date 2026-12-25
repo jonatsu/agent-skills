@@ -25,7 +25,8 @@ first, and the SVGs from the two engines were byte-identical.
 | Temurin JRE | Runs PlantUML; it is the image's base | 21.0.13.1 (`eclipse-temurin:21-jre-noble`) |
 
 The build needs network access to the Docker Hub, GitHub, GitLab, and `snapshot.ubuntu.com`, and takes about a minute.
-Rendering needs none. The image was built and run on an amd64 host only; an arm64 build is untested.
+Rendering needs none. The image was built and run on an amd64 host only, with Podman and rootful Docker; an arm64
+build and rootless Docker are untested.
 
 Build the image once, from the skill folder:
 
