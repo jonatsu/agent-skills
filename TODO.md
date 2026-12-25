@@ -298,10 +298,9 @@ and sequences with many participants and branches. Some projects also need Plant
 holds `mermaid-diagrams`, `drawio-diagrams`, the `diagram-design` hub, `plantuml-diagrams`, and `svg-diagrams`,
 which so far carries the shared drawing rules and the storage map. What remains, in order:
 
-1. The other `svg-diagrams` types, by family, each as a reference adapted from the upstream type guide: first the
-   layer stack with a side column per attribute (the chain of trust), then the architecture and deployment family with
-   air-gap and "attached only while signing" states. The exporters and importers wait until a real conversion needs
-   them; animation and the exploration document stay out.
+1. The other `svg-diagrams` types, by family, each as a reference adapted from the upstream type guide: next the
+   architecture and deployment family with air-gap and "attached only while signing" states. The exporters and
+   importers wait until a real conversion needs them; animation and the exploration document stay out.
 2. The smaller gaps the Codex reviews left open:
    - Run the trigger evaluation in `diagram-design/evals/activation.json`, which routes each request to the diagram
      skill that owns it, including "map out a system" with no diagram wanted.

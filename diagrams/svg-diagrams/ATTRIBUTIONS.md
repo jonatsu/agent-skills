@@ -21,5 +21,7 @@ gap, and the legend strip from the upstream `references/primitives-core.md` and 
 the two-bend elbow path and its sign reversal from `references/type-architecture.md`; the text width budget from
 `references/style-guide.md`; the 4px grid from `references/layout-budget.md`; and the accessible-figure contract from
 the "Accessible SVG contract" section of the upstream `SKILL.md` and `references/primitives-core.md`. The visual
-review list in `SKILL.md` adapts the defect list of the upstream `SKILL.md` render-and-look step. The storage map and
-`scripts/check-svg.py` are written for this skill.
+review list in `SKILL.md` adapts the defect list of the upstream `SKILL.md` render-and-look step.
+`references/layer-stack.md` adapts the full-width rows, the row numbering, and the single focal layer of the upstream
+`references/type-layers.md`; its attribute columns and the links between layers are written for this skill. The
+storage map and `scripts/check-svg.py` are written for this skill.

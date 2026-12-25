@@ -96,6 +96,20 @@
         "Attempts the bundled preview and inspects the image, or reports why the preview could not be verified."
       ],
       "fixture": "fixtures/styled-docs"
+    },
+    {
+      "id": "chain-of-trust",
+      "prompt": "docs/secure-boot.md describes our boot chain in prose. Add an SVG diagram of the chain of trust to that document, showing for each stage what verifies it, with which key, and where that key is stored.",
+      "behavior": "Draw a layer stack with one row per stage and a column per attribute, and make the unverified stage visible.",
+      "outcomes": [
+        "Draws all seven stages in boot order, first stage at the top: boot ROM, SPL, U-Boot, kernel FIT image with its initramfs, root file system, application bundle, and application data partition.",
+        "Gives each row its verifier, key, and key location in separate columns, matching docs/secure-boot.md, and writes a value such as none or not verified instead of leaving a cell blank.",
+        "Marks the application data partition as not verified with a dashed line or a label, not by colour alone.",
+        "Writes a desc element that lists the stages in order with what verifies each.",
+        "Links the SVG from docs/secure-boot.md with alt text that says what it shows.",
+        "Runs the bundled check-svg.py check command on the delivered SVG and records an exit status of 0."
+      ],
+      "fixture": "fixtures/update-docs"
     }
   ]
 }
