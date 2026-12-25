@@ -29,7 +29,8 @@ PNG_DIAGRAM_KEYS = (b"mxfile", b"mxGraphModel")
 PNG_ZLIB_METHOD = 0
 ROOT_LAYER_ID = "0"
 DEFAULT_LAYER_ID = "1"
-# Far beyond any diagram a person edits; a larger file or decoded page is refused rather than read into memory.
+# Far beyond any diagram a person edits; a larger file, or more decoded data in total across a file's pages and
+# chunks, is refused rather than read into memory.
 MAX_FILE_BYTES = 64 * 1024 * 1024
 MAX_DECODED_BYTES = 64 * 1024 * 1024
 
@@ -55,33 +56,49 @@ class DiagramFile:
     pages: list[Page]
 
 
-def inflate(data: bytes, wbits: int) -> bytes:
-    """Decompress zlib or raw DEFLATE data, refusing output beyond MAX_DECODED_BYTES."""
+@dataclass
+class DecodeBudget:
+    """The decoded bytes one file may still produce, shared by all its compressed pages and chunks."""
+
+    limit: int
+    remaining: int
+
+    @classmethod
+    def full(cls) -> DecodeBudget:
+        return cls(MAX_DECODED_BYTES, MAX_DECODED_BYTES)
+
+
+def inflate(data: bytes, wbits: int, budget: DecodeBudget) -> bytes:
+    """Decompress a complete zlib or raw DEFLATE stream, charging its output to the budget."""
     decompressor = zlib.decompressobj(wbits)
     try:
-        inflated = decompressor.decompress(data, MAX_DECODED_BYTES)
+        # Ask for one byte more than the budget allows, so output beyond it is seen, not silently cut off.
+        inflated = decompressor.decompress(data, budget.remaining + 1)
     except zlib.error as error:
         raise DiagramReadError(f"compressed data does not decode: {error}") from error
-    if decompressor.unconsumed_tail:
-        raise DiagramReadError(f"compressed data decodes to more than {MAX_DECODED_BYTES} bytes")
+    if len(inflated) > budget.remaining:
+        raise DiagramReadError(f"compressed data decodes to more than {budget.limit} bytes in total")
+    if not decompressor.eof:
+        raise DiagramReadError("compressed data is incomplete: the stream ends before its final block or trailer")
+    budget.remaining -= len(inflated)
     return inflated
 
 
-def decompress_page(text: str) -> str:
+def decompress_page(text: str, budget: DecodeBudget) -> str:
     """Decode a compressed page: Base64, then raw DEFLATE, then URL decoding."""
     try:
         decoded = base64.b64decode(text)
     except ValueError as error:
         raise DiagramReadError(f"compressed page does not decode: {error}") from error
     try:
-        page = inflate(decoded, -zlib.MAX_WBITS).decode("utf-8")
+        page = inflate(decoded, -zlib.MAX_WBITS, budget).decode("utf-8")
     except UnicodeDecodeError as error:
         raise DiagramReadError(f"compressed page is not UTF-8: {error}") from error
     # unquote, not unquote_plus: draw.io encodes with encodeURIComponent, where "+" is literal.
     return urllib.parse.unquote(page)
 
 
-def read_png_diagram(data: bytes) -> str:
+def read_png_diagram(data: bytes, budget: DecodeBudget) -> str:
     """Return the diagram text embedded in a PNG's tEXt or zTXt chunk."""
     if not data.startswith(PNG_SIGNATURE):
         raise DiagramReadError("not a PNG file")
@@ -103,19 +120,21 @@ def read_png_diagram(data: bytes) -> str:
             # A zTXt value starts with one compression-method byte; 0, zlib, is the only one PNG defines.
             if not value or value[0] != PNG_ZLIB_METHOD:
                 raise DiagramReadError("PNG zTXt chunk uses an unknown compression method")
-            value = inflate(value[1:], zlib.MAX_WBITS)
+            value = inflate(value[1:], zlib.MAX_WBITS, budget)
         text = value.decode("latin-1" if kind == b"tEXt" else "utf-8")
         return urllib.parse.unquote(text) if not text.lstrip().startswith("<") else text
     raise DiagramReadError("PNG carries no embedded diagram; export it again with -e")
 
 
-def read_diagram_text(path: Path) -> str:
+def read_diagram_text(path: Path, budget: DecodeBudget) -> str:
     """Return the mxfile or mxGraphModel XML a file holds, from any supported container."""
-    if path.stat().st_size > MAX_FILE_BYTES:
+    # Read one byte past the limit instead of trusting st_size, which a pipe or a growing file does not report.
+    with path.open("rb") as stream:
+        data = stream.read(MAX_FILE_BYTES + 1)
+    if len(data) > MAX_FILE_BYTES:
         raise DiagramReadError(f"file is larger than {MAX_FILE_BYTES} bytes")
-    data = path.read_bytes()
     if data.startswith(PNG_SIGNATURE):
-        return read_png_diagram(data)
+        return read_png_diagram(data, budget)
     text = data.decode("utf-8")
     root = ET.fromstring(text)
     if root.tag.endswith("svg"):
@@ -128,8 +147,9 @@ def read_diagram_text(path: Path) -> str:
 
 def read_file(path: Path) -> DiagramFile:
     """Parse a file into its pages, decompressing any compressed page and keeping every attribute."""
+    budget = DecodeBudget.full()
     try:
-        root = ET.fromstring(read_diagram_text(path))
+        root = ET.fromstring(read_diagram_text(path, budget))
     except (OSError, UnicodeDecodeError, ET.ParseError) as error:
         raise DiagramReadError(str(error)) from error
     if root.tag == "mxGraphModel":
@@ -145,7 +165,7 @@ def read_file(path: Path) -> DiagramFile:
             if not encoded:
                 raise DiagramReadError(f"{name}: page is empty")
             try:
-                model = ET.fromstring(decompress_page(encoded))
+                model = ET.fromstring(decompress_page(encoded, budget))
             except ET.ParseError as error:
                 raise DiagramReadError(f"{name}: decompressed page is not XML: {error}") from error
             if model.tag != "mxGraphModel":
