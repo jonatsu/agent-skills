@@ -68,8 +68,12 @@ or transparency.
 
 - **Plate.** Draw one floor slab, 6 units thick, or one site, 8 units thick. Everything stands on it and stays
   inside its edge.
-- **Walls.** Draw walls 6 units thick and cut at desk height, about 22 units, so no wall hides a room. A door is a
-  gap in a wall. Where two walls meet, run one through the junction and stop the other at its face.
+- **Scale.** Pick one scale from the source's units to model units, such as 40 units per metre, and size every
+  element from the source at that scale.
+- **Walls.** Draw the two back walls, along the smallest `x` and the smallest `y`, 6 units thick and lower than the
+  lowest item that stands against them. Draw the two near walls, along the largest `x` and the largest `y`, as
+  `flat` marks on the plate, because any height there hides what stands behind them. A door is a gap in a wall.
+  Where two walls meet, run one through the junction and stop the other at its face.
 - **Furniture and equipment.** Draw benches, racks, cabinets, and buildings as prisms on the plate, with heights to
   scale with each other. Two footprints never overlap. Draw a tall rack with a shelf line every 14 units across its
   lit face, which lies at `y = y1`: an `edge-inner` path between the projected points `(x0, y1, z)` and
