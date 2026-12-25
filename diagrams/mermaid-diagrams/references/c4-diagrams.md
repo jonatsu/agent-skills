@@ -79,7 +79,7 @@ C4Context
     System_Ext(email, "Email Service", "Sends notifications")
     System_Ext(sms, "SMS Service", "Sends SMS alerts")
     System_Ext(analytics, "Analytics Platform", "Tracks user behavior")
-    SystemQueue_Ext(shipping, "Shipping API", "Calculates shipping rates")
+    System_Ext(shipping, "Shipping API", "Calculates shipping rates")
 
     Rel(customer, ecommerce, "Browses products, places orders")
     Rel(admin, ecommerce, "Manages catalog, reviews orders")

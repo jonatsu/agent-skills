@@ -54,11 +54,11 @@ sequenceDiagram
 - `-)` Solid open arrow
 - `--)` Dotted open arrow
 
-### Cross/X (Delete)
+### Cross (lost or failed message)
 
 ```mermaid
 sequenceDiagram
-    Client-xServer: Delete
+    Client-xServer: Delivery failed
 ```
 
 ## Activations
@@ -73,8 +73,8 @@ sequenceDiagram
     Server-->>-Client: Response
 ```
 
-- `+` after arrow activates
-- `-` before arrow deactivates
+Append `+` to a message arrow to activate the target (`->>+`).
+Append `-` to the return arrow to deactivate the sender (`-->>-`).
 
 ## Alt/Else (Conditional Logic)
 
@@ -212,9 +212,10 @@ sequenceDiagram
     Frontend-->>User: Success
 ```
 
-## Links and Tooltips
+## Actor Links
 
-Add clickable links:
+On Mermaid 13, actor links require the host to register `@mermaid-js/plugin-interactions` and set
+`securityLevel: 'loose'`.
 
 ```mermaid
 sequenceDiagram

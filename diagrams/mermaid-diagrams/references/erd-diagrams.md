@@ -34,30 +34,25 @@ erDiagram
     }
 ```
 
-**Attribute format:** `type name constraints`
-
-**Common constraints:**
-
-- `PK` - Primary Key
-- `FK` - Foreign Key
-- `UK` - Unique Key
-- `NN` - Not Null
+An attribute is `type name`, then optional keys from `PK`, `FK`, `UK` (comma-separated),
+then an optional double-quoted comment. Put `NOT NULL` or a default in the comment.
 
 ## Relationships
 
 ### Relationship Symbols
 
-**Cardinality indicators:**
+Each side of a relationship is a two-character marker. The left entity takes the left form, the right entity the
+mirrored form:
 
-- `||` - Exactly one
-- `|o` - Zero or one
-- `}{` - One or many
-- `}o` - Zero or many
+| Meaning | Left | Right |
+| -- | -- | -- |
+| Exactly one | `\|\|` | `\|\|` |
+| Zero or one | `\|o` | `o\|` |
+| One or more | `}\|` | `\|{` |
+| Zero or more | `}o` | `o{` |
 
-**Relationship line:**
-
-- `--` - Non-identifying relationship
-- `..` - Identifying relationship (rare in practice)
+`--` draws a solid line for an identifying relationship (the child cannot exist without the parent).
+`..` draws a dashed line for a non-identifying one.
 
 ### Common Relationships
 

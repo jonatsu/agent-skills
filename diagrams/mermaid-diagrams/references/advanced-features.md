@@ -9,7 +9,7 @@ Add YAML configuration at the top of diagrams:
 ```mermaid
 ---
 config:
-  theme: dark
+  theme: base
   themeVariables:
     primaryColor: "#ff6b6b"
     primaryTextColor: "#fff"
@@ -35,13 +35,10 @@ flowchart LR
     A --> B
 ```
 
-**Available themes:**
-
-- `default` - Standard blue theme
-- `forest` - Green earth tones
-- `dark` - Dark mode friendly
-- `neutral` - Grayscale professional
-- `base` - Minimal base theme for customization
+Set `theme` in frontmatter. Mermaid 11 through 13 provide `default`, `dark`, `forest`, `neutral` and `base`.
+Mermaid 13 gives `default` and `dark` new palettes and keeps the Mermaid 12 palettes as `classic` and `classic-dark`.
+It also adds `auto` (follows the reader's colour scheme) and the `redux` and `neo` families.
+Use `theme: base` with `themeVariables` to set a custom palette.
 
 ### Theme Examples
 
@@ -110,7 +107,9 @@ flowchart TD
 
 ## Layout Options
 
-### Dagre Layout (Default)
+### Dagre and Layered Layout
+
+Mermaid 13 defaults to its built-in `layered` layout and accepts `dagre` as an alias.
 
 ```mermaid
 ---
@@ -123,28 +122,23 @@ flowchart TD
 
 ### ELK Layout (Advanced)
 
-For complex diagrams with better automatic layout:
+Use `layout: elk` for dense diagrams when the host has registered ELK.
+Mermaid 13 falls back to its built-in layout with an `ELK_NOT_INSTALLED` warning when the host lacks the plug-in.
 
 ```mermaid
 ---
 config:
   layout: elk
-  elk:
-    mergeEdges: true
-    nodePlacementStrategy: BRANDES_KOEPF
 ---
 flowchart TD
     A --> B
 ```
 
-**ELK node placement strategies:**
-
-- `SIMPLE` - Basic placement
-- `NETWORK_SIMPLEX` - Network optimization
-- `LINEAR_SEGMENTS` - Linear arrangement
-- `BRANDES_KOEPF` - Balanced (default)
-
 ## Look Options
+
+The examples below use Mermaid 11 and 12 syntax. Mermaid 13 ignores `look` with a `LOOK_REMOVED` warning.
+Choose the style by theme (`neo`, `classic`, `redux`) on Mermaid 13.
+For a sketch style, the Mermaid 13 host must register `@mermaid-js/plugin-hand-drawn`.
 
 ### Classic Look
 
@@ -173,6 +167,8 @@ flowchart LR
 ```
 
 ## Complete Configuration Example
+
+This example uses Mermaid 11 and 12 syntax for `look`.
 
 ```mermaid
 ---
@@ -300,7 +296,8 @@ flowchart TB
 
 ## Click Events and Links
 
-Add interactive elements:
+Mermaid 13 supports URL clicks at the default `securityLevel: 'strict'`.
+JavaScript callbacks require the host to register `@mermaid-js/plugin-interactions` and set `securityLevel: 'loose'`.
 
 ```mermaid
 flowchart LR
@@ -379,7 +376,6 @@ flowchart TD
 ```mermaid
 flowchart TB
     subgraph production[Production Environment]
-        direction LR
         lb[Load Balancer]
 
         subgraph servers[Application Servers]
@@ -474,12 +470,9 @@ For large diagrams:
 ---
 config:
   layout: elk
-  elk:
-    mergeEdges: true
 ---
 flowchart TD
     %% ELK handles complex layouts better
-    %% Merge edges reduces visual clutter
 ```
 
 ## Integration Examples
@@ -521,18 +514,20 @@ flowchart LR
 
 ### React Components
 
+For npm imports on Mermaid 13, call `mermaid.run()` to render after React mounts the diagram:
+
 ```jsx
 import React from 'react';
 import mermaid from 'mermaid';
 
 mermaid.initialize({
-    startOnLoad: true,
+    startOnLoad: false,
     theme: 'forest'
 });
 
 function DiagramComponent() {
     React.useEffect(() => {
-        mermaid.contentLoaded();
+        mermaid.run();
     }, []);
 
     return (

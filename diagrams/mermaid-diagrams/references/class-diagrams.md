@@ -38,13 +38,15 @@ classDiagram
 
 ## Relationships
 
-### Association (`--`)
+### Association (`-->`)
 
 Loose relationship where entities use each other but exist independently.
 
+`--` is a plain solid link with no arrowhead.
+
 ```mermaid
 classDiagram
-    Title -- Genre
+    Title --> Genre
 ```
 
 ### Composition (`*--`)
@@ -86,13 +88,13 @@ classDiagram
     }
 ```
 
-### Dependency (`<..`)
+### Dependency (`..>`)
 
 One class depends on another, often as a parameter or local variable.
 
 ```mermaid
 classDiagram
-    OrderProcessor <.. PaymentGateway
+    OrderProcessor ..> PaymentGateway
 ```
 
 ### Realization/Implementation (`<|..`)
@@ -163,13 +165,16 @@ classDiagram
 
 ## Abstract Classes and Methods
 
+A trailing `*` marks a method abstract and `$` marks it static.
+Put the return type first (`+area() int*`).
+
 ```mermaid
 classDiagram
     class Shape {
         <<abstract>>
         +int x
         +int y
-        +draw()* abstract
+        +draw()*
         +move(x, y)
     }
 

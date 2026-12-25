@@ -57,7 +57,7 @@ Connect services with edges:
 
 **Directions:** `T` (top), `B` (bottom), `L` (left), `R` (right)
 
-**Arrows:** `<` for incoming, `>` for outgoing
+`<` puts an arrowhead on the left end, `>` on the right end.
 
 ```mermaid
 architecture-beta
@@ -94,20 +94,15 @@ architecture-beta
 
 **Default icons:** `cloud`, `database`, `disk`, `internet`, `server`
 
-**Custom icons:** Use any of 200,000+ icons from iconify.design:
-
-```mermaid
-architecture-beta
-    service web(aws:ec2)[Web Server]
-    service storage(aws:s3)[Storage]
-```
+Any Iconify icon works as `pack:icon-name` once the host registers the pack.
+On Mermaid 13, unregistered icons are skipped and the service shows no icon.
+Use the five built-in icons unless you know the pack is registered.
 
 ### Using @iconify-json Icon Packs
 
-Use npm icon packs with Mermaid CLI for a wide variety of technology logos:
+Use `--iconPacks @iconify-json/logos` with the Mermaid CLI when the pack is already installed:
 
 ```bash
-npm install @iconify-json/logos @mermaid-js/mermaid-cli
 mmdc --iconPacks @iconify-json/logos -i ./diagram.mmd -o ./output.svg
 ```
 
@@ -161,14 +156,15 @@ architecture-beta
 | Pattern | Description |
 | -- | -- |
 | `A:R -- L:B` | Horizontal edge |
-| `A:T -- B:B` | Vertical edge (90 degree) |
+| `A:T -- L:B` | Right-angle edge |
 | `A:R --> L:B` | Edge with arrow |
 | `A:R <--> L:B` | Bidirectional edge |
 | `A{group}:R --> L:B` | Edge from group boundary |
 
 ## Group Edges
 
-Connect groups using the `{group}` modifier:
+Use `{group}` on a service inside a group to connect to its boundary.
+Only services and junctions are edge endpoints.
 
 ```mermaid
 architecture-beta
