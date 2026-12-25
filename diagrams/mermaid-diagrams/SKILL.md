@@ -172,10 +172,22 @@ delivering, run the bundled check from this skill's directory over every file yo
 python3 scripts/check-mermaid.py docs/design.md diagrams/flow.mmd
 ```
 
-It renders each fenced `mermaid` block and each `.mmd` file with `mermaidx`, offline and without a browser. Each
-failure prints as `path:line: message`, at the file line where Mermaid found the error. Exit 0 means every diagram
-renders, 1 means at least one failed, and 2 means a usage error or a missing `mermaidx`. The check is done when every
-diagram renders. It proves the syntax, not the layout, so look at an export of any diagram a reader must act on.
+It renders each fenced `mermaid` block and each `.mmd` file with `mermaidx`, offline and without a browser. Each failure
+prints as `path:line: message`, at the file line where Mermaid found the error. Exit 0 means every diagram renders, 1
+means at least one failed, and 2 means a usage error or a missing `mermaidx`. The check is done when every diagram
+renders locally. Look at an export of any diagram a reader must act on.
+
+Check the destination renderer's Mermaid version and preview the diagram there before delivery. On GitHub, render a
+temporary fenced `mermaid` block containing only `info` to see the version. Use `architecture-beta` on Mermaid 11.1 or
+later when the host still uses the older header. Use the unqualified `architecture` header only on Mermaid 13 or later.
+Check that the host registers any custom icon packs and that its security settings allow the interactions you need. If
+the destination lacks the required support, export a compatible image locally, link it, and keep the Mermaid source. Put
+any essential interaction's label or link in the surrounding text when you deliver a static image.
+
+See [GitHub's Mermaid instructions][github-diagrams], Mermaid's [architecture
+syntax](https://mermaid.js.org/syntax/architecture), the [v13 header
+change](https://github.com/mermaid-js/mermaid/pull/9051), and [flowchart
+interactions](https://mermaid.js.org/syntax/flowchart.html#interaction).
 
 ## Exporting and Rendering
 
@@ -213,3 +225,5 @@ from the host's browser or sandbox setup: report it with the error text, and lea
 ## Common Pitfalls
 
 - **Breaking characters** - Avoid `{}` in comments, use proper escape sequences for special characters
+
+[github-diagrams]: https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/creating-diagrams

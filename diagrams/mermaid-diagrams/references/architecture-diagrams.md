@@ -1,7 +1,8 @@
 # Architecture Diagrams Reference
 
 Architecture diagrams visualize cloud services, CI/CD deployments, and infrastructure relationships. Introduced in
-Mermaid v11.1.0.
+Mermaid 11.1.0 with the `architecture-beta` header. Use the unqualified `architecture` header only on Mermaid 13 or
+later. Check the header and any custom icon pack on the destination renderer before delivery.
 
 ## Basic Syntax
 

@@ -27,8 +27,12 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
+import threading
+import time
 from dataclasses import dataclass
 from pathlib import Path
+from typing import BinaryIO
 
 PROGRAM = "check-mermaid"
 DEFAULT_RENDERER = "mermaidx"
@@ -37,6 +41,8 @@ EXIT_CLEAN = 0
 EXIT_FAILED = 1
 EXIT_USAGE = 2
 RENDER_TIMEOUT_SECONDS = 60
+MAX_STDERR_BYTES = 64 * 1024
+MAX_MESSAGE_CHARS = 1000
 # A diagram source is a few kilobytes, and a Markdown document with many diagrams is still far smaller than this.
 # The limit keeps one mistaken argument, such as a log or a disk image, from being read whole into memory.
 MAX_FILE_BYTES = 8 * 1024 * 1024
@@ -198,16 +204,12 @@ def file_line(diagram: Diagram, diagram_line: int | None) -> int:
 
 def render(diagram: Diagram, mermaidx: str) -> Failure | None:
     """Render one diagram, returning its failure or None when it renders."""
+    command = [mermaidx, *RENDER_ARGUMENTS]
     try:
-        result = subprocess.run(
-            [mermaidx, *RENDER_ARGUMENTS],
-            input=diagram.source,
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.PIPE,
-            text=True,
-            timeout=RENDER_TIMEOUT_SECONDS,
-            check=False,
-        )
+        with tempfile.TemporaryFile() as source:
+            source.write(diagram.source.encode("utf-8"))
+            source.seek(0)
+            status, diagnostic = run_renderer(command, source)
     except subprocess.TimeoutExpired:
         return Failure(
             diagram.path,
@@ -216,10 +218,46 @@ def render(diagram: Diagram, mermaidx: str) -> Failure | None:
         )
     except OSError as error:
         raise RendererError(f"cannot run {mermaidx}: {error}") from error
-    if result.returncode == 0:
+    if status == 0:
         return None
-    message, diagram_line = failure_message(result.stderr)
+    message, diagram_line = failure_message(diagnostic)
+    if len(message) > MAX_MESSAGE_CHARS:
+        message = message[:MAX_MESSAGE_CHARS] + " (truncated)"
     return Failure(diagram.path, file_line(diagram, diagram_line), message)
+
+
+def run_renderer(command: list[str], source: BinaryIO) -> tuple[int, str]:
+    """Drain stderr while rendering and retain only the last diagnostic bytes."""
+    tail = bytearray()
+    deadline = time.monotonic() + RENDER_TIMEOUT_SECONDS
+    with subprocess.Popen(
+        command, stdin=source, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, bufsize=0
+    ) as process:
+        stream = process.stderr
+        assert stream is not None
+
+        def drain() -> None:
+            try:
+                while chunk := stream.read(8192):
+                    tail.extend(chunk)
+                    del tail[:-MAX_STDERR_BYTES]
+            except ValueError:
+                # The renderer timed out and the parent closed the pipe.
+                if not stream.closed:
+                    raise
+
+        reader = threading.Thread(target=drain, daemon=True)
+        reader.start()
+        try:
+            status = process.wait(timeout=RENDER_TIMEOUT_SECONDS)
+        except subprocess.TimeoutExpired:
+            process.kill()
+            raise
+        reader.join(timeout=max(0, deadline - time.monotonic()))
+        if reader.is_alive():
+            # A child inherited the pipe. End the check so subsequent diagrams cannot accumulate readers.
+            raise RendererError("the renderer exited without closing its diagnostic stream")
+    return status, tail.decode("utf-8", errors="replace")
 
 
 def parse_arguments(argv: list[str]) -> argparse.Namespace:

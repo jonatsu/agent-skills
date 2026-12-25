@@ -18,6 +18,7 @@ SCRIPT = skill_directory("mermaid-diagrams") / "scripts" / "check-mermaid.py"
 EXIT_CLEAN = 0
 EXIT_FAILED = 1
 EXIT_USAGE = 2
+MAX_MESSAGE_CHARS = 1000  # the cap on a reported message, before the truncation marker
 
 # Stands in for mermaidx. A diagram containing BROKEN fails the way mermaidx reports a parse error on line 2 of the
 # diagram. A mindmap whose child lines lost their indentation fails the way mermaidx reports a flattened mindmap.
@@ -126,6 +127,68 @@ class CheckMermaidTestCase(unittest.TestCase):
 
 
 class ChecksDiagrams(CheckMermaidTestCase):
+    def test_a_noisy_renderer_keeps_the_final_parse_error_and_its_file_line(self) -> None:
+        renderer = self.install_renderer(
+            "noisy-renderer",
+            r"""
+import sys
+sys.stdin.read()
+sys.stderr.write("irrelevant renderer output\n" * 10000)
+sys.stderr.write("RuntimeError: Mermaid rendering failed: Error: Parse error on line 2:\n")
+sys.stderr.write("Expecting 'NODE_STRING', got 'EOF'\n")
+sys.exit(1)
+""",
+        )
+        path = self.write("doc.md", "# Title\n\n```mermaid\nflowchart LR\n  A -->\n```\n")
+        result = self.run_check(str(path), mermaidx=str(renderer))
+        self.assertEqual(result.returncode, EXIT_FAILED, result.stderr)
+        self.assertEqual(result.stdout, f"{path}:5: Parse error on line 2: Expecting 'NODE_STRING', got 'EOF'\n")
+
+    def test_an_oversized_renderer_diagnostic_is_bounded(self) -> None:
+        renderer = self.install_renderer(
+            "verbose-renderer",
+            r"""
+import sys
+sys.stdin.read()
+sys.stderr.write("x" * (1024 * 1024) + "\n")
+sys.exit(1)
+""",
+        )
+        path = self.write("diagram.mmd", "flowchart LR\n  A -->\n")
+        result = self.run_check(str(path), mermaidx=str(renderer))
+        self.assertEqual(result.returncode, EXIT_FAILED, result.stderr)
+        self.assertEqual(result.stdout, f"{path}:1: " + "x" * MAX_MESSAGE_CHARS + " (truncated)\n")
+
+    @unittest.skipUnless(sys.platform == "linux", "the checker memory bound uses Linux RLIMIT_AS")
+    def test_renderer_stderr_is_drained_with_bounded_memory(self) -> None:
+        renderer = self.install_renderer(
+            "noisy-renderer",
+            r"""
+import sys
+sys.stdin.read()
+chunk = b"x" * (64 * 1024)
+for _ in range(2048):
+    sys.stderr.buffer.write(chunk)
+sys.stderr.buffer.write(b"\nRuntimeError: Mermaid rendering failed: Error: Parse error on line 2:\n")
+sys.exit(1)
+""",
+        )
+        checker = self.install_renderer(
+            "memory-limited-checker",
+            f"""
+import resource
+import runpy
+
+limit = 96 * 1024 * 1024
+resource.setrlimit(resource.RLIMIT_AS, (limit, limit))
+runpy.run_path({str(SCRIPT)!r}, run_name="__main__")
+""",
+        )
+        path = self.write("diagram.mmd", "flowchart LR\n  A -->\n")
+        result = self.run_check(str(path), script=checker, mermaidx=str(renderer))
+        self.assertEqual(result.returncode, EXIT_FAILED, result.stderr)
+        self.assertEqual(result.stdout, f"{path}:2: Parse error on line 2:\n", result.stderr)
+
     def test_a_broken_block_is_reported_at_its_file_line(self) -> None:
         path = self.write("doc.md", BROKEN_MARKDOWN)
         result = self.run_check(str(path))
