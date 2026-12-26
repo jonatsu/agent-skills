@@ -117,12 +117,15 @@ Run a formatter only with the tree's own configuration. A personal default, such
 `ARTISTIC_STYLE_OPTIONS` or `~/.astylerc`, reformats most of a file in another style. In kernel and U-Boot trees,
 format only the lines you changed, with `git clang-format`, and treat `checkpatch.pl` as the gate.
 
-Braces follow the layout style in force. A `.clang-format` counts as a style: one with `BreakBeforeBraces: Linux`
-and no `InsertBraces` means no added braces. Kernel and U-Boot style forbid braces on single statements.
+Brace every `if`, `else`, `for`, `while`, and `do` body. CERT and MISRA require braces because a statement added later
+runs unconditionally without them. Brace bodies even where the tree's code leaves them out, or its `.clang-format`
+does not insert them, as with `BreakBeforeBraces: Linux` and no `InsertBraces`.
 
-Where the tree sets no style, match the indentation of the surrounding code, and brace every `if`, `else`, `for`,
-`while`, and `do` body. CERT and MISRA require braces because a statement added later runs unconditionally without
-them.
+Leave braces out only where the tree's style forbids them outright. Kernel and U-Boot style do, and `checkpatch.pl`
+warns about braces on a single statement. A formatter setting that strips braces, such as clang-format's
+`RemoveBracesLLVM: true` or astyle's `--remove-braces`, forbids them too.
+
+Where the tree sets no style, match the indentation of the surrounding code.
 
 For formatter, linter, and pre-commit configuration, read [references/tooling.md](references/tooling.md). For
 symbol navigation and `compile_commands.json`, read [references/clangd.md](references/clangd.md).
