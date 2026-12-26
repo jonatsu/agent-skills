@@ -1,6 +1,6 @@
 ---
 name: svg-diagrams
-description: Draw, edit, or check diagrams laid out by hand as standalone SVG source files that documents link, for views no text notation lays out well, such as a storage or memory map drawn to scale. Use when the request or the project has chosen hand-drawn SVG, or to edit an .svg diagram written by hand. Not for choosing the view or notation (diagram-design), SVG exported from Mermaid, PlantUML, or draw.io (edit their source with mermaid-diagrams, plantuml-diagrams, or drawio-diagrams), or charts plotted from a dataset.
+description: Draw, edit, or check diagrams laid out by hand as standalone SVG source files that documents link, for views no text notation lays out well, such as a storage map drawn to scale or a small waterfall, heatmap, polar, or unit grid chart of values from a document. Use when the request or the project has chosen hand-drawn SVG, or to edit an .svg diagram written by hand. Not for choosing the view or notation (diagram-design), SVG exported from Mermaid, PlantUML, or draw.io (edit their source with mermaid-diagrams, plantuml-diagrams, or drawio-diagrams), or charts a plotting library draws from a data file.
 license: MIT
 compatibility: Python 3.10 or later for scripts/check-svg.py and scripts/axonometry.py; the check's preview needs Firefox or a Chromium-family browser that runs headless.
 metadata:
@@ -62,6 +62,7 @@ Read the reference for the view before drawing:
 | Steps, procedure charts, service blueprints, and story maps | [references/process.md](references/process.md) |
 | Ranked layers from a base to an apex, or one group shrinking through stages | [references/pyramid.md](references/pyramid.md) |
 | Which role may do what with each component | [references/access-matrix.md](references/access-matrix.md) |
+| A waterfall, heatmap, polar, or unit grid chart of a few values from a document | [references/charts.md](references/charts.md) |
 
 - Pick the canvas: about 800px wide for a diagram in the body of a Markdown page, `1280×720` for a full-width page,
   or the content's bounds rounded up to a multiple of 4 plus a 40px margin on every side. Give `viewBox`, `width`,

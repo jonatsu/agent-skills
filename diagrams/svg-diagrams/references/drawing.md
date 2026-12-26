@@ -34,6 +34,11 @@ The markup and rules every hand-laid diagram uses. The classes named here live i
 | `outline`, `outline-accent`, `edge-inner` | A solid's silhouette, the focal part's silhouette, and a decorative inner line, such as a solid's top-front edge or a rack shelf |
 | `flat`, `trace`, `leader` | A mark with no thickness on a plate or face, a dashed alignment line, and a label's leader |
 | `title`, `name`, `sub`, `label` | The diagram title, a box name, a technical sublabel in monospace, and a connector label |
+| `value-inverse` | A value printed on a dark `tone-4` or `tone-5` cell |
+| `axis`, `bar-total` | A chart's baseline and value axis, and a waterfall's start, subtotal, and end bars |
+| `tone-1` to `tone-5`, `tone-accent` | Five fills from light to dark for heatmap cells, unit-grid squares, and polar dots, and the focal square or dot |
+| `cell-accent` | The outline around a heatmap's focal cell |
+| `ray`, `ray-accent` | A polar chart's value line and the focal category's line |
 
 Add a class to the template's `<style>` block before inventing a colour inline, so a restyle reaches it. When a
 reference names a class the project's template lacks, copy its rule from this skill's
