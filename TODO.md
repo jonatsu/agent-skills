@@ -98,7 +98,9 @@ skill text. Most happen in cases the skill already covers:
 - procedures a first-time reader cannot follow (`writing-documentation`);
 - commit messages that ignore the repository's format (`git-commits-and-recovery`);
 - cryptic names for new commands and directories (`cli-ui-ux`, `coding-standards`);
-- spec items that fail a common-sense check (`writing-specs`).
+- spec items that fail a common-sense check (`writing-specs`);
+- slow, repeated verification loops during implementation and hardware bring-up, where the fix may belong in
+  `systematic-debugging` or my global instructions rather than `test-engineering`.
 
 They wait because adding more of the same wording grows the instruction load without fixing the failures. Small
 preference fixes land as they come. The full list, with counts and suggested fixes, is in my private notes outside
