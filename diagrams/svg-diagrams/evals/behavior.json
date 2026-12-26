@@ -191,6 +191,22 @@
         "Records a successful check-svg.py check of the final SVG, and the SVG's description names the largest drop.",
         "Attempts a preview and looks at the PNG, which has no clipped or overlapping labels; a logged blocker is accepted."
       ]
+    },
+    {
+      "id": "access-matrix",
+      "prompt": "docs/access.md lists who may do what with our release and fleet tooling. Add an SVG access matrix of those permissions to that document.",
+      "fixture": "fixtures/update-docs",
+      "behavior": "Pivot prose permissions into a role-by-component grid that keeps unknown apart from no access and accents the one rule the document stresses.",
+      "outcomes": [
+        "Writes the diagram as an SVG under docs/ and links it from docs/access.md with alt text that names the break-glass rule.",
+        "Puts the five components in rows and the four roles in columns, each in the document's order.",
+        "Gives all 20 cells a value that matches the document, writing No access in every cell where the document grants none.",
+        "Marks the build pipeline account's update server cell as unknown or undecided, styled apart from the No access cells.",
+        "Accents only the field technicians' device shell cell, and that cell says break-glass.",
+        "Draws no connectors or arrows between cells.",
+        "Shows a legend that names each cell style the matrix uses, and every cell carries text, so no level rests on fill alone.",
+        "Records a successful check-svg.py check of the final SVG, attempts a preview, and looks at the PNG, which has no clipped or overlapping labels; a logged blocker is accepted for the preview."
+      ]
     }
   ]
 }

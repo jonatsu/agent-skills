@@ -24,9 +24,9 @@ The markup and rules every hand-laid diagram uses. The classes named here live i
 | `box` | An ordinary component, step, or region |
 | `box-store` | A store, a state, or a region at rest |
 | `box-accent` | One of the one or two focal elements |
-| `box-transient` | A device attached only during one operation, such as a signing key |
+| `box-transient` | A device attached only during one operation, such as a signing key, and an access-matrix cell whose permission the source leaves unknown |
 | `boundary` | A trust zone, custody area, network, or air gap |
-| `band` | A scope that holds no traffic, such as a cloud account or project, and its header line |
+| `band` | A scope that holds no traffic, such as a cloud account or project, its header line, and an access-matrix cell with no access |
 | `line-visibility` | The divider between frontstage and backstage work in a service blueprint |
 | `edge`, `edge-accent`, `edge-link` | A default connector, the headline path, and a call to an external system |
 | `edge-dashed` | Added to an edge class for an optional, passive, return, or asynchronous connector |
