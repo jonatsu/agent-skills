@@ -182,8 +182,8 @@ control keeps committed history if you ever need it back.
 ## Reusing Third-party Code
 
 Before copying or adapting code, configuration, or text from another project, read its license at the revision you
-take, in the license file itself. Repository metadata is not enough: `gh repo view` reports no license when the
-license is not one top-level file, as with a REUSE-style `LICENSES/` directory. Follow that license's own terms for
+take, in the license file itself. Repository metadata is not enough: a host's license detection, such as
+`gh repo view`, can miss or misreport a license spread over several files. Follow that license's own terms for
 notice and redistribution. Where they forbid the intended use, write an independent version instead.
 
 Treat the result as derived from the original when any of these holds:

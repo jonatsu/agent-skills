@@ -111,5 +111,7 @@ else rots silently, so avoid the forms that go wrong without anything failing:
 In a file whose cleanup is the task, strip the existing comments first, except license and copyright headers,
 shebang and encoding lines, and tool directives such as `# noqa`, `# type: ignore`, `// @ts-ignore`, and
 `// eslint-disable`, which change how tools treat the code. Then add each removed comment back only after
-justifying it against the rules above. Confirm afterwards that the diff touches only comment lines.
-Rebuilding the set from nothing is more reliable than editing a pile of comments that never earned their place.
+justifying it against the rules above. Confirm afterwards that the diff touches only comment lines, and run the
+build and tests: in some languages, such as JavaScript with automatic semicolon insertion, removing a comment can
+change how the code parses. Rebuilding the set from nothing is more reliable than editing a pile of comments that
+never earned their place.
