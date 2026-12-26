@@ -72,11 +72,12 @@ SECURITY: validate this input against injection before it reaches the query
 
 ## Anti-Patterns
 
-- Commented-out code. Delete it; version control keeps the history.
-- Changelog and plan comments, such as who changed a line and when, or what a file will do later, file headers
-  included. History belongs in version control, and plans in the project's ledger.
-- A comment on a well-known entry, such as a standard port, a common flag, or a familiar library call, or one that
-  repeats a value the context already makes obvious.
+- Commented-out code. Delete it; version control keeps the committed history.
+- Changelog and plan comments, such as who changed a line and when, or which features a file will gain later, file
+  headers included. History belongs in version control, and plans in the project's ledger. An annotation for
+  unfinished work or a hazard in the code at hand stays, with its resolving condition.
+- A comment that only names a well-known entry, such as a standard port, a common flag, or a familiar library call,
+  or repeats a value the context already makes obvious. A reason the entry must have that value still earns one.
 - Decorative dividers and banner comments. They add visual noise and no meaning.
 - A comment that restates the function or variable name.
 - A label with no checkable fact, such as "Important", "Main logic", or an end marker like "end if". Keep a

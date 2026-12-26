@@ -156,11 +156,12 @@ without causing an effect.
 
 Name every non-obvious literal: a number, string, path, URL, or key. A bare literal carries no meaning, drifts
 out of sync with its copies, and resists search and override. The one exception is a value self-evident in
-context, such as a `0` index or a `2` that halves. Name any literal that appears more than once; that is DRY.
+context, such as a `0` index or a `2` that halves. Name a literal that appears more than once for the same fact; that
+is DRY. Two equal values for unrelated decisions stay separate.
 
 Read environment-specific or deployment-specific values, and secrets, from configuration or the environment. A
-single-file script or one-off utility needs no configuration surface, so name such values as constants at the
-top instead.
+single-file script or one-off utility needs no configuration surface, so name its non-secret values as constants at
+the top instead. A secret still comes from the environment.
 
 When a routine rename or move forces edits to a tool's source or tests, the tool hardcodes identity that should
 be data. Make membership structural, such as a directory boundary, a configuration entry, or a descriptor, so the
@@ -173,9 +174,10 @@ makes tests order-dependent.
 
 ### Dead Code
 
-Delete code only once you have confirmed nothing uses it: search the whole repository, tests and scripts included,
-with a text search and the language server's references. A partial copy or a trimmed working subset hides callers.
-Version control keeps the history if you ever need it back.
+Delete code only once you have confirmed nothing uses it: search the whole repository, tests, scripts, and hidden
+and ignored files included, with a text search and the language server's references. A partial copy or a trimmed
+working subset hides callers. Leave a public API alone, because its callers can live outside the repository. Version
+control keeps committed history if you ever need it back.
 
 ## Reusing Third-party Code
 
@@ -218,7 +220,8 @@ Fail closed on what is present but invalid: a wrong type, an out-of-range value,
 offending key and the shape you expected. When you re-raise an error, add the context the caller lacks. Surface
 each failure where its user will see it, phrased so they can act on it. Record the technical detail where an
 operator can find it. In a CLI or other single-artifact tool, write a clear message to stderr and exit nonzero.
-In a service or UI, show a user-facing message and log the full context.
+In a service or UI, show a user-facing message and log the full context. Keep secrets and credentials out of every
+message and log.
 
 When you ship a deliverable product or application rather than a scratch script, make its behavior configurable
 and treat the configuration schema as an interface: document every option and its default, and validate it on

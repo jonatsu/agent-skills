@@ -19,7 +19,9 @@ the author there to explain it. Correctness belongs to `change-review`, and stru
    sources.
 2. Read each changed hunk with enough surrounding code to see the conventions it should follow, and check the
    code the change added or rewrote against every standard.
-3. Before calling code duplicated or dead, confirm it with a text search or the language server's references.
+3. Before calling code duplicated or dead, confirm it with a text search over the whole repository, hidden and ignored
+   files included, and the language server's references. Call a public API dead only when its outside users are
+   known.
 
 Review test files to the same standards, relaxed only where test clarity wins: a short setup repeated inline is
 not duplication, and a literal expected value is the specification, not a magic number. Judge the change, not the
