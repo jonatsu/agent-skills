@@ -54,6 +54,10 @@ at a temporary target, because a probe install can write the real home directory
 check cover the batch, and each unit keeps its own commit. The batch is done when its live check passes, because
 green suites have missed defects that only the live check found.
 
+Before fanning out lanes that build, estimate each lane's build output against free disk. Point them at the
+toolchain's shared cache where one exists. When the total still does not fit, cap the number of parallel builders,
+even when the user asked for speed.
+
 Before giving editing lanes their own worktrees, load `using-git-worktrees`. A new worktree lacks the ignored inputs a
 lane's tests and hooks read, and lanes that append to the same lists conflict at every merge.
 
