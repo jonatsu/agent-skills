@@ -181,10 +181,11 @@ control keeps committed history if you ever need it back.
 
 ## Reusing Third-party Code
 
-Before copying or adapting code, configuration, or text from another project, read its license at the revision you
-take, in the license file itself. Repository metadata is not enough: a host's license detection, such as
-`gh repo view`, can miss or misreport a license spread over several files. Follow that license's own terms for
-notice and redistribution. Where they forbid the intended use, write an independent version instead.
+Before copying or adapting code, configuration, or text from another project, read the license that applies to what you
+take, at that revision: the file's own license header or the project's per-file declarations, such as a REUSE
+`REUSE.toml`, name it, and the license file holds its text. Repository metadata is not enough: a host's license
+detection, such as `gh repo view`, can miss or misreport a license spread over several files. Follow that license's
+own terms for notice and redistribution. Where they forbid the intended use, write an independent version instead.
 
 Treat the result as derived from the original when any of these holds:
 
