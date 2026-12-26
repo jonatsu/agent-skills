@@ -37,7 +37,8 @@ Chart an administrative procedure when the reader needs to follow the people and
 in order, recording each action, its role, the document it affects, and which office holds it.
 
 - Number rows from the top in a 40px gutter with `sub` text. Start with an 80px row pitch. Put each activity's mark on
-  its row centreline. Increase the pitch in 4px increments to fit handoffs and their labels.
+  its row centreline. Raise the pitch in 4px steps until every handoff label's mask sits 8px clear of the text on
+  both rows it runs between.
 - Draw one Personnel column on the left and one column per office to its right. Use `name` for the headers and
   vertical `band` rules between columns. Start with 192px per column and 24px gutters. Widen columns to fit their
   tracks and text. Keep a second person's actions in Personnel and print their role on that row.
@@ -46,10 +47,13 @@ in order, recording each action, its role, the document it affects, and which of
   centre, with its baseline about 5px below centre. Use present tense for personnel actions and past tense for
   document actions. Print the personnel role or document ID on a `sub` line 20px below the action baseline.
 - Draw document symbols in 20px squares and personnel symbols in 24px squares. Paint closed marks with `box` and open
-  marks with `edge`. Draw plain vertical `edge` lines between consecutive marks on the same track. Stop each line at
-  the marks and leave it free of arrowheads. The row numbers give the direction.
+  marks with `edge`. Follow each document's marks in row order. Where two that follow each other sit in the same
+  office, join them with a plain vertical `edge` line, stopped at the marks and free of arrowheads, because the row
+  numbers give the direction. Where they sit in different offices, the transfer arrow joins them. A document that
+  leaves an office and returns gets no line across its absence.
 - On a transfer row, give the sending role and the departing document a move mark. Run an orthogonal `edge` path from
-  that document mark to its next mark in the receiving office. Run its horizontal segment in the gap between rows.
+  that document mark to its next mark in the receiving office. Run its horizontal segment midway between the sending
+  row's `sub` line and the next row's action text.
   End it with `url(#arrow)`. Label it above the segment on a `mask` with the document ID, origin, and destination,
   such as `F1 IN → RV`. Use short office IDs in the headers, so each connector label fits the width budget in
   [drawing.md](drawing.md).
@@ -79,7 +83,7 @@ Use operation, move, and inspection in Personnel. Use the full set below on docu
 | Inspection | Diamond. Show a check or verification. |
 | Information take-off | Right-pointing chevron. Show information copied to another document. |
 | Destroy | X. End the document track here. |
-| Gap | Hourglass outline. Show that the chart omits intervening activity. |
+| Gap | Bow tie: horizontal strokes along the top and bottom of its square, joined by two crossing diagonals. The track meets the top and bottom strokes at their centres. Show that the chart omits intervening activity. |
 | Cross-over | Small hop in a line. Show two paths crossing without joining. |
 | Item change | Two short horizontal bars across the track. Show a change in what the document represents. |
 
@@ -92,7 +96,10 @@ Keep the crossing free of a junction dot.
 Draw a service across four to six stages. Put what the customer does or can see above the line of visibility.
 Put hidden service work below it.
 
-- Set equal stage columns from left to right in service order. Start at 160px per column with 16px gutters.
+- Set equal stage columns from left to right in service order. Start at 160px per column with 16px gutters. Fit
+  each action to its cell by the width budget in [drawing.md](drawing.md): a 160px cell holds about 16 characters of
+  `name` text. Shorten an action to the words that name it, or widen every stage column equally, and check the text
+  at the size the page displays it.
   Reserve at least 168px before the first column for horizontal row labels. Right-align those `label` texts
   12px before the grid. Widen the gutter when a row label needs more space.
 - Centre each stage's `name` in a 48px header. Leave 16px below the header before the first row. Align every cell's
@@ -108,12 +115,12 @@ Put hidden service work below it.
 | Backstage actions, required | `box-store` | Service work the customer cannot see. |
 | Support processes, optional | `box-store` | Work that enables the service behind the scenes. |
 
-- Leave 8px between adjacent rows, widening to 32px where a divider needs a label. Draw the line of interaction
-  between customer and frontstage, and the line of internal interaction between backstage and support when support
-  is present. Use `band` for both thin dividers.
-- Draw the line of visibility as a `line-visibility` line in the frontstage/backstage gap. Span the grid from the
-  left edge of the first column to the right edge of the last. Put the `label` "Line of visibility" above its
-  right end. Keep the label horizontal and at least 8px clear of the line and cells.
+- Leave 8px between adjacent rows. Draw the line of interaction between customer and frontstage, and the line of
+  internal interaction between backstage and support when support is present. Use `band` for both thin dividers.
+- Leave 40px between the frontstage and backstage rows. Draw the line of visibility as a `line-visibility` line 12px
+  above the backstage cells, spanning the grid from the left edge of the first column to the right edge of the last.
+  Put the `label` "Line of visibility" above its right end, right-aligned to the grid, with its baseline 8px above
+  the line. That leaves about 10px between the label and the frontstage cells.
 - Give every required row one cell per stage. Write "Not applicable" where a required action is absent. Leave
   an unused optional cell empty and keep its place in the grid. Omit an optional row if all its cells are empty.
 - Centre one `name` action per cell. For a second line about a system or wait, use `sub` 20px below the action.
@@ -141,10 +148,13 @@ their stories ship. Keep the first release's scope visible across the whole map.
   gutter. Run the separators from 8px below the activity headers to the bottom of the last band. Paint them
   before the step and story cards.
 - Reserve 32px below the tallest stack of story cards in the first release. Draw the release cut as an
-  `edge-accent` line across the full grid at the bottom of that space, with no marker. Place the `label`
+  `edge-accent` line across the full grid at the bottom of that space, with no marker. The cut is the boundary
+  between the first release and the next band, so that band draws no top rule of its own. Place the `label`
   "Release cut" on a `mask` above the line's right end, 8px clear of the stroke.
 - When the source identifies a single riskiest story, give it `box-accent edge-dashed` and add a `sub` line
   reading "Risk". Increase that card and the band's height by 20px if the other text already occupies two lines.
   Keep the remaining cards neutral. Name the first release's scope in `<desc>`.
 - Keep to 12 stories overall and four per band. Split by activity when a map exceeds those limits, and carry
-  the release cut into every detail map. Keep the map free of status columns and sentiment curves.
+  the release cut into every detail map. When one activity holds more than four stories in one release, show three
+  and a count card such as "+3 more stories" in the fourth slot, in the same release. Keep the map free of status
+  columns and sentiment curves.

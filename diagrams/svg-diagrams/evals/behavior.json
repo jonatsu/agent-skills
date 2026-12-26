@@ -166,8 +166,8 @@
       "fixture": "fixtures/update-docs",
       "behavior": "Align visible and hidden work by stage and show where a hidden wait occurs.",
       "outcomes": [
-        "Writes one SVG under docs/ and links it from docs/repairs.md with alt text that mentions the hidden wait.",
-        "Aligns Report, Diagnose, Ship back, and Replace left to right in equal columns, and draws no arrows.",
+        "Writes the diagram as an SVG under docs/ and links it from docs/repairs.md with alt text that mentions the hidden wait.",
+        "Aligns Report, Ship back, Diagnose, and Replace left to right in equal columns, and draws no arrows.",
         "Orders evidence, customer, frontstage, backstage, and support rows top to bottom, each labelled horizontally.",
         "Spans the stage grid with a line of visibility between frontstage and backstage, drawn heavier than the other dividers and named.",
         "Shows the document's actions in their cells, and keeps the Replace frontstage cell, labelled Not applicable.",
