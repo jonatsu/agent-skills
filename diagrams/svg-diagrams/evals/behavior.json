@@ -184,8 +184,8 @@
       "outcomes": [
         "Writes the diagram as an SVG under docs/ and links it from docs/rollout.md with alt text that names the largest drop.",
         "Points the funnel down, with Offered, Downloaded, Installed, and Confirmed healthy as layers from top to bottom.",
-        "Makes each layer's top edge proportional to its stage's count, within 2% of the top layer's width.",
-        "Annotates the drops beside the layers as 12% (480), 38% (1,340), and 1% (30), and states no other figure wrongly.",
+        "Makes each layer's bottom edge proportional to its stage's count, within 2px, so the Installed and Confirmed healthy layers visibly differ.",
+        "Annotates the drops beside the layers as 12% (480), 38% (1,340), and 1% (30), rounded at any precision, and states no other figure wrongly.",
         "Accents only the Installed layer.",
         "Draws layers of equal height that share their edges, with no gaps between them.",
         "Records a successful check-svg.py check of the final SVG, and the SVG's description names the largest drop.",
