@@ -27,6 +27,7 @@ The markup and rules every hand-laid diagram uses. The classes named here live i
 | `box-transient` | A device attached only during one operation, such as a signing key |
 | `boundary` | A trust zone, custody area, network, or air gap |
 | `band` | A scope that holds no traffic, such as a cloud account or project, and its header line |
+| `line-visibility` | The divider between frontstage and backstage work in a service blueprint |
 | `edge`, `edge-accent`, `edge-link` | A default connector, the headline path, and a call to an external system |
 | `edge-dashed` | Added to an edge class for an optional, passive, return, or asynchronous connector |
 | `face-base`, `face-top`, `face-left`, `face-right` | The opaque base and the three visible faces of a solid in an axonometric view, with `-accent` versions of the faces for the focal part |

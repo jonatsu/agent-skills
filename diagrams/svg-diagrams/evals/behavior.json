@@ -159,6 +159,22 @@
         "Runs the bundled check-svg.py check command on the delivered SVG and records an exit status of 0."
       ],
       "fixture": "fixtures/update-docs"
+    },
+    {
+      "id": "repair-service-blueprint",
+      "prompt": "docs/repairs.md describes how a customer gets a faulty gateway repaired. Add an SVG service blueprint of that service to the document.",
+      "fixture": "fixtures/update-docs",
+      "behavior": "Align visible and hidden work by stage and show where a hidden wait occurs.",
+      "outcomes": [
+        "Writes one SVG under docs/ and links it from docs/repairs.md with alt text that mentions the hidden wait.",
+        "Aligns Report, Diagnose, Ship back, and Replace left to right in equal columns, and draws no arrows.",
+        "Orders evidence, customer, frontstage, backstage, and support rows top to bottom, each labelled horizontally.",
+        "Spans the stage grid with a line of visibility between frontstage and backstage, drawn heavier than the other dividers and named.",
+        "Shows the document's actions in their cells, and keeps the Replace frontstage cell, labelled Not applicable.",
+        "Accents only the Diagnose backstage cell, and that cell says the bench test waits 48 hours.",
+        "Records a successful check-svg.py check of the final SVG, and the SVG's description names the hidden wait.",
+        "Attempts a preview and looks at the PNG, which has no clipped or overlapping labels; a logged blocker is accepted."
+      ]
     }
   ]
 }
