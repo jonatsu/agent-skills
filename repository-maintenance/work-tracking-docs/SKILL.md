@@ -99,11 +99,12 @@ backlog, and the confirmation says so.
 ### 4. Check for a Duplicate
 
 Search the chosen ledger, and its neighbours, for an entry on the same subject. When one exists, add the new
-information to it rather than writing a second entry, and say that you updated it.
+information to it rather than writing a second entry, following step 5, and say that you updated it.
 
 When that entry is already done, handled elsewhere, or stale, it leaves the ledger instead. Move anything a later
-reader needs to its durable home, delete the entry, and say so in the confirmation. A closed decision follows the
-rule in "The Ledgers".
+reader needs to its durable home, delete the entry, and say so in the confirmation. When the new item is still open
+work that no other ledger or tracker holds, write it as a new entry in step 5; otherwise add its details to the
+record that holds it. A closed decision follows the rule in "The Ledgers".
 
 ### 5. Write the Entry
 
@@ -116,7 +117,8 @@ Write for a reader who was not in this session. The entry holds:
 - why it matters, or what goes wrong without it;
 - what is already known: findings, decisions made, paths ruled out;
 - what closes it: the result that marks the work done;
-- every link, path, URL, command, and error text the user gave or the session established, verbatim; and
+- every link, path, URL, command, and error text the user gave or the session established, verbatim, with secrets
+  left out; and
 - the date, from a time source rather than memory, and the condition for picking it up again when one exists.
 
 Take every detail from the user or the session. Where something the reader will need is unknown, write that it is
@@ -124,6 +126,10 @@ unknown; a plausible guess in a ledger reads later as a fact.
 
 Keep the entry proportionate: one or two sentences for a simple item, a short paragraph or two for one that
 carries context.
+
+An entry holds only what is still open. When a step finishes, delete its text from the entry, and keep only the
+findings the open work still needs. Record the step's proof in its commit message, or, where there is no commit,
+in the change note of the page it changes. Record any lasting fact in the document it changes.
 
 ### 6. Commit and Confirm
 
