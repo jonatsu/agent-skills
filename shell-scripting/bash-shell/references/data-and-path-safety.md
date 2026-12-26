@@ -29,6 +29,22 @@ Treat each as a list of whole components:
 - When a function collects several additions before writing the list, check each one against the pending additions
   as well as the current list, so one call cannot add the same directory twice.
 
+## Locating the Script's Files
+
+Find the script's own files from its own location, never from the directory it was started in or from a Git checkout:
+
+```bash
+script_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)
+```
+
+`BASH_SOURCE[0]` names this file even when it is sourced, where `$0` names the caller. When the script runs through a
+symlink, such as one in `~/.local/bin`, resolve the file first with `readlink -f` on platforms that have it.
+
+Take the root of the project the script works on from an argument or an environment variable with a documented
+default. `git rev-parse --show-toplevel` fails in an export, a release archive, or an installed copy, and a chain of
+parent-directory steps breaks when a file moves. Derive every other path from these one or two variables, so a move
+changes one line.
+
 ## Temporary Resources and Cleanup
 
 Create a temporary resource successfully before installing a cleanup trap. Keep it in a dedicated variable
