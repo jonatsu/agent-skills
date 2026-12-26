@@ -19,7 +19,8 @@ means, not only whether the shell parses it safely.
 ## Delimited Path Lists
 
 `PATH` and variables like it are colon-separated by interface, the one case where a delimited variable is correct.
-Treat each as a list of whole components:
+Treat each as a list of whole components, and reject a candidate that is empty or contains a colon before testing or
+adding it:
 
 - Test membership against the list wrapped in delimiters, `[[ ":$PATH:" == *":$dir:"* ]]`, so `/usr/bin` does not
   match `/usr/bin/extra`.
@@ -34,16 +35,18 @@ Treat each as a list of whole components:
 Find the script's own files from its own location, never from the directory it was started in or from a Git checkout:
 
 ```bash
-script_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)
+script_dir=$(CDPATH='' cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)
 ```
 
-`BASH_SOURCE[0]` names this file even when it is sourced, where `$0` names the caller. When the script runs through a
+`BASH_SOURCE[0]` names this file even when it is sourced, where `$0` names the caller. The empty `CDPATH` keeps `cd`
+from jumping to a directory of the same name elsewhere. When the script runs through a
 symlink, such as one in `~/.local/bin`, resolve the file first with `readlink -f` on platforms that have it.
 
 Take the root of the project the script works on from an argument or an environment variable with a documented
-default. `git rev-parse --show-toplevel` fails in an export, a release archive, or an installed copy, and a chain of
-parent-directory steps breaks when a file moves. Derive every other path from these one or two variables, so a move
-changes one line.
+default. Never fall back to the launch directory, Git, or a walk up the parent directories.
+`git rev-parse --show-toplevel` fails outside a checkout and finds the wrong root when the copy sits inside another
+checkout, and a chain of parent-directory steps breaks when a file moves. Derive every other path from these one or
+two variables.
 
 ## Temporary Resources and Cleanup
 

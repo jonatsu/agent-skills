@@ -33,9 +33,11 @@ caller's option state alone unless their documented API says otherwise.
 Functions should return meaningful statuses. Do not let a final diagnostic command replace the status of the
 operation the function represents.
 
-Capture `$?` as the first cleanup action, make cleanup idempotent, and exit with the captured status after
-cleanup. Install a trap only after every variable and resource it reads has a safe value. Prefer one lifecycle
-dispatcher over several traps that overwrite one another.
+In an `EXIT` trap, capture `$?` as the first cleanup action, make cleanup idempotent, keep a failing cleanup step
+from ending the trap early under `errexit`, and exit with the captured status after cleanup. A signal trap has no
+status to capture: clean up, then reset the trap and re-raise the signal (`trap - TERM; kill -TERM "$$"`), so the
+caller sees the termination. Install a trap only after every variable and resource it reads has a safe value. Prefer
+one lifecycle dispatcher over several traps that overwrite one another.
 
 Forward termination signals to owned child processes, wait for them, and clean up on ordinary exit as well as
 signals. Never kill processes identified only by a reused or unvalidated PID.
