@@ -340,18 +340,6 @@ project a rerender; the skill's `README.md` gives the steps. Check the pins ever
 advisory names PlantUML, Graphviz, or the JRE. Done each time the pins are current, the tag revision is bumped, and the
 checker's tests and a real render pass. Raised 2026-12-25.
 
-## Relative Sizes Instead of Fixed Pixels
-
-Waits on my reference sources, which I am collecting from my bookmarks. Several skills give sizes as fixed pixel
-values: `svg-diagrams` sets 12 to 20px text and 4px grids, and the `plantuml-diagrams` and `drawio-diagrams`
-references set font and spacing sizes in pixels too.
-A fixed pixel size reads differently on different screens and page widths, so I want each skill to use relative
-units, such as `em` or `rem`, wherever its medium honours them. Go through every pixel value in every skill, and
-decide per medium what actually scales. An SVG shown as an image scales every unit, `em` included, with its
-`viewBox` and ignores the reader's font settings, so there the lever may be the canvas width against the page
-column instead. Accessibility guidance such as WCAG 1.4.4 (resize text) and 1.4.12 (text spacing) sets the bar.
-Closes when each skill states its sizes in the units its medium scales, or says why pixels stay. Raised 2026-12-24.
-
 ## `autopilot-run` Close-Out Needs an Armed Eval Case
 
 `agent-workflows/autopilot-run` now keeps the run ledger in an ignored, timestamped working file and empties it

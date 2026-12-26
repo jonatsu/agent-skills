@@ -126,8 +126,10 @@ length drawn to scale from data, such as a region in a storage map, keeps its ex
 The reader's system chooses the font from the stack in the template, so a label can come out wider than on your
 screen. Budget 0.6em per character for sans text and 0.62em for monospace: a 14px name of 16 characters needs
 about 136px, plus 12px of padding on each side, so a 160px box. Size type by role: 20px for the title, 14px for box
-names, and 12px for sublabels, connector labels, and the legend. These sizes hold where the page shows the image:
-when a page column is narrower than the canvas, it scales the text down with everything else, so draw the canvas at
+names, and 12px for sublabels, connector labels, and the legend. These sizes are in the SVG's own units. A page
+shows the SVG as an image, so it scales the whole drawing with its width, and the reader's font settings never reach
+the text; `em` or `rem` would scale the same way and change nothing. A size holds only where the page shows the
+canvas at full width: when the page column is narrower, the text shrinks with everything else, so draw the canvas at
 the column's width or raise the sizes. Set stacked lines of text at least 1.3 times the font size apart, such as a
 14px name and a 12px sublabel 20px apart, and keep at least 8px between any text and a line, a box edge, or other
 text.
