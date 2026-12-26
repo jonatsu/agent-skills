@@ -297,12 +297,12 @@ and sequences with many participants and branches. Some projects also need Plant
 `.puml` source beside its rendered SVG, and hand-laid SVG for presentation-grade diagrams. The `diagrams/` group
 holds `mermaid-diagrams`, `drawio-diagrams`, the `diagram-design` hub, `plantuml-diagrams`, and `svg-diagrams`,
 which so far carries the shared drawing rules, the storage map, the layer stack, architecture and deployment views,
-and exploded views and axonometric plans with a bundled projection helper. agent-setup's shared Markdown
+exploded views and axonometric plans with a bundled projection helper, and steps, procedure charts, service
+blueprints, and story maps. agent-setup's shared Markdown
 rule routes larger diagrams to `diagram-design` since its commit `6909fca1`. What remains is a hand-drawing reference
 in `svg-diagrams` for each type below, built in family batches, each adapted from the upstream type guide and each
 with its own draft and at least one eval case:
 
-- steps, procedure chart, service blueprint, and story map;
 - pyramid or funnel;
 - access matrix;
 - waterfall, heatmap, polar, and unit grid charts.
