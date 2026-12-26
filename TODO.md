@@ -290,46 +290,6 @@ table.
 Close when `documentation-architecture` guides a new contributor from the README to the right
 procedure and an agent from `AGENTS.md` to the guidance for the same task. Raised 2026-12-11.
 
-## Diagram Skills Restructure
-
-Mermaid lays out large diagrams and complex interactions badly: state machines with composite or concurrent states,
-and sequences with many participants and branches. Some projects also need PlantUML, linked from docs as a committed
-`.puml` source beside its rendered SVG, and hand-laid SVG for presentation-grade diagrams. The `diagrams/` group
-holds `mermaid-diagrams`, `drawio-diagrams`, the `diagram-design` hub, `plantuml-diagrams`, and `svg-diagrams`,
-which so far carries the shared drawing rules, the storage map, the layer stack, architecture and deployment views,
-exploded views and axonometric plans with a bundled projection helper, steps, procedure charts, service blueprints,
-story maps, pyramids, funnels, and access matrices. agent-setup's shared Markdown rule routes larger diagrams to
-`diagram-design` since its commit `6909fca1`. What remains is a hand-drawing reference in `svg-diagrams` for the
-waterfall, heatmap, polar, and unit grid charts, adapted from the upstream type guides, with its own draft and at
-least one eval case.
-
-These are the types `diagram-design`'s type catalog gives no Mermaid or PlantUML form, plus architecture and
-deployment. SBGN stays out, because I have no use for biological diagrams. The exporters and importers wait until a
-real conversion needs them; animation and the exploration document stay out.
-
-`diagram-design` and `svg-diagrams` adapt the MIT-licensed
-[diagram-design](https://github.com/cathrynlavery/diagram-design) skill at commit `aadb0331`. Each carries its own
-`ATTRIBUTIONS.md`, the upstream licence, and the notices of every icon set it keeps. The adaptation drops the
-upstream branding and onboarding gate, its client profiles, the issue reporter, the MCP server, and the example
-gallery.
-
-The eval cases come from embedded Linux secure-boot and A/B-update work, described generically:
-
-- an A/B update install sequence of about 10 participants and 30 messages across a reboot (PlantUML);
-- seven alternative boot-security designs compared as small multiples (hub, PlantUML);
-- an A/B boot-slot state machine with an attempt counter and a concurrent update lock (PlantUML);
-- a chain of trust of about 7 stages with each verifier, key, and key location (SVG layer stack);
-- a storage layout of 12 to 15 partitions from KiB to GiB, drawn to scale (SVG storage map);
-- a key and certificate hierarchy in custody zones that reviewers edit (draw.io);
-- a release pipeline across four actors with an air gap (PlantUML swimlanes);
-- a provisioning sequence Mermaid still handles, as a control (Mermaid);
-- the chain of trust, keys, and storage joined in one overview with linked detail views (SVG plus PlantUML).
-
-More cases still to write: deadlines with units in a timing diagram, a failure tree routed to an activity diagram or
-a table, a diagram generated from source data, and one linked figure exported to DOCX or PDF.
-
-Done when `svg-diagrams` has a reference for every type in the list above and passes its evals. Raised 2026-12-24.
-
 ## Refresh the PlantUML Image Pins
 
 `diagrams/plantuml-diagrams/container/Dockerfile` pins the Temurin base image digest, the Ubuntu snapshot date, and
