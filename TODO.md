@@ -89,6 +89,21 @@ requests with either description, so the rule, not the description, carries the 
 transcripts from after 2026-12-07 once about 30 sessions have created a worktree. Done when that count shows whether
 agents load the skill in real work.
 
+## Skill Fixes Found by the Transcript Review
+
+Waits on a measured strategy for my instruction load, shared with my global instructions. On 2026-12-26 I reviewed my
+agent session transcripts for corrections and for mistakes the agents admitted. About 15 patterns call for changes to
+skill text. Most happen in cases the skill already covers:
+
+- procedures a first-time reader cannot follow (`writing-documentation`);
+- commit messages that ignore the repository's format (`git-commits-and-recovery`);
+- cryptic names for new commands and directories (`cli-ui-ux`, `coding-standards`);
+- spec items that fail a common-sense check (`writing-specs`).
+
+They wait because adding more of the same wording grows the instruction load without fixing the failures. Small
+preference fixes land as they come. The full list, with counts and suggested fixes, is in my private notes outside
+this repository. Done when each item has landed, been declined, or been folded into that strategy.
+
 ## Pre-commit Stash Wipes Parallel Subagents' Edits
 
 Find a fix, in any repository, for commits that lose edits other agents are making in the same working tree.
