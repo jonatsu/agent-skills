@@ -125,8 +125,8 @@ endlegend
 Class, component, deployment, state, and use case diagrams use Graphviz for layout. Sequence, activity, timing, and
 network diagrams do not. Add `!pragma layout smetana` to lay out a Graphviz diagram without Graphviz. Use
 `skinparam linetype ortho` for right-angled lines. `scale max 800 width` shrinks a wider image to 800 pixels.
-It shrinks the text too, so a diagram that needs it holds too much for the page: split it, or lay it out top to
-bottom, before you scale it down.
+It shrinks the text too. When the labels come out too small to read, split the diagram, or lay it out top to bottom
+where its type allows, instead of scaling it further.
 
 ```plantuml
 @startuml

@@ -96,7 +96,8 @@ A style is a string of `key=value;` pairs, and a bare word without `=` names a s
 | Container | `swimlane`, `startSize=30`, `group`, `container=1`, `collapsible=0` |
 
 Sizes such as `fontSize=14` are in the diagram's own units. A `.drawio.svg` or `.drawio.png` export scales as one
-image with the page column, so keep text at 12 or larger and make the page no wider than the column it lands in.
+image with the page column, so keep text at 12 or larger and keep the exported drawing no wider than the column it
+lands in. A 12-unit label on a drawing 800 units wide, shown 400px wide, reads as 6px.
 
 Look up anything else in the style reference linked at the top, rather than guessing a key: draw.io ignores an
 unknown key without complaint, so a guessed key simply does nothing.

@@ -33,14 +33,16 @@ categories have no circular order, plot a bar chart instead of a polar chart.
 - Check the sums before you draw: the start total plus the changes before a subtotal equals that subtotal, and the
   start total plus every change equals the end total, exactly. A walk that does not add up is wrong, not
   approximate. Leave out a change of zero and say so in `<desc>`.
-- Use `bar-total` for totals, `box-store` for increases, and `box` for decreases, so the direction survives without
-  colour. Mark the one change the chart exists to show with a `cell-accent` rectangle 4px outside its bar, and keep
-  the bar's own increase or decrease fill.
+- Use `bar-total` for totals, `box-store` for increases, and `box` for decreases. Those fills are close, so the signed
+  values and the end of each bar that meets the joining line carry the direction without colour. Mark the one
+  change the chart exists to show with a `cell-accent` rectangle on its bar's own edge, drawn after the bar, and
+  keep the bar's increase or decrease fill.
 - Join each pair of neighbouring bars with a horizontal `edge` line at the running total they share, from one bar's
   edge to the next. Without it the bars float at odd heights.
 - Print every value in `sub` class on a `mask` rectangle, so a gridline behind it never crosses the text: totals
   unsigned and increases with `+`, 8px above the bar; decreases with `−`, baseline 20px below the bar, because the
-  joining line arrives on top.
+  joining line arrives on top. When a decrease ends less than 40px above the baseline, print its value 8px right of
+  the bar instead, level with the bar's middle, so it stays clear of the bar names.
 - Draw four to six gridlines in `grid` class at round values, with their values in `label` class right-aligned 8px
   left of the axis. The printed values carry the data, so the gridlines stay faint. Draw the baseline and the value
   axis in `axis` class. Centre each bar's name 24px below the baseline in `name` class, wrapping a name wider than
@@ -53,7 +55,8 @@ categories have no circular order, plot a bar chart instead of a polar chart.
 - Draw one cell per row and column pair, as a rectangle 40px high with 4px between cells. Make every column as wide
   as its widest text, rounded up to a multiple of 4: a value takes 7.44px per character at 12px plus 12px on each
   side, so 72px holds six characters; a column name takes 8.4px per character at 14px plus 8px on each side. Wrap a
-  longer column name onto a second line 18px above the first. Keep to 3 to 8 rows and 3 to 8 columns; split a larger
+  longer column name onto a second line 18px above the first. These are averages: widen or wrap any name the
+  preview shows closer than 8px to its neighbour. Keep to 3 to 8 rows and 3 to 8 columns; split a larger
   table or use a plotting library.
 - Put the row names right-aligned 12px left of the first column, and the column names centred 12px above the first
   row, in `name` class. List every row and column the source has. Name in `<desc>` any the chart leaves out.
@@ -90,8 +93,10 @@ categories have no circular order, plot a bar chart instead of a polar chart.
   anchored at the point 20px outside the outer ring on its spoke. Within 15 degrees of twelve o'clock, centre the
   block above that point, with the value's baseline on it. Within 15 degrees of six o'clock, centre it below, with
   the name's baseline 14px under the point. Elsewhere, start the text at the point on the right half and end it there
-  on the left half, with the name's baseline 4px above the point. Keep the text horizontal, and make the canvas
-  large enough for every block plus the 40px margin and the title.
+  on the left half, with the name's baseline 4px above the point. These are starting positions: move a block or the
+  maximum's label outward along its spoke until it stays 8px clear of the ring, the dots, and every other label,
+  counting about 10px above a 14px baseline. Keep the text horizontal, and make the canvas large enough for every
+  block plus the 40px margin and the title.
 - Name the categories' order, the scale, and the highest category in `<desc>`.
 
 ## Unit Grid

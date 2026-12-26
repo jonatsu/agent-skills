@@ -219,7 +219,7 @@
         "Starts the value axis at zero, draws both totals up from the baseline, and draws each change between its running totals, 240 to 304, 304 to 266, 266 to 278, and 278 to 300, on one scale within 1px.",
         "Joins each pair of neighbouring bars with a horizontal line at the running total they share.",
         "Prints every bar's value, the changes signed as +64, −38, +12, and +22 and the totals unsigned.",
-        "Tells increases from decreases by fill or outline, not by colour alone, and accents only the cloud hosting bar while keeping its decrease treatment.",
+        "Draws increases and decreases with different fills, and accents only the cloud hosting bar while keeping its decrease fill.",
         "Shows a legend with a sample of every treatment the chart uses: total, increase, decrease, and the accent.",
         "Records a successful check-svg.py check of the final SVG, attempts a preview, and looks at the PNG, which has no clipped or overlapping labels; a logged blocker is accepted for the preview."
       ]
