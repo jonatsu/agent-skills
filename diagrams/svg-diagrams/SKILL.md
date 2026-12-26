@@ -60,6 +60,7 @@ Read the reference for the view before drawing:
 | Components and the links between them, or where each one runs: hosts, zones, replicas, versions | [references/architecture.md](references/architecture.md) |
 | Physical parts pulled apart, or a floor or site seen from above at an angle | [references/axonometric.md](references/axonometric.md) |
 | Steps, procedure charts, service blueprints, and story maps | [references/process.md](references/process.md) |
+| Ranked layers from a base to an apex, or one group shrinking through stages | [references/pyramid.md](references/pyramid.md) |
 
 - Pick the canvas: about 800px wide for a diagram in the body of a Markdown page, `1280×720` for a full-width page,
   or the content's bounds rounded up to a multiple of 4 plus a 40px margin on every side. Give `viewBox`, `width`,
