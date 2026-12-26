@@ -340,16 +340,6 @@ rejected tool is recorded only outside a skill. Raised 2026-12-25.
 
 Each part is missing material in a skill that exists, with the sources to fill it from.
 
-### `dispatching-subagents` Returns Without a Report
-
-A Codex review on 2026-12-26 found that "Act on the Return" assumes every lane reports a status and can be resumed.
-Claude Code documents that an API failure can leave a subagent with partial output or an error, and that the
-built-in Explore and Plan agents can finish without a resume ID
-(<https://code.claude.com/docs/en/sub-agents#api-errors-in-subagents>,
-<https://code.claude.com/docs/en/sub-agents#resume-subagents>). The skill then says to send the same lane back,
-which cannot happen. Done when the skill treats a launcher failure or a missing status as incomplete work, inspects
-what the lane left, and starts a fresh lane from the verified state when the old one cannot resume.
-
 ### Crypto and FIPS Depth for the Yocto Security Set
 
 `yocto-security-hardening` routes to `meta-wolfssl` as the FIPS-capable option and states its GPL-2.0/commercial

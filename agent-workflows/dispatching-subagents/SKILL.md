@@ -76,6 +76,11 @@ brief: read [references/status-contract.md](references/status-contract.md) and p
 - **Needs context:** supply what is missing and send the same lane back.
 - **Blocked:** change something before re-dispatching: more context, a stronger tier, a smaller task, or your
   ruling on a plan defect. The same brief to the same tier fails the same way.
+- **No status:** an error, a cut-off report, or none at all means the work is incomplete. Inspect what the lane left,
+  such as its files, commits, and processes, before deciding what remains.
+
+When a lane cannot be resumed, because the harness gives no way back to it or it ended on an error, start a fresh lane
+instead. Brief it with the state you verified, not the old lane's claims.
 
 Treat every report as claims to check, not facts: a subagent's summary can be incomplete or optimistic. Tell the
 user what a lane did and what remains, in plain words, not its status.
