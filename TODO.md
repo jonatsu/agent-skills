@@ -298,12 +298,10 @@ and sequences with many participants and branches. Some projects also need Plant
 holds `mermaid-diagrams`, `drawio-diagrams`, the `diagram-design` hub, `plantuml-diagrams`, and `svg-diagrams`,
 which so far carries the shared drawing rules, the storage map, the layer stack, architecture and deployment views,
 exploded views and axonometric plans with a bundled projection helper, steps, procedure charts, service blueprints,
-story maps, pyramids, and funnels. agent-setup's shared Markdown rule routes larger diagrams to `diagram-design`
-since its commit `6909fca1`. What remains is a hand-drawing reference in `svg-diagrams` for each type below, built
-in family batches, each adapted from the upstream type guide and each with its own draft and at least one eval case:
-
-- access matrix;
-- waterfall, heatmap, polar, and unit grid charts.
+story maps, pyramids, funnels, and access matrices. agent-setup's shared Markdown rule routes larger diagrams to
+`diagram-design` since its commit `6909fca1`. What remains is a hand-drawing reference in `svg-diagrams` for the
+waterfall, heatmap, polar, and unit grid charts, adapted from the upstream type guides, with its own draft and at
+least one eval case.
 
 These are the types `diagram-design`'s type catalog gives no Mermaid or PlantUML form, plus architecture and
 deployment. SBGN stays out, because I have no use for biological diagrams. The exporters and importers wait until a
