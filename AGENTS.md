@@ -19,9 +19,10 @@ This repository is public.
   project, product, host, layer, machine, or configuration names, and paths into them. Before committing work
   that drew on such a project, ask the user which projects it touched, unless your agent memory already records
   them. Derive each project's terms from its own repository, and keep the terms and their sources only in your
-  agent memory, never in this repository or a commit message. Scan the change, any untracked drafts, and
-  `git log --all -S` for each term, with a positive control that proves the scan can match. When a match or a
-  doubt remains, ask the user before committing.
+  agent memory, never in this repository or a commit message. Scan the change, any untracked drafts, and the
+  history for each term, with the scanner your agent memory names where one exists, and otherwise with
+  `git log --all -S` per term and a positive control that proves the scan can match. When a match or a doubt
+  remains, ask the user before committing.
 - Commit as the GitHub noreply address in `checks/skill_checks/identity.py`; the `commit-identity` hook fails
   any other. The user has authorized agent pushes to `main`: push once a change has landed and `just check` passes,
   without asking. Pushing publishes, so never force-push or rewrite pushed history without the user's approval.
