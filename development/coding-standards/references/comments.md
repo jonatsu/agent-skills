@@ -51,6 +51,8 @@ one works.
 - A regex, with a plain statement of what it matches.
 - An external constraint or gotcha, such as an API rate limit, a library bug, or an ordering requirement.
 - A configuration constant, with the source or reasoning behind its value.
+- A value's unit or scale, where the code leaves it unclear, such as a raw timeout whose API does not name the unit.
+- An unusual construct a fluent reader would stop at, with what it does and why it is used here.
 - A public API doc-comment: parameters, return shape, and error conditions, which is a contract for callers who
   will not read the implementation.
 
@@ -71,8 +73,10 @@ SECURITY: validate this input against injection before it reaches the query
 ## Anti-Patterns
 
 - Commented-out code. Delete it; version control keeps the history.
-- Changelog comments, such as who changed a line and when. That history belongs in version control, not the
-  source.
+- Changelog and plan comments, such as who changed a line and when, or what a file will do later, file headers
+  included. History belongs in version control, and plans in the project's ledger.
+- A comment on a well-known entry, such as a standard port, a common flag, or a familiar library call, or one that
+  repeats a value the context already makes obvious.
 - Decorative dividers and banner comments. They add visual noise and no meaning.
 - A comment that restates the function or variable name.
 - A label with no checkable fact, such as "Important", "Main logic", or an end marker like "end if". Keep a

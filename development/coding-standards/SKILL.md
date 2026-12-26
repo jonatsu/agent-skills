@@ -13,9 +13,11 @@ repository's conventions and existing patterns before inventing replacements. Ap
 choice is undecided. Recommend a change to existing code only when incorrect behavior, a security flaw, or
 concrete reliability or maintenance harm supports it. A difference from a default is not enough.
 
-Preserve existing guarantees unless an authorized change requires otherwise. Keep each change cohesive and
-scoped, and write for the next reader: clarity over cleverness. Complexity is code a reader cannot grasp
-quickly, or that invites bugs on the next change; keep every change from adding it.
+Preserve existing guarantees unless an authorized change requires otherwise. A procedure people already follow, such
+as a build or a release, is one of them: a newly required input, file, or step breaks it, so keep the old way working
+or ask first. Keep each change cohesive and scoped, and write for the next reader: clarity over cleverness.
+Complexity is code a reader cannot grasp quickly, or that invites bugs on the next change; keep every change from
+adding it.
 
 Code is one surface of a project its people must be able to change, extend, and adapt. Keep each change local, give
 each addition a seam once a second instance of its kind exists, and keep personal paths, hosts, and accounts out of
@@ -171,7 +173,9 @@ makes tests order-dependent.
 
 ### Dead Code
 
-Delete unused code. Version control keeps the history if you ever need it back.
+Delete code only once you have confirmed nothing uses it: search the whole repository, tests and scripts included,
+with a text search and the language server's references. A partial copy or a trimmed working subset hides callers.
+Version control keeps the history if you ever need it back.
 
 ## Reusing Third-party Code
 
