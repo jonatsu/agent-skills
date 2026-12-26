@@ -120,8 +120,7 @@ format only the lines you changed, with `git clang-format`, and treat `checkpatc
 
 Brace every `if`, `else`, `for`, `while`, and `do` body. MISRA C:2012 requires it (Rule 15.6) and SEI CERT recommends
 it (EXP19-C), because a statement added later runs unconditionally without braces. Brace bodies even where the tree's
-code leaves them out, or its `.clang-format` does not insert them, as with `BreakBeforeBraces: Linux` and no
-`InsertBraces`.
+code leaves them out, or its formatter configuration does not add them.
 
 Leave braces out only where the tree's style forbids them. Kernel and U-Boot style forbid unnecessary braces around a
 single statement, and `checkpatch.pl` warns about braces it judges unnecessary. Both styles still brace both branches
