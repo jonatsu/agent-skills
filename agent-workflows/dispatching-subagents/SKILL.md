@@ -2,6 +2,7 @@
 name: dispatching-subagents
 description: Orchestrate delegated work as independent subagent lanes and act on what each returns. Use before dispatching several subagents at once or one substantial task, when a subagent returns blocked, needing context, or with concerns, or when sending review findings back for a fix. Not for writing the brief (writing-prompts) or isolating checkouts (using-git-worktrees).
 license: MIT
+compatibility: Requires the writing-prompts skill, which writes each lane's brief, and the using-git-worktrees skill when editing lanes get their own worktrees.
 metadata:
   author: Joonas Onatsu
 ---
@@ -20,29 +21,30 @@ one cannot change another.
 
 - **Related failures stay in one lane.** When fixing one might fix the others, parallel lanes each chase the same
   cause and collide on the fix.
-- **Shared state runs in sequence.** Tasks that edit the same files or use the same resource run one lane after
-  another, each starting from the last one's result.
+- **Shared state runs in sequence.** Tasks that edit the same files or hold an exclusive resource, such as a device
+  or a port, run one lane after another, each starting from the last one's result.
 - **Investigate before splitting.** When you do not yet know what is broken, one lane finds out first; split once
   the causes are known.
 - **Batch same-shape edits.** Several small edits of one kind (the same fix, constant, or field across files) go to
-  one lane as one list and come back as one diff. A task earns its own lane when it needs its own judgment, tests,
-  or review.
-- **Weigh the overhead.** A task earns a lane when its work outweighs the brief you write and the result you check.
-  A lookup whose target you already know, or a handful of tool calls, stays with you.
+  one lane as one list and come back as one diff. Give a task its own lane, rather than a place in a batch, when it
+  needs its own judgment, tests, or review.
+- **Weigh the overhead.** A task goes to a lane only when its work outweighs the brief you write and the result you
+  check. A lookup whose target you already know, or a handful of tool calls, stays with you.
 
 Keep formatters, generators, and hooks you run from your own tree off the files a lane is editing, because they
 rewrite the lane's work underneath it. The files each lane owns go in its brief, under `writing-prompts`'
 ownership item.
 
-The split is done when every lane has a boundary no other lane crosses and every task sits in exactly one lane.
+The split is done when every lane has a boundary no other lane crosses, every delegated task sits in exactly one
+lane, and every task you keep is one the overhead test kept.
 
 ## Run the Lanes
 
 Run lanes that passed the independence test and are each cheap in parallel, up to the harness's ceiling on concurrent
-subagents. That ceiling may be set low on purpose: read it from the configuration or the first refusal rather than
-assuming a number, queue the remaining lanes, and dispatch each as a slot frees. Run the rest one lane after another.
-Send parallel
-dispatches together in one turn so they run concurrently. For research, send a second wave of lanes rather
+subagents. That ceiling may be set low on purpose. Read it from the configuration where the harness exposes it,
+rather than assuming a number. A "limit reached" refusal means every slot is taken: queue the remaining lanes, and
+dispatch each as a slot frees. Run the rest one lane after another. Send parallel dispatches together in one turn so
+they run concurrently. For research, send a second wave of lanes rather
 than a wider first one.
 
 When the user asks for speed on several independent plan units, batch builders in parallel even when they are
