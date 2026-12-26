@@ -217,8 +217,8 @@ bear -- make
 CMake writes the file only with the Makefile and Ninja generators, and it does not work well with unity builds. Meson
 writes it into the build directory at `meson setup`, so no option is needed. Bear records real compiler calls, so run
 it on a clean or forced build (`make clean; bear -- make`). Bear 3 and later use `bear -- make`; older versions use
-`bear make`. Prefer the native export of CMake or Meson where one exists. `make -n | bear parse-sh` handles a build that
-cannot run.
+`bear make`. Prefer the native export of CMake or Meson where one exists. With Bear 4.2.0 or later,
+`make -n | bear parse-sh` handles a build that cannot run.
 
 A Meson database from a GCC build can be unusable for clangd. Build a second directory with
 `CC=clang CXX=clang++ meson setup build-clang`, run `ninja -C build-clang`, and set

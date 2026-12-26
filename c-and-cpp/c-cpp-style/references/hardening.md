@@ -167,7 +167,7 @@ Check the finished binary, not the flag list. Run these on the target-architectu
 ```sh
 readelf -h  app | grep Type                    # DYN (Position-Independent Executable file) means PIE
 readelf -lW app | grep -E 'GNU_RELRO|GNU_STACK' # GNU_RELRO present; GNU_STACK flags RW, never RWE
-readelf -dW app | grep -E 'BIND_NOW|FLAGS'     # BIND_NOW or NOW for full RELRO
+readelf -dW app | grep -E 'BIND_NOW|Flags:.*\<NOW\>'  # BIND_NOW, or NOW in FLAGS_1: with GNU_RELRO, full RELRO
 readelf -sW app | grep -E '__stack_chk_fail|_chk@'  # stack protector and fortified calls in use
 checksec --file=app                            # one-line summary of the same properties, where installed
 ```

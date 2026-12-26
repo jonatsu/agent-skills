@@ -99,12 +99,13 @@ child's signal mask and default signals (`POSIX_SPAWN_SETSIGMASK`, `POSIX_SPAWN_
 before `exec`. Descriptors marked close-on-exec close in the child.
 
 ```c
+#include <errno.h>
 #include <spawn.h>
 #include <sys/wait.h>
 
 extern char **environ;
 
-/* Run the program at an absolute path; return its exit status, or -1 on any failure. */
+/* Run the program at an absolute path; return its exit status, or -1 when it cannot be run or does not exit normally. */
 int run(const char *path, char *const argv[])
 {
     pid_t pid;
@@ -113,8 +114,10 @@ int run(const char *path, char *const argv[])
     if (posix_spawn(&pid, path, NULL, NULL, argv, environ) != 0) {
         return -1;
     }
-    if (waitpid(pid, &status, 0) < 0) {
-        return -1;
+    while (waitpid(pid, &status, 0) < 0) {
+        if (errno != EINTR) {
+            return -1;
+        }
     }
     return WIFEXITED(status) ? WEXITSTATUS(status) : -1;
 }
