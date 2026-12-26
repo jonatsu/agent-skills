@@ -14,7 +14,8 @@ or U-Boot. One skill covers both languages, because they share the trees, build 
 language rules are two sections of this body.
 
 The tree decides. Every default here applies to new code with no established convention, and a tree's own
-configuration, style document, or instruction file outranks it.
+configuration, style document, or instruction file outranks it. Braces are the exception: brace every body unless the
+tree's style forbids braces, as "Layout" says, because a tree that only leaves them out has not decided against them.
 
 ## Read the Tree First
 
@@ -117,13 +118,16 @@ Run a formatter only with the tree's own configuration. A personal default, such
 `ARTISTIC_STYLE_OPTIONS` or `~/.astylerc`, reformats most of a file in another style. In kernel and U-Boot trees,
 format only the lines you changed, with `git clang-format`, and treat `checkpatch.pl` as the gate.
 
-Brace every `if`, `else`, `for`, `while`, and `do` body. CERT and MISRA require braces because a statement added later
-runs unconditionally without them. Brace bodies even where the tree's code leaves them out, or its `.clang-format`
-does not insert them, as with `BreakBeforeBraces: Linux` and no `InsertBraces`.
+Brace every `if`, `else`, `for`, `while`, and `do` body. MISRA C:2012 requires it (Rule 15.6) and SEI CERT recommends
+it (EXP19-C), because a statement added later runs unconditionally without braces. Brace bodies even where the tree's
+code leaves them out, or its `.clang-format` does not insert them, as with `BreakBeforeBraces: Linux` and no
+`InsertBraces`.
 
-Leave braces out only where the tree's style forbids them outright. Kernel and U-Boot style do, and `checkpatch.pl`
-warns about braces on a single statement. A formatter setting that strips braces, such as clang-format's
-`RemoveBracesLLVM: true` or astyle's `--remove-braces`, forbids them too.
+Leave braces out only where the tree's style forbids them. Kernel and U-Boot style forbid unnecessary braces around a
+single statement, and `checkpatch.pl` warns about braces it judges unnecessary. Both styles still brace both branches
+of a conditional when either branch needs braces. A formatter set to strip braces, such as clang-format with
+`RemoveBracesLLVM: true` or astyle with `--remove-braces`, forbids them only on the bodies it strips. Run the formatter
+with the tree's configuration on the file to see which those are, rather than judging from the option name.
 
 Where the tree sets no style, match the indentation of the surrounding code.
 

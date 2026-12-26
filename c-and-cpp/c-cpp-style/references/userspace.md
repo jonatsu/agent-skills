@@ -24,9 +24,10 @@ Follow the project's own style first. A GNU-style project follows the GNU Coding
 tree, apply the systemd rules below. They come from `docs/CODING_STYLE.md` (commit `e691c3d7c145`), the best
 maintained written style for modern Linux APIs.
 
-Take layout from the `SKILL.md` section "Layout", not from systemd: match the surrounding indentation and brace every
-body. Systemd's own layout (8-space indents, about 109 columns, no braces on single statements) is not part of this
-default.
+Whichever written style applies, take braces from the `SKILL.md` section "Layout": brace every body unless the tree's
+style forbids braces. With no style in the tree, take the rest of the layout from there too, not from systemd: match
+the surrounding indentation. Systemd's own layout (8-space indents, about 109 columns, no braces on single statements)
+is not part of this default.
 
 - Return a negative `-Exxx` value from every function that can fail for more than one reason.
 - Check every allocation.

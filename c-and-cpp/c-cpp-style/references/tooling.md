@@ -91,8 +91,8 @@ Precedence, measured on astyle 3.6.20:
 
 - Command-line options win over every file.
 - The project file wins over the default file.
-- `--options=none` disables the default file only. The project file stays ignored, and astyle uses its built-in
-  four-space defaults.
+- `--options=none` disables the default file only. Without `--project`, the project file stays unread as well, so
+  astyle uses its built-in four-space defaults.
 - `--project=none` disables the project file.
 - `ARTISTIC_STYLE_OPTIONS` naming a missing file stops astyle with "Cannot open default option file".
 
