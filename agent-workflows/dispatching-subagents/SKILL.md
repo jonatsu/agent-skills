@@ -27,6 +27,8 @@ one cannot change another.
 - **Batch same-shape edits.** Several small edits of one kind (the same fix, constant, or field across files) go to
   one lane as one list and come back as one diff. A task earns its own lane when it needs its own judgment, tests,
   or review.
+- **Weigh the overhead.** A task earns a lane when its work outweighs the brief you write and the result you check.
+  A lookup whose target you already know, or a handful of tool calls, stays with you.
 
 Keep formatters, generators, and hooks you run from your own tree off the files a lane is editing, because they
 rewrite the lane's work underneath it. The files each lane owns go in its brief, under `writing-prompts`'
@@ -36,8 +38,10 @@ The split is done when every lane has a boundary no other lane crosses and every
 
 ## Run the Lanes
 
-Default to one lane at a time. Run lanes in parallel only when they passed the independence test and each is
-cheap; the harness configuration sets the ceiling, so stay under it rather than assuming a number. Send parallel
+Run lanes that passed the independence test and are each cheap in parallel, up to the harness's ceiling on concurrent
+subagents. That ceiling may be set low on purpose: read it from the configuration or the first refusal rather than
+assuming a number, queue the remaining lanes, and dispatch each as a slot frees. Run the rest one lane after another.
+Send parallel
 dispatches together in one turn so they run concurrently. For research, send a second wave of lanes rather
 than a wider first one.
 
