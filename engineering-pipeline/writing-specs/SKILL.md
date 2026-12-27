@@ -151,6 +151,13 @@ Keep a requirement only when a test or a conformance review can realistically sh
 priority. When nobody could check one, propose an observable rewording, removing it, or moving it to the design as
 guidance, and let the owner choose, because dropping an obligation is the owner's decision.
 
+Before adding or broadening a requirement, name the actor who relies on it, the journey or scenario in which they do,
+and what they gain. An actor may be one the requirement protects, such as a bystander behind a safety boundary. A
+requirement that a governing source or a named harm makes binding passes on that source. State how the gain will be
+measured where it can be, and otherwise name whose judgment decides it, such as the owner's taste for how pleasant a
+tool is to use. Leave out any other requirement with no such actor, or whose scenario serves none of the goals the
+spec stays inside. When an accepted requirement fails this test, propose removing it, and let the owner choose.
+
 ### Handle a Missing Case
 
 When writing, revising, or reviewing finds a case the spec seems to miss, settle it in this order:
@@ -271,7 +278,8 @@ change what a requirement means, ask the owner, and keep the spec proposed until
 Before asking for acceptance or reporting a review, check each item below.
 
 - purpose, actors, scope, non-goals, and terminology agree;
-- each requirement is observable, necessary, and implementation-neutral at the appropriate boundary;
+- each requirement is observable, necessary (it passes the actor, scenario, and gain test in "Write Requirements
+  the Detail Derives From"), and implementation-neutral at the appropriate boundary;
 - each requirement carries a priority, and a test or conformance review can show that it holds;
 - no requirement restates a case another one already yields, unless the case must bind on its own;
 - each requirement a revision adds cites the source or consequence that needs it;

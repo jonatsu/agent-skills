@@ -177,6 +177,12 @@ Settle the parts relevant to the requested outcome:
 - compatibility and migration behavior; and
 - observability, rollout, and rollback when the change requires them.
 
+Before adding a component, mechanism, or record, name who reads or uses it, the scenario in which they do, and what
+they gain. Its reader or user may be another component, and the scenario a failure, recovery, or audit. Enforcing a
+governing constraint or preventing a named harm is a gain. State how the gain will be measured where it can be, and
+otherwise name whose judgment decides it. Leave out anything with no reader or user, or whose scenario serves none of
+the work's goals, such as a log or journal that nothing ever reads.
+
 When the design sets an application's internal structure, such as layers or ports and adapters, decide it with the
 `architecture-styles` skill.
 
@@ -304,6 +310,8 @@ Before handing the design to implementation planning, check that:
 - consequential behavior and architecture no longer require invention;
 - the "Settle System Qualities" step ran, or the design basis says why no quality target changes;
 - responsibilities, interfaces, and state or data flows agree;
+- every component, mechanism, and record the design adds passes the reader, scenario, and gain test in "Define the
+  System";
 - the reader can identify component responsibilities, follow an important scenario, and explain the major decisions;
 - names, interfaces, state transitions, and numerical claims agree across prose, diagrams, tables, and scenarios;
 - consequential invariants and prohibited behavior are settled;
