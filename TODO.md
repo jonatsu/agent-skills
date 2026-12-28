@@ -75,6 +75,17 @@ when the skill is merged, or kept under a name that covers failure handling too.
 what the audit adds: walking a reader's path through the docs, and reporting what readers cannot find or finish. Closes
 when one skill covers designing, placing, and auditing a docs set, and nothing cites the old names. Raised 2026-12-28.
 
+### Bring `interview-me` Back to Its Original Intent
+
+`clarifying-interview` gets its old name `interview-me` back. It is a fork of Matt Pocock's
+[`grilling`](https://github.com/mattpocock/skills/blob/main/skills/productivity/grilling/SKILL.md), and its intent must
+stay the same: grill the user relentlessly about a plan, decision, or idea. The fork has drifted from that. It dropped
+the word "relentlessly" in `9b41e49`, and it added a budget of 10 to 15 questions, which the original does not have. Decide
+for each addition whether it helps the grilling or softens it. The current original also asks every
+question that is ready in one numbered round, and words each one so that "yes" accepts the recommended answer. Decide
+whether to take either. Closes when the skill has its old name and states that intent, and every addition kept supports
+it. Raised 2026-12-28.
+
 ## Finish the Skill Reorganization
 
 Hold every push of `main` until agent-setup's installer paths are ready. The skills moved under `skills/` in `8b82722`,
