@@ -41,10 +41,16 @@ refactoring is done and the procedure has moved to a permanent home or been dele
 ### Widen `defining-goals` to Cover Targets
 
 The skill writes goals well, but I meant it to produce clear, reviewable goals and targets for a project or a task. Targets
-are the weak side: a project gets only a success signal, and thresholds appear only for a single agent run. Goals and
-targets can mean slightly different things from case to case, so the refactoring has to settle how the skill tells them
-apart. The new name is `define-goals-and-targets`. Closes when the skill writes both for a project and for a task, and a
-reviewer can check each target. Raised 2026-12-28.
+are the weak side: a project gets only a success signal, and thresholds appear only for a single agent run. The skill should
+tell the two apart like this:
+
+- A goal says what should become true and why it matters. It gives direction, and it can last for the whole project.
+- A target says how far, by when, and how we'll check it. It makes a goal reviewable, and it can change while the goal
+  stays the same.
+
+What this means can shift a little from case to case, so the skill needs examples from different kinds of work. The new
+name is `define-goals-and-targets`. Closes when the skill writes both for a project and for a task, and a reviewer can
+check each target. Raised 2026-12-28.
 
 ## Finish the Skill Reorganization
 
