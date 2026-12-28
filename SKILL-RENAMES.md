@@ -30,7 +30,7 @@ name, or the current one under Keep.
 | `agents-context-docs` | `agents-md-files` | `agent-context-files` | Names the files: AGENTS.md, CLAUDE.md (more descriptive) |
 | `writing-for-agents` | `agent-instruction-writing` |  | Says what is written |
 | `writing-prompts` | `prompt-writing` |  | Subject first |
-| `autopilot-run` | `unattended-agent-run` | `working-unattended` | "Autopilot" does not say what runs (tells how to work unattended) |
+| `autopilot-run` | `unattended-agent-run` | `work-unattended` | "Autopilot" does not say what runs (tells how to work unattended) |
 | `dispatching-subagents` | `subagent-delegation` |  | Subject first |
 | `session-reflect` | `session-retrospective` |  | A word people use for it |
 
