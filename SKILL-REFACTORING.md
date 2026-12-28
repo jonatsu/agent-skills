@@ -54,6 +54,12 @@ it into a skill, `AGENTS.md`, or another home. "I" and "me" are the repository's
    Before calling the skill done, search for references to anything that was renamed, moved or removed, and check that
    each affected skill was handled as agreed.
 
+## Small Fixes
+
+A fix skips this procedure when it leaves what the skill tells an agent to do unchanged, such as a typo, a broken link,
+a renamed path or an outdated version number. Make it, run `just skill-check` on the skill, and commit it on its own. A
+change to an instruction, a description or a skill's name is never a small fix. When you are unsure, ask me.
+
 ## Evaluations
 
 Compare the old text with the new text, not the new text with no skill. Follow `skill-forge`'s
