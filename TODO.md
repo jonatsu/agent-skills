@@ -48,8 +48,8 @@ entry is the working notepad for the reorganization. These steps remain:
   until then. The [transcript findings](#skill-fixes-found-by-the-transcript-review) join this step under their own
   plan.
 - Expect the placement rules in `AGENTS.md` to change more than once along the way.
-- Agree one table of skill renames, then apply it in every skill, check, and living document that cites an old name.
-  Dated records keep the old names.
+- Agree the names proposed in [SKILL-RENAMES.md](SKILL-RENAMES.md), then apply them in every skill, check, and living
+  document that cites an old name. Dated records keep the old names.
 - Give agent-setup the new group folders and names in one hand-off: its `skills/kasetto/` configs, and the example skill
   path in `agents/shared/rules/workflows.md`.
 
