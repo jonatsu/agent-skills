@@ -52,6 +52,29 @@ What this means can shift a little from case to case, so the skill needs example
 name is `define-goals-and-targets`. Closes when the skill writes both for a project and for a task, and a reviewer can
 check each target. Raised 2026-12-28.
 
+### Separate `incremental-implementation` From `implementation-planning`
+
+I'm keeping both names, but they are easy to mix up. Planning should decide the work units and their order, and
+incremental implementation should land them. The line is blurred where `incremental-implementation` also sizes slices, sets
+sub-goals for them, and schedules the final review when there is no plan. It also relies on `implementation-planning` for
+the meaning of "unit", "slice", and "follow-up". Check both skills together, and give each rule one owner. Closes when each
+description and body covers only its own half, and each skill works when it is copied alone. Raised 2026-12-28.
+
+### Decide Whether to Retire `system-design`
+
+`technical-design` keeps its name, and `system-design` may not need to be its own skill. `technical-design` already
+loads it for any design that changes load, availability, latency, data growth, or deployment structure. The alternative
+is to move its method and reference files into `technical-design`. `technical-design` is already long, and its
+description would then also have to catch questions such as "will this handle the load?". `system-capacity-design` was
+proposed as a new name, but it leaves out failure handling. The skill keeps its current name until this is decided. Closes
+when the skill is merged, or kept under a name that covers failure handling too. Raised 2026-12-28.
+
+### Merge `docs-structure-audit` Into `document-organization`
+
+`documentation-architecture` becomes `document-organization`, and `docs-structure-audit` becomes its review part. Keep
+what the audit adds: walking a reader's path through the docs, and reporting what readers cannot find or finish. Closes
+when one skill covers designing, placing, and auditing a docs set, and nothing cites the old names. Raised 2026-12-28.
+
 ## Finish the Skill Reorganization
 
 Hold every push of `main` until agent-setup's installer paths are ready. The skills moved under `skills/` in `8b82722`,

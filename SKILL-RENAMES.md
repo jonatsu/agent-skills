@@ -27,10 +27,10 @@ name, or the current one under Keep.
 | -- | -- | -- | -- |
 | `skill-forge` | `skill-writing` and `skill-review` |  | Replaced by two new skills |
 | `writing-skill-descriptions` | part of `skill-writing` |  | Merged |
-| `agents-context-docs` | `agents-md-files` |  | Names the files: AGENTS.md, CLAUDE.md |
+| `agents-context-docs` | `agents-md-files` | `agent-context-files` | Names the files: AGENTS.md, CLAUDE.md (more descriptive) |
 | `writing-for-agents` | `agent-instruction-writing` |  | Says what is written |
 | `writing-prompts` | `prompt-writing` |  | Subject first |
-| `autopilot-run` | `unattended-agent-run` |  | "Autopilot" does not say what runs |
+| `autopilot-run` | `unattended-agent-run` | `working-unattended` | "Autopilot" does not say what runs (tells how to work unattended) |
 | `dispatching-subagents` | `subagent-delegation` |  | Subject first |
 | `session-reflect` | `session-retrospective` |  | A word people use for it |
 
@@ -38,10 +38,10 @@ name, or the current one under Keep.
 
 | Now | Proposed | My name | Why |
 | -- | -- | -- | -- |
-| `systematic-debugging` | `root-cause-debugging` |  | Says what it finds |
-| `test-engineering` | `test-design` |  | Easier to tell from `test-driven-development` |
+| `systematic-debugging` | `root-cause-debugging` | `root-cause-analysis` | Says what it finds (more descriptive) |
+| `test-engineering` | `test-design` | `test-engineering` | Easier to tell from `test-driven-development` (keep old name, better) |
 | `gnu-make-builds` | `gnu-makefiles` |  | Names the file you work on |
-| `mise-tools-envs-tasks` | `mise-dev-environment` |  | The name was a list |
+| `mise-tools-envs-tasks` | `mise-dev-environment` | `mise-environments` | The name was a list (shorter and covers mise tool itself too, albeit bit more vague) |
 | `bash-shell` | `bash-scripting` |  | Adds the job |
 | `posix-shell` | `posix-shell-scripting` |  | Adds the job |
 | `python-architecture` | `python-code-organization` |  | It decides where code lives |
@@ -56,12 +56,13 @@ name, or the current one under Keep.
 | `writing-documentation` | `documentation-writing` |  | Subject first |
 | `writing-readmes` | `readme-writing` |  | Subject first |
 | `writing-changelogs` | `changelog-writing` |  | Subject first |
-| `writing-developer-quickstarts` | `quickstart-writing` |  | Subject first, shorter |
-| `documentation-architecture` | `docs-organization` |  | Easier to tell from `docs-structure-audit` |
+| `writing-developer-quickstarts` | `dev-quickstart-writing` |  | Subject first, shorter (intended for developer docs) |
+| `documentation-architecture` | `docs-organization` | `document-organization` | Easier to tell from `docs-structure-audit` |
+| `docs-structure-audit` | part of `document-organization` |  | Merged as the review part of `document-organization` |
 | `docs-code-sample-standards` | `docs-code-samples` |  | Shorter |
-| `document-conversion` | `document-to-markdown` |  | Says what it converts to |
-| `markdown-rewrap-and-checks` | `markdown-format-and-check` |  | Plainer words |
-| `diagram-design` | `diagram-planning` |  | It decides which diagram to draw, and in what tool |
+| `document-conversion` | `document-to-markdown` | `document-conversion` | Says what it converts to (covers much more than converting to Markdown) |
+| `markdown-rewrap-and-checks` | `markdown-format-and-check` | `md-formatting-and-checking` | Plainer words (shortened Markdown, more descriptive) |
+| `diagram-design` | `diagram-planning` | `diagram-design` | It decides which diagram to draw, and in what tool (keep old name) |
 | `deep-research` | `in-depth-research` |  | Claude Code has a built-in `deep-research` |
 
 ### Planning, Design, and Review
@@ -69,25 +70,25 @@ name, or the current one under Keep.
 | Now | Proposed | My name | Why |
 | -- | -- | -- | -- |
 | `writing-specs` | `spec-writing` |  | Subject first |
-| `technical-design` | `design-doc-writing` |  | Says what you get, and is easier to tell from `system-design` |
+| `technical-design` | `design-doc-writing` | `technical-design` | Says what you get, and is easier to tell from `system-design` (keep old name, possibly retire system-design) |
 | `system-design` | `system-capacity-design` |  | It covers load, latency, and availability |
 | `defining-goals` | `define-goals-and-targets` |  | Verb first. The scope grows to cover targets, see `TODO.md` |
-| `clarifying-interview` | `clarify-user-intent` |  | Verb first, because subject first sounds wrong |
-| `incremental-implementation` | `implement-in-small-steps` |  | Verb first, and easier to tell from `implementation-planning` |
+| `clarifying-interview` | `clarify-user-intent` | `interview-me` | Verb first, because subject first sounds wrong (back to old naming, used so often that I need to remember it. Needs more context than fits here) |
+| `incremental-implementation` | `implement-in-small-steps` | `incremental-implementation` | Verb first, and easier to tell from `implementation-planning` (your note makes valid point. TODO needs checking with implementation-planning) |
 | `discovery-questionnaire` | `stakeholder-questionnaire` |  | Says who answers it |
 | `project-quality` | `project-quality-review` |  | Adds the job |
 | `change-review` | `code-change-review` |  | Says what kind of change |
 | `conformance-review` | `spec-conformance-review` |  | Says what the work is compared with |
-| `plan-review` | `implementation-plan-review` |  | Says what kind of plan |
+| `plan-review` | `implementation-plan-review` | `plan-review` | Says what kind of plan (used for other types than implementation plans alone) |
 
 ### Repositories, Git, and Interfaces
 
 | Now | Proposed | My name | Why |
 | -- | -- | -- | -- |
-| `common-repo-documents` | `repo-community-files` |  | GitHub's term for CONTRIBUTING, SECURITY, and similar files |
-| `work-tracking-docs` | `todo-and-backlog-tracking` |  | Names what is tracked |
+| `common-repo-documents` | `repo-community-files` | `repo-community-docs` | GitHub's term for CONTRIBUTING, SECURITY, and similar files |
+| `work-tracking-docs` | `todo-and-backlog-tracking` | `repo-work-tracking` | Names what is tracked (names the job better) |
 | `using-git-worktrees` | `git-worktrees` |  | Subject alone is enough |
-| `cli-ui-ux` | `cli-design` |  | Plainer |
+| `cli-ui-ux` | `cli-design` | `cli-ux-design` | Plainer (focuses on designing CLIs with UX in mind) |
 | `accessibility-engineering` | `ui-accessibility` |  | Says what it applies to |
 | `usability-engineering` | `ui-usability` |  | Pairs with `ui-accessibility` |
 
@@ -104,21 +105,21 @@ name, or the current one under Keep.
 
 | Now | Proposed | My name | Why |
 | -- | -- | -- | -- |
-| `aarch64-assembly` | `arm64-assembly-reading` |  | Adds the job, and shows the difference from 32-bit |
-| `arm-assembly` | `arm32-assembly-reading` |  | The same |
+| `aarch64-assembly` | `arm64-assembly-reading` | `arm64-assembly` | Adds the job, and shows the difference from 32-bit ("reading" limits scope) |
+| `arm-assembly` | `arm32-assembly-reading` | `arm-assembly` | The same ("reading" limits scope, commonly understood that arm == arm32) |
 | `anti-reversing-techniques` | `binary-protection-bypass` |  | The old name sounds like the opposite job |
 | `binary-analysis-patterns` | `disassembly-analysis` |  | Names what is read |
 | `bytecode-vm-reverse-engineering` | `custom-bytecode-analysis` |  | Shorter |
 | `crypto-analysis` | `binary-crypto-analysis` |  | Alone, it could mean cryptocurrency |
-| `reverse-engineering-methodology` | `reverse-engineering-planning` |  | Plainer |
+| `reverse-engineering-methodology` | `reverse-engineering-planning` | `reverse-engineering-methods` | Plainer (more descriptive) |
 | `symbolic-execution-tools` | `symbolic-execution` |  | Shorter |
 
 ## Names I Am Least Sure About
 
 - `repo-community-files`: a reader who does not know GitHub's term may still wonder. `contributing-and-policy-files` is
-  clearer and longer.
-- `system-capacity-design`: it leaves out failure handling, which the skill also covers.
-- `test-design`: the skill also writes and runs the tests.
+  clearer and longer. Checked
+- `system-capacity-design`: it leaves out failure handling, which the skill also covers. Needs reconsideration
+- `test-design`: the skill also writes and runs the tests. OK
 - `docs-organization` and `docs-structure-audit`: the new name helps, but the two skills cover close subjects. They may
   be better as one skill.
 
@@ -160,7 +161,6 @@ name, or the current one under Keep.
 
 | Now | My name |
 | -- | -- |
-| `docs-structure-audit` |  |
 | `plain-language-writing` |  |
 | `drawio-diagrams` |  |
 | `mermaid-diagrams` |  |
