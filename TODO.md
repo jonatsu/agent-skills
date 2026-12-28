@@ -24,7 +24,7 @@ my instructions or existing skills. These steps follow once I have approved it:
 - Use clean runs of both agents for the drafts and the reviews, and keep `skill-forge` out of their sight.
 - When both skills are complete, let clean runs compare them with `skill-forge`. Something from the old skill comes back
   only when a reviewer can name the mistake it prevents.
-- Judge the result together, then try the new skills on one skill that needs rework.
+- Judge the result together, then try the new skills on [`defining-goals`](#widen-defining-goals-to-cover-targets).
 - Before the old skills go, move the validators that `just skill-check` and the tests use out of `skill-forge`. Update
   `AGENTS.md`, [SKILL-REFACTORING.md](SKILL-REFACTORING.md), and every skill that names an old skill.
 
