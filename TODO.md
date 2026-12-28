@@ -91,9 +91,14 @@ agents load the skill in real work.
 
 ## Skill Fixes Found by the Transcript Review
 
-Waits on a measured strategy for my instruction load, shared with my global instructions. On 2026-12-26 I reviewed my
-agent session transcripts for corrections and for mistakes the agents admitted. About 15 patterns call for changes to
-skill text. Most happen in cases the skill already covers:
+Waits on an action plan agreed with me. An agent that reaches this work stops and drafts that plan with me first,
+including the rules that keep the results good. It never fixes these items on the side of other work, because such fixes
+have had to be redone. Once the plan is agreed, each skill's open items are checked when that skill is refactored
+(decided 2026-12-28).
+
+On 2026-12-26 I reviewed my agent session transcripts for corrections and for mistakes the agents admitted. About 15
+patterns call for changes to skill text, and most of them are still open. Most happen in cases the skill already
+covers:
 
 - procedures a first-time reader cannot follow (`writing-documentation`);
 - commit messages that ignore the repository's format (`git-commits-and-recovery`);
@@ -102,9 +107,10 @@ skill text. Most happen in cases the skill already covers:
 - slow, repeated verification loops during implementation and hardware bring-up, where the fix may belong in
   `systematic-debugging` or my global instructions rather than `test-engineering`.
 
-They wait because adding more of the same wording grows the instruction load without fixing the failures. Small
-preference fixes land as they come. The full list, with counts and suggested fixes, is in my private notes outside
-this repository. Done when each item has landed, been declined, or been folded into that strategy.
+The plan has to answer two known problems. Adding more of the same wording grows the instruction load without fixing the
+failures, and no harness yet measures whether a change helps. The full list, with counts and suggested fixes, is in my
+private notes outside this repository, filed under the skill names in use on 2026-12-26. Done when each item has landed
+or been declined.
 
 ## Pre-commit Stash Wipes Parallel Subagents' Edits
 
