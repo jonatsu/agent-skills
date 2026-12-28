@@ -9,26 +9,79 @@ it into a skill, `AGENTS.md`, or another home. "I" and "me" are the repository's
    for improvement, and pushing back when you think we are going to wrong direction. Key part here is to verify that each
    others' arguments "hold water" so to speak, and to confirm that we share intent for the direction of changes. When you
    feel like we are done, you ask me to confirm if a shared understanding is reached, and I either confirm or say what to
-   change. This step is not done until I confirm we have a shared understanding.
+   change. This step is not done until I confirm we have a shared understanding. The understanding names which behaviours
+   must improve and which must survive, because the evaluation cases come from them.
 
 2. You show me a draft here in this session output about the changes you propose we make along with summary of how the
    purpose and meaning of the skill changes. Then I review the draft and either confirm or say what to change. This step
-   is not done until I confirm that the draft is good to proceed.
+   is not done until I confirm that the draft is good to proceed. The draft includes the evaluation cases, so I approve
+   them together with the text.
 
 3. After draft is confirmed, you call Codex to review it. It is critically important that Codex also knows the intent and
    shared understanding from step 1, so you need to give that with the review brief. Codex will also need that for all
-   reviews it does on this process, so keep it safe per skill when we work this process.
+   reviews it does on this process, so keep it safe per skill when we work this process. Codex reviews the evaluation
+   cases along with the draft.
 
 4. After Codex review, you summarize the findings and elaborate what fixes you picked and declined based on your
    judgement. For findings that you feel medium confidence about, you show them to me to make my calls on whether to take
    the items or drop them. This step is not complete until all findings are either picked, picked with changes or
    dropped.
 
-5. You write the edits to the skill. After the edits are done, you call another Codex review giving the intent and shared
+5. You run the evaluation cases on the old text, then write the edits to the skill and run the same cases on the new text,
+   as [Evaluations](#evaluations) says. After the edits are done, you call another Codex review giving the intent and shared
    understanding, the summary of changes we agreed on on step 4 and where the original Codex review output file from step
    3 is, and then ask it to review the edited skill.
 
 6. After Codex reviews completes, we review the findings same as in step 3. This step is not complete until all findings
-   are either picked, picked with changes or dropped.
+   are either picked, picked with changes or dropped. We go through the evaluation results together with Codex's findings.
 
-7. You write the final skill based on output from step 6.
+7. You write the final skill based on output from step 6, then rerun the cases that the last fixes affect. The skill is
+   done when the agreed improvements show and no behaviour that had to survive got worse.
+
+## Evaluations
+
+Compare the old text with the new text, not the new text with no skill. Follow `skill-forge`'s
+`references/full-evaluation.md` for the method and [docs/evaluations/README.md](docs/evaluations/README.md) for running
+one here. These points apply to every refactoring:
+
+- **Cases:** write one for each behaviour that must improve or survive, as a realistic request with a small sample project
+  and a list of checkable outcomes. Save them in the skill's `evals/behavior.json`, with sample files in
+  `evals/fixtures/`. Supply every file the request mentions, because a run without them only asks for them.
+- **Old text first:** run it before editing. When it already passes a case meant to show an improvement, sharpen the case
+  or drop the change. A changed case or draft comes back to me before the edits.
+- **Runs:** use a new headless Claude session and a fresh workspace for each run, normally three runs per case and version,
+  and tell me the total count before starting. Name the skill in the request, and confirm in the trace that it loaded.
+  Allow the tools the outcomes need, because a blocked tool fails both versions alike.
+- **Grading:** shuffle the answers and hide the version and skill names, then have a separate grader mark each outcome
+  met, partial, or missed with its evidence. Read the answers as well as the scores, and treat a small difference as noise.
+- **Description:** when it changes, also test whether the skill loads when it should and stays unloaded when it should
+  not. Leave the skill's name out of those requests.
+- **Record:** write one under `docs/evaluations/` only when a later decision will cite it. Otherwise the results go in the
+  commit message.
+
+The runner scripts under `docs/evaluations/` were each written for one round, and some have the old folder paths built in.
+Adapt one before its first use here.
+
+## Working Files
+
+Keep each skill's working files in its own folder:
+
+```text
+.scratch/skill-refactoring/<skill>/
+  intent.md             shared understanding from step 1, given to Codex in every review
+  draft.md              the draft confirmed in step 2
+  1-draft-brief.md      what Codex was asked in step 3
+  1-draft-review.md     Codex's answer
+  1-decisions.md        each finding: picked, changed, or dropped, and why
+  2-edit-brief.md       the same three files for the edited skill, steps 5 and 6
+  2-edit-review.md
+  2-decisions.md
+  tests/                evaluation output from the old and new text
+```
+
+A further review round continues the numbering with `3-`. Codex runs read-only and gets the exact paths to read.
+
+Git does not track this folder, so its loss must not cost us the work. When I confirm step 1, put a short version of the
+intent that is safe to publish, the starting commit, and the current step in the skill's `TODO.md` entry, and update the
+step as we go. When the skill is done, put the reasons for the changes in the commit message, then delete the entry and
+the folder.
