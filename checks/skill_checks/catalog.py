@@ -47,9 +47,8 @@ def discover_skill_sources(
 ) -> tuple[SkillSource, ...]:
     """Return named or default-discovered skills in deterministic path order.
 
-    Default discovery covers every deployable group: `<domain>/` and its nested groups at any depth,
-    including a directory named for one agent. Explicit names bypass the exclusions and resolve from the
-    caller's working directory.
+    Default discovery covers every deployable skill at any depth under the root, outside the excluded
+    directories. Explicit names bypass the exclusions and resolve from the caller's working directory.
 
     Raises:
         SkillCatalogError: If a named directory is invalid or default discovery is empty.

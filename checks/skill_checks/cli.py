@@ -64,9 +64,9 @@ def build_parser() -> argparse.ArgumentParser:
     commands.add_parser("names", help="fail when two deployable skills share a name").set_defaults(
         handler=_rooted(_run_names)
     )
-    commands.add_parser("groups", help="fail when the README group table and the skill groups disagree").set_defaults(
-        handler=_rooted(_run_groups)
-    )
+    commands.add_parser(
+        "groups", help="fail when the README group table and the skill groups disagree, or a skill is in no group"
+    ).set_defaults(handler=_rooted(_run_groups))
     commands.add_parser("script-tests", help="fail when a bundled script has no test").set_defaults(
         handler=_rooted(_run_script_tests)
     )

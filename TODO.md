@@ -21,7 +21,7 @@ does not count as a skill's next change.
 - development: `c-cpp-style`, `rust-async`, `rust-error-handling`, `rust-style`, `rust-unix-processes`;
 - embedded Linux: `linux-kernel-development`, `linux-userspace-device-access`;
 - engineering: `architecture-styles`, `system-design`;
-- reverse engineering: every skill in `reverse-engineering/`;
+- reverse engineering: every skill in `skills/reverse-engineering/`;
 - writing: `markdown-rewrap-and-checks`;
 - other: `age-encryption`, `deep-research`, `sops-secrets`.
 
@@ -132,7 +132,7 @@ On 2026-12-13, an upgrade command in one of my projects refused its normal case:
 between the device and the desired configuration, but an upgrade normally runs because that configuration has
 changed. Every review had checked the code against the design, and none checked the design against the system's
 realistic state when the command runs. That project's instructions now require such a walk. Consider making it
-a step of `review/architecture-review` (and perhaps `change-review`): walk each command or flow through its
+a step of `skills/review/architecture-review` (and perhaps `change-review`): walk each command or flow through its
 realistic preconditions, such as pending changes, version skew between components, an interrupt, and a rollback, and
 judge whether the design's rules serve the normal case. Closes when the skill carries the step, or I decide the
 repository rule is enough.
@@ -142,7 +142,7 @@ repository rule is enough.
 A Codex co-review on 2026-12-08 said long `parallel:matrix` values, such as image digests, can push a GitLab job name
 past a 255-character limit and stop pipeline creation. The only 255-character limit found in the GitLab CI YAML
 reference was for `workflow:name`, not job names. Confirm a job-name limit in the GitLab docs or by a test pipeline,
-then add it to the matrix bullet in `ci-cd/ci-cd-pipelines/references/gitlab-ci.md`, or drop this entry.
+then add it to the matrix bullet in `skills/ci-cd/ci-cd-pipelines/references/gitlab-ci.md`, or drop this entry.
 
 ## Decide Branch Protection for `main`
 
@@ -186,7 +186,7 @@ The run-heavy records in `docs/evaluations/` (`cli-ux-skills`, `define-goal-proj
 
 ### Reverse-Engineering Set
 
-The `reverse-engineering/` group has no `evals/` folder, and its client discovery and model behavior were never
+The `skills/reverse-engineering/` group has no `evals/` folder, and its client discovery and model behavior were never
 measured. Its native tools (Ghidra with its MCP server, radare2, TShark, Volatility, angr, Z3, and Triton) were not
 installed when the group was reviewed on 2026-10-18, so their paths never ran. Smoke-test each with a disposable
 program and synthetic input before a live target. agent-setup's installer does not deploy the group yet.
@@ -241,17 +241,17 @@ Raised 2026-10-11.
 
 ### `usability-engineering` Eval Gaps
 
-Add a case to `ui-ux-design/usability-engineering` for reviewing a recent interface change. Run the current cases
+Add a case to `skills/ui-ux-design/usability-engineering` for reviewing a recent interface change. Run the current cases
 with at least two repetitions per model. The recorded evaluation ran once per model on one client.
 
 ### `accessibility-engineering` Eval Gaps
 
-The `ui-ux-design/accessibility-engineering` evaluation has no case for review mode, the quick check and its 300-word
-cap, a target the user sets at AAA, a document or native app under EN 301 549 clauses 10 and 11, or a clean page where
-the agent finds no failure and must still refuse to write "conforms". It ran once per model on one client. Add a case
-for each, such as a review of a diff that adds a sticky header and a 20-pixel icon button, and rerun with at least two
-repetitions. The description has no trigger for contrast, alt text, ARIA, or a procurement conformance report (VPAT);
-add one only if a trigger evaluation shows misses.
+The `skills/ui-ux-design/accessibility-engineering` evaluation has no case for review mode, the quick check and its
+300-word cap, a target the user sets at AAA, a document or native app under EN 301 549 clauses 10 and 11, or a clean
+page where the agent finds no failure and must still refuse to write "conforms". It ran once per model on one client.
+Add a case for each, such as a review of a diff that adds a sticky header and a 20-pixel icon button, and rerun with at
+least two repetitions. The description has no trigger for contrast, alt text, ARIA, or a procurement conformance report
+(VPAT); add one only if a trigger evaluation shows misses.
 
 ## Re-review the Retired Brooks Skills
 
@@ -279,9 +279,9 @@ that write individual documents, design or audit the documentation set, and revi
   A consistent mix of organization by subject and by document type can work. Check whether a system design, a
   guide to running a debug image on a platform, development environment setup, and an architecture overview with
   diagrams are easy to find for their respective tasks. Agents have reached for the fallback tree too early.
-  Reuse the [placement evaluation](documentation/documentation-architecture/evals/behavior.json) to check that behavior.
-  See the [documentation skills restructure](#finish-the-documentation-skills-restructure) for applying the same
-  navigation and ownership principles to people and agents.
+  Reuse the [placement evaluation](skills/documentation/documentation-architecture/evals/behavior.json) to check that
+  behavior. See the [documentation skills restructure](#finish-the-documentation-skills-restructure) for applying the
+  same navigation and ownership principles to people and agents.
 - **Keep the skills and their output focused.** `writing-documentation` has grown long and hard to apply.
   Check whether agents find the rules they need. Check the resulting docs for plain language, easy-to-find facts,
   figures and commands, and prose that earns its space. Cut jargon that obscures meaning, buzzwords, filler, and
@@ -309,8 +309,8 @@ procedure and an agent from `AGENTS.md` to the guidance for the same task. Raise
 
 ## Refresh the PlantUML Image Pins
 
-`diagrams/plantuml-diagrams/container/Dockerfile` pins the Temurin base image digest, the Ubuntu snapshot date, and
-the PlantUML and Graphviz releases with their SHA-256 values. Nothing bumps them, so the image never gets the base
+`skills/diagrams/plantuml-diagrams/container/Dockerfile` pins the Temurin base image digest, the Ubuntu snapshot date,
+and the PlantUML and Graphviz releases with their SHA-256 values. Nothing bumps them, so the image never gets the base
 image's or Ubuntu's security fixes. Rendering runs with networking off, which keeps that risk small, but it grows with
 age. Graphviz 16.x was already out when 14.0.1 was pinned. A bump makes every committed SVG stale, so it costs each
 project a rerender; the skill's `README.md` gives the steps. Check the pins every six months, or sooner when a security
@@ -319,10 +319,10 @@ checker's tests and a real render pass. Raised 2026-12-25.
 
 ## `autopilot-run` Close-Out Needs an Armed Eval Case
 
-`agent-workflows/autopilot-run` now keeps the run ledger in an ignored, timestamped working file and empties it
-into commits and the TODO ledger at the end of the run. Its only eval case grades the handover, before the goal is
-armed, so nothing yet shows a real run moving open items into TODO, running the closing evidence after that commit,
-and deleting the ledger. Add a case that arms the goal over a short list with one item that must be parked, and
+`skills/agents/agent-workflows/autopilot-run` now keeps the run ledger in an ignored, timestamped working file and
+empties it into commits and the TODO ledger at the end of the run. Its only eval case grades the handover, before the
+goal is armed, so nothing yet shows a real run moving open items into TODO, running the closing evidence after that
+commit, and deleting the ledger. Add a case that arms the goal over a short list with one item that must be parked, and
 grade the close-out from the trace and the repository afterwards. Each run is a whole unattended run, so it needs
 the cost stated before it starts. Closes when the case exists in `evals/behavior.json` and one run of it is graded.
 Raised 2026-12-25.
@@ -330,10 +330,10 @@ Raised 2026-12-25.
 ## Add an Installer README to Each Skill That Needs One
 
 `AGENTS.md` now asks for a `README.md` beside `SKILL.md` whenever a skill's installer needs notes that `SKILL.md`
-does not carry, shaped as the Skill READMEs section of `docs/skill-conventions.md` says. The skills in `diagrams/`
-that run outside tools have one. Most other skills that run an outside tool name it with no tested version, such as
-`sops-secrets`, `age-encryption`, and the Nix and Yocto skills, and someone copying one finds a version mismatch only
-when a command fails. Review every skill: add a README where a tool, version,
+does not carry, shaped as the Skill READMEs section of `docs/skill-conventions.md` says. The skills in
+`skills/diagrams/` that run outside tools have one. Most other skills that run an outside tool name it with no tested
+version, such as `sops-secrets`, `age-encryption`, and the Nix and Yocto skills, and someone copying one finds a version
+mismatch only when a command fails. Review every skill: add a README where a tool, version,
 rejected tool, or install caveat needs recording, and move any rejected tool now recorded only under `docs/` into its
 skill's README. Closes when every skill whose commands run an outside tool has a README naming the tool, and no
 rejected tool is recorded only outside a skill. Raised 2026-12-25.
@@ -443,7 +443,7 @@ from Cadence's ISA reference and Espressif's ESP-IDF. Write one when a firmware 
 
 ### `tui-ui-ux`, Beside `cli-ui-ux`
 
-Build `tui-ui-ux` beside `ui-ux-design/cli-ui-ux` for full-screen terminal interfaces: layout, keybindings,
+Build `tui-ui-ux` beside `skills/ui-ux-design/cli-ui-ux` for full-screen terminal interfaces: layout, keybindings,
 focus, resizing, redraw, screen-reader behaviour, and a TUI review order. `cli-ui-ux` covers one-shot commands
 and inline prompts and states full-screen interfaces as out of scope, because they need a different checklist.
 Decided by the user on 2026-11-07 while designing `cli-ui-ux`.
@@ -475,7 +475,7 @@ tokens, and component states across themes. `usability-engineering` and `accessi
 and WCAG, but not tokens or typography, and the designer lane in agent-setup loads only those two. Little web or GUI
 work has needed it so far (decided 2026-12-07), so it waits for a real task, which also supplies the control runs. A
 starting idea is the old Oh-My-Pi 15 designer's method, whose only copy is gone: a token-first procedure, explicit
-states, and a list of generated-looking patterns to avoid. Done when the skill exists in `ui-ux-design/` and the
+states, and a list of generated-looking patterns to avoid. Done when the skill exists in `skills/ui-ux-design/` and the
 designer lane loads it.
 
 ### AI-Output Verification
@@ -490,8 +490,8 @@ one independently.
 
 ### Session Backtrace
 
-Build `session-backtrace` in `agent-workflows/`: on request ("where are we", "bt"), rebuild the session's task
-stack from its full transcript rather than from the compaction summary, and draw it as a stack with done,
+Build `session-backtrace` in `skills/agents/agent-workflows/`: on request ("where are we", "bt"), rebuild the session's
+task stack from its full transcript rather than from the compaction summary, and draw it as a stack with done,
 current, and remaining steps. Feasibility was assessed on 2026-09-30 and deferred by the user. It is a check on
 the task-list, checkpoint, and working-notes rules, and the recovery when a session did not keep them.
 
@@ -533,7 +533,8 @@ sources, record provenance, and decide whether the source overlaps an existing s
 - [wshobson/conductor](https://github.com/wshobson/agents/tree/main/plugins/conductor): inspect as a plugin,
   including agent definitions and commands Kasetto would not deploy as skills.
 - [mkobit/chezmoi-skills](https://github.com/mkobit/chezmoi-skills): compare against our
-  `developer-environment/chezmoi-dotfiles` skill for coverage gaps and better patterns worth writing independently.
+  `skills/developer-environment/chezmoi-dotfiles` skill for coverage gaps and better patterns worth writing
+  independently.
 - [a5c-ai/babysitter](https://github.com/a5c-ai/babysitter): research the `graph` fields in its skills'
   frontmatter and whether our skills should adopt something like them. The user flagged them on 2026-09-30,
   handing over [`jtag-swd-debug`](https://github.com/a5c-ai/babysitter/tree/main/library/specializations/embedded-systems/skills/jtag-swd-debug)
@@ -567,10 +568,10 @@ sources, record provenance, and decide whether the source overlaps an existing s
 
 Decide which skills should also work on Windows. Most skills here target Linux only, and the user needs Windows support
 for some of them later (stated 2026-11-23); macOS is out of scope, because the user does not use it. No skill has been
-assessed yet, and which ones need Windows is unknown. `secrets-and-encryption/hardware-security-keys` is partly laid out
-for the addition: its YubiKey, Nitrokey 3, and OnlyKey references keep their operating-system facts under a `## Linux`
-heading, so a `## Windows` section can sit beside it, while the vendor CLIs that run on both stay in the shared
-sections. Its `compatibility` field says Linux and would change with that section.
+assessed yet, and which ones need Windows is unknown. `skills/secrets-and-encryption/hardware-security-keys` is partly
+laid out for the addition: its YubiKey, Nitrokey 3, and OnlyKey references keep their operating-system facts under a
+`## Linux` heading, so a `## Windows` section can sit beside it, while the vendor CLIs that run on both stay in the
+shared sections. Its `compatibility` field says Linux and would change with that section.
 
 ## Deferred Engineering Pipeline Designs
 

@@ -47,8 +47,8 @@ This repository is public.
 Read the focused source before acting:
 
 - `README.md` describes the layout and how the skills are used.
-- `engineering-pipeline/README.md` states the intended flow of the core engineering skills, from idea to verified work.
-  Read it before changing a pipeline skill's handoff or scope.
+- `skills/engineering-pipeline/README.md` states the intended flow of the core engineering skills, from idea to verified
+  work. Read it before changing a pipeline skill's handoff or scope.
 - `archived/README.md` on the `archived` branch defines the archive procedure, and its "Review is deferred" rows
   record which reviews are still outstanding.
 - `TODO.md` holds the skill backlog and unevaluated candidate sources.
@@ -73,8 +73,8 @@ uv run --frozen skill-checks --help   # each single check over the whole tree, s
 
 ## Layout
 
-- Each root directory named for a subject, such as `engineering-pipeline/`, `python/`, or `documentation/`, is a
-  skill group with one folder per skill.
+- `skills/` holds every skill, one folder per skill inside a group named for its subject, such as `skills/nix/`.
+  Related groups can share a parent folder, as in `skills/programming-languages/python/`.
 - `checks/` holds the validators and checks behind `just check`, with their tests; `tests/` holds the tests for
   scripts bundled inside skills.
 - `docs/` holds dated evaluations, reviews, and research, the findings, and `docs/skill-conventions.md`; see
@@ -112,14 +112,15 @@ often, and agents act on these documents. Keep every change passing these checks
   addressed to the agent.
 - **Weigh a rename against its readers.** Other skills and this repository's documents cite a skill by name.
   Rename only when the old name misleads, in its own commit, and update every reference here in that commit.
-- **By coupling.** Agent-agnostic skills go in a subject group at the root. A skill that works with only one agent,
-  because it is about that agent's own files or features, goes in a directory named for that agent.
+- **By coupling.** Agent-agnostic skills go in a subject group under `skills/`. A skill that works with only one
+  agent, because it is about that agent's own files or features, goes in a directory named for that agent.
 - **Then by subject.** A skill that fits two subjects goes where a reader would look first. **A skill name must
   stay unique across every group**; `just check` fails on a duplicate, because agents receive every skill flat.
 - **Name a group for its subject,** the area its skills work in, in words that say what that is, such as
-  `embedded-linux`, `version-control`, or `documentation`. Groups sit one level under the root, one subject each.
-  A skill that fits no group starts a new one, because a catch-all such as `tools/` or `utilities/` hides what
-  its skills do.
+  `embedded-linux`, `version-control`, or `documentation`. Each group covers one subject and sits directly under
+  `skills/`, or one level deeper in a parent folder when at least two groups share that parent's subject. A folder
+  holds either skills or groups, never both. A skill that fits no group starts a new one, because a catch-all such as
+  `tools/` or `utilities/` hides what its skills do.
 - **Never by how it is loaded.** Whether an agent lists a skill in every session, loads it on demand, or loads it
   only when the user asks is the installer's choice, made by skill name. No directory or file here encodes it: a
   skill sets no invocation control, such as Claude Code's `disable-model-invocation` or a Codex
