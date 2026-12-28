@@ -35,8 +35,10 @@ it into a skill, `AGENTS.md`, or another home. "I" and "me" are the repository's
 6. After Codex reviews completes, we review the findings same as in step 3. This step is not complete until all findings
    are either picked, picked with changes or dropped. We go through the evaluation results together with Codex's findings.
 
-7. You write the final skill based on output from step 6, then rerun the cases that the last fixes affect. The skill is
-   done when the agreed improvements show and no behaviour that had to survive got worse.
+7. You write the final skill based on output from step 6, then rerun the cases that the last fixes affect. When those fixes
+   change what the skill tells an agent to do, you also call another Codex review of them, and we handle its findings as
+   before. Fixes that only change wording skip that review. The skill is done when no finding is left open, the agreed
+   improvements show, and no behaviour that had to survive got worse.
 
 ## Evaluations
 
