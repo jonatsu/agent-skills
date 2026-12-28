@@ -22,6 +22,11 @@ it into a skill, `AGENTS.md`, or another home. "I" and "me" are the repository's
    reviews it does on this process, so keep it safe per skill when we work this process. Codex reviews the evaluation
    cases along with the draft.
 
+   Give Codex the intent as what the skill must achieve, not as proof that the draft is right. Ask it to look for where
+   the draft fails that intent, what the old text did that the new one loses, and which instructions an agent could
+   misread. Ask for the evidence behind each finding, and tell it that finding nothing is a valid answer. Leave out your
+   own doubts and expected findings, and tell me about them instead. The reviews in steps 5 and 7 follow the same rules.
+
 4. After Codex review, you summarize the findings and elaborate what fixes you picked and declined based on your
    judgement. You decide the findings you are highly confident about, and list each one with your decision and the reason,
    so I can overrule it. For findings that you feel medium or low confidence about, you show them to me to make my calls
