@@ -157,6 +157,23 @@ including a Dependabot one, can merge before CI passes. Decide whether to requir
 block force-pushes to `main`. Raised by the 2026-12-05 checker audit; I chose to decide it separately. Closes when a
 ruleset exists or the decision not to add one is recorded here.
 
+## Decide the Future of the Rust Examples Check
+
+The `rust-examples` check builds, lints, and runs the 25 Rust examples in the skills. I suspect it has outlived its
+purpose. A review on 2026-12-28 found no example defect that the Git history or a failed CI run credits to it, though a
+defect fixed before its commit leaves no trace. The examples have not changed since 2026-11-28. A run takes about half a
+second when nothing changed, and about 38 seconds in CI without a cache.
+
+The upkeep costs more than the runs. Ten of the 48 Dependabot pull requests were for its host package,
+`checks/rust_examples/`, and their merges once broke its lockfile (fixed in `1f6ebbc`). The options are:
+
+- keep it, but drop the `cargo` block from `.github/dependabot.yml` and bump the crates by hand when a Rust skill is
+  revised; a crate release that breaks an example then shows up later;
+- keep it as it is; or
+- remove it, with its host package, tests, CI cache, and the `rust` tool pin, which leaves the examples untested.
+
+Closes when I have chosen one and the change has landed.
+
 ## Risk Scan for Third-Party Skills
 
 Vet an upstream skill for risky code before adopting, adapting or re-pinning it. Raised 2026-10-10 by a
