@@ -11,6 +11,24 @@ embedded skills' campaign in `docs/evaluations/skills/2026-09-16-embedded-skill-
 below to "agent-setup" name that repository. Archived reviews still deferred are the rows marked "Review is
 deferred" in `archived/README.md` on the `archived` branch.
 
+## Finish the Skill Reorganization
+
+Hold every push of `main` until agent-setup's installer paths are ready. The skills moved under `skills/` in `8b82722`,
+and agent-setup's Kasetto configs still name the old group folders, so its next deploy after a push would fail. This
+entry is the working notepad for the reorganization. These steps remain:
+
+- Refactor some of the skills; which ones is not settled yet. `plain-language-writing` stays alone in `skills/writing/`
+  until then. The [transcript findings](#skill-fixes-found-by-the-transcript-review) join this step under their own
+  plan.
+- Expect the placement rules in `AGENTS.md` to change more than once along the way.
+- Agree one table of skill renames, then apply it in every skill, check, and living document that cites an old name.
+  Dated records keep the old names.
+- Give agent-setup the new group folders and names in one hand-off: its `skills/kasetto/` configs, and the example skill
+  path in `agents/shared/rules/workflows.md`.
+
+Closes when the refactors and renames have landed, `main` is pushed, and agent-setup deploys from the new layout.
+Raised 2026-12-28.
+
 ## Description and Prose Pass Ledger
 
 Every skill gets two passes: `writing-skill-descriptions` on its description, and `writing-for-agents` over the
