@@ -1,0 +1,15 @@
+# Refunds
+
+Subtract a refund in the month when it was paid back, which is the `date` inside `refund`, not the date of the order. So a
+report for March includes a March refund of a February order, and leaves out an April refund of a March order. Subtract it
+from the region of its order.
+
+An order that was refunded in full still counts as an order in the month of its order date.
+
+List every refund over 500 € that was paid back in the report month. Put the list between the table and the `Checked` line:
+
+```markdown
+## Large refunds
+
+- <order id>: <amount>, approved by <approver>
+```

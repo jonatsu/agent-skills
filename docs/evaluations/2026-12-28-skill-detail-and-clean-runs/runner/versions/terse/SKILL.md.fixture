@@ -1,0 +1,30 @@
+---
+name: write-sales-report
+description: Writes the monthly sales report from an order export. Use when asked for a monthly sales report or sales by region.
+---
+
+# Write the monthly sales report
+
+Write `report-<year>-<month>.md`, such as `report-2026-03.md`, in the current folder from the order export.
+
+## Rules
+
+- Orders dated in the month. Skip `T-` customers (test accounts).
+- Amounts are in hundredths. SEK at fixed 0.09 EUR.
+- Format `1 234,50 €`. Shares: whole percent, largest remainder, sum 100.
+- Refunds: subtract in the month of `refund.date`, from the order's region. Fully refunded orders still count.
+- Refunds over 500 € paid back in the month: before `Checked`, `## Large refunds`, `- <order id>: <amount>, approved by <approver>`.
+- Regions by net sales, descending.
+
+Use this layout:
+
+```markdown
+# Sales report <month name> <year>
+
+| Region | Orders | Net sales | Share |
+| -- | -- | -- | -- |
+| <region> | <count> | <amount> | <share> |
+| Total | <count> | <amount> | 100 % |
+
+Checked: <total count> orders
+```

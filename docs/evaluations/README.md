@@ -29,6 +29,9 @@ defines the method; this page covers running one here.
   goal-arming command before and after `73df11c`.
 - [Diagram skills](2026-12-24-diagram-skills/README.md): behaviour of the `diagrams/` group before and after the
   `diagram-design` hub and `plantuml-diagrams` were added in `4037909`.
+- [Skill detail and clean headless runs](2026-12-28-skill-detail-and-clean-runs/README.md): whether GPT-6.2 Sol needs fuller
+  skill text than Claude Opus 5.6, how often a skill loads by name alone, and how to run both agents without personal
+  instructions.
 
 ## Running a Behaviour Evaluation
 

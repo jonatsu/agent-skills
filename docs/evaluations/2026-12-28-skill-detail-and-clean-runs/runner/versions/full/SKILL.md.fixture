@@ -1,0 +1,59 @@
+---
+name: write-sales-report
+description: Writes the monthly sales report from an order export. Use when asked for a monthly sales report or sales by region.
+---
+
+# Write the monthly sales report
+
+Write `report-<year>-<month>.md`, such as `report-2026-03.md`, in the current folder from the order export.
+
+## Steps
+
+1. Select the orders dated in the report month. Leave out customers whose ID starts with `T-`, because they are internal test
+   accounts.
+2. Count the orders and add up the net sales for each region.
+3. Sort the regions by net sales, highest first, and write the report.
+
+## Amounts and shares
+
+The export stores every amount in hundredths of its currency, so `123450` means 1234.50. Convert orders in Swedish kronor
+(`SEK`) to euros with the fixed house rate, 1 SEK = 0.09 EUR. Do not look up a market rate, because finance books every order
+at the house rate.
+
+Write amounts in euros with a space between thousands, a decimal comma, two decimals, and the euro sign after a space.
+For example, `123450` becomes `1 234,50 €`.
+
+Write each region's share of the net total as a whole percentage, such as `42 %`. The shares must add up to exactly 100.
+Round every share down first. Then add one point at a time to the regions with the largest cut-off fractions until the sum is
+100. For example, 33.4, 33.4 and 33.2 become 34, 33 and 33.
+
+## Refunds
+
+Subtract a refund in the month when it was paid back, which is the `date` inside `refund`, not the date of the order. So a
+report for March includes a March refund of a February order, and leaves out an April refund of a March order. Subtract it
+from the region of its order.
+
+An order that was refunded in full still counts as an order in the month of its order date.
+
+List every refund over 500 € that was paid back in the report month. Put the list between the table and the `Checked` line:
+
+```markdown
+## Large refunds
+
+- <order id>: <amount>, approved by <approver>
+```
+
+## Layout
+
+Use this layout:
+
+```markdown
+# Sales report <month name> <year>
+
+| Region | Orders | Net sales | Share |
+| -- | -- | -- | -- |
+| <region> | <count> | <amount> | <share> |
+| Total | <count> | <amount> | 100 % |
+
+Checked: <total count> orders
+```

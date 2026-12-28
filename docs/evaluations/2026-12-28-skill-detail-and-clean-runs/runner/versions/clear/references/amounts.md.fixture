@@ -1,0 +1,12 @@
+# Amounts and shares
+
+The export stores every amount in hundredths of its currency, so `123450` means 1234.50. Convert orders in Swedish kronor
+(`SEK`) to euros with the fixed house rate, 1 SEK = 0.09 EUR. Do not look up a market rate, because finance books every order
+at the house rate.
+
+Write amounts in euros with a space between thousands, a decimal comma, two decimals, and the euro sign after a space.
+For example, `123450` becomes `1 234,50 €`.
+
+Write each region's share of the net total as a whole percentage, such as `42 %`. The shares must add up to exactly 100.
+Round every share down first. Then add one point at a time to the regions with the largest cut-off fractions until the sum is
+100. For example, 33.4, 33.4 and 33.2 become 34, 33 and 33.

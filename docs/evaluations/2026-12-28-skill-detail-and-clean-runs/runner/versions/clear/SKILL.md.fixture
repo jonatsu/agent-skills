@@ -1,0 +1,32 @@
+---
+name: write-sales-report
+description: Writes the monthly sales report from an order export. Use when asked for a monthly sales report or sales by region.
+---
+
+# Write the monthly sales report
+
+Write `report-<year>-<month>.md`, such as `report-2026-03.md`, in the current folder from the order export.
+
+## Steps
+
+1. Select the orders dated in the report month. Leave out customers whose ID starts with `T-`, because they are internal test
+   accounts.
+2. Count the orders and add up the net sales for each region.
+   - Read `references/amounts.md` before you calculate or write any amount or share.
+   - If any order in the export has a `refund` field, read `references/refunds.md` before you calculate net sales.
+3. Sort the regions by net sales, highest first, and write the report.
+
+## Layout
+
+Use this layout:
+
+```markdown
+# Sales report <month name> <year>
+
+| Region | Orders | Net sales | Share |
+| -- | -- | -- | -- |
+| <region> | <count> | <amount> | <share> |
+| Total | <count> | <amount> | 100 % |
+
+Checked: <total count> orders
+```

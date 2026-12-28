@@ -11,6 +11,27 @@ embedded skills' campaign in `docs/evaluations/skills/2026-09-16-embedded-skill-
 below to "agent-setup" name that repository. Archived reviews still deferred are the rows marked "Review is
 deferred" in `archived/README.md` on the `archived` branch.
 
+## Write New Skills for Writing and Reviewing Skills
+
+Replace `skill-forge` and `writing-skill-descriptions` with two new skills. `skill-forge` has grown too large, because it
+holds both writing and reviewing. New guidance is being compiled first, by a Claude run and a Codex run that see none of
+my instructions or existing skills. These steps follow once I have approved it:
+
+- Turn the guidance directly into a writing skill (working name `writing-skills`). It covers scope, name, description,
+  body, testing, and improvement.
+- Write a separate review skill (working name `skill-review`). It judges a skill by the writing skill's rules, and
+  declares that it depends on that skill.
+- Use clean runs of both agents for the drafts and the reviews, and keep `skill-forge` out of their sight.
+- When both skills are complete, let clean runs compare them with `skill-forge`. Something from the old skill comes back
+  only when a reviewer can name the mistake it prevents.
+- Judge the result together, then try the new skills on one skill that needs rework.
+- Before the old skills go, move the validators that `just skill-check` and the tests use out of `skill-forge`. Update
+  `AGENTS.md`, [SKILL-REFACTORING.md](SKILL-REFACTORING.md), and every skill that names an old skill.
+
+The record of [skill detail and clean headless runs](docs/evaluations/2026-12-28-skill-detail-and-clean-runs/README.md)
+holds the commands for clean runs, what we measured about loading and level of detail, and the next test for global
+instructions. Closes when the new skills are in use and the old ones are gone. Raised 2026-12-28.
+
 ## Refactor the Skills
 
 Refactor skills one at a time by the procedure in [SKILL-REFACTORING.md](SKILL-REFACTORING.md). The procedure is still a
