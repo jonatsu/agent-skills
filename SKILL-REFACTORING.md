@@ -23,16 +23,18 @@ it into a skill, `AGENTS.md`, or another home. "I" and "me" are the repository's
    cases along with the draft.
 
 4. After Codex review, you summarize the findings and elaborate what fixes you picked and declined based on your
-   judgement. For findings that you feel medium confidence about, you show them to me to make my calls on whether to take
-   the items or drop them. This step is not complete until all findings are either picked, picked with changes or
-   dropped.
+   judgement. You decide the findings you are highly confident about, and list each one with your decision and the reason,
+   so I can overrule it. For findings that you feel medium or low confidence about, you show them to me to make my calls
+   on whether to take the items or drop them. Any finding that would change the shared understanding or the
+   confirmed draft comes to me too, however confident you are. This step is not complete until all findings are either
+   picked, picked with changes or dropped.
 
 5. You run the evaluation cases on the old text, then write the edits to the skill and run the same cases on the new text,
    as [Evaluations](#evaluations) says. After the edits are done, you call another Codex review giving the intent and shared
    understanding, the summary of changes we agreed on on step 4 and where the original Codex review output file from step
    3 is, and then ask it to review the edited skill.
 
-6. After Codex reviews completes, we review the findings same as in step 3. This step is not complete until all findings
+6. After Codex reviews completes, we review the findings same as in step 4. This step is not complete until all findings
    are either picked, picked with changes or dropped. We go through the evaluation results together with Codex's findings.
 
 7. You write the final skill based on output from step 6, then rerun the cases that the last fixes affect. When those fixes
