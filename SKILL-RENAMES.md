@@ -70,7 +70,7 @@ To review it, write your own name in the Proposed column, or `keep` to leave a s
 | `writing-specs` | `spec-writing` | Subject first |
 | `technical-design` | `design-doc-writing` | Says what you get, and is easier to tell from `system-design` |
 | `system-design` | `system-capacity-design` | It covers load, latency, and availability |
-| `defining-goals` | `goal-setting` | The usual phrase, and it fits both project goals and goals for one run |
+| `defining-goals` | `define-goals-and-targets` | Verb first. The scope grows to cover targets, see `TODO.md` |
 | `clarifying-interview` | `clarify-user-intent` | Verb first, because subject first sounds wrong |
 | `incremental-implementation` | `implement-in-small-steps` | Verb first, and easier to tell from `implementation-planning` |
 | `discovery-questionnaire` | `stakeholder-questionnaire` | Says who answers it |
@@ -118,7 +118,6 @@ To review it, write your own name in the Proposed column, or `keep` to leave a s
   clearer and longer.
 - `system-capacity-design`: it leaves out failure handling, which the skill also covers.
 - `test-design`: the skill also writes and runs the tests.
-- `goal-setting`: it could sound like personal goals.
 - `docs-organization` and `docs-structure-audit`: the new name helps, but the two skills cover close subjects. They may
   be better as one skill.
 

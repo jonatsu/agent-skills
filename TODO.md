@@ -38,6 +38,14 @@ Refactor skills one at a time by the procedure in [SKILL-REFACTORING.md](SKILL-R
 draft, so no refactoring starts until I have confirmed it. Which skills to refactor is not settled yet. Closes when the
 refactoring is done and the procedure has moved to a permanent home or been deleted. Raised 2026-12-28.
 
+### Widen `defining-goals` to Cover Targets
+
+The skill writes goals well, but I meant it to produce clear, reviewable goals and targets for a project or a task. Targets
+are the weak side: a project gets only a success signal, and thresholds appear only for a single agent run. Goals and
+targets can mean slightly different things from case to case, so the refactoring has to settle how the skill tells them
+apart. The new name is `define-goals-and-targets`. Closes when the skill writes both for a project and for a task, and a
+reviewer can check each target. Raised 2026-12-28.
+
 ## Finish the Skill Reorganization
 
 Hold every push of `main` until agent-setup's installer paths are ready. The skills moved under `skills/` in `8b82722`,
