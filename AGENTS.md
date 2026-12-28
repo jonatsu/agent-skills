@@ -49,6 +49,8 @@ Read the focused source before acting:
 - `README.md` describes the layout and how the skills are used.
 - `skills/engineering-pipeline/README.md` states the intended flow of the core engineering skills, from idea to verified
   work. Read it before changing a pipeline skill's handoff or scope.
+- [SKILL-REFACTORING.md](SKILL-REFACTORING.md) sets the procedure for refactoring a skill. Read it before starting or
+  resuming one. The file is temporary and goes away or moves once the current refactoring is over.
 - `archived/README.md` on the `archived` branch defines the archive procedure, and its "Review is deferred" rows
   record which reviews are still outstanding.
 - `TODO.md` holds the skill backlog and unevaluated candidate sources.

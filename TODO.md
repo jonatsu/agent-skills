@@ -11,6 +11,12 @@ embedded skills' campaign in `docs/evaluations/skills/2026-09-16-embedded-skill-
 below to "agent-setup" name that repository. Archived reviews still deferred are the rows marked "Review is
 deferred" in `archived/README.md` on the `archived` branch.
 
+## Refactor the Skills
+
+Refactor skills one at a time by the procedure in [SKILL-REFACTORING.md](SKILL-REFACTORING.md). The procedure is still a
+draft, so no refactoring starts until I have confirmed it. Which skills to refactor is not settled yet. Closes when the
+refactoring is done and the procedure has moved to a permanent home or been deleted. Raised 2026-12-28.
+
 ## Finish the Skill Reorganization
 
 Hold every push of `main` until agent-setup's installer paths are ready. The skills moved under `skills/` in `8b82722`,
