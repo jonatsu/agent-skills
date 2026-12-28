@@ -54,20 +54,26 @@ check each target. Raised 2026-12-28.
 
 ### Separate `incremental-implementation` From `implementation-planning`
 
-I'm keeping both names, but they are easy to mix up. Planning should decide the work units and their order, and
-incremental implementation should land them. The line is blurred where `incremental-implementation` also sizes slices, sets
-sub-goals for them, and schedules the final review when there is no plan. It also relies on `implementation-planning` for
-the meaning of "unit", "slice", and "follow-up". Check both skills together, and give each rule one owner. Closes when each
-description and body covers only its own half, and each skill works when it is copied alone. Raised 2026-12-28.
+I'm keeping both names, but the original intent may have been lost along the way, so both skills need a closer look. They
+adapt two separate skills by Addy Osmani: `planning-and-task-breakdown` breaks the work down, and
+`incremental-implementation` lands it in a cycle of implement, verify, commit, and advance. Ours grew towards each other
+after that. `incremental-implementation` now also sizes slices, sets sub-goals for them, and schedules the final review
+when there is no plan. It also relies on `implementation-planning` for the meaning of "unit", "slice", and "follow-up".
 
-### Decide Whether to Retire `system-design`
+First compare both skills with their first versions, `568a69b` and `b2b4fb5`, and with the originals, and write down what
+each one is for. Then give each rule one owner. Closes when each description and body covers only its own half, and each
+skill works when it is copied alone. Raised 2026-12-28.
 
-`technical-design` keeps its name, and `system-design` may not need to be its own skill. `technical-design` already
-loads it for any design that changes load, availability, latency, data growth, or deployment structure. The alternative
-is to move its method and reference files into `technical-design`. `technical-design` is already long, and its
-description would then also have to catch questions such as "will this handle the load?". `system-capacity-design` was
-proposed as a new name, but it leaves out failure handling. The skill keeps its current name until this is decided. Closes
-when the skill is merged, or kept under a name that covers failure handling too. Raised 2026-12-28.
+### Skills to Retire
+
+A skill here is expected to go, but only after a closer look at what would be lost.
+
+- `system-design`: `technical-design` already loads it for any design that changes load, availability, latency, data
+  growth, or deployment structure. Check which parts of its method and reference files `technical-design` needs. That
+  skill is already long, and its description would then also have to catch questions such as "will this handle the load?".
+  It keeps its name until then.
+
+Closes when each skill listed is retired or deliberately kept, and nothing cites a retired one. Raised 2026-12-28.
 
 ### Merge `docs-structure-audit` Into `document-organization`
 
@@ -78,13 +84,20 @@ when one skill covers designing, placing, and auditing a docs set, and nothing c
 ### Bring `interview-me` Back to Its Original Intent
 
 `clarifying-interview` gets its old name `interview-me` back. It is a fork of Matt Pocock's
-[`grilling`](https://github.com/mattpocock/skills/blob/main/skills/productivity/grilling/SKILL.md), and its intent must
-stay the same: grill the user relentlessly about a plan, decision, or idea. The fork has drifted from that. It dropped
-the word "relentlessly" in `9b41e49`, and it added a budget of 10 to 15 questions, which the original does not have. Decide
-for each addition whether it helps the grilling or softens it. The current original also asks every
-question that is ready in one numbered round, and words each one so that "yes" accepts the recommended answer. Decide
-whether to take either. Closes when the skill has its old name and states that intent, and every addition kept supports
-it. Raised 2026-12-28.
+[`grilling`](https://github.com/mattpocock/skills/blob/main/skills/productivity/grilling/SKILL.md), and the core idea is
+still the same: grill me relentlessly until we share an understanding and I confirm it. It works for anything I am
+designing, planning, drafting, or deciding. The fork has drifted from that, so change it like this:
+
+- Consider putting "relentlessly" back. `9b41e49` removed it.
+- Remove the budget of 10 to 15 questions, unless a reason to keep it turns up. It was borrowed from another skill in
+  `7f4d652` to keep an interview from running on without end, and it doesn't help much. The interview ends when every branch
+  is settled and I confirm it, or when I stop it. The rules on running past the budget go too, and the decision record
+  needs another cue for when to keep a running one.
+- Keep asking one question at a time. The original now asks every ready question in one round, but with several complex
+  questions in a message, details that the decisions needed were dropped, and that caused errors and rework.
+- Check each of the other additions the same way: it stays if it helps the grilling.
+
+Closes when the skill has its old name, states that intent, and holds only additions that support it. Raised 2026-12-28.
 
 ## Finish the Skill Reorganization
 

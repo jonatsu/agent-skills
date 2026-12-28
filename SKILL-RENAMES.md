@@ -71,7 +71,7 @@ name, or the current one under Keep.
 | -- | -- | -- | -- |
 | `writing-specs` | `spec-writing` |  | Subject first |
 | `technical-design` | `design-doc-writing` | `technical-design` | Says what you get, and is easier to tell from `system-design` (keep old name, possibly retire system-design) |
-| `system-design` | `system-capacity-design` |  | It covers load, latency, and availability |
+| `system-design` | `system-capacity-design` | `system-design` | It covers load, latency, and availability (on the retire list in `TODO.md`) |
 | `defining-goals` | `define-goals-and-targets` |  | Verb first. The scope grows to cover targets, see `TODO.md` |
 | `clarifying-interview` | `clarify-user-intent` | `interview-me` | Verb first, because subject first sounds wrong (back to old naming, used so often that I need to remember it. Needs more context than fits here) |
 | `incremental-implementation` | `implement-in-small-steps` | `incremental-implementation` | Verb first, and easier to tell from `implementation-planning` (your note makes valid point. TODO needs checking with implementation-planning) |
@@ -118,7 +118,7 @@ name, or the current one under Keep.
 
 - `repo-community-files`: a reader who does not know GitHub's term may still wonder. `contributing-and-policy-files` is
   clearer and longer. Checked
-- `system-capacity-design`: it leaves out failure handling, which the skill also covers. Needs reconsideration
+- `system-capacity-design`: it leaves out failure handling, which the skill also covers. On the retire list in `TODO.md`
 - `test-design`: the skill also writes and runs the tests. OK
 - `docs-organization` and `docs-structure-audit`: the new name helps, but the two skills cover close subjects. They may
   be better as one skill.
