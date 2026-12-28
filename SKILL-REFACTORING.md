@@ -12,6 +12,10 @@ it into a skill, `AGENTS.md`, or another home. "I" and "me" are the repository's
    change. This step is not done until I confirm we have a shared understanding. The understanding names which behaviours
    must improve and which must survive, because the evaluation cases come from them.
 
+   Before we agree the direction, find the skills that this one names, the skills that name it, and those that cover the
+   same requests or carry the same rules. Tell me which of them the change would affect and how. We agree whether each
+   one changes in the same round, gets its own `TODO.md` entry, or stays as it is.
+
 2. You show me a draft here in this session output about the changes you propose we make along with summary of how the
    purpose and meaning of the skill changes. Then I review the draft and either confirm or say what to change. This step
    is not done until I confirm that the draft is good to proceed. The draft includes the evaluation cases, so I approve
@@ -46,6 +50,9 @@ it into a skill, `AGENTS.md`, or another home. "I" and "me" are the repository's
    change what the skill tells an agent to do, you also call another Codex review of them, and we handle its findings as
    before. Fixes that only change wording skip that review. The skill is done when no finding is left open, the agreed
    improvements show, and no behaviour that had to survive got worse.
+
+   Before calling the skill done, search for references to anything that was renamed, moved or removed, and check that
+   each affected skill was handled as agreed.
 
 ## Evaluations
 
