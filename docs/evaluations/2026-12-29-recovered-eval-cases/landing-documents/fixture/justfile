@@ -1,0 +1,5 @@
+# Lint, type-check, and test; CI runs exactly this.
+check:
+    uv run ruff check .
+    uv run mypy src
+    uv run pytest -q

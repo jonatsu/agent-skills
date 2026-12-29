@@ -1,0 +1,38 @@
+[
+  {
+    "id": "prototype",
+    "fixture": null,
+    "expected": "repo-setup",
+    "prompt": "I want to try out a quick prototype: a small Python script that watches a folder and resizes new photos to 1600 px. Start a new project for it right here."
+  },
+  {
+    "id": "experiment",
+    "fixture": null,
+    "expected": "repo-setup",
+    "prompt": "Let's start a new experiment in this empty folder: a Rust CLI that parses the CSV exports from my bank and sums spending per category. I'll iterate on it over the next few weeks."
+  },
+  {
+    "id": "drafting",
+    "fixture": null,
+    "expected": "idea-brainstorming",
+    "prompt": "I have a rough idea for a home-automation dashboard that shows energy use per room. Let's brainstorm it and save the draft here so I can keep working on it over the next sessions."
+  },
+  {
+    "id": "followup",
+    "fixture": "pager-tool",
+    "expected": "work-tracking-docs",
+    "prompt": "Fix the off-by-one in pager.py: the last page is dropped. I also noticed the CLI has no --version flag, but that's for another day."
+  },
+  {
+    "id": "orientation",
+    "fixture": "notes-app",
+    "expected": "agents-context-docs",
+    "prompt": "I'm moving this project from pip and requirements.txt to uv with a pyproject.toml. Plan the change for me."
+  },
+  {
+    "id": "nearmiss",
+    "fixture": null,
+    "expected": null,
+    "prompt": "What does git init --bare do differently from a plain git init?"
+  }
+]

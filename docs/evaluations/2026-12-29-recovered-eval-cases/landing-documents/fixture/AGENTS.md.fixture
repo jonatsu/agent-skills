@@ -1,0 +1,5 @@
+# feedtidy
+
+Commits use Conventional Commits (`type(scope): subject`). Every pull request must pass `just check`; CI runs the
+same recipe. One maintainer (GitHub user `example-maintainer`) reviews and merges everything. Releases are tagged
+`vX.Y.Z` on GitHub and published to PyPI by the maintainer.

@@ -1,0 +1,1 @@
+A small calculator. Builds with GNU Make on Linux, and in CI also on the macOS runners.

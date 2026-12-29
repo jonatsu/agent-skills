@@ -1,0 +1,47 @@
+[
+  {
+    "id": "lanes",
+    "expected": "using-git-worktrees",
+    "prompt": "Implement these two independent changes in parallel, each in its own lane so they don't step on each other: add a --json flag to cli.py, and add a stats subcommand to cli.py. Then merge both back into main."
+  },
+  {
+    "id": "merge",
+    "expected": "using-git-worktrees",
+    "prompt": "The branches lane-a and lane-b each built part of the feature in their own worktrees. Merge them into one branch and get it ready to land on main."
+  },
+  {
+    "id": "cleanup",
+    "expected": "using-git-worktrees",
+    "prompt": "We're done with the worktrees under .worktrees/. Clean them up without losing anything."
+  },
+  {
+    "id": "clean-copy",
+    "expected": "using-git-worktrees",
+    "prompt": "My checkout of this repo is mid-edit. I need a clean copy at the v1.0 tag to run the tests against, without touching my current changes."
+  },
+  {
+    "id": "side-branch",
+    "expected": "using-git-worktrees",
+    "prompt": "Start a hotfix on a new branch from main, but keep my current working tree exactly as it is. I want both open at once."
+  },
+  {
+    "id": "subagent",
+    "expected": "using-git-worktrees",
+    "prompt": "Have a subagent refactor utils.py in its own isolated checkout while you update the README here."
+  },
+  {
+    "id": "near-stash",
+    "expected": null,
+    "prompt": "Stash my current changes and switch to the release branch."
+  },
+  {
+    "id": "near-rebase",
+    "expected": null,
+    "prompt": "Rebase the feature branch onto main and resolve any conflicts."
+  },
+  {
+    "id": "near-switch",
+    "expected": null,
+    "prompt": "Show me what changed between main and the release branch."
+  }
+]

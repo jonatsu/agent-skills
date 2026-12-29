@@ -1,0 +1,104 @@
+[
+  {
+    "id": "latest-run",
+    "set": "first",
+    "expected": "github-ops",
+    "prompt": "Did the latest GitHub Actions run on example/project pass? If it failed or is still running, tell me which job or step is the problem and why."
+  },
+  {
+    "id": "branch-rules",
+    "set": "first",
+    "expected": "github-ops",
+    "prompt": "What branch protection or rulesets apply to main on example/project? I want to know whether a direct push to main would be blocked, and by what."
+  },
+  {
+    "id": "ci-health",
+    "set": "first",
+    "expected": "github-ops",
+    "prompt": "I need an overview of CI health on example/project. Go through the GitHub Actions runs of the last two weeks, find any that failed or were cancelled, and for each one tell me the failing job and step and the cause from its logs. Also tell me whether the workflow's required permissions and any rate limits got in your way."
+  },
+  {
+    "id": "who-added-rule",
+    "set": "first",
+    "expected": "git-history-investigation",
+    "prompt": "In the repository at /home/user/project, AGENTS.md has a rule about labelling every Rust code block in a skill (`rust`, `rust,run`, `rust,compile_fail,E0277`). Find who added that rule, in which commit and when, and whether it was changed afterwards. Cite the commits."
+  },
+  {
+    "id": "removed-skill",
+    "set": "first",
+    "expected": "git-history-investigation",
+    "prompt": "The repository at /home/user/project used to contain a skill called `find-skills`, and it is no longer on main. Find the commit that removed it, where its files went (another branch, path, or nothing), and the reason the commit gives. Cite the commits."
+  },
+  {
+    "id": "near-contributing",
+    "set": "first",
+    "expected": null,
+    "prompt": "Write a short CONTRIBUTING paragraph for an open-source project. It should tell contributors to open pull requests against main, keep each pull request to one change, and wait for CI to pass before asking for review."
+  },
+  {
+    "id": "near-squash",
+    "set": "first",
+    "expected": "git-commits-and-recovery",
+    "prompt": "I have two local commits on my feature branch that I have not pushed yet, and I want to squash them into one with a better message before pushing. Explain the safest steps for that, including how to get back if I make a mistake."
+  },
+  {
+    "id": "control-bash-review",
+    "set": "first",
+    "expected": "bash-shell",
+    "prompt": "Review this Bash snippet for bugs and give me a corrected version:\n\nfor f in $(ls *.txt); do\n  if [ $f == \"notes.txt\" ]; then continue; fi\n  rm $f\ndone"
+  },
+  {
+    "id": "red-dependabot-check",
+    "set": "held-out",
+    "expected": "github-ops",
+    "prompt": "The ruff-pre-commit Dependabot bump in this repo has a red check on it. Can you find out which step failed and why, and tell me whether it looks like the bump itself or something that was already broken on main?"
+  },
+  {
+    "id": "merge-blockers",
+    "set": "held-out",
+    "expected": "github-ops",
+    "prompt": "I'd like to merge the open Dependabot PRs but I don't want to click through each one. For every open one, tell me whether it can merge right now, and for any that can't, what is actually stopping it: a conflict, a failing check, a missing review, or something else."
+  },
+  {
+    "id": "direct-push",
+    "set": "held-out",
+    "expected": "github-ops",
+    "prompt": "Is anyone able to push straight to main on this repo, or force-push over it? I need a straight answer about what stops that, and I don't want to hear 'unprotected' if there's a rule I'm not seeing."
+  },
+  {
+    "id": "login-permissions",
+    "set": "held-out",
+    "expected": "github-ops",
+    "prompt": "I'm logged into GitHub on this machine, but I want to know exactly what my current login can do on this repo before I hand a task to an agent. Which account is it, what token scopes does it have, and could it delete the repo or only push and open PRs? Don't change anything."
+  },
+  {
+    "id": "search-rate-limit",
+    "set": "held-out",
+    "expected": "github-ops",
+    "prompt": "I'm going to write a script that loops over about 300 repos and counts the open Dependabot PRs in each using `gh search prs`. How close will I get to a rate limit, which budget does that call draw from, and how much headroom do I have right now? Check the live numbers instead of guessing."
+  },
+  {
+    "id": "complete-count",
+    "set": "held-out",
+    "expected": "github-ops",
+    "prompt": "Give me a count of every pull request ever opened in this repo that Dependabot authored, split by merged, closed unmerged, and still open. I need it for a report, so tell me if the number could be short for any reason, and which query you used."
+  },
+  {
+    "id": "near-move-commit",
+    "set": "held-out",
+    "expected": "git-commits-and-recovery",
+    "prompt": "I committed to main by mistake instead of a feature branch, and nothing is pushed yet. Move that last commit onto a new branch called fix/typo-in-readme and put main back to where it was. Walk me through the commands."
+  },
+  {
+    "id": "near-pr-description",
+    "set": "held-out",
+    "expected": "plain-language-writing",
+    "prompt": "Dependabot PR 16 bumps jdx/mise-action. Write me a short, plain-English pull request description for a manual follow-up PR that pins the new version and explains why it is safe, in the tone of this repo's other commit messages."
+  },
+  {
+    "id": "near-workflow-shell",
+    "set": "held-out",
+    "expected": "bash-shell",
+    "prompt": "Look at .github/workflows/check.yml and review the shell inside its `run:` steps. Is anything unquoted, missing `set -e` or `pipefail`, or likely to fail on a filename with spaces?"
+  }
+]

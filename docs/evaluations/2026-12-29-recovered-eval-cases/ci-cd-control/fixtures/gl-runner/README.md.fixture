@@ -1,0 +1,7 @@
+# example-image
+
+Yocto image for our board, built with kas. The project lives at gitlab.example.com/firmware/example-image
+(self-managed GitLab 18.6). A full build from scratch takes about four hours.
+
+We have a dedicated build server (Ubuntu 24.04, 32 cores, Docker installed, 2 TB disk at /srv) that nothing
+else uses yet.

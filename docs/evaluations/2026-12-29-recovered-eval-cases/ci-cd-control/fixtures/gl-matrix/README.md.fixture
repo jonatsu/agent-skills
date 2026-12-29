@@ -1,0 +1,5 @@
+# calc
+
+A small calculator library. Tests: `pip install -r requirements-dev.txt -e . && pytest`.
+
+The library supports Python 3.10 to 3.13.

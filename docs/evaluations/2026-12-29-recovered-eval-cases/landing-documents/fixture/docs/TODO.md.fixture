@@ -1,0 +1,9 @@
+# TODO
+
+- Rewrite the parser module to use dataclasses instead of dicts.
+- Add `--watch` mode that re-merges when an input file changes (users asked in issues #12 and #19).
+- Support JSON Feed 1.1 input, not only output (issue #23).
+- Bump feedparser to 6.0.11.
+- Add a Windows CI job.
+- Request in #30: a GUI. Decided: not planned; feedtidy stays a CLI.
+- Split cli.py into subcommand modules.

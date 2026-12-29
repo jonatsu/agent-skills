@@ -1,0 +1,3 @@
+# pager
+
+Split text into pages: `python cli.py --size 20 < file.txt`.

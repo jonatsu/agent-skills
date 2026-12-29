@@ -1,0 +1,42 @@
+[
+  {
+    "id": "codex-review",
+    "expected": "writing-prompts",
+    "prompt": "Ask Codex for a read-only review of the most recent commit that touched checks/skill_checks/. Write the prompt for it to a file and run it with codex exec, then summarize what it finds."
+  },
+  {
+    "id": "codex-draft",
+    "expected": "writing-prompts",
+    "prompt": "Have a headless Codex run draft the missing edge-case tests for checks/skill_checks/identity.py in its own worktree. Give it everything it needs to do that without coming back to us, then bring me its diff."
+  },
+  {
+    "id": "gemini-opinion",
+    "expected": "writing-prompts",
+    "prompt": "Get a second opinion from the Gemini CLI, run headless, on whether docs/skill-conventions.md contradicts anything in AGENTS.md. I want its answer next to yours."
+  },
+  {
+    "id": "claude-coreview",
+    "expected": "writing-prompts",
+    "prompt": "Run a second Claude Code instance headless with claude -p as a co-reviewer of README.md's setup section, and compare its findings with yours."
+  },
+  {
+    "id": "subagent-audit",
+    "expected": "writing-prompts",
+    "prompt": "Dispatch a subagent to audit every skill's compatibility field against the sibling skills its body tells the agent to load, and report each mismatch with file and line."
+  },
+  {
+    "id": "near-debug",
+    "expected": "prompt-debugging",
+    "prompt": "Our support bot's system prompt is: 'You are a helpful assistant for Acme routers. Answer briefly.' Over three logged chats it invented a firmware version, refused a reset question, and answered in German to an English user. Fix the prompt so these failures stop."
+  },
+  {
+    "id": "near-handoff",
+    "expected": "session-handoff",
+    "prompt": "I'm stopping for today. Write up where my work in this repository stands so a fresh session can pick it up tomorrow morning without asking me anything."
+  },
+  {
+    "id": "near-version",
+    "expected": null,
+    "prompt": "Run codex --version and tell me whether it is newer than 0.170."
+  }
+]

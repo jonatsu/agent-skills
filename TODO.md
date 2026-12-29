@@ -33,9 +33,10 @@ my instructions or existing skills. These steps follow once I have approved it:
   really write: with file names, background, missing details, and typos. The first cases are written by clean runs after
   the patterns in [Testing Agent Skills](docs/research/2026-12-29-testing-agent-skills/README.md).
 - Later, draft real cases from past sessions. Start with
-  [our own cases that are worth reusing](docs/research/2026-12-29-testing-agent-skills/our-cases.md). Their quality
-  varies, so try each one without the skill first. Cases from outside this repository are private: rewrite them before
-  use, so that no private detail remains.
+  [our own cases that are worth reusing](docs/research/2026-12-29-testing-agent-skills/our-cases.md) and the
+  [recovered cases](docs/evaluations/2026-12-29-recovered-eval-cases/README.md) from earlier rounds. Their quality
+  varies, so try each one without the skill first. Rewrite anything from a private session, so that no private detail
+  remains.
 - Judge the result together, then try the new skills on [`defining-goals`](#widen-defining-goals-to-cover-targets).
 - Before the old skills go, move the validators that `just skill-check` and the tests use out of `skill-forge`. Update
   `AGENTS.md`, [SKILL-REFACTORING.md](SKILL-REFACTORING.md), and every skill that names an old skill.

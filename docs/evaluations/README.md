@@ -32,6 +32,8 @@ defines the method; this page covers running one here.
 - [Skill detail and clean headless runs](2026-12-28-skill-detail-and-clean-runs/README.md): whether GPT-6.2 Sol needs fuller
   skill text than Claude Opus 5.6, how often a skill loads by name alone, and how to run both agents without personal
   instructions.
+- [Recovered evaluation cases](2026-12-29-recovered-eval-cases/README.md): cases from earlier rounds that no skill's
+  `evals/` folder holds, as a start for drafting better ones.
 
 ## Running a Behaviour Evaluation
 

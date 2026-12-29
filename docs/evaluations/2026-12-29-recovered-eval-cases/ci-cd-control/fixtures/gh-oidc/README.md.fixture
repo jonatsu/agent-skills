@@ -1,0 +1,5 @@
+# calc
+
+A small calculator library. Tests: `pip install -r requirements-dev.txt -e . && pytest`.
+
+Deploys go to AWS account 123456789012 through the `deploy` workflow. The repository is `example-org/calc`.

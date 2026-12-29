@@ -1,0 +1,5 @@
+# calc
+
+A small calculator library. Tests: `pip install -r requirements-dev.txt -e . && pytest`.
+
+On main, the pipeline passed and smoke-test ran even though nobody had clicked deploy-production.

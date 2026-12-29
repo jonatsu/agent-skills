@@ -1,0 +1,49 @@
+stages: [lint, test, build, deploy]
+
+default:
+  image: python:3.12
+
+lint:
+  stage: lint
+  script:
+    - pip install ruff
+    - ruff check .
+  only:
+    - merge_requests
+
+test:
+  stage: test
+  script:
+    - pip install -r requirements-dev.txt -e .
+    - pytest
+  only:
+    - merge_requests
+    - main
+
+docs:
+  stage: build
+  script:
+    - echo "building docs"
+  only:
+    changes:
+      - docs/**/*
+
+build:
+  stage: build
+  script:
+    - pip install build && python -m build
+  artifacts:
+    paths: [dist/]
+  only:
+    - main
+    - tags
+
+deploy:
+  stage: deploy
+  needs: [build, docs]
+  script:
+    - 'curl --fail -H "Authorization: Bearer $CI_JOB_JWT_V2" https://deploy.example.com/release'
+  only:
+    - tags
+  except:
+    - schedules

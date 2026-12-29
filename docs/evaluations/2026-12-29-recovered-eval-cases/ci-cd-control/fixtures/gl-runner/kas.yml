@@ -1,0 +1,12 @@
+header:
+  version: 14
+machine: qemuarm64
+distro: poky
+target: core-image-minimal
+repos:
+  poky:
+    url: https://git.yoctoproject.org/poky
+    branch: scarthgap
+    layers:
+      meta:
+      meta-poky:

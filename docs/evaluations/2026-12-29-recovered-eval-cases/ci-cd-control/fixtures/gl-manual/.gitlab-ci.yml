@@ -1,0 +1,26 @@
+stages: [test, deploy, verify]
+
+default:
+  image: python:3.12
+
+test:
+  stage: test
+  script:
+    - pip install -r requirements-dev.txt -e .
+    - pytest
+
+deploy-production:
+  stage: deploy
+  script:
+    - ./scripts/deploy.sh production
+  environment: production
+  when: manual
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+smoke-test:
+  stage: verify
+  script:
+    - curl --fail https://calc.example.com/health
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH

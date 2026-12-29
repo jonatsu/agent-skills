@@ -1,0 +1,11 @@
+# feedtidy
+
+feedtidy deduplicates and normalises RSS and Atom feeds into one clean OPML or JSON Feed file.
+
+## Install
+
+    pipx install feedtidy
+
+## Usage
+
+    feedtidy merge feeds/*.xml --out all.json

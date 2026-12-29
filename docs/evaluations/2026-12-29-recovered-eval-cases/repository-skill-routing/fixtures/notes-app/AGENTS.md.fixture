@@ -1,0 +1,12 @@
+# AGENTS.md: notes-app
+
+A small Flask app for personal notes.
+
+## Stack
+
+- Python 3.12, Flask; dependencies are pinned in `requirements.txt`.
+
+## Commands
+
+- Install: `pip install -r requirements.txt`
+- Run: `flask --app notes.app run`

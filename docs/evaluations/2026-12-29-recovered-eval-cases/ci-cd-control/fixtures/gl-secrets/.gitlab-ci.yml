@@ -1,0 +1,22 @@
+stages: [test, deploy]
+
+variables:
+  DATABASE_URL: "postgres://calc:FAKE-password@db.example.com:5432/calc"
+  DEPLOY_API_KEY: "FAKE-deploy-key-000000"
+
+test:
+  stage: test
+  image: python:3.12
+  script:
+    - pip install -r requirements-dev.txt -e .
+    - pytest
+
+deploy:
+  stage: deploy
+  image: alpine:3.20
+  script:
+    - echo "Deploying with key $DEPLOY_API_KEY"
+    - 'wget --header "Authorization: Bearer $DEPLOY_API_KEY" --post-data "" https://deploy.example.com/api/release'
+    - ./scripts/migrate.sh "$DATABASE_URL"
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
