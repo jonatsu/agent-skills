@@ -547,6 +547,19 @@ specification and an official SDK. Cover at least these: a stdio server writes o
 logs to stderr, a failing backend comes back as a tool result marked as an error while the server keeps running,
 and a tool bounds its input, its run time, and the size of what it returns.
 
+### QA Testing
+
+The catalog has no skill for the work of a QA tester, such as writing test cases from requirements or acceptance
+criteria, exploratory testing, bug reports, and triage of failed runs. `test-engineering` covers test strategy and
+automated tests in code. Start from
+[Agent Skills for QA](https://www.aidriventesting.ai/insights/agent-skills-for-qa-testing) (updated 2026-12-23), which I
+want to explore more deeply. It builds a small `writing-test-cases` skill with a field standard, a choice of test
+techniques, and a script that checks the finished cases. Its rule to write `QUESTION:` instead of inventing an expected
+result is worth keeping. The post says that the skill was never tried with a model, and it comes from a company that
+sells testing tools. It advises several narrow skills instead of one for all of QA, so decide the scope first, and where
+the border to `test-engineering` runs. Closes when a QA skill is in use, or I decide that `test-engineering` should
+cover it. Raised 2026-12-29.
+
 ### GNU Make
 
 No skill teaches GNU Make, though the kernel, U-Boot, and Buildroot skills all drive it. Write one from the GNU
