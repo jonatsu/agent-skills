@@ -27,10 +27,6 @@ my instructions or existing skills. These steps follow once I have approved it:
 - Judge the result together, then try the new skills on [`defining-goals`](#widen-defining-goals-to-cover-targets).
 - Before the old skills go, move the validators that `just skill-check` and the tests use out of `skill-forge`. Update
   `AGENTS.md`, [SKILL-REFACTORING.md](SKILL-REFACTORING.md), and every skill that names an old skill.
-- When the validators move, take `skills-ref` from the official Git source at a pinned commit instead of PyPI. The project
-  says that the PyPI package was [published by someone else](https://github.com/agentskills/agentskills/issues/355). It
-  is no risk today: `uv.lock` pins version 0.1.1 by hash, and its code matches the official source except for the version,
-  the command name (`agentskills`), and two fixes for reading UTF-8 on Windows. Compared on 2026-12-29.
 
 The record of [skill detail and clean headless runs](docs/evaluations/2026-12-28-skill-detail-and-clean-runs/README.md)
 holds the commands for clean runs, what we measured about loading and level of detail, and the next test for global
