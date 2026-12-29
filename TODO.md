@@ -433,6 +433,18 @@ Record which path each reader took, where they looked or got stuck, and what the
 changes, test whether realistic requests load the skill, including requests that describe a problem without naming
 the document or skill. Raised 2026-12-11.
 
+## Settle How Far Agents Navigate by Links
+
+Decide what the skills on documentation and on agent instructions should say about finding a document by following links
+and references. My earlier rules and skills told agents to navigate this way, and the results were mixed, so an agent
+can't be trusted to find a file by itself. A pointer has to say when to open it. Links are still good practice, because
+they help people find their way in the docs a lot, even where an agent gains nothing from them.
+
+This stays out of the definition of progressive disclosure in the new `skill-writing` skill, which covers only the files
+inside a skill. Candidates to change are `documentation-architecture`, `agents-context-docs`, and `writing-for-agents`.
+Pick this up when one of them is refactored. Closes when each of them that gives advice on links says what the links do
+for people and what an agent needs besides them. Raised 2026-12-29.
+
 ## Finish the Documentation Skills Restructure
 
 Each kind of documentation work now has one owning skill, and `writing-documentation` routes to them from its
