@@ -9,6 +9,9 @@ __pycache__/
 .cache/
 target/
 
+# The evaluation harness's npm packages.
+evaluations/node_modules/
+
 # Agent working state: session scratch space and Claude Code's isolated worktrees.
 .scratch/
 .claude/worktrees/

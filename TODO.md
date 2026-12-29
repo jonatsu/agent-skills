@@ -29,6 +29,10 @@ my instructions or existing skills. These steps follow once I have approved it:
   In that step, balance plain words against leading words by the cost of a misunderstanding. Clear, plain explanations
   help with complex tasks, because they leave less room for doubt. Where a misunderstanding costs little, an instruction
   can be shorter and use a leading word. The rule on plain words in the first versions may be a bit too strict for that.
+- Collect example material for realistic test scenarios, so that the tests of both skills use requests that people
+  really write: with file names, background, missing details, and typos. Possible sources are past sessions, the eval
+  cases in this repository, and the examples in the skills that Anthropic and OpenAI publish. Rewrite anything from a
+  private session, so that no private detail remains.
 - Judge the result together, then try the new skills on [`defining-goals`](#widen-defining-goals-to-cover-targets).
 - Before the old skills go, move the validators that `just skill-check` and the tests use out of `skill-forge`. Update
   `AGENTS.md`, [SKILL-REFACTORING.md](SKILL-REFACTORING.md), and every skill that names an old skill.
@@ -307,16 +311,26 @@ rules, but the set is small, and borrowing the pattern avoids the dependency. Ke
 
 ## Model Evaluations
 
-agent-setup builds the evaluation harness, `agent-eval-tool` in `src/tools/agent-eval-tool/`, that will run this
-repository's eval cases. Check its progress whenever
-evaluation work starts here, and at least monthly, in the status line of
-`docs/plans/evaluation/agent-eval-tool-implementation-plan.md` there. Once the harness runs, move this repository's
-evaluations onto it and stop running them by hand.
-
-Each evaluation below waits for allowance and a decision, and moves onto that harness once it runs.
+New evaluations run with `just evaluate`, which runs a skill's eval cases through plain promptfoo in this repository;
+[evaluations/README.md](evaluations/README.md) says how. I decided this on 2026-12-29. Each evaluation below still
+waits for allowance and a decision.
 
 The run-heavy records in `docs/evaluations/` (`cli-ux-skills`, `define-goal-project-goals`, both pipeline rounds, and
-`project-quality`) stay as input for that harness. Delete them once it runs this repository's cases.
+`project-quality`) stay as input for those runs. They can go once `just evaluate` covers their cases.
+
+### Claude's Sandbox Workaround in `evaluations/`
+
+On Ubuntu 26.04, every Bash command in Claude Code's sandbox fails with `apply-seccomp: write /proc/self/setgroups`. The
+AppArmor profile `bwrap-userns-restrict` blocks Claude Code's seccomp helper
+([claude-code issue 43454](https://github.com/anthropics/claude-code/issues/43454), open on 2026-12-29,
+seen with 2.1.358).
+
+The workaround is `network.allowAllUnixSockets: true`, which skips the helper. By itself, it lets a run connect to the
+Docker socket, which amounts to root on the host. So the folders in `SOCKET_FOLDERS`, in
+`evaluations/skill_evals/config.py`, must stay in `filesystem.denyRead` with it. Never remove one without the other.
+
+When the issue is fixed, remove the socket setting and check that Bash still runs. Closes then, or when the runs no
+longer use Claude Code's own sandbox. Raised 2026-12-29.
 
 ### Reverse-Engineering Set
 
@@ -369,8 +383,8 @@ Also check `skill-forge` against Anthropic's official `skill-creator` plugin, in
 the skill: its agents and its evaluation pipeline, which could improve this repository's authoring and evaluation
 setup. Source: <https://github.com/anthropics/claude-plugins-official/tree/main/plugins/skill-creator/skills/skill-creator>.
 `skill-forge`'s `ATTRIBUTIONS.md` already credits the plugin's skill at `fa59bc9037741ecfa131aa27938272605710d7b2`
-for ideas only; the agents and the pipeline have not been evaluated. Weigh the pipeline against agent-setup's
-evaluation harness (above). The plugin is `Apache-2.0`, so adapting material brings that license's obligations.
+for ideas only; the agents and the pipeline have not been evaluated. Weigh the pipeline against `just evaluate`,
+as described above. The plugin is `Apache-2.0`, so adapting material brings that license's obligations.
 Raised 2026-10-11.
 
 ### `usability-engineering` Eval Gaps

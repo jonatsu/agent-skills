@@ -44,7 +44,8 @@ or adapt, it is the right one.
 Every skill passes the Agent Skills specification validator and a stricter local policy before it is committed.
 A skill's `evals/` folder holds its evaluation cases. A behaviour evaluation runs an agent on a real task with and
 without the skill and grades the difference. The run results are the dated records in
-[docs/evaluations/](docs/evaluations/README.md).
+[docs/evaluations/](docs/evaluations/README.md). [`evaluations/`](evaluations/README.md) can run a skill's cases
+as agent runs; it is optional, and a fork gets `just check` green without promptfoo and without a login.
 
 ## Using a skill
 
@@ -94,6 +95,7 @@ licensed.
 | `skills/<group>/<skill>/` | Skills grouped by subject, with some groups inside a parent folder such as `programming-languages/` |
 | [`checks/`](checks/) | The checks behind `just check` and their tests |
 | [`tests/`](tests/) | Tests for scripts bundled inside skills |
+| [`evaluations/`](evaluations/README.md) | Optional agent runs of the skills' eval cases |
 | [`docs/`](docs/) | Dated evaluations, reviews, and research, the findings, and the skill conventions |
 
 ## Licensing

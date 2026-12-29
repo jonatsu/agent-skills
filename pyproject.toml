@@ -36,7 +36,9 @@ packages = ["checks/skill_checks"]
 [tool.pytest.ini_options]
 addopts = ["--strict-markers", "--strict-config"]
 filterwarnings = ["error"]
-testpaths = ["checks/tests"]
+testpaths = ["checks/tests", "evaluations/tests"]
+# The evaluation program is run from its folder, not installed.
+pythonpath = ["evaluations"]
 
 # 120 matches .editorconfig's max_line_length and the Markdown line limit.
 [tool.ruff]
@@ -64,7 +66,11 @@ ignore = ["E501"]
 "**/evals/fixtures/**" = ["ICN001", "PLW1510", "RET503", "PLW2901"]
 
 [tool.ruff.lint.isort]
-known-first-party = ["skill_checks"]
+known-first-party = ["skill_checks", "skill_evals"]
+
+# Import roots, so that an editor finds cross-file uses.
+[tool.pyright]
+extraPaths = ["checks", "evaluations"]
 
 [tool.mypy]
 python_version = "3.11"
@@ -79,4 +85,5 @@ enable_error_code = [
   "unused-awaitable",
   "deprecated",
 ]
-files = ["checks"]
+files = ["checks", "evaluations/skill_evals"]
+mypy_path = "evaluations"

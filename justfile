@@ -18,6 +18,17 @@ test:
     {{ uv }} pytest -q
     {{ uv }} python -m unittest discover -s tests -t tests
 
+# Run a skill's eval cases as agent runs; prints the plan until --max-runs is given. See evaluations/README.md.
+[no-cd]
+[positional-arguments]
+[no-exit-message]
+evaluate *args:
+    @PYTHONPATH={{ quote(justfile_directory() / "evaluations") }} {{ uv }} --project {{ quote(justfile_directory()) }} python -m skill_evals "$@"
+
+# The pinned promptfoo and Claude Agent SDK packages that `evaluate` runs.
+evaluate-install:
+    npm --prefix {{ quote(justfile_directory() / "evaluations") }} ci --ignore-scripts
+
 # Both validators over one skill: the Agent Skills specification, then skill-forge's policy.
 skill-check skill:
     {{ uv }} skill-checks validate {{ quote(skill) }}

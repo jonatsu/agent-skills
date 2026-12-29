@@ -1,6 +1,8 @@
 [tools]
 uv = "0.13.13"
 just = "1.59.0"
+# Runs promptfoo for `just evaluate`.
+node = "26.15.1"
 shellcheck = "0.12.0"
 shfmt = "3.15.0"
 # The history scan behind `just secrets`; the pre-commit hook builds its own copy for staged changes.

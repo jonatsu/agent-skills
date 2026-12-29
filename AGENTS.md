@@ -62,6 +62,7 @@ Read the focused source before acting:
 - Skills are Markdown with YAML frontmatter; their bundled scripts are mostly Python and Bash.
 - The checks under `checks/` are Python 3.11 or later, run through `uv` with the committed `uv.lock`; the Rust skills'
   examples build with Rust and clippy. `mise.toml` pins every tool version.
+- The optional runs under `evaluations/` use promptfoo, pinned in `evaluations/package-lock.json`, on Node.
 
 ## Commands
 
@@ -69,6 +70,7 @@ Read the focused source before acting:
 just check                     # history secrets scan, every commit-stage hook, both test suites; run before calling work done
 just skill-check <skill-dir>   # both validators over one skill
 just test                      # the checks' own tests and the bundled-script tests
+just evaluate <skill>          # plan the agent runs of a skill's eval cases; --max-runs starts them
 uv run --frozen pre-commit run --files <paths>   # the hooks over only the files you changed
 uv run --frozen skill-checks --help   # each single check over the whole tree, such as spec or rust-examples
 ```
@@ -81,6 +83,7 @@ uv run --frozen skill-checks --help   # each single check over the whole tree, s
   scripts bundled inside skills.
 - `docs/` holds dated evaluations, reviews, and research, the findings, and `docs/skill-conventions.md`; see
   [docs/AGENTS.md](docs/AGENTS.md).
+- `evaluations/` runs skills' eval cases as real agent runs; see [evaluations/README.md](evaluations/README.md).
 - Archived skills live on the `archived` branch, never on `main`.
 
 ## Quality Bar
