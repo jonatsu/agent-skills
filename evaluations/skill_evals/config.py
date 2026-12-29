@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from pathlib import Path
 from typing import Any
 
@@ -36,6 +36,10 @@ class Setup:
     codex_descriptions: bool = False
     # The user's installed skills and plugins, which no run may read.
     installed_skills: tuple[Path, ...] = ()
+    # With `--isolation podman`: each program path is a launcher, and the container is the boundary.
+    boxed: bool = False
+    # What a boxed Codex's launcher needs of the host's variables to reach Podman.
+    podman_environment: tuple[tuple[str, str], ...] = ()
 
 
 def _no_reading(folders: tuple[Path, ...]) -> list[str]:
@@ -97,7 +101,7 @@ def _claude_settings(deny: list[str]) -> dict[str, Any]:
 
 def _claude_provider(model: Model, setup: Setup, max_turns: int) -> dict[str, Any]:
     settings = _claude_settings(_no_reading(setup.installed_skills))
-    settings["sandbox"] = {
+    sandbox = {
         "enabled": True,
         # Without these two, Claude Code runs Bash unsandboxed when the sandbox cannot start, or on a retry.
         "failIfUnavailable": True,
@@ -113,6 +117,14 @@ def _claude_provider(model: Model, setup: Setup, max_turns: int) -> dict[str, An
         # The working directory and Claude Code's TMPDIR stay usable.
         "filesystem": {"denyRead": [*SOCKET_FOLDERS, str(setup.root), *map(str, setup.installed_skills)]},
     }
+    # acceptEdits approves edits inside the working directory only; nothing can answer other prompts.
+    permissions: dict[str, Any] = {"permission_mode": "acceptEdits"}
+    if setup.boxed:
+        settings = _claude_settings([])
+        del settings["permissions"]
+        permissions = {"permission_mode": "bypassPermissions", "allow_dangerously_skip_permissions": True}
+    else:
+        settings["sandbox"] = sandbox
     return {
         "id": "anthropic:claude-agent-sdk",
         "label": model.label,
@@ -124,8 +136,7 @@ def _claude_provider(model: Model, setup: Setup, max_turns: int) -> dict[str, An
             "env": {"TMPDIR": str(setup.claude_tmp), **RUN_GIT_ENVIRONMENT},
             "setting_sources": ["project"],
             "skills": "all",
-            # acceptEdits approves edits inside the working directory only; nothing can answer other prompts.
-            "permission_mode": "acceptEdits",
+            **permissions,
             "tools": ["Bash", "Edit", "Glob", "Grep", "Read", "Skill", "Write"],
             "custom_allowed_tools": ["Glob", "Grep", "Read", "Skill"],
             "max_turns": max_turns,
@@ -135,8 +146,18 @@ def _claude_provider(model: Model, setup: Setup, max_turns: int) -> dict[str, An
     }
 
 
+def _codex_environment(setup: Setup) -> dict[str, str]:
+    environment = {"CODEX_HOME": setup.codex_home}
+    if setup.boxed:
+        # The launcher runs on the host; the container gets its own HOME and TMPDIR.
+        environment |= dict(setup.podman_environment)
+    else:
+        environment |= {"HOME": str(setup.root / "home"), "TMPDIR": str(setup.root / "codex-tmp")}
+    return environment | RUN_GIT_ENVIRONMENT
+
+
 def _codex_provider(model: Model, setup: Setup) -> dict[str, Any]:
-    return {
+    provider: dict[str, Any] = {
         "id": "openai:codex-app-server",
         "label": model.label,
         "config": {
@@ -146,12 +167,7 @@ def _codex_provider(model: Model, setup: Setup) -> dict[str, Any]:
             "working_dir": "{{origin}}",
             "sandbox_mode": "workspace-write",
             "approval_policy": "never",
-            "cli_env": {
-                "CODEX_HOME": setup.codex_home,
-                "HOME": str(setup.root / "home"),
-                "TMPDIR": str(setup.root / "codex-tmp"),
-                **RUN_GIT_ENVIRONMENT,
-            },
+            "cli_env": _codex_environment(setup),
             "cli_config": {
                 # A subagent would spend more than the plan counts, and a search could find the public skill.
                 "agents": {"enabled": False},
@@ -168,6 +184,12 @@ def _codex_provider(model: Model, setup: Setup) -> dict[str, Any]:
             },
         },
     }
+    if setup.boxed:
+        provider["config"]["sandbox_mode"] = "danger-full-access"
+        del provider["config"]["cli_config"]["sandbox_workspace_write"]
+        # A server that lives on would keep one run's container for the next run.
+        provider["config"]["reuse_server"] = False
+    return provider
 
 
 def _grader(setup: Setup) -> dict[str, Any]:
@@ -187,15 +209,19 @@ def _grader(setup: Setup) -> dict[str, Any]:
     }
 
 
-def _assertions(run: Run, skill_name: str, setup: Setup) -> list[dict[str, Any]]:
+def _assertions(run: Run, skill_name: str, setup: Setup, project: Path | None) -> list[dict[str, Any]]:
     if run.case.should_trigger is not None:
         kind = "skill-used" if run.case.should_trigger else "not-skill-used"
         return [{"type": kind, "value": skill_name, "metric": "loading"}]
+    grader = _grader(setup)
+    if project is not None:
+        # Without promptfoo's copy, nothing else tells the grader where the run's project is.
+        grader["config"]["working_dir"] = str(project)
     return [
         {
             "type": "agent-rubric",
             "metric": "outcomes",
-            "provider": _grader(setup),
+            "provider": grader,
             "transform": f"file://{TRANSFORM}:append_run_log",
             "value": literal(rubric(run.case)),
         }
@@ -203,9 +229,16 @@ def _assertions(run: Run, skill_name: str, setup: Setup) -> list[dict[str, Any]]
 
 
 def build_config(
-    plan: Plan, skill_name: str, projects: Mapping[tuple[str, str, Path | None], Path], setup: Setup
+    plan: Plan,
+    skill_name: str,
+    projects: Mapping[tuple[str, str, Path | None], Path],
+    setup: Setup,
+    copies: Sequence[Path] = (),
 ) -> dict[str, Any]:
-    """Build the configuration; `projects` maps (product, version, fixture) to a built project."""
+    """Build the configuration; `projects` maps (product, version, fixture) to a built project.
+
+    With `copies`, one project for every run and repeat, each is its own test and promptfoo copies nothing.
+    """
     max_turns = 25 if plan.test == LOADING else 60
     models = dict.fromkeys(run.model for run in plan.runs)
     providers = [
@@ -213,15 +246,19 @@ def build_config(
         for model in models
     ]
     tests = []
-    for run in plan.runs:
+    single: list[tuple[Run, Path | None]] = [(run, None) for run in plan.runs]
+    if copies:
+        single = list(zip((run for run in plan.runs for _ in range(plan.repeat)), copies, strict=True))
+    for run, copy in single:
         prompt = task_prompt(run.case, skill_name, run.model, run.version)
         tests.append(
             {
                 "description": f"{run.case.id} {run.model.label} {run.version}",
                 "providers": [run.model.label],
                 "vars": {
-                    "origin": str(projects[run.model.product, run.version, run.case.fixture]),
+                    "origin": str(copy or projects[run.model.product, run.version, run.case.fixture]),
                     "prompt": prompt,
+                    **({"copy": str(copy)} if copy else {}),
                 },
                 "metadata": {
                     "case": run.case.id,
@@ -230,9 +267,14 @@ def build_config(
                     "version": run.version,
                     **({} if run.case.should_trigger is None else {"should_trigger": run.case.should_trigger}),
                 },
-                "assert": _assertions(run, skill_name, setup),
+                "assert": _assertions(run, skill_name, setup, copy),
             }
         )
+        if copy is not None:
+            options: dict[str, Any] = {"working_dir": str(copy)}
+            if run.model.product == "codex":
+                options["cli_env"] = _codex_environment(setup) | {"SKILL_EVALS_PROJECT": str(copy)}
+            tests[-1]["options"] = options
     return {
         "description": f"{plan.test} test of {skill_name}",
         "prompts": ["{{prompt}}"],
@@ -240,7 +282,7 @@ def build_config(
         # The Codex provider rejects copy_working_dir in its own configuration.
         # Not `true`: that may make a shared Git clone, which borrows objects from the hidden folder and drops the
         # project's Git settings.
-        "defaultTest": {"options": {"copy_working_dir": "copy"}},
+        "defaultTest": {"options": {} if copies else {"copy_working_dir": "copy"}},
         "evaluateOptions": {"timeoutMs": (10 if plan.test == LOADING else 30) * MINUTE_MS},
         "tests": tests,
     }

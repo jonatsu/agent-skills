@@ -25,6 +25,18 @@ test:
 evaluate *args:
     @PYTHONPATH={{ quote(justfile_directory() / "evaluations") }} {{ uv }} --project {{ quote(justfile_directory()) }} python -m skill_evals "$@"
 
+# The container image that `evaluate --isolation podman` and `agent_box` run in; replaces the one built before.
+evaluate-image:
+    python3 -I {{ quote(justfile_directory() / "evaluations/agent_box/agent_box.py") }} build
+
+# Removes the containers and networks that a killed boxed run left behind; running ones stay.
+evaluate-cleanup:
+    python3 -I {{ quote(justfile_directory() / "evaluations/agent_box/agent_box.py") }} cleanup
+
+# The tests that start containers, with a local stand-in for the model.
+evaluate-box-test:
+    {{ uv }} --project {{ quote(justfile_directory()) }} pytest -q -rs -m box evaluations/tests
+
 # The pinned promptfoo and Claude Agent SDK packages that `evaluate` runs.
 evaluate-install:
     npm --prefix {{ quote(justfile_directory() / "evaluations") }} ci --ignore-scripts

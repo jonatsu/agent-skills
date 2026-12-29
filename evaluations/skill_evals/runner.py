@@ -9,7 +9,7 @@ import signal
 import subprocess
 import sys
 import tempfile
-from collections.abc import Iterator, Mapping
+from collections.abc import Iterator, Mapping, Sequence
 from pathlib import Path
 
 from skill_evals.errors import RunError
@@ -78,9 +78,12 @@ def codex_home(environment: Mapping[str, str]) -> str:
     return str(home)
 
 
-def promptfoo_environment(environment: Mapping[str, str], root: Path, path_entries: list[str]) -> dict[str, str]:
+def promptfoo_environment(
+    environment: Mapping[str, str], root: Path, path_entries: list[str], more: Sequence[str] = ()
+) -> dict[str, str]:
     """Pass on only what the products need to start and to find their logins; no API key gets through."""
-    passed = {name: environment[name] for name in ("HOME", "CLAUDE_CONFIG_DIR", "LANG") if name in environment}
+    names = ("HOME", "CLAUDE_CONFIG_DIR", "LANG", *more)
+    passed = {name: environment[name] for name in names if name in environment}
     return passed | {
         "PATH": os.pathsep.join(dict.fromkeys([*path_entries, "/usr/bin", "/bin"])),
         "TMPDIR": str(root / "tmp"),

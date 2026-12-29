@@ -130,7 +130,8 @@ def repository_state(working_dir: str) -> str:
 def append_run_log(output: Any, context: dict[str, Any]) -> str:
     metadata = context.get("metadata") or {}
     answer = output if isinstance(output, str) else json.dumps(output)
-    working_dir = metadata.get("workingDir")
+    # promptfoo names the directory of the copy it made; a boxed run's project is our own copy.
+    working_dir = metadata.get("workingDir") or (context.get("vars") or {}).get("copy")
     skill_lines: set[str] = set()
     if working_dir:
         git = _git(working_dir)

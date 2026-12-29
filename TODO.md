@@ -330,7 +330,13 @@ Docker socket, which amounts to root on the host. So the folders in `SOCKET_FOLD
 `evaluations/skill_evals/config.py`, must stay in `filesystem.denyRead` with it. Never remove one without the other.
 
 When the issue is fixed, remove the socket setting and check that Bash still runs. Closes then, or when the runs no
-longer use Claude Code's own sandbox. Raised 2026-12-29.
+longer use Claude Code's own sandbox. Raised 2026-12-29. It also closes once `--isolation podman` is the default.
+
+### Make Containers the Default Isolation
+
+`just evaluate --isolation podman` has run only against a local stand-in for the model. Prove it with one real run in
+each product, make it the default, and remove `--isolation product` with the sandbox settings that it needs. Closes when
+the old way is gone. Raised 2026-12-29.
 
 ### Reverse-Engineering Set
 
