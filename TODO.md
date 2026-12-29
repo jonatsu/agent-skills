@@ -30,9 +30,12 @@ my instructions or existing skills. These steps follow once I have approved it:
   help with complex tasks, because they leave less room for doubt. Where a misunderstanding costs little, an instruction
   can be shorter and use a leading word. The rule on plain words in the first versions may be a bit too strict for that.
 - Collect example material for realistic test scenarios, so that the tests of both skills use requests that people
-  really write: with file names, background, missing details, and typos. Possible sources are past sessions, the eval
-  cases in this repository, and the examples in the skills that Anthropic and OpenAI publish. Rewrite anything from a
-  private session, so that no private detail remains.
+  really write: with file names, background, missing details, and typos. The first cases are written by clean runs after
+  the patterns in [Testing Agent Skills](docs/research/2026-12-29-testing-agent-skills/README.md).
+- Later, draft real cases from past sessions. Start with
+  [our own cases that are worth reusing](docs/research/2026-12-29-testing-agent-skills/our-cases.md). Their quality
+  varies, so try each one without the skill first. Cases from outside this repository are private: rewrite them before
+  use, so that no private detail remains.
 - Judge the result together, then try the new skills on [`defining-goals`](#widen-defining-goals-to-cover-targets).
 - Before the old skills go, move the validators that `just skill-check` and the tests use out of `skill-forge`. Update
   `AGENTS.md`, [SKILL-REFACTORING.md](SKILL-REFACTORING.md), and every skill that names an old skill.
