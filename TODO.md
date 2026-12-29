@@ -26,6 +26,9 @@ my instructions or existing skills. These steps follow once I have approved it:
   only when a reviewer can name the mistake it prevents.
 - Keep the first versions free of influence from `writing-for-agents`. Once I have accepted them, let a clean run judge
   both skills with it, and take only what improves them. Keep the versions from before, so that the two can be compared.
+  In that step, balance plain words against leading words by the cost of a misunderstanding. Clear, plain explanations
+  help with complex tasks, because they leave less room for doubt. Where a misunderstanding costs little, an instruction
+  can be shorter and use a leading word. The rule on plain words in the first versions may be a bit too strict for that.
 - Judge the result together, then try the new skills on [`defining-goals`](#widen-defining-goals-to-cover-targets).
 - Before the old skills go, move the validators that `just skill-check` and the tests use out of `skill-forge`. Update
   `AGENTS.md`, [SKILL-REFACTORING.md](SKILL-REFACTORING.md), and every skill that names an old skill.
