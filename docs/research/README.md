@@ -27,6 +27,8 @@ proposed again.
   unbuilt GNU Make skill.
 - [Headless agent runs](2026-12-29-agent-run-harness/README.md): rootless Podman against microsandbox, the tools for
   evaluating skills, and what a better harness needs.
+- [Testing Agent Skills](2026-12-29-testing-agent-skills/README.md): what papers and vendors say about testing a skill,
+  and open material for eval cases.
 
 ## Declined Sources
 
