@@ -25,7 +25,7 @@ test:
 evaluate *args:
     @PYTHONPATH={{ quote(justfile_directory() / "evaluations") }} {{ uv }} --project {{ quote(justfile_directory()) }} python -m skill_evals "$@"
 
-# The container image that `evaluate --isolation podman` and `agent_box` run in; replaces the one built before.
+# The container image that `evaluate` and `agent_box` run in; replaces the one built before.
 evaluate-image:
     python3 -I {{ quote(justfile_directory() / "evaluations/agent_box/agent_box.py") }} build
 

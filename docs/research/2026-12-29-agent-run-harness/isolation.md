@@ -114,10 +114,9 @@ them.
 
 ## Claude Code's Own Sandbox on Ubuntu 26.04
 
-A probe ran one Bash command in Claude Code's sandbox against a stand-in model. Its permanent form is
-[`test_sandbox.py`](../../../evaluations/tests/test_sandbox.py), and
-[How a Run Is Kept Apart](../../../evaluations/README.md#how-a-run-is-kept-apart) explains the settings. The probe's
-saved output does not record the Claude Code version.
+A probe ran one Bash command in Claude Code's sandbox against a stand-in model. Commit `05eac6c` holds its permanent form,
+`evaluations/tests/test_sandbox.py`, and `evaluations/README.md` there explains the settings. The probe's saved output
+does not record the Claude Code version.
 
 - With its seccomp helper, every Bash call failed with this message:
 

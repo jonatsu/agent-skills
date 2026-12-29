@@ -1,4 +1,4 @@
-"""`--isolation podman`: what the evaluation adds to `agent_box`, which starts each agent run in its own container."""
+"""What the evaluation adds to `agent_box`, which starts each agent run in its own container."""
 
 from __future__ import annotations
 
@@ -6,11 +6,10 @@ import shlex
 import shutil
 import subprocess
 import sys
-from collections.abc import Mapping, Sequence
+from collections.abc import Mapping
 from pathlib import Path
 
 from skill_evals.errors import RunError
-from skill_evals.plan import Plan
 from skill_evals.projects import RUN_GIT_ENVIRONMENT
 
 BOX = Path(__file__).resolve().parents[1] / "agent_box" / "agent_box.py"
@@ -52,16 +51,3 @@ def write_wrapper(folder: Path, product: str, program: str, time_limit: int) -> 
     path.write_text(text, encoding="utf-8")
     path.chmod(0o755)
     return str(path)
-
-
-def copy_projects(plan: Plan, projects: Mapping[tuple[str, str, Path | None], Path], folder: Path) -> Sequence[Path]:
-    """Give every single run its own project, so that its path is known before the run starts.
-
-    promptfoo's own copy is made too late for that: Codex's launcher has to know what to mount when it starts.
-    """
-    copies: list[Path] = []
-    for run in plan.runs:
-        for _ in range(plan.repeat):
-            copies.append(folder / f"r{len(copies):03d}")
-            shutil.copytree(projects[run.model.product, run.version, run.case.fixture], copies[-1], symlinks=True)
-    return copies

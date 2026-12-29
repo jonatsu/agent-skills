@@ -318,26 +318,6 @@ waits for allowance and a decision.
 The run-heavy records in `docs/evaluations/` (`cli-ux-skills`, `define-goal-project-goals`, both pipeline rounds, and
 `project-quality`) stay as input for those runs. They can go once `just evaluate` covers their cases.
 
-### Claude's Sandbox Workaround in `evaluations/`
-
-On Ubuntu 26.04, every Bash command in Claude Code's sandbox fails with `apply-seccomp: write /proc/self/setgroups`. The
-AppArmor profile `bwrap-userns-restrict` blocks Claude Code's seccomp helper
-([claude-code issue 43454](https://github.com/anthropics/claude-code/issues/43454), open on 2026-12-29,
-seen with 2.1.358).
-
-The workaround is `network.allowAllUnixSockets: true`, which skips the helper. By itself, it lets a run connect to the
-Docker socket, which amounts to root on the host. So the folders in `SOCKET_FOLDERS`, in
-`evaluations/skill_evals/config.py`, must stay in `filesystem.denyRead` with it. Never remove one without the other.
-
-When the issue is fixed, remove the socket setting and check that Bash still runs. Closes then, or when the runs no
-longer use Claude Code's own sandbox. Raised 2026-12-29. It also closes once `--isolation podman` is the default.
-
-### Make Containers the Default Isolation
-
-`just evaluate --isolation podman` has run only against a local stand-in for the model. Prove it with one real run in
-each product, make it the default, and remove `--isolation product` with the sandbox settings that it needs. Closes when
-the old way is gone. Raised 2026-12-29.
-
 ### Reverse-Engineering Set
 
 The `skills/reverse-engineering/` group has no `evals/` folder, and its client discovery and model behavior were never

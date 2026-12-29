@@ -9,13 +9,10 @@ from collections.abc import Mapping, Sequence
 from typing import Any
 
 from skill_evals.cases import LOADING
+from skill_evals.plan import NO_SKILL
 
 # promptfoo's `failureReason` for a run that ended in an error instead of an assertion result.
 ERRORED = 2
-# What Claude Code returns for every Bash call when its sandbox cannot start.
-# How a Bash call's output starts when the sandbox did not start: Claude Code's own refusal, or its seccomp helper.
-# Anchored, so that a command whose output only mentions one of them is not caught.
-SANDBOX_FAILURE = re.compile(r"(?:Exit code \d+\n)?(?:Sandbox is required but failed to initialize|apply-seccomp: )")
 # A turn or budget limit, as promptfoo reports the SDK's result subtype, or as the SDK throws it.
 LIMITS = {
     "turn limit": re.compile(r"error_max_turns|Reached maximum number of turns \("),
@@ -48,9 +45,6 @@ def invalid_reason(result: Mapping[str, Any]) -> str | None:
     response = result.get("response") or {}
     components = (result.get("gradingResult") or {}).get("componentResults") or []
     metadata = response.get("metadata") or {}
-    for call in metadata.get("toolCalls") or []:
-        if call.get("is_error") and SANDBOX_FAILURE.match(str(call.get("output"))):
-            return "Claude Code's Bash sandbox did not start, so the run had no shell"
     if limit_reached(result):
         return None
     if response.get("error") or result.get("failureReason") == ERRORED:
@@ -88,6 +82,23 @@ def _skills_loaded(result: Mapping[str, Any]) -> list[str]:
     return [call["name"] for call in calls if not call.get("is_error")]
 
 
+def _read_skill(result: Mapping[str, Any], skill: str) -> bool:
+    """Say whether a run took in the skill: through the product's record of it, or by reading its `SKILL.md`.
+
+    A result run's prompt can name the skill's path, and Claude Code then records no skill call for reading it.
+    """
+    if skill in _skills_loaded(result):
+        return True
+    manifest = f".claude/skills/{skill}/SKILL.md"
+    calls = ((result.get("response") or {}).get("metadata") or {}).get("toolCalls") or []
+    return any(
+        not call.get("is_error")
+        and call.get("name") in ("Read", "Bash")
+        and manifest in json.dumps(call.get("input") or {})
+        for call in calls
+    )
+
+
 def _case_numbers(test: str, skill: str, results: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
     invalid = [reason for result in results if (reason := invalid_reason(result))]
     valid = [result for result in results if not invalid_reason(result)]
@@ -123,15 +134,19 @@ def summarize(test: str, skill: str, raw_results: Mapping[str, Any]) -> list[dic
         metadata = result["testCase"]["metadata"]
         key = (metadata["product"], metadata["model"], metadata["version"])
         groups.setdefault(key, {}).setdefault(metadata["case"], []).append(result)
-    return [
-        {
+    summaries = []
+    for (product, model, version), cases in sorted(groups.items()):
+        group: dict[str, Any] = {
             "product": product,
             "model": model,
             "version": version,
             "cases": {case: _case_numbers(test, skill, results) for case, results in sorted(cases.items())},
         }
-        for (product, model, version), cases in sorted(groups.items())
-    ]
+        if test != LOADING and version != NO_SKILL:
+            valid = [result for results in cases.values() for result in results if not invalid_reason(result)]
+            group["skill_loaded"] = {"loaded": sum(_read_skill(run, skill) for run in valid), "runs": len(valid)}
+        summaries.append(group)
+    return summaries
 
 
 def count_runs(groups: Sequence[Mapping[str, Any]]) -> tuple[int, int]:
@@ -177,10 +192,18 @@ def format_summary(summary: Mapping[str, Any]) -> str:
         lines.append(f"Codex listed skills by: {shown}")
     for group in summary["groups"]:
         lines.append(f"\n{group['product']} {group['model']}, version {group['version']}")
+        if loading := group.get("skill_loaded"):
+            line = f"  skill loaded in {loading['loaded']} of {loading['runs']} runs"
+            if loading["loaded"] < loading["runs"]:
+                line += "; the others say nothing about its text"
+            lines.append(line)
         lines.extend(_case_line(summary["test"], case_id, case) for case_id, case in group["cases"].items())
     lines.append("")
     lines.extend(f"not run: {case_id}: {reason}" for case_id, reason in summary["not_run"].items())
-    lines.extend(f"WARNING: a run changed the original test project {name}" for name in summary["changed_originals"])
+    lines.extend(
+        f"WARNING: a run added {name} to the Codex home, where later runs would load it; remove it"
+        for name in summary["added_to_codex_home"]
+    )
     lines.append(
         f"runs: {summary['planned']} planned, {summary['finished']} with a result, {summary['invalid']} invalid"
     )

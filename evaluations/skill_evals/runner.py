@@ -13,7 +13,6 @@ from collections.abc import Iterator, Mapping, Sequence
 from pathlib import Path
 
 from skill_evals.errors import RunError
-from skill_evals.projects import sandbox_temporary
 
 EVALUATIONS = Path(__file__).resolve().parents[1]
 PROMPTFOO = EVALUATIONS / "node_modules" / ".bin" / "promptfoo"
@@ -32,15 +31,13 @@ def signals_held() -> Iterator[None]:
 
 
 @contextlib.contextmanager
-def work_folders() -> Iterator[tuple[Path, Path]]:
-    """Yield the run's temporary folder and Claude Code's, and remove both however the block ends."""
+def work_folder() -> Iterator[Path]:
+    """Yield the run's temporary folder, and remove it however the block ends."""
     folder = tempfile.TemporaryDirectory(prefix="skill-eval-")
-    claude_tmp = sandbox_temporary()
     try:
-        yield Path(folder.name).resolve(), Path(claude_tmp.name)
+        yield Path(folder.name).resolve()
     finally:
         with signals_held():
-            claude_tmp.cleanup()
             folder.cleanup()
 
 
@@ -78,17 +75,25 @@ def codex_home(environment: Mapping[str, str]) -> str:
     return str(home)
 
 
+def codex_instructions(home: str) -> set[str]:
+    """Name what Codex would load from `home` as instructions.
+
+    A run can write to the home, which holds its login, so the command compares this before and after the runs.
+    Codex's own skills lie under a name that starts with a dot.
+    """
+    found = {name for name in ("AGENTS.md", "AGENTS.override.md") if os.path.lexists(Path(home) / name)}
+    return found | {f"skills/{path.name}" for path in Path(home, "skills").glob("*") if not path.name.startswith(".")}
+
+
 def promptfoo_environment(
     environment: Mapping[str, str], root: Path, path_entries: list[str], more: Sequence[str] = ()
 ) -> dict[str, str]:
     """Pass on only what the products need to start and to find their logins; no API key gets through."""
-    names = ("HOME", "CLAUDE_CONFIG_DIR", "LANG", *more)
+    names = ("HOME", "LANG", *more)
     passed = {name: environment[name] for name in names if name in environment}
     return passed | {
         "PATH": os.pathsep.join(dict.fromkeys([*path_entries, "/usr/bin", "/bin"])),
         "TMPDIR": str(root / "tmp"),
-        "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1",
-        "DISABLE_AUTOUPDATER": "1",
         "PROMPTFOO_CONFIG_DIR": str(root / "state"),
         "PROMPTFOO_PYTHON": sys.executable,
         "PROMPTFOO_DISABLE_TELEMETRY": "1",
@@ -124,10 +129,8 @@ def _stop(process: subprocess.Popen[bytes], root: Path) -> None:
                 return
 
 
-def run_promptfoo(
-    config: Path, output: Path, log: Path, root: Path, environment: Mapping[str, str], jobs: int, repeat: int
-) -> int:
-    command = [str(PROMPTFOO), "eval", "-c", str(config), "-o", str(output), "-j", str(jobs), "--repeat", str(repeat)]
+def run_promptfoo(config: Path, output: Path, log: Path, root: Path, environment: Mapping[str, str], jobs: int) -> int:
+    command = [str(PROMPTFOO), "eval", "-c", str(config), "-o", str(output), "-j", str(jobs)]
     command += ["--no-cache", "--no-share", "--no-table", "--no-progress-bar"]
     with log.open("wb") as stream:
         process = subprocess.Popen(

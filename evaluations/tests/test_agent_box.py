@@ -166,7 +166,6 @@ def codex_arguments(outside: str) -> list[str]:
     return arguments
 
 
-@pytest.mark.box
 @pytest.mark.parametrize("product", ["claude", "codex"])
 def test_a_boxed_run_reaches_only_its_folder_and_its_proxy(outside: str, tmp_path: Path, product: str) -> None:
     require(product)
@@ -338,7 +337,7 @@ def test_an_evaluation_runs_both_products_and_the_grader_in_boxes(
     monkeypatch.setitem(boxed.EXTRA, "codex", ([*stand_in, "--allow", f"{outside}-model:8000"], codex))
     monkeypatch.setattr(cli, "_results_folder", lambda _name: results)
     environment = os.environ | {boxed.TOKEN_VARIABLE: TOKEN, "SKILL_EVALS_CODEX_HOME": str(login)}
-    argv = [str(skill), "--test", "result", "--isolation", "podman", "--repeat", "1", "--max-runs", "8"]
+    argv = [str(skill), "--test", "result", "--repeat", "1", "--max-runs", "8"]
 
     status = cli.evaluate(argv, environment)
 
@@ -346,6 +345,8 @@ def test_an_evaluation_runs_both_products_and_the_grader_in_boxes(
     raw = (results / "results.json").read_text(encoding="utf-8")
     graded = [r["gradingResult"]["componentResults"][0] for r in json.loads(raw)["results"]["results"]]
     assert (status, summary["finished"], summary["invalid"]) == (0, 4, 0), capsys.readouterr().out + raw[-3000:]
+    loaded = [group.get("skill_loaded") for group in summary["groups"] if group["version"] == "new"]
+    assert loaded == [{"loaded": 0, "runs": 1}] * 2
     # What each grader read shows the file that its own run made.
     assert ["?? made.txt" in part["metadata"]["renderedGradingPrompt"] for part in graded] == [True] * 4
     assert TOKEN not in (results / "promptfooconfig.json").read_text(encoding="utf-8") + raw

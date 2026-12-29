@@ -20,7 +20,7 @@ from skill_evals.cases import LOADING, RESULT, case_files, load_cases
 from skill_evals.config import Setup, build_config
 from skill_evals.errors import RunError, UsageError
 from skill_evals.plan import CANDIDATE, NO_SKILL, OLDER, Model, Plan, build_plan, check_budget, format_plan
-from skill_evals.projects import build_project, fingerprint, installed_skill_folders, refuse_instruction_files
+from skill_evals.projects import build_project
 from skill_evals.skills import Skill, git, neighbours, read_skill, resolve_skill, revision_label, skill_at_revision
 from skill_evals.summary import count_runs, format_summary, summarize
 
@@ -69,12 +69,6 @@ def parser() -> argparse.ArgumentParser:
     result.add_argument("--codex-descriptions", action="store_true", help="let Codex list descriptions, not only names")
     result.add_argument("--repeat", type=_positive, default=3, metavar="N", help="default: %(default)s")
     result.add_argument("--jobs", type=_positive, default=6, metavar="N", help="runs in parallel; default: %(default)s")
-    result.add_argument(
-        "--isolation",
-        choices=("product", "podman"),
-        default="product",
-        help="what keeps a run apart: the product's own sandbox, or a container for each run; default: %(default)s",
-    )
     result.add_argument(
         "--max-runs", type=_positive, metavar="N", help="start the runs, at most N agent runs, grading included"
     )
@@ -133,70 +127,54 @@ def execute(
     # The grader is Claude Code, so a result test of Codex alone needs it too.
     needs_claude = "claude" in products or plan.test == RESULT
     claude = str(Path(runner.program("claude")).resolve()) if needs_claude else ""
-    podman = arguments.isolation == "podman"
-    if podman:
-        boxed.require(environment, needs_claude)
+    boxed.require(environment, needs_claude)
     versions = {"promptfoo": runner.version_of(str(runner.PROMPTFOO))}
     if claude:
         versions["claude"] = runner.version_of(claude)
     if codex:
         versions["codex"] = runner.version_of(codex)
 
-    with runner.work_folders() as (root, claude_tmp):
-        refuse_instruction_files(root)
-        for name in ("tmp", "home", "codex-tmp", "state", "projects"):
+    with runner.work_folder() as root:
+        for name in ("tmp", "state", "runs", "box"):
             (root / name).mkdir()
         older = None
         if any(run.version == OLDER for run in plan.runs):
             older = _baseline_skill(arguments.baseline, skill, root)
-        projects: dict[tuple[str, str, Path | None], Path] = {}
-        for run in plan.runs:
-            key = (run.model.product, run.version, run.case.fixture)
-            if key in projects:
-                continue
+        projects: list[Path] = []
+        for run in (run for run in plan.runs for _ in range(plan.repeat)):
             installed = [(other.name, other.path) for other in beside]
             if run.version == CANDIDATE:
                 installed.append((skill.name, skill.path))
             elif run.version == OLDER and older is not None:
                 installed.append((skill.name, older))
             # Numbered, so that no path tells a run or its grader which version it is.
-            projects[key] = root / "projects" / f"p{len(projects):03d}"
-            build_project(projects[key], run.model.product, installed, run.case.fixture)
-        before = {path: fingerprint(path) for path in projects.values()}
+            projects.append(root / "runs" / f"r{len(projects):03d}")
+            build_project(projects[-1], run.model.product, installed, run.case.fixture)
 
-        copies: Sequence[Path] = ()
-        programs = {"claude": claude, "codex": codex}
-        if podman:
-            copies = boxed.copy_projects(plan, projects, root / "runs")
-            time_limit = (10 if plan.test == LOADING else 30) * 60 + 60
-            (root / "box").mkdir()
-            programs = {
-                product: boxed.write_wrapper(root / "box", product, program, time_limit) if program else ""
-                for product, program in programs.items()
-            }
+        time_limit = (10 if plan.test == LOADING else 30) * 60 + 60
+        claude_box, codex_box = (
+            boxed.write_wrapper(root / "box", product, program, time_limit) if program else ""
+            for product, program in (("claude", claude), ("codex", codex))
+        )
         setup = Setup(
-            claude_path=programs["claude"],
-            codex_path=programs["codex"],
+            claude_path=claude_box,
+            codex_path=codex_box,
             codex_home=home,
-            root=root,
-            claude_tmp=claude_tmp,
             codex_descriptions=arguments.codex_descriptions,
-            installed_skills=installed_skill_folders(environment),
-            boxed=podman,
             podman_environment=tuple(
                 (name, environment[name]) for name in boxed.PODMAN_VARIABLES if name in environment
             ),
         )
         results = _results_folder(skill.name)
         config = results / "promptfooconfig.json"
-        built = build_config(plan, skill.name, projects, setup, copies)
-        config.write_text(json.dumps(built, indent=2), encoding="utf-8")
+        config.write_text(json.dumps(build_config(plan, skill.name, projects, setup), indent=2), encoding="utf-8")
         output = results / "results.json"
         log = results / "promptfoo.log"
         print(f"{PROG}: starting {plan.total} agent runs; log: {log}", file=sys.stderr)
-        tools = (node, codex, claude, shutil.which("podman") if podman else "")
+        tools = (node, codex, claude, shutil.which("podman"))
         path_entries = [str(Path(tool).parent) for tool in tools if tool]
-        passed_on = (*boxed.PODMAN_VARIABLES, boxed.TOKEN_VARIABLE) if podman else ()
+        passed_on = (*boxed.PODMAN_VARIABLES, boxed.TOKEN_VARIABLE)
+        instructions = runner.codex_instructions(home) if home else set()
         status = runner.run_promptfoo(
             config,
             output,
@@ -204,14 +182,8 @@ def execute(
             root,
             runner.promptfoo_environment(environment, root, path_entries, passed_on),
             arguments.jobs,
-            # A copied project is one run, so the repeats are tests of their own already.
-            1 if copies else plan.repeat,
         )
-        changed = [
-            f"{fixture.name if fixture else 'empty'} ({product}, {version})"
-            for (product, version, fixture), path in projects.items()
-            if fingerprint(path) != before[path]
-        ]
+        added = sorted(runner.codex_instructions(home) - instructions) if home else []
 
     try:
         raw = json.loads(output.read_text(encoding="utf-8"))
@@ -223,14 +195,13 @@ def execute(
         "skill": skill.name,
         "revision": revision_label(skill, REPO_ROOT),
         "test": plan.test,
-        "isolation": arguments.isolation,
         "baseline": arguments.baseline if plan.test == RESULT else None,
         "beside": [other.name for other in beside],
         "products": versions,
         **({"codex_descriptions": arguments.codex_descriptions} if "codex" in products else {}),
         "groups": groups,
         "not_run": {case.id: case.unsupported for case in plan.skipped},
-        "changed_originals": changed,
+        "added_to_codex_home": added,
         "planned": plan.task_runs,
         "finished": finished,
         "invalid": invalid,
@@ -240,7 +211,7 @@ def execute(
     (results / "summary.txt").write_text(text, encoding="utf-8")
     print(text, end="")
     print(f"{PROG}: results in {results}", file=sys.stderr)
-    return 1 if invalid or finished != plan.task_runs or changed else 0
+    return 1 if invalid or finished != plan.task_runs or added else 0
 
 
 def evaluate(argv: Sequence[str] | None, environment: Mapping[str, str]) -> int:

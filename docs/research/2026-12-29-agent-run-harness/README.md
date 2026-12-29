@@ -8,7 +8,7 @@ record keeps the notes of the 2026-12-29 research and trials, so that a more adv
 - Plain promptfoo runs the evaluations, in [`evaluations/`](../../../evaluations/README.md).
 - The runs move into rootless Podman containers. One `podman run -i` keeps standard input, and in the comparison it
   started faster, used less memory, and cleaned up after a killed launcher. The launcher that followed is
-  [`evaluations/agent_box/`](../../../evaluations/README.md#run-each-agent-in-a-container).
+  [`evaluations/agent_box/`](../../../evaluations/README.md#how-a-run-is-kept-apart).
 - microsandbox is the second choice, for code that nobody trusts, because it gives each run its own kernel.
 
 A sandbox launcher that is still in development may replace the Podman launcher later. That was not tried. A
