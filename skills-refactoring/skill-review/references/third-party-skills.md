@@ -102,8 +102,8 @@ skill. Give exactly one recommendation, and take the first that fits:
    - It deceives the agent or the user, or tells the agent to get around the user's instructions or safety rules.
    - A part that the user would install is not checked, or a safety `Must fix` is open that no setting removes.
    - It fails at the work that the user wants it for, and neither a workaround nor an own copy is worth it.
-2. **Use it as it is, at a fixed version,** if no finding harms the user's work. Name the version that you checked. Tell
-   the user to have each update checked as a change.
+2. **Use it as it is, at a fixed version,** if no `Must fix` or `Should fix` harms the user's work. Name the version
+   that you checked. Tell the user to have each update checked as a change.
 3. **Use it with a small workaround,** if a setting, a direct call, or a line in the project instructions prevents the
    mistake. Write out the exact setting or line, and name the fixed version.
 4. **Make an own copy for a named reason,** if no workaround is enough, and section "When to keep a changed copy" allows

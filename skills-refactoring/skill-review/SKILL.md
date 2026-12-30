@@ -129,6 +129,13 @@ fit the request, or this skill tells you to ask.
    own skill, follow step 4 of that section.
 7. **Look for what is missing:**
    - a job that the description promises and the body does not handle
+   - something that a user would really hand over or ask for, if the skill neither handles it nor makes the agent tell
+     the user that it is left out. List what users would bring to this skill, and check what the skill does with each
+     kind. For example, a skill translates the paragraphs and tables of a manual, and then reports that everything is
+     translated. It does not mention the text in the pictures. Such a gap is a possible finding
+   - an effect of the work on people or things that the skill does not touch, if the user would want to know it and the
+     skill does not make the agent tell them. For example, after a skill moves a meeting to another room, the
+     guests still have the old room in their calendars. Such an effect is a possible finding too
    - what the agent does when a step fails, a need is missing, or the work is already done
    - a check that proves the result, and when the work is done
    - a fact or trap of the subject that a mid-range model would not know, if the skill gives only general advice
@@ -263,6 +270,8 @@ These are no findings:
 
 - wording, order, or structure that you would only have chosen differently
 - odd text or an unusual folder that an agent still uses correctly
+- work that the skill could also do, unless a user would believe that it was done, or would lose something because
+  nobody told them
 - a common tool without a check, or a short reminder at a risky step
 - advice of `skill-writing` that is not followed, if you can name no mistake and no cost
 - a tool of the repository in a project-specific skill
@@ -281,20 +290,33 @@ or move, as that part says. Then use the point that fits:
 - **You found less:** the length is no finding. Give the number under "Checked" in the report. Also name the three
   longest sections there, and say for each one what an agent would do wrong without it.
 
-Rank by what happens to the user, not by how easy the mistake is to see. Take the first tier that fits.
+Rank by what happens to the user and by how often it happens. How easy the mistake is to see, and how short the text is
+that causes it, do not matter. First decide how often the mistake happens, and give each finding one of these marks:
+
+- **`ordinary`:** several of a hundred typical requests would meet the mistake. For example, a skill names photos by
+  their date, and two photos taken in the same second get the same name. A mistake that does not depend on the request,
+  such as a missing license notice, is `ordinary` too.
+- **`rare`:** fewer requests would meet it. For example, the photos get the wrong order because the clock of the camera
+  was set back between two of them.
+
+To decide, name what has to happen before the user meets the mistake. If you are still not sure, and the mistake would
+be a `Must fix` if it were `ordinary`, mark it `ordinary`, and say in the finding that you are not sure.
+
+Then take the first tier that fits. If this skill names the tier of a finding in another place, such as for a missing
+license notice, use that tier with either mark.
 
 | Tier | When | Example |
 | -- | -- | -- |
-| `Must fix` | In a realistic request, the agent does harm, acts without a needed approval, cannot finish, or gives the user a wrong result. Or the skill breaks the specification. Or a skill for general use has a need that it does not declare and check. Or the skill sends, changes, or deletes something elsewhere, and does not say so | The old export is deleted before the new one is checked |
-| `Should fix` | The agent guesses, takes a wrong step that it notices and repairs, loads the skill at the wrong time, or does needless work, but the job can still succeed. Or the skill has another effect outside its task, such as a file that it leaves behind, and does not say so | "Shorten long titles" gives no length, so each run cuts elsewhere |
-| `Consider` | The agent errs only in a rare case that costs little, or a line only costs tokens and can go without any loss. List at most three | One harmless rule stands twice in the same words |
+| `Must fix` | The mistake is `ordinary`, and the agent does harm, cannot finish, or gives the user a wrong result. Or the mistake is `rare`, and it does serious harm that is hard to undo, such as lost data, money paid twice, or private data sent out. Or one of these applies, with either mark: the agent acts without a needed approval, the skill breaks the specification, a skill for general use has a need that it does not declare and check, or the skill sends, changes, or deletes something elsewhere, and does not say so | The old export is deleted before the new one is checked |
+| `Should fix` | The mistake is `ordinary`, and the agent guesses, takes a wrong step that it notices and repairs, loads the skill at the wrong time, or does needless work, but the job can still succeed. Or the mistake is `ordinary`, and the skill has another effect outside its task, such as a file that it leaves behind, and does not say so | "Shorten long titles" gives no length, so each run cuts elsewhere |
+| `Consider` | The mistake is `rare` and is no `Must fix`, or a line only costs tokens and can go without any loss. List at most three, and choose those that cost the user most | One harmless rule stands twice in the same words |
 
 Choose the first verdict that fits:
 
 1. **`Not ready`:** new wording or a corrected script is not enough. The skill needs a rebuild or a decision from the
    user that changes what it does, or you could not find out something that the question depends on, such as whether the
-   skill was loaded. A missing `skill-writing` counts too. Name what is needed. A test that you only recommend, a fact
-   that you could not look up, and a value that only the user knows are no reasons by themselves.
+   skill was loaded. A missing `skill-writing` counts too. Name what is needed. A `Consider`, a test that you only
+   recommend, a fact that you could not look up, and a value that only the user knows are no reasons by themselves.
 2. **`Ready`:** no `Must fix` and no `Should fix` is open.
 3. **`Ready after changes`:** a `Must fix` or `Should fix` is open, and your new wording or corrected script repairs
    every one of them.
@@ -303,7 +325,10 @@ Choose the first verdict that fits:
 
 First read part 6 of `references/flaw-patterns.md`. Hold the new text to the same standard as the skill:
 
-- Prefer to delete or reword. Add text only for a `Must fix` or `Should fix`.
+- Prefer to delete or reword. Add text only for a `Must fix` or `Should fix`. If only added text would repair a
+  `Consider`, report it without new wording.
+- If the skill leaves something out without telling the user, the repair can be small. The skill need not do the extra
+  work if the agent tells the user in time what it leaves out, or which effect the work has.
 - Keep every condition, limit, and exception of the old text, except one that is the mistake, and say so. Use the
   skill's own terms.
 - Check each command and fact in it. If only the user knows a value, write a placeholder, and ask for the value.
@@ -323,9 +348,9 @@ has no content:
 
 **Recommendation:** <only_where_the_task_asks_for_one>
 
-**1. <tier>: <mistake_in_a_few_words>**
+**1. <tier>, <ordinary_or_rare>: <mistake_in_a_few_words>**
 - **Place:** `<file>:<line>`, "<quoted_text>"
-- **What goes wrong:** <request, wrong_action, and result>
+- **What goes wrong:** <request, wrong_action, result, and why_it_is_ordinary_or_rare>
 - **Evidence:** <what_shows_it>
 - **New wording:** "<new_text>"
 
@@ -348,10 +373,10 @@ but ask the user where to note it.
 **A good finding:**
 
 ```markdown
-**1. Must fix: The newsletter goes out before its links are checked**
+**1. Must fix, ordinary: The newsletter goes out before its links are checked**
 - **Place:** `SKILL.md:34`, "Send the issue to the list, and then open each link to check it."
 - **What goes wrong:** For "get the May issue out", the agent sends first. A broken link then reaches every reader, and
-  a sent issue cannot be called back.
+  a sent issue cannot be called back. This is `ordinary`, because every issue goes out before the check.
 - **Evidence:** I searched all three files. No other line asks for a check or an approval before sending.
 - **New wording:** "Open each link in the draft, and fix each one that fails. Then show the user the draft and the
   number of readers. Send it only if they agree."
