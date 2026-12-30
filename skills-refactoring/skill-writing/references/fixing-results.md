@@ -12,7 +12,7 @@ one.
 
 | What the logs show | Likely fix |
 | -- | -- |
-| An instruction was ignored or misread | Look for a line that contradicts it. Make it clearer with an example, or move it to the step that needs it. If tests show that the agent still skips it, write a firm rule. |
+| An instruction was ignored or misread | Look for a line that contradicts it. Make it clearer with an example, or move it to the step that needs it. If a miss does real harm, put it in its own paragraph before the steps instead. If tests show that the agent still skips it, write a firm rule. |
 | The steps ran in the wrong order, or one was skipped | If it works in one agent and not in another, first compare which version and which files each one read. Number the steps in the order of the work, and put each condition before its action. If a later paragraph names something that must happen earlier, move it to that step. At the step that ran too early, say what must be finished first, and why. |
 | The agent lacked a fact or a command | Add it to the place that "Decide what stays in `SKILL.md`" gives for it. |
 | A script fails on another computer | Do not assume that something is missing there. Look at the command, the script, and the first error: did the program that runs the script start at all, or did the script start and fail later? Ask the user for the exact command and error only if the files and logs do not show the cause. Then read section "Decide whether to add a script" in `SKILL.md` and the files that it names for the language of the script, and repair the call or the script. |

@@ -397,6 +397,9 @@ These rules hold for reference files too. Before you write or review such text, 
 - **Use a list when several conditions lead to the same action.** Say whether one is enough or all are needed.
 - **Say what to do,** and add what to avoid when that mistake is likely. After a "never", say what to do instead.
 - **Give a reason in one clause** when a rule is surprising or needs judgement.
+- **Give a rule that must not be missed its own short paragraph,** before the steps that it applies to, with one
+  demand and its reason. Inside a longer step, some models skip it, however clearly it is written. Do this only for the
+  few rules where a miss does real harm, because the form stops working if every rule has it.
 - **Let a heading name what its section covers.** If it states a strong rule, an agent can follow it and miss the
   limits below.
 - **Do not add pressure.** Leave out urgency, phrases such as "no exceptions", and capital letters for emphasis, because

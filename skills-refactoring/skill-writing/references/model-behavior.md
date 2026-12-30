@@ -19,11 +19,12 @@ A skill has to work well on the models that people use for everyday work, withou
 - **Claude Sonnet 5.6:** the rows on finishing, progress updates, missing lists, the final report, and time limits, and
   the section on refusals.
 - **Claude Sonnet 5.5:** the rows on checking, finishing, and answers from memory, and the section on refusals.
-- **GPT-6.2 Sol:** the rows on finishing, detail, and length. OpenAI's guide describes GPT-6.2 Astra, but says that its
-  examples address both Astra and Sol ([source][gpt-62]). How much detail Sol needs is open. In a small test of our own,
-  it passed every check with one short skill, in full and in compressed wording (three runs per version). This says
-  nothing about long skills.
-- **GPT-6.1 Terra:** test it, because OpenAI's pages say almost nothing about how it behaves.
+- **GPT-6.2 Sol:** the rows on finishing, detail, length, and skipped rules. OpenAI's guide describes GPT-6.2 Astra,
+  but says that its examples address both Astra and Sol ([source][gpt-62]). How much detail Sol needs is open. In a
+  small test of our own, it passed every check with one short skill, in full and in compressed wording (three runs
+  per version). This says nothing about long skills.
+- **GPT-6.1 Terra:** the row on skipped rules. Also test it, because OpenAI's pages say almost nothing about how it
+  behaves.
 
 ## Opposite problems, and wording for both
 
@@ -61,6 +62,24 @@ A skill has to work well on the models that people use for everyday work, withou
 | Lists are missing, or the text is choppy | Claude Sonnet 5.6 and Fable 5.2 follow style rules very closely ([5.6][sonnet-56], [5.2][fable-52]). Fable 5.1 formats little by itself ([guide][fable-51]) | Delete old rules against lists and strict limits on sentence length. Say when a list is wanted |
 | The final report leaves out changes or failures, or claims too much | Claude Sonnet 5.6 ([guide][sonnet-56]). Fable 5 on long runs ([guide][fable-5]) | "Report each change, each check that failed, and what you did not check" |
 | The work ends early after a time limit | Claude Opus 5.6 in a few runs ([blog][opus-blog]). Sonnet 5.6 in research ([guide][sonnet-56]) | Leave time limits out, unless the task has a real one |
+| A rule in the skill is skipped, although its wording is clear | GPT-6.2 Sol and GPT-6.1 Terra, when the rule stood inside a step (own test below this table) | If a miss does real harm, give the rule a paragraph of its own, as "How to write the skill prose" in `SKILL.md` says |
+
+**Own test of a skipped rule** (2026-12-30): a skill told the agent to agree on a summary with the user before it writes
+a new skill. The rule stood first inside a step, and then in a paragraph of its own. Each version had two requests with
+three runs for each. The table shows in how many runs the agent waited for the user.
+
+| Model | Inside a step | Own paragraph |
+| -- | -- | -- |
+| Claude Sonnet 5.6 | 6 of 6 | 6 of 6 |
+| Claude Haiku 5.5 | 6 of 6 | 6 of 6 |
+| GPT-6.2 Sol | 1 of 6 | 5 of 6 |
+| GPT-6.1 Terra | 0 of 6 | 3 of 6 |
+
+- **Longer wording:** a longer and clearer wording at the same place inside the step did not help Terra (0 of 3).
+- **What weakens this test:** it had few runs and only one rule. The version with its own paragraph also asked the agent
+  to look for a problem in the user's idea. So for one of the two requests, the form may not be the only cause.
+- **Claude and GPT models together:** a skill made for both can use a paragraph of its own for such a rule, because this
+  cost the Claude models nothing here.
 
 ## Before you change the wording
 

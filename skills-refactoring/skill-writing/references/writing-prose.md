@@ -5,7 +5,7 @@ The "before" sentences have mistakes that are common in drafts. The projects, fi
 kind of repair, not the subject.
 
 **Contents:** Plain, exact words; Imperative; One main instruction; Condition first; Visible condition; List of
-conditions; Say what to do; Reason; Heading; No pressure; A longer passage.
+conditions; Say what to do; Reason; Own paragraph; Heading; No pressure; A longer passage.
 
 ## Plain, exact words
 
@@ -121,6 +121,35 @@ What was wrong: "and" could mean that all four are needed, although one is enoug
 - Before: "Upload the checksum file last."
 - After: "Upload the checksum file last, because the download page shows the release as soon as that file is there."
 - What was wrong: the order looked like a matter of taste, so an agent could change it.
+
+## Own paragraph
+
+Before:
+
+```markdown
+1. Write the email about the outage.
+   - Take the start and the end of the outage from `outage-report.md`.
+   - Name the credit for each customer. The amounts are in `credits.csv`.
+   - When the email is finished, compare its amounts with `credits.csv`. Always ask the user right before you send the
+     email, because a sent email cannot be taken back.
+2. Send the email to the addresses in `customers.csv`.
+```
+
+After:
+
+```markdown
+Always ask the user right before you send the email, because a sent email cannot be taken back.
+
+1. Write the email about the outage.
+   - Take the start and the end of the outage from `outage-report.md`.
+   - Name the credit for each customer. The amounts are in `credits.csv`.
+   - When the email is finished, compare its amounts with `credits.csv`.
+2. Send the email to the addresses in `customers.csv`.
+```
+
+What was wrong: the rule stood at the end of a sub-point about something else, so an agent could miss it and send the
+email without asking. The other points stay in the step, because a mistake in them can still be corrected before the
+email is sent. A skill that only drafts a text for the user usually needs no such paragraph.
 
 ## Heading
 
