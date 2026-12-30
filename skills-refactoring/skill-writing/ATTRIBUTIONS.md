@@ -18,8 +18,9 @@ This skill contains changed material under other licenses, which the entries bel
 - Version: read on 2026-12-28
 
 Much of the guidance on writing, describing, testing, and scripting skills is built on these pages. Prose and examples
-are adapted: condensed, reworded, and moved to other subjects. The formats of `assets/evals.json` and
-`assets/grading.json` and some rules in `assets/grading-prompt.md` are adapted from them too.
+are adapted: condensed, reworded, and moved to other subjects. The formats of `assets/evals.json`,
+`assets/grading.json`, and the list of loading cases in `references/writing-test-cases.md`, and some rules in
+`assets/grading-prompt.md`, are adapted from them too.
 
 ### Anthropic: Agent Skills documentation
 

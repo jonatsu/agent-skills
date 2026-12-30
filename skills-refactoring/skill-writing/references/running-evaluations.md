@@ -132,7 +132,9 @@ Fit the bar to the prompts and runs that you will really do. Be stricter when a 
   what an earlier run learned, even in a reset copy.
 - If a skill is the input of a case, for example one to edit or review, keep it outside the places where agents look
   for skills, including during the test. Otherwise a session is offered it as a skill to load. Store it as
-  `SKILL.md.fixture`, and create the real `SKILL.md` only in the test project, in a folder such as `input/my-skill/`.
+  `SKILL.md.fixture`, such as `evals/files/review-skill/input/my-skill/SKILL.md.fixture`. Create the real `SKILL.md`
+  only in the test project, in a folder such as `input/my-skill/`, by leaving out `.fixture` when you copy the file
+  there.
 - In a test with several turns, send each message, and add its files to the project, only when its turn comes.
 - Always keep real data out of reach of a test, because a run can otherwise change it. A copy of the project does not
   protect a real database, or the remote repository in its Git settings.
@@ -202,8 +204,9 @@ Fit the bar to the prompts and runs that you will really do. Be stricter when a 
 ## Test loading
 
 Take the prompts that you wrote as the cases file says: one group that should load the skill, and one that should not.
-Run each prompt once, with the user's real settings and other skills in place. If the skill is important or the results
-are mixed, do a full check with 10 prompts of each kind and three runs per prompt.
+In a saved `eval_queries.json`, `should_trigger` shows the group of each prompt. Run each prompt once, with the user's
+real settings and other skills in place. If the skill is important or the results are mixed, do a full check with 10
+prompts of each kind and three runs per prompt.
 
 ## Score loading
 

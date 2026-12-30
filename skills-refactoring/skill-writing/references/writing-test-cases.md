@@ -136,16 +136,31 @@ this is untested. Offer the runs with their number.
 
 ## Save the cases
 
-For loading, a list is enough: the prompt, and whether the skill should load.
+For loading, a JSON list is enough. Name it `eval_queries.json`, and use the format of the
+[page about descriptions][descriptions]: `query` is the prompt, and `should_trigger` says whether the skill should load.
+This example has one prompt of each kind:
+
+```json
+[
+  { "query": "Invoices need a due date", "should_trigger": true },
+  { "query": "Why is this query on invoices so slow?", "should_trigger": false }
+]
+```
 
 For the result, copy `assets/evals.json`. Its examples are about the skill `write-schema-migration`, so replace the
 content and keep the field names.
 
-- `files` lists the files that the case needs. Each path starts at the root of the test project, such as
-  `app/billing/models.py`. Keep a copy of the file under the same path in a folder `files/` next to `evals.json`, such
-  as `files/app/billing/models.py`. Before each run, copy it from there to its path in the test project. The rest of the
-  project, such as its `Makefile`, comes from the copy that you make for the test. The example on the
-  [agentskills.io page][evaluating] counts the paths from the skill folder instead.
+- `files` lists the files that the case needs. As on the [agentskills.io page][evaluating], each path is counted from
+  the skill's folder, such as `evals/files/due-date/app/billing/models.py`. Keep a copy of the file there, in the folder
+  `files/` next to `evals.json`. While the cases are outside the skill's folder, write the paths in the same way.
+  `evals/` then stands for the folder that holds `evals.json`, whatever its name is.
+- **The place of a file in the test project** is our addition, because the page does not name one. The first folder
+  after `evals/files/` is the case, and the rest of the path is the place, counted from the root of the test project.
+  Give each case its own folder with a short name, because two cases can need different files with the same name. Before
+  each run, copy each file of the case to its place, such as `evals/files/due-date/app/billing/models.py` to
+  `app/billing/models.py`. A file that stands directly in `evals/files/`, as in the example on the page, goes to the
+  root of the test project. The prompt and the checks name the file by its place in the test project. The rest of the
+  project, such as its `Makefile`, comes from the copy that you make for the test.
 - `assertions` holds the checks. Leave it out until you have seen the first outputs. The bar for the test says which
   checks are required.
 
@@ -155,8 +170,8 @@ installed skill while you test, because a run could read the expected results th
 
 ## Sources
 
-- [Optimizing skill descriptions][descriptions] (agentskills.io, CC-BY-4.0): realistic prompts, near misses, and tasks
-  that look easy.
+- [Optimizing skill descriptions][descriptions] (agentskills.io, CC-BY-4.0): realistic prompts, near misses, tasks that
+  look easy, and the format of `eval_queries.json`.
 - [Evaluating skill output quality][evaluating] (agentskills.io, CC-BY-4.0): the parts of a case, the format of
   `evals.json`, and checks that pass with and without the skill.
 - The [notes on tests][osmani] in `addyosmani/agent-skills` (MIT): the idea to grade the step that a skill adds.

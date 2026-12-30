@@ -469,7 +469,8 @@ there.
 
 Before you write or choose test cases, read `references/writing-test-cases.md`.
 
-For a test with saved cases, copy `assets/evals.json`, `assets/grading.json`, and `assets/grading-prompt.md`.
+For a test of the result with saved cases, copy `assets/evals.json`, `assets/grading.json`, and
+`assets/grading-prompt.md`.
 
 ### Read the results
 
