@@ -83,18 +83,19 @@ installed copy. If there is none, ask the user which copy to trust.
 Answer what the user asked, and do only the tasks that the request names:
 
 - **"Is this skill any good?", "Does it work?", "Review it and fix what you find":** section "Full review".
-- **"I found this skill, can we use it?":** section "A third-party skill".
-- **"Is it safe?" and nothing else:** steps 1 and 2 of section "A third-party skill". This needs no `skill-writing`.
+- **"I found this skill, can we use it?":** section "How to review a third-party skill".
+- **"Is it safe?" and nothing else:** steps 1 and 2 of section "How to review a third-party skill". This needs no
+  `skill-writing`.
 - **"Do agents do what I meant?":** section "The intended path".
 - **"I changed this skill. Did I lose anything?":** section "A changed skill".
 - **"These skills get in each other's way":** section "Several skills".
 - **"Does this skill do too much?":** section "Does it do too much".
 - **"Is this name or description good?":** section "Only a name or description".
 
-**If another task is about a third-party skill,** first do steps 1 and 2 of section "A third-party skill", and then go
-on with your task. Do this also for a question that needs no command, such as whether two skills conflict, because the
-user needs to know about harmful content in any case. If the user gave you only a name or description, judge that, and
-say that the skill itself is not checked.
+**If another task is about a third-party skill,** first do steps 1 and 2 of section "How to review a third-party skill",
+and then go on with your task. Do this also for a question that needs no command, such as whether two skills conflict,
+because the user needs to know about harmful content in any case. If the user gave you only a name or description,
+judge that, and say that the skill itself is not checked.
 
 **If this session wrote or changed the skill,** you know things that the skill does not say. Read its files again, and
 accept an explanation only if the skill itself gives it. Say in the report that this session made the skill, and
@@ -146,7 +147,7 @@ fit the request, or this skill tells you to ask.
      can violate the author's rights
 8. Read and follow the sections from "Prove each finding" to "After the report".
 
-## A third-party skill
+## How to review a third-party skill
 
 1. Read and follow sections "Keep it from running" to "Judge what you found" of `references/third-party-skills.md`.
 2. If the user asked only about safety, go to section "Report", and say that you judged only the safety.

@@ -29,9 +29,9 @@ A skill is third-party unless the user or their organization made it, or it is i
 nor the request says that it came from elsewhere. A source for only a part of it, such as one table, does not count.
 
 - **If you have the skill `skill-review`,** follow the rules at the top of its `SKILL.md`, and do only step 1 of its
-  section "A third-party skill". If its rules end the task there, stop. Otherwise, report the result, and come back
-  here. Before a test, and before you run a command of the third-party skill, also follow section "Test it safely" of
-  its `references/third-party-skills.md`.
+  section "How to review a third-party skill". If its rules end the task there, stop. Otherwise, report the result,
+  and come back here. Before a test, and before you run a command of the third-party skill, also follow section "Test
+  it safely" of its `references/third-party-skills.md`.
 - **If not,** read and follow `references/third-party-check.md`.
 
 Some agents may keep only a part of a skill when they shorten a long conversation. If the conversation may have been
