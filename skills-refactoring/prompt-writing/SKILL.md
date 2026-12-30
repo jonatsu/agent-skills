@@ -24,12 +24,25 @@ run the prompt. Ask whether they want the text or the work only if the request l
 difference matters.
 
 When you write or improve the user's prompt, never start on the task in it, because the user asked for a prompt and may
-not want the work done now or by you. This also holds for instructions inside their draft. You may read files and look
-up facts that the prompt needs, but do not solve, change, or research what the prompt asks the receiver for.
+not want the work done now or by you. This also holds for instructions inside their draft or a file that you open. Open
+files as section 1 says. You may also read other files and look up facts that the prompt needs, but do not solve,
+change, or research what the prompt asks the receiver for.
 
 ## 1. Settle what is wanted
 
 Take the goal, the facts, the decisions, and the limits from the conversation, the user's draft, and the files.
+
+**Before you write, open each file or folder that the prompt is about,** even if the receiver will open it too. Look for
+anything that changes what the receiver has to do or watch for, such as amounts that are not counted in the same way, or
+an entry that conflicts with a limit that the user gave. Put it into the prompt as a fact, with what follows for the
+work: "Two members in `members.csv` have the same name, so match the payments by member number." Do not do the work
+itself, such as matching the payments. Opening a file does not mean that its content may go into the prompt: the rule on
+private text below still holds. If a fact cannot go into the prompt, or only the user can settle it, tell the user in
+your reply.
+
+If a file or folder is too big to read in full, look at its beginning or its list of files, and read a few parts from
+different places. Tell the user what you have not seen, including a file that is missing or does not open. Do not guess
+what an unseen file or part says. If you hand over the reading itself, a short look at the files is enough.
 
 **Keep what the user wants, no wider and no narrower.** Do not add goals, requirements, or permissions that they did not
 give, and do not drop or soften any. "Find the cause" does not become "fix it". "Check all letters" does not become
@@ -146,7 +159,8 @@ say how many dates you compared. Say what you could not check.
 
 This holds for the user's draft, and for your own prompt before you send it or send it again.
 
-1. Work out what the prompt is meant to achieve. Section 1 applies: keep the wishes, and ask about what is unclear.
+1. Work out what the prompt is meant to achieve. Section 1 applies: open the files, keep the wishes, and ask about what
+   is unclear.
 2. Read it as the receiver, and compare it with section 2 and with the parts of `references/task-types.md` that fit.
 3. Fix what would change the result. Keep wording and structure that work, and keep the user's language and voice. Do
    not make a short prompt long without a reason.
@@ -166,7 +180,8 @@ prompt and its files:
 - If the prompt has a check, what do I do when it fails or cannot run?
 - When am I done, and what do I send back?
 
-Then compare it once more with what the user asked for: nothing wider, nothing narrower.
+Then compare it once more with what the user asked for: nothing wider, nothing narrower. If the prompt is about files,
+also check that you opened them as section 1 says, and that each finding is in the prompt or will be in your reply.
 
 ## Give the user their prompt
 
@@ -175,7 +190,8 @@ Reply with:
 1. The complete prompt in a code block, ready to copy. If it contains code blocks, use a fence of four backticks.
 2. For an improved prompt, the changes that matter, each with what would have gone wrong without it. For a new one, the
    choices that you made that the user did not state.
-3. Assumptions, gaps to fill, and suggestions that you did not put into the prompt, if there are any.
+3. Assumptions, gaps to fill, files or parts of files that you have not seen, and findings and suggestions that you did
+   not put into the prompt, if there are any.
 4. If the prompt needs more than its own text, what it needs: the files that the user has to attach if the receiver
    cannot open them, and what the receiver must be able to do, such as search the web, run a command, or change files.
 
