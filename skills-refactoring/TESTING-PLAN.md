@@ -8,7 +8,7 @@ in `skills/`.
 
 | Step | State |
 | -- | -- |
-| 1. First trial of `skill-review` | Done: 8 runs, and 6 extra with other models. One repair is open |
+| 1. First trial of `skill-review` | Done: 8 runs, and 6 extra with other models. One repair made |
 | 2. Both skills on `defining-goals` | Next. The number of runs is not agreed yet |
 | 3. More prepared skills for `skill-review` | Waits for step 2 |
 | 4. Direct tests of `skill-writing` | Waits for step 2. The tasks are not written yet |

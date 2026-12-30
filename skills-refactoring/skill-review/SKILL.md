@@ -237,8 +237,10 @@ A finding has a place, a mistake or a cost, evidence, and the exact new wording.
 3. Try to disprove it. Look for a line that settles the question, and for a rule of `skill-writing` that allows it. Then
    follow the request again from its start. Drop the finding only if that line reaches the agent before the mistake and
    leads it to the right result without needless work, or if the rule allows this case.
-4. For a fact, give the output of the command or the address of the documentation. If you could not check it, list it
-   under "Not checked" and not as a finding. If you doubt it, add the line, the reason, and how to settle it.
+4. For a fact, give the output of the command or the address of the documentation. If you could not check it, ask what
+   happens if your doubt is right. If the skill would then do harm, such as losing files or publishing private data,
+   report it as a finding. Name the line and your reason, say that it is not confirmed, and say how to settle it. List
+   every other unchecked fact under "Not checked". If you doubt it, add the line, the reason, and how to settle it.
 5. Join findings that have the same cause.
 
 These are no findings:
