@@ -99,11 +99,13 @@ that the user has to change first, and say that every update needs its own check
 ## Choose the recommendation
 
 Choose by the user's real work, not by the number of findings. An open `Should fix` alone is no reason against using the
-skill. Give exactly one recommendation, and take the first that fits:
+skill. A doubtful gain alone is none either, but name the doubt beside the recommendation. Give exactly one
+recommendation, and take the first that fits:
 
 1. **Do not use it,** if any of these applies:
    - It deceives the agent or the user, or tells the agent to get around the user's instructions or safety rules.
    - A part that the user would install is not checked, or a safety `Must fix` is open that no setting removes.
+   - It plainly brings no gain, as section "Settle the gain" of `SKILL.md` describes.
    - It fails at the work that the user wants it for, and neither a workaround nor an own copy is worth it.
 2. **Use it as it is, at a fixed version,** if no `Must fix` or `Should fix` harms the user's work. Name the version
    that you checked. Tell the user to have each update checked as a change.

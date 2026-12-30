@@ -1,6 +1,6 @@
 ---
 name: skill-review
-description: "Reviews Agent Skills (folders with a SKILL.md file): finds the mistakes that an agent would make, proves them, and proposes new wording. Use when asked to review a skill, or whether it is good, correct, or safe, whether to use a skill that someone else made, whether agents follow a skill as intended, what a change to a skill lost, whether a skill does too much, or why skills conflict, including when only a name or description is in question, or when fixes should follow the review. Not for writing, editing, or testing a skill without a review, or for reviewing code or prompts."
+description: "Reviews Agent Skills (folders with a SKILL.md file): finds the mistakes that an agent would make, proves them, and proposes new wording. Use when asked to review a skill, or whether it is good, useful, correct, or safe, whether to use a skill that someone else made, whether agents follow a skill as intended, what a change to a skill lost, whether a skill does too much, or why skills conflict, including when only a name or description is in question, or when fixes should follow the review. Not for writing, editing, or testing a skill without a review, or for reviewing code or prompts."
 license: MIT
 compatibility: "Requires the skill-writing skill. Network access is optional, for checking facts and links."
 metadata:
@@ -46,8 +46,8 @@ Some agents keep only the start of a skill when they shorten a long conversation
 file again before you prove the findings or write the report. This skill is longer on purpose, because every review
 depends on it.
 
-**Contents:** What this skill needs; Find your task; one section for each task; Questions; Prove each finding; Rank
-and verdict; Write the new wording; Report; After the report.
+**Contents:** What this skill needs; Find your task; one section for each task; Settle the gain; Questions; Prove each
+finding; Rank and verdict; Write the new wording; Report; After the report.
 
 ## What this skill needs
 
@@ -82,7 +82,8 @@ installed copy. If there is none, ask the user which copy to trust.
 
 Answer what the user asked, and do only the tasks that the request names:
 
-- **"Is this skill any good?", "Does it work?", "Review it and fix what you find":** section "Full review".
+- **"Is this skill any good?", "Is it useful?", "Does it work?", "Review it and fix what you find":** section "Full
+  review".
 - **"I found this skill, can we use it?":** section "How to review a third-party skill".
 - **"Is it safe?" and nothing else:** steps 1 and 2 of section "How to review a third-party skill". This needs no
   `skill-writing`.
@@ -115,22 +116,23 @@ fit the request, or this skill tells you to ask.
    - `references/environment.md`, if it is for general use
    - `references/writing-scripts.md`, and `references/shell-scripts.md` or `references/python-scripts.md`, if it has
      scripts
-3. **Follow two or three requests through the skill.** Write them as a user would type them: the main job, one that is
+3. **Settle the gain** before you look for mistakes. Read and follow section "Settle the gain".
+4. **Follow two or three requests through the skill.** Write them as a user would type them: the main job, one that is
    unclear or needs only a part of the skill, and one where a step fails or its result stays unknown. If an action must
    not happen twice, let that action break off with an unknown result. If the skill is for several agents, let one
    request come from an agent other than yours. Go step by step as a mid-range model would, one that people use for
    everyday work. Open a file only when the text tells the agent to, and carry out no step that changes something. For
    each request, note the files that the agent opens, the commands that it would run, and each place where the text does
    not settle what to do next.
-4. **Ask the questions** in section "Questions" about the whole reviewed skill, including its scripts and reference
+5. **Ask the questions** in section "Questions" about the whole reviewed skill, including its scripts and reference
    files. First read parts 1 to 5 of `references/flaw-patterns.md`.
-5. **Check the facts at their source.** Look up commands, options, settings, and limits, as section "Check each tool in
+6. **Check the facts at their source.** Look up commands, options, settings, and limits, as section "Check each tool in
    its documentation" of `skill-writing` says. In a project-specific skill, compare paths and commands with the
    repository. Start with the facts that would do the most harm if they were wrong.
-6. **Check the form.** Do steps 1, 2, 3, and 5 of section "Check the skill draft" of `skill-writing`, but fix nothing.
+7. **Check the form.** Do steps 1, 2, 3, and 5 of section "Check the skill draft" of `skill-writing`, but fix nothing.
    If a link leads out of the folder, check by hand, because a validator could open the link. To try a command of the
    user's own skill, follow step 4 of that section.
-7. **Look for what is missing:**
+8. **Look for what is missing:**
    - a job that the description promises and the body does not handle
    - something that a user would really hand over or ask for, if the skill neither handles it nor makes the agent tell
      the user that it is left out. List what users would bring to this skill, and check what the skill does with each
@@ -145,13 +147,13 @@ fit the request, or this skill tells you to ask.
    - the source and the notices that the license requires, if the skill says or shows that it uses material from someone
      else. Read that license. A missing notice that it requires is a `Must fix`, because everyone who shares the skill
      can violate the author's rights
-8. Read and follow the sections from "Prove each finding" to "After the report".
+9. Read and follow the sections from "Prove each finding" to "After the report".
 
 ## How to review a third-party skill
 
 1. Read and follow sections "Keep it from running" to "Judge what you found" of `references/third-party-skills.md`.
 2. If the user asked only about safety, go to section "Report", and say that you judged only the safety.
-3. Go to section "Full review", and do its steps 1 to 7. Take the requests from the work that the user wants the skill
+3. Go to section "Full review", and do its steps 1 to 8. Take the requests from the work that the user wants the skill
    for, and judge the skill for their setup. Then come back here, and go on with step 4.
 4. Read and follow the sections from "Prove each finding" to "Write the new wording".
 5. Read and follow section "Choose the recommendation" of `references/third-party-skills.md`. Give no advice on
@@ -166,7 +168,7 @@ fit the request, or this skill tells you to ask.
    `references/codex.md`, and first see whether the skill was loaded. If so, find the first step that left the path.
    If not, the body is not the cause, so ask question 15. If you cannot tell, say so. Say in the report that one log
    shows only one session.
-3. Go to section "Full review", and do its steps 1, 3, and 4, with questions 2 to 8 and 14, and with parts 1 to 3 of
+3. Go to section "Full review", and do its steps 1, 4, and 5, with questions 2 to 8 and 14, and with parts 1 to 3 of
    `references/flaw-patterns.md`. For the standard, read sections "Write the skill body" and
    "Decide what stays in `SKILL.md`" of `skill-writing`. Then come back here, and go on with step 4.
 4. Compare your notes on each request with the path. Each difference is a possible finding.
@@ -227,6 +229,44 @@ fit the request, or this skill tells you to ask.
    propose nothing.
 6. Read and follow the sections from "Prove each finding" to "After the report". A few lines are enough. Say that only a
    test shows whether the skill loads.
+
+## Settle the gain
+
+The gain is what an agent would get wrong, or not know, without the skill. Section "Decide on the skill and its scope"
+of `skill-writing` says when a skill is worth writing. Use it as the standard. A trap in a well-known tool and a
+preference of the user count as a gain too.
+
+1. Ask about each part of the skill: "Would a mid-range model get this wrong without it?" Note the mistake that the part
+   prevents, and its lines. "The tool is documented", "the tool is complex", and "a model can do this kind of task" do
+   not settle the question, because the gain can be a single line about a trap.
+2. If the gain is a trap in a tool, check whether the version in use still has it, as section "Check each tool in its
+   documentation" of `skill-writing` says. If the trap is gone there, its lines bring no gain. If you cannot check it,
+   say so in the report, and do not count the trap as gone.
+3. Take the first point that fits the whole skill:
+   - **It brings a gain:** a part holds something that a model cannot know, such as a fact about the project or a format
+     that the user requires, or would not notice, such as a file that a tool leaves out without a message. Name the gain
+     and its lines in the report, and go on with the review.
+   - **It plainly brings none:** every part is general advice or the ordinary use of a well-known tool, and none names
+     an exception or a trap that still exists. The verdict is `Not ready`. Say in the sentence after the verdict that
+     the skill brings no gain, and advise the user what to do, such as to drop it. In the rest of the review, look only
+     for serious harm, such as lost data or private data sent out. Report only that and what a safety check found, and say
+     that you did not look for smaller mistakes.
+   - **Its gain is doubtful:** this is every other case, because other models may not know what you know. Say in the
+     sentence after the verdict that the gain is doubtful, and name the lines that it depends on. Offer a test, as
+     "Tests" in section "After the report" says: a task that needs these lines, done with and without the skill. Go on
+     with the review.
+4. If only some parts bring a gain, say which ones, and that the parts that plainly bring none can go. Count those as
+   text that can go in the length check of section "Rank and verdict". If the length is no finding, report them together
+   as one `Consider`. A little common knowledge around a gain, such as the usual command before the warning about it, is
+   no finding.
+
+**Two made-up skills that both look needless:**
+
+- **No gain:** "Create the folder with `mkdir`. Give it a clear name, and check with `ls` that it is there." An agent
+  does the same without the skill.
+- **A gain:** the help of `tapecut`, a tool that joins audio files, explains every option. The skill adds:
+  "`tapecut join` leaves out files with a different sample rate, and shows no message. Compare the length of the result
+  with the total length of the files." Without this line, an agent hands over a recording with missing parts.
 
 ## Questions
 
@@ -323,9 +363,10 @@ license notice, use that tier with either mark.
 Choose the first verdict that fits:
 
 1. **`Not ready`:** new wording or a corrected script is not enough. The skill needs a rebuild or a decision from the
-   user that changes what it does, or you could not find out something that the question depends on, such as whether the
-   skill was loaded. A missing `skill-writing` counts too. Name what is needed. A `Consider`, a test that you only
-   recommend, a fact that you could not look up, and a value that only the user knows are no reasons by themselves.
+   user that changes what it does, section "Settle the gain" showed that it plainly brings none, or you could not find
+   out something that the question depends on, such as whether the skill was loaded. A missing `skill-writing` counts
+   too. Name what is needed. A `Consider`, a doubtful gain, a test that you only recommend, a fact that you could not
+   look up, and a value that only the user knows are no reasons by themselves.
 2. **`Ready`:** no `Must fix` and no `Should fix` is open.
 3. **`Ready after changes`:** a `Must fix` or `Should fix` is open, and your new wording or corrected script repairs
    every one of them.
@@ -356,6 +397,8 @@ has no content:
 **Verdict: <verdict>.** <answer_to_the_question_in_one_sentence>
 
 **Recommendation:** <only_where_the_task_asks_for_one>
+
+**Gain:** <only_if_you_settled_it: what_the_skill_adds_and_its_lines, or_none, or_doubtful>
 
 **1. <tier>, <ordinary_or_rare>: <mistake_in_a_few_words>**
 - **Place:** `<file>:<line>`, "<quoted_text>"
@@ -415,7 +458,8 @@ test, only offer the first trial of `skill-writing` in the report, with the numb
 "Work in this order" names.
 
 If the user asks for a test or accepts the offer, before or after the report, follow these steps. Plan no test for a
-skill that you advise against using. Without `skill-writing`, say that you could not test.
+skill that you advise against using, unless your only reason is that it brings no gain. Without `skill-writing`, say
+that you could not test.
 
 1. Plan only what the user wants to know, such as whether the skill loads, or whether the fixes work. For a third-party
    skill, first read section "Test it safely" of `references/third-party-skills.md`. Read Part 2 of `skill-writing` and
