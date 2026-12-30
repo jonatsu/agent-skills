@@ -49,8 +49,9 @@ Read the focused source before acting:
 - `README.md` describes the layout and how the skills are used.
 - `skills/engineering-pipeline/README.md` states the intended flow of the core engineering skills, from idea to verified
   work. Read it before changing a pipeline skill's handoff or scope.
-- [SKILL-REFACTORING.md](SKILL-REFACTORING.md) sets the procedure for refactoring a skill. Read it before starting or
-  resuming one. The file is temporary and goes away or moves once the current refactoring is over.
+- [skills-refactoring/SKILL-REFACTORING.md](skills-refactoring/SKILL-REFACTORING.md) sets the procedure for refactoring
+  a skill. Read it before starting or resuming one. The file is temporary and goes away or moves once the current
+  refactoring is over.
 - `archived/README.md` on the `archived` branch defines the archive procedure, and its "Review is deferred" rows
   record which reviews are still outstanding.
 - `TODO.md` holds the skill backlog and unevaluated candidate sources.
@@ -79,8 +80,9 @@ uv run --frozen skill-checks --help   # each single check over the whole tree, s
 
 - `skills/` holds every skill, one folder per skill inside a group named for its subject, such as `skills/nix/`.
   Related groups can share a parent folder, as in `skills/programming-languages/python/`.
-- `skills-refactoring/` holds drafts of new skills until they move to `skills/`. Never install or cite them. The skill
-  validators, mdformat, and markdownlint skip this folder; the checks for secrets, addresses, and links do not.
+- `skills-refactoring/` holds the refactoring procedure, the rename list, and drafts of new skills until they move to
+  `skills/`. Never install or cite a draft. The skill validators, mdformat, and markdownlint skip the drafts; the checks
+  for secrets, addresses, and links do not.
 - `checks/` holds the validators and checks behind `just check`, with their tests; `tests/` holds the tests for
   scripts bundled inside skills.
 - `docs/` holds dated evaluations, reviews, and research, the findings, and `docs/skill-conventions.md`; see

@@ -92,6 +92,7 @@
     "**/repo-landing-docs/assets/ISSUE_TEMPLATE/**",
 
     // Drafts, until they move to skills/.
-    "skills-refactoring/**",
+    "skills-refactoring/skill-review/**",
+    "skills-refactoring/skill-writing/**",
   ],
 }

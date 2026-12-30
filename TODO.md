@@ -39,12 +39,12 @@ my instructions or existing skills. These steps follow once I have approved it:
   remains.
 - Judge the result together, then try the new skills on [`defining-goals`](#widen-defining-goals-to-cover-targets).
 - Before the old skills go, move the validators that `just skill-check` and the tests use out of `skill-forge`. Update
-  `AGENTS.md`, [SKILL-REFACTORING.md](SKILL-REFACTORING.md), and every skill that names an old skill.
+  `AGENTS.md`, [SKILL-REFACTORING.md](skills-refactoring/SKILL-REFACTORING.md), and every skill that names an old skill.
 
 The drafts of `skill-writing` and `skill-review` are in `skills-refactoring/`, with one commit for each change, so that
-no edit loses text unseen. When they move to `skills/`, delete that folder and its exclusions in
-`.pre-commit-config.yaml`, `.markdownlint-cli2.jsonc`, `checks/skill_checks/catalog.py` with its test, `AGENTS.md`, and
-`README.md`. The hooks then report what the drafts still break.
+no edit loses text unseen. When they move to `skills/`, delete the exclusions for them in
+`.pre-commit-config.yaml`, `.markdownlint-cli2.jsonc`, and `checks/skill_checks/catalog.py` with its test, and update
+`AGENTS.md` and `README.md`. The hooks then report what the drafts still break.
 
 Before the next push, both drafts need an `ATTRIBUTIONS.md`, because a push publishes them. They take material from
 agentskills.io (CC-BY-4.0) and from the `writing-skills` skill of Superpowers (MIT).
@@ -55,9 +55,10 @@ instructions. Closes when the new skills are in use and the old ones are gone. R
 
 ## Refactor the Skills
 
-Refactor skills one at a time by the procedure in [SKILL-REFACTORING.md](SKILL-REFACTORING.md). The procedure is still a
-draft, so no refactoring starts until I have confirmed it. Which skills to refactor is not settled yet. Closes when the
-refactoring is done and the procedure has moved to a permanent home or been deleted. Raised 2026-12-28.
+Refactor skills one at a time by the procedure in [SKILL-REFACTORING.md](skills-refactoring/SKILL-REFACTORING.md). The
+procedure is still a draft, so no refactoring starts until I have confirmed it. Which skills to refactor is not settled
+yet. Closes when the refactoring is done and the procedure has moved to a permanent home or been deleted. Raised
+2026-12-28.
 
 ### Widen `defining-goals` to Cover Targets
 
@@ -153,8 +154,8 @@ entry is the working notepad for the reorganization. These steps remain:
   until then. The [transcript findings](#skill-fixes-found-by-the-transcript-review) join this step under their own
   plan.
 - Expect the placement rules in `AGENTS.md` to change more than once along the way.
-- Agree the names proposed in [SKILL-RENAMES.md](SKILL-RENAMES.md), then apply them in every skill, check, and living
-  document that cites an old name. Dated records keep the old names.
+- Agree the names proposed in [SKILL-RENAMES.md](skills-refactoring/SKILL-RENAMES.md), then apply them in every skill,
+  check, and living document that cites an old name. Dated records keep the old names.
 - Give agent-setup the new group folders and names in one hand-off: its `skills/kasetto/` configs, and the example skill
   path in `agents/shared/rules/workflows.md`.
 
