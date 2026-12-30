@@ -72,8 +72,13 @@ tell the two apart like this:
   stays the same.
 
 What this means can shift a little from case to case, so the skill needs examples from different kinds of work. The new
-name is `define-goals-and-targets`. Closes when the skill writes both for a project and for a task, and a reviewer can
-check each target. Raised 2026-12-28.
+name is `define-goals-and-targets`.
+
+The new skill leaves out how an agent's automatic goal loop starts, such as `/goal`, because that depends on the commands
+of each agent. The present skill covers it, and `autopilot-run` relies on that. It needs another home before the present
+skill goes.
+
+Closes when the skill writes both for a project and for a task, and a reviewer can check each target. Raised 2026-12-28.
 
 ### Separate `incremental-implementation` From `implementation-planning`
 
