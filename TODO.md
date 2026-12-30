@@ -280,6 +280,29 @@ To settle when this starts:
 Closes when a failure from real work has gone the whole way from a saved record to an eval case in use, or I decide
 against it. Raised 2026-12-30.
 
+## Build a Checker for Poor Wording
+
+An idea for later, not urgent (2026-12-30). A program could take over a part of the wording review for skills and other
+instructions. I once used `proselint`, which works from fixed lists and finds only what is on them. We would not have to
+invent much of an algorithm, because the building blocks exist. From easy to hard, by first judgement:
+
+| Technique | What it can find in our texts |
+| -- | -- |
+| Structure of the file, plain programming | Pointers to missing sections or files, "the list below" with no list there, placeholders in several styles, table cells of different form, a label repeated too often, a leftover editor's note |
+| Patterns and word lists, as in `proselint` | "If appropriate", "when needed", filler words |
+| Grammar parsing, where a small model marks the role of each word | Sentences with too many conditions or instructions, passive voice, "it" or "this" with several candidates (less reliable) |
+| Similarity of meaning, where text becomes numbers that can be compared | The same rule said twice in other words, perhaps several names for one thing |
+| Large language model | Contradictions, text that sounds odd, a missing subject |
+
+The first row is the place to start. It needs only a Markdown parser, should give few false alarms, and would have caught
+several flaws that I found by eye in `skill-writing`. The hard part is to stay quiet about good text, because nobody
+listens to a checker with many false alarms. The most promising design is probably a mix: a program finds the
+candidates, and a language model judges only those.
+
+Before any code: decide from the research on existing tools, such as Vale and textlint, whether to extend one of them or
+write our own. This closes when a first version runs on the skills here with a measured rate of false alarms, or when I
+drop the idea.
+
 ## Pre-commit Stash Wipes Parallel Subagents' Edits
 
 Find a fix, in any repository, for commits that lose edits other agents are making in the same working tree.
