@@ -12,10 +12,11 @@ them with real ones. Only the `pandoc` commands are real.
 | Separate cases | Different inputs need different steps. Say how to recognize each case, which steps it needs, and where to continue afterwards |
 | Check-and-fix loop | A check can find errors that the agent can repair. Run the check, fix what the task caused, and repeat until it passes. Say when to stop and report instead |
 | Plan, check, run | A batch change is costly to undo. Write the planned changes to a file, check them against the source data, and only then apply them |
+| Search before a change | A step creates, sends, changes, or deletes something because a search or check found nothing |
 | Act only once | An action must not happen twice, such as sending, publishing, paying, or deploying |
 
 **Contents:** A complete example; Commands of a complex tool; List of gotchas; Output template; Checklist; Separate
-cases; Check-and-fix loop; Plan, check, run; Act only once; Sources.
+cases; Check-and-fix loop; Plan, check, run; Search before a change; Act only once; Sources.
 
 ## A complete example
 
@@ -165,6 +166,19 @@ publication.
 3. If a line is wrong, correct the plan and repeat step 2.
 4. Tell the user how many files will change, and ask for approval.
 5. After the user has agreed, rename the files as planned. Then check that each `new_path` exists.
+```
+
+## Search before a change
+
+"The search found nothing" and "the search did not work" are two cases. Give each one its own next step, because an
+agent can otherwise take a failed search for proof. A search that leads to no change needs no such text.
+
+```markdown
+Search all tickets, including closed ones, for the number of the failed build.
+
+- **The search shows a ticket for this build:** create none, and name the ticket in your report.
+- **The search worked and shows no ticket:** create one.
+- **The search failed, or you cannot tell whether it worked:** create none, and report the error.
 ```
 
 ## Act only once

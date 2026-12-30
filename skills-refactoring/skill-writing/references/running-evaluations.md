@@ -29,10 +29,11 @@ The baseline is what you compare the skill with. Before you count the runs, choo
 the question needs two baselines, do one run with each, so the result part has 3 runs.
 
 Propose both parts for a new skill, and when the user only says "test it". After a change, propose only the part that
-the change can affect. If the agent shows no loads, leave out the loading part, and say why.
+the change can affect. If the user asks only about loading or only about the result, propose only that part. If the
+agent shows no loads, leave out the loading part, and say why.
 
-**Before any run,** read and follow two points in section "Prepare the test project", because they hold here too: the
-one on memory, and the limit on real data.
+**Before any run,** read and follow three points in section "Prepare the test project", because they hold here too: the
+one on memory, the limit on real data, and the one on installing one version at a time.
 
 **For the result:**
 
@@ -54,8 +55,11 @@ one on memory, and the limit on real data.
    outputs, and say where the skill helped, where it did not, and what you would change. If the run without the skill
    did everything right, say that this task cannot show what the skill adds.
 
-**For loading:** install the skill in the test project, together with its settings for loading. Leave out its name and
-path in the prompts, except in a direct call. Then read and follow section "Score loading".
+**For loading:** make a test project outside the user's project: a disposable copy of it, or a new folder if there is no
+project. Make it a Git repository of its own. If the agent does not work with folders or Git, do instead what the point
+on Git repositories in section "Prepare the test project" says for that case. Install the skill there, together with its
+settings for loading. Leave out its name and path in the prompts, except in a direct call. Then read and follow section
+"Score loading".
 
 **Check the counting method:** if you have not done this yet for the agent, read and follow the point on it in section
 "Before a batch". It needs two runs: one that surely loads the skill, and one without the skill.
@@ -139,10 +143,17 @@ Fit the bar to the prompts and runs that you will really do. Be stricter when a 
     have confirmed that its target is a test target.
   - **If you cannot do this,** do not start the run or the step, and say so in the report.
   - A step that only reads public data needs none of this.
-- Install one version of the skill at a time, and check that each run can see only that one. For runs without the skill,
-  no copy may be left in the test project or its parent folders, or in any other place where the agent looks for
-  skills. If you cannot remove a copy without changing the rest of the setup, the agent's file says whether you can
-  switch it off. If a copy can still be used, report that there is no clean baseline.
+- Install one version of the skill at a time, and check that each run can see only that one. Before the first run, look
+  for other copies with the same name in each place that the agent's file names under "Where skills live". A copy with
+  other content can load instead of the version that you test.
+  - Always ask the user before you move, change, or remove a copy that you did not install, because their other sessions
+    use it. Put it back after the runs, or when the test stops, including before the first run.
+  - If such a copy stays, count a load for the tested version only if the log shows that this version was read.
+    Otherwise, report loading as unknown, and name the other copy. If the agent's file says that the other copy replaces
+    the tested one, do not start the loading runs.
+  - For runs without the skill, no copy may be left in the test project or its parent folders, or in any other place
+    where the agent looks for skills. If you cannot remove a copy without changing the rest of the setup, the agent's
+    file says whether you can switch it off. If a copy can still be used, report that there is no clean baseline.
 - If a missing permission, a missing package, or a timeout came from the test setup, do not blame the skill. Fix the
   setup, and rerun that comparison for every version. If the user's real setup has the same limit, report it.
 - If something that the skill needs was missing, that is a fault of the skill unless any of these applies:
@@ -325,7 +336,7 @@ your last report. A test leaves more behind than the saved copy of the skill:
 - every test installation of the skill, and the temporary copy that prints a fixed line
 - logs, outputs, and the copies with neutral names for the grader
 - test data that the runs created outside the project folder
-- temporary settings, such as a skill that you switched off
+- temporary settings, such as a skill that you switched off, and copies of the user that you moved away
 
 A later test can use the cases and grades again. So ask the user whether to keep them when you agree on the runs. If you
 got no answer, remove them, because the report has the results.

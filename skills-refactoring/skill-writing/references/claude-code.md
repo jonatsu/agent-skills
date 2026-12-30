@@ -100,6 +100,7 @@ by hand in a new interactive session. The commands below are for a Unix shell. I
 - **If you cannot remove a copy,** you can switch it off for one run, unless it comes from a marketplace plugin. Add
   `--settings '{"skillOverrides": {"my-skill": "off"}}'`. The skill was then gone from the `skills` list in the `init`
   event and was not called (tested once). Its files stay in place, so also check that the log shows no read of them.
+  The setting matches only the name, so do not use it to switch off one of two copies with the same name.
 - **A subagent is enough for the first trial** (not tested, [source][cc-subagents]). It starts without this
   conversation, unless it is a fork. Most types still see `CLAUDE.md`, and a subagent can load every installed skill, so
   remove or switch off the skill before a run without it.

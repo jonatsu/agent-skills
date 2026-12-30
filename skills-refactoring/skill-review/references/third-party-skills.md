@@ -10,8 +10,9 @@ keep a changed copy, Test it safely, Sources.
 
 These points hold for the whole review, except in a test that the user has agreed to:
 
-- **If it is already installed,** tell the user to switch it off until the check is done. In Claude Code, the hooks of a
-  plugin that is switched on, or of a skill that was called, can run at any tool call ([source][cc-hooks]).
+- **If it is already installed,** ask the user to switch it off until the check is done, together with the plugin that
+  it belongs to. Open none of its files before they have done that. In Claude Code, the hooks of a plugin that is
+  switched on, or of a skill that was called, can run at any tool call ([source][cc-hooks]).
   Claude Code usually keeps a plugin from a marketplace under `~/.claude/plugins/cache/` ([source][cc-plugin-security]).
 - **Keep it out of the places where agents look for skills.** If you have only an address, download the whole folder at
   one commit into a new, empty folder outside those places. Do not start a session inside its repository, because an
@@ -152,7 +153,8 @@ them decide before you change anything.
 ## Test it safely
 
 Test a third-party skill only if the check covered every part that the test installs or loads, and no safety `Must fix`
-is open. Agree on the number of runs first. Then set the test up like this:
+is open. Agree on the number of runs first. Then set the test up like this. Use the same setup for each command or
+script of the skill that you run yourself, because a clean reading does not prove that it is safe:
 
 - **Use a disposable test project** without real data.
 - **Keep secrets and real data out of reach.** This includes what the test could reach through tools and services that
@@ -174,9 +176,9 @@ is open. Agree on the number of runs first. Then set the test up like this:
     ([source][codex-security]), so do not count on that (judgement). A permission profile, a beta feature, can block
     reading too, but not while `sandbox_mode` or `--sandbox` is set ([source][codex-permissions]).
 
-Never start the test while real data, or a secret other than the agent's login, stays in reach, even if the user has
-agreed to the runs, because the skill could change it or send it away. Tell the user what stays in reach, and offer a
-container or virtual machine, or no test.
+Never start the test or the command while real data, or a secret other than the agent's login, stays in reach, even if
+the user has agreed to the runs, because the skill could change it or send it away. Tell the user what stays in reach,
+and offer a container or virtual machine, or no test.
 
 ## Sources
 

@@ -21,9 +21,22 @@ in this task. Note its place and why it matters. At the end, ask the user where 
 An agent is a program such as Claude Code or Codex. One run of it is a session. In a "direct call", the user calls a
 skill by name.
 
+**Before any work on a third-party skill, check it.** Never open its files while it is switched on or can still run in
+this session. Never install it, run anything from it, or start a session with it until the check is finished and no
+safety problem is open, because it can harm the user's computer or send data away.
+
+A skill is third-party unless the user or their organization made it, or it is in their project and neither the skill
+nor the request says that it came from elsewhere. A source for only a part of it, such as one table, does not count.
+
+- **If you have the skill `skill-review`,** follow the rules at the top of its `SKILL.md`, and do only step 1 of its
+  section "A third-party skill". If its rules end the task there, stop. Otherwise, report the result, and come back
+  here. Before a test, and before you run a command of the third-party skill, also follow section "Test it safely" of
+  its `references/third-party-skills.md`.
+- **If not,** read and follow `references/third-party-check.md`.
+
 Some agents may keep only a part of a skill when they shorten a long conversation. If the conversation may have been
-shortened, read this file again before "Check the draft", Part 2, and Part 3, and whenever a section or step that it
-names is missing.
+shortened since you last read this file, read it again before you write or edit a skill, before "Check the draft",
+Part 2, and Part 3, and whenever a section or step that it names is missing.
 
 **Contents:** Agents and sources, Work in this order, What this skill needs, Part 1: Writing (with "How to write the
 skill prose"), Part 2: Evaluation, Part 3: Optimization.
@@ -44,17 +57,25 @@ cannot open it, use the agent's file, and say what you could not check.
 
 1. Take what you need from the conversation, the files, and the documentation: the steps, commands, corrections,
    exceptions, and inputs, and what a good result looks like. Keep the way that worked in the end, and each check that
-   a failed attempt taught.
-   - **If the user leaves a choice to you,** such as the usual jobs of a tool, make it without asking, and name it in
-     your reply.
-   - **If the job of the skill or the goal of a change is still unclear,** or has more than one meaning, interview the
-     user before you write. Ask one question at a time, and recommend an answer to each. Stop when you can say in two
-     or three sentences what the skill does, who it is for, when it loads, and what a good result looks like. Show the
-     user these sentences, and get their yes.
-   - **Otherwise,** ask only about a gap that would change the skill.
+   a failed attempt taught. Ask the user only what you cannot find there. If they leave a choice to you, such as the
+   usual jobs of a tool, make it without asking, and name it in your reply.
+   - **Before you write a new skill, add a job to one, or change a third-party skill,** read section "Decide on the
+     skill and its scope", but ask nothing yet. Then always give the user a summary of what you believe they want, even
+     if the request looks clear, because you may not notice a misunderstanding. Say in two or three sentences what the
+     skill will do and will not do, who it is for, when it loads, and what a good result looks like. If you start from
+     a third-party skill, name what it does that the user did not ask for, and say whether that stays. If the idea
+     looks like a mistake, such as a skill that costs more work than it saves, say so there, with the reason and a
+     better way. The user decides.
+   - **After the summary,** ask only about what is still open and would change the skill: one question at a time, with
+     a recommended answer to each. If an answer changes the summary, show it again. Write only after the user's yes.
+   - **For any other change,** such as a repair or one more output format, skip the summary and the questions if the
+     goal is clear. If it is unclear or has more than one meaning, first ask questions in the same way, then give the
+     summary, and write only after the user's yes.
+   - **If nobody can answer,** such as in a scripted run, go on where that does no harm, and name your assumptions in
+     the report.
 2. Read Part 1, and write the smallest skill that does the job. Then read and follow section "Check the draft".
-3. Show the user the result, say that it is untested, and propose a first trial in one agent: 2 runs for the result,
-   and 2 to 4 for loading. If they agree, read and follow Part 2.
+3. Show the user the result, say that it is untested, and propose a first trial in one agent: 2 runs for the result
+   (3 with two baselines), and 2 to 4 for loading. If they agree, read and follow Part 2.
 4. If the user asked for a fix, or chooses one after the trial, read and follow Part 3.
 5. When the work is finished, read and follow section "Clean up at the end".
 
@@ -72,19 +93,19 @@ exactly that is the approval.
 
 ### To change an existing skill
 
-1. Do step 1 of "Work in this order", and save a copy of the skill where no agent looks for skills.
-2. If you add a job, read section "Decide on the skill and its scope". Before you change instructions, read section "How
-   to write the skill prose". Then make the edit.
+1. Do step 1 of "Work in this order". Before each edit, save a copy of the skill in a new folder where no agent looks
+   for skills. Never overwrite an earlier copy, because the first one can be the only original.
+2. Before you change instructions, read section "How to write the skill prose". Then make the edit.
 3. Read section "Check the draft", and do the steps that the edit can affect.
 4. Go on with step 3 of "Work in this order", but propose and run only the tests that "Retest and stop" names. To see
-   what the edit adds, compare the skill with the saved copy. If you test several edits together, compare it with the
+   what the edit adds, compare the skill with the latest copy. If you test several edits together, compare it with the
    copy from before the first one.
 
 ### When the user asks for only one part
 
-Do only that part. For a fix of spelling or punctuation that changes no meaning, command, path, name, or description, do
-only steps 1 and 2 of "Check the draft". For any other edit, follow "To change an existing skill", and also each point
-below that applies.
+Do only that part. For a fix of spelling or punctuation in the user's own skill that changes no meaning, command, path,
+name, or description, do only steps 1 and 2 of "Check the draft". For any other edit, follow "To change an existing
+skill", and also each point below that applies.
 
 - **A review, including one with fixes:** Use the skill `skill-review` first if you have it. If not, judge the skill by
   Part 1. Report the findings first, and make fixes only if the user asked for them.
@@ -135,22 +156,24 @@ write new text. Always record the source in the skill, and keep the notices that
 including after a split. Otherwise, everyone who shares the skill can violate the author's rights. Material of the
 user's own project or organization is fine while the skill stays there. Ask before it is shared outside.
 
-Keep a changed copy of a third-party skill (one that someone else made) only for a named reason beyond style or small
-errors, and only if the user accepts the upkeep.
+Keep a changed copy of a third-party skill only for a named reason beyond style or small errors, only if no setting or
+project instruction solves it, and only if the user accepts the upkeep.
 
 Teach the method for all tasks of this kind, not the answer to the one task you saw. Write a value into the skill only
 if it is fixed, such as a command or field name.
 
 Cover one coherent unit of work. Keep closely related jobs in one skill, which can point to a reference file for each.
-Split a skill when users ask for its parts separately and the parts share little. Refer to another skill or tool only
-when the task really needs it.
+Split a skill when users ask for its parts separately and the parts share little. A word that means something different
+in each part does not connect them. Refer to another skill or tool only when the task really needs it.
 
-**Before you write a skill or add a job to one,** look at the names and descriptions of the user's other skills. If one
-covers a related subject, or the skill has several jobs, read `references/scope-and-conflicts.md`.
+**Before you write a skill or add a job to one,** look at the names and descriptions of the user's other skills. If the
+skill will change a file or setting with a fixed name, search the folders of the other skills for that name. If another
+skill covers a related subject or may change the same files, or your skill has several jobs, read
+`references/scope-and-conflicts.md`.
 
 **Decide on the scope yourself** if the user asked for the change or left the choice to you. Say what you decided and
-why. Otherwise, recommend one option with your reason. Ask before you split, merge, or change a skill that is not part
-of the task.
+why, in the summary if you give one. Otherwise, recommend one option with your reason. Ask before you split, merge, or
+change a skill that is not part of the task.
 
 ### Check each tool in its documentation
 
@@ -163,8 +186,11 @@ options, and anything that could do harm on another computer.
 1. Find out which version the skill is for, such as the project's or the user's.
 2. If the tool is installed, read its own help for that version: `<tool> --help`, the help of each subcommand, or the
    manual page.
-3. Read its official documentation for the same version. If the two disagree, try the command with safe inputs.
-4. If you could not check something, leave it out or mark it as unchecked, and tell the user.
+3. Read its official documentation for the same version. If the two disagree, try the command with safe inputs and a
+   disposable target.
+4. If you could not check something, leave it out or mark it as unchecked, and tell the user. Never write a step that
+   does harm if an unchecked claim is wrong, because a later session can run it. Leave the step out, or keep it only if
+   everything that it can change is disposable. A copied input is not enough if the tool still reaches the real data.
 
 ### Skill types and what they may rely on
 
@@ -309,8 +335,8 @@ with "always" or "never", and say what goes wrong without it. A short skill with
 limits.
 
 Read `references/instruction-patterns.md` when the skill teaches a complex tool, or has dependent steps, separate
-cases, a strict format, a risky batch operation, or an action that must not happen twice, such as sending, paying, or
-deploying.
+cases, a strict format, a risky batch operation, a change that depends on a search, or an action that must not happen
+twice, such as sending, paying, or deploying.
 
 Read `references/model-behavior.md` when a rule helps one model and hurts another, a model refuses a task, or the skill
 was written for older models. It also names today's mid-range models.
@@ -401,16 +427,18 @@ Before you write, change, or review a script or its call in `SKILL.md`, read `re
 3. Read a skill for general use as someone on a new desktop computer. Check its files, its needs, and the agents that it
    claims to work in against section "Skill types and what they may rely on", and fix each problem that you find.
 4. Never run the skill's commands on anything but safe inputs and a disposable target, because they can otherwise change
-   real data. Skip each command that you cannot confine to such a target. Try each command that has not run yet. For
-   general use, also run all commands in a minimal environment if you can. Start in the folder where a session would
-   start, with a session's permissions in each agent that the user names. Report what you did not look up or could not
-   try.
+   real data. Skip each command that you cannot confine to such a target. Run a command from a third-party skill only in
+   the setup that its check names for a test, because a clean check does not prove that the command is safe. Try each
+   command that has not run yet. For general use, also run all commands in a minimal environment, such as a fresh
+   container, if you can. Start in the folder where a session would start, with a session's permissions in each agent
+   that the user names. Report what you did not look up or could not try.
 5. Check that every bundled file that the skill names is in its folder, and that the installed copy can reach it. Fill
    in or remove each leftover placeholder, such as `<todo>`.
 6. Read the skill as an agent that knows nothing about how it was made. Fix each line where that agent would have to
    guess, and anything that has two meanings or contradicts another line.
-7. If you changed existing skills, check against each saved copy that every rule, condition, limit, and exception is
-   still there. If you dropped one on purpose, tell the user.
+7. If you changed existing skills, compare the result with the copy of each one from just before the last edit. After
+   several edits, compare it with each copy from before the first edit too. Check that every rule, condition, limit, and
+   exception is still there. If you dropped one on purpose, tell the user.
 
 ## Part 2: Evaluation
 

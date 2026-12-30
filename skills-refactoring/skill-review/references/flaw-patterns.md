@@ -268,11 +268,15 @@ that section by its exact title where it is needed, so no agent goes wrong.
 ### A body that is too long
 
 - **Look for:** the length of the body, which is the text below the frontmatter. Do not count the frontmatter or other
-  files. Section "Rank and verdict" in `SKILL.md` says from which length on it is a finding.
-- **How to count:** if the body has more than 20,000 characters, count its tokens. Use the number for the body from
-  `skill-validator validate structure <skill_dir>` if that tool is installed. Otherwise, divide the characters by four.
-  That is an estimate, and it can be too high. Then report a finding only above 6,000, and list a number between 5,250
-  and 6,000 under "Not checked".
+  files. Section "Rank and verdict" in `SKILL.md` says when it is a finding.
+- **How to count:** use the number for the body from `skill-validator validate structure <skill_dir>` if that tool is
+  installed. Otherwise, divide the characters by four. That is an estimate, and it can be too high or too low. Call it
+  an estimate in the report.
+- **What can go or move:** go through every section. Look for repetition, wordy sentences, explanations that an example
+  makes unnecessary, what an instruction already implies, and examples that show the same thing twice. Text that only
+  few requests need can move to a reference file if the agent will notice that it needs the file. Do not count the
+  only copy of a condition, a limit, an exception, or a reason that is not obvious, because an agent goes wrong
+  without it.
 - **Bad:** a skill for parcels repeats the same weight limits in the steps for each of twelve countries.
 - **Good:** the limits stand once, in a table before the steps.
 - **Mistake:** the text costs tokens in each run, and in a long session an agent can lose the last steps.
@@ -291,5 +295,6 @@ Read this part when you compare versions, and before you propose new wording. Co
 - **A repair that hurts another case:** a question that helps with unclear requests now also stops the clear ones.
 - **A new need:** the shorter command uses a tool that the skill does not declare.
 - **Growth:** each addition is good, but the skill is now too long. "Rank and verdict" in `SKILL.md` has the numbers.
-  If your new wording makes a skill longer that is already above 5,000 tokens, say what can go in return.
+  If your new wording takes a body above the number of tokens there, or makes one longer that is already above it, say
+  what can go in return, or that nothing can.
 - **Fine:** a dropped sentence that only says the opposite of a rule, or that an example already shows.
