@@ -9,7 +9,8 @@ in `skills/`.
 | Step | State |
 | -- | -- |
 | 1. First trial of `skill-review` | Done: 8 runs, and 6 extra with other models. One repair made |
-| 2. A new goals skill, written with `skill-writing` | Next. Waits for the last repairs in both skills |
+| 2. A new goals skill, written with `skill-writing` | Steps 1 to 3 done, 22 runs. I still have to read the results and pick a version |
+| Extra: does the agent agree with the user before it writes a skill? | Done, 85 runs. The rule got a new form because of it |
 | 3. More prepared skills for `skill-review` | Waits for step 2 |
 | 4. More tests of `skill-writing` | Waits for step 2. The tasks are not written yet |
 | 5. Loading | Waits until the texts are stable |
@@ -25,6 +26,8 @@ Update this table when a step starts or ends.
 - Run every test in a container, in a new project, with nothing else installed. A run has no web access, so it cannot
   look up facts. Name that limit in each result.
 - Compare with a run that lacks the tested skill or has its older version. Keep everything else the same.
+- A test on questions or approvals says that the user is there. In a scripted run without such a sentence, a model can
+  act as if nobody could answer.
 - Read the logs and files as well as the reply, because a reply can claim something that did not happen.
 - Repair one cause at a time. Tell the editor what kind of mistake happened, but never show them the test skill or its
   answers. Otherwise the skill learns the test.
@@ -63,6 +66,17 @@ from [TODO.md](../TODO.md), under "Widen `defining-goals` to Cover Targets". We 
 Steps 1 to 3 make 22 runs. With one run for each case, only large differences count. This step is done when the new
 skill writes goals and targets for a project and for a task, a reviewer can check each target, and I find the review
 reports worth reading.
+
+**Results so far, from 2026-12-30:**
+
+- With Sonnet, the skill written with `skill-writing` gave the best results in the blind comparison, by a small margin.
+  With Terra, it did not help.
+- Sonnet writes a good skill from a complete description alone, so this task is too easy to show much. The next writing
+  test needs an unclear request, a tool, or real risk.
+- For the task with unknown numbers, all new skills made the agent name what the user still has to decide. The old skill
+  settled those points alone.
+- The description said that the agent never invents a number. The new skills then often left a blank where a marked
+  proposal would help more.
 
 ## 3. More Prepared Skills for `skill-review`
 
