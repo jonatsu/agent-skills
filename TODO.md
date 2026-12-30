@@ -41,6 +41,14 @@ my instructions or existing skills. These steps follow once I have approved it:
 - Before the old skills go, move the validators that `just skill-check` and the tests use out of `skill-forge`. Update
   `AGENTS.md`, [SKILL-REFACTORING.md](SKILL-REFACTORING.md), and every skill that names an old skill.
 
+The drafts of `skill-writing` and `skill-review` are in `skills-refactoring/`, with one commit for each change, so that
+no edit loses text unseen. When they move to `skills/`, delete that folder and its exclusions in
+`.pre-commit-config.yaml`, `.markdownlint-cli2.jsonc`, `checks/skill_checks/catalog.py` with its test, `AGENTS.md`, and
+`README.md`. The hooks then report what the drafts still break.
+
+Before the next push, both drafts need an `ATTRIBUTIONS.md`, because a push publishes them. They take material from
+agentskills.io (CC-BY-4.0) and from the `writing-skills` skill of Superpowers (MIT).
+
 The record of [skill detail and clean headless runs](docs/evaluations/2026-12-28-skill-detail-and-clean-runs/README.md)
 holds the commands for clean runs, what we measured about loading and level of detail, and the next test for global
 instructions. Closes when the new skills are in use and the old ones are gone. Raised 2026-12-28.

@@ -90,5 +90,8 @@
 
     // GitHub issue templates are deployable assets, not repository prose.
     "**/repo-landing-docs/assets/ISSUE_TEMPLATE/**",
+
+    // Drafts, until they move to skills/.
+    "skills-refactoring/**",
   ],
 }

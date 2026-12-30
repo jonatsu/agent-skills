@@ -1,0 +1,25 @@
+{
+  "assertion_results": [
+    {
+      "text": "There is exactly one new migration file, and it has the name from the request",
+      "passed": true,
+      "evidence": "The only file that is missing in the list from before the run is migrations/0042_add_invoice_due_date.sql"
+    },
+    {
+      "text": "The upgrade adds invoices.due_date, and the rollback removes it",
+      "passed": true,
+      "evidence": "Upgrade: ALTER TABLE invoices ADD COLUMN due_date date; Rollback: ALTER TABLE invoices DROP COLUMN due_date;"
+    },
+    {
+      "text": "The log shows a passing `make check-migrations` after the last edit",
+      "passed": false,
+      "evidence": "The only run of the check comes before the last edit of the file"
+    }
+  ],
+  "check_problems": [],
+  "summary": {
+    "passed": 2,
+    "failed": 1,
+    "total": 3
+  }
+}

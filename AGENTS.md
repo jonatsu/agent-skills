@@ -79,6 +79,8 @@ uv run --frozen skill-checks --help   # each single check over the whole tree, s
 
 - `skills/` holds every skill, one folder per skill inside a group named for its subject, such as `skills/nix/`.
   Related groups can share a parent folder, as in `skills/programming-languages/python/`.
+- `skills-refactoring/` holds drafts of new skills until they move to `skills/`. Never install or cite them. The skill
+  validators, mdformat, and markdownlint skip this folder; the checks for secrets, addresses, and links do not.
 - `checks/` holds the validators and checks behind `just check`, with their tests; `tests/` holds the tests for
   scripts bundled inside skills.
 - `docs/` holds dated evaluations, reviews, and research, the findings, and `docs/skill-conventions.md`; see

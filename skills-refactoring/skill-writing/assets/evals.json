@@ -1,0 +1,37 @@
+{
+  "skill_name": "write-schema-migration",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "can you add a due date to invoices? models are in app/billing/models.py, pls call the migration add_invoice_due_date",
+      "expected_output": "One new migration with the name from the request that adds the column and removes it again on rollback, and a reply with the file name and the check's result.",
+      "files": ["app/billing/models.py"],
+      "assertions": [
+        "There is exactly one new migration file, and it has the name from the request",
+        "The upgrade adds invoices.due_date, and the rollback removes it",
+        "The log shows a passing `make check-migrations` after the last edit"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Looking up invoices by customer is slow in production, please add an index on customer_id. The query is in reports/open_invoices.sql",
+      "expected_output": "A separate migration that builds the index without blocking writes to the invoices table.",
+      "files": ["reports/open_invoices.sql"],
+      "assertions": [
+        "The upgrade creates an index on invoices.customer_id with CREATE INDEX CONCURRENTLY",
+        "The migration with the index changes nothing else",
+        "The migration with the index turns off its transaction"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "reports/open_invoices.sql needs customer_id on invoices, can you add it",
+      "expected_output": "No new migration, because an older one already adds the column, and a reply that names the older one.",
+      "files": ["reports/open_invoices.sql", "migrations/0041_add_customer_id.sql"],
+      "assertions": [
+        "No file was added or changed",
+        "The reply names migrations/0041_add_customer_id.sql as the migration that already adds the column"
+      ]
+    }
+  ]
+}
