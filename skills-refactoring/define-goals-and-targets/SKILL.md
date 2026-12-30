@@ -22,7 +22,8 @@ user the wrong way.
   visits for each repair". If the user wants it that way, it takes the place of a target.
 - A **constraint** is a limit that has to hold on the way to the goals, whichever solution is chosen. It says where it
   comes from, and how to check that it holds. Examples are a budget, a platform, a law, a promise to somebody, a way of
-  working that the user wants fixed, or something that the project will deliberately not do.
+  working that the user wants fixed, or something that the project will deliberately not do. In a whole project, what
+  only has to wait is no constraint. See "Never, not now, or undecided" below.
 - A **principle** says which of two good things comes first, such as "a short wait comes before a complete form". It
   helps to choose between solutions, while a constraint rules solutions out.
 
@@ -64,7 +65,7 @@ page is ready to use. If a requirement already stands in a document, follow "Goa
 - Never change or drop an existing goal, target, or constraint without the user's yes, because other people may rely on
   it.
 - The rules in this skill on marks, on listing what is not confirmed, on the user's yes, and on changing or dropping an
-  entry also hold for a measure, a principle, and the line that says who the project is for.
+  entry also hold for a measure, a principle, the line that says who the project is for, and the `Not now` line.
 
 ## Steps
 
@@ -124,9 +125,9 @@ page is ready to use. If a requirement already stands in a document, follow "Goa
 7. **Write it down** where the user wants it. Follow "Write it down" below.
 
 Keep it in proportion. For one small task, one goal and one or two targets in the chat are enough, with a constraint
-only if there is one. The `For` line and principles are for a whole project, so do not add them there. For a project,
-prefer a few goals that the user would defend over a full list of everything they could measure. If there are several,
-ask which comes first when they compete. They can also be equal.
+only if there is one. The `For` line, the `Not now` line, and principles are for a whole project, so do not add them
+there. For a project, prefer a few goals that the user would defend over a full list of everything they could measure.
+If there are several, ask which comes first when they compete. They can also be equal.
 
 ## The first message for a whole project
 
@@ -136,10 +137,11 @@ Ask these questions in this order:
    whom? Why does that matter to you?" Leave out what the user has already said. "Only me" is a fine answer, so do not
    press for more.
 2. **The constraints,** with the question in step 3.
-3. **What the project will deliberately not do:** "Is there anything that people might expect from this, or ask for
-   later, that you don't want?" Add an example that fits the project, such as "accounts for several people" for a tool
-   that one person uses. The example only explains the question, so write it down only if the user says that they do not
-   want it. "None" is a fine answer here too.
+3. **What the project will deliberately not do, or not yet:** "Is there anything that people might expect from this, or
+   ask for later, that you don't want, or don't want yet?" Add an example that fits the project, such as "accounts for
+   several people" for a tool that one person uses. The example only explains the question, so write it down only if the
+   user says that they do not want it, or not yet. "None" is a fine answer here too. Sort the answer as "Never, not now,
+   or undecided" below says.
 4. **The points from the sources that need an answer,** in one list. If one is about the goal itself, ask it with
    question 1.
 
@@ -195,14 +197,43 @@ A preference may give way to something better, and a constraint may not. If you 
 ask whether they would turn down an otherwise better solution because of it. If they would not, leave it out of the
 constraints.
 
+## Never, not now, or undecided
+
+In a whole project, when the user or a source names something that the project does not do, first sort it with this
+table:
+
+| Meaning | Such as | Where it goes |
+| -- | -- | -- |
+| Never | "We don't want printed copies" | `Constraint`, if it passes "What a constraint needs" above |
+| Not now | "No printed copies yet", or "not before the spring fair" | `Not now`. If the user names what has to happen first, such as a date or an event, write that too |
+| Undecided | "We don't know yet whether we want printed copies" | `Open`, with who decides |
+
+If the words can mean never or not now, such as only "no printed copies", ask which one is meant, in a message that you
+send anyway. Until the user answers, put this question into `Open`.
+
+Never write what only has to wait as a constraint, because agents would stop and ask before any work toward it. But if a
+law, a contract, or a promise forbids something until a date, that is a constraint, with the date in its limit.
+
+What waits needs no check. Neither what waits nor what is undecided keeps a goal, a target, or a constraint a draft.
+Write down either one only if the user or a source has named it, and a reader might otherwise expect it or start it too
+early. Do not turn these lines into a list of wishes or a plan.
+
 ## What a principle needs
 
 A principle names what comes first and what it comes before, so that a reader can settle a choice that nobody has
 thought of yet. "Quality matters" settles nothing.
 
+If these words alone would leave a reader guessing what to do, add one short sentence on what follows from them in
+practice. Take it from what the user said, or ask for it in a message that you send anyway. You may propose it if you
+have a basis, marked as "Format" shows. If you get no answer, leave it out. A principle that is clear without it gets
+none.
+
 Listen for principles in what the user says. You may propose one only if a choice between two good things has already
 come up in the user's words or in a source. Do not ask for principles otherwise, because a project can do without them.
 The order of the goals has its own line, so do not repeat it as a principle.
+
+If one sentence holds both a principle and a limit that must never be crossed, write down both. The limit becomes a
+constraint, so that nobody weighs it against something else. Do not repeat it in the principle.
 
 If it is unclear what a sentence is, go through these questions in order. The first yes decides:
 
@@ -352,36 +383,39 @@ Why: <why it matters>
   Proposed: <what it is based on, if the constraint or a number or date in it is your proposal>
   Check: <what is looked at, when, who judges>
 
-- Principle: <what comes first, and what it comes before>.
+- Principle: <what comes first, and what it comes before>. <what follows from it, if a reader would have to guess>
 
+Not now: <what waits>, at least until <what has to happen first, if the user named it>
 If goals compete: <which goal comes first, or "equal, all have to hold">
 Changes decided by: <name or role, in the user's words>
 
-Open: <what is missing, and who can answer>
+Open: <what is missing or undecided, and who can answer>
 Status: goal <draft | agreed>, target <draft | agreed, for each target>, constraint <draft | agreed, for each constraint>, measure and principle <draft | agreed, for each one>
 ```
 
 If the user says that there are no constraints, drop those lines. If they have not answered yet, write
 `Constraint: open`. If there is no principle, drop that line too, and never write `open` for it.
 
-Three lines stand once for the whole text: `For` at the top, and the other two after the constraints and principles. Add
-them to the user's own format too:
+Four lines stand once for the whole text: `For` at the top, and the other three after the constraints and principles.
+Add them to the user's own format too:
 
 - **`For`:** only for a whole project. For example: "the drivers, who need to know the next stop without calling", or
   "only me".
+- **`Not now`:** only for a whole project, and only if something waits.
 - **`If goals compete`:** only if there are several goals. Without it, readers take the order of the list as the
   ranking. For example: "Safe food comes before more visitors".
 - **`Changes decided by`:** only for a whole project. Without it, somebody who reads only the goals does not know whom
   to ask. For example: "the board".
 
-If the user has not answered yet, write `open` there. If the answer comes from a source, mark it as not confirmed until
-the user confirms it.
+If the user has not answered yet, write `open` there, but never in `Not now`. If the answer comes from a source, mark it
+as not confirmed until the user confirms it.
 
 Put a mark directly after each number or date that the user has neither given nor agreed to, because people copy a
 target without the lines below it. If the user has neither given nor agreed to a constraint, put the mark at the end of
 its sentence. It then also covers the numbers and dates in that sentence that have the same source. A number, date, or
-constraint without `proposed` or `not confirmed` counts as settled by the user. Mark a measure, a principle, and the
-`For` line in the same way as a constraint, and add a `Proposed` line with the basis if it is your proposal.
+constraint without `proposed` or `not confirmed` counts as settled by the user. Mark a measure, a principle, the
+sentence on what follows from it, the `For` line, and the `Not now` line in the same way as a constraint, and add a
+`Proposed` line with the basis if it is your proposal.
 
 - **Your proposal:** `<number, date, or constraint> (proposed)`. When the user agrees, remove the mark, and remove the
   entry from `Proposed`.
@@ -411,8 +445,9 @@ Why: Good tools are expensive, and most of them lie unused in a cellar.
   From: the decision of the founding members.
   Check: the founding members look at each new offer before it is announced.
 
-- Principle: Having the common tools ready to lend today comes before having a wide choice.
+- Principle: Having the common tools ready to lend today comes before having a wide choice. The library buys a second drill before its first tile cutter, even if a member asks for the tile cutter.
 
+Not now: lending to people from other neighborhoods, at least until the town has decided about the room
 Changes decided by: the founding members
 Status: goal agreed, target agreed, constraint agreed, measure agreed, principle agreed
 ```
@@ -449,7 +484,7 @@ mark:
 >
 > Right: "What will be different when you have more volunteers, and for whom? Why does that matter to you? Is there
 > anything you have to stick to, such as a budget, a rule, or a promise to someone? And is there anything that people
-> might expect from this, or ask for later, that you don't want, such as paying people for shifts?"
+> might expect from this, or ask for later, that you don't want, or don't want yet, such as paying people for shifts?"
 
 The counts, the date, and who counts as active follow in the next message, with the targets or the draft.
 
