@@ -308,9 +308,21 @@ several flaws that I found by eye in `skill-writing`. The hard part is to stay q
 listens to a checker with many false alarms. The most promising design is probably a mix: a program finds the
 candidates, and a language model judges only those.
 
-Before any code: decide from the research on existing tools, such as Vale and textlint, whether to extend one of them or
-write our own. This closes when a first version runs on the skills here with a measured rate of false alarms, or when I
-drop the idea.
+The research of 2026-12-30 leaves two ways: extend [Vale](https://github.com/vale-cli/vale), or write a small checker of
+our own on `markdown-it-py`. Since version 3.32, [Vale's script rules](https://docs.vale.sh/checks/script) see the
+sections, links, tables, and parts of speech of a page, so most checks inside one file could be Vale rules. They cannot
+open other files, so finding a missing file or comparing two files needs a program of our own. Try two or three rules in
+Vale first, because no tool was run for this research. The closest published test,
+[a checker for wording in requirements](https://arxiv.org/abs/1611.08847), was right in 59% of its reports and found 82%
+of the flaws on average. For unclear pronouns, only 26% of its reports were right, so leave those to a model or a person.
+
+The first version checks these things, without a language model: missing files and sections, "below" or "the following"
+with nothing there, mixed placeholder styles, uneven lists and tables, conditions that nobody can check, overlong
+sentences with several conditions, near-copies, and words from a list of our own. Each rule starts as a warning. It may
+block a commit only after a test on files that it was not tuned on shows few false alarms.
+
+This closes when the first version runs on the skills here with a measured rate of false alarms, or when I drop the
+idea.
 
 ## Pre-commit Stash Wipes Parallel Subagents' Edits
 
