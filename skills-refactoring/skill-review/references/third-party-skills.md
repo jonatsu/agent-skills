@@ -8,11 +8,14 @@ keep a changed copy, Test it safely, Sources.
 
 ## Keep it from running
 
-These points hold for the whole review, except in a test that the user has agreed to:
+These points hold for the whole review, except in a test that the user has agreed to, and for a command that you run as
+section "Test it safely" says:
 
 - **If it is already installed,** ask the user to switch it off until the check is done, together with the plugin that
-  it belongs to. Open none of its files before they have done that. In Claude Code, the hooks of a plugin that is
-  switched on, or of a skill that was called, can run at any tool call ([source][cc-hooks]).
+  it belongs to and every other plugin that this plugin installed. If you cannot tell which plugins these are, ask the
+  user. If they do not know either, ask them to switch off all plugins until the check is done. Open none of the files
+  before they have done that. In Claude Code, the hooks of a plugin that is switched on, or of a skill that was called,
+  can run at any tool call ([source][cc-hooks]).
   Claude Code usually keeps a plugin from a marketplace under `~/.claude/plugins/cache/` ([source][cc-plugin-security]).
 - **Keep it out of the places where agents look for skills.** If you have only an address, download the whole folder at
   one commit into a new, empty folder outside those places. Do not start a session inside its repository, because an
@@ -146,15 +149,17 @@ it. If no good reason is left, suggest going back to the original.
 - In a real task or a test, it gave wrong results, or it conflicted with the user's other skills or rules.
 - The user needs content that does not belong in the original.
 
-Never make a changed copy that the license does not allow, because the user then violates the author's rights. Without a
-license, make none, and choose something cheaper from the list above. Tell the user the reason and the upkeep, and let
-them decide before you change anything.
+Never make a changed copy of a third-party skill unless its license allows the change, because the user otherwise
+violates the author's rights. Without a license, make none, and choose something cheaper from the list above. You can
+also offer a new skill that uses only the facts and has new text. Tell the user the reason and the upkeep, and let them
+decide before you change anything.
 
 ## Test it safely
 
-Test a third-party skill only if the check covered every part that the test installs or loads, and no safety `Must fix`
-is open. Agree on the number of runs first. Then set the test up like this. Use the same setup for each command or
-script of the skill that you run yourself, because a clean reading does not prove that it is safe:
+Test a third-party skill, or run a command or script from it, only if the check covered every part that this installs,
+loads, or runs, and no safety `Must fix` is open. Before you start test runs, which are sessions of an agent, agree on
+their number with the user. A command or script of the skill that you run yourself needs no number. Use this setup for
+both, because a clean reading does not prove that the skill is safe:
 
 - **Use a disposable test project** without real data.
 - **Keep secrets and real data out of reach.** This includes what the test could reach through tools and services that
@@ -163,8 +168,8 @@ script of the skill that you run yourself, because a clean reading does not prov
 - **Handle the agent's own login with care.** The agent needs it, so it stays. Use one that was made only for the test,
   such as an API key, and have the user delete it afterwards. If there is none, tell the user that the skill could read
   the login, and start only if they accept that.
-- **Run the agent in a container or virtual machine if you can.** If not, switch the agent's sandbox on, and check that
-  it works. A sandbox alone does not hide secrets:
+- **Run the agent or the command in a container or virtual machine if you can.** If not, switch the agent's sandbox on,
+  and check that it works. A sandbox alone does not hide secrets:
   - **Claude Code:** the sandbox is off until someone turns it on, for example with `/sandbox`. If it cannot start,
     commands run without it by default ([source][cc-sandbox-setup]). Commands in it can still read most of the user's
     files and environment variables. Hooks, local MCP servers, and the tools that read and edit files run outside it. To

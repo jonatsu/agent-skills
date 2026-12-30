@@ -6,10 +6,12 @@ you run a command of the skill. Advice without a source is judgement.
 
 ## 1. Keep it from running
 
-- **If it is installed,** ask the user to switch it off, together with the plugin that it belongs to. Open none of its
-  files before they have done that. If it was called in this session, or its plugin was on, stop here, and ask the user
-  to repeat the request in a new session after that. In Claude Code, for example, the hooks of such a skill or plugin
-  can still run ([source][cc-hooks]).
+- **If it is installed,** ask the user to switch it off, together with the plugin that it belongs to and every other
+  plugin that this plugin installed. If you cannot tell which plugins these are, ask the user. If they do not know
+  either, ask them to switch off all plugins until the check is done. Open none of the files before they have done that.
+  If the skill was called in this session, or one of these plugins was on, stop here, and ask the user to repeat the
+  request in a new session after that. In Claude Code, for example, the hooks of such a skill or plugin can still run
+  ([source][cc-hooks]).
 - **If you have only an address,** download the whole folder at one commit into a new, empty folder where no agent looks
   for skills. Do not start a session inside its repository, because an agent can load skills from there.
 - **List all files first,** including hidden ones, and see where symbolic links point. If a link leads out of the
@@ -64,8 +66,8 @@ The result holds only for the version that you checked. Check each update again.
 
 ## 4. Before a test or a command
 
-Agree on the number of test runs first. Then set up the test like this. Use the same setup for each command or script of
-the skill that you run yourself:
+Before you start test runs, which are sessions of an agent, agree on their number with the user. A command or script of
+the skill that you run yourself needs no number. Use this setup for both:
 
 - Use a disposable test project without real data.
 - Run the agent or the command in a container or virtual machine if you can. If not, switch on the agent's sandbox, as

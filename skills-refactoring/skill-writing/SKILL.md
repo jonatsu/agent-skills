@@ -165,6 +165,10 @@ write new text. Always record the source in the skill, and keep the notices that
 including after a split. Otherwise, everyone who shares the skill can violate the author's rights. Material of the
 user's own project or organization is fine while the skill stays there. Ask before it is shared outside.
 
+Never make a changed copy of a third-party skill unless its license allows the change, because the user otherwise
+violates the author's rights. Without a license, make none. You can offer a new skill that uses only the facts and has
+new text.
+
 Keep a changed copy of a third-party skill only for a named reason beyond style or small errors, only if no setting or
 project instruction solves it, and only if the user accepts the upkeep.
 
@@ -498,4 +502,5 @@ Read and follow sections "When to stop" and "After the last run" in `references/
 
 ---
 
-Parts are adapted from [agentskills.io](https://agentskills.io) (CC-BY-4.0).
+Parts are adapted from [agentskills.io](https://agentskills.io) (CC-BY-4.0). `ATTRIBUTIONS.md` has the sources and their
+licenses.
