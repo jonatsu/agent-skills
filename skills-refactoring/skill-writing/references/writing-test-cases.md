@@ -18,8 +18,8 @@ If you test only loading or only the result, write only the cases for that.
 
 The examples below are for a skill that writes schema migrations. It runs `make check-migrations` after the last edit.
 
-**Contents:** Write the request; Loading cases; Result cases; Write the checks; Try each result case without the skill;
-Save the cases; Sources.
+**Contents:** Write the request; Write the loading cases; Write the result cases; Write the checks; Try each result case
+without the skill; Save the cases; Sources.
 
 ## Write the request
 
@@ -32,7 +32,7 @@ Save the cases; Sources.
 - **Do not give the answer away,** in the request or in its files. Do not ask for the step that the skill adds, and
   leave out hints such as a comment `-- wrong` beside a planted mistake.
 
-## Loading cases
+## Write the loading cases
 
 If a skill runs only on request, use direct calls as the prompts that should load it, and matching requests without a
 call as the prompts that should not.
@@ -55,7 +55,7 @@ call as the prompts that should not.
 | Good near miss, short | "Why is this query on invoices so slow?" | It is about the same database, but asks for an explanation |
 | Bad near miss | "Translate this letter into French." | It shares nothing with the skill, so it stays out even if the description is far too wide |
 
-## Result cases
+## Write the result cases
 
 Write for each case the request, its files, and one sentence on what success looks like.
 
@@ -104,9 +104,9 @@ skill helps.
 If you do not know yet what the skill has to teach, take two or three real tasks as the cases. What goes wrong in these
 runs shows it. Use two model families if the setup and the agreed number allow it.
 
-1. **Get an agreement on the runs,** as the limit in "Work in this order" in `SKILL.md` says. Plan one run for each
-   result case, on the mid-range model that you will test. These runs count in the agreed number. If there is no
-   agreement, or the user wants no runs yet, skip this section except for its last two paragraphs.
+1. **Get an agreement on the runs,** as the limit in "How to work on a skill step by step" in `SKILL.md` says. Plan one
+   run for each result case, on the mid-range model that you will test. These runs count in the agreed number. If there
+   is no agreement, or the user wants no runs yet, skip this section except for its last two paragraphs.
 2. Read Part 2 in `SKILL.md`, and set up each run as it says, with no copy of the skill in reach. Give the run only the
    request and its files. A run without the skill that you already have for the same case and setup counts too.
 3. Compare the output and the log with the sentence on success and with the steps that the skill adds.

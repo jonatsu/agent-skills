@@ -43,10 +43,10 @@ If one of these applies, a merge is the better choice. Anthropic advises organiz
 that the merged skill works as well as the narrow ones ([source][enterprise]). If that is untested, say so.
 
 If the user asks for a new skill that would share most of its rules with an existing one, say in the summary, which
-the first paragraph and step 1 of "Work in this order" in `SKILL.md` describe, that the job could also go into the
-existing skill. Write the new skill if the user stays with it.
+the first paragraph and step 1 of "How to work on a skill step by step" in `SKILL.md` describe, that the job could also
+go into the existing skill. Write the new skill if the user stays with it.
 
-## Find the conflicts
+## Find the conflicts between skills
 
 1. **Collect the names and descriptions of the user's other skills.** Start with the list of available skills in this
    session. Then look in the places under "Where skills live" in the agent's file, such as `references/claude-code.md`,
@@ -80,7 +80,7 @@ Use the first change that solves the problem:
 For the wording in 1 and 2, read `references/writing-descriptions.md`. Before you do 4, read
 `references/renaming-and-merging.md`.
 
-## Who decides: three examples
+## Who decides on a change: three examples
 
 - **You decide and say so.** The user says: "Our recipe skill should make shopping lists too." The lists use the
   ingredients and units of the recipes, so you decide to add the job to that skill and its description. Your summary
@@ -90,7 +90,7 @@ For the wording in 1 and 2, read `references/writing-descriptions.md`. Before yo
 - **You ask first.** You write a skill for packing lists, and the description of the travel skill also covers them. You
   propose a new description for the travel skill, and change it only if the user agrees.
 
-## A worked example
+## Example: a new skill beside an existing one
 
 The user says: "Write a skill that prepares our meeting agendas." They already have `write-meeting-minutes`, with the
 description "Writes meeting documents. Use when the user needs something for a meeting."

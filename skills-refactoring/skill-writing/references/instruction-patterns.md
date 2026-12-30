@@ -15,10 +15,10 @@ them with real ones. Only the `pandoc` commands are real.
 | Search before a change | A step creates, sends, changes, or deletes something because a search or check found nothing |
 | Act only once | An action must not happen twice, such as sending, publishing, paying, or deploying |
 
-**Contents:** A complete example; Commands of a complex tool; List of gotchas; Output template; Checklist; Separate
-cases; Check-and-fix loop; Plan, check, run; Search before a change; Act only once; Sources.
+**Contents:** An example of a complete skill; Commands of a complex tool; List of gotchas; Output template; Checklist;
+Separate cases; Check-and-fix loop; Plan, check, run; Search before a change; Act only once; Sources.
 
-## A complete example
+## An example of a complete skill
 
 This example is a project-specific skill. Its folder also holds `references/backfills.md`.
 

@@ -153,6 +153,45 @@ email is sent. A skill that only drafts a text for the user usually needs no suc
 
 ## Heading
 
+A heading says what its section does, and to what. The content of the section decides the form:
+
+| The section holds | Form | Example |
+| -- | -- | -- |
+| A whole task that a reader looks up, or what to do in one situation | "How to", a verb, and its object | "How to move the database to a new server" |
+| One step of a larger task | A plain verb and its object | "Check the backup" |
+| Things to know or to look up, such as facts, questions, or examples | A name, or a clause with a word such as "what", "when", or "where" | "Error codes of the backup tool", "When to keep a backup" |
+| One entry in a list of patterns, rules, or mistakes | The name of the entry | "Checklist" |
+
+**Test for a good heading:** read it in the list of all headings, without the text of its section. It is good if both
+answers are yes:
+
+- Can you tell what the section does, and to what?
+- Is the heading true for everything in the section?
+
+A heading that passes is good in any form. Do not change it, or report it in a review, only because the table suggests
+another form. If a heading needs more than about nine words, move a part of it into the text.
+
+**A situation without an action**
+
+- Before: the heading "A failed upgrade", above the steps that restore the last backup.
+- After: the heading "How to recover from a failed upgrade", above the same steps.
+- What was wrong: the heading named the situation, but not what the section does about it.
+
+**A step with an unclear "it"**
+
+- Before: the heading "Check it", after the section "Make the backup".
+- After: the heading "Check the backup".
+- What was wrong: a reader who sees only this heading cannot tell what to check. The plain verb was right, because the
+  section is one step of the upgrade.
+
+**A name that says too little**
+
+- Before: the heading "Questions", above a list of questions for the user.
+- After: the heading "Questions to ask before the upgrade", above the same list.
+- What was wrong: the questions could be about anything. A name is enough here, because the section is a list.
+
+**A heading that is stricter than its text**
+
 - Before: the heading "Never delete a backup", above the text "After 30 days, ask the user whether to delete a daily
   backup."
 - After: the heading "How long to keep backups", above the same text.
@@ -218,7 +257,7 @@ What was wrong:
 - **Say what to do:** "don't be sloppy" named no check.
 - **Reason:** nothing said why the check matters.
 - **A missing question:** the copy was put back without asking the user, although that overwrites the database.
-- **Heading and No pressure:** the heading gave an order, and the capitals added nothing to it.
+- **Heading and No pressure:** the heading stated a strong rule, and the capitals added nothing to it.
 
 The limits of 1 GB and 10 GB stand for facts that only the project knows. In a real skill, take such values from the
 user or the project's files. Do not make them up to replace a vague word.

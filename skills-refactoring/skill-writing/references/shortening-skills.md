@@ -5,8 +5,8 @@ Where no source is linked, the advice here is judgement. Section names in quotes
 This method is for the body, which is the text below the frontmatter. Leave `name` and `description` as they are unless
 the user asks, because they decide when the skill loads.
 
-**Contents:** Before you cut, Cut in this order, Drop what is implied, but carefully, Keep the full wording where a
-mistake is costly or goes unnoticed, Test each cut, After the cuts, Examples.
+**Contents:** Before you cut, Cut the skill body in this order, Drop what is implied, but carefully, Keep the full
+wording where mistakes are costly, Test each cut, After the cuts, Examples of good and bad cuts.
 
 ## 1. Before you cut
 
@@ -36,7 +36,7 @@ mistake is costly or goes unnoticed, Test each cut, After the cuts, Examples.
   stays in `SKILL.md`". A short body is not a goal in itself, so do not move important content to a reference file only
   to save length. A body of up to 5,250 tokens, 5% over the recommendation, needs no cut.
 
-## 2. Cut in this order
+## 2. Cut the skill body in this order
 
 Check every cut against sections 3 to 5, and stop when you reach the aim. If the body is already within the
 recommendation and the user names no length, make the safe cuts of kinds 1 to 5, and move nothing.
@@ -69,11 +69,11 @@ model works that out, so the short form has the same effect. Some models need it
 where a misunderstanding costs little. That is the case for general advice, for style, and for steps whose mistakes show
 up at once. Keep a reason that is not obvious.
 
-## 4. Keep the full wording where a mistake is costly or goes unnoticed
+## 4. Keep the full wording where mistakes are costly
 
-This covers approvals, effects outside the task, actions that must not happen twice, installations, secrets, what the
-skill needs from the environment, and when work counts as done or accepted. You can remove a second copy of such a
-rule, but do not shorten the one that stays.
+Keep the full wording where a mistake is costly or goes unnoticed. This covers approvals, effects outside the task,
+actions that must not happen twice, installations, secrets, what the skill needs from the environment, and when work
+counts as done or accepted. You can remove a second copy of such a rule, but do not shorten the one that stays.
 
 Never drop a condition, limit, or exception to save length, wherever it stands, because the agent can then do harm that
 no error shows.
@@ -82,7 +82,8 @@ no error shows.
 
 Ask: "Would a mid-range model, one that people use for everyday work, still do the same without this?" If you are not
 sure, keep the text, or test the cut on the mid-range models that the user really uses. If the skill must also work on
-a weaker model, test it there too. Agree on such a test with the user first, as "Work in this order" says.
+a weaker model, test it there too. Agree on such a test with the user first, as "How to work on a skill step by step"
+says.
 
 ## 6. After the cuts
 
@@ -90,10 +91,11 @@ a weaker model, test it there too. Agree on such a test with the user first, as 
    rule.
 2. Tell the user the length before and after, and what you moved and where. List separately what you dropped as implied,
    so that the user can overrule it.
-3. Test as "Retest and stop" says, with the saved copy as the baseline. If a result gets worse, restore the text whose
-   cut caused it. When you no longer need the copy, remove it, as "Clean up at the end" says.
+3. Test as "Retest the skill and decide when to stop" says, with the saved copy as the baseline. If a result gets worse,
+   restore the text whose cut caused it. When you no longer need the copy, remove it, as "Clean up your temporary files
+   and settings" says.
 
-## Examples
+## Examples of good and bad cuts
 
 | Cut | Before | After | Why |
 | -- | -- | -- | -- |

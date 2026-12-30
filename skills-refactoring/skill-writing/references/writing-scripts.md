@@ -1,12 +1,12 @@
 # Scripts in a skill
 
-**Contents:** [Choose the smallest solution](#choose-the-smallest-solution),
+**Contents:** [Choose a command or a scripting language](#choose-a-command-or-a-scripting-language),
 [Give the agent a small interface](#give-the-agent-a-small-interface),
 [Keep the script self-contained](#keep-the-script-self-contained),
-[Make it reliable and safe to repeat](#make-it-reliable-and-safe-to-repeat),
-[Call it from `SKILL.md`](#call-it-from-skillmd), [Try the actual call](#try-the-actual-call), [Sources](#sources).
+[Make the script reliable and safe to repeat](#make-the-script-reliable-and-safe-to-repeat),
+[Call the script from `SKILL.md`](#call-the-script-from-skillmd), [Try the actual call](#try-the-actual-call), [Sources](#sources).
 
-## Choose the smallest solution
+## Choose a command or a scripting language
 
 Start with a short command for an existing tool. If the command downloads a package, as `uvx`, `pipx run`, and `npx` do,
 write a fixed version into it. The program that runs the package and network access are then requirements, and an agent
@@ -58,7 +58,7 @@ A script in a project-specific skill may use the files, tools, settings, and pac
 these three rules do not bind it. Two things still hold: it gets the project's folder or file as an argument, and it
 does not search through parent folders for the project.
 
-## Make it reliable and safe to repeat
+## Make the script reliable and safe to repeat
 
 - Find the script's own files from the location of the script, not from the current folder.
 - Let the script check for each tool that it needs, unless the caller has already done so. If a tool is missing, let
@@ -68,7 +68,7 @@ does not search through parent folders for the project.
   change already happened, give the agent a way to check before it tries again.
 - For a risky change, offer a preview, such as `--dry-run`, that uses the same inputs and rules as the real run.
 
-## Call it from `SKILL.md`
+## Call the script from `SKILL.md`
 
 - At the step that needs the script, say whether to run it or to read it. For a run, give the command, its inputs, the
   folder to start in if that matters, the expected result, and what to do if it fails.

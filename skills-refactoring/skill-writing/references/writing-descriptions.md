@@ -4,8 +4,9 @@
 that has to be good, such as in a large collection, and for improving one. "Judgement" marks advice that no source
 states directly. All examples are made up.
 
-**Contents:** What a description has to do, Find the separate cases, Choose the words, Set the border to neighbouring
-skills, Judge it before any test, Improve it from failed prompts, Examples, Sources.
+**Contents:** What a description has to do, Find the cases that need the skill, Choose the words of the description, Set
+the border to neighbouring skills, Judge the description before any test, Improve the name or description from failed
+prompts, Examples of weak and better descriptions, Sources.
 
 ## What a description has to do
 
@@ -23,7 +24,7 @@ details. Plan for that (judgement):
 - Keep the text short. Where all skills share a limited space, a short description leaves more of it for the others. In
   a large collection, look at the length of all descriptions together.
 
-## 1. Find the separate cases
+## 1. Find the cases that need the skill
 
 A case is a situation in which a user needs this skill. Two requests belong to the same case if they differ only in
 their words.
@@ -39,7 +40,7 @@ their words.
 If more than about five cases remain, some may be the same case, or the skill may cover too much (judgement). Then read
 section "Signs that a skill does too much" in `references/scope-and-conflicts.md`.
 
-## 2. Choose the words
+## 2. Choose the words of the description
 
 - **Start with a verb and an object that few other skills could claim.** "Plans on-call rotas" says more than "Helps
   with schedules". Verbs such as "handles", "manages", and "supports" say little (judgement).
@@ -61,7 +62,7 @@ section "Signs that a skill does too much" in `references/scope-and-conflicts.md
 
 Neighbouring skills are those that could load for the same requests. Except where a source is named, this section is
 judgement. It covers only the wording. If you do not know yet which skills are neighbours, or which skill should get a
-request, first read section "Find the conflicts" in `references/scope-and-conflicts.md`.
+request, first read section "Find the conflicts between skills" in `references/scope-and-conflicts.md`.
 
 1. In a large collection, read all descriptions as one list, because the agent sees them that way.
 2. First make the situations in your own description more exact. If a mix-up is still likely, add the "Not for"
@@ -74,7 +75,7 @@ request, first read section "Find the conflicts" in `references/scope-and-confli
    skill and its scope" in `SKILL.md` says when to ask before you change it. After the change, test the loading of both
    skills.
 
-## 4. Judge it before any test
+## 4. Judge the description before any test
 
 Answer these questions with your list of cases and a few near misses, which are requests that share words with the
 skill but need something else (judgement):
@@ -90,7 +91,7 @@ skill but need something else (judgement):
 
 This finds weak wording. Only a test shows whether the skill loads.
 
-## 5. Improve it from failed prompts
+## 5. Improve the name or description from failed prompts
 
 Use this section only if a prompt has failed, or if the user wants a loading test. It also holds for a new name. Agree
 on the number of runs first. Without runs, stop after section 4, and say that loading is untested.
@@ -117,11 +118,11 @@ or confirm a result that is close to the bar.
    the wording is not accepted yet. Add them to the remaining prompts, go back to step 2, and write other new prompts
    for the next check at the end.
 
-These steps only choose the wording. To accept the skill, use the bar, and read section "Read the results" in
+These steps only choose the wording. To accept the skill, use the bar, and read section "Read the test results" in
 `SKILL.md`. All of these runs count toward the number that the user agreed to.
 
-Stop when section "Retest and stop" in `SKILL.md` tells you to, such as after two rounds in a row without real
-improvement. Then check the test prompts, which can be too easy, too hard, or in the wrong group
+Stop when section "Retest the skill and decide when to stop" in `SKILL.md` tells you to, such as after two rounds in a
+row without real improvement. Then check the test prompts, which can be too easy, too hard, or in the wrong group
 ([source][descriptions]). Tell the user what you found. Try a completely different wording only if they agree to more
 rounds.
 
@@ -137,7 +138,7 @@ takes the pager?"
 - **Better:** replace the last part with "or when a planned shift has to change". This covers the conference, the
   illness, and the swap, and the text does not grow.
 
-## Examples
+## Examples of weak and better descriptions
 
 | Weak | Better | Why |
 | -- | -- | -- |

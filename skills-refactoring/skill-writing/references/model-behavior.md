@@ -7,11 +7,11 @@ The vendors describe one model at a time. So the advice on wording here is judge
 it. Test it on the models that the user has. This file goes out of date with each new model. If the
 vendor's official documentation says something else, follow the documentation.
 
-**Contents:** Mid-range models; Opposite problems, and wording for both; When no wording works for both; Other
-differences; Before you change the wording; Instructions that a model can refuse; Models of other vendors; Find the
-newest guide; Sources.
+**Contents:** What matters for today's mid-range models; Wording for models with opposite problems; What to do when no
+wording suits all models; Other differences between models; Before you change the wording; Instructions that a model can
+refuse; Models of other vendors; How to find the newest guide for a model; Sources.
 
-## Mid-range models
+## What matters for today's mid-range models
 
 A skill has to work well on the models that people use for everyday work, without holding a stronger one back. On
 2026-12-29, examples are Claude Sonnet 5.6 and 5.5, GPT-6.2 Sol, and GPT-6.1 Terra. What matters for them:
@@ -26,7 +26,7 @@ A skill has to work well on the models that people use for everyday work, withou
 - **GPT-6.1 Terra:** the row on skipped rules. Also test it, because OpenAI's pages say almost nothing about how it
   behaves.
 
-## Opposite problems, and wording for both
+## Wording for models with opposite problems
 
 | Subject | Some models | Other models | Wording to try for both |
 | -- | -- | -- | -- |
@@ -39,7 +39,7 @@ A skill has to work well on the models that people use for everyday work, withou
 | Use of subagents | **Often:** Claude Opus 4.6 ([best practices][claude-best]), Opus 5 ([guide][opus-5]), Fable 5 ([guide][fable-5]), Fable 5.2 if the prompts invite it ([guide][fable-52]) | **Rarely:** Claude Opus 4.8 ([guide][opus-48]), GPT-6 Astra ([guide][astra]) | Name the work to hand over and the highest number of subagents. Say that the agent does the rest itself |
 | Progress updates | **Many:** Claude Opus 5 ([guide][opus-5]) | **Few:** Claude Fable 5.1 and 5.2 ([5.1][fable-51], [5.2][fable-52]), Sonnet 5.6 ([guide][sonnet-56]) | Leave them to the agent's own settings. If the skill needs them, name the moments: at the start, when the plan changes, and at the end |
 
-## When no wording works for both
+## What to do when no wording suits all models
 
 - **A mid-range model needs steps that hold a stronger one back.** Run it without the steps, and add only the step that
   it got wrong. Then run the stronger model, and compare the result and the tokens. If either got worse, put the step
@@ -48,7 +48,7 @@ A skill has to work well on the models that people use for everyday work, withou
   ([source][fable-5]). The guide for Opus 5 says to remove such instructions ([source][opus-5]). Leave the review out
   unless the user wants one. If they do, test on each model whether it finds errors that the named check misses.
 
-## Other differences
+## Other differences between models
 
 | What you see | Models and source | Change to try |
 | -- | -- | -- |
@@ -138,11 +138,12 @@ Do not follow older advice to ask for `<thinking>` tags or to prefill the answer
   ([source][gemini]). Most other advice on that page is general or about Gemini 3.
 - **GLM** (Z.ai): its [general page for coding agents][glm] adds nothing to `SKILL.md`, and names no model.
 
-## Find the newest guide
+## How to find the newest guide for a model
 
-- **Claude:** `https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-<model>-<version>`,
-  such as `opus-5-6`. The [list of all pages][claude-list] shows which exist. Older models, such as Opus 4.6, have no
-  page of their own, so use the [best practices][claude-best].
+- **Claude:**
+  `https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-<model>-<version>`, such as
+  `opus-5-6`. The [list of all pages][claude-list] shows which exist. Older models, such as Opus 4.6, have no page of
+  their own, so use the [best practices][claude-best].
 - **OpenAI:** [this address][openai-latest] showed the guide for the newest model, GPT-6.3 Astra, on 2026-12-29. Others
   are at `https://developers.openai.com/api/docs/guides/latest-model/<name>.md`. One page can cover several models:
   GPT-6.1 Sol is in `gpt-6-astra.md`, and GPT-6.2 Sol is in `gpt-6.2-astra.md`. The [list of all pages][openai-list] has

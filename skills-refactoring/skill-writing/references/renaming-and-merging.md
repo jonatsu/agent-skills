@@ -21,9 +21,9 @@ Finish steps 1 to 3 before you change anything. Section names in quotes are in `
    to that change. Leave no old copy from step 1 installed, because it could load for the same requests. Handle the
    folder of each other old skill as settled in step 3. Do not delete it on your own decision. Then check that each old
    name that no new skill keeps is gone from everything that you may change, and that a setting such as "only on
-   request" still works. If test runs are agreed, also do the tests that section "Retest and stop" names. After a split,
-   test the loading of each new skill, not only of one.
-6. **Clean up** as section "Clean up at the end" says. Keep the copies from step 1 while a test is undecided or a use
-   still has no new place.
+   request" still works. If test runs are agreed, also do the tests that section "Retest the skill and decide when to
+   stop" names. After a split, test the loading of each new skill, not only of one.
+6. **Clean up** as section "Clean up your temporary files and settings" says. Keep the copies from step 1 while a test
+   is undecided or a use still has no new place.
 7. **Tell the user** the new names, each use or request that has no new place, each copy or use that you could not
    update, what is untested, and which saved copies stay, where, and why.

@@ -10,7 +10,7 @@ This file helps you find out why a skill does not load as it should. Work throug
 `SKILL.md` tells you to read both as well. Start a run only within the number of runs that the user agreed to. If a step
 below needs a run that you may not start, say what you could not check.
 
-## 1. Check the setup
+## 1. Check the skill setup
 
 Do this before you think about the name or description, because a new wording cannot repair the setup. These checks need
 no log and no run:
@@ -33,17 +33,17 @@ section 2.
 If the cause is here, fix it. Ask before you change the user's personal settings. Then run the prompt that failed once
 more, if the agreed number of runs allows it. If it does not, report the fix as unverified. If the skill now loads when
 it should, or no longer loads when it should not, leave the wording as it is, and skip the next sections. Then test
-loading as section "Retest and stop" in `SKILL.md` says.
+loading as section "Retest the skill and decide when to stop" in `SKILL.md` says.
 
 ## 2. Find out what the model was shown
 
-Read "What the agent sees" and "When a skill does not load" in the agent's file, and do the checks there. They show what
-was probably listed. They do not prove the exact text that the model received.
+Read "What the agent sees in its skill list" and "What to check when a skill does not load" in the agent's file, and do
+the checks there. They show what was probably listed. They do not prove the exact text that the model received.
 
-## 3. Choose between the name and the description
+## 3. Decide whether to change the name or description
 
-If the fix may change the name or description, first set prompts aside, as section "Improve it from failed prompts" in
-the wording file says.
+If the fix may change the name or description, first set prompts aside, as section "Improve the name or description from
+failed prompts" in the wording file says.
 
 - **Only the name was shown.** If the skill was missed and the name is not clear, make it say more clearly what the
   skill works on and what it does. If the name is clear already, keep it, and go on with section 4. If the skill loads
@@ -54,11 +54,12 @@ the wording file says.
 - **You cannot tell.** Record it as unknown. If the agent has a setting that shows descriptions, compare with a run that
   uses it. If not, compare an ordinary request with a direct call, and report what you could confirm.
 
-To change the name or description, read and follow section "Improve it from failed prompts" in the wording file. Go on
-with section 4 if the skill is still missed.
+To change the name or description, read and follow section "Improve the name or description from failed prompts" in the
+wording file. Go on with section 4 if the skill is still missed.
 
-## 4. If the name and description are clear, but the skill is still missed
+## 4. What to do if the skill is still missed
 
+Use this section if the name is clear, and the description too if the agent shows it, but the skill is still missed.
 A session can skip a skill because the task looks easy ([source][descriptions]), such as a pasted diff with one short
 question. It can also skip a skill with a clear name when the agent shows no descriptions. Do this section in both
 cases. Keep the name, and look at the results of those runs, or of the session that the user tells you about.

@@ -4,8 +4,9 @@ The commands here are examples and were not tested. Where no source is named, th
 means the four points of "Skill types and what they may rely on" in `SKILL.md`: list it, check for it, recommend an
 installation, and ask the user if it is missing.
 
-**Contents:** What self-contained means, What counts as a dependency, How to declare and check, A project-specific
-skill, One skill in several agents, How to find hidden assumptions, Sources.
+**Contents:** What self-contained means, What counts as a dependency, How to declare and check a dependency, How to
+handle dependencies in a project-specific skill, How to install one skill in several agents, How to find hidden
+assumptions, Sources.
 
 ## What self-contained means
 
@@ -17,8 +18,8 @@ installed alone on another computer or in another environment.
   its target can be missing on the other computer.
 - **Files that belong to the user's task are inputs.** The skill may use them, wherever they are.
 - **Tools and other skills are declared, not bundled.** A self-contained skill can still need them, as "How to declare
-  and check" says. This also holds for their files: declare a file of another skill, or the settings file of a tool, and
-  do not copy it.
+  and check a dependency" says. This also holds for their files: declare a file of another skill, or the settings file
+  of a tool, and do not copy it.
 
 A project-specific skill does not have to be self-contained. For example, one that runs its repository's commands can be
 agent-agnostic, but it is not self-contained.
@@ -55,7 +56,7 @@ the same way on Linux and macOS. Name the system in the skill, or use only optio
 agent runs skills on its vendor's servers instead of the user's computer, look in its documentation for the tools that
 are there.
 
-## How to declare and check
+## How to declare and check a dependency
 
 Put a short list near the top of the skill, and the check before the first step that needs the item. This example is for
 Linux and macOS. For Windows, give the checks for PowerShell, such as `Get-Command pandoc` and
@@ -88,7 +89,7 @@ remains.
 - For a requirement such as a package or network access, also fill in the `compatibility` field, which holds up to 500
   characters.
 
-## A project-specific skill
+## How to handle dependencies in a project-specific skill
 
 A project-specific skill is made for one repository and kept in it. It may use the repository's tools without declaring
 them. If a tool that the repository already declares is missing, make the agent use the repository's documented setup.
@@ -120,7 +121,7 @@ package that the project's own code uses.
 If the skill is later copied out of the repository, it becomes a skill for general use, and all of the rules above
 apply.
 
-## One skill in several agents
+## How to install one skill in several agents
 
 This section is for a skill that several agents use, such as Claude Code and Codex.
 

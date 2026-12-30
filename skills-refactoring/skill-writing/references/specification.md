@@ -4,9 +4,10 @@
 `skill-validator`, on small skills with one planted defect each and on three valid skills. The two `uvx` commands were
 run on 2026-12-29. Other facts are from the linked pages.
 
-**Contents:** The baseline validator, Fields, Files and folders, A second check, How to weigh the results, Sources.
+**Contents:** How to use the baseline validator `skills-ref`, Rules for frontmatter fields, Which files and folders a
+skill can have, How to use the optional validator `skill-validator`, How to weigh the validators' results, Sources.
 
-## The baseline validator, `skills-ref`
+## How to use the baseline validator `skills-ref`
 
 - **Command:** `agentskills validate <skill_dir>` in version 0.1.1, the [package on PyPI][skills-ref-pypi] (tested).
   `<skill_dir>` is the path of the skill's folder. Put quotes around a path with spaces. The
@@ -36,10 +37,10 @@ run on 2026-12-29. Other facts are from the linked pages.
 - The [README][skills-ref] calls the validator a demonstration, so if its result looks wrong, read the specification.
 - **To check by hand,** see that the file is named `SKILL.md`, its first line is `---`, a second `---` line ends the
   YAML, and text follows. Read the YAML with a YAML parser if you have one. Then check the rules for `name` and
-  `description` in "Write the name and description" in `SKILL.md`, and the list in section "Fields". Do this whenever
-  you cannot run the validator.
+  `description` in "Write the name and description" in `SKILL.md`, and the list in section "Rules for frontmatter
+  fields". Do this whenever you cannot run the validator.
 
-## Fields
+## Rules for frontmatter fields
 
 The specification allows only these fields: `name`, `description`, `license`, `compatibility`, `metadata`, and
 `allowed-tools`. For any other field, `skills-ref` reports an error and `skill-validator` a warning (tested). For a
@@ -74,7 +75,7 @@ metadata:
 A skill can pass validation and still have a problem in one agent. The agent's file, such as
 `references/claude-code.md` or `references/codex.md`, names the known cases.
 
-## Files and folders
+## Which files and folders a skill can have
 
 The specification recommends three optional folders, `scripts/`, `references/`, and `assets/`, and allows any other file
 or folder ([source][spec]). Use these names in a new skill, so that agents and authors find things in the same place
@@ -100,7 +101,7 @@ instruction for the agent in it, and keep everything that the agent needs in the
 advises against a `README.md` in the skill folder ([source][anthropic-guide]), but the specification allows it
 ([source][spec]).
 
-## A second check, `skill-validator` (optional)
+## How to use the optional validator `skill-validator`
 
 [skill-validator][skill-validator] is a separate tool. If it is not installed, go on without it, and mention it to the
 user once. Its README describes the installation. Install it only if the user agrees.
@@ -116,7 +117,7 @@ user once. Its README describes the installation. Install it only if the user ag
   folder, about a description with many commas, and about files whose folder is named in `SKILL.md` but not each file.
   The specification allows all of these.
 
-## How to weigh the results
+## How to weigh the validators' results
 
 - The specification decides. Look up the rule behind each finding. If the skill breaks the specification, fix it.
 - **The only exception** is an agent's own field that the user asked for. Keep it, although the validators report it.

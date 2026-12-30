@@ -14,9 +14,10 @@ When a skill loads, the agent gets the whole `SKILL.md` ([source][spec]). So the
 helps the agent to notice a pointer in time and to find the place again. Only text in other files saves tokens, in each
 task that does not open them.
 
-**Contents:** What goes where, How to write a pointer, How to order `SKILL.md`, Check at the end, Sources.
+**Contents:** What goes into which file, How to write a pointer, How to order `SKILL.md`, Check what the agent reads for
+each task, Sources.
 
-## What goes where
+## What goes into which file
 
 - **`SKILL.md`:** what most tasks need, and any trap, fact, or command that the agent would not know to look up, even if
   it is rarely needed. Put traps in a short list, or beside the step if the agent could notice them too late.
@@ -91,7 +92,7 @@ Cut the silence at both ends of the episode. Start the file name with the episod
 - **Keep the files that concern the whole skill together,** in one place near the top. Introduce them once, before the
   first step that needs them, and name them briefly at the later steps.
 
-## Check at the end
+## Check what the agent reads for each task
 
 For each typical task, list what the agent must read, in order: the parts of `SKILL.md` and the other files. If the task
 needs a file that was not named in time, or the agent reads a file that the task does not need, change the order or the

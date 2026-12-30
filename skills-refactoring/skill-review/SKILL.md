@@ -166,7 +166,7 @@ fit the request, or this skill tells you to ask.
 
 1. Write down the path that the author wants: which steps, files, and questions, in which order. Take it from the user's
    words, or else from the goal of the skill.
-2. If there is a log, read section "Signs in the log" in the agent's file of `skill-writing`, such as
+2. If there is a log, read section "How to read the log of a test" in the agent's file of `skill-writing`, such as
    `references/codex.md`, and first see whether the skill was loaded. If so, find the first step that left the path.
    If not, the body is not the cause, so ask question 15. If you cannot tell, say so. Say in the report that one log
    shows only one session.
@@ -196,9 +196,9 @@ fit the request, or this skill tells you to ask.
 
 ## How to check whether skills conflict
 
-1. Read `references/scope-and-conflicts.md` of `skill-writing`, and follow its section "Find the conflicts". If the user
-   named the skills, compare only those, and read their bodies and look for the conflicts listed there even if no
-   request loads both.
+1. Read `references/scope-and-conflicts.md` of `skill-writing`, and follow its section "Find the conflicts between
+   skills". If the user named the skills, compare only those, and read their bodies and look for the conflicts listed
+   there even if no request loads both.
 2. For each conflict, name the request or requests that show it, and quote the lines of both skills.
 3. Read section "Choose the smallest change" of that file. Propose the first change there that solves the conflict, with
    the exact wording for each skill.
@@ -458,7 +458,7 @@ keep a changed copy" of `references/third-party-skills.md`.
 
 **Tests:** reading does not prove that a skill loads or works. If the answer depends on that and the user asked for no
 test, only offer the first trial of `skill-writing` in the report, with the number of runs that step 3 of its section
-"Work in this order" names.
+"How to work on a skill step by step" names.
 
 If the user asks for a test or accepts the offer, before or after the report, follow these steps. Plan no test for a
 skill that you advise against using, unless your only reason is that it brings no gain. Without `skill-writing`, say

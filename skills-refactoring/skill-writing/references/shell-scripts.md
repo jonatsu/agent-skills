@@ -1,9 +1,10 @@
 # Shell scripts
 
-**Contents:** [Choose a shell](#choose-a-shell), [In both shells](#in-both-shells),
-[Only for POSIX sh](#only-for-posix-sh), [Only for Bash](#only-for-bash), [Sources](#sources).
+**Contents:** [Choose a shell](#choose-a-shell), [Rules for both shells](#rules-for-both-shells),
+[Rules and example for POSIX sh](#rules-and-example-for-posix-sh), [Rules and example for Bash](#rules-and-example-for-bash), [Sources](#sources).
 
-Choose a shell first. Then read "In both shells" and the one section for your shell. You do not need the other one.
+Choose a shell first. Then read "Rules for both shells" and the one section for your shell. You do not need the other
+one.
 
 ## Choose a shell
 
@@ -16,7 +17,7 @@ Choose a shell first. Then read "In both shells" and the one section for your sh
 - Put the matching first line in the file, `#!/bin/sh` or `#!/usr/bin/env bash`, and call the script with the same
   shell. POSIX `sh` has no arrays, `[[ ... ]]`, or process substitution.
 
-## In both shells
+## Rules for both shells
 
 ### Check failures
 
@@ -78,7 +79,7 @@ same.
 Check the syntax with the command in the section for your shell. If [ShellCheck][shellcheck] is installed, run it too.
 These checks cannot tell whether an option of a tool exists on another operating system.
 
-## Only for POSIX sh
+## Rules and example for POSIX sh
 
 - **Keep a list in the script's own arguments.** Add to it with `set -- "$@" "$path"`, and pass it as `"$@"`.
 - **Use `set -o pipefail` only if each `sh` that the skill is for has it.** The option is in POSIX.1-2024
@@ -127,7 +128,7 @@ printf 'Could not count bytes in "%s". Check read access and retry.\n' "$1" >&2
 exit 1
 ```
 
-## Only for Bash
+## Rules and example for Bash
 
 - **Keep a list in an array.** Add to it with `args+=("$path")`, and pass it as `"${args[@]}"`, which gives the command
   one argument for each element ([source][bash-arrays]).
@@ -138,8 +139,8 @@ exit 1
   command that failed, or 0 if none did ([source][bash-set]).
 - **Check the command inside a process substitution separately.** `done < <(command)` keeps a loop in the current shell,
   but the command runs at the same time as the loop ([source][bash-process]), and the loop does not report its failure.
-- **To read a stream of file names,** separate them with the NUL character, which no name can contain, and read them with
-  `IFS= read -r -d '' path` ([source][bash-read]). Check that the tool that writes the names can do this.
+- **To read a stream of file names,** separate them with the NUL character, which no name can contain, and read them
+  with `IFS= read -r -d '' path` ([source][bash-read]). Check that the tool that writes the names can do this.
 - **Check the syntax** with `bash -n`, in the Bash version that you support, and use `-s bash` for ShellCheck. For the
   example, run these in the skill folder: `bash -n scripts/list-files.sh` and
   `shellcheck -s bash scripts/list-files.sh`.

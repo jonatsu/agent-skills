@@ -10,11 +10,13 @@ A test answers two separate questions:
 - **Loading:** does the skill load when it should, and only then?
 - **Result:** is the work better with the skill than without it, or than with the old version?
 
-**Contents:** The first trial; Only a test; Set the bar; Prepare the test project; Before a batch; Test loading; Score
-loading; Test the result; Compare the results; Compare two outputs; Accept, fix, or drop; When to stop; Files for
-grades; After the last run; Sources.
+**Contents:** How to run the first trial; How to test a skill without changing it; Set the bar for accepting the skill;
+Prepare the test project; Prepare a batch of test runs; Test whether the skill loads; Score whether the skill loaded;
+Test whether the skill improves the result; Grade and compare the results; Compare two outputs; Decide whether to
+accept, fix, or drop the skill; When to stop testing and fixing; How to use the grading files; After the last run;
+Sources.
 
-## The first trial
+## How to run the first trial
 
 The first trial shows quickly whether an agent can follow a new draft. It is a small sample and not enough to accept the
 skill, so call it a trial in your report. Only the first trial needs no bar and no second model family. It has two
@@ -59,10 +61,10 @@ one on memory, the limit on real data, and the one on installing one version at 
 project. Make it a Git repository of its own. If the agent does not work with folders or Git, do instead what the point
 on Git repositories in section "Prepare the test project" says for that case. Install the skill there, together with its
 settings for loading. Leave out its name and path in the prompts, except in a direct call. Then read and follow section
-"Score loading".
+"Score whether the skill loaded".
 
 **Check the counting method:** if you have not done this yet for the agent, read and follow the point on it in section
-"Before a batch". It needs two runs: one that surely loads the skill, and one without the skill.
+"Prepare a batch of test runs". It needs two runs: one that surely loads the skill, and one without the skill.
 
 - **Add 1 run** if the result part has a run without the skill. That run serves as the second one if you keep the same
   kind of log for it.
@@ -71,17 +73,17 @@ settings for loading. Leave out its name and path in the prompts, except in a di
 **If the skill runs only on request, or the user asks whether it loads when they call it,** the two prompts for loading
 are a direct call with a task, and the same task without the call. A skill that runs only on request should load only
 for the first one. To check the counting method, use a direct call too. If neither the log nor the output can show that
-a direct call loaded the skill, as "Score loading" describes, report loading as unknown.
+a direct call loaded the skill, as "Score whether the skill loaded" describes, report loading as unknown.
 
 **What follows:** report what each part showed and what is still open. If something went wrong and the user already
 asked for a fix, read and follow Part 3 in `SKILL.md`. Otherwise, let the user choose:
 
 - **Fix what went wrong,** as Part 3 in `SKILL.md` says.
-- **Do the quick check** in section "Set the bar", with about 20 runs for each model in each agent. A skill can be
-  accepted only after this check or a full one.
+- **Do the quick check** in section "Set the bar for accepting the skill", with about 20 runs for each model in each
+  agent. A skill can be accepted only after this check or a full one.
 - **Stop.** The skill stays as it is, and you say that it is not accepted yet.
 
-## Only a test
+## How to test a skill without changing it
 
 Use this section when the user asks for a test and nothing else.
 
@@ -89,8 +91,8 @@ Use this section when the user asks for a test and nothing else.
 - **Propose the first trial,** with the part for each question and its number of runs. Propose the quick or full check
   at once only if the user asks for a thorough test, or names a number of runs that is large enough for it.
 - **In a quick or full check of loading alone,** set a bar, but run no baseline and no result tests. Report whether the
-  skill meets the bar, and what stayed unknown. Do not use the table in "Accept, fix, or drop", because it compares
-  results with a baseline.
+  skill meets the bar, and what stayed unknown. Do not use the table in "Decide whether to accept, fix, or drop the
+  skill", because it compares results with a baseline.
 - **If you cannot observe loading,** report it as unknown. Start result tests only if the result is one of the
   questions.
 - **Change nothing in the skill,** unless the user asks for a fix after your report.
@@ -98,7 +100,7 @@ Use this section when the user asks for a test and nothing else.
 - **Report the results and suggested fixes,** and stop there. After a first trial, also name the choices under "What
   follows" above.
 
-## Set the bar
+## Set the bar for accepting the skill
 
 The bar is the result that a version must reach to be accepted. Before you compare versions, write down these points for
 each model and each agent, such as Claude Code, that you test:
@@ -171,7 +173,7 @@ Fit the bar to the prompts and runs that you will really do. Be stricter when a 
 - **To test what happens after an approval,** use an interactive session, or a disposable target that the user has
   approved in advance. A scripted run without approval only shows that the action waits.
 
-## Before a batch
+## Prepare a batch of test runs
 
 - **Choose the model families.** Test an agent-agnostic skill with at least two. A skill for one agent needs only the
   families that run in it.
@@ -201,14 +203,14 @@ Fit the bar to the prompts and runs that you will really do. Be stricter when a 
 - A fresh interactive session is enough for a small trial. For a script, set `PROMPT` to the task text, start in the
   test project, and close standard input, so that a command cannot wait for input.
 
-## Test loading
+## Test whether the skill loads
 
 Take the prompts that you wrote as the cases file says: one group that should load the skill, and one that should not.
 In a saved `eval_queries.json`, `should_trigger` shows the group of each prompt. Run each prompt once, with the user's
 real settings and other skills in place. If the skill is important or the results are mixed, do a full check with 10
 prompts of each kind and three runs per prompt.
 
-## Score loading
+## Score whether the skill loaded
 
 Count each run as one of three:
 
@@ -235,24 +237,24 @@ unverified.
 The threshold of one half comes from the [page about descriptions][descriptions]. The rules for ties and unknown runs
 are judgement. The sample loop on that page counts a failed run as "not loaded". Use the three outcomes above instead.
 
-## Test the result
+## Test whether the skill improves the result
 
 1. Take the two or three cases that you kept after you tried them without the skill, as the cases file says. Run each
    with the skill available and without it, or with the old version. Do not name the skill.
    **If the skill runs only on request,** use the direct call followed by the task text. Without the skill, use the same
    task text and leave out the call, because the call would be an unknown command there. To compare two versions, call
    each one directly.
-2. For each run where a version of the skill was installed, note whether it loaded, as "Score loading" says. A run that
-   did not load the skill says nothing about its text, so do not judge the instructions by it. Still count it in the
-   result, because that is what the user will get. If the skill was missed in some runs, repeat those cases with a
-   direct call to see whether the instructions work. Report these runs separately.
+2. For each run where a version of the skill was installed, note whether it loaded, as "Score whether the skill loaded"
+   says. A run that did not load the skill says nothing about its text, so do not judge the instructions by it. Still
+   count it in the result, because that is what the user will get. If the skill was missed in some runs, repeat those
+   cases with a direct call to see whether the instructions work. Report these runs separately.
 3. Grade every version with the same checks. In a small test, also show the user the outputs, because checks find only
    what you thought of. If style or usefulness matters, or both versions pass the same checks, read and follow section
    "Compare two outputs".
 4. In the logs, note skipped steps, retries, reference files that were missed or read for nothing, time, and tokens.
 5. Run each case three times for a full check, or before you decide between close versions.
 
-## Compare the results
+## Grade and compare the results
 
 - Keep one folder with the log and outputs for each case, version, and run. If a check is about new, changed, or
   unchanged files, also save the list of files from before the run, and the differences after it. For each check, record
@@ -283,7 +285,7 @@ first. An output that fails one does not win, however good it looks.
 4. If a fresh session compares them instead, run it twice, with the folders swapped the second time. Name a winner only
    if both runs choose the same output. Otherwise, report no difference. These runs count toward the agreed number.
 
-## Accept, fix, or drop
+## Decide whether to accept, fix, or drop the skill
 
 Use the first row that fits. Part 3 is in `SKILL.md`.
 
@@ -298,7 +300,7 @@ Use the first row that fits. Part 3 is in `SKILL.md`.
 Extra cost within the agreed bar is not a loss. If you tested an agent-agnostic skill with only one family, accept it
 only provisionally, and say that a second family is untested.
 
-## When to stop
+## When to stop testing and fixing
 
 Stop testing and fixing when any of these applies:
 
@@ -311,7 +313,7 @@ Stop testing and fixing when any of these applies:
 If a model family is still below the bar, tell the user by how much. Offer to narrow the scope, run the skill only on
 request, accept the gap, or drop the skill.
 
-## Files for grades
+## How to use the grading files
 
 The skill has two files to copy for the grades. The example in `grading.json` is about the skill
 `write-schema-migration`, so replace its content and keep the field names.
@@ -332,8 +334,8 @@ A log shows whether the skill was loaded, so give the grader only the log lines 
 ## After the last run
 
 The last run of a batch may not be the end. Keep the logs and outputs while a run is open, a test is undecided, or a
-later step needs them, such as a comparison or a fix. Then clean up, as "Clean up at the end" in `SKILL.md` says, before
-your last report. A test leaves more behind than the saved copy of the skill:
+later step needs them, such as a comparison or a fix. Then clean up, as "Clean up your temporary files and settings" in
+`SKILL.md` says, before your last report. A test leaves more behind than the saved copy of the skill:
 
 - test projects and other copies of the project
 - every test installation of the skill, and the temporary copy that prints a fixed line

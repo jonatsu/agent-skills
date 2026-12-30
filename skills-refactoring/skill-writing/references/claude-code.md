@@ -4,9 +4,9 @@
 were tried with one sample skill, most of them only once. Try a command that is not marked "tested" once before you rely
 on it. Other facts are from the [skills page][cc-skills] unless another page is named.
 
-**Contents:** Where skills live, Calls and limits, What the agent sees, Long sessions, Running a test, Signs in the log,
-When a skill does not load, Features outside the specification, A skill that runs in a subagent, Other Anthropic
-products, Sources.
+**Contents:** Where skills live, How to control when a skill loads, What the agent sees in its skill list, What stays of
+a skill in long sessions, How to run a test of the skill, How to read the log of a test, What to check when a skill does
+not load, Features outside the specification, How to make a skill run in a subagent, Other Anthropic products, Sources.
 
 ## Where skills live
 
@@ -32,7 +32,7 @@ products, Sources.
   the main checkout.
 - **Reserved names:** Claude Code does not load a skill folder of your own named `synced` or `anthropic-skills`.
 
-## Calls and limits
+## How to control when a skill loads
 
 - **Direct call:** `/<skill_name>` at the start of the message (tested).
 - **Run only on request:** set `"user-invocable-only"` for the skill under `skillOverrides` in the settings. This keeps
@@ -55,19 +55,19 @@ A `skillOverrides` entry looks like this:
 }
 ```
 
-## What the agent sees
+## What the agent sees in its skill list
 
 The list has the names of all skills that Claude may load, and their descriptions. Above 1% of the context window,
 Claude Code drops descriptions, starting with the least used skills. With `"name-only"` under `skillOverrides`, the list
 shows only the name of that skill, so a new description cannot help.
 
-## Long sessions
+## What stays of a skill in long sessions
 
 After the conversation is shortened, Claude Code keeps the first 5,000 tokens of each skill and 25,000 tokens for all of
 them together, newest first. Older skills can drop out completely. If Claude stops following a skill in a long session,
 call the skill again. This restores its full text.
 
-## Running a test
+## How to run a test of the skill
 
 These steps need the `claude` command, signed in. Check with `claude auth status`, which ends with 0 if the user is
 signed in ([source][cc-cli]). If the command is missing or not signed in, ask the user to [set it up][cc-setup], or test
@@ -122,7 +122,7 @@ by hand in a new interactive session. The commands below are for a Unix shell. I
   the default for `-p` in a future release, so check this first if skills suddenly stop loading
   ([source][cc-headless]).
 
-## Signs in the log
+## How to read the log of a test
 
 - **Loaded, when the model chose the skill:** a `Skill` tool call whose `input.skill` is the skill name (tested), and a
   `tool_result` for the same call ID that is not an error. This check was right in one run that loaded the skill and in
@@ -139,7 +139,7 @@ by hand in a new interactive session. The commands below are for a Unix shell. I
 - The sample loop on the agentskills.io [page about descriptions][descriptions] reads `--output-format json`. Use the
   command and the signs above instead.
 
-## When a skill does not load
+## What to check when a skill does not load
 
 - Check `skillOverrides`, and ask "What skills are available?" in a session.
 - Add `--debug-file '<path>'` to a run (tested) and look in that file for a warning that the skill list is over its
@@ -195,7 +195,7 @@ What happens with these fields elsewhere:
 Claude Code is also less strict about standard fields. It accepts a list in `allowed-tools`, and a file without `name`
 or `description`. Follow the specification anyway.
 
-## A skill that runs in a subagent
+## How to make a skill run in a subagent
 
 This example was not tested. The facts below it are from the [skills page][cc-skills].
 

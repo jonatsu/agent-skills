@@ -1,10 +1,10 @@
 # Python 3 scripts
 
-**Contents:** [Runtime and packages](#runtime-and-packages),
-[Arguments, files, and output](#arguments-files-and-output), [Call another program](#call-another-program),
-[Write a replacement](#write-a-replacement), [Example](#example).
+**Contents:** [Set up the runtime and packages](#set-up-the-runtime-and-packages),
+[Handle arguments, files, errors, and output](#handle-arguments-files-errors-and-output), [Call another program](#call-another-program),
+[Replace a file safely](#replace-a-file-safely), [Example of a Python script](#example-of-a-python-script).
 
-## Runtime and packages
+## Set up the runtime and packages
 
 - **Start every Python script with the line `#!/usr/bin/env python3`.** On Linux and macOS, it says which program runs
   the file when it is started by its path: the first `python3` in the user's `PATH` ([source][unix]). The only exception
@@ -53,7 +53,7 @@
 - Give your own modules names such as `report_format.py`. A file next to the script with the name `json.py` or
   `argparse.py` can hide the standard module, because Python [looks in the script's folder first][imports].
 
-## Arguments, files, and output
+## Handle arguments, files, errors, and output
 
 - Use [`argparse`][argparse]. Set `allow_abbrev=False`, so that a shortened option cannot select another one. The
   parser reports wrong usage on standard error and ends with 2. If only certain values make sense, use `choices` or
@@ -74,7 +74,7 @@ mixed into your result. Catch `FileNotFoundError`, `subprocess.CalledProcessErro
 where they can occur. Report which program failed and what to do next. On Windows, do not pass user input to batch
 files, because the system can run them through a shell even with `shell=False`.
 
-## Write a replacement
+## Replace a file safely
 
 To replace a file, make a [`TemporaryDirectory`][tempfile] with `dir=destination.parent` in a `with` block. Write the
 new file inside it and close it, so that you see a failed write before the old file is replaced. Check the contents, and
@@ -82,7 +82,7 @@ set the file permissions that it needs. Then move it to the destination with [`o
 on the same filesystem. The temporary folder is removed when the block ends, even after an error. If the old file must
 survive a power failure, or several programs can write it at the same time, this is not enough.
 
-## Example
+## Example of a Python script
 
 Save this as `scripts/count-keys.py`. It reads a small TOML 1.0 file and reports the number of top-level keys. It needs
 Python 3.11 or newer for [`tomllib`][tomllib].

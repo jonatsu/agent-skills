@@ -4,8 +4,9 @@
 log were tried with one sample skill, most of them only once. Try a command that is not marked "tested" once before you
 rely on it. Other facts are from the [skills page][codex-skills] unless another page is named.
 
-**Contents:** Where skills live, Calls and limits, What the agent sees, Long sessions, Running a test, Signs in the log,
-When a skill does not load, Features outside the specification, An example of `agents/openai.yaml`, Sources.
+**Contents:** Where skills live, How to control when a skill loads, What the agent sees in its skill list, What stays of
+a skill in long sessions, How to run a test of the skill, How to read the log of a test, What to check when a skill does
+not load, Features outside the specification, An example of `agents/openai.yaml`, Sources.
 
 ## Where skills live
 
@@ -25,7 +26,7 @@ When a skill does not load, Features outside the specification, An example of `a
 - **A project's `.codex/skills/`:** look there for copies too. The same source code loads skills from the `skills`
   folder beside a project's `config.toml` (not tested), but the documentation does not name it.
 
-## Calls and limits
+## How to control when a skill loads
 
 - **Direct call:** `$<skill_name>` in the message (tested).
 - **Run only on request:** set `allow_implicit_invocation: false` under `policy` in `agents/openai.yaml` in the skill
@@ -44,10 +45,10 @@ policy:
   allow_implicit_invocation: false
 ```
 
-## What the agent sees
+## What the agent sees in its skill list
 
 Since CLI 0.176.0, the list has only names and locations by default. Codex shows descriptions only with
-`omit_skill_descriptions = false`. "When a skill does not load" says where to set it.
+`omit_skill_descriptions = false`. "What to check when a skill does not load" says where to set it.
 
 **The limit:** by default, the names, locations, and descriptions of all skills together may use 2% of the context
 window. The setting `max_context_tokens` under `[skills]` in `~/.codex/config.toml` changes this, up to 10,000 tokens
@@ -68,11 +69,11 @@ window. The setting `max_context_tokens` under `[skills]` in `~/.codex/config.to
 space that a short one does not use goes to the others. Suggest shorter descriptions, or a higher `max_context_tokens`.
 Ask before you change the user's settings.
 
-## Long sessions
+## What stays of a skill in long sessions
 
 The sources do not say what Codex keeps of a skill after a long conversation is shortened.
 
-## Running a test
+## How to run a test of the skill
 
 These steps need the `codex` command, signed in. Check with `codex login status`, which ends with 0 if the user is
 signed in ([source][codex-commands]). If the command is missing or not signed in, ask the user to
@@ -106,7 +107,7 @@ another shell, change the quoting and `</dev/null`.
 - The user's `shell_environment_policy` can keep environment variables away from the commands that Codex runs
   ([source][codex-config]). So a variable that is set in the user's own shell can be missing in a run.
 
-## Signs in the log
+## How to read the log of a test
 
 - **Loaded:** a completed `command_execution` item whose command reads the intended `SKILL.md` (tested) and returns its
   body. A command that only mentions or lists the file is not enough. No event for a loaded skill is documented. In
@@ -115,10 +116,10 @@ another shell, change the quoting and `</dev/null`.
 - **Finished:** the log ends with `turn.completed`. This shows only that the turn ended, not that the work is right, so
   grade the work separately. A `turn.failed` or `error` event means that something went wrong.
 
-## When a skill does not load
+## What to check when a skill does not load
 
 - Check that the skill is in the right folder, and look for a warning about skills left out. If descriptions are shown,
-  the end of this one can still be missing without a warning, as "What the agent sees" explains.
+  the end of this one can still be missing without a warning, as "What the agent sees in its skill list" explains.
 - **A listed skill can still have broken YAML.** Codex listed two such skills, with the description as raw text
   (tested).
 - Check `omit_skill_descriptions` in `~/.codex/config.toml`. Without that setting, only names and locations are shown,

@@ -4,7 +4,7 @@ Installing a skill is like installing software ([source][overview]): its text ca
 with the user's access. Do sections 1 to 3 before any other work on the skill, and section 4 before a test and before
 you run a command of the skill. Advice without a source is judgement.
 
-## 1. Keep it from running
+## 1. Keep the skill from running
 
 - **If it is installed,** ask the user to switch it off, together with the plugin that it belongs to and every other
   plugin that this plugin installed. If you cannot tell which plugins these are, ask the user. If they do not know
@@ -64,7 +64,7 @@ skill, because a clean reading does not prove that it is safe. Then use the firs
 
 The result holds only for the version that you checked. Check each update again.
 
-## 4. Before a test or a command
+## 4. Run a test or a command safely
 
 Before you start test runs, which are sessions of an agent, agree on their number with the user. A command or script of
 the skill that you run yourself needs no number. Use this setup for both:
