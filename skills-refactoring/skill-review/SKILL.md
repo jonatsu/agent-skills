@@ -294,13 +294,19 @@ Rank by what happens to the user and by how often it happens. How easy the mista
 that causes it, do not matter. First decide how often the mistake happens, and give each finding one of these marks:
 
 - **`ordinary`:** several of a hundred typical requests would meet the mistake. For example, a skill names photos by
-  their date, and two photos taken in the same second get the same name. A mistake that does not depend on the request,
-  such as a missing license notice, is `ordinary` too.
+  their date, and two photos taken in the same second get the same name. A mistake that depends on neither the request
+  nor the situation, such as a missing license notice, is `ordinary` too.
 - **`rare`:** fewer requests would meet it. For example, the photos get the wrong order because the clock of the camera
   was set back between two of them.
 
-To decide, name what has to happen before the user meets the mistake. If you are still not sure, and the mistake would
-be a `Must fix` if it were `ordinary`, mark it `ordinary`, and say in the finding that you are not sure.
+To decide, name any situation that has to be there before the user meets the mistake, such as an interrupted job. Then
+count from all typical requests, not only from those in that situation. If the situation is unusual, the mistake is
+`rare`, even if it then happens every time. There is one exception: if the description of the reviewed skill promises
+to handle the situation, for example with "also continues an interrupted job", count from a hundred requests in that
+situation instead.
+
+If you are still not sure how often the mistake happens, mark it `rare`, and say in the finding that you are not sure.
+Serious harm that is hard to undo is a `Must fix` with this mark too.
 
 Then take the first tier that fits. If this skill names the tier of a finding in another place, such as for a missing
 license notice, use that tier with either mark.
