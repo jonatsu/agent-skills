@@ -35,11 +35,11 @@ nor the request says that it came from elsewhere. A source for only a part of it
 - **If not,** read and follow `references/third-party-check.md`.
 
 Some agents may keep only a part of a skill when they shorten a long conversation. If the conversation may have been
-shortened since you last read this file, read it again before you write or edit a skill, before "Check the draft",
+shortened since you last read this file, read it again before you write or edit a skill, before "Check the skill draft",
 Part 2, and Part 3, and whenever a section or step that it names is missing.
 
-**Contents:** Agents and sources, Work in this order, What this skill needs, Part 1: Writing (with "How to write the
-skill prose"), Part 2: Evaluation, Part 3: Optimization.
+**Contents:** Agents and sources, Work in this order, What this skill needs, Part 1: Writing a skill (with "How to write
+the skill prose"), Part 2: Evaluating a skill, Part 3: Optimizing a skill.
 
 ## Agents and sources
 
@@ -81,7 +81,7 @@ after the skill exists. Go ahead without their yes only if the request or your i
    - **If nobody can answer,** such as in a scripted run, go on where that does no harm, and name your assumptions and
      any problem with the idea in the report.
 2. When you have the yes or need none, read Part 1, and write the smallest skill that does the job. Then read and
-   follow section "Check the draft".
+   follow section "Check the skill draft".
 3. Show the user the result, say that it is untested, and propose a first trial in one agent: 2 runs for the result
    (3 with two baselines), and 2 to 4 for loading. If they agree, read and follow Part 2.
 4. If the user asked for a fix, or chooses one after the trial, read and follow Part 3.
@@ -99,13 +99,13 @@ Always ask before you install or download a tool, install a skill in a personal 
 service outside agreed test runs, or change personal settings, because this affects more than the skill. A request for
 exactly that is the approval.
 
-### To change an existing skill
+### How to change an existing skill
 
 1. Read and follow the first paragraph and step 1 of "Work in this order". Before each edit, save a copy of the skill
    in a new folder where no agent looks for skills. Never overwrite an earlier copy, because the first one can be the
    only original.
 2. Before you change instructions, read section "How to write the skill prose". Then make the edit.
-3. Read section "Check the draft", and do the steps that the edit can affect.
+3. Read section "Check the skill draft", and do the steps that the edit can affect.
 4. Go on with step 3 of "Work in this order", but propose and run only the tests that "Retest and stop" names. To see
    what the edit adds, compare the skill with the latest copy. If you test several edits together, compare it with the
    copy from before the first one.
@@ -113,8 +113,8 @@ exactly that is the approval.
 ### When the user asks for only one part
 
 Do only that part. For a fix of spelling or punctuation in the user's own skill that changes no meaning, command, path,
-name, or description, do only steps 1 and 2 of "Check the draft". For any other edit, follow "To change an existing
-skill", and also each point below that applies.
+name, or description, do only steps 1 and 2 of "Check the skill draft". For any other edit, follow "How to change an
+existing skill", and also each point below that applies.
 
 - **A review, including one with fixes:** Use the skill `skill-review` first if you have it. If not, judge the skill by
   Part 1. Report the findings first, and make fixes only if the user asked for them.
@@ -140,11 +140,11 @@ has no commit or other backup, ask before you remove its copy. Tell the user wha
 
 ## What this skill needs
 
-- **"Check the draft"** uses `agentskills` or `skills-ref`, and optionally `skill-validator`.
+- **"Check the skill draft"** uses `agentskills` or `skills-ref`, and optionally `skill-validator`.
 - **Scripted tests** use each agent's command, such as `claude` or `codex`. The agent's file says how to check for it
   and set it up.
 
-## Part 1: Writing
+## Part 1: Writing a skill
 
 ### Decide on the skill and its scope
 
@@ -179,9 +179,9 @@ Cover one coherent unit of work. Keep closely related jobs in one skill, which c
 Split a skill when users ask for its parts separately and the parts share little. A word that means something different
 in each part does not connect them. Refer to another skill or tool only when the task really needs it.
 
-**Before you write a skill or add a job to one,** look at the names and descriptions of the user's other skills. If the
-skill will change a file or setting with a fixed name, search the folders of the other skills for that name. If another
-skill covers a related subject or may change the same files, or your skill has several jobs, read
+**Before you write a skill or add a job/task to one,** look at the names and descriptions of the user's other skills. If
+the skill will change a file or setting with a fixed name, search the folders of the other skills for that name. If
+another skill covers a related subject or may change the same files, or your skill has several jobs, read
 `references/scope-and-conflicts.md`.
 
 **Decide on the scope yourself** if the user asked for the change or left the choice to you. Say what you decided and
@@ -327,7 +327,7 @@ Leave automatic loading as it is, unless the user wants only direct calls. Then 
 agent's file, and use its setting. If the agent has no such setting, tell the user. A risky action alone, such as a
 deployment, is no reason to switch automatic loading off.
 
-### Write the body
+### Write the skill body
 
 Write for a mid-range model that knows the general subject but not this project. Write out what it cannot know, such as
 exact commands, field names, and limits. Ask about each piece: "Would such a model get this wrong without it?" If not,
@@ -433,7 +433,7 @@ each time, a command is hard to get right, or test runs keep writing the same he
 Before you write, change, or review a script or its call in `SKILL.md`, read `references/writing-scripts.md`. Then read
 `references/shell-scripts.md` for shell or `references/python-scripts.md` for Python.
 
-### Check the draft
+### Check the skill draft
 
 1. Look for validators with `command -v <name>`, or `Get-Command <name>` in PowerShell.
    - Run `agentskills validate <skill_dir>`, or the same with `skills-ref` if you find only that name.
@@ -456,7 +456,7 @@ Before you write, change, or review a script or its call in `SKILL.md`, read `re
    several edits, compare it with each copy from before the first edit too. Check that every rule, condition, limit, and
    exception is still there. If you dropped one on purpose, tell the user.
 
-## Part 2: Evaluation
+## Part 2: Evaluating a skill
 
 A test shows whether the skill loads when it should, whether the work is better with it, or both. For the work, it
 compares the same task with the skill and with the baseline. To see what the skill adds, the baseline is a run without
@@ -476,10 +476,10 @@ For a test with saved cases, copy `assets/evals.json`, `assets/grading.json`, an
 Except after a first trial or a test of loading alone, read section "Accept, fix, or drop" in
 `references/running-evaluations.md`, and decide with its table. Accept a skill only for what you tested.
 
-## Part 3: Optimization
+## Part 3: Optimizing a skill
 
-For each edit, read and follow "To change an existing skill". Find the first wrong step in the logs, fix its cause, and
-change one thing at a time.
+For each edit, read and follow "How to change an existing skill". Find the first wrong step in the logs, fix its cause,
+and change one thing at a time.
 
 Without a log, look for the cause in the skill, and report it as unconfirmed. Repeat the task only if the user agrees to
 the run, and first read Part 2.

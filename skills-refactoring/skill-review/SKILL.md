@@ -126,9 +126,9 @@ fit the request, or this skill tells you to ask.
 5. **Check the facts at their source.** Look up commands, options, settings, and limits, as section "Check each tool in
    its documentation" of `skill-writing` says. In a project-specific skill, compare paths and commands with the
    repository. Start with the facts that would do the most harm if they were wrong.
-6. **Check the form.** Do steps 1, 2, 3, and 5 of section "Check the draft" of `skill-writing`, but fix nothing. If a
-   link leads out of the folder, check by hand, because a validator could open the link. To try a command of the user's
-   own skill, follow step 4 of that section.
+6. **Check the form.** Do steps 1, 2, 3, and 5 of section "Check the skill draft" of `skill-writing`, but fix nothing.
+   If a link leads out of the folder, check by hand, because a validator could open the link. To try a command of the
+   user's own skill, follow step 4 of that section.
 7. **Look for what is missing:**
    - a job that the description promises and the body does not handle
    - something that a user would really hand over or ask for, if the skill neither handles it nor makes the agent tell
@@ -166,7 +166,7 @@ fit the request, or this skill tells you to ask.
    If not, the body is not the cause, so ask question 15. If you cannot tell, say so. Say in the report that one log
    shows only one session.
 3. Go to section "Full review", and do its steps 1, 3, and 4, with questions 2 to 8 and 14, and with parts 1 to 3 of
-   `references/flaw-patterns.md`. For the standard, read sections "Write the body" and
+   `references/flaw-patterns.md`. For the standard, read sections "Write the skill body" and
    "Decide what stays in `SKILL.md`" of `skill-writing`. Then come back here, and go on with step 4.
 4. Compare your notes on each request with the path. Each difference is a possible finding.
 5. Read and follow the sections from "Prove each finding" to "After the report".
@@ -401,7 +401,7 @@ keep a changed copy" of `references/third-party-skills.md`.
 1. Choose the repairs: each `Must fix` and `Should fix` that needs no decision from the user. Leave the others and each
    `Consider` as they are, and ask about them in your last reply. A new name for the skill needs a decision, because
    files, other skills, and people can use the old one.
-2. Make these repairs, each one once. For that, read and follow "To change an existing skill" of `skill-writing`,
+2. Make these repairs, each one once. For that, read and follow "How to change an existing skill" of `skill-writing`,
    including the saved copy. If the user has already agreed to the changed copy of a third-party skill, do not ask for
    that yes again. Check only what the repairs affect, and skip the trial offer there. Then come back here, and go on
    with step 3. Without `skill-writing`, first save a copy of the skill where no agent looks for skills, and then put in

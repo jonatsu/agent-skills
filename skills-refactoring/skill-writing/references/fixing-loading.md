@@ -15,7 +15,7 @@ below needs a run that you may not start, say what you could not check.
 Do this before you think about the name or description, because a new wording cannot repair the setup. These checks need
 no log and no run:
 
-- **The YAML:** use the validator from "Check the draft" in `SKILL.md`, because broken YAML can hide or change the
+- **The YAML:** use the validator from "Check the skill draft" in `SKILL.md`, because broken YAML can hide or change the
   description. Do not rely on the skill being listed.
 - **The folder:** compare it with "Where skills live" in the agent's file. If the skill lies only in the folder of
   another agent, such as in `.claude/skills/` when the problem is in Codex, it needs a link. Create the link only if the

@@ -15,7 +15,7 @@ Finish steps 1 to 3 before you change anything. Section names in quotes are in `
    Also ask before you change personal settings or another project.
 4. **Build and check the new skill** while the old ones stay installed. Give each new skill a folder with its name, in a
    place where no agent looks for skills. Keep settings such as "only on request". Then read and follow
-   section "Check the draft" for each new skill.
+   section "Check the skill draft" for each new skill.
 5. **Switch.** Put the new skills in place, and update every use as mapped. If a new skill keeps the name of an old one,
    its folder replaces the old folder. Update a use in personal settings or in another project only if the user agreed
    to that change. Leave no old copy from step 1 installed, because it could load for the same requests. Handle the

@@ -11,7 +11,7 @@ run on 2026-12-29. Other facts are from the linked pages.
 - **Command:** `agentskills validate <skill_dir>` in version 0.1.1, the [package on PyPI][skills-ref-pypi] (tested).
   `<skill_dir>` is the path of the skill's folder. Put quotes around a path with spaces. The
   [official source on GitHub][skills-ref-toml] is version 0.1.0 and calls the command `skills-ref`, as the
-  [specification][spec] does. So check for both names, as "Check the draft" in `SKILL.md` shows.
+  [specification][spec] does. So check for both names, as "Check the skill draft" in `SKILL.md` shows.
 - **If it is missing:** check by hand, as the last point of this list says, and go on with the draft. When you show the
   user the result, offer the validator. Download or install it only if they agree. If only a typo changed, do not offer
   it. Recommend this command (tested). It needs no lasting installation, but it needs `uv`, so check for that with

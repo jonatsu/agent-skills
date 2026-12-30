@@ -86,7 +86,8 @@ a weaker model, test it there too. Agree on such a test with the user first, as 
 
 ## 6. After the cuts
 
-1. Read and follow section "Check the draft". In its last step, compare the result with the saved copy rule by rule.
+1. Read and follow section "Check the skill draft". In its last step, compare the result with the saved copy rule by
+   rule.
 2. Tell the user the length before and after, and what you moved and where. List separately what you dropped as implied,
    so that the user can overrule it.
 3. Test as "Retest and stop" says, with the saved copy as the baseline. If a result gets worse, restore the text whose
