@@ -29,7 +29,8 @@ are adapted: condensed, reworded, and moved to other subjects. The formats of `a
 - Version: read on 2026-12-29
 
 These pages supplied advice on descriptions, the levels of a skill, reference files, examples, separate cases, and
-merging. They state no open license, and no text was copied.
+merging. They state no open license. The advice is in our own words, apart from a few short statements that stay close to
+their pages.
 
 ### Anthropic: Claude Code documentation
 
@@ -47,7 +48,7 @@ The facts on Claude Code are built on these pages. They state no open license, a
 - Version: read on 2026-12-29
 
 These pages supplied the reports on how Claude models behave. They state no open license. The advice is reworded, apart
-from short quoted phrases, and the list of instructions that a model can refuse stays close to the wording of its page.
+from exact names, short quoted phrases, and a few single statements that stay close to the wording of their pages.
 
 ### Anthropic: `skill-creator`
 

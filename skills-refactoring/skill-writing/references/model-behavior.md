@@ -30,8 +30,8 @@ A skill has to work well on the models that people use for everyday work, withou
 
 | Subject | Some models | Other models | Wording to try for both |
 | -- | -- | -- | -- |
-| Checking the work | **Too much:** Claude Opus 5 after general instructions such as "include a final verification step" ([guide][opus-5]). GPT-6 Astra on small tasks ([guide][astra]). Opus 5.6 ([blog][opus-blog]). Sonnet 5.5 at `xhigh` and `max` ([guide][sonnet-55]) | **Too little:** Claude Haiku 5.5 at low and medium ([guide][haiku-55]). Sonnet 5.5 at low ([guide][sonnet-55]) | Name one check at the step that needs it, and what does not count: "After your last edit, run `make check-migrations`. A check that did not start does not count." Leave out "double-check your work" |
-| Finishing the task | **Stops early or asks too much:** GPT-6 Astra ([guide][astra]), GPT-6.2 ([guide][gpt-62]), Claude Fable 5.1 and 5.2 ([5.1][fable-51], [5.2][fable-52]), Opus 5.5 when nobody watches ([guide][opus-55]), Sonnet 5.5 at low and medium ([guide][sonnet-55]), Sonnet 5.6 ([guide][sonnet-56]), Haiku 5.5 at low with a long prompt ([guide][haiku-55]) | **Does more than asked:** Claude Opus 5 ([guide][opus-5]), Fable 5 and 5.1 ([5][fable-5], [5.1][fable-51]), Sonnet 5.5 and 5.6 ([5.5][sonnet-55], [5.6][sonnet-56]) | "Finish every part of the request. Stop to ask only before `<named_actions>`, or when you cannot go on without the user. Suggest other improvements at the end instead of making them." Anthropic's text for Sonnet 5.5 and Haiku 5.5 joins both halves like this. With similar text, Sonnet 5.6 sometimes skipped small fixes that the user wanted |
+| Checking the work | **Too much:** Claude Opus 5 after general instructions such as "include a final verification step" ([guide][opus-5]). GPT-6 Astra on small tasks ([guide][astra]). Opus 5.6 ([blog][opus-blog]). Sonnet 5.5 at `xhigh` and `max` ([guide][sonnet-55]) | **Too little:** Claude Haiku 5.5 at low and medium ([guide][haiku-55]). Sonnet 5.5 at low ([guide][sonnet-55]) | Name one check at the step that needs it, and what does not count: "After your last edit, run `make check-migrations`. If the command does not start, the migration is still unchecked." Leave out "double-check your work" |
+| Finishing the task | **Stops early or asks too much:** GPT-6 Astra ([guide][astra]), GPT-6.2 ([guide][gpt-62]), Claude Fable 5.1 and 5.2 ([5.1][fable-51], [5.2][fable-52]), Opus 5.5 when nobody watches ([guide][opus-55]), Sonnet 5.5 at low and medium ([guide][sonnet-55]), Sonnet 5.6 ([guide][sonnet-56]), Haiku 5.5 at low with a long prompt ([guide][haiku-55]) | **Does more than asked:** Claude Opus 5 ([guide][opus-5]), Fable 5 and 5.1 ([5][fable-5], [5.1][fable-51]), Sonnet 5.5 and 5.6 ([5.5][sonnet-55], [5.6][sonnet-56]) | "Do the whole request. Pause for a question in only two cases: the next step is one of `<named_actions>`, or the work is blocked until the user answers. If you notice something else to improve, leave it as it is, and propose it in your final reply." Anthropic's text for Sonnet 5.5 and Haiku 5.5 joins both halves like this. With similar text, Sonnet 5.6 sometimes skipped small fixes that the user wanted |
 | Asking for approval | **Too careful:** Claude Fable 5.2, which held back about half of its routine messages to colleagues under a broad rule, in simulated tasks ([guide][fable-52]). GPT-6 Astra ([post][astra-post]). Opus 5.6 ([guide][opus-56]). GPT-5.6 when "ask first" is repeated ([guide][gpt-56]) | **Too free:** Claude Opus 4.6 can take actions that are hard to undo if nothing tells it to ask ([best practices][claude-best]) | Say once which exact actions need approval and which need none: "Ask before you push or delete a branch. Edit files and run the tests without asking." |
 | Amount of detail | **Exact steps can hurt:** GPT-6 Astra ([post][astra-post]), GPT-5.5 ([guide][gpt-55]), Claude Fable 5 with skills for older models ([guide][fable-5]) | **May need more:** Claude Haiku compared with Opus ([skill guide][skill-best]). GPT Sol and Luna compared with Astra ([post][astra-post]) | Give the goal, the facts, and the finished state. Write exact steps only where the order matters or a mistake is costly. If that is not enough, see the next section |
 | Reach of a rule | **Too narrow:** Claude Opus 4.8 and Sonnet 5, mostly at lower effort, do not carry a rule from one item to the next ([Opus][opus-48], [Sonnet][sonnet-5]) | **Too wide:** Claude Fable 5.2 treats "never" as absolute ([guide][fable-52]). Claude Code's team reports that Claude applies rules in capitals too widely ([blog][cc-blog]) | Write the reach and the exceptions into the rule: "in every section", "only in public functions", "ask before you delete a file" instead of "never delete files" |
@@ -97,20 +97,23 @@ three runs for each. The table shows in how many runs the agent waited for the u
 ## Instructions that a model can refuse
 
 Some Claude models can refuse a task because an instruction asks them to write out their reasoning. The instruction can
-be in a skill, a system prompt, or the description of a tool. Anthropic [names these forms][refusals]:
+be in a skill, a system prompt, or the description of a tool. Anthropic [names these forms][refusals], which are sorted
+here by what the instruction does:
 
-- a `<thinking>`, `<reasoning>`, or scratchpad section to fill in before the answer
-- a field such as `reasoning`, `thinking`, or `trace`, in JSON output or in the input of a tool
-- private notes, or a running log of the reasoning
-- reasoning asked for word for word or in full
+- **It sets up a place for the reasoning.** One such place is a section ahead of the answer, as a scratchpad or in
+  `<thinking>` or `<reasoning>` tags. Another is a field, in the input of a tool or in JSON output, with a name such as
+  `trace`, `thinking`, or `reasoning`.
+- **It asks for the reasoning itself:** all of it, its exact words, a log that the model keeps of it during the work, or
+  the model's private notes.
 
-Examples that show reasoning in tags might cause it too.
+An example with reasoning inside tags may have the same effect.
 
 **Models:** Anthropic lists Claude Fable 5, 5.1, and 5.2, Mythos 5, 5.1, and 5.2, Opus 5, 5.5, and 5.6, Sonnet 5.5 and
 5.6, and Haiku 5.5. The OpenAI pages linked here do not mention such refusals.
 
-**Ask for this instead:** a short explanation of the result, the evidence for it, or a summary of the actions taken. For
-a planning step, ask for the decision, the evidence for it, and the next action. It should suit all models (judgement).
+**Ask for this instead:** a report on the work, not on the thoughts. The agent can sum up what it did, explain the
+result briefly, or give the evidence for the result. For a planning step, ask for the decision, the evidence for it, and
+the next action. It should suit all models (judgement).
 
 - **Own test** (2026-11-17 and 18, Claude Opus 5.5 in Claude Code): a planning tool that asked for thoughts in a field
   named `thought` was refused in 7 of 9 runs. With the field and the description reworded to "a decision, the evidence

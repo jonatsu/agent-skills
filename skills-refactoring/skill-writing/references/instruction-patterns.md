@@ -140,11 +140,11 @@ publication.
 ## Separate cases
 
 ```markdown
-1. Find out what kind of PDF the user gave you:
-   - **It has form fields:** read and follow section "Fill the fields" below, then go to step 2.
-   - **It has no form fields:** read and follow section "Write on the page" below, then go to step 2.
-   - **It cannot be opened:** report the error and stop.
-2. Open the finished file, and check that every value from the request is in the right place.
+1. Look at the name of the temperature column in the weather station's file, because it shows the unit:
+   - **`temp_c`, for Celsius:** keep the values as they are, and go on with step 2.
+   - **`temp_f`, for Fahrenheit:** convert each value to Celsius, round it to one decimal place, and go on with step 2.
+   - **Any other name:** add nothing, ask the user for the unit, and stop. The numbers alone do not show it.
+2. Add the rows to `measurements.csv`. Check that it has grown by the number of rows in the station's file.
 ```
 
 ## Check-and-fix loop
