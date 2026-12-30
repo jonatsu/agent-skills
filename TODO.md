@@ -112,6 +112,29 @@ designing, planning, drafting, or deciding. The fork has drifted from that, so c
 
 Closes when the skill has its old name, states that intent, and holds only additions that support it. Raised 2026-12-28.
 
+### Rework `writing-prompts` With Tested Briefs
+
+I wrote this skill mostly for prompts to subagents, which usually run on weaker models than the agent that writes the
+prompt. The work on the new writing and review skills has since given us briefs in several versions, with a record of
+what each version changed and what came out. They are the best material for this refactor. I keep them outside this
+repository, together with the other working notes of that task.
+
+What they show so far, on 2026-12-30, with strong models only:
+
+- One text had passed two long reviews, with requirements and rules to check. I then found 13 more flaws in it. Two
+  readers with a short brief, which asked only where they stopped and what they missed, found 6 of the 13.
+- The long review briefs asked for proof of harm and ruled out matters of taste. A reviewer who noticed a clumsy passage
+  had no place to report it. So a brief also decides what its receiver keeps quiet about.
+- This was no controlled comparison. The two kinds of brief asked for different things, and nobody ran both on a weaker
+  model.
+
+A brief that works for a strong model can fail for a weaker one. So the refactor needs A/B tests: the same task and
+files, two versions of the brief that differ in one point, on the models that subagents really use, with a strong model
+as the comparison. Agree on the number of runs before they start.
+
+This closes when the reworked skill is in place, and its main advice for briefs to weaker models rests on such a test or
+is marked as untested.
+
 ## Finish the Skill Reorganization
 
 Hold every push of `main` until agent-setup's installer paths are ready. The skills moved under `skills/` in `8b82722`,
