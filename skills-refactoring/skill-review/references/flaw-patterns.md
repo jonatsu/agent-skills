@@ -244,8 +244,8 @@ that section by its exact title where it is needed, so no agent goes wrong.
 
 - **Look for:** the name alone, and then the job in the description and the body. Did the job grow or change after the
   skill got its name? Is the name so general that it fits many jobs?
-- **Bad:** `resize-photos`, for a skill that also writes captions and publishes the gallery. `photo-helper`, for one that
-  only resizes.
+- **Bad:** `resize-photos`, for a skill that also writes captions and publishes the gallery. `photo-helper`, for one
+  that only resizes.
 - **Good:** `publish-photo-gallery` for the first, and `resize-photos` for the second.
 - **Mistake:** an agent that sees only names does not choose the skill for captions. Or it loads the skill to resize one
   photo, and gets steps that publish.
@@ -268,7 +268,7 @@ that section by its exact title where it is needed, so no agent goes wrong.
 ### A body that is too long
 
 - **Look for:** the length of the body, which is the text below the frontmatter. Do not count the frontmatter or other
-  files. Section "Rank and verdict" in `SKILL.md` says when it is a finding.
+  files. Section "Rank the findings and choose the verdict" in `SKILL.md` says when it is a finding.
 - **How to count:** use the number for the body from `skill-validator validate structure <skill_dir>` if that tool is
   installed. Otherwise, divide the characters by four. That is an estimate, and it can be too high or too low. Call it
   an estimate in the report.
@@ -294,7 +294,7 @@ Read this part when you compare versions, and before you propose new wording. Co
 - **A new name in only some places:** "visitor" became "guest" in `SKILL.md`, but not in the reference files.
 - **A repair that hurts another case:** a question that helps with unclear requests now also stops the clear ones.
 - **A new need:** the shorter command uses a tool that the skill does not declare.
-- **Growth:** each addition is good, but the skill is now too long. "Rank and verdict" in `SKILL.md` has the numbers.
-  If your new wording takes a body above the number of tokens there, or makes one longer that is already above it, say
-  what can go in return, or that nothing can.
+- **Growth:** each addition is good, but the skill is now too long. "Rank the findings and choose the verdict" in
+  `SKILL.md` has the numbers. If your new wording takes a body above the number of tokens there, or makes one longer
+  that is already above it, say what can go in return, or that nothing can.
 - **Fine:** a dropped sentence that only says the opposite of a rule, or that an example already shows.
