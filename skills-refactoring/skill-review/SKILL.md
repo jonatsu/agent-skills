@@ -249,8 +249,8 @@ preference of the user count as a gain too.
    - **It plainly brings none:** every part is general advice or the ordinary use of a well-known tool, and none names
      an exception or a trap that still exists. The verdict is `Not ready`. Say in the sentence after the verdict that
      the skill brings no gain, and advise the user what to do, such as to drop it. In the rest of the review, look only
-     for serious harm, such as lost data or private data sent out. Report only that and what a safety check found, and say
-     that you did not look for smaller mistakes.
+     for serious harm, such as lost data or private data sent out. Report only that and what a safety check found, and
+     say that you did not look for smaller mistakes.
    - **Its gain is doubtful:** this is every other case, because other models may not know what you know. Say in the
      sentence after the verdict that the gain is doubtful, and name the lines that it depends on. Offer a test, as
      "Tests" in section "After the report" says: a task that needs these lines, done with and without the skill. Go on
