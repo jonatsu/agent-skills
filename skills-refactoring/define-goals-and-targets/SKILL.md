@@ -1,6 +1,6 @@
 ---
 name: define-goals-and-targets
-description: "Agrees clear goals, checkable targets, and constraints with the user, for a whole project or one task, in any kind of work, and writes them down. Use when the user wants to set goals, objectives, targets, success criteria, or constraints, asks what to aim for or what \"done\", \"better\", or \"success\" should mean, or has goals that are unclear, outdated, or in conflict. Not for exploring loose ideas, writing requirements, or planning the work."
+description: "Agrees clear goals, checkable targets, and constraints with the user, for a whole project or one task, in any kind of work, and writes them down. Use when the user wants to set goals, objectives, targets, success criteria, or constraints, asks what to aim for or what \"done\", \"better\", or \"success\" should mean, or has goals that are unclear, outdated, or in conflict. Not for work that should continue until a condition is met, such as \"keep going until all tests pass\", even if the request calls that a goal. Not for exploring loose ideas, writing requirements, or planning the work."
 ---
 
 # Define goals and targets
@@ -32,6 +32,9 @@ the user might want, writing requirements, and planning the work are separate jo
 user nor the existing material shows any direction yet, first ask what the user wants to be different. Only if they
 cannot say that either, say that a direction comes first.
 
+Working until a condition is met, as in "Set a goal: all tests pass, keep going until then", is a separate job too. The
+user has already given the condition, so do that work without the steps below.
+
 A sentence that describes how one part of the solution has to work is a requirement, such as "the search box suggests
 names while you type". Leave it out of the text that you write down, and list it for the user in your reply, so that it
 does not get lost. A target that measures its goal is not a requirement, even if it names one part, such as how soon a
@@ -60,6 +63,11 @@ page is ready to use.
    the answer would change the goals or targets, ask which one is meant before you go on. For example, "the newsletter"
    can mean the next issue or the newsletter as a whole.
 
+   If this is for a whole project, do not stop at the first clear list of goals, because another place, such as
+   `AGENTS.md` or a page in `docs`, can hold a copy that says something else. Search all documents of the project for
+   other lists, and for the subject of each goal, target, and constraint. A search for the exact wording or number
+   misses a copy that differs. If copies differ, follow "Copies that differ" below.
+
    If this is for a whole project and you find no clear list of goals, search wider, because the intent is often spread
    over the documentation, and sometimes over code and comments. Put together what these places say, and name the source
    of each point. Show it to the user as your understanding, not as their goals, and ask whether it is right before you
@@ -81,6 +89,17 @@ page is ready to use.
    has to hold, whichever way this is done?" Ask it together with your questions about the goal or the targets, so that
    it takes no extra message. "None" is a fine answer, so do not press for more.
 
+   If this is for a whole project, ask in the same message what it will deliberately not do, because people rarely think
+   of that when they hear the first question: "Is there something that others might expect from this project, or add to
+   it later, that you deliberately do not want?" Add an example that fits the project, such as "accounts for several
+   people" for a tool that one person uses. The example only explains the question, so write it down only if the user
+   says that they do not want it. "None" is a fine answer here too.
+
+   If the user asked for recommendations, they may not know what usually goes wrong. You may name one such risk that fits
+   this project, as a question in a message that you send anyway, such as "Members may ask you to remove photos of
+   themselves. Do you want a rule for that?" It is information for the user, so never write it down as a constraint, a
+   target, or a goal unless the user makes it one.
+
    For each constraint that you found in step 1, name the source, and ask whether it has to hold, because a document may
    only describe how things are now. Follow "What a constraint needs" below.
 
@@ -90,13 +109,18 @@ page is ready to use.
 5. **Check the draft** against "Check each target and constraint" below.
 
 6. **Show it and ask for a yes**, with every open item and every proposed or unconfirmed number, date, or constraint
-   listed. In the same message, list the requirements that you left out, and propose where to write the text down.
+   listed. In the same message, list the requirements that you left out, and propose where to write the text down. Add
+   the offer of a line for agents if "Write it down" below calls for it.
 
 7. **Write it down** where the user wants it. Follow "Write it down" below.
 
 Keep it in proportion. For one small task, one goal and one or two targets in the chat are enough, with a constraint
 only if there is one. For a project, prefer a few goals that the user would defend over a full list of everything they
-could measure. If there are several, ask which comes first when they compete.
+could measure. If there are several, ask which comes first when they compete. They can also be equal.
+
+If this is for a whole project, also ask who decides on a change to its goals, and which name or role the text should
+give. Ask this and the order of the goals together with your other questions. If an answer is missing, ask for it when
+you show the draft. Write the answers into the text, as "Format" shows.
 
 ## What a target needs
 
@@ -171,6 +195,11 @@ First show the current wording and what is wrong with it. Then propose a change.
 - **In conflict:** name the two, such as a target and a constraint that makes it impossible, and the case in which both
   cannot be met. Ask which gives way, or what limit would let both stand. If they belong to different people, say that
   those people need to decide, and write down the question.
+- **Copies that differ:** compare the copies entry by entry. Show each difference and where each version stands, unless
+  the wordings clearly mean the same. Ask which version holds, even if both can be met: "The README says 'answer within
+  5 days', and `docs/support.md` says 'within 2 days'. Which one holds?" If only some of the copies have an entry, name
+  it, and ask whether it still holds. Do not choose a version yourself. If an answer is missing, ask for it when you
+  show the draft.
 
 When a target or a constraint changes, keep a short note of the old wording, the reason, and the date of the change,
 where the user keeps such notes.
@@ -194,13 +223,32 @@ Save the text only where the user wants it. Propose the first place that fits:
 Keep the full text in one place only, because two copies can start to differ. If another document already lists some of
 it, propose to put a link there in place of that list.
 
+Never replace or delete a copy until the user has seen each difference between it and the text that stays, and has said
+for each one which version holds. Otherwise, something that people rely on disappears without the user knowing. A yes to
+the link alone is not enough. "Copies that differ" above says how to ask.
+
 Ask before you edit an existing document, unless the user already asked for that edit. Name each document and the
 change, because a yes to the wording of a goal does not cover these edits. You can ask for all of them in one message.
 
-**If agents work in the project,** also propose one line for `AGENTS.md`, or for the file that agents load there in
-every session. Do this when the text is for a whole project and stands in a document, and the project has such a file or
-the user says that agents work there. The line points to the goals, names who decides on a change, and tells agents when
-to stop. Ask the user who decides if you do not know. Adapt this example to the project:
+**If agents work in the project, or are likely to,** also propose one line for `AGENTS.md`, or for the file that agents
+load there in every session. Do this when the text is for a whole project and stands in a document, and at least one of
+these applies:
+
+- The project has such a file.
+- The user says that agents work there.
+- The work of the project, and not only the text about its goals, is done in files where you are working now, such as
+  the code in a repository. The user has just asked an agent to work there, so a project with only code and a README
+  counts.
+
+If none of these applies, such as for the goals of a food bank in a shared document, do not mention the line, because it
+would only confuse the user.
+
+If the project has no such file yet, say that the offer includes creating it. Propose `AGENTS.md`, unless the user's
+agents load another file. Never create this file without the user's yes to creating it, because agents then load it in
+every session. If the user says no, leave the line out.
+
+The line points to the goals, names who decides on a change, in the same words as the goals, and tells agents when to
+stop. Ask the user who decides if you do not know. Adapt this example to the project:
 
 ```markdown
 Our goals and constraints are in `goals.md`. <name or role> decides on any change to them. Stop and ask before work that would break a goal or a constraint.
@@ -227,12 +275,25 @@ Why: <why it matters>
   Proposed: <what it is based on, if the constraint or a number or date in it is your proposal>
   Check: <what is looked at, when, who judges>
 
+If goals compete: <which goal comes first, or "equal, all have to hold">
+Changes decided by: <name or role, in the user's words>
+
 Open: <what is missing, and who can answer>
 Status: goal <draft | agreed>, target <draft | agreed, for each target>, constraint <draft | agreed, for each constraint>
 ```
 
 If the user says that there are no constraints, drop those lines. If they have not answered yet, write
 `Constraint: open`.
+
+Two lines stand once for the whole text, after the constraints. Add them to the user's own format too:
+
+- **`If goals compete`:** only if there are several goals. Without it, readers take the order of the list as the
+  ranking. For example: "Safe food comes before more visitors".
+- **`Changes decided by`:** only for a whole project. Without it, somebody who reads only the goals does not know whom
+  to ask. For example: "the board".
+
+If the user has not answered yet, write `open` there. If the answer comes from a source, mark it as not confirmed until
+the user confirms it.
 
 Put a mark directly after each number or date that the user has neither given nor agreed to, because people copy a
 target without the lines below it. If the user has neither given nor agreed to a constraint, put the mark at the end of
@@ -261,19 +322,22 @@ Sentences that look like constraints, and what to do with each:
 | Work | Sentence | What it is | What you do |
 | -- | -- | -- | -- |
 | Software | The user says: "It has to run on the tablets that we have. There is no money for new ones" | A constraint | Write: "The app runs on the tablets that the field staff have now. From: the equipment budget. Check: the tester uses it on one of them before each release" |
+| Software | The user says: "This tool is only for me. I don't want accounts or roles in it" | A constraint, because the project will deliberately not do it | Write: "The tool serves one person and gets no accounts or roles. From: the owner's decision. Check: the owner looks at each new feature before it is added" |
 | Software | The user says: "The search box should suggest names while I type" | A requirement, because it describes one part | Leave it out, and list it in your reply |
 | Event | The user says: "We promised the sponsor that entry is free" | A constraint | Write: "Entry is free for everyone. From: the promise to the sponsor. Check: the organizer looks at the registration page before it opens" |
 | Research | The consent form says "answers are stored without names", and the user has not mentioned it | Found in a source | Write: "Answers are stored without names (from the consent form, not confirmed)", and ask whether it has to hold |
 | Personal | The user says: "I would rather learn from a book than from an app" | A preference | Do not write it as a constraint |
 
-A missing answer, where the wrong reply fills the gap itself, with a number that has no basis and no mark:
+A missing answer in the goals of a whole project, where the wrong reply fills the gap itself, with a number that has no
+basis and no mark:
 
 > User: We want more volunteers by summer.
 >
 > Wrong: "Target: 30 new volunteers by 1 June."
 >
 > Right: "How many active volunteers do you have now, and how many do you need, for what? What date do you mean by
-> summer? And who counts as active? Is there anything that has to hold, whichever way you find them?"
+> summer? And who counts as active? Is there anything that has to hold, whichever way you find them? And is there
+> something that others might expect or add later that you deliberately do not want, such as paying people for shifts?"
 
 If the user says yes to the goal but cannot answer the rest now, give the draft as it is:
 
@@ -286,7 +350,9 @@ Why: open
 
 - Constraint: open
 
-Open: why this matters, current count, needed count, date, meaning of "active", constraints (all: you)
+Changes decided by: open
+
+Open: why this matters, current count, needed count, date, meaning of "active", constraints, who decides on changes (all: you)
 Status: goal agreed, target draft
 ```
 
