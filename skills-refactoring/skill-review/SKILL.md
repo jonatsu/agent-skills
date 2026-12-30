@@ -63,8 +63,9 @@ https://agentskills.io/specification. Two tasks then need a method of their own:
   contradict each other, and work of one skill that another undoes. For each conflict, propose the smallest change that
   solves it, with the exact wording. This replaces steps 1 and 3 of section "Several skills".
 - **Does it do too much:** look for requests that need different parts of the skill and share no steps, rules, or
-  inputs. A word that means something different in each part does not connect them. This replaces the file that steps 1
-  and 4 of section "Does it do too much" name.
+  inputs. A word that means something different in each part does not connect them. A shared rule or definition
+  connects them only if each part would still need it in a skill of its own. This replaces the file that steps 1 and 4
+  of section "Does it do too much" name.
 
 Then say at the start of the report that the standard was missing and what you could not do without it, and give neither
 the verdict `Ready` nor a recommendation to use the skill.
@@ -192,11 +193,13 @@ fit the request, or this skill tells you to ask.
 ## Does it do too much
 
 1. Read the skill, and read section "Signs that a skill does too much" in `references/scope-and-conflicts.md` of
-   `skill-writing`.
+   `skill-writing`. If the skill is the user's own, find out which jobs the user wanted, from the request, the history
+   of the skill, such as its commits, or a short question in the report.
 2. Write three or four typical requests, and note which sections each one needs.
 3. Quote the lines or name the requests that show each sign that applies.
-4. Recommend one option as that file says: keep the skill as it is, move a part to a reference file, or split it. For a
-   split, name the parts and the rules that both need.
+4. Recommend one option as that file says: keep the skill as it is, move a part to a reference file, take out a job
+   that nobody asked for, or split it. Do this even if you could not find out what the user wanted. For a job to
+   take out, name what shows that nobody asked for it. For a split, name the parts and the rules that both need.
 5. Read and follow section "Report". The recommendation replaces the verdict, and the signs replace the findings.
 
 ## Only a name or description

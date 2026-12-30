@@ -55,25 +55,33 @@ cannot open it, use the agent's file, and say what you could not check.
 
 ## Work in this order
 
+Always agree with the user on a summary of what they want before you write a new skill, add a job to one, or change a
+third-party skill, because you may not notice a misunderstanding. End your turn with the summary and one question, even
+if the request looks clear and you feel sure. A progress message is not enough, because they could then answer only
+after the skill exists. Go ahead without their yes only if the request or your instructions say that nobody can answer.
+
 1. Take what you need from the conversation, the files, and the documentation: the steps, commands, corrections,
    exceptions, and inputs, and what a good result looks like. Keep the way that worked in the end, and each check that
-   a failed attempt taught. Ask the user only what you cannot find there. If they leave a choice to you, such as the
-   usual jobs of a tool, make it without asking, and name it in your reply.
-   - **Before you write a new skill, add a job to one, or change a third-party skill,** read section "Decide on the
-     skill and its scope", but ask nothing yet. Then always give the user a summary of what you believe they want, even
-     if the request looks clear, because you may not notice a misunderstanding. Say in two or three sentences what the
-     skill will do and will not do, who it is for, when it loads, and what a good result looks like. If you start from
-     a third-party skill, name what it does that the user did not ask for, and say whether that stays. If the idea
-     looks like a mistake, such as a skill that costs more work than it saves, say so there, with the reason and a
-     better way. The user decides.
-   - **After the summary,** ask only about what is still open and would change the skill: one question at a time, with
-     a recommended answer to each. If an answer changes the summary, show it again. Write only after the user's yes.
+   a failed attempt taught. If the user leaves a choice to you, such as the usual jobs of a tool, make it without
+   asking, and name it in your reply.
+   - **If you need this summary, or skip it only because nobody can answer,** read section "Decide on the skill and its
+     scope", but ask nothing yet. Then look for a problem in the idea. If the skill does exactly what the user asked,
+     who is hurt, what does it cost, and does the result serve the user's goal? In the summary, say in two or three
+     sentences what the skill will do and will not do, who it is for, when it loads, and what a good result looks like.
+     If you start from a third-party skill, name what it does that the user did not ask for, and say whether that stays.
+     If you found a problem, such as a skill that costs more work than it saves, say so clearly in the summary, with
+     the reason and a better way, and ask about it first. Do not quietly change the plan instead. The user decides. If
+     you found none, add nothing about it.
+   - **Ask only about what is still open in these sources and would change the skill:** one question at a time, with a
+     recommended answer to each. If nothing is open, ask whether the summary is right. If an answer changes the
+     summary, show it again.
    - **For any other change,** such as a repair or one more output format, skip the summary and the questions if the
-     goal is clear. If it is unclear or has more than one meaning, first ask questions in the same way, then give the
-     summary, and write only after the user's yes.
-   - **If nobody can answer,** such as in a scripted run, go on where that does no harm, and name your assumptions in
-     the report.
-2. Read Part 1, and write the smallest skill that does the job. Then read and follow section "Check the draft".
+     goal is clear. If it is unclear or has more than one meaning, ask first, then agree on a summary, both in the
+     same way.
+   - **If nobody can answer,** such as in a scripted run, go on where that does no harm, and name your assumptions and
+     any problem with the idea in the report.
+2. When you have the yes or need none, read Part 1, and write the smallest skill that does the job. Then read and
+   follow section "Check the draft".
 3. Show the user the result, say that it is untested, and propose a first trial in one agent: 2 runs for the result
    (3 with two baselines), and 2 to 4 for loading. If they agree, read and follow Part 2.
 4. If the user asked for a fix, or chooses one after the trial, read and follow Part 3.
@@ -93,8 +101,9 @@ exactly that is the approval.
 
 ### To change an existing skill
 
-1. Do step 1 of "Work in this order". Before each edit, save a copy of the skill in a new folder where no agent looks
-   for skills. Never overwrite an earlier copy, because the first one can be the only original.
+1. Read and follow the first paragraph and step 1 of "Work in this order". Before each edit, save a copy of the skill
+   in a new folder where no agent looks for skills. Never overwrite an earlier copy, because the first one can be the
+   only original.
 2. Before you change instructions, read section "How to write the skill prose". Then make the edit.
 3. Read section "Check the draft", and do the steps that the edit can affect.
 4. Go on with step 3 of "Work in this order", but propose and run only the tests that "Retest and stop" names. To see

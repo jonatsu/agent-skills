@@ -6,12 +6,19 @@ work that users ask a skill for. Advice without a linked source is judgement. Al
 
 ## Signs that a skill does too much
 
-A skill with a scope that is too broad is hard to load at the right time ([source][best-practices]). Write down three or
-four typical requests, and look for these signs:
+A skill with a scope that is too broad is hard to load at the right time ([source][best-practices]).
+
+For a third-party skill, skip this paragraph. Otherwise, first find out which jobs the user wanted. Look in the request
+and in the history of the skill, such as its commits. If they show that nobody asked for a job, recommend taking it
+out, whatever the signs below say. If they do not show what the user wanted, say so, judge by the signs, and put a
+short question about it into your answer.
+
+Write down three or four typical requests, and look for these signs:
 
 - **Different halves:** some requests need only one half of the skill, and others need only the other half.
 - **Nothing shared:** two jobs have no steps, rules, inputs, or terms in common. A word that means something different
-  in each job, such as "order" for a purchase and for a sequence, is not a common term.
+  in each job, such as "order" for a purchase and for a sequence, is not a common term. Count a shared rule or
+  definition only if each job would still need it in a skill of its own, and not if it only connects the two jobs.
 - **A crowded description:** it needs more than about five situations, and no two of them mean the same.
 - **A long body:** it is still longer than recommended after a careful cut.
 
@@ -36,8 +43,8 @@ If one of these applies, a merge is the better choice. Anthropic advises organiz
 that the merged skill works as well as the narrow ones ([source][enterprise]). If that is untested, say so.
 
 If the user asks for a new skill that would share most of its rules with an existing one, say in the summary, which
-step 1 of "Work in this order" in `SKILL.md` describes, that the job could also go into the existing skill. Write the
-new skill if the user stays with it.
+the first paragraph and step 1 of "Work in this order" in `SKILL.md` describe, that the job could also go into the
+existing skill. Write the new skill if the user stays with it.
 
 ## Find the conflicts
 
