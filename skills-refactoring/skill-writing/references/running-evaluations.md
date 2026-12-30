@@ -25,8 +25,8 @@ parts. The numbers are for one model in one agent:
 | Result | 2: one real task, first with the baseline and then with the skill. These runs also check the setup, so no other setup runs are needed | Can an agent follow the skill, and is the work better on this task? |
 | Loading | 2: one prompt that should load the skill, and one near miss. Add 1 or 2 runs if you have not checked your counting method yet, as "Check the counting method" says after the steps | Does the skill load when it should, and stay out when it should not? |
 
-The baseline is what you compare the skill with. For a new skill, it is a run without the skill. After an edit, it is
-the version from before the edit, unless the user asks what the skill adds at all. Part 2 of `SKILL.md` says more.
+The baseline is what you compare the skill with. Before you count the runs, choose it as Part 2 of `SKILL.md` says. If
+the question needs two baselines, do one run with each, so the result part has 3 runs.
 
 Propose both parts for a new skill, and when the user only says "test it". After a change, propose only the part that
 the change can affect. If the agent shows no loads, leave out the loading part, and say why.
@@ -41,7 +41,7 @@ one on memory, and the limit on real data.
    files, the project instructions, and the tool settings. Use the same settings and permissions for both runs.
 3. Start each run in a fresh session, on the same mid-range model, which is one that people use for everyday work. A
    subagent counts as a fresh session only if the agent's file says so.
-4. Do the run with the baseline first. For a run without the skill, give only the task. Before you start it, check that
+4. Do each run with a baseline first. For a run without the skill, give only the task. Before you start it, check that
    no copy of the skill is installed, and that none is in the folder of the run, its parent folders, or the files for
    the task.
 5. For a run with a version of the skill, begin the prompt with "Use the skill in `<skill_dir>` for this task:", where
@@ -62,7 +62,7 @@ path in the prompts, except in a direct call. Then read and follow section "Scor
 
 - **Add 1 run** if the result part has a run without the skill. That run serves as the second one if you keep the same
   kind of log for it.
-- **Add 2 runs** if the baseline is an old version, or if you test only loading.
+- **Add 2 runs** if the result part has no run without the skill, or if you test only loading.
 
 **If the skill runs only on request, or the user asks whether it loads when they call it,** the two prompts for loading
 are a direct call with a task, and the same task without the call. A skill that runs only on request should load only
