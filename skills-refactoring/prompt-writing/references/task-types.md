@@ -3,8 +3,8 @@
 Read the parts that fit. A task can fit more than one. "You" is the writer of the prompt. The quoted sentences are
 examples of wording for the prompt, with made-up subjects.
 
-**Contents:** A problem to explain or solve; Making a change; Checking a change; Reviewing or judging; Research; More
-than one receiver, or a second prompt.
+**Contents:** A problem to explain or solve; Making something new; Making a change; Checking a change; Reviewing or
+judging; Research; More than one receiver, or a second prompt.
 
 ## A problem to explain or solve
 
@@ -21,6 +21,20 @@ than one receiver, or a second prompt.
 - **Say what to report if the evidence does not decide:** "If the evidence runs out or fits two explanations, do not
   pick one. Give the narrowest conclusion that it supports, what speaks for and against each explanation, and the one
   record or measurement that would decide."
+
+## Making something new
+
+This covers a letter, a list of names, the first draft of a text, and similar results.
+
+- Say who reads the result, such as neighbors who have never met you.
+- **Say what it has to contain and what it must not claim,** because the receiver can fill a gap with an invented fact:
+  "Name the date, the place, and the phone number. Do not say that the road will be closed, because the city has not
+  decided yet."
+- **If there is an example of the style, give it, and say what to take from it:** "Take the tone and the length from
+  `invitation-2025.md`, but none of its facts." If there is none, describe the style. If you show a sample of your own,
+  give it another subject, because writing the text itself is the receiver's work.
+- **If there will be several versions, say how the user will choose,** so that the versions differ in what counts:
+  "Write three versions with different openings. I will take the one that is easiest to read aloud."
 
 ## Making a change
 
@@ -97,6 +111,11 @@ This is about writing the prompts, once it is settled that there are several rec
 - **Choose what you want from a second receiver.** With the same cases, you see what both find, which is better
   supported but can still be wrong. With different cases, they cover more. A finding that only one has can be right, so
   check it against the material.
+- **If a long source is split among several receivers, give each part exactly one reader.** Before you finish the
+  prompts, compare the parts with the whole source, so that none is left out. Ask each receiver for the same form,
+  with the place of each point: "Read pages 61 to 118 of `manual.pdf`. Others read the rest. Write one line for each
+  duty: the page, who has to do it, and by when. Then name the pages that you could not read." Settle who joins the
+  results and says what nobody has read: you, the user, or one more receiver with its own prompt.
 - **Give each receiver its own output file,** or one report can overwrite another.
 - **Put what you learned into the next prompt,** because a new receiver does not know what you rejected. Add what you
   decided to the decisions. State the right fact and its source where a receiver got it wrong. Call an unsettled finding

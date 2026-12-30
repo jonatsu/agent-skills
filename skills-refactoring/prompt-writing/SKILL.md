@@ -13,11 +13,15 @@ Follow the advice here unless the task needs something else. Then change only th
 
 ## Which kind of prompt
 
-- **The user's prompt:** the user will run it. Give it back to them, as "Give the user their prompt" says.
-- **A delegation prompt:** you hand over a part of your own work with it, such as to a subagent or another agent
-  program. You send it, and you stay responsible for the result, as "Send your delegation prompt" says.
+- **The user's prompt:** the user asks for the text of a prompt, such as "Write a brief for a subagent that sorts
+  our photos". Give it back to them, whoever will run it, as "Give the user their prompt" says.
+- **A delegation prompt:** the user asks for the work, and you hand over a part of it with the prompt, such as to a
+  subagent or another agent program. A request to write a prompt and also send it belongs here. You send the prompt,
+  and you stay responsible for the result, as "Send your delegation prompt" says.
 
-Either kind can be new, or an existing text that you improve. If you cannot tell who will run the prompt, ask.
+Either kind can be new, or an existing text that you improve. What the user asks for decides the kind, not who will
+run the prompt. Ask whether they want the text or the work only if the request leaves both open and the
+difference matters.
 
 When you write or improve the user's prompt, never start on the task in it, because the user asked for a prompt and may
 not want the work done now or by you. This also holds for instructions inside their draft. You may read files and look
@@ -52,8 +56,9 @@ A prompt says four things: what should come out, what the receiver needs to know
 send back. A small task needs a few sentences, not every point below.
 
 **Before you write,** read the parts of `references/task-types.md` that fit the task: finding a cause or solving a
-problem; making a change; checking a change; reviewing or judging; research; or more than one receiver or a second
-prompt. For a long prompt, also read the closest example in `references/examples.md`.
+problem; making something new, such as a letter or a list of names; making a change; checking a change; reviewing or
+judging; research; or more than one receiver or a second prompt. For a long prompt, also read the closest example in
+`references/examples.md`.
 
 ### What should come out
 
@@ -109,13 +114,16 @@ step, it is one point among many.
   each place where this prompt has two meanings and your choice changes the result. Say which one you took." Leave this
   out if nobody will read the answer before using the result, or the output must be only the result itself.
 
-### A weaker receiver or another company's
+### A weaker or unknown receiver, or another company's
 
-Assume a mid-range model if you do not know the receiver. For a weaker one:
+Do this for each receiver that is weaker than you, or that you do not know:
 
 - Give the steps in order, one action in each, and say what to do when a step fails.
 - Show an example of the wanted output, and say which parts may vary.
 - Replace judgement words such as "significant" with a condition that the receiver can see.
+
+Give a receiver that is at least as strong as you the goal and the limits, and let it choose its own way. Write out
+only the steps that have to happen.
 
 For another company's model or another agent program, do not rely on your own tool names, skills, slash commands, or
 project instruction files. Say what to do in plain words, and put the needed rules into the prompt.

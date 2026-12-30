@@ -89,8 +89,8 @@ name is `define-goals-and-targets`.
 
 The new skill leaves out how an agent's automatic goal loop starts, such as `/goal`, because that depends on the commands
 of each agent. I never meant it to be part of this skill: the two jobs share the word "goal" and little else. The present
-skill covers both, and `autopilot-run` relies on the loop part. That part needs another home before the present skill
-goes.
+skill covers both, and `autopilot-run` relies on the loop part. That part moves into `autopilot-run` before the present
+skill goes.
 
 Closes when the skill writes both for a project and for a task, and a reviewer can check each target. Raised 2026-12-28.
 
@@ -170,6 +170,9 @@ Hold every push of `main` until agent-setup's installer paths are ready. The ski
 and agent-setup's Kasetto configs still name the old group folders, so its next deploy after a push would fail. This
 entry is the working notepad for the reorganization. These steps remain:
 
+- Bring all new drafts to release candidates in `skills-refactoring/` before any Git cleanup. This work should have had
+  a branch of its own from the start. Nothing of it is pushed, so `origin/main` (`815afb7`) still holds every skill as it
+  was. The cleanup can put the work on a branch from there.
 - Refactor some of the skills; which ones is not settled yet. `plain-language-writing` stays alone in `skills/writing/`
   until then. The [transcript findings](#skill-fixes-found-by-the-transcript-review) join this step under their own
   plan.

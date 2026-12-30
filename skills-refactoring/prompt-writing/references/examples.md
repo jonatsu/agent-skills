@@ -131,7 +131,7 @@ the check.
 
 ## Research
 
-The user's draft, which they will run themselves:
+The user's draft. They asked for a better prompt, not for the research:
 
 ```markdown
 research heat pumps for me and tell me the best one
