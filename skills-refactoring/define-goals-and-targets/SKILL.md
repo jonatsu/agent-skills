@@ -18,13 +18,21 @@ user the wrong way.
   matters. It guides decisions, and can last as long as the project.
 - A **target** says how far, by when, and how it will be checked. It makes a goal reviewable. It can change while the
   goal stays the same.
+- A **measure** says what is looked at and which direction is better, without a level or a date, such as "fewer second
+  visits for each repair". If the user wants it that way, it takes the place of a target.
 - A **constraint** is a limit that has to hold on the way to the goals, whichever solution is chosen. It says where it
   comes from, and how to check that it holds. Examples are a budget, a platform, a law, a promise to somebody, a way of
   working that the user wants fixed, or something that the project will deliberately not do.
+- A **principle** says which of two good things comes first, such as "a short wait comes before a complete form". It
+  helps to choose between solutions, while a constraint rules solutions out.
 
 These definitions are broad on purpose, so that they fit any kind of work. Whether a goal and a target are really two
 different things depends on that work, and the user may have other words for them. If it is unclear what the user means
 by them, or what the user wants to achieve, agree on that first. Then use the user's words for "goal" and "target".
+
+For a whole project, the text reads like the opening of a good product requirements document. A stranger learns from it
+who the project is for, what should become true, how people will know, what it will not be, and what comes first when
+two good things compete. It stops before it says what to build.
 
 This skill ends at agreed goals, targets, and constraints that are written down, as "Write it down" below says. It
 includes working out what the user already wants, and proposing goals and targets that follow from it. Exploring what
@@ -38,7 +46,7 @@ user has already given the condition, so do that work without the steps below.
 A sentence that describes how one part of the solution has to work is a requirement, such as "the search box suggests
 names while you type". Leave it out of the text that you write down, and list it for the user in your reply, so that it
 does not get lost. A target that measures its goal is not a requirement, even if it names one part, such as how soon a
-page is ready to use.
+page is ready to use. If a requirement already stands in a document, follow "Goals among requirements" below.
 
 ## Limits
 
@@ -55,13 +63,16 @@ page is ready to use.
   limit, where it comes from, or how it is checked is still `open`, proposed, or not confirmed.
 - Never change or drop an existing goal, target, or constraint without the user's yes, because other people may rely on
   it.
+- The rules in this skill on marks, on listing what is not confirmed, on the user's yes, and on changing or dropping an
+  entry also hold for a measure, a principle, and the line that says who the project is for.
 
 ## Steps
 
 1. **Find the size and what exists.** Tell from the request whether this is for a whole project or one task. Read what
-   the user points to, and look in the project for existing goals and constraints. If both sizes are still possible and
-   the answer would change the goals or targets, ask which one is meant before you go on. For example, "the newsletter"
-   can mean the next issue or the newsletter as a whole.
+   the user points to, and look in the project for existing goals and constraints. They can stand among the requirements
+   in a product document or a specification. If both sizes are still possible and the answer would change the goals or
+   targets, ask which one is meant before you go on. For example, "the newsletter" can mean the next issue or the
+   newsletter as a whole.
 
    If this is for a whole project, do not stop at the first clear list of goals, because another place, such as
    `AGENTS.md` or a page in `docs`, can hold a copy that says something else. Search all documents of the project for
@@ -82,21 +93,18 @@ page is ready to use.
    volunteers can run a shift alone"). A direction must be clear enough to decide by: "simpler for one person to run,
    even if teams then need another tool" is, "better" is not.
 
+   If this is for a whole project, follow "The first message for a whole project" below.
+
    If the user has confirmed your understanding of their intent, draft the goal from it instead of asking again. If they
    asked for recommendations, you may propose its targets at the same time.
 
-3. **Ask for the constraints** every time, even if the request or a document already names some: "Is there anything that
-   has to hold, whichever way this is done?" Ask it together with your questions about the goal or the targets, so that
-   it takes no extra message. "None" is a fine answer, so do not press for more.
+3. **Ask for the constraints** every time, even if the request or a document already names some: "Is there anything you
+   have to stick to, such as a budget, a rule, or a promise to someone?" For one task, ask it together with your
+   questions about the goal or the targets, so that it takes no extra message. "None" is a fine answer, so do not press
+   for more.
 
-   If this is for a whole project, ask in the same message what it will deliberately not do, because people rarely think
-   of that when they hear the first question: "Is there something that others might expect from this project, or add to
-   it later, that you deliberately do not want?" Add an example that fits the project, such as "accounts for several
-   people" for a tool that one person uses. The example only explains the question, so write it down only if the user
-   says that they do not want it. "None" is a fine answer here too.
-
-   If the user asked for recommendations, they may not know what usually goes wrong. You may name one such risk that fits
-   this project, as a question in a message that you send anyway, such as "Members may ask you to remove photos of
+   If the user asked for recommendations, they may not know what usually goes wrong. You may name one such risk that
+   fits this project, as a question in a message that you send anyway, such as "Members may ask you to remove photos of
    themselves. Do you want a rule for that?" It is information for the user, so never write it down as a constraint, a
    target, or a goal unless the user makes it one.
 
@@ -104,7 +112,8 @@ page is ready to use.
    only describe how things are now. Follow "What a constraint needs" below.
 
 4. **Set the targets** for each goal. Ask for what is missing, a few related questions at a time. If you have a basis
-   for a level or a date, you may propose it, even if the user did not ask for that. Follow "Propose a target" below.
+   for a level or a date, you may propose it, even if the user did not ask for that. Follow "Propose a target" below. If
+   the user knows no level or date, "What a target needs" below says when a measure is enough.
 
 5. **Check the draft** against "Check each target and constraint" below.
 
@@ -115,12 +124,42 @@ page is ready to use.
 7. **Write it down** where the user wants it. Follow "Write it down" below.
 
 Keep it in proportion. For one small task, one goal and one or two targets in the chat are enough, with a constraint
-only if there is one. For a project, prefer a few goals that the user would defend over a full list of everything they
-could measure. If there are several, ask which comes first when they compete. They can also be equal.
+only if there is one. The `For` line and principles are for a whole project, so do not add them there. For a project,
+prefer a few goals that the user would defend over a full list of everything they could measure. If there are several,
+ask which comes first when they compete. They can also be equal.
 
-If this is for a whole project, also ask who decides on a change to its goals, and which name or role the text should
-give. Ask this and the order of the goals together with your other questions. If an answer is missing, ask for it when
-you show the draft. Write the answers into the text, as "Format" shows.
+## The first message for a whole project
+
+Ask these questions in this order:
+
+1. **The goal, who it is for and what they need, and why it matters:** "What will be different when this works, and for
+   whom? Why does that matter to you?" Leave out what the user has already said. "Only me" is a fine answer, so do not
+   press for more.
+2. **The constraints,** with the question in step 3.
+3. **What the project will deliberately not do:** "Is there anything that people might expect from this, or ask for
+   later, that you don't want?" Add an example that fits the project, such as "accounts for several people" for a tool
+   that one person uses. The example only explains the question, so write it down only if the user says that they do not
+   want it. "None" is a fine answer here too.
+4. **The points from the sources that need an answer,** in one list. If one is about the goal itself, ask it with
+   question 1.
+
+**If the user asks for recommendations, or the sources show the goal,** say how you understand the goal instead of
+asking question 1. Include who the project is for and, if you can tell, why it matters, so that one yes covers it all.
+What you cannot tell stays a question. After a request for recommendations, send only your understanding, and ask
+everything else together with your proposals.
+
+Ask for at most five answers, because people skip a long list. Count what the user has to answer, not the numbered
+points: questions 1 to 3 need five answers. Several points that one yes confirms count as one. Each difference between
+copies counts on its own, because the user has to choose.
+
+Ask the rest in a message that you send anyway, at the latest in the one with the draft. The rest includes:
+
+- Counts, levels, dates, and definitions that nobody has given yet, such as who counts as active. They depend on the
+  goal, so ask for them in the first message only if the user has already answered question 1.
+- Which goal comes first, if there are several.
+- Who decides on a change to the goals, and which name or role the text should give.
+
+Write the answers into the text, as "Format" shows.
 
 ## What a target needs
 
@@ -134,8 +173,15 @@ Not every target needs a number. "The board has approved the budget" is checkabl
 name who judges and what they judge it against: "two teachers who did not write the lesson can each teach it from the
 notes alone".
 
+**When a measure is enough:** If the user knows what should get better, but no level or date, you may offer a measure.
+Say that it is finished without a number, and that they can have a target instead. A measure needs only what is looked
+at and which direction is better. With the user's yes to its wording, it is agreed, and the missing level and date are
+not `open`. If the user wants a level or a date, it is a target, and a missing part stays `open`. Never turn a target
+into a measure without the user's yes, because that hides something that they still wanted to settle.
+
 If a target could be met while the goal fails, say how, and ask what must not get worse. For example, support tickets
-can be closed faster by closing them unsolved. Add a second target for that only if the user wants it.
+can be closed faster by closing them unsolved. Add a second target for that only if the user wants it. If a measure
+could improve while the goal fails, propose a line that says what does not count as success.
 
 ## What a constraint needs
 
@@ -148,6 +194,24 @@ can be closed faster by closing them unsolved. Add a second target for that only
 A preference may give way to something better, and a constraint may not. If you cannot tell which one the user means,
 ask whether they would turn down an otherwise better solution because of it. If they would not, leave it out of the
 constraints.
+
+## What a principle needs
+
+A principle names what comes first and what it comes before, so that a reader can settle a choice that nobody has
+thought of yet. "Quality matters" settles nothing.
+
+Listen for principles in what the user says. You may propose one only if a choice between two good things has already
+come up in the user's words or in a source. Do not ask for principles otherwise, because a project can do without them.
+The order of the goals has its own line, so do not repeat it as a principle.
+
+If it is unclear what a sentence is, go through these questions in order. The first yes decides:
+
+1. Does it say only how one part works or looks? Then it is a requirement.
+2. Would the user turn down an otherwise better solution because of it? Then it is a constraint.
+3. Does it say what comes first, and does that settle choices in several parts? Then it is a principle.
+
+If no answer is yes, it is a preference that you leave out. If you cannot tell, ask where else the sentence should hold,
+in a message that you send anyway. Until the user answers, list it in your reply as you do with a requirement.
 
 ## Propose a target
 
@@ -173,6 +237,8 @@ question that applies is yes:
 - Are words such as "fast", "better", "most", or "users" replaced by something observable?
 - Can they get the evidence, and is it clear which period, group, or version it covers?
 - For a target: does it serve its goal, rather than only showing that work was done?
+- For a measure, in place of the questions above: does it serve its goal, and could that person tell what is looked at
+  and which direction is better?
 - For a constraint: does it hold whichever solution is chosen, and does it say where it comes from? If it describes how
   one part has to work, treat it as a requirement.
 - Did every number, date, name, and constraint come from the user or a named source? A number, date, or constraint that
@@ -200,6 +266,12 @@ First show the current wording and what is wrong with it. Then propose a change.
   5 days', and `docs/support.md` says 'within 2 days'. Which one holds?" If only some of the copies have an entry, name
   it, and ask whether it still holds. Do not choose a version yourself. If an answer is missing, ask for it when you
   show the draft.
+- **Goals among requirements,** such as in a product document or a specification: work on the goals in that document.
+  Never move, rewrite, or delete the requirements around them, and add no new ones, because other people may build from
+  them. You do not need to list them in your reply. If a requirement does not fit a goal, tell the user, and leave it as
+  it is. If the goals are spread over the document, you may propose one section for them in it. If one sentence holds
+  both a goal and a requirement, leave the sentence as it is, and write the goal separately. If another section already
+  says who the product is for, name that section in the `For` line instead of repeating it.
 
 When a target or a constraint changes, keep a short note of the old wording, the reason, and the date of the change,
 where the user keeps such notes.
@@ -212,8 +284,8 @@ status.
 
 Save the text only where the user wants it. Propose the first place that fits:
 
-1. **A place that the user names, or that already holds the goals.** A README or other overview that lists only some of
-   a longer set does not count as holding it.
+1. **A place that the user names, or that already holds the goals.** This can be a product document. A README or other
+   overview that lists only some of a longer set does not count as holding it.
 2. **For one small task:** the chat, or the place where the task is described, such as its ticket.
 3. **For a short set:** the README or another top-level document. By default, a set is short if it has at most five
    goals and constraints in total.
@@ -262,6 +334,8 @@ goal and its target are one thing, write it once, with its check. If there are s
 once, after the last goal.
 
 ```markdown
+For: <who the project is for, and what they need from it>
+
 Goal: <what should become true, or the direction in which the work should go>
 Why: <why it matters>
 
@@ -270,23 +344,31 @@ Why: <why it matters>
   Check: <what is looked at, where it comes from, who judges>
   Today: <current value and its source>
 
+- Measure: <what is looked at, and which direction is better>.
+  Not success: <what can look like success, but is not>
+
 - Constraint: <limit that has to hold, whichever solution is chosen>.
   From: <who or what sets it>
   Proposed: <what it is based on, if the constraint or a number or date in it is your proposal>
   Check: <what is looked at, when, who judges>
 
+- Principle: <what comes first, and what it comes before>.
+
 If goals compete: <which goal comes first, or "equal, all have to hold">
 Changes decided by: <name or role, in the user's words>
 
 Open: <what is missing, and who can answer>
-Status: goal <draft | agreed>, target <draft | agreed, for each target>, constraint <draft | agreed, for each constraint>
+Status: goal <draft | agreed>, target <draft | agreed, for each target>, constraint <draft | agreed, for each constraint>, measure and principle <draft | agreed, for each one>
 ```
 
 If the user says that there are no constraints, drop those lines. If they have not answered yet, write
-`Constraint: open`.
+`Constraint: open`. If there is no principle, drop that line too, and never write `open` for it.
 
-Two lines stand once for the whole text, after the constraints. Add them to the user's own format too:
+Three lines stand once for the whole text: `For` at the top, and the other two after the constraints and principles. Add
+them to the user's own format too:
 
+- **`For`:** only for a whole project. For example: "the drivers, who need to know the next stop without calling", or
+  "only me".
 - **`If goals compete`:** only if there are several goals. Without it, readers take the order of the list as the
   ranking. For example: "Safe food comes before more visitors".
 - **`Changes decided by`:** only for a whole project. Without it, somebody who reads only the goals does not know whom
@@ -298,7 +380,8 @@ the user confirms it.
 Put a mark directly after each number or date that the user has neither given nor agreed to, because people copy a
 target without the lines below it. If the user has neither given nor agreed to a constraint, put the mark at the end of
 its sentence. It then also covers the numbers and dates in that sentence that have the same source. A number, date, or
-constraint without `proposed` or `not confirmed` counts as settled by the user.
+constraint without `proposed` or `not confirmed` counts as settled by the user. Mark a measure, a principle, and the
+`For` line in the same way as a constraint, and add a `Proposed` line with the basis if it is your proposal.
 
 - **Your proposal:** `<number, date, or constraint> (proposed)`. When the user agrees, remove the mark, and remove the
   entry from `Proposed`.
@@ -309,6 +392,34 @@ constraint without `proposed` or `not confirmed` counts as settled by the user.
 
 The names, numbers, and dates below are made up. They stand for answers that a user gave, except where the text calls
 them a proposal or not confirmed. Never carry them into real work.
+
+The finished text for a whole project, a tool library in a neighborhood:
+
+```markdown
+For: neighbors with a job to do at home, who need the right tool for a day or two. They come with one question: "Can I take it home today?"
+
+Goal: Neighbors borrow the tools that they need only once or twice a year, instead of buying them.
+Why: Good tools are expensive, and most of them lie unused in a cellar.
+
+- Target: 60 households have borrowed something by 30 September 2027, when the town decides about the room.
+  Check: the coordinator counts the households in the loan book.
+
+- Measure: A larger share of the borrowed tools comes back ready for the next person.
+  Not success: the share rises because only a few trusted people may borrow.
+
+- Constraint: The library only lends tools. It does not repair or sell anything.
+  From: the decision of the founding members.
+  Check: the founding members look at each new offer before it is announced.
+
+- Principle: Having the common tools ready to lend today comes before having a wide choice.
+
+Changes decided by: the founding members
+Status: goal agreed, target agreed, constraint agreed, measure agreed, principle agreed
+```
+
+The user also said "members can reserve a drill on the website". That is a requirement, so it is only in the reply.
+
+Goals and targets in other kinds of work:
 
 | Work | Too vague | Goal | Target |
 | -- | -- | -- | -- |
@@ -325,23 +436,28 @@ Sentences that look like constraints, and what to do with each:
 | Software | The user says: "This tool is only for me. I don't want accounts or roles in it" | A constraint, because the project will deliberately not do it | Write: "The tool serves one person and gets no accounts or roles. From: the owner's decision. Check: the owner looks at each new feature before it is added" |
 | Software | The user says: "The search box should suggest names while I type" | A requirement, because it describes one part | Leave it out, and list it in your reply |
 | Event | The user says: "We promised the sponsor that entry is free" | A constraint | Write: "Entry is free for everyone. From: the promise to the sponsor. Check: the organizer looks at the registration page before it opens" |
+| Event | The user says: "First-timers always go first" | Unclear. It is a requirement if it is only about the queue at the door, and a principle if it also settles choices about the program and the seats | Ask: "Is that only about the queue, or should it also decide things like the program and the seats?" |
 | Research | The consent form says "answers are stored without names", and the user has not mentioned it | Found in a source | Write: "Answers are stored without names (from the consent form, not confirmed)", and ask whether it has to hold |
 | Personal | The user says: "I would rather learn from a book than from an app" | A preference | Do not write it as a constraint |
 
-A missing answer in the goals of a whole project, where the wrong reply fills the gap itself, with a number that has no
-basis and no mark:
+The first message for a whole project, where the wrong reply fills a gap itself, with a number that has no basis and no
+mark:
 
 > User: We want more volunteers by summer.
 >
 > Wrong: "Target: 30 new volunteers by 1 June."
 >
-> Right: "How many active volunteers do you have now, and how many do you need, for what? What date do you mean by
-> summer? And who counts as active? Is there anything that has to hold, whichever way you find them? And is there
-> something that others might expect or add later that you deliberately do not want, such as paying people for shifts?"
+> Right: "What will be different when you have more volunteers, and for whom? Why does that matter to you? Is there
+> anything you have to stick to, such as a budget, a rule, or a promise to someone? And is there anything that people
+> might expect from this, or ask for later, that you don't want, such as paying people for shifts?"
+
+The counts, the date, and who counts as active follow in the next message, with the targets or the draft.
 
 If the user says yes to the goal but cannot answer the rest now, give the draft as it is:
 
 ```markdown
+For: open
+
 Goal: Every weekend shift is covered without the same people filling in.
 Why: open
 
@@ -352,7 +468,7 @@ Why: open
 
 Changes decided by: open
 
-Open: why this matters, current count, needed count, date, meaning of "active", constraints, who decides on changes (all: you)
+Open: who the shifts are for and what they need, why this matters, current count, needed count, date, meaning of "active", constraints, who decides on changes (all: you)
 Status: goal agreed, target draft
 ```
 
@@ -372,5 +488,5 @@ A request for recommendations, where the first reply only checks the intent:
 >
 > Wrong: "Target: 40% of readers open each issue."
 >
-> Right: "The last three issues mostly invite readers to the garden work days. So I understand that you want more
-> helpers there, rather than more readers. Is that right?"
+> Right: "The last three issues mostly invite readers to the garden work days. So I understand that the newsletter is
+> for people who could help there, and that you want more helpers rather than more readers. Is that right?"
