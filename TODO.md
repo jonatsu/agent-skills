@@ -609,6 +609,30 @@ rejected tool is recorded only outside a skill. Raised 2026-12-25.
 
 Each part is missing material in a skill that exists, with the sources to fill it from.
 
+### `kasetto-skill-sync` Leaves Out the Scope of Its Commands
+
+Several commands in `skills/agents/agent-skills/kasetto-skill-sync/SKILL.md` stand there without a scope: `kst sync`,
+`kst sync --update`, `kst lock -P <name>`, `kst lock --check`, `kst list`, `kst doctor`, and `kst clean`. Without
+`--project`, they use the global lock, unless the config sets `scope: project`. An agent that works on a project can
+then check or change the wrong lock.
+
+Tried on Kasetto 3.18.0 on 2026-12-30, in a throwaway folder whose config sets no scope:
+
+- After a source changed, `kst lock -P a` printed `Locked 0 items` and exited with 0. The project lock stayed out of
+  date, and `kst lock --check --project` still failed.
+- `kst sync` without `--project` wrote a second, global lock beside the project's.
+- With `scope: project` in the config, `kst lock --check` read the project lock without the option. So the sentence
+  that `--project` is required does not hold for every config.
+
+Other points from the same four test reviews: step 4 tells the agent to commit both files, even if the user only asked
+for a sync. The advice for one stale empty folder is `kst clean`, which removes every asset of that lock. Nothing says
+what to do when `kst` is missing.
+
+The skill was checked against 3.8.0 and 3.9.0. On 3.18.0, three of its traps still exist: a folded description, the
+last skill of a removed `sub-dir`, and a stale empty folder. Not tried: a new `ref:` that leaves sibling skills on the
+old one, because that needs a remote source. Closes when each command names its scope or the skill says once how to
+choose it, the other points are settled, and the version notes hold for the version in use. Raised 2026-12-30.
+
 ### Crypto and FIPS Depth for the Yocto Security Set
 
 `yocto-security-hardening` routes to `meta-wolfssl` as the FIPS-capable option and states its GPL-2.0/commercial
