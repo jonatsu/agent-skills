@@ -231,6 +231,32 @@ failures, and no harness yet measures whether a change helps. The full list, wit
 private notes outside this repository, filed under the skill names in use on 2026-12-26. Done when each item has landed
 or been declined.
 
+## Collect Failure Patterns and Turn Them Into Eval Cases
+
+Waits until the [new skills for writing and reviewing skills](#write-new-skills-for-writing-and-reviewing-skills) are in
+use and the [skill refactoring](#refactor-the-skills) is done.
+
+I want agents to save the failures they meet in real work, so that proper eval cases can be made from them and our
+collection grows over time. The examples we have now are few. On 2026-12-30, a check of 72 findings from my past sessions
+showed that only 14 had a cause that a reviewer could see in the skill's text. They gave three new flaw patterns and
+three old skill versions to test with. The other findings came from skills that did not load, rules that were not
+followed, my own preferences, and knowledge that only I or real use could supply.
+
+To settle when this starts:
+
+- **Where the instruction lives:** a global rule in agent-setup, a new skill, or an extension of `session-reflect`, which
+  already turns lessons from a session into fixes. A skill loads only when a request calls for it, and nobody asks for
+  this in the middle of other work.
+- **What one record holds:** for example the request, the skill and its version, what went wrong, whether the cause was
+  in the text, and the repair.
+- **Where records are kept:** real sessions hold private details, so raw records stay out of this repository. Only cases
+  rewritten without them come here.
+- **How a record becomes an eval case:** who does it and when, with a run without the skill first, to see whether the
+  case shows anything.
+
+Closes when a failure from real work has gone the whole way from a saved record to an eval case in use, or I decide
+against it. Raised 2026-12-30.
+
 ## Pre-commit Stash Wipes Parallel Subagents' Edits
 
 Find a fix, in any repository, for commits that lose edits other agents are making in the same working tree.
