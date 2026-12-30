@@ -54,6 +54,19 @@ The record of [skill detail and clean headless runs](docs/evaluations/2026-12-28
 holds the commands for clean runs, what we measured about loading and level of detail, and the next test for global
 instructions. Closes when the new skills are in use and the old ones are gone. Raised 2026-12-28.
 
+## Turn the Way These Skills Are Made Into a Skill
+
+The new skills come from a process that works well: describe the job, let clean sessions write and review, test on real
+work and on planted flaws, and give each repair to a clean editor. So far, it lives in working notes outside this
+repository, and neither I nor the next agent can easily find our way through them. Three steps, in this order:
+
+- Finish the present drafts: `skill-writing`, `skill-review`, `define-goals-and-targets`, and the new `writing-prompts`.
+- Write a strict, general contract for the process: the steps and their order, what each one needs and leaves behind,
+  who decides, and where each file goes. Then sort the working notes by it.
+- Turn the contract into a reusable skill.
+
+Closes when the skill has been used to make another skill. Raised 2026-12-30.
+
 ## Refactor the Skills
 
 Refactor skills one at a time by the procedure in [SKILL-REFACTORING.md](skills-refactoring/SKILL-REFACTORING.md). The
