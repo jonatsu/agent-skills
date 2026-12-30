@@ -179,9 +179,9 @@ Cover one coherent unit of work. Keep closely related jobs in one skill, which c
 Split a skill when users ask for its parts separately and the parts share little. A word that means something different
 in each part does not connect them. Refer to another skill or tool only when the task really needs it.
 
-**Before you write a skill or add a job/task to one,** look at the names and descriptions of the user's other skills. If
-the skill will change a file or setting with a fixed name, search the folders of the other skills for that name. If
-another skill covers a related subject or may change the same files, or your skill has several jobs, read
+**Before you write a skill or add a job to one,** look at the names and descriptions of the user's other skills. If the
+skill will change a file or setting with a fixed name, search the folders of the other skills for that name. If another
+skill covers a related subject or may change the same files, or your skill has several jobs, read
 `references/scope-and-conflicts.md`.
 
 **Decide on the scope yourself** if the user asked for the change or left the choice to you. Say what you decided and
