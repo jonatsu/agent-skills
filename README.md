@@ -93,7 +93,7 @@ licensed.
 | Path | Holds |
 | -- | -- |
 | `skills/<group>/<skill>/` | Skills grouped by subject, with some groups inside a parent folder such as `programming-languages/` |
-| [`skills-refactoring/`](skills-refactoring/) | The refactoring procedure, the rename list, and drafts of new skills that are not ready for use yet |
+| [`skills-refactoring/`](skills-refactoring/) | The refactoring procedure, the rename list, and drafts of new skills with their testing plan, not ready for use yet |
 | [`checks/`](checks/) | The checks behind `just check` and their tests |
 | [`tests/`](tests/) | Tests for scripts bundled inside skills |
 | [`evaluations/`](evaluations/README.md) | Optional agent runs of the skills' eval cases |
