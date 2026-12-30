@@ -76,9 +76,9 @@ exactly that is the approval.
 2. If you add a job, read section "Decide on the skill and its scope". Before you change instructions, read section "How
    to write the skill prose". Then make the edit.
 3. Read section "Check the draft", and do the steps that the edit can affect.
-4. Go on with step 3 of "Work in this order", but propose and run only the tests that "Retest and stop" names. The
-   baseline is what a test compares the skill with. If one was already chosen, keep the first one. Otherwise, use the
-   saved copy.
+4. Go on with step 3 of "Work in this order", but propose and run only the tests that "Retest and stop" names. To see
+   what the edit adds, compare the skill with the saved copy. If you test several edits together, compare it with the
+   copy from before the first one.
 
 ### When the user asks for only one part
 
@@ -416,7 +416,8 @@ Before you write, change, or review a script or its call in `SKILL.md`, read `re
 
 A test shows whether the skill loads when it should, whether the work is better with it, or both. For the work, it
 compares the same task with the skill and with the baseline. To see what the skill adds, the baseline is a run without
-it. To see what an edit adds, it is the one that "To change an existing skill" names.
+it. To see what an edit adds, it is the version from before that edit, or from before the first one if you test several
+edits together. If the user asks both, use both baselines.
 
 When a test is agreed or asked for, read the agent's file and `references/running-evaluations.md` before you plan the
 runs or install the skill. For a first trial, read and follow only its section "The first trial" and the sections named

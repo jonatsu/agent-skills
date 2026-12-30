@@ -25,8 +25,8 @@ parts. The numbers are for one model in one agent:
 | Result | 2: one real task, first with the baseline and then with the skill. These runs also check the setup, so no other setup runs are needed | Can an agent follow the skill, and is the work better on this task? |
 | Loading | 2: one prompt that should load the skill, and one near miss. Add 1 or 2 runs if you have not checked your counting method yet, as "Check the counting method" says after the steps | Does the skill load when it should, and stay out when it should not? |
 
-The baseline is what you compare the skill with. Until you edit the skill, it is a run without the skill. After an edit,
-it is the one that "To change an existing skill" in `SKILL.md` names.
+The baseline is what you compare the skill with. For a new skill, it is a run without the skill. After an edit, it is
+the version from before the edit, unless the user asks what the skill adds at all. Part 2 of `SKILL.md` says more.
 
 Propose both parts for a new skill, and when the user only says "test it". After a change, propose only the part that
 the change can affect. If the agent shows no loads, leave out the loading part, and say why.
