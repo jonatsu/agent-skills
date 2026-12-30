@@ -291,8 +291,8 @@ def test_cleanup_removes_a_leftover_and_leaves_a_running_box(outside: str, tmp_p
 def test_building_again_leaves_one_image(tmp_path: Path) -> None:
     require()
     tag = f"localhost/agent-box-test:{os.getpid()}"
-    (tmp_path / "Containerfile").write_text(f"FROM {IMAGE}\nENV BUILT=1\n", encoding="utf-8")
-    command = [sys.executable, "-I", str(BOX), "build", "--tag", tag, "--file", str(tmp_path / "Containerfile")]
+    (tmp_path / "Dockerfile").write_text(f"FROM {IMAGE}\nENV BUILT=1\n", encoding="utf-8")
+    command = [sys.executable, "-I", str(BOX), "build", "--tag", tag, "--file", str(tmp_path / "Dockerfile")]
 
     def labelled() -> set[str]:
         return set(podman("images", "--all", "--quiet", "--filter", "label=io.agent-box").split())

@@ -239,12 +239,12 @@ def _image_id(tag: str) -> str:
     return done.stdout.strip() if done.returncode == 0 else ""
 
 
-def build(tag: str, containerfile: Path) -> None:
+def build(tag: str, dockerfile: Path) -> None:
     """Build the image, and remove the one that it replaces."""
     old = _image_id(tag)
     # Without layers, so that no untagged intermediate images stay behind.
     command = ["podman", "build", "--layers=false", "--label", f"{LABEL}=1", "--tag", tag]
-    command += ["--file", str(containerfile), str(containerfile.parent)]
+    command += ["--file", str(dockerfile), str(dockerfile.parent)]
     if subprocess.run(command, check=False).returncode != 0:
         raise BoxError("podman build failed")
     if old and old != _image_id(tag):
@@ -294,7 +294,7 @@ def parser() -> argparse.ArgumentParser:
     start.add_argument("--allow", action="append", default=[], metavar="HOST:PORT", help="one more host to reach")
     image = commands.add_parser("build", help="build the image", allow_abbrev=False)
     image.add_argument("--tag", default=IMAGE)
-    image.add_argument("--file", type=Path, default=HERE / "Containerfile")
+    image.add_argument("--file", type=Path, default=HERE / "Dockerfile")
     commands.add_parser("cleanup", help="remove what killed runs left behind", allow_abbrev=False)
     return result
 
