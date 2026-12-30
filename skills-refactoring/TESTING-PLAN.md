@@ -21,8 +21,8 @@ Update this table when a step starts or ends.
 ## Rules for Every Step
 
 - Agree on the number of runs before a step starts. It includes setup runs and runs that only grade.
-- Test with models that people use every day: `claude-sonnet-5-6` and `gpt-6.1-terra`. Use `gpt-6.2-sol` for real work,
-  such as the repairs in step 2.
+- Test with models that people use every day: `claude-sonnet-5-6` and `gpt-6.2-sol`. Then use a few runs with
+  `claude-haiku-5-5` and `gpt-6.1-terra`, only to see that no skill fails badly on a smaller model.
 - Run every test in a container, in a new project, with nothing else installed. A run has no web access, so it cannot
   look up facts. Name that limit in each result.
 - Compare with a run that lacks the tested skill or has its older version. Keep everything else the same.
