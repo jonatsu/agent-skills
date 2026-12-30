@@ -291,9 +291,10 @@ against it. Raised 2026-12-30.
 
 ## Build a Checker for Poor Wording
 
-An idea for later, not urgent (2026-12-30). A program could take over a part of the wording review for skills and other
-instructions. I once used `proselint`, which works from fixed lists and finds only what is on them. We would not have to
-invent much of an algorithm, because the building blocks exist. From easy to hard, by first judgement:
+An idea for later, not urgent (2026-12-30): a helper that finds the simpler mistakes in skills and other instructions
+fast. It does not replace a proper review by me or by agents. It makes both easier, because we no longer spend our time
+on what a program can find. I once used `proselint`, which works from fixed lists and finds only what is on them. We
+would not have to invent much of an algorithm, because the building blocks exist. From easy to hard, by first judgement:
 
 | Technique | What it can find in our texts |
 | -- | -- |
