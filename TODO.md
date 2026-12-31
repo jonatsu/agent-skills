@@ -17,6 +17,10 @@ deferred" in `archived/README.md` on the `archived` branch.
 local branch `before-skill-rework` and in Git history. What is known about the new skills so far, on 2026-12-31:
 
 - `skill-review` found planted flaws and asked first whether a skill is useful in all 8 test runs.
+- `define-goals-and-targets` and `autopilot-run` did well in their test runs. A user has to set the goal for a run by
+  hand in Claude Code, so only real use shows whether that step works. In the tests, GPT-6.2 Sol asked its questions
+  before an unattended run only when the request said that the user is there for them. It also built more than one
+  task asked for.
 - `skill-writing` shows no gain on Sonnet 5.6 in three everyday cases, because it passes nearly every check without
   the skill. It helped in two of three harder cases, three runs each: stopping at an idea that would hurt the user (3
   of 3 against 0 of 3), and asking a person before an action that cannot be undone (3 of 3 against 1 of 3).
@@ -59,26 +63,6 @@ Refactor skills one at a time by the procedure in [SKILL-REFACTORING.md](skills-
 procedure is still a draft, so no refactoring starts until I have confirmed it. Which skills to refactor is not settled
 yet. Closes when the refactoring is done and the procedure has moved to a permanent home or been deleted. Raised
 2026-12-28.
-
-### Widen `defining-goals` to Cover Targets
-
-The skill writes goals well, but I meant it to produce clear, reviewable goals and targets for a project or a task. Targets
-are the weak side: a project gets only a success signal, and thresholds appear only for a single agent run. The skill should
-tell the two apart like this:
-
-- A goal says what should become true and why it matters. It gives direction, and it can last for the whole project.
-- A target says how far, by when, and how we'll check it. It makes a goal reviewable, and it can change while the goal
-  stays the same.
-
-What this means can shift a little from case to case, so the skill needs examples from different kinds of work. The new
-name is `define-goals-and-targets`.
-
-The new skill leaves out how an agent's automatic goal loop starts, such as `/goal`, because that depends on the commands
-of each agent. I never meant it to be part of this skill: the two jobs share the word "goal" and little else. The present
-skill covers both, and `autopilot-run` relies on the loop part. That part moves into `autopilot-run` before the present
-skill goes.
-
-Closes when the skill writes both for a project and for a task, and a reviewer can check each target. Raised 2026-12-28.
 
 ### Separate `incremental-implementation` From `implementation-planning`
 
@@ -149,9 +133,8 @@ Hold every push of `main` until agent-setup's installer paths are ready. The ski
 and agent-setup's Kasetto configs still name the old group folders, so its next deploy after a push would fail. This
 entry is the working notepad for the reorganization. These steps remain:
 
-- Bring all new drafts to release candidates in `skills-refactoring/` before any Git cleanup. This work should have had
-  a branch of its own from the start. Nothing of it is pushed, so `origin/main` (`815afb7`) still holds every skill as it
-  was. The cleanup can put the work on a branch from there.
+- Clean up the Git history of this work with me before the push. The local branch `before-skill-rework` (`815afb7`)
+  holds every skill as it was.
 - Refactor some of the skills; which ones is not settled yet. `plain-language-writing` stays alone in `skills/writing/`
   until then. The [transcript findings](#skill-fixes-found-by-the-transcript-review) join this step under their own
   plan.

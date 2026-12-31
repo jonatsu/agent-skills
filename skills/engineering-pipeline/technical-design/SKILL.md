@@ -27,9 +27,9 @@ When project goals exist, the design's goals stay inside them. When the design c
 point to the project goals and add only the design's own.
 
 When the work belongs to a project, repository, or component with no stated goals, propose setting them with
-`defining-goals`. Say what the work gains. When the work may stand alone, such as a one-off task, ask once whether it
-belongs to something lasting. When the user declines, record the decline in the design basis and treat the question as
-settled for this work.
+`define-goals-and-targets`. Say what the work gains. When the work may stand alone, such as a one-off task, ask once
+whether it belongs to something lasting. When the user declines, record the decline in the design basis and treat the
+question as settled for this work.
 
 On an unattended run, nobody can answer a proposal. Make the reversible choice yourself and record it in the ledger as a
 judgment call. Park the question there instead when only the user can answer it.

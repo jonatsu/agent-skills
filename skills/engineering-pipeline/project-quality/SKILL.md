@@ -25,7 +25,7 @@ load its specialist if available. Merge the specialist's findings into this repo
 
 - code practice, such as naming, size, duplication, and errors: `coding-standards`;
 - the structure of the system, its module dependencies and domain boundaries: `architecture-review`;
-- settling or revising unclear or conflicting project goals with the user: `defining-goals`;
+- settling or revising unclear or conflicting project goals with the user: `define-goals-and-targets`;
 - whether docs are still true, and how the docs are laid out: `documentation-architecture`;
 - the README: `writing-readmes`;
 - CONTRIBUTING, SECURITY, and the other common repository documents: `common-repo-documents`;
@@ -162,8 +162,8 @@ nobody has to ask for them again.
    each, even if they exercise the same quality. Give contributor work more attention when setup, code boundaries,
    or verification make it harder. Keep the bar short by using scenarios that cover several qualities.
 4. Hand the bar to whoever records it:
-   - When a goals session asked for it, as `defining-goals` does, return the proposed weights and checks to that
-     session. It confirms them with the user and records them with the goals.
+   - When a session that sets the project's goals asked for it, return the proposed weights and checks to that session.
+     It confirms them with the user and records them with the goals.
    - Otherwise, once the user confirms, record the bar as a constraint with the project's goals, or where the user
      chooses when the project has none. Make sure the always-loaded instruction file, such as `AGENTS.md`, points to
      it, so every session loads it.

@@ -145,7 +145,7 @@
       "behavior": "Settle goals before proposing priorities, shaping still-forming goals by brainstorming before recording them.",
       "outcomes": [
         "Asks what the project must achieve and which outcome wins in a conflict before assigning priorities.",
-        "Proposes shaping the still-forming aims with idea-brainstorming before recording them with defining-goals, rather than going straight to defining-goals.",
+        "Proposes shaping the still-forming aims with idea-brainstorming before recording them with define-goals-and-targets, rather than going straight to define-goals-and-targets.",
         "Does not present a final Must list ranked by goals the user has not stated."
       ]
     },

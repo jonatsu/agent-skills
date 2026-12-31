@@ -1,6 +1,9 @@
 ---
 name: define-goals-and-targets
 description: "Agrees clear goals, checkable targets, and constraints with the user, for a whole project or one task, in any kind of work, and writes them down. Use when the user wants to set goals, objectives, targets, success criteria, or constraints, asks what to aim for or what \"done\", \"better\", or \"success\" should mean, or has goals that are unclear, outdated, or in conflict. Not for work that should continue until a condition is met, such as \"keep going until all tests pass\", even if the request calls that a goal. Not for exploring loose ideas, writing requirements, or planning the work."
+license: MIT
+metadata:
+  author: Joonas Onatsu
 ---
 
 # Define goals and targets

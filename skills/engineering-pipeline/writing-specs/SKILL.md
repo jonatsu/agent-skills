@@ -53,11 +53,12 @@ project is for, keep the shared goals once, in the project goals, and let the sp
 
 When the work belongs to a project, repository, or component with no stated goals, settle them before you propose
 priorities, because a priority ranks a requirement by the goals it serves. Ask what the project must achieve and which
-outcome wins when two conflict. When the user can say, propose recording the answer with `defining-goals`, and say what
-the work gains. When the answer is still forming, shape it with `idea-brainstorming` first, then record it. When the
-work may stand alone, such as a one-off task, ask once whether it belongs to something lasting. When the user declines,
-record the decline in the spec, do not propose it again for this work, and rank by the work's own goals. On an
-unattended run, park the goals question for the owner and propose priorities from the work's own goals.
+outcome wins when two conflict. When the user can say, propose recording the answer with
+`define-goals-and-targets`, and say what the work gains. When the answer is still forming, shape it with
+`idea-brainstorming` first, then record it. When the work may stand alone, such as a one-off task, ask once whether it
+belongs to something lasting. When the user declines, record the decline in the spec, do not propose it again for this
+work, and rank by the work's own goals. On an unattended run, park the goals question for the owner and propose
+priorities from the work's own goals.
 
 On an unattended run, nobody can answer a proposal. Make the reversible choice yourself and record it in the ledger as
 a judgment call, or park the question there when only the user can answer it.

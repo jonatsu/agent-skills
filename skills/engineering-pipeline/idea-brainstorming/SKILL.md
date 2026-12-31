@@ -113,10 +113,10 @@ governing intent, revise it with the user before any handoff. When the draft cov
 keep the shared goals once, in the project goals, and let the draft point there and add only its own.
 
 When the direction belongs to a project, repository, or component with no stated goals, propose setting them with
-`defining-goals`, and say what the work gains. When the work may stand alone, such as a one-off task, ask once whether
-it belongs to something lasting. When the work will run unattended or as a goal-backed run, propose `defining-goals` for
-its run goal, whether or not a project exists. When the user declines either, record the decline in the draft, and do
-not propose it again for this work.
+`define-goals-and-targets`, and say what the work gains. When the work may stand alone, such as a one-off task, ask
+once whether it belongs to something lasting. When the work will run unattended or as a goal-backed run, propose
+`autopilot-run` for its run goal, whether or not a project exists. When the user declines either, record the decline in
+the draft, and do not propose it again for this work.
 
 On an unattended run, nobody can answer a proposal. Make the reversible choice yourself and record it in the ledger as
 a judgment call, or park the question there when only the user can answer it.

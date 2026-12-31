@@ -15,10 +15,10 @@ product or architecture decisions outside the plan.
 
 ## Planning Terms
 
-These words carry one meaning each in `implementation-planning`, `defining-goals`, `autopilot-run`, and
-`incremental-implementation`. They are the skills' working vocabulary. A repository's own documents call a roadmap
-item a feature, named by its title, and name a build by its implementation plan, unless the repository already has
-words of its own or the user decides otherwise.
+These words carry one meaning each in `implementation-planning`, `autopilot-run`, and `incremental-implementation`.
+They are the skills' working vocabulary. A repository's own documents call a roadmap item a feature, named by its
+title, and name a build by its implementation plan, unless the repository already has words of its own or the user
+decides otherwise.
 
 - **Roadmap item:** a ledger entry that names one outcome.
 - **Outcome:** a capability the user can see, shown by observable behavior.
@@ -62,9 +62,9 @@ gives no success signal, return that gap to `technical-design`. When project goa
 them. When the plan covers most of what its project is for, point to the project goals and add only the plan's own.
 
 When the work belongs to a project, repository, or component with no stated goals, propose setting them with
-`defining-goals`. Say what the work gains. When the work may stand alone, such as a one-off task, ask once whether it
-belongs to something lasting. When the user declines, record the decline in the plan. Do not propose it again for
-this work.
+`define-goals-and-targets`. Say what the work gains. When the work may stand alone, such as a one-off task, ask once
+whether it belongs to something lasting. When the user declines, record the decline in the plan. Do not propose it
+again for this work.
 
 On an unattended run, nobody can answer a proposal. Make the reversible choice yourself and record it in the ledger as
 a judgment call. When only the user can answer, park the question in the ledger instead.
@@ -325,4 +325,4 @@ Headings and command lists alone do not establish an actionable plan.
 
 Saving or completing a plan does not authorize implementation. Continue only when the user's request already supplied
 that authority; otherwise present the plan and stop before changing the system. When the plan will run as goal-backed or
-unattended work, turn its final integration gate into a goal with `defining-goals` before implementation starts.
+unattended work, turn its final integration gate into a goal with `autopilot-run` before implementation starts.

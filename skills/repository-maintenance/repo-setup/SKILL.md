@@ -30,19 +30,19 @@ This skill owns baseline files and repository-local hygiene hooks. Neighbouring 
   `agents-context-docs` when it is available. A request that settles this scope needs no separate plan. When someone
   else needs to run or contribute to the project, or a release is planned, offer the documents or checks that work
   needs, and settle the versioning scheme as "Choose a Versioning Scheme" says. Offer the full bootstrap when the user
-  wants a maintained baseline, `project-quality` when maintainability is in scope, and `defining-goals` when the
-  project's purpose or constraints need setting.
+  wants a maintained baseline, `project-quality` when maintainability is in scope, and
+  `define-goals-and-targets` when the project's purpose or constraints need setting.
 - **Targeted change:** add or revise named baseline files or hooks. Inspect only the affected files, their consumers,
   and the repository's existing conventions. A request for one file is not a request for an audit.
 - **Bootstrap:** establish a baseline in a new or nearly empty repository. Load `writing-readmes` for its README and
   `common-repo-documents` for its other common documents when they are available. Without them, write a short README
   that says what the project is, how to start, and its status, and list the other common documents as follow-ups.
   When the project records neither a quality bar nor a decision to go without one, offer to set one while the scope
-  is agreed: through `defining-goals` when the project's goals are being set, or with `project-quality`'s Set the
-  bar mode otherwise. Without either skill, ask which qualities matter most and record a check for each where the
-  user chooses. A split from an existing repository must also carry the in-flight state about the moved part. That
-  state includes open review items, TODO and backlog entries, notes, and plans. The bootstrap is done only when all of
-  it has moved or been rewritten. Write the root `AGENTS.md` with `agents-context-docs` when it is available.
+  is agreed, with `project-quality`'s Set the bar mode. Without that skill, ask which qualities matter most and record
+  a check for each where the user chooses. A split from an existing repository must also carry the in-flight state
+  about the moved part. That state includes open review items, TODO and backlog entries, notes, and plans. The
+  bootstrap is done only when all of it has moved or been rewritten. Write the root `AGENTS.md` with
+  `agents-context-docs` when it is available.
 - **Refresh:** compare an established repository with the preferred baseline, then fill approved gaps and
   leave healthy files as they are.
 
