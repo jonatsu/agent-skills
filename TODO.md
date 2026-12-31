@@ -168,18 +168,27 @@ Raised 2026-12-28.
 
 Hold every push of `main` until agent-setup's installer paths are ready. The skills moved under `skills/` in `8b82722`,
 and agent-setup's Kasetto configs still name the old group folders, so its next deploy after a push would fail. This
-entry is the working notepad for the reorganization. These steps remain:
+entry is the working notepad for the reorganization.
+
+I want to take these steps in this order. None of them starts before we have agreed on what it covers:
+
+1. Finish the structure of this repository: the skill groups first, then the rest of the layout. All skills stay under
+   `skills/`. Look at how [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) is organized before the
+   layout is settled. Expect the placement rules in `AGENTS.md` to change more than once along the way.
+2. Replace the old skills with the five new ones. This repository has done it. The installed copies follow in step 4.
+3. Review the names proposed in [SKILL-RENAMES.md](skills-refactoring/SKILL-RENAMES.md) again, then apply them in every
+   skill, check, and living document that cites an old name. Dated records keep the old names. General instructions on
+   naming a skill come first: `skill-writing` has only a short paragraph on it, and the full rules stand in that
+   temporary file. `AGENTS.md` still asks for `writing-<artifacts>`, which the new names no longer follow.
+4. Change agent-setup in one hand-off: the group folders and names in its `skills/kasetto/` configs, and every rule,
+   hook, and setting that names an old skill.
+
+Two more things belong here, without a place in that order yet:
 
 - Clean up the Git history of this work with me before the push. The local branch `before-skill-rework` (`815afb7`)
   holds every skill as it was.
-- Refactor some of the skills; which ones is not settled yet. `plain-language-writing` stays alone in `skills/writing/`
-  until then. The [transcript findings](#skill-fixes-found-by-the-transcript-review) join this step under their own
-  plan.
-- Expect the placement rules in `AGENTS.md` to change more than once along the way.
-- Agree the names proposed in [SKILL-RENAMES.md](skills-refactoring/SKILL-RENAMES.md), then apply them in every skill,
-  check, and living document that cites an old name. Dated records keep the old names.
-- Give agent-setup the new group folders and names in one hand-off: its `skills/kasetto/` configs, and the example skill
-  path in `agents/shared/rules/workflows.md`.
+- Refactor some of the skills; which ones is not settled yet. The
+  [transcript findings](#skill-fixes-found-by-the-transcript-review) join this under their own plan.
 
 Closes when the refactors and renames have landed, `main` is pushed, and agent-setup deploys from the new layout.
 Raised 2026-12-28.
