@@ -111,6 +111,33 @@ designing, planning, drafting, or deciding. The fork has drifted from that, so c
 
 Closes when the skill has its old name, states that intent, and holds only additions that support it. Raised 2026-12-28.
 
+### Decide Which Skill Writes Product and Project Requirements
+
+A product requirements document (`PRODUCT.md`) and the requirements of a project that is not about one product
+(`requirements.md`) both contain goals and targets, so they come close to `define-goals-and-targets`. I think that skill
+should not write either document. The two often look much the same and differ mainly in their context, so one skill
+should handle both. Which one is open.
+
+What the skills say today:
+
+- `define-goals-and-targets` stops before it says what to build, and leaves requirements out of its text. If a product
+  document already holds goals, it works on those goals and leaves the requirements alone.
+- `writing-specs` names product requirements documents (PRDs) and requirements in its description, so it is the closest
+  owner. But its method is made for a formal spec, with priorities, acceptance criteria, and an owner who accepts it. A
+  short product document that a team keeps up to date may need less. Its name also doesn't say "requirements".
+
+Options to compare:
+
+- Let `writing-specs` own both documents, with a lighter form for the short one, and choose its new name to fit. This
+  adds no skill, but that skill is already long.
+- Write a separate requirements skill, and keep `writing-specs` for the detailed behavior of one feature or system. Each
+  skill stays smaller, but the two are easy to confuse, and agents may load the wrong one.
+
+Compare them on real documents: the `PRODUCT.md` files of [OpenSwarm](https://github.com/Intrect-io/OpenSwarm) and
+[FeedMe](https://github.com/miguel-elizalde/FeedMe), and the requirements of one project without a product. Settle this
+before the proposed rename of `writing-specs` to `spec-writing`. Closes when one skill owns both documents, and its
+description and that of `define-goals-and-targets` say where the line is. Raised 2026-12-31.
+
 ### Test Briefs on Weaker Models
 
 `prompt-writing` replaced `writing-prompts` on 2026-12-31. I wrote the old one mostly for prompts to subagents, which
