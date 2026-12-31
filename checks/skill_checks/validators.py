@@ -1,8 +1,7 @@
 """Adapters for the two authoritative skill validators.
 
 The specification validator is `skills-ref` from PyPI, pinned in this project's lockfile, whose command is
-`agentskills validate`. The policy validator is skill-forge's own `scripts/quick-validate.py`. Running a script
-from inside a sibling package is allowed here because both ship at the same commit of this repository.
+`agentskills validate`. The policy validator is `skill_checks.policy`, which holds this repository's own rules.
 """
 
 from __future__ import annotations
@@ -17,12 +16,11 @@ from typing import Final, Protocol
 
 import attrs
 
-from skill_checks.catalog import SkillCatalogError, SkillSource, find_skill_source
+from skill_checks.catalog import SkillSource
 from skill_checks.paths import display_path
 
 SPECIFICATION_COMMAND: Final = "agentskills"
-POLICY_SKILL: Final = "skill-forge"
-POLICY_SCRIPT: Final = Path("scripts") / "quick-validate.py"
+POLICY_MODULE: Final = "skill_checks.policy"
 
 
 class ValidatorKind(enum.Enum):
@@ -107,8 +105,8 @@ def run_validator(
     """Run one authority over every source in deterministic order."""
     command_runner = runner or SubprocessValidatorRunner()
     try:
-        prefix = _command_prefix(kind, repo_root)
-    except (SkillCatalogError, FileNotFoundError) as error:
+        prefix = _command_prefix(kind)
+    except FileNotFoundError as error:
         return ValidationReport(kind, (), str(error))
     records: list[ValidationRecord] = []
     for source in sources:
@@ -120,18 +118,14 @@ def run_validator(
     return ValidationReport(kind, tuple(records))
 
 
-def _command_prefix(kind: ValidatorKind, repo_root: Path) -> tuple[str, ...]:
+def _command_prefix(kind: ValidatorKind) -> tuple[str, ...]:
     """Return the command that validates one skill directory appended to it.
 
     Raises:
-        SkillCatalogError: If skill-forge cannot be located.
-        FileNotFoundError: If a validator is not installed or not where it belongs.
+        FileNotFoundError: If the specification validator is not installed.
     """
     if kind is ValidatorKind.POLICY:
-        script = find_skill_source(repo_root, POLICY_SKILL).directory / POLICY_SCRIPT
-        if not script.is_file():
-            raise FileNotFoundError(f"policy validator not found; looked for: {script}")
-        return (sys.executable, str(script))
+        return (sys.executable, "-m", POLICY_MODULE)
     # The command sits beside the running interpreter in the project environment.
     command = shutil.which(SPECIFICATION_COMMAND, path=str(Path(sys.executable).parent))
     if command is None:
@@ -168,10 +162,10 @@ def _parse_result(kind: ValidatorKind, source: SkillSource, result: CommandResul
 def format_validation_report(report: ValidationReport, repo_root: Path) -> tuple[str, str]:
     """Return the stdout and stderr payloads for one validator report."""
     if report.fatal_error is not None:
-        label = "skill-forge policy" if report.kind is ValidatorKind.POLICY else "specification"
+        label = "policy" if report.kind is ValidatorKind.POLICY else "specification"
         return "", f"FAIL  {label} validator unavailable\n      {report.fatal_error}\n"
     heading = (
-        "Skill Forge local policy (quick-validate)"
+        "Skill policy of this repository"
         if report.kind is ValidatorKind.POLICY
         else "Agent Skills specification (skills-ref)"
     )
