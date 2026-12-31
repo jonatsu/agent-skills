@@ -484,8 +484,19 @@ rules, but the set is small, and borrowing the pattern avoids the dependency. Ke
 ## Model Evaluations
 
 New evaluations run with `just evaluate`, which runs a skill's eval cases through plain promptfoo in this repository;
-[evaluations/README.md](evaluations/README.md) says how. I decided this on 2026-12-29. Each evaluation below still
-waits for allowance and a decision.
+[evaluations/README.md](evaluations/README.md) says how. Each evaluation below still waits for allowance and a decision.
+
+On 2027-01-01 I decided that a test bench of my own replaces `evaluations/` here, so that one tool does the job. It is
+a Python program that runs Claude Code, Codex, and Copilot in containers without promptfoo. It moves here after it has
+tested my global instructions where it is now. The move includes these steps:
+
+- Compare it with `just evaluate` point by point, and close the gaps that matter.
+- Convert the skills' `evals/behavior.json` and `evals/activation.json` files to the format of
+  [agentskills.io](https://agentskills.io/skill-creation/evaluating-skills), and make the schema check follow.
+- Clean the program for a public repository. `just check` must still pass without Podman or a login.
+- Remove `evaluations/`, Node from `mise.toml`, and every recipe, setting, and document line that names them.
+
+Done when `just evaluate` or its successor runs a skill's cases through the bench and promptfoo is gone.
 
 The run-heavy records in `docs/evaluations/` (`cli-ux-skills`, `define-goal-project-goals`, both pipeline rounds, and
 `project-quality-review`) stay as input for those runs. They can go once `just evaluate` covers their cases.
