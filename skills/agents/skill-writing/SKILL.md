@@ -304,7 +304,7 @@ digits, and single hyphens, not at the start or end. Give the folder the same na
 
 1. **Start from the job.** Say in one sentence what the skill does. Take the thing and the action from it, in words that
    the user would say. If one sentence is not enough, the job is unclear or the skill does too much, so settle that
-   first.
+   first. For a skill that already exists, tell the user, and name it for its main job.
 
 2. **Write two or three names in different forms,** and read each one in its sentence:
 
@@ -312,16 +312,18 @@ digits, and single hyphens, not at the start or end. Give the folder the same na
    | -- | -- | -- | -- |
    | "Use the … skill" | Thing and job | People already have a name for this kind of work | `invoice-checking` |
    | "Use this skill to …" | Verb and thing | It is one action that somebody asks for, or the first form sounds clumsy | `plan-on-call-rota`, not `on-call-rota-planning` |
-   | "I am working with …" | Thing alone | The skill covers all work with one tool or format | `spreadsheet-formulas` |
+   | "I am working with …" | Thing alone | The skill covers all work with one tool or format, and the name still tells somebody who does not know the tool what it is about | `terraform-modules`, not `terraform` |
 
    Keep the form that sounds most natural. If two sound equally good, take thing and job, because related skills then
    stand together in a list.
 
+   If the skill already has a name, compare it with the others. Keep it if no other name is clearly better, because
+   people and other skills know it.
+
 3. **Check each name that is left:**
 
    - **It fits the job.** It promises nothing that the skill does not do, and hides nothing that it does.
-   - **It is clear.** Nobody has to ask "a change to what?", as with `change-review`. Use as many words as that takes,
-     and leave out words that add nothing.
+   - **It is clear.** Nobody has to ask "a change to what?", as with `change-review`. Use as many words as that takes.
    - **It is easy to remember.** It uses a phrase that people already say, or words that they can picture. An invented
      name such as `text-forge` is easy to remember, but does not say what the skill does.
    - **It fits the collection that the skill joins.** It uses the same word for the same kind of job, and one word sets
