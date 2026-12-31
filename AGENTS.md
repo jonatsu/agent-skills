@@ -105,21 +105,16 @@ often, and agents act on these documents. Keep every change passing these checks
 
 ## Naming and Placing a Skill
 
-- **Name the job accurately, first.** A name is `<subject>-<job>`: the tool, language, or artifact a user names,
-  then what the skill does with it, as in `python-testing`, `change-review`, or `sops-secrets`. It covers every
-  branch the body serves and claims none it lacks, because an agent sees only the name and description, without
-  the group folder. A name therefore repeats its group's subject where the job needs it, as
-  `embedded-linux-debugging` does in `embedded-development/`. When a scope change makes a name inaccurate, raise a
-  rename.
-- **Then make it easy to remember.** Reuse the collection's job words, so that knowing one name predicts its
-  siblings: `-review` for judging one finished change or artifact, `-audit` for judging a whole set,
-  `-debugging` for finding a failure's cause, `-testing`, `-style`, `-development` for building with a project or
-  framework, `-architecture` for how a system or set is organized, `-standards` for a policy that artifacts must
-  meet, and `writing-<artifacts>`, plural, for producing a kind of document. Spell the job out in words people
-  already say for it, in as few words as keep the name accurate, and name a job rather than a person or a phrase
-  addressed to the agent.
-- **Weigh a rename against its readers.** Other skills and this repository's documents cite a skill by name.
-  Rename only when the old name misleads, in its own commit, and update every reference here in that commit.
+- **Choose a name as `skill-writing` says,** in section "Write the name and description". The names here show all three
+  forms: `prompt-writing`, `define-goals-and-targets`, and `systemd-units`.
+- **Make the name work without its group,** because an agent sees only the name and description. Repeat the group's
+  subject where the job needs it, as `embedded-linux-debugging` does in `embedded-development/`.
+- **In a name of thing and job, use these job words:** `-writing` for producing a text, `-review` for judging one
+  finished thing, `-audit` for judging a whole set, `-debugging` for finding the cause of a failure, `-testing`,
+  `-setup`, `-style`, `-development` for building with a project or framework, `-architecture` for how a system or set
+  is organized, and `-standards` for a policy that artifacts must meet.
+- **Rename a skill when its name misleads or breaks these rules.** Rename it in its own commit, and update every
+  reference here in that commit, because other skills and documents cite it by name.
 - **By coupling.** Agent-agnostic skills go in a subject group under `skills/`. A skill that works with only one
   agent, because it is about that agent's own files or features, goes in a directory named for that agent.
 - **Then by subject.** A skill that fits two subjects goes where a reader would look first. **A skill name must

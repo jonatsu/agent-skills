@@ -297,10 +297,40 @@ Before you rename a skill, read and follow `references/renaming-and-merging.md`.
 To improve a description, for a large collection, or for a skill that reviews, hardens, or audits, first read
 `references/writing-descriptions.md`, and "What the agent sees in its skill list" in the agent's file.
 
-**The name** tells a stranger what the skill works on and what it does, because some agents show the model only names
-and locations. `write-release-notes` is clear, `release-helper` is not. For the word order, follow the collection that
-the skill joins. The name has 1 to 64 characters: lowercase letters `a-z`, digits, and single hyphens, not at the start
-or end. Give the folder the same name.
+**The name** tells the user, you, any other agent, and anybody else who wants to reuse the skill what it works on and
+what it does. It has to be clear on its own, because some agents show the model only names and locations.
+`write-release-notes` is clear, `release-helper` is not. The name has 1 to 64 characters: lowercase letters `a-z`,
+digits, and single hyphens, not at the start or end. Give the folder the same name.
+
+1. **Start from the job.** Say in one sentence what the skill does. Take the thing and the action from it, in words that
+   the user would say. If one sentence is not enough, the job is unclear or the skill does too much, so settle that
+   first.
+
+2. **Write two or three names in different forms,** and read each one in its sentence:
+
+   | Sentence | Form | Fits when | Example |
+   | -- | -- | -- | -- |
+   | "Use the … skill" | Thing and job | People already have a name for this kind of work | `invoice-checking` |
+   | "Use this skill to …" | Verb and thing | It is one action that somebody asks for, or the first form sounds clumsy | `plan-on-call-rota`, not `on-call-rota-planning` |
+   | "I am working with …" | Thing alone | The skill covers all work with one tool or format | `spreadsheet-formulas` |
+
+   Keep the form that sounds most natural. If two sound equally good, take thing and job, because related skills then
+   stand together in a list.
+
+3. **Check each name that is left:**
+
+   - **It fits the job.** It promises nothing that the skill does not do, and hides nothing that it does.
+   - **It is clear.** Nobody has to ask "a change to what?", as with `change-review`. Use as many words as that takes,
+     and leave out words that add nothing.
+   - **It is easy to remember.** It uses a phrase that people already say, or words that they can picture. An invented
+     name such as `text-forge` is easy to remember, but does not say what the skill does.
+   - **It fits the collection that the skill joins.** It uses the same word for the same kind of job, and one word sets
+     it apart from its neighbors.
+   - **It is free.** No other skill and no command of the agent has it.
+
+4. **Propose the best name,** with the others beside it, and let the user decide. If the points conflict, the job comes
+   first, then clarity, then memory. For a skill that the user often calls by name, a name that they remember can come
+   first.
 
 **The description** has 1 to 1,024 characters. Aim for one to three sentences in this order:
 
