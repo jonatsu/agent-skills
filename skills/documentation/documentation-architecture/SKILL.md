@@ -24,7 +24,7 @@ the documents still tell the truth, and how the whole is measured. Writing one d
 `writing-documentation`, and auditing how people find and use an existing docs set belongs to
 `docs-structure-audit`. Instruction-file internals (writing and maintaining
 `AGENTS.md`/`CLAUDE.md` content, scoped instructions, `llms.txt`) belong to `agents-context-docs`; invoke it as the
-executor for those files. Extracting a repeated procedure into a skill belongs to `skill-forge`.
+executor for those files. Extracting a repeated procedure into a skill belongs to `skill-writing`.
 
 Repository facts are the authority for current behavior. Accepted requirements are the authority for intended
 observable behavior within their scope. Verify each claim against its applicable authority or label it unverified. An

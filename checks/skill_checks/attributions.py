@@ -1,4 +1,4 @@
-"""Structural checks for a skill's ATTRIBUTIONS.md against the scheme in skill-forge's provenance reference.
+"""Structural checks for a skill's ATTRIBUTIONS.md against the scheme in docs/attributions.md.
 
 The scheme keeps the file a list of sources: a header naming the author and license, first-party and
 third-party source sections whose entries each carry Source, License, and Version bullets, and an optional

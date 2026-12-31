@@ -65,14 +65,12 @@ repos:
           - "@secretlint/secretlint-rule-no-dotenv@14.1.0"
           - "@secretlint/secretlint-rule-pattern@13.1.0"
   # mdformat normalizes Markdown structure while preserving deliberate prose line breaks. Verbatim upstream
-  # files are excluded because hygiene hooks must not rewrite them. The drafts in `skills-refactoring/` are excluded
-  # only until they move to `skills/`, so that every change to them is one that somebody made on purpose.
+  # files are excluded because hygiene hooks must not rewrite them.
   - repo: https://github.com/hukkin/mdformat
     rev: 82912cdaea4fb830f751504486a7879c70526547 # frozen: 1.0.0
     hooks:
       - id: mdformat
-        exclude: >-
-          ^((.+/)?skill-forge/scripts/skills-ref/|(.+/)?repo-landing-docs/assets/ISSUE_TEMPLATE/|skills-refactoring/skill-(review|writing)/)
+        exclude: ^(.+/)?repo-landing-docs/assets/ISSUE_TEMPLATE/
         additional_dependencies:
           - mdformat-footnote==0.1.3
           - mdformat-frontmatter==2.2.0
@@ -94,17 +92,14 @@ repos:
     hooks:
       - id: markdownlint-cli2
         args: ["--no-globs"]
-  # skill-forge's vendored skills-ref copy is pinned third-party code, outside this repository's lint policy.
   - repo: https://github.com/astral-sh/ruff-pre-commit
     rev: 9026c9127e153371d7a78dfcb0c45ae2046a3d10 # frozen: v0.17.6
     hooks:
       - id: ruff-check
         args: ["--fix", "--exit-non-zero-on-fix"]
-        exclude: ^(.+/)?skill-forge/scripts/skills-ref/
       # Python files only: skill code blocks are fragments and verbatim upstream quotes, which formatting breaks.
       - id: ruff-format
         types_or: [python, pyi, jupyter]
-        exclude: ^(.+/)?skill-forge/scripts/skills-ref/
   - repo: local
     hooks:
       # U+00A0 in Markdown indentation breaks nested fences without any visible sign.
@@ -141,7 +136,7 @@ repos:
       # Always runs: the policy also checks that each referenced file exists and that a LICENSE.upstream has
       # its ATTRIBUTIONS.md, so deleting or renaming one of those breaks it without any SKILL.md changing.
       - id: skill-policy
-        name: skill-forge local policy
+        name: skill policy of this repository
         entry: uv run --frozen skill-checks policy
         language: system
         always_run: true

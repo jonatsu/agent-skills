@@ -34,8 +34,10 @@ Report a finding only when its evidence holds, and put every suspicion under Unv
 percentages, and health totals, because they claim a measurement nobody made; a count of findings is fine. A
 clean result is the verdict, the scope, and the next checks.
 
-A report that is not a review, such as a
-diagnosis or research notes, is outside this shape.
+`skill-review` differs in one point: an open Should fix finding also rules out `Ready`, because a skill is edited right
+after its review.
+
+A report that is not a review, such as a diagnosis or research notes, is outside this shape.
 
 A review skill tells the agent where a saved report goes: `docs/reviews/YYYY-MM-DD-<subject>.md`, or the repository's
 own home for reviews, never with research notes.
@@ -51,7 +53,7 @@ own home for reviews, never with research notes.
 
 ## Attributions
 
-- Write `ATTRIBUTIONS.md` to the scheme in `skill-forge`'s `references/provenance.md`: what the skill is based
+- Write `ATTRIBUTIONS.md` to the scheme in [attributions.md](attributions.md): what the skill is based
   on, under which license, and what each source gave it, in first-party and third-party sections. It is never a
   work ledger; repairs, reviews, and investigations belong in Git history.
 - Keep a third-party source entry permanently, restated in the past tense once the material is replaced. The

@@ -1,6 +1,6 @@
 ---
 name: writing-prompts
-description: Write or improve a prompt for an AI model or agent, from a user's draft, system prompt, or task prompt to the brief an agent hands a subagent or another agent run headless from the command line. Use when asked to improve, rewrite, or review a prompt with no recorded failures, or before delegating a task, co-review, or second opinion to a subagent or a headless agent, such as Claude Code or Codex. Not for repairing a prompt from observed failures (prompt-debugging), handing over a whole session (session-handoff), Agent Skills (skill-forge), or repository instruction files (agents-context-docs).
+description: Write or improve a prompt for an AI model or agent, from a user's draft, system prompt, or task prompt to the brief an agent hands a subagent or another agent run headless from the command line. Use when asked to improve, rewrite, or review a prompt with no recorded failures, or before delegating a task, co-review, or second opinion to a subagent or a headless agent, such as Claude Code or Codex. Not for repairing a prompt from observed failures (prompt-debugging), handing over a whole session (session-handoff), Agent Skills (skill-writing), or repository instruction files (agents-context-docs).
 license: MIT
 metadata:
   author: Joonas Onatsu

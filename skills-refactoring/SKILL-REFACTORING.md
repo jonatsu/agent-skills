@@ -62,8 +62,8 @@ change to an instruction, a description or a skill's name is never a small fix. 
 
 ## Evaluations
 
-Compare the old text with the new text, not the new text with no skill. Follow `skill-forge`'s
-`references/full-evaluation.md` for the method and [docs/evaluations/README.md](../docs/evaluations/README.md) for running
+Compare the old text with the new text, not the new text with no skill. Follow `skill-writing`'s
+`references/running-evaluations.md` for the method and [docs/evaluations/README.md](../docs/evaluations/README.md) for running
 one here. These points apply to every refactoring:
 
 - **Cases:** write one for each behaviour that must improve or survive, as a realistic request with a small sample project

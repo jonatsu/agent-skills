@@ -41,6 +41,6 @@ evaluate-box-test:
 evaluate-install:
     npm --prefix {{ quote(justfile_directory() / "evaluations") }} ci --ignore-scripts
 
-# Both validators over one skill: the Agent Skills specification, then skill-forge's policy.
+# Both validators over one skill: the Agent Skills specification, then this repository's policy.
 skill-check skill:
     {{ uv }} skill-checks validate {{ quote(skill) }}

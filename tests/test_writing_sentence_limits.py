@@ -19,7 +19,6 @@ COPIES = (
     ("agents-context-docs", "SKILL.md"),
     ("writing-prompts", "SKILL.md"),
     ("session-handoff", "SKILL.md"),
-    ("skill-forge", "references/authoring.md"),
 )
 # A sentence limit as the skills state it: the canonical table's "**20 words per sentence**", and the copies'
 # "within 20 words", optionally bold. Other counts, such as "a 2,000-word budget" or "300 words", are not limits.

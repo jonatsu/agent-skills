@@ -226,7 +226,7 @@ A small repository is complete with the always-loaded file alone. Add, in each c
     new file from it.
 
 Conditional additions that are never part of the default: a changelog (add when change history stops being recoverable
-from commit messages alone), repository-local skills (route through `skill-forge`; add a routing entry in the
+from commit messages alone), repository-local skills (route through `skill-writing`; add a routing entry in the
 always-loaded file for each), and generated documents (each needs a named generator, a regenerate command in the
 commands block of the always-loaded file, and a never-hand-edit marker in its header).
 

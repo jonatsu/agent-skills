@@ -85,14 +85,7 @@
   },
   "globs": ["**/*.md", "**/*.markdown", "**/*.mdown", "**/*.mkdn", "**/*.mdx"],
   "ignores": [
-    // Verbatim or vendored third-party material.
-    "**/skill-forge/scripts/skills-ref/**",
-
     // GitHub issue templates are deployable assets, not repository prose.
     "**/repo-landing-docs/assets/ISSUE_TEMPLATE/**",
-
-    // Drafts, until they move to skills/.
-    "skills-refactoring/skill-review/**",
-    "skills-refactoring/skill-writing/**",
   ],
 }

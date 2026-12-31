@@ -11,56 +11,37 @@ embedded skills' campaign in `docs/evaluations/skills/2026-09-16-embedded-skill-
 below to "agent-setup" name that repository. Archived reviews still deferred are the rows marked "Review is
 deferred" in `archived/README.md` on the `archived` branch.
 
-## Write New Skills for Writing and Reviewing Skills
+## Prove the New Skills in Real Use
 
-Replace `skill-forge` and `writing-skill-descriptions` with two new skills. `skill-forge` has grown too large, because it
-holds both writing and reviewing. New guidance is being compiled first, by a Claude run and a Codex run that see none of
-my instructions or existing skills. These steps follow once I have approved it:
+`skill-writing` and `skill-review` replaced `skill-forge` and `writing-skill-descriptions`. The originals are on the
+local branch `before-skill-rework` and in Git history. What is known about the new skills so far, on 2026-12-31:
 
-- Turn the guidance directly into a writing skill (working name `writing-skills`). It covers scope, name, description,
-  body, testing, and improvement.
-- Write a separate review skill (working name `skill-review`). It judges a skill by the writing skill's rules, and
-  declares that it depends on that skill.
-- Use clean runs of both agents for the drafts and the reviews, and keep `skill-forge` out of their sight.
-- When both skills are complete, let clean runs compare them with `skill-forge`. Something from the old skill comes back
-  only when a reviewer can name the mistake it prevents.
-- Keep the first versions free of influence from `writing-for-agents`. Once I have accepted them, let a clean run judge
-  both skills with it, and take only what improves them. Keep the versions from before, so that the two can be compared.
-  In that step, balance plain words against leading words by the cost of a misunderstanding. Clear, plain explanations
-  help with complex tasks, because they leave less room for doubt. Where a misunderstanding costs little, an instruction
-  can be shorter and use a leading word. The rule on plain words in the first versions may be a bit too strict for that.
-- Collect example material for realistic test scenarios, so that the tests of both skills use requests that people
-  really write: with file names, background, missing details, and typos. The first cases are written by clean runs after
-  the patterns in [Testing Agent Skills](docs/research/2026-12-29-testing-agent-skills/README.md).
-- Later, draft real cases from past sessions. Start with
-  [our own cases that are worth reusing](docs/research/2026-12-29-testing-agent-skills/our-cases.md) and the
-  [recovered cases](docs/evaluations/2026-12-29-recovered-eval-cases/README.md) from earlier rounds. Their quality
-  varies, so try each one without the skill first. Rewrite anything from a private session, so that no private detail
-  remains.
-- Test both skills by the [testing plan](skills-refactoring/TESTING-PLAN.md), with
-  [`defining-goals`](#widen-defining-goals-to-cover-targets) as the first real work.
-- Before the old skills go, move the validators that `just skill-check` and the tests use out of `skill-forge`. Update
-  `AGENTS.md`, [SKILL-REFACTORING.md](skills-refactoring/SKILL-REFACTORING.md), and every skill that names an old skill.
+- `skill-review` found planted flaws and asked first whether a skill is useful in all 8 test runs.
+- `skill-writing` shows no measurable gain on Sonnet 5.6, which passes nearly every check of the three cases without it.
+  On Haiku 5.5, one case went from 21 to 28 of 30 checks, when the request named the skill. Without the name, Haiku
+  never loaded it in six runs.
+- Nobody has tried a large edit of an existing skill with `skill-writing`, or a doubtful gain, an expired trap, or a
+  partly useful skill with `skill-review`.
 
-The drafts of `skill-writing` and `skill-review` are in `skills-refactoring/`, with one commit for each change, so that
-no edit loses text unseen. When they move to `skills/`, delete the exclusions for them in
-`.pre-commit-config.yaml`, `.markdownlint-cli2.jsonc`, and `checks/skill_checks/catalog.py` with its test, and update
-`AGENTS.md` and `README.md`. The hooks then report what the drafts still break.
+Record what goes wrong in real use here, and repair one cause at a time. Better cases come from real sessions: start
+with [our own cases that are worth reusing](docs/research/2026-12-29-testing-agent-skills/our-cases.md) and the
+[recovered cases](docs/evaluations/2026-12-29-recovered-eval-cases/README.md). Try each one without the skill first, and
+rewrite anything from a private session.
 
-Before the next push, both drafts need an `ATTRIBUTIONS.md`, because a push publishes them. They take material from
-agentskills.io (CC-BY-4.0) and from the `writing-skills` skill of Superpowers (MIT).
+`skill-writing` may use too many plain words. Clear explanations help with complex tasks, but where a misunderstanding
+costs little, an instruction can be shorter and use a leading word. Let a clean run judge both skills with
+`writing-for-agents`, and take only what improves them.
 
 The record of [skill detail and clean headless runs](docs/evaluations/2026-12-28-skill-detail-and-clean-runs/README.md)
-holds the commands for clean runs, what we measured about loading and level of detail, and the next test for global
-instructions. Closes when the new skills are in use and the old ones are gone. Raised 2026-12-28.
+holds the commands for clean runs and the next test for global instructions. Closes when I have used both skills for
+real work and the open points above are tested or dropped. Raised 2026-12-28.
 
 ## Turn the Way These Skills Are Made Into a Skill
 
 The new skills come from a process that works well: describe the job, let clean sessions write and review, test on real
 work and on planted flaws, and give each repair to a clean editor. So far, it lives in working notes outside this
-repository, and neither I nor the next agent can easily find our way through them. Three steps, in this order:
+repository, and neither I nor the next agent can easily find our way through them. Two steps, in this order:
 
-- Finish the present drafts: `skill-writing`, `skill-review`, `define-goals-and-targets`, and the new `writing-prompts`.
 - Write a strict, general contract for the process: the steps and their order, what each one needs and leaves behind,
   who decides, and where each file goes. Then sort the working notes by it.
 - Turn the contract into a reusable skill.
@@ -187,8 +168,8 @@ Raised 2026-12-28.
 
 ## Description and Prose Pass Ledger
 
-Every skill gets two passes: `writing-skill-descriptions` on its description, and `writing-for-agents` over the
-whole package. These skills have no recorded pass. Give each one both passes at its next change, as `AGENTS.md`
+Every skill gets two passes: `skill-writing` on its description, and `writing-for-agents` over the whole
+package. These skills have no recorded pass. Give each one both passes at its next change, as `AGENTS.md`
 requires, and remove it from this list in the same commit. A mechanical sweep that only renames another skill
 does not count as a skill's next change.
 
@@ -211,18 +192,13 @@ as `writing-specs` and `technical-design` do.
 
 Some skills stay unloaded on work they cover. Each part below has its own measurement or fix.
 
-### `writing-skill-descriptions` Misses Descriptions Inside a Larger Change
+### Skill Descriptions Changed Inside a Larger Change
 
-The user reports that `writing-skill-descriptions` usually loads on its own, but not always. A datapoint from
-2026-11-16: while proposing a change to `cli-ui-ux` that included a broader description, the agent drafted the
-new description in its proposal without loading the skill, and loaded it only after the user asked. The miss
-happened before `skill-forge` was loaded, so `skill-forge`'s own pointer to this skill could not help. The
-description names drafting and revising a description, but not a description changed as one part of a wider
-skill edit or proposal. Tune the wording for that branch, then measure it with the skill's own trigger method:
-realistic skill-change requests that include a description, against near misses such as editing a skill body.
-Real sessions from 2026-11-17 to 2026-12-07 loaded it before 3 of 4 description edits; the miss edited a
-description with neither this skill nor `skill-forge` loaded. The edit-time hook below covers edits, not a
-description drafted in a proposal, so the wording fix stays open.
+An agent that changes a skill's description as one part of a wider edit or proposal often did not load the skill for
+descriptions. On 2026-11-16 it drafted a broader description for `cli-ui-ux` and loaded the skill only after I asked.
+From 2026-11-17 to 2026-12-07, 3 of 4 description edits had it loaded. `skill-writing` now covers descriptions as well,
+so check whether it loads for such a change, against near misses such as an edit of only the body. The hook below covers
+edits, not a description drafted in a proposal.
 
 ### Load Skills at the Edit That Needs Them
 
@@ -241,8 +217,9 @@ edit. A Claude Code transcript recount from 2026-11-17 to 2026-12-07, excluding 
 agent-setup's `skill_reminder` hook (`b2e4cafd`, deployed 2026-12-07, Claude Code only) now adds a one-line,
 non-blocking reminder at an edit when the matching skill has not loaded: the language's test skill or
 `test-engineering` for a test file, `work-tracking-docs` for a TODO, backlog, roadmap or changelog, and
-`writing-skill-descriptions` for a `description:` line in a `SKILL.md`. Recount Claude Code sessions after
-2026-12-07 once about 15 sessions have edited tests. Done when that recount shows each skill loading before the edit
+`writing-skill-descriptions` for a `description:` line in a `SKILL.md`. That name has to become `skill-writing`.
+Recount Claude Code sessions after 2026-12-07 once about 15 sessions have edited tests. Done when that recount shows
+each skill loading before the edit
 in most sessions.
 
 `systematic-debugging` had no own-initiative load in that window, and `repo-setup` five. Neither has a file edit to
@@ -288,8 +265,8 @@ or been declined.
 
 ## Collect Failure Patterns and Turn Them Into Eval Cases
 
-Waits until the [new skills for writing and reviewing skills](#write-new-skills-for-writing-and-reviewing-skills) are in
-use and the [skill refactoring](#refactor-the-skills) is done.
+Waits until the [new skills are proven in real use](#prove-the-new-skills-in-real-use) and the [skill
+refactoring](#refactor-the-skills) is done.
 
 I want agents to save the failures they meet in real work, so that proper eval cases can be made from them and our
 collection grows over time. The examples we have now are few. On 2026-12-30, a check of 72 findings from my past sessions
@@ -480,19 +457,14 @@ model evaluation is deferred to protect the weekly allowance. When allowance and
 - Add a second client only if the first run supports deployment confidence or exposes a model-specific
   uncertainty; report live allowance before repetitions.
 
-### `skill-forge`
+### Compare With Anthropic's `skill-creator` Pipeline
 
-`skill-forge`, including its review mode, which absorbed `skill-review` on 2026-09-28, shipped with static review
-only, and its plan closed with the model runs still deferred. The 2026-09-04 refresh left it `Ready` on static
-review, with its model behavior unmeasured: no baseline or candidate run.
-
-Also check `skill-forge` against Anthropic's official `skill-creator` plugin, including the assets that ship beside
-the skill: its agents and its evaluation pipeline, which could improve this repository's authoring and evaluation
-setup. Source: <https://github.com/anthropics/claude-plugins-official/tree/main/plugins/skill-creator/skills/skill-creator>.
-`skill-forge`'s `ATTRIBUTIONS.md` already credits the plugin's skill at `fa59bc9037741ecfa131aa27938272605710d7b2`
-for ideas only; the agents and the pipeline have not been evaluated. Weigh the pipeline against `just evaluate`,
-as described above. The plugin is `Apache-2.0`, so adapting material brings that license's obligations.
-Raised 2026-10-11.
+Check Anthropic's official `skill-creator` plugin, including the assets that ship beside the skill: its agents and its
+evaluation pipeline, which could improve this repository's evaluation setup. Source:
+<https://github.com/anthropics/claude-plugins-official/tree/main/plugins/skill-creator/skills/skill-creator>. The skill
+itself already gave ideas to `skill-writing`; the agents and the pipeline have not been evaluated. Weigh the pipeline
+against `just evaluate`, as described above. The plugin is `Apache-2.0`, so adapting material brings that license's
+obligations. Raised 2026-10-11.
 
 ### `usability-engineering` Eval Gaps
 
@@ -857,8 +829,8 @@ sources, record provenance, and decide whether the source overlaps an existing s
   `skills/low-level-programming/assembly-arm/`, `skills/qemu/`, `skills/security/reverse-engineering`). Section 2.2 of
   `docs/research/2026-11-23-c-cpp-embedded-sources/third-party-skills.md` read 17 more of its skills at
   `18f29518a47fda070e6ec1268cb577692fae9a10`; the rest is unread: list its skill directories, check each against our
-  skills for coverage gaps, and write any adopted material independently or carry the MIT notice per `skill-forge`'s
-  `references/provenance.md`.
+  skills for coverage gaps, and write any adopted material independently or carry the MIT notice per
+  [docs/attributions.md](docs/attributions.md).
 - [washabii14/agent-skills](https://github.com/washabii14/agent-skills): its only skill folder,
   `skills/automotive-embedded-skills`, suggests automotive embedded material; compare it with the embedded
   skills for coverage gaps. The GitHub API reported an MIT licence and a last push on 2026-02-27 when this

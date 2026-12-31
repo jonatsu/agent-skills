@@ -20,8 +20,8 @@ SCRIPT_SUFFIXES = frozenset({".py", ".sh", ".bash"})
 SCRIPTS_FOLDER = "scripts"
 TESTS_FOLDER = "tests"
 # Folder sequences, relative to a skill package, whose files are not the skill's own scripts: deliberately flawed
-# fixture projects, and a vendored upstream tree that keeps its own tests.
-EXCLUDED_SEQUENCES = (("evals", "fixtures"), ("scripts", "skills-ref"))
+# fixture projects.
+EXCLUDED_SEQUENCES = (("evals", "fixtures"),)
 
 
 @attrs.frozen
@@ -46,7 +46,7 @@ def bundled_scripts(sources: tuple[SkillSource, ...], tracked: Iterable[Path]) -
     """Return the tracked scripts that skill packages bundle, sorted.
 
     A bundled script has a script suffix and sits under a `scripts/` folder of a skill package, outside the
-    excluded fixture and vendored trees.
+    excluded fixture trees.
     """
     directories = {source.directory for source in sources}
     scripts: list[Path] = []

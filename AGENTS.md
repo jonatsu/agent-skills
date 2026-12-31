@@ -80,9 +80,8 @@ uv run --frozen skill-checks --help   # each single check over the whole tree, s
 
 - `skills/` holds every skill, one folder per skill inside a group named for its subject, such as `skills/nix/`.
   Related groups can share a parent folder, as in `skills/programming-languages/python/`.
-- `skills-refactoring/` holds the refactoring procedure, the rename list, the testing plan for the new skills, and their
-  drafts until they move to `skills/`. Never install or cite a draft. The skill validators, mdformat, and markdownlint
-  skip the drafts; the checks for secrets, addresses, and links do not.
+- `skills-refactoring/` holds the refactoring procedure, the rename list, and drafts of new skills until they move to
+  `skills/`. Never install or cite a draft. The skill validators skip the drafts; every other hook does not.
 - `checks/` holds the validators and checks behind `just check`, with their tests; `tests/` holds the tests for
   scripts bundled inside skills.
 - `docs/` holds dated evaluations, reviews, and research, the findings, and `docs/skill-conventions.md`; see
@@ -139,12 +138,11 @@ often, and agents act on these documents. Keep every change passing these checks
 
 **Always:**
 
-- Use `skill-forge` and `writing-for-agents` when drafting or making any change to a skill, before the draft is
-  shown, and `writing-skill-descriptions` whenever a description is written or changed. Invoke each one for every
-  new draft, even when an earlier draft in the session loaded it: a compaction drops their text, and reading one of
-  their reference files does not load the skill.
-- Use `skill-forge`'s review mode for every skill review. It governs assessment and evidence; its authoring
-  mode governs the shape of a proposed repair and any separately authorized edit.
+- Use `skill-writing` and `writing-for-agents` when drafting or making any change to a skill or its description, before
+  the draft is shown. Invoke each one for every new draft, even when an earlier draft in the session loaded it: a
+  compaction drops their text, and reading one of their reference files does not load the skill.
+- Use `skill-review` for every skill review. It governs assessment and evidence; `skill-writing` governs the shape of a
+  proposed repair and any separately authorized edit.
 - Keep every skill self-contained: no link, path or script reference may leave its folder. A script in one skill
   may be run by this repository's checks, never by another skill.
 - Keep every skill complete for its own job. When two skills both need a rule, each carries its own version,

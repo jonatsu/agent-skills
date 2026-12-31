@@ -60,26 +60,13 @@ def test_a_script_no_test_names_is_reported(repository: Path, write_skill: Calla
     )
 
 
-def test_fixture_and_vendored_scripts_are_ignored(repository: Path, write_skill: Callable[[str], Path]) -> None:
+def test_fixture_scripts_are_ignored(repository: Path, write_skill: Callable[[str], Path]) -> None:
     write_skill("meta/forge")
     _write(repository, "meta/forge/evals/fixtures/flawed/scripts/check_flawed.py")
-    _write(repository, "meta/forge/scripts/skills-ref/src/skills_ref/parser.py")
     _write(repository, "tests/test_other.py", "nothing here\n")
     _track(repository, "meta", "tests")
 
     assert _check(repository) == ScriptTestReport(scripts_checked=0, untested=())
-
-
-def test_a_script_beside_the_vendored_tree_is_still_checked(
-    repository: Path, write_skill: Callable[[str], Path]
-) -> None:
-    write_skill("meta/forge")
-    _write(repository, "meta/forge/scripts/init-skill.py")
-    _write(repository, "meta/forge/scripts/skills-ref/src/skills_ref/parser.py")
-    _write(repository, "tests/test_other.py", "nothing here\n")
-    _track(repository, "meta", "tests")
-
-    assert _check(repository).untested == (repository / "meta/forge/scripts/init-skill.py",)
 
 
 def test_an_untracked_test_file_does_not_count(repository: Path, write_skill: Callable[[str], Path]) -> None:
