@@ -16,13 +16,18 @@ own, at a point the user can read in one pass when they return.
 **If the user asks only to write or set a goal condition,** follow
 [When Only the Condition Is Wanted](#when-only-the-condition-is-wanted) instead of the handover, even if they stay.
 
-The user's request to keep going without them starts the handover below, not the run. The run starts once the goal
-loop is armed, or, on a harness with no goal loop, once the handover is done. After a compaction, read the run ledger,
-and the goal where the harness can read it back: an armed run goes straight to the run rules, and an unarmed one
-finishes the handover first. The list may arrive now, sit in a file they name, or be one
-settled earlier in the conversation. The list is the settled design, and each item is a
-confirmed draft. Build each item without drafting it first. When a plan governs the run, the list's items are its
-units. Run, unit, slice, and follow-up mean what `implementation-planning`'s Planning Terms define.
+The user's request to keep going without them starts the handover below, not the run.
+
+**Ask first, unless the user has already left.** Someone who says "I'm off in a few minutes" can still answer, so do the
+handover and end your turn with your questions. If the user says that they are gone or will not answer, never end the
+turn with a question. Prepare the run without them, park each open conflict, and start.
+
+The run starts once the goal loop is armed, or, on a harness with no goal loop, once the handover is done. After a
+compaction, read the run ledger, and the goal where the harness can read it back: an armed run goes straight to the run
+rules, and an unarmed one finishes the handover first. The list may arrive now, sit in a file they name, or be one
+settled earlier in the conversation. The list is the settled design, and each item is a confirmed draft. Build each item
+without drafting it first. When a plan governs the run, the list's items are its units. Run, unit, slice, and follow-up
+mean what `implementation-planning`'s Planning Terms define.
 
 ## Write the Goal Condition
 
@@ -53,7 +58,8 @@ Weak: "Make the importer robust, and don't break anything else." No output can s
 nothing ends a run that can only wait.
 
 **If a spec, a design, or a plan governs the work,** add a conformance review to the closing evidence, because passing
-tests or a review for bugs do not show that the document was followed:
+tests or a review for bugs do not show that the document was followed. A plain task list is not such a document, so it
+needs no conformance review.
 
 - Give the review to a fresh subagent where the harness has them. Its brief names each governing document with its
   revision, and the delivered change. Use the `conformance-review` skill where it is available. If the plan lets one
@@ -174,6 +180,8 @@ These are the run rules. Copy them into the run ledger in step 1.
   its plan, and the ledgers. A question they settle is answered.
 - **Make reversible calls yourself.** Record each judgement call in the run ledger with its reason and how to undo
   it, and in the commit message of the change it shapes.
+- **Build what the item asks for, and no more.** Fix what a review finds only if it breaks the item, a boundary, or a
+  document that governs the work. Put every other idea into the report.
 - **Park what only the user can answer.** Write the question in the run ledger with the options and your
   recommendation. Then take the next item that does not depend on it. Park the question instead of opening a
   question dialog, because nobody will answer it.
