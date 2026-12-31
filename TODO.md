@@ -138,6 +138,24 @@ Compare them on real documents: the `PRODUCT.md` files of [OpenSwarm](https://gi
 before the proposed rename of `writing-specs` to `spec-writing`. Closes when one skill owns both documents, and its
 description and that of `define-goals-and-targets` say where the line is. Raised 2026-12-31.
 
+### Look Closer at `writing-for-agents`
+
+Start this once the [reorganization](#finish-the-skill-reorganization) is finished and the new skills are deployed.
+
+`writing-for-agents` is a copy of
+[Matt Pocock's skill](https://github.com/mattpocock/skills/blob/main/skills/productivity/writing-for-agents/SKILL.md),
+and it is still close to the original, with some wording changed. Since then, the work on `skill-writing` has shown which
+style of writing makes agents do the intended task, with examples and test runs. A skill is an instruction to an agent,
+so I expect the same style to work for `AGENTS.md`, rules, and other instructions.
+
+Compare the skill with what we learned, and with "How to write the skill prose" and `references/writing-prose.md` in
+`skill-writing`. Look for advice that we now know to be wrong, unclear, or missing, and for places where the two skills
+disagree. Keep what has helped us, such as its advice on leading words. Then agree with me on what the skill should do
+before anyone writes. If its name changes, choose it in the same work.
+
+Closes when the skill holds what we know to work, agrees with `skill-writing`, and I have accepted it. Raised
+2027-01-01.
+
 ### Rework `writing-specs`
 
 The specs that `writing-specs` produces go in the right general direction, but the skill still needs a lot of rework.
