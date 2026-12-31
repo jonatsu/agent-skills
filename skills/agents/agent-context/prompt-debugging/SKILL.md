@@ -1,6 +1,6 @@
 ---
 name: prompt-debugging
-description: Debug and repair an existing LLM prompt from observed failures using controlled fixtures, traces, and regression runs. Use when a prompt produces wrong, inconsistent, over-cautious, over-compliant, malformed, or costly output, or when comparing prompt revisions; not for writing or improving a prompt without recorded failures (writing-prompts), repository instruction maintenance, or Agent Skill authoring.
+description: Debug and repair an existing LLM prompt from observed failures using controlled fixtures, traces, and regression runs. Use when a prompt produces wrong, inconsistent, over-cautious, over-compliant, malformed, or costly output, or when comparing prompt revisions; not for writing or improving a prompt without recorded failures (prompt-writing), repository instruction maintenance, or Agent Skill authoring.
 license: MIT
 metadata:
   author: Joonas Onatsu

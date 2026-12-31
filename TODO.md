@@ -17,24 +17,29 @@ deferred" in `archived/README.md` on the `archived` branch.
 local branch `before-skill-rework` and in Git history. What is known about the new skills so far, on 2026-12-31:
 
 - `skill-review` found planted flaws and asked first whether a skill is useful in all 8 test runs.
-- `skill-writing` shows no measurable gain on Sonnet 5.6, which passes nearly every check of the three cases without it.
-  On Haiku 5.5, one case went from 21 to 28 of 30 checks, when the request named the skill. Without the name, Haiku
+- `skill-writing` shows no gain on Sonnet 5.6 in three everyday cases, because it passes nearly every check without
+  the skill. It helped in two of three harder cases, three runs each: stopping at an idea that would hurt the user (3
+  of 3 against 0 of 3), and asking a person before an action that cannot be undone (3 of 3 against 1 of 3).
+- On Haiku 5.5, one case went from 21 to 28 of 30 checks, when the request named the skill. Without the name, Haiku
   never loaded it in six runs.
+- With and without the skill, Sonnet changed another skill without asking, in 3 of 3 runs where nobody could answer.
+  `skill-writing` does not say what to do then.
 - Nobody has tried a large edit of an existing skill with `skill-writing`, or a doubtful gain, an expired trap, or a
   partly useful skill with `skill-review`.
 
 Record what goes wrong in real use here, and repair one cause at a time. Better cases come from real sessions: start
 with [our own cases that are worth reusing](docs/research/2026-12-29-testing-agent-skills/our-cases.md) and the
-[recovered cases](docs/evaluations/2026-12-29-recovered-eval-cases/README.md). Try each one without the skill first, and
-rewrite anything from a private session.
+[recovered cases](docs/evaluations/2026-12-29-recovered-eval-cases/README.md). Try each one without the skill first,
+and rewrite anything from a private session.
 
 `skill-writing` may use too many plain words. Clear explanations help with complex tasks, but where a misunderstanding
 costs little, an instruction can be shorter and use a leading word. Let a clean run judge both skills with
 `writing-for-agents`, and take only what improves them.
 
-The record of [skill detail and clean headless runs](docs/evaluations/2026-12-28-skill-detail-and-clean-runs/README.md)
-holds the commands for clean runs and the next test for global instructions. Closes when I have used both skills for
-real work and the open points above are tested or dropped. Raised 2026-12-28.
+The record of [skill detail and clean headless
+runs](docs/evaluations/2026-12-28-skill-detail-and-clean-runs/README.md) holds the commands for clean runs and the
+next test for global instructions. Closes when I have used both skills for real work and the open points above are
+tested or dropped. Raised 2026-12-28.
 
 ## Turn the Way These Skills Are Made Into a Skill
 
@@ -122,28 +127,21 @@ designing, planning, drafting, or deciding. The fork has drifted from that, so c
 
 Closes when the skill has its old name, states that intent, and holds only additions that support it. Raised 2026-12-28.
 
-### Rework `writing-prompts` With Tested Briefs
+### Test Briefs on Weaker Models
 
-I wrote this skill mostly for prompts to subagents, which usually run on weaker models than the agent that writes the
-prompt. The work on the new writing and review skills has since given us briefs in several versions, with a record of
-what each version changed and what came out. They are the best material for this refactor. I keep them outside this
-repository, together with the other working notes of that task.
-
-What they show so far, on 2026-12-30, with strong models only:
+`prompt-writing` replaced `writing-prompts` on 2026-12-31. I wrote the old one mostly for prompts to subagents, which
+usually run on weaker models than the agent that writes the prompt. A brief that works for a strong model can fail for
+a weaker one, and what we know comes from strong models:
 
 - One text had passed two long reviews, with requirements and rules to check. I then found 13 more flaws in it. Two
   readers with a short brief, which asked only where they stopped and what they missed, found 6 of the 13.
-- The long review briefs asked for proof of harm and ruled out matters of taste. A reviewer who noticed a clumsy passage
-  had no place to report it. So a brief also decides what its receiver keeps quiet about.
-- This was no controlled comparison. The two kinds of brief asked for different things, and nobody ran both on a weaker
-  model.
+- The long review briefs asked for proof of harm and ruled out matters of taste. A reviewer who noticed a clumsy
+  passage had no place to report it. So a brief also decides what its receiver keeps quiet about.
 
-A brief that works for a strong model can fail for a weaker one. So the refactor needs A/B tests: the same task and
-files, two versions of the brief that differ in one point, on the models that subagents really use, with a strong model
-as the comparison. Agree on the number of runs before they start.
-
-This closes when the reworked skill is in place, and its main advice for briefs to weaker models rests on such a test or
-is marked as untested.
+Test this with A/B runs: the same task and files, two versions of the brief that differ in one point, on the models
+that subagents really use, with a strong model as the comparison. Agree on the number of runs before they start.
+Closes when the main advice for weaker models in `prompt-writing` rests on such a test or is marked as untested.
+Raised 2026-12-28.
 
 ## Finish the Skill Reorganization
 

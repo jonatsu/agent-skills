@@ -1,8 +1,8 @@
 ---
 name: dispatching-subagents
-description: Orchestrate delegated work as independent subagent lanes and act on what each returns. Use before dispatching several subagents at once or one substantial task, when a subagent returns blocked, needing context, or with concerns, or when sending review findings back for a fix. Not for writing the brief (writing-prompts) or isolating checkouts (using-git-worktrees).
+description: Orchestrate delegated work as independent subagent lanes and act on what each returns. Use before dispatching several subagents at once or one substantial task, when a subagent returns blocked, needing context, or with concerns, or when sending review findings back for a fix. Not for writing the brief (prompt-writing) or isolating checkouts (using-git-worktrees).
 license: MIT
-compatibility: Requires the writing-prompts skill, which writes each lane's brief, and the using-git-worktrees skill when editing lanes get their own worktrees.
+compatibility: Requires the prompt-writing skill, which writes each lane's brief, and the using-git-worktrees skill when editing lanes get their own worktrees.
 metadata:
   author: Joonas Onatsu
 ---
@@ -11,8 +11,8 @@ metadata:
 
 Run delegated work as **lanes**: one subagent, one bounded task, one boundary no other lane crosses. You keep the
 decisions, the reviews, and the integration; each lane gets work it can finish without them. Whether to delegate
-at all, and at which tier, is settled before this skill starts. The brief each lane receives is `writing-prompts`'
-job; load it before writing one.
+at all, and at which tier, is settled before this skill starts. The brief each lane receives is the job of
+`prompt-writing`; load it before writing one.
 
 ## Split the Work
 
@@ -32,8 +32,8 @@ one cannot change another.
   check. A lookup whose target you already know, or a handful of tool calls, stays with you.
 
 Keep formatters, generators, and hooks you run from your own tree off the files a lane is editing, because they
-rewrite the lane's work underneath it. The files each lane owns go in its brief, under `writing-prompts`'
-ownership item.
+rewrite the lane's work underneath it. The brief of each lane names the files that it owns, and tells it to leave all
+others alone.
 
 The split is done when every lane has a boundary no other lane crosses, every delegated task sits in exactly one
 lane, and every task you keep is one the overhead test kept.

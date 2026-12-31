@@ -1,6 +1,9 @@
 ---
 name: prompt-writing
 description: "Writes and improves prompts that another model or agent carries out without having seen the conversation. Use when the user asks to write, draft, fix, or improve a prompt or a brief for an AI model or agent, and before you hand part of your own work to a subagent or another agent program, or send such a prompt again. Not for system prompts, skills, instruction files such as AGENTS.md, handing over a whole session, splitting work among agents, or finding out from recorded runs why a prompt keeps failing."
+license: MIT
+metadata:
+  author: Joonas Onatsu
 ---
 
 # Write or improve a prompt

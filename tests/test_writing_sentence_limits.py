@@ -17,7 +17,6 @@ CANONICAL = ("plain-language-writing", "SKILL.md")
 COPIES = (
     ("documentation-architecture", "references/writing-rules.md"),
     ("agents-context-docs", "SKILL.md"),
-    ("writing-prompts", "SKILL.md"),
     ("session-handoff", "SKILL.md"),
 )
 # A sentence limit as the skills state it: the canonical table's "**20 words per sentence**", and the copies'
