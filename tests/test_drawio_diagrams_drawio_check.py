@@ -453,7 +453,7 @@ class DecodeCapTests(DrawioCheckTestCase):
     def run_with_limits(self, limits: str, path: Path) -> subprocess.CompletedProcess[str]:
         wrapper = self.write("lowered-cap.py", LOWERED_CAP_WRAPPER)
         return subprocess.run(
-            [sys.executable, "-I", str(wrapper), str(SCRIPT), limits, "check", str(path)],
+            [sys.executable, "-I", "-B", str(wrapper), str(SCRIPT), limits, "check", str(path)],
             check=False,
             capture_output=True,
             text=True,

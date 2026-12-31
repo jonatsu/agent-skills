@@ -95,10 +95,12 @@ repos:
   - repo: https://github.com/astral-sh/ruff-pre-commit
     rev: 9026c9127e153371d7a78dfcb0c45ae2046a3d10 # frozen: v0.17.6
     hooks:
+      # Without --cache-dir, Ruff leaves a cache beside every pyproject.toml, also in the skills' eval fixtures.
       - id: ruff-check
-        args: ["--fix", "--exit-non-zero-on-fix"]
+        args: ["--fix", "--exit-non-zero-on-fix", "--cache-dir=.ruff_cache"]
       # Python files only: skill code blocks are fragments and verbatim upstream quotes, which formatting breaks.
       - id: ruff-format
+        args: ["--cache-dir=.ruff_cache"]
         types_or: [python, pyi, jupyter]
   - repo: local
     hooks:

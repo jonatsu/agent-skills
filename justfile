@@ -2,6 +2,9 @@
 
 uv := 'uv run --frozen'
 
+# Keeps Python's __pycache__ folders out of the skills, whose scripts the tests import.
+export PYTHONPYCACHEPREFIX := justfile_directory() / ".cache/pycache"
+
 # Every check and test; run before calling work done.
 check: secrets hooks test
 
