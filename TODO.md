@@ -138,6 +138,16 @@ Compare them on real documents: the `PRODUCT.md` files of [OpenSwarm](https://gi
 before the proposed rename of `writing-specs` to `spec-writing`. Closes when one skill owns both documents, and its
 description and that of `define-goals-and-targets` say where the line is. Raised 2026-12-31.
 
+### Rework `writing-specs`
+
+The specs that `writing-specs` produces go in the right general direction, but the skill still needs a lot of rework.
+What exactly goes wrong is not written down yet. Before any rewriting, collect it with me from specs that the skill has
+produced, and agree on a short description of the skill's job. That description depends on
+[which skill writes product and project requirements](#decide-which-skill-writes-product-and-project-requirements), so
+settle that first. The rename to `spec-writing` waits for both.
+
+Closes when I have used the reworked skill for a real spec and accept the result. Raised 2026-12-31.
+
 ### Test Briefs on Weaker Models
 
 `prompt-writing` replaced `writing-prompts` on 2026-12-31. I wrote the old one mostly for prompts to subagents, which
