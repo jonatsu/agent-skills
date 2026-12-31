@@ -11,7 +11,7 @@ metadata:
 
 Using more than one core: choosing threads or processes, paying the overhead knowingly, and the failure modes
 that only appear once work crosses a process boundary. Work built on asyncio, including handing a blocking call
-off a running event loop, is `python-async-patterns`.
+off a running event loop, is `python-async`.
 
 ## Respect Project Conventions
 
@@ -51,7 +51,7 @@ pure-Python arithmetic ran 1.01x faster on threads and 3.70x on processes, while
 | -- | -- |
 | CPU-bound Python: loops, parsing, `scipy` solves | `ProcessPoolExecutor` |
 | Blocking I/O with a synchronous library | `ThreadPoolExecutor` |
-| Blocking I/O, many concurrent operations, async library | asyncio: `python-async-patterns` |
+| Blocking I/O, many concurrent operations, async library | asyncio: `python-async` |
 | CPU-bound inside native code that releases the GIL | `ThreadPoolExecutor`; measure, do not assume |
 | Too big for one machine, or a real task graph | Dask or Ray |
 

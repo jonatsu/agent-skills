@@ -1,6 +1,6 @@
 ---
 name: docs-code-sample-standards
-description: "Write the policy every code sample in documentation must meet, audit an existing sample corpus against it, and decide how samples are tested and kept working. Use to write a code sample policy, to audit the snippets in a docs set, to decide whether a sample is tested in CI, when samples no longer work after an API or SDK change, or when credentials or unsafe commands may have leaked into code blocks. Not for a quickstart page (writing-developer-quickstarts), a tutorial or how-to (writing-documentation), where content lives across a docs site (documentation-architecture), a docs set's structure and coverage (docs-structure-audit), docs for coding agents (agents-context-docs), or reviewing product source (change-review)."
+description: "Write the policy every code sample in documentation must meet, audit an existing sample corpus against it, and decide how samples are tested and kept working. Use to write a code sample policy, to audit the snippets in a docs set, to decide whether a sample is tested in CI, when samples no longer work after an API or SDK change, or when credentials or unsafe commands may have leaked into code blocks. Not for a quickstart page (developer-quickstart-writing), a tutorial or how-to (documentation-writing), where content lives across a docs site (documentation-architecture), a docs set's structure and coverage (docs-structure-audit), docs for coding agents (agent-context-files), or reviewing product source (code-change-review)."
 license: MIT
 compatibility: The bundled inventory script needs Python 3.11 or later and runs with uv; the rest needs no tools.
 metadata:
@@ -19,12 +19,12 @@ owner, not as decoration inside a page.
 
 Confirm the task is about the sample corpus before you start. Route elsewhere when the task is:
 
-- one zero-to-first-success page: `writing-developer-quickstarts`;
-- a tutorial or how-to guide, rather than the samples inside it: `writing-documentation`;
+- one zero-to-first-success page: `developer-quickstart-writing`;
+- a tutorial or how-to guide, rather than the samples inside it: `documentation-writing`;
 - where content lives across a docs site: `documentation-architecture`;
 - the structure and coverage of a whole docs set: `docs-structure-audit`;
-- documentation whose reader is a coding agent: `agents-context-docs`;
-- a review of the product's own source, not a published sample: `change-review`.
+- documentation whose reader is a coding agent: `agent-context-files`;
+- a review of the product's own source, not a published sample: `code-change-review`.
 
 ## Start
 

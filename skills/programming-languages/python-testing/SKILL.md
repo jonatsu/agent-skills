@@ -14,7 +14,7 @@ answers "how do I express this test", not "what should we test".
 
 **Strategy belongs elsewhere.** What to test, at which level, and whether coverage is adequate is
 `test-engineering`. Writing a failing test before the code is `test-driven-development`. Project and dependency
-setup is `python-project-management`. This skill assumes the decision to write a test has been made.
+setup is `python-project-tooling`. This skill assumes the decision to write a test has been made.
 
 ## Respect Project Conventions
 
@@ -66,7 +66,7 @@ rest.
 
 Prefer tests through public behavior. Direct tests of complex internal logic are appropriate when they isolate
 meaningful edge cases without excessive setup. Do not delete a branch merely because current public-interface tests do
-not reach it. If extraction improves cohesion, use `python-architecture` to define a focused internal interface.
+not reach it. If extraction improves cohesion, use `python-code-organization` to define a focused internal interface.
 
 ## Fixtures
 

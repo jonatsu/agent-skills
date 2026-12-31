@@ -35,7 +35,7 @@ owns the product.
 | -- | -- |
 | Configure a control, and prove on the artefact that it took effect | **yocto-security-hardening** |
 | Which known vulnerabilities affect this image; SBOM; VEX; CVE release gate | **yocto-vulnerability-management** |
-| BitBake mechanics, recipes, `.bbappend`, licence obligations | **yocto-openembedded-development** |
+| BitBake mechanics, recipes, `.bbappend`, licence obligations | **yocto-development** |
 | U-Boot verified boot and FIT verification | **u-boot-development** |
 | Runtime kernel, driver or OTA behaviour on a booted board | **embedded-linux-bringup** |
 

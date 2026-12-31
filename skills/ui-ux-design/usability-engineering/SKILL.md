@@ -1,6 +1,6 @@
 ---
 name: usability-engineering
-description: Design, evaluate, and review the usability of any interface people operate, from GUIs, web and mobile apps to voice interfaces, device panels, and other human-machine interfaces, using established principles and methods such as heuristic evaluation and cognitive walkthroughs. Use when designing an interface, flow, or device panel so it is easy to learn and use from the start; when judging whether an existing one is; when finding usability problems in a design or change; or when planning a usability evaluation. Use cli-ui-ux for command-line tools and accessibility-engineering for WCAG and other accessibility requirements.
+description: Design, evaluate, and review the usability of any interface people operate, from GUIs, web and mobile apps to voice interfaces, device panels, and other human-machine interfaces, using established principles and methods such as heuristic evaluation and cognitive walkthroughs. Use when designing an interface, flow, or device panel so it is easy to learn and use from the start; when judging whether an existing one is; when finding usability problems in a design or change; or when planning a usability evaluation. Use cli-ux-design for command-line tools and accessibility-engineering for WCAG and other accessibility requirements.
 license: MIT
 metadata:
   author: Joonas Onatsu
@@ -17,7 +17,7 @@ and context.
 ## Which Guidance Applies
 
 When a skill exists for the medium, load it and follow it, because its conventions are more specific. For a
-command-line tool or a project's task commands, that is `cli-ui-ux`. Use this skill only for what such a skill
+command-line tool or a project's task commands, that is `cli-ux-design`. Use this skill only for what such a skill
 leaves open, and say which skill your report follows.
 
 A usability review does not cover accessibility conformance, such as WCAG. Where the interface has public or

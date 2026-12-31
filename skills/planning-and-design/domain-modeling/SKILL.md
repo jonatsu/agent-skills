@@ -60,5 +60,5 @@ glossary to carry conflicting definitions. The multi-context layout is in
 ## Recording a decision
 
 When the modeling produces a genuine decision (a boundary, an integration pattern between contexts, a deliberate
-deviation), record it as a decision record, not in the glossary. `writing-documentation` owns the gate for writing
+deviation), record it as a decision record, not in the glossary. `documentation-writing` owns the gate for writing
 one and its forms.

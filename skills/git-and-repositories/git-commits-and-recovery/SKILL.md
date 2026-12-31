@@ -1,6 +1,6 @@
 ---
 name: git-commits-and-recovery
-description: Commit, push, rewrite, and recover Git work without losing uncommitted or unrelated changes. Use when staging or committing, writing a commit message, pushing, resolving merge conflicts, managing branches or stashes, amending, rebasing, or resetting, recovering lost commits or branches, or when a commit hook or signature misbehaves. Not for history questions (git-history-investigation), worktrees (using-git-worktrees), or GitHub pull requests and API work (github-ops).
+description: Commit, push, rewrite, and recover Git work without losing uncommitted or unrelated changes. Use when staging or committing, writing a commit message, pushing, resolving merge conflicts, managing branches or stashes, amending, rebasing, or resetting, recovering lost commits or branches, or when a commit hook or signature misbehaves. Not for history questions (git-history-investigation), worktrees (git-worktrees), or GitHub pull requests and API work (github-ops).
 license: MIT
 compatibility: Requires Git. Force-push protection with --force-if-includes requires Git 2.30 or newer.
 metadata:
@@ -53,7 +53,7 @@ Assume unrecognized changes belong to another contributor. Commit only changes y
 - After committing, inspect the recorded commit and report every remaining dirty path.
 
 When independent lanes need different branches or checkouts, isolate them in linked worktrees with the
-`using-git-worktrees` skill. The shared stash gives no automatic concurrency isolation.
+`git-worktrees` skill. The shared stash gives no automatic concurrency isolation.
 
 ## Branches
 

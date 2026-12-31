@@ -2,7 +2,7 @@
 name: technical-design
 description: Design how a bounded system or change, such as software, a network, a hardware setup, or an operational process, should realize an accepted spec or request, and write its design document, before implementation planning. Use for architecture, interfaces, state and data flow, failure handling, compatibility, migration, rollout, or rollback decisions, and for writing or revising a design document or arc42 design; not for ideation, writing specs, task sequencing, sizing or quality targets alone (system-design), or reviewing a settled design (architecture-review).
 license: MIT AND CC-BY-SA-4.0
-compatibility: Requires the writing-documentation and plain-language-writing skills, which shape the design document and its sentences.
+compatibility: Requires the documentation-writing and plain-language-writing skills, which shape the design document and its sentences.
 metadata:
   author: Joonas Onatsu
 ---
@@ -155,9 +155,9 @@ System". For a change that touches none of these, say so in one sentence in the 
 Qualities that are not about load, such as being easy to change, extend, adapt, or use, come from the project's
 quality bar. When the design changes the project's structure, interfaces, extension points, or setup, list in the
 design basis the bar's checks it must keep passing. When the project records neither a bar nor a decision to go
-without one, load `project-quality` and propose a bar first; without it, name the qualities the design must protect
-and a check for each. The step is done when the design basis lists those checks, or says in one sentence why none
-apply.
+without one, load `project-quality-review` and propose a bar first; without it, name the qualities the design must
+protect and a check for each. The step is done when the design basis lists those checks, or says in one sentence why
+none apply.
 
 The step is done when every quality target has a measure and the load it holds at, every estimate input is
 marked measured or assumed, and every single point of failure is removed or accepted by its owner.
@@ -232,9 +232,9 @@ answer has moved into the design or the code.
 ## Write for the Reader
 
 A design is read by implementers, reviewers, and later maintainers who were not in the conversation that produced it.
-Write it with `writing-documentation`, and finish with the `plain-language-writing` reader-ready pass before the handoff.
-The bar has two parts. A first-time reader could re-derive the implementation from the documents alone. Once the design
-is reviewed, any working note behind it is deletable without losing anything an implementer needs.
+Write it with `documentation-writing`, and finish with the `plain-language-writing` reader-ready pass before the
+handoff. The bar has two parts. A first-time reader could re-derive the implementation from the documents alone. Once
+the design is reviewed, any working note behind it is deletable without losing anything an implementer needs.
 
 Orient the reader before introducing detail. Show the structure, explain its important relationships and rationale,
 then describe selected internals. Explain each concept, mechanism, and component where the design first relies on it,

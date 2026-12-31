@@ -1,6 +1,6 @@
 ---
 name: firmware-security-testing
-description: "Conduct a firmware security assessment with OWASP's Firmware Security Testing Methodology (FSTM), stage by stage: reconnaissance, obtaining and extracting firmware, analyzing a raw image and its filesystem, emulation, dynamic and runtime analysis, and exploitation of executables. Use when assessing or pentesting embedded or IoT device firmware end to end, planning which FSTM stage comes next, going from a firmware dump to an extracted filesystem, hunting hardcoded credentials or insecure boot in extracted contents, or turning a suspected memory-corruption bug into a proof of concept. For selecting the next experiment in an open-ended reverse-engineering investigation or tracking evidence across tools, use reverse-engineering-methodology; for deep single-tool operation, the matching tool skill."
+description: "Conduct a firmware security assessment with OWASP's Firmware Security Testing Methodology (FSTM), stage by stage: reconnaissance, obtaining and extracting firmware, analyzing a raw image and its filesystem, emulation, dynamic and runtime analysis, and exploitation of executables. Use when assessing or pentesting embedded or IoT device firmware end to end, planning which FSTM stage comes next, going from a firmware dump to an extracted filesystem, hunting hardcoded credentials or insecure boot in extracted contents, or turning a suspected memory-corruption bug into a proof of concept. For selecting the next experiment in an open-ended reverse-engineering investigation or tracking evidence across tools, use reverse-engineering-methods; for deep single-tool operation, the matching tool skill."
 license: MIT
 compatibility: Each stage's tools are optional routes whose prerequisites must be checked for the selected target and host. Early stages use open-source intelligence and common file-format and binary inspection tools; emulators, debuggers, hardware debug adapters, fuzzers, and exploitation tools apply only to the stages that reach them.
 metadata:
@@ -50,4 +50,4 @@ qemu-emulation for stage 6, gdb-debugging and the embedded-debugging skills for 
 in stages 7-8, and ghidra-firmware-analysis, radare2-firmware-analysis, or binary-analysis-patterns for the\
 disassembly those stages lean on. Those skills own tool operation; this skill owns the FSTM stage procedures.\
 For choosing the next experiment in an open-ended investigation or tracking evidence across tools,\
-reverse-engineering-methodology owns that process.
+reverse-engineering-methods owns that process.

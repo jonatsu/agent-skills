@@ -1,6 +1,6 @@
 ---
 name: python-style
-description: Write and review readable, idiomatic Python. Use for new Python code, style or conventions reviews, naming, docstrings, ordinary signature annotations, value types, datetime semantics, resource handling, or logging. Tool configuration belongs to python-project-management; detailed typing, validation, architecture, async, and testing have specialist skills.
+description: Write and review readable, idiomatic Python. Use for new Python code, style or conventions reviews, naming, docstrings, ordinary signature annotations, value types, datetime semantics, resource handling, or logging. Tool configuration belongs to python-project-tooling; detailed typing, validation, architecture, async, and testing have specialist skills.
 license: MIT
 metadata:
   author: Joonas Onatsu
@@ -14,11 +14,11 @@ specialist. Load the specialist when the task reaches its subject:
 
 | Subject | Skill |
 | -- | -- |
-| Tool configuration, dependencies, and HTTP or CLI library choices | `python-project-management` |
+| Tool configuration, dependencies, and HTTP or CLI library choices | `python-project-tooling` |
 | Annotation interfaces and type-checker problems | `python-typing` |
 | Boundary validation, exception design, and translation | `python-error-handling` |
-| Module layout, package boundaries, and import direction | `python-architecture` |
-| Asynchronous code and asynchronous resource lifetimes | `python-async-patterns` |
+| Module layout, package boundaries, and import direction | `python-code-organization` |
+| Asynchronous code and asynchronous resource lifetimes | `python-async` |
 | Parallel CPU work with threads, processes, or joblib | `python-parallelism` |
 | Tests and test configuration | `python-testing` |
 

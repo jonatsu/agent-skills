@@ -2,7 +2,7 @@
 
 For deciding whether an operation is safe, use the ladder in
 [history-changing-operations.md](history-changing-operations.md) instead. For a removed, refused, or stale
-worktree, use the `using-git-worktrees` skill.
+worktree, use the `git-worktrees` skill.
 
 - [First move, always](#first-move-always)
 - [Missing Git LFS payload](#missing-git-lfs-payload)

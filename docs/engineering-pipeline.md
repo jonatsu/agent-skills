@@ -72,7 +72,7 @@ instead of guessing forward.
 | Plan | The work in dependency order, each unit with its verification and review | `implementation-planning` | Build, conformance review |
 | Run goal | When an unattended run is finished, and the evidence that proves it | `autopilot-run` | The harness goal loop |
 | Code | The change itself, landed as small verified commits | `incremental-implementation` | Unit review, conformance review |
-| Conformance report | Whether the code matches the spec, design, and plan, with every mismatch | `conformance-review` | Closes the work, or sends it back |
+| Conformance report | Whether the code matches the spec, design, and plan, with every mismatch | `spec-conformance-review` | Closes the work, or sends it back |
 
 ```mermaid
 flowchart TD
@@ -86,7 +86,7 @@ flowchart TD
     plan --> goal[Run goal<br/>autopilot-run]
     plan -->|attended run| code
     goal --> code[Code<br/>incremental-implementation]
-    code --> report[Conformance report<br/>conformance-review]
+    code --> report[Conformance report<br/>spec-conformance-review]
     report --> done([Verified work, merged when authorized])
 
     report -.->|mismatch in the code| code
@@ -125,7 +125,7 @@ where the repository's convention puts it; without one, the agent proposes `docs
 
 **Project goals.** `define-goals-and-targets` agrees with the user what the whole project should reach: its goals and why
 they matter, the targets that show progress, the constraints every change must respect, and who decides a change. A
-quality bar from `project-quality` can be one of the constraints. They sit above the
+quality bar from `project-quality-review` can be one of the constraints. They sit above the
 chain rather than in it: every later document must stay inside them, and they can be written for a new project or added
 to an existing one at any time without running the stages again. The user chooses where they live, and `AGENTS.md`
 points to them so every session loads them.
@@ -171,7 +171,7 @@ on a task list, the skill also covers the handover before the user leaves and th
 **Code.** `incremental-implementation` lands one verified slice at a time, test-first through
 `test-driven-development` where a focused test can state the result, keeping every commit green and reversible.
 
-**Conformance report.** `conformance-review` compares the delivered work with the spec, design, and plan,
+**Conformance report.** `spec-conformance-review` compares the delivered work with the spec, design, and plan,
 classifies each mismatch by cause, and sends it to the owner: a code defect back to implementation, a gap in a
 document back to the skill that writes it. It supplements code, security, and test review; it replaces none of
 them.
@@ -182,24 +182,24 @@ The plan names an independent review after each substantive unit and at final in
 that reviewer in its own way, as a subagent or a separate session. A review skill the implementer runs in its own
 session is a self-review: it fills an independent gate only where the plan allows a documented self-review for that
 unit, as `implementation-planning` does for small, low-impact changes.
-Whichever supplies it, `change-review` holds the method a correctness reviewer applies.
+Whichever supplies it, `code-change-review` holds the method a correctness reviewer applies.
 
 ## Skills used at any stage
 
 - `clarifying-interview` reaches a shared understanding of a plan, design, problem, or decision, one question at a time.
   The design stage uses it as its pressure test.
 - `domain-modeling` settles terms while a spec or design is still moving, and keeps the glossary current.
-- `discovery-questionnaire` turns a decision the user cannot answer alone into questions for whoever can.
+- `stakeholder-questionnaire` turns a decision the user cannot answer alone into questions for whoever can.
 - `test-driven-development` and `test-engineering` supply the tests: the first inside each code slice, the second for
   test strategy, regression tests, and proof that a change is really done.
-- `systematic-debugging` finds the root cause when a failure's cause is unclear.
+- `root-cause-analysis` finds the root cause when a failure's cause is unclear.
 - `security-review` joins review when a change touches a trust boundary or the plan's risk calls for it.
 - `architecture-review` judges a design before it is built, or an existing architecture, against its requirements.
-- `project-quality` sets a project's quality bar at its start, which the goals, design, and final gate then carry,
-  and later reviews and refreshes the project as a whole against it.
+- `project-quality-review` sets a project's quality bar at its start, which the goals, design, and final gate then
+  carry, and later reviews and refreshes the project as a whole against it.
 - `plan-review` reviews a plan before it is built, from its basis to whether its implementer can carry it out.
-- `writing-documentation` shapes any document above for its reader.
-- `session-handoff`, `work-tracking-docs`, `dispatching-subagents`, and `prompt-writing` carry the work across
+- `documentation-writing` shapes any document above for its reader.
+- `session-handoff`, `repo-work-tracking`, `subagent-delegation`, and `prompt-writing` carry the work across
   sessions and lanes. No harness passes a goal to a subagent, so a brief restates the criteria its lane owns.
 
 ## Entry points
@@ -207,7 +207,7 @@ Whichever supplies it, `change-review` holds the method a correctness reviewer a
 The pipeline has more than one door. A new product idea starts at the idea draft. A request whose behavior is
 already clear starts at the design, or at the plan when it follows an existing convention, which then serves as
 the design. Such a small change may close with one independent review that gives both the correctness and the
-conformance conclusion, against the accepted request. A bug starts with `systematic-debugging`, then
+conformance conclusion, against the accepted request. A bug starts with `root-cause-analysis`, then
 `test-driven-development` for the failing test, and then code for the fix. A request for goal-backed or autopilot
 work starts at the goal, which sends it back to whichever earlier document is missing. A project with no stated
 direction, new or old, starts at the project goals.

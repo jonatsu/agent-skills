@@ -91,6 +91,6 @@ be published by a company that sells related products. Read the repository's own
 
 - Post-quantum crypto and FIPS-validated crypto have no upstream answer; both are pointer-depth in this skill.
   `meta-wolfssl` is the FIPS-capable option and carries a GPL-2.0/commercial split whose licence consequences
-  belong with `yocto-openembedded-development`'s licence material.
+  belong with `yocto-development`'s licence material.
 - Static analysis has no upstream answer either.
 - CVE monitoring, SBOM production and post-ship re-analysis belong to vulnerability management, not here.

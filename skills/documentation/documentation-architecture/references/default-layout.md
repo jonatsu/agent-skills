@@ -38,7 +38,7 @@ This tree illustrates homes for kinds of material a larger repository may alread
 ```text
 AGENTS.md                  # the always-loaded file: rules + routing index; CLAUDE.md symlinks to it, or the reverse
 README.md                  # humans: purpose first, and the project goals until they outgrow a section
-TODO.md                    # open-work ledger, created once the user agrees; `work-tracking-docs` owns what it holds
+TODO.md                    # open-work ledger, created once the user agrees; `repo-work-tracking` owns what it holds
 BACKLOG.md                 # wanted work nothing depends on yet, once it outgrows a TODO.md section
 docs/
   README.md                # the hub, once the always-loaded file would route to several documents here
@@ -120,7 +120,7 @@ the project has no convention for that material. Where a folder needs an index, 
   model that a reader needs to understand before changing it. One subject per file, named for the subject. Record
   what each non-obvious fact was verified against, and update the file in the same change as the code it describes.
 - **Reference, `docs/<interface>-reference.md`: what exactly are the options, fields, or commands?** Lookup
-  material for one interface, generated from its source where the project can. `writing-documentation`'s interface
+  material for one interface, generated from its source where the project can. `documentation-writing`'s interface
   reference says what each item holds.
 - **How-to, `docs/<task>.md`: what are the steps to do this again?** The commands for a task that recurs, such as
   deploying, rotating a secret, restoring a backup, or releasing. Write numbered steps, each with its command and the

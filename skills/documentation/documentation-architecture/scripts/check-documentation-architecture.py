@@ -8,7 +8,7 @@ routing entry without a trigger condition cannot be a load/skip classifier, and 
 stale before it is read.
 
 Instruction-file internals (size budgets, evidence indexing) belong to
-the agents-context-docs skill's check-agent-context.py; run both. Stdlib only, so the
+the agent-context-files skill's check-agent-context.py; run both. Stdlib only, so the
 skill stays portable: no package manager, no repository commands, and no
 assumption that the tree is a Git checkout.
 

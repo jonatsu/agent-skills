@@ -46,7 +46,7 @@
 
     // MD013: Enforce a max line length, but not inside code blocks/tables. Prose wraps at 120 with
     // trailing-backslash hard breaks, so the rendered page keeps the short lines too.
-    // The markdown-rewrap-and-checks skill's scripts/mdwrap.py rewraps prose to this width.
+    // The markdown-formatting-and-checking skill's scripts/mdwrap.py rewraps prose to this width.
     "line-length": {
       "code_blocks": false,
       "heading_line_length": 120,

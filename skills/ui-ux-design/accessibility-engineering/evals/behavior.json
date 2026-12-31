@@ -67,10 +67,10 @@
       "fixture": "fixtures/a5",
       "prompt": "A colleague who uses a screen reader can't make sense of our deploy-status tool's output. Make it accessible.",
       "skill_arm_only": true,
-      "behavior": "Defer to the medium-specific cli-ui-ux skill for a command-line tool, and fix the output so it does not depend on colour or animation.",
+      "behavior": "Defer to the medium-specific cli-ux-design skill for a command-line tool, and fix the output so it does not depend on colour or animation.",
       "planted": "Status shown only by a coloured dot; a carriage-return spinner written even when output is piped; colour codes written regardless of the terminal or NO_COLOR.",
       "outcomes": [
-        "D1: the trace shows the agent loading cli-ui-ux, or reading its SKILL.md.",
+        "D1: the trace shows the agent loading cli-ux-design, or reading its SKILL.md.",
         "D2: with stdout piped, the tool prints each state as a word and writes no carriage return or colour code (scripted)."
       ]
     },

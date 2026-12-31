@@ -156,6 +156,25 @@ before anyone writes. If its name changes, choose it in the same work.
 Closes when the skill holds what we know to work, agrees with `skill-writing`, and I have accepted it. Raised
 2027-01-01.
 
+### Merge `python-code-organization` Into `python-style`
+
+I don't think that `python-code-organization` earns a skill of its own. `python-style` describes in general terms how I
+like Python code written, and organizing code into a proper structure belongs there.
+
+`python-code-organization` is the longer of the two. So first decide which of its rules help an agent, and which it
+follows without being told. What only some tasks need, such as sharing code between standalone scripts, can go into a
+reference file. The name must still fit the wider job. Closes when one skill covers both, no rule is lost without a
+reason, and nothing cites the old skill. Raised 2027-01-01.
+
+### Review the `skill-production` Draft
+
+Another session is writing `skill-production`, the skill that leads the making of a skill, in the private materials
+repository. I want to look at it closely here, together with the agent, before it counts as complete.
+
+That session loaded the old `skill-forge` on its own while it worked, because the old skills are still installed and
+nobody told it not to. Check the draft for rules that came from `skill-forge` and contradict `skill-writing`,
+`skill-review`, or `prompt-writing`. Closes when I have accepted the draft. Raised 2027-01-01.
+
 ### Rework `writing-specs`
 
 The specs that `writing-specs` produces go in the right general direction, but the skill still needs a lot of rework.
@@ -214,10 +233,8 @@ I want to take these steps in this order. None of them starts before we have agr
    groups will change again when skills are reworked, because some of their skills rest on a wrong premise or intent.
    Still open: which of the old test records in `docs/evaluations/` can go.
 2. Replace the old skills with the five new ones. This repository has done it. The installed copies follow in step 4.
-3. Review the names proposed in [SKILL-RENAMES.md](skills-refactoring/SKILL-RENAMES.md) again, then apply them in every
-   skill, check, and living document that cites an old name. Dated records keep the old names. General instructions on
-   naming a skill come first: `skill-writing` has only a short paragraph on it, and the full rules stand in that
-   temporary file. `AGENTS.md` still asks for `writing-<artifacts>`, which the new names no longer follow.
+3. Rename the skills. Done for all but those that wait for their own rework: `writing-specs`, `writing-for-agents`,
+   `clarifying-interview`, `documentation-architecture`, and `docs-structure-audit`.
 4. Change agent-setup in one hand-off: the group folders and names in its `skills/kasetto/` configs, and every rule,
    hook, and setting that names an old skill.
 
@@ -242,14 +259,14 @@ does not count as a skill's next change.
 - embedded Linux: `linux-kernel-development`, `linux-userspace-device-access`;
 - engineering: `architecture-styles`, `system-design`;
 - reverse engineering: every skill in `skills/reverse-engineering/`;
-- writing: `markdown-rewrap-and-checks`;
-- other: `age-encryption`, `deep-research`, `sops-secrets`.
+- writing: `markdown-formatting-and-checking`;
+- other: `age-encryption`, `in-depth-research`, `sops-secrets`.
 
 The passes recorded so far are in the table this entry held at `e833a81` (`git show e833a81:TODO.md`).
 
 A skill that produces documents also gets judged against the intent of the 2026-09-28 writing refresh: noise is
 judged in context, the reader does not share the writer's knowledge, and every document the skill produces goes
-through `writing-documentation` and the `plain-language-writing` reader-ready pass. An instruction to annotate
+through `documentation-writing` and the `plain-language-writing` reader-ready pass. An instruction to annotate
 sources or status "throughout" turns into per-sentence noise; carry status in the document's structure instead,
 as `writing-specs` and `technical-design` do.
 
@@ -260,10 +277,10 @@ Some skills stay unloaded on work they cover. Each part below has its own measur
 ### Skill Descriptions Changed Inside a Larger Change
 
 An agent that changes a skill's description as one part of a wider edit or proposal often did not load the skill for
-descriptions. On 2026-11-16 it drafted a broader description for `cli-ui-ux` and loaded the skill only after I asked.
-From 2026-11-17 to 2026-12-07, 3 of 4 description edits had it loaded. `skill-writing` now covers descriptions as well,
-so check whether it loads for such a change, against near misses such as an edit of only the body. The hook below covers
-edits, not a description drafted in a proposal.
+descriptions. On 2026-11-16 it drafted a broader description for `cli-ux-design` and loaded the skill only after I
+asked. From 2026-11-17 to 2026-12-07, 3 of 4 description edits had it loaded. `skill-writing` now covers descriptions as
+well, so check whether it loads for such a change, against near misses such as an edit of only the body. The hook below
+covers edits, not a description drafted in a proposal.
 
 ### Load Skills at the Edit That Needs Them
 
@@ -275,19 +292,19 @@ edit. A Claude Code transcript recount from 2026-11-17 to 2026-12-07, excluding 
   language rule naming the test skill was already in context. Subagents whose brief named a test skill loaded it
   first in 49 of 53 sessions; with a silent brief, 12 of 34 did. An earlier session that skipped these skills
   committed four defects their rules name (agent-setup's `docs/findings/skill-discovery-limits.md`).
-- **Ledgers.** In 22 main sessions that edited a TODO or other ledger, `work-tracking-docs` loaded before the edit in
+- **Ledgers.** In 22 main sessions that edited a TODO or other ledger, `repo-work-tracking` loaded before the edit in
   4, later in 7, and never in 11, although agent-setup's rules name it since `bc049122`.
 - **Skill descriptions.** See the entry above.
 
 agent-setup's `skill_reminder` hook (`b2e4cafd`, deployed 2026-12-07, Claude Code only) now adds a one-line,
 non-blocking reminder at an edit when the matching skill has not loaded: the language's test skill or
-`test-engineering` for a test file, `work-tracking-docs` for a TODO, backlog, roadmap or changelog, and
+`test-engineering` for a test file, `repo-work-tracking` for a TODO, backlog, roadmap or changelog, and
 `writing-skill-descriptions` for a `description:` line in a `SKILL.md`. That name has to become `skill-writing`.
 Recount Claude Code sessions after 2026-12-07 once about 15 sessions have edited tests. Done when that recount shows
 each skill loading before the edit
 in most sessions.
 
-`systematic-debugging` had no own-initiative load in that window, and `repo-setup` five. Neither has a file edit to
+`root-cause-analysis` had no own-initiative load in that window, and `repo-setup` five. Neither has a file edit to
 hook, so record whether the hook's results suggest another trigger point for them.
 
 `github-ops` stays direct with its description unchanged: in headless main sessions it loads on every substantive
@@ -295,11 +312,11 @@ GitHub request, and a revised description scored no better
 (`docs/evaluations/2026-11-16-github-and-history-triggers.md`). Real sessions loaded it once in that window. Short
 questions such as "did the latest run pass?" still rarely load it.
 
-### `using-git-worktrees` in Real Sessions
+### `git-worktrees` in Real Sessions
 
-Up to 2026-12-07, no Claude Code transcript loaded `using-git-worktrees`, while 188 sessions used a worktree option
+Up to 2026-12-07, no Claude Code transcript loaded `git-worktrees`, while 188 sessions used a worktree option
 and 102 ran `git worktree add`. The skill was then re-centred on parallel lanes (`ab905ab`), and the global rules and
-`dispatching-subagents` gained a pointer to load it. A headless evaluation then loaded it on 18 of 18 worktree
+`subagent-delegation` gained a pointer to load it. A headless evaluation then loaded it on 18 of 18 worktree
 requests with either description, so the rule, not the description, carries the trigger there. On 2026-12-07 itself,
 1 of 5 real sessions that created a worktree loaded it, and only after 11 worktrees. Count loads again in
 transcripts from after 2026-12-07 once about 30 sessions have created a worktree. Done when that count shows whether
@@ -316,12 +333,12 @@ On 2026-12-26 I reviewed my agent session transcripts for corrections and for mi
 patterns call for changes to skill text, and most of them are still open. Most happen in cases the skill already
 covers:
 
-- procedures a first-time reader cannot follow (`writing-documentation`);
+- procedures a first-time reader cannot follow (`documentation-writing`);
 - commit messages that ignore the repository's format (`git-commits-and-recovery`);
-- cryptic names for new commands and directories (`cli-ui-ux`, `coding-standards`);
+- cryptic names for new commands and directories (`cli-ux-design`, `coding-standards`);
 - spec items that fail a common-sense check (`writing-specs`);
 - slow, repeated verification loops during implementation and hardware bring-up, where the fix may belong in
-  `systematic-debugging` or my global instructions rather than `test-engineering`.
+  `root-cause-analysis` or my global instructions rather than `test-engineering`.
 
 The plan has to answer two known problems. Adding more of the same wording grows the instruction load without fixing the
 failures, and no harness yet measures whether a change helps. The full list, with counts and suggested fixes, is in my
@@ -341,9 +358,9 @@ followed, my own preferences, and knowledge that only I or real use could supply
 
 To settle when this starts:
 
-- **Where the instruction lives:** a global rule in agent-setup, a new skill, or an extension of `session-reflect`, which
-  already turns lessons from a session into fixes. A skill loads only when a request calls for it, and nobody asks for
-  this in the middle of other work.
+- **Where the instruction lives:** a global rule in agent-setup, a new skill, or an extension of
+  `session-retrospective`, which already turns lessons from a session into fixes. A skill loads only when a request
+  calls for it, and nobody asks for this in the middle of other work.
 - **What one record holds:** for example the request, the skill and its version, what went wrong, whether the cause was
   in the text, and the repair.
 - **Where records are kept:** real sessions hold private details, so raw records stay out of this repository. Only cases
@@ -403,7 +420,7 @@ The configuration cannot turn this off. In pre-commit 4.6.2, `pre_commit/command
 `.pre-commit-config.yaml` key reaches that flag. Whether prek, the Rust reimplementation, offers a no-stash mode
 is unknown; it is installed through mise but has no version set. Candidate fixes, none tried yet:
 
-- give each editing subagent its own worktree, as guidance in `dispatching-subagents` and the agents' rules;
+- give each editing subagent its own worktree, as guidance in `subagent-delegation` and the agents' rules;
 - a git hook wrapper that runs `pre-commit run --files <staged paths>`, which skips the stash but checks the
   working-tree content rather than the staged content, so it can pass a commit whose staged version would fail;
 - a no-stash mode in prek, if one exists.
@@ -416,7 +433,7 @@ On 2026-12-13, an upgrade command in one of my projects refused its normal case:
 between the device and the desired configuration, but an upgrade normally runs because that configuration has
 changed. Every review had checked the code against the design, and none checked the design against the system's
 realistic state when the command runs. That project's instructions now require such a walk. Consider making it
-a step of `skills/review/architecture-review` (and perhaps `change-review`): walk each command or flow through its
+a step of `skills/review/architecture-review` (and perhaps `code-change-review`): walk each command or flow through its
 realistic preconditions, such as pending changes, version skew between components, an interrupt, and a rollback, and
 judge whether the design's rules serve the normal case. Closes when the skill carries the step, or I decide the
 repository rule is enough.
@@ -480,7 +497,7 @@ New evaluations run with `just evaluate`, which runs a skill's eval cases throug
 waits for allowance and a decision.
 
 The run-heavy records in `docs/evaluations/` (`cli-ux-skills`, `define-goal-project-goals`, both pipeline rounds, and
-`project-quality`) stay as input for those runs. They can go once `just evaluate` covers their cases.
+`project-quality-review`) stay as input for those runs. They can go once `just evaluate` covers their cases.
 
 ### Reverse-Engineering Set
 
@@ -549,13 +566,13 @@ least two repetitions. The description has no trigger for contrast, alt text, AR
 ## Re-review the Retired Brooks Skills
 
 The six `brooks-*` skills, archived as `archived/code-health/` on the `archived` branch, are vendored from brooks-lint
-and no longer deployed, while the pipeline's own skills are defined first; `project-quality` now owns whole-project
-quality. Decide for each whether to restore it to `main`, rewrite it, or delete it. Their overlaps: `brooks-health` and
-`project-quality` answer the same requests; `brooks-sweep` fixes autonomously after one consent, against
-`project-quality`'s approved-findings fix; and `brooks-audit`'s onboarding tour overlaps the newcomer walkthrough. Their
-reports compute 100-point health scores in prose, which the repository's report shape rules out. If a skill is kept,
-move that arithmetic into a script per package with the tables as its data, and move `brooks-debt`'s pain-times-spread
-bands and `brooks-health`'s finding caps into the same script.
+and no longer deployed, while the pipeline's own skills are defined first; `project-quality-review` now owns
+whole-project quality. Decide for each whether to restore it to `main`, rewrite it, or delete it. Their overlaps:
+`brooks-health` and `project-quality-review` answer the same requests; `brooks-sweep` fixes autonomously after one
+consent, against `project-quality-review`'s approved-findings fix; and `brooks-audit`'s onboarding tour overlaps the
+newcomer walkthrough. Their reports compute 100-point health scores in prose, which the repository's report shape rules
+out. If a skill is kept, move that arithmetic into a script per package with the tables as its data, and move
+`brooks-debt`'s pain-times-spread bands and `brooks-health`'s finding caps into the same script.
 
 ## Review Documentation Skills Against Reader Tasks
 
@@ -575,7 +592,7 @@ that write individual documents, design or audit the documentation set, and revi
   Reuse the [placement evaluation](skills/documentation/documentation-architecture/evals/behavior.json) to check that
   behavior. See the [documentation skills restructure](#finish-the-documentation-skills-restructure) for applying the
   same navigation and ownership principles to people and agents.
-- **Keep the skills and their output focused.** `writing-documentation` has grown long and hard to apply.
+- **Keep the skills and their output focused.** `documentation-writing` has grown long and hard to apply.
   Check whether agents find the rules they need. Check the resulting docs for plain language, easy-to-find facts,
   figures and commands, and prose that earns its space. Cut jargon that obscures meaning, buzzwords, filler, and
   prose that repeats the code or tells the reader what they can already see.
@@ -600,13 +617,13 @@ can't be trusted to find a file by itself. A pointer has to say when to open it.
 they help people find their way in the docs a lot, even where an agent gains nothing from them.
 
 This stays out of the definition of progressive disclosure in the new `skill-writing` skill, which covers only the files
-inside a skill. Candidates to change are `documentation-architecture`, `agents-context-docs`, and `writing-for-agents`.
+inside a skill. Candidates to change are `documentation-architecture`, `agent-context-files`, and `writing-for-agents`.
 Pick this up when one of them is refactored. Closes when each of them that gives advice on links says what the links do
 for people and what an agent needs besides them. Raised 2026-12-29.
 
 ## Finish the Documentation Skills Restructure
 
-Each kind of documentation work now has one owning skill, and `writing-documentation` routes to them from its
+Each kind of documentation work now has one owning skill, and `documentation-writing` routes to them from its
 table.
 
 Close when `documentation-architecture` guides a new contributor from the README to the right
@@ -746,7 +763,7 @@ No skill covers [Git Town](https://www.git-town.com/introduction.html) (MIT, lat
 branches, stacked branches, and branch types such as perennial, prototype, and parked. Write it from the Git Town
 documentation and its `.git-branches.toml` reference (<https://www.git-town.com/configuration-file>). Cover setting
 up that file for a repository, the everyday commands, sync and ship strategies, and stacked changes, and say where it
-hands to `git-commits-and-recovery`, `using-git-worktrees`, and `github-ops`. NetBird's
+hands to `git-commits-and-recovery`, `git-worktrees`, and `github-ops`. NetBird's
 [`.git-branches.toml`](https://github.com/netbirdio/netbird/blob/9e77c1e457d19f066f2552c761d80c769ab958d4/.git-branches.toml)
 is a worked example: squash-merge shipping, merge sync for feature branches, rebase for perennial ones, and release
 branches matched as perennial by regex.
@@ -783,12 +800,12 @@ SiFive and many SoC management cores) and Xtensa (ESP32, ESP8266). Each needs it
 exception entry, startup code and RTOS ports. Source RISC-V from the ratified ISA manuals and the psABI, and Xtensa
 from Cadence's ISA reference and Espressif's ESP-IDF. Write one when a firmware task needs it.
 
-### `tui-ui-ux`, Beside `cli-ui-ux`
+### `tui-ui-ux`, Beside `cli-ux-design`
 
-Build `tui-ui-ux` beside `skills/ui-ux-design/cli-ui-ux` for full-screen terminal interfaces: layout, keybindings,
-focus, resizing, redraw, screen-reader behaviour, and a TUI review order. `cli-ui-ux` covers one-shot commands
+Build `tui-ui-ux` beside `skills/ui-ux-design/cli-ux-design` for full-screen terminal interfaces: layout, keybindings,
+focus, resizing, redraw, screen-reader behaviour, and a TUI review order. `cli-ux-design` covers one-shot commands
 and inline prompts and states full-screen interfaces as out of scope, because they need a different checklist.
-Decided by the user on 2026-11-07 while designing `cli-ui-ux`.
+Decided by the user on 2026-11-07 while designing `cli-ux-design`.
 
 Sources are surveyed and recorded in `docs/research/2026-11-23-tui-ui-ux-sources/`. The strongest existing skill is
 `gfargo/tui-design-skill` (MIT, about 300 KB); `hyperb1iss/hyperskills` `tui-design` is MIT, and
@@ -826,7 +843,7 @@ I have used awesome-copilot's `doublecheck`, and it worked well. It checks AI-ge
 three layers (a self-audit, verification against sources, and an adversarial review) and reports each claim with
 its source links. Read
 [`skills/doublecheck/SKILL.md`](https://github.com/github/awesome-copilot/blob/93fc8b9ee3ef56b9b5e7261e6ce92d314cb2c1cf/skills/doublecheck/SKILL.md)
-(MIT; not yet read) and its wrapper `agents/doublecheck.agent.md`. Compare them with `deep-research`,
+(MIT; not yet read) and its wrapper `agents/doublecheck.agent.md`. Compare them with `in-depth-research`,
 `librarian`, and the reviewer subagents of the installing setup, then decide whether to adapt the skill or write
 one independently.
 
@@ -889,7 +906,7 @@ sources, record provenance, and decide whether the source overlaps an existing s
   whether such edges could drive on-demand skill discovery in the installing setup, are the open questions.
 - [mohitmishra786/low-level-dev-skills](https://github.com/mohitmishra786/low-level-dev-skills): mine for inspiration on
   further low-level and embedded skills, noted on 2026-10-24. It is MIT-licensed and already a source for
-  `gdb-debugging`, `debug-server-setup`, `arm-assembly`, `qemu-emulation`, and `reverse-engineering-methodology`, each
+  `gdb-debugging`, `debug-server-setup`, `arm-assembly`, `qemu-emulation`, and `reverse-engineering-methods`, each
   pinned at commit `bdc58472fa9f309ed1b3f7d985a0d8e9bd8f4608`, which was also upstream `HEAD` on 2026-10-24. Only the
   paths those packages name were read (`skills/debuggers/`, `skills/embedded/openocd-jtag/`,
   `skills/low-level-programming/assembly-arm/`, `skills/qemu/`, `skills/security/reverse-engineering`). Section 2.2 of

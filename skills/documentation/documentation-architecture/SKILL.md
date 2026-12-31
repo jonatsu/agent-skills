@@ -1,6 +1,6 @@
 ---
 name: documentation-architecture
-description: "Design, restructure, or audit how a project's documentation is organized for people and agents: which documents exist, where each one lives, how readers reach it from a README, docs site, or AGENTS.md, and who owns each fact. Use when deciding where a new document goes or what to call it, proposing a docs layout, fixing docs that agents route to wrongly, or checking whether docs are still true: stale claims, duplicated facts, and plans whose status misleads. Not for writing one document (writing-documentation), auditing how people find and use an existing docs set (docs-structure-audit), or the content of AGENTS.md or CLAUDE.md (agents-context-docs)."
+description: "Design, restructure, or audit how a project's documentation is organized for people and agents: which documents exist, where each one lives, how readers reach it from a README, docs site, or AGENTS.md, and who owns each fact. Use when deciding where a new document goes or what to call it, proposing a docs layout, fixing docs that agents route to wrongly, or checking whether docs are still true: stale claims, duplicated facts, and plans whose status misleads. Not for writing one document (documentation-writing), auditing how people find and use an existing docs set (docs-structure-audit), or the content of AGENTS.md or CLAUDE.md (agent-context-files)."
 license: MIT
 metadata:
   author: Joonas Onatsu
@@ -21,9 +21,9 @@ This skill owns how a project's documentation is organized: which documents exis
 each lives, how people reach it from a README, docs landing page, or site navigation, how agents reach it from the
 always-loaded instruction file (the `AGENTS.md` or `CLAUDE.md` an agent loads in every session), when to shard, whether
 the documents still tell the truth, and how the whole is measured. Writing one document belongs to
-`writing-documentation`, and auditing how people find and use an existing docs set belongs to
+`documentation-writing`, and auditing how people find and use an existing docs set belongs to
 `docs-structure-audit`. Instruction-file internals (writing and maintaining
-`AGENTS.md`/`CLAUDE.md` content, scoped instructions, `llms.txt`) belong to `agents-context-docs`; invoke it as the
+`AGENTS.md`/`CLAUDE.md` content, scoped instructions, `llms.txt`) belong to `agent-context-files`; invoke it as the
 executor for those files. Extracting a repeated procedure into a skill belongs to `skill-writing`.
 
 Repository facts are the authority for current behavior. Accepted requirements are the authority for intended
@@ -37,7 +37,7 @@ existing repository's established conventions outrank this skill's defaults.
   placement conventions. Propose the smallest layout that gives each task an owning page and a route to it. Agree on
   that layout with the user. For examples after checking the project, see [Worked layout](references/default-layout.md).
   Use the full example when the user chooses it. Create files and folders as material needs a home, and hand off
-  instruction-file creation to `agents-context-docs`.
+  instruction-file creation to `agent-context-files`.
 - **Place one document:** a new document needs a home and a name. Follow "Place One Document" below.
 - **Restructure:** an existing docs set misroutes, bloats, or mixes genres unmarked. Diagnose against the model
   below before moving anything; propose structural moves rather than silently applying them, and preserve
@@ -45,7 +45,7 @@ existing repository's established conventions outrank this skill's defaults.
 - **Audit:** assess how agents route through the docs and what the decision records cover, without assuming edits are
   wanted. How people find and use the docs is `docs-structure-audit`'s audit. Run the checker (below), read
   [references/walk-test.md](references/walk-test.md) for the behavioral measurement, and delegate instruction-file
-  internals to the `agents-context-docs` skill's audit branch. Coverage is a separate question from navigation, and the
+  internals to the `agent-context-files` skill's audit branch. Coverage is a separate question from navigation, and the
   walk test cannot ask it: compare the decisions the repository visibly made (framework and dependency choices, data
   models, authentication strategies, anything expensive to reverse) against the records in its decisions genre, and
   report an unrecorded one as a gap. Report in the shape that [references/truth-audit.md](references/truth-audit.md)
@@ -119,7 +119,7 @@ they appear only where the document mentions the topic on purpose. A check that 
 this.
 
 A docs set serves the project's newcomers and maintainers: a newcomer gets from a clean checkout to first use, a
-maintainer finds what a change needs, and every claim matches the current version. `project-quality` walks those
+maintainer finds what a change needs, and every claim matches the current version. `project-quality-review` walks those
 scenarios across the whole project.
 
 ## The Model
@@ -128,7 +128,7 @@ Five concerns, in order of leverage. Topology is deliberately last.
 
 1. **Always-loaded file discipline.** The always-loaded file taxes every session of every agent. It carries only
    never-miss rules and the routing index; everything else is a pointer. Grow it from observed failures: every rule in
-   it should trace to a failure it prevents. Apply the `agents-context-docs` skill's accretion test to keep it from
+   it should trace to a failure it prevents. Apply the `agent-context-files` skill's accretion test to keep it from
    becoming an incident log.
 
    **An always-loaded file over its budget is a routing defect until routing is proven clean.** Diagnose before
@@ -191,7 +191,7 @@ or opens with the reader's task and ends on the link. Starting an item with `Rea
 continuation lines in the same list paragraph. A trigger-keyed routing table or a standalone Markdown inclusion link
 also routes. Links in prose paragraphs and incidental backticked paths do not establish reachability. See
 [references/writing-rules.md](references/writing-rules.md) for the exact forms and table headers.
-For the instruction-file level, load `agents-context-docs` and follow its bundled check instructions.
+For the instruction-file level, load `agent-context-files` and follow its bundled check instructions.
 Neither substitutes for the other. Propose wiring both into the repository's gates.
 
 **Run both before calling a restructure done, because they can be made to disagree.** Moving an evidence index
@@ -214,7 +214,7 @@ efficiency claims are hypotheses.
 - The always-loaded file is no longer than the work found it, or the report states what was relocated and where.
 - Both checkers pass, or every remaining finding is reported with a reason.
 - A root file over its budget has moved its largest areas into their own `AGENTS.md` until it fits, or the report states
-  why those lines are orientation. The `agents-context-docs` skill's `check-agent-context.py` reports them as `area`
+  why those lines are orientation. The `agent-context-files` skill's `check-agent-context.py` reports them as `area`
   warnings where it is installed.
 - Structural moves, deferred decisions, and unverified claims are reported explicitly.
 - An audit's measurements sit in a dated review (in `<reviews-folder>`) where the

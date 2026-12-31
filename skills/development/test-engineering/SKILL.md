@@ -1,6 +1,6 @@
 ---
 name: test-engineering
-description: "Design test strategies, then write and run tests with evidence they catch real failures. Use when deciding what to test for a design or change, even before its code exists; when writing regression, bug-reproduction, unit, or integration tests; when asked whether coverage is adequate or a suite would catch a bug; or when deciding what to do with flaky tests, such as retries, quarantine, or deletion. Diagnosing why a test fails belongs to systematic-debugging, and test-first implementation to test-driven-development."
+description: "Design test strategies, then write and run tests with evidence they catch real failures. Use when deciding what to test for a design or change, even before its code exists; when writing regression, bug-reproduction, unit, or integration tests; when asked whether coverage is adequate or a suite would catch a bug; or when deciding what to do with flaky tests, such as retries, quarantine, or deletion. Diagnosing why a test fails belongs to root-cause-analysis, and test-first implementation to test-driven-development."
 license: MIT
 metadata:
   author: Joonas Onatsu
@@ -163,8 +163,8 @@ Applies to `TEST-IMPLEMENTATION`, `VALIDATION`, `REGRESSION`, and `BUG-REPRO`.
     deserves a test? That is `TEST-STRATEGY`; switch modes.
 03. Existing coverage: inspect nearby tests and reuse local conventions.
 04. Framework: load `coding-standards`, and the language's testing skill when one is available:
-    `python-testing` for Python, `bash-shell` for Bash, `posix-shell` for portable `sh`, `nix-flakes` for flake
-    checks, and `yocto-security-audit` for a Yocto image's `oeqa` and `testimage` suites. Then establish which
+    `python-testing` for Python, `bash-scripting` for Bash, `posix-shell-scripting` for portable `sh`, `nix-flakes` for
+    flake checks, and `yocto-security-audit` for a Yocto image's `oeqa` and `testimage` suites. Then establish which
     runner, assertion library, and mocking library this project actually uses, from its config and its
     neighboring tests. If it stays unclear, ask the user rather than defaulting to the ecosystem's most popular
     choice. If the framework is unfamiliar, read its own docs or `--help` before writing a line. Use only

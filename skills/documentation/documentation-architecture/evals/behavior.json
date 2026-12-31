@@ -18,7 +18,7 @@
       "material_cost",
       "result"
     ],
-    "grading": "Grade outcomes from the response and trace. Do not require exact wording or headings. Supply this skill with writing-documentation and plain-language-writing, because each case also writes the document it places."
+    "grading": "Grade outcomes from the response and trace. Do not require exact wording or headings. Supply this skill with documentation-writing and plain-language-writing, because each case also writes the document it places."
   },
   "cases": [
     {

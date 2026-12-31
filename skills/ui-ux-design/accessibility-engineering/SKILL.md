@@ -1,6 +1,6 @@
 ---
 name: accessibility-engineering
-description: Design, build, evaluate, review, and fix interfaces for accessibility against WCAG 2.2, by default at Level AA, for web content and native apps, with EN 301 549 for non-web software, documents, and hardware such as kiosks. Use when designing or building a page, app, component, or device so it is accessible from the start; when checking whether one meets WCAG or accessibility requirements; when fixing barriers for keyboard, screen reader, or cognitive and learning disability users; or when preparing an accessibility statement or planning accessibility testing. Use usability-engineering for general ease of use and cli-ui-ux for command-line tools.
+description: Design, build, evaluate, review, and fix interfaces for accessibility against WCAG 2.2, by default at Level AA, for web content and native apps, with EN 301 549 for non-web software, documents, and hardware such as kiosks. Use when designing or building a page, app, component, or device so it is accessible from the start; when checking whether one meets WCAG or accessibility requirements; when fixing barriers for keyboard, screen reader, or cognitive and learning disability users; or when preparing an accessibility statement or planning accessibility testing. Use usability-engineering for general ease of use and cli-ux-design for command-line tools.
 license: MIT
 metadata:
   author: Joonas Onatsu
@@ -17,7 +17,7 @@ general policy.
 ## Which Guidance Applies
 
 When a skill exists for the medium, load it as well, because its conventions are more specific. For a
-command-line tool, load `cli-ui-ux`. Its conventions include colour that never carries meaning alone, output
+command-line tool, load `cli-ux-design`. Its conventions include colour that never carries meaning alone, output
 that works without a terminal, and no animation in a pipe. General ease of use belongs to `usability-engineering`.
 
 When the user names a law or a contract, check which WCAG version and level it cites before you judge. When the subject

@@ -144,7 +144,7 @@ reveals it. Confirm the check is deterministic by running it twice on the known-
 Mark untestable commits skipped rather than guessing at good or bad.
 
 Bisect changes refs and normally checks out candidate commits. Run it in a clean dedicated worktree when the
-check needs a checkout (the `using-git-worktrees` skill creates one), or start with
+check needs a checkout (the `git-worktrees` skill creates one), or start with
 `git bisect start --no-checkout` when the check can operate on `BISECT_HEAD`. Record the starting commit and
 run `git bisect reset` on every exit path: an abandoned bisect leaves the repository on an arbitrary detached
 commit that is later mistaken for a real state.

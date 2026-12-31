@@ -141,7 +141,7 @@ marker rather than fifty invisible ones, and it greps.
 Check the source and its tests, with test function signatures annotated too, and exclude the rest of the tree.
 Generated code, vendored code, and build output produce errors nobody will act on.
 
-Before adding the checker to a hook or CI step, load `python-project-management`: a file-scoped invocation
+Before adding the checker to a hook or CI step, load `python-project-tooling`: a file-scoped invocation
 sees a different program than a full run.
 
 ## Debugging a Disagreement

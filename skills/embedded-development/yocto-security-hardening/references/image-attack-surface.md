@@ -8,7 +8,7 @@ build-time setting (**B**) whose effect must be read back from the image (**R**)
 A production posture belongs in a **distro configuration**, not `local.conf`. `local.conf` is a developer's
 file: it is not part of the release artefact, it is not reviewed with the layer, and it is parsed before the
 machine and distro configs, so a `VAR += …` there loses to a later hard assignment. Placement mechanics are
-`yocto-openembedded-development`'s subject; the security consequence is that **a control in `local.conf` is a
+`yocto-development`'s subject; the security consequence is that **a control in `local.conf` is a
 control you cannot prove shipped.**
 
 ## Feature reduction

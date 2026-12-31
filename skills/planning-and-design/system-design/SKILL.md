@@ -1,6 +1,6 @@
 ---
 name: system-design
-description: "Design a system's qualities and structure: latency, throughput, and availability as SLOs and scenarios, capacity estimates, components and deployment units, data and communication, and failure handling. Use when sizing a system or asking whether it will handle a load, setting SLOs, RTO, or RPO, or finding bottlenecks and single points of failure. Writing the design document goes to technical-design, reviewing a settled design to architecture-review, and a live performance failure to systematic-debugging."
+description: "Design a system's qualities and structure: latency, throughput, and availability as SLOs and scenarios, capacity estimates, components and deployment units, data and communication, and failure handling. Use when sizing a system or asking whether it will handle a load, setting SLOs, RTO, or RPO, or finding bottlenecks and single points of failure. Writing the design document goes to technical-design, reviewing a settled design to architecture-review, and a live performance failure to root-cause-analysis."
 license: MIT
 metadata:
   author: Joonas Onatsu

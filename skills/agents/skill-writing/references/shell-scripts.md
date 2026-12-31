@@ -190,7 +190,7 @@ exit 1
 The [POSIX standard][posix-sh] and the [Bash manual][bash-manual], as of 2026-12-29, describe the options and features
 named above.
 
-Adapted from Joonas Onatsu's `bash-shell` and `posix-shell` material (MIT). Their topic outlines credit
+Adapted from Joonas Onatsu's `bash-scripting` and `posix-shell-scripting` material (MIT). Their topic outlines credit
 [Yudhi Armyndharis][armyndharis], [wshobson/agents][wshobson], and [sickn33].
 
 [armyndharis]: https://github.com/rmyndharis/antigravity-skills

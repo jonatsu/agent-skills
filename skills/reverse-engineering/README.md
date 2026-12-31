@@ -8,19 +8,19 @@ whole group.
 
 | Question | Skill |
 | -- | -- |
-| Where should the investigation start, and what experiment comes next? | [reverse-engineering-methodology](reverse-engineering-methodology/SKILL.md) |
+| Where should the investigation start, and what experiment comes next? | [reverse-engineering-methods](reverse-engineering-methods/SKILL.md) |
 | How does a firmware assessment proceed stage by stage, end to end? | [firmware-security-testing](firmware-security-testing/SKILL.md) |
 | What format or container is an unknown file or blob, judged from its signatures? | [binary-file-identification](binary-file-identification/SKILL.md) |
 | What do native instructions, control flow, and data accesses mean? | [binary-analysis-patterns](binary-analysis-patterns/SKILL.md) |
 | How can Ghidra analysis, types, signatures, and names become more accurate? | [ghidra-firmware-analysis](ghidra-firmware-analysis/SKILL.md) |
 | How can radare2 query, corroborate, match, and preserve analysis? | [radare2-firmware-analysis](radare2-firmware-analysis/SKILL.md) |
 | How should 32-bit Arm and Thumb instructions, ABI effects, and Cortex-M or Cortex-R firmware be interpreted? | [arm-assembly](arm-assembly/SKILL.md) |
-| How should 64-bit Arm (A64) instructions, AAPCS64 effects, and EL1 to EL3 firmware be interpreted? | [aarch64-assembly](aarch64-assembly/SKILL.md) |
-| What cryptographic construction is present, and does the evidence support a weakness? | [crypto-analysis](crypto-analysis/SKILL.md) |
+| How should 64-bit Arm (A64) instructions, AAPCS64 effects, and EL1 to EL3 firmware be interpreted? | [arm64-assembly](arm64-assembly/SKILL.md) |
+| What cryptographic construction is present, and does the evidence support a weakness? | [binary-crypto-analysis](binary-crypto-analysis/SKILL.md) |
 | Can QEMU reach the behavior, and what host/guest prerequisites are missing? | [qemu-emulation](qemu-emulation/SKILL.md) |
-| Which inputs or path conditions satisfy a bounded routine? | [symbolic-execution-tools](symbolic-execution-tools/SKILL.md) |
+| Which inputs or path conditions satisfy a bounded routine? | [symbolic-execution](symbolic-execution/SKILL.md) |
 | How does a custom bytecode interpreter encode and execute its program? | [bytecode-vm-reverse-engineering](bytecode-vm-reverse-engineering/SKILL.md) |
-| How can debugger/VM checks, packing, or obfuscation obstacles be analyzed and circumvented? | [anti-reversing-techniques](anti-reversing-techniques/SKILL.md) |
+| How can debugger/VM checks, packing, or obfuscation obstacles be analyzed and circumvented? | [binary-protection-bypass](binary-protection-bypass/SKILL.md) |
 | What message structure and state does an undocumented protocol implement? | [protocol-reverse-engineering](protocol-reverse-engineering/SKILL.md) |
 | What do RAM images and process dumps establish about runtime behavior? | [memory-forensics](memory-forensics/SKILL.md) |
 

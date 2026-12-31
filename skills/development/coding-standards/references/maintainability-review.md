@@ -1,14 +1,14 @@
 # Maintainability Review
 
 Load this when reviewing a change for maintainability: whether the next engineer can read and change it without
-the author there to explain it. Correctness belongs to `change-review`, and structure across modules to
+the author there to explain it. Correctness belongs to `code-change-review`, and structure across modules to
 `architecture-review`.
 
 ## Standards, in Order of Authority
 
 1. The project's instruction files and the conventions the surrounding code already follows. A default in this
    skill never overrides them.
-2. The skill for the file's language, such as `python-style`, `bash-shell`, or `rust-style`, when one is
+2. The skill for the file's language, such as `python-style`, `bash-scripting`, or `rust-style`, when one is
    available. Load it before reviewing that file; its rule wins over a default here.
 3. This skill's body and references. Read the matching reference before filing a finding it governs.
 
@@ -47,7 +47,7 @@ each finding names the file, the line, and the standard it breaks.
    - **Consider**: a clearer name, an extraction, or a comment to delete. Report at most five, and say how many you
      left out.
 4. **Unverified**: suspected duplication or dead code you could not confirm, with the search that would settle it.
-5. **Next checks**: the reviews to run next, such as `change-review` for correctness.
+5. **Next checks**: the reviews to run next, such as `code-change-review` for correctness.
 6. **What holds**, only when something specific should survive a revision: at most two sentences, with the file
    and line.
 

@@ -4,8 +4,8 @@ Date: 2026-10-11. Status: the rules are in place; the dash sweep (pattern 16) re
 
 These are recurring flaws in agent-written documentation. The repair of every skill's `ATTRIBUTIONS.md` surfaced
 them, and the author has seen the same patterns in agent-written documentation generally, most of all in
-technical docs. The rules that prevent them live in `writing-documentation`, `context-architecture`'s writing
-rules, `skill-forge`'s provenance guidance, the `agents-context-docs` instruction-file template, and this
+technical docs. The rules that prevent them live in `documentation-writing`, `context-architecture`'s writing
+rules, `skill-forge`'s provenance guidance, the `agent-context-files` instruction-file template, and this
 repository's `AGENTS.md`. `writing-for-humans` already covered the sentence-level patterns (8, 14, and 16).
 
 Each pattern names what goes wrong, an observed example, and the fix.

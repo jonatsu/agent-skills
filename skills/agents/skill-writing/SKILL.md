@@ -323,7 +323,8 @@ digits, and single hyphens, not at the start or end. Give the folder the same na
 3. **Check each name that is left:**
 
    - **It fits the job.** It promises nothing that the skill does not do, and hides nothing that it does.
-   - **It is clear.** Nobody has to ask "a change to what?", as with `change-review`. Use as many words as that takes.
+   - **It is clear.** Nobody has to ask "a change to what?", as with `code-change-review`. Use as many words as that
+     takes.
    - **It is easy to remember.** It uses a phrase that people already say, or words that they can picture. An invented
      name such as `text-forge` is easy to remember, but does not say what the skill does.
    - **It fits the collection that the skill joins.** It uses the same word for the same kind of job, and one word sets

@@ -1,7 +1,7 @@
 # Trusting the Build Itself
 
 Everything else in this skill assumes the build produced what its metadata says. These are the controls over
-that assumption. `yocto-openembedded-development` owns the *mechanics* of sstate, mirrors and fetching; this
+that assumption. `yocto-development` owns the *mechanics* of sstate, mirrors and fetching; this
 file owns their **trust properties** and states them where they differ from the defaults.
 
 ## sstate is unauthenticated by default
@@ -100,7 +100,7 @@ The controls above are the ones a release process, not a developer, has to own:
 | Did every artefact come from a build we control? | sstate signing verified with a deliberate bad-key rejection |
 | Can we rebuild this exact image? | a passing reproducibility run, plus pinned `SRCREV`s and archived `DL_DIR` |
 | Did we disclose the composition to anyone? | the mirror and monitoring-service configuration, decided explicitly |
-| Are the sources we must offer actually captured? | `archiver` output: mechanics and licence obligations are `yocto-openembedded-development`'s |
+| Are the sources we must offer actually captured? | `archiver` output: mechanics and licence obligations are `yocto-development`'s |
 
 CVE reporting, SBOM generation and the evidence package handed to a customer belong to vulnerability
 management, which is a separate skill and a separate cadence.

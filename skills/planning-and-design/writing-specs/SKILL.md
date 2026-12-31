@@ -1,8 +1,8 @@
 ---
 name: writing-specs
-description: Write the spec for a product, app, tool, feature, or a system such as a network or hardware setup, from an accepted direction or bounded request, as a reviewable requirements specification of its actors, user journeys, observable behavior, constraints, acceptance, non-goals, and change authority, or review an existing spec for readiness or condense one. Use when writing, refining, reviewing, or condensing a spec, PRD, SRS, requirements, user journeys, or acceptance criteria, or when checking requirements for gaps; not for ideation, structural decisions (architecture-review), checking an implementation against its spec (conformance-review), implementation planning, or repository instructions.
+description: Write the spec for a product, app, tool, feature, or a system such as a network or hardware setup, from an accepted direction or bounded request, as a reviewable requirements specification of its actors, user journeys, observable behavior, constraints, acceptance, non-goals, and change authority, or review an existing spec for readiness or condense one. Use when writing, refining, reviewing, or condensing a spec, PRD, SRS, requirements, user journeys, or acceptance criteria, or when checking requirements for gaps; not for ideation, structural decisions (architecture-review), checking an implementation against its spec (spec-conformance-review), implementation planning, or repository instructions.
 license: MIT
-compatibility: Requires the writing-documentation and plain-language-writing skills, which shape the spec and its sentences.
+compatibility: Requires the documentation-writing and plain-language-writing skills, which shape the spec and its sentences.
 metadata:
   author: Joonas Onatsu
 ---
@@ -236,7 +236,7 @@ it.
 ## Write for the Reader
 
 A spec is read by people who were not in the conversation that produced it: designers, testers, reviewers, and the
-customer. It fails when they cannot read it, however correct its requirements. Write it with `writing-documentation`,
+customer. It fails when they cannot read it, however correct its requirements. Write it with `documentation-writing`,
 and finish with the `plain-language-writing` **reader-ready** pass before asking for acceptance.
 
 Explain each domain concept, actor role, and external system where the spec first relies on it, once. State scope,
@@ -307,7 +307,7 @@ and released behavior. Mark dependent artifacts stale until their owners reconci
 or product scope to `idea-brainstorming`, and internal architecture consequences to `technical-design`.
 
 When implementation exists and the user asks whether it matches the accepted spec, route the comparison to
-`conformance-review`.
+`spec-conformance-review`.
 
 ## Handoff
 

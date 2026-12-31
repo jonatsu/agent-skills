@@ -162,7 +162,7 @@ async def test_cleans_up_when_cancelled():
 ```
 
 If that test hangs or reports no exception, the code under test is catching `CancelledError` without
-re-raising. `python-async-patterns` covers why that is wrong; this is how to catch it.
+re-raising. `python-async` covers why that is wrong; this is how to catch it.
 
 **Synchronize an ordering test on the event itself:** an `asyncio.Event`, awaiting the task, or
 `asyncio.sleep(0)` to yield one scheduling turn. A real-time `sleep(0.5)` makes the test slow and flaky.

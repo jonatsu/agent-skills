@@ -2,7 +2,7 @@
 
 `plain-language-writing` holds the canonical procedural and descriptive limits. The other prose skills and the
 agent-facing writing skills restate them, so none depends on an agent also loading `plain-language-writing`.
-`writing-documentation` and `common-repo-documents` are the exceptions: each requires loading `plain-language-writing`, so
+`documentation-writing` and `repo-community-docs` are the exceptions: each requires loading `plain-language-writing`, so
 neither carries a copy.
 """
 
@@ -16,7 +16,7 @@ from skill_locator import skill_directory
 CANONICAL = ("plain-language-writing", "SKILL.md")
 COPIES = (
     ("documentation-architecture", "references/writing-rules.md"),
-    ("agents-context-docs", "SKILL.md"),
+    ("agent-context-files", "SKILL.md"),
     ("session-handoff", "SKILL.md"),
 )
 # A sentence limit as the skills state it: the canonical table's "**20 words per sentence**", and the copies'

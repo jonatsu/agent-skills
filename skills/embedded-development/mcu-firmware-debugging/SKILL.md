@@ -1,6 +1,6 @@
 ---
 name: mcu-firmware-debugging
-description: "Find why MCU firmware crashes, hangs, or misbehaves: Cortex-M HardFault and fault-status analysis, stack overflow, watchdog and low-power resets, ESP32 panics and RISC-V exceptions, and logging through RTT, SWO, semihosting, or defmt. Use when firmware faults, resets, locks up, or needs output without a UART, on bare metal, Zephyr, or FreeRTOS. Probe, server, and GDB mechanics belong to debug-hardware-setup, debug-server-setup, and gdb-debugging."
+description: "Find why MCU firmware crashes, hangs, or misbehaves: Cortex-M HardFault and fault-status analysis, stack overflow, watchdog and low-power resets, ESP32 panics and RISC-V exceptions, and logging through RTT, SWO, semihosting, or defmt. Use when firmware faults, resets, locks up, or needs output without a UART, on bare metal, Zephyr, or FreeRTOS. Probe, server, and GDB mechanics belong to debug-probe-setup, debug-server-setup, and gdb-debugging."
 license: MIT
 compatibility: Needs the firmware's ELF with debug symbols and, for live analysis, a debug probe and server; the target families covered are Cortex-M, ESP32, and RISC-V MCUs.
 metadata:
@@ -10,8 +10,8 @@ metadata:
 # MCU Firmware Debugging
 
 Explain a firmware failure from the target's own state: fault registers, the stacked exception frame, reset-cause
-flags, and a log. Connecting belongs to `debug-hardware-setup` and `debug-server-setup`, and GDB commands to
-`gdb-debugging`; the general method of hypothesis and test is `systematic-debugging`'s.
+flags, and a log. Connecting belongs to `debug-probe-setup` and `debug-server-setup`, and GDB commands to
+`gdb-debugging`; the general method of hypothesis and test is `root-cause-analysis`'s.
 
 Reading registers and memory is free. Writing a fault register to clear it, or changing firmware configuration to add
 logging, changes the device and the evidence; capture first, then change.

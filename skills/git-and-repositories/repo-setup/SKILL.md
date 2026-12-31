@@ -1,6 +1,6 @@
 ---
 name: repo-setup
-description: "Set up a repository's baseline files and hygiene hooks (.gitignore, .editorconfig, .gitattributes, pre-commit with formatter, linter, and secret-scanning hooks). Use before running git init or creating a repository, for a prototype, experiment, or drafting workspace too; when asked to set up, bootstrap, or refresh one; or to add or fix named baseline files or hooks. Not for a README alone (writing-readmes), other common documents alone (common-repo-documents), checker audits (repo-audit), or commits (git-commits-and-recovery)."
+description: "Set up a repository's baseline files and hygiene hooks (.gitignore, .editorconfig, .gitattributes, pre-commit with formatter, linter, and secret-scanning hooks). Use before running git init or creating a repository, for a prototype, experiment, or drafting workspace too; when asked to set up, bootstrap, or refresh one; or to add or fix named baseline files or hooks. Not for a README alone (readme-writing), other common documents alone (repo-community-docs), checker audits (repo-audit), or commits (git-commits-and-recovery)."
 license: MIT
 metadata:
   author: Joonas Onatsu
@@ -14,11 +14,11 @@ and explicit user choices take precedence when they conflict with those defaults
 
 This skill owns baseline files and repository-local hygiene hooks. Neighbouring work has its own skill:
 
-- `writing-readmes` owns the README, and `common-repo-documents` the other common documents, such as `CONTRIBUTING.md`.
+- `readme-writing` owns the README, and `repo-community-docs` the other common documents, such as `CONTRIBUTING.md`.
 - `repo-audit` audits an established repository's checkers and tracked files.
 - `git-commits-and-recovery` owns commits, branches, recovery, and history rewriting.
-- `git-history-investigation` answers history questions, and `using-git-worktrees` covers worktrees.
-- `agents-context-docs` covers agent instruction files.
+- `git-history-investigation` answers history questions, and `git-worktrees` covers worktrees.
+- `agent-context-files` covers agent instruction files.
 
 ## Choose the Task
 
@@ -27,27 +27,27 @@ This skill owns baseline files and repository-local hygiene hooks. Neighbouring 
   `.gitignore` to the paths the project generates. From the bundled pre-commit profile, take one credential scanner and
   the formatter and linter hooks for the languages present, with only the companion files those hooks read, and install
   them once Git is initialized. Write a short root `AGENTS.md` orientation of verified facts and commands, with
-  `agents-context-docs` when it is available. A request that settles this scope needs no separate plan. When someone
+  `agent-context-files` when it is available. A request that settles this scope needs no separate plan. When someone
   else needs to run or contribute to the project, or a release is planned, offer the documents or checks that work
   needs, and settle the versioning scheme as "Choose a Versioning Scheme" says. Offer the full bootstrap when the user
-  wants a maintained baseline, `project-quality` when maintainability is in scope, and
+  wants a maintained baseline, `project-quality-review` when maintainability is in scope, and
   `define-goals-and-targets` when the project's purpose or constraints need setting.
 - **Targeted change:** add or revise named baseline files or hooks. Inspect only the affected files, their consumers,
   and the repository's existing conventions. A request for one file is not a request for an audit.
-- **Bootstrap:** establish a baseline in a new or nearly empty repository. Load `writing-readmes` for its README and
-  `common-repo-documents` for its other common documents when they are available. Without them, write a short README
+- **Bootstrap:** establish a baseline in a new or nearly empty repository. Load `readme-writing` for its README and
+  `repo-community-docs` for its other common documents when they are available. Without them, write a short README
   that says what the project is, how to start, and its status, and list the other common documents as follow-ups.
   When the project records neither a quality bar nor a decision to go without one, offer to set one while the scope
-  is agreed, with `project-quality`'s Set the bar mode. Without that skill, ask which qualities matter most and record
-  a check for each where the user chooses. A split from an existing repository must also carry the in-flight state
-  about the moved part. That state includes open review items, TODO and backlog entries, notes, and plans. The
+  is agreed, with `project-quality-review`'s Set the bar mode. Without that skill, ask which qualities matter most and
+  record a check for each where the user chooses. A split from an existing repository must also carry the in-flight
+  state about the moved part. That state includes open review items, TODO and backlog entries, notes, and plans. The
   bootstrap is done only when all of it has moved or been rewritten. Write the root `AGENTS.md` with
-  `agents-context-docs` when it is available.
+  `agent-context-files` when it is available.
 - **Refresh:** compare an established repository with the preferred baseline, then fill approved gaps and
   leave healthy files as they are.
 
 Use Bootstrap when the request calls for a full baseline, and keep changes to named files or hooks in Targeted change.
-Route a follow-up that must outlive the task to the project's existing ledger, with `work-tracking-docs` when it is
+Route a follow-up that must outlive the task to the project's existing ledger, with `repo-work-tracking` when it is
 available, or agree its home before creating the first one.
 
 ## Work Proportionately
@@ -66,9 +66,9 @@ available, or agree its home before creating the first one.
 
 ## Apply the Preferred Baseline
 
-Use assets as starting points after inspecting the repository. The README belongs to the `writing-readmes` skill,
+Use assets as starting points after inspecting the repository. The README belongs to the `readme-writing` skill,
 and the other common documents (LICENSE, CONTRIBUTING, SECURITY, CODE_OF_CONDUCT, the issue and pull request
-templates, and their kin) to the `common-repo-documents` skill. Each holds its templates. On a bootstrap or refresh, load
+templates, and their kin) to the `repo-community-docs` skill. Each holds its templates. On a bootstrap or refresh, load
 them for those files when they are available.
 
 - `.gitignore`: Retrieve the applicable official GitHub template and adapt it to confirmed generated files.
@@ -139,7 +139,7 @@ trailing-backslash hard break (`\`). A soft wrap is short only in the raw file: 
 line. The backslash, rather than two trailing spaces, stays visible and survives editors that trim whitespace. Where a
 repository already soft-wraps by convention, keep its convention.
 
-To rewrap long prose, load `markdown-rewrap-and-checks` and follow its rewrap instructions.
+To rewrap long prose, load `markdown-formatting-and-checking` and follow its rewrap instructions.
 Typically this follows enabling Markdown hooks on existing documents.
 
 ## Preserve Safety Boundaries

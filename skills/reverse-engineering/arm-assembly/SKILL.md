@@ -1,6 +1,6 @@
 ---
 name: arm-assembly
-description: Interpret 32-bit Arm and Thumb (AArch32) disassembly, from ARMv7-A code to Cortex-M and Cortex-R firmware. Use to reconstruct arguments, stack frames, and Linux system calls, resolve instruction-mode or signedness errors, recover structures and control flow, trace privileged ARMv7-A code, or read microcontroller and real-time firmware with its vector table, exception handlers, startup code, TrustZone-M veneers, semihosting calls, and RTOS service calls. 64-bit Arm code goes to aarch64-assembly.
+description: Interpret 32-bit Arm and Thumb (AArch32) disassembly, from ARMv7-A code to Cortex-M and Cortex-R firmware. Use to reconstruct arguments, stack frames, and Linux system calls, resolve instruction-mode or signedness errors, recover structures and control flow, trace privileged ARMv7-A code, or read microcontroller and real-time firmware with its vector table, exception handlers, startup code, TrustZone-M veneers, semihosting calls, and RTOS service calls. 64-bit Arm code goes to arm64-assembly.
 license: MIT
 compatibility: Requires supplied AArch32 disassembly or an ARM-capable disassembler. Runtime tracing additionally requires a compatible debugger and execution environment.
 metadata:

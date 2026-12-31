@@ -19,7 +19,7 @@ This package records decisions and failure modes that are easy to miss. For the 
 `gh help`, `gh <cmd> --help`, and the current REST or GraphQL documentation when available. A copied command
 inventory would drift while still reading as authoritative.
 
-Use `git-commits-and-recovery` for local commits, rebases, and recovery, and `using-git-worktrees` for
+Use `git-commits-and-recovery` for local commits, rebases, and recovery, and `git-worktrees` for
 worktrees. General issue triage is outside this skill.
 
 ## Establish the Tool Before Using It
@@ -229,7 +229,7 @@ Skip it for PR, issue, or repository work that never reaches a workflow.
 ## Configure Repository Files and Settings
 
 This skill owns the GitHub-only configuration of a repository: `CODEOWNERS`, `.github/dependabot.yml`, the
-workflows above, and settings changed through the API. `common-repo-documents` owns the common repository documents,
+workflows above, and settings changed through the API. `repo-community-docs` owns the common repository documents,
 such as `SECURITY.md`. `repo-setup` owns the local configuration files and hooks.
 
 - **`CODEOWNERS`:** GitHub reads it from `.github/`, the root, or `docs/`, and uses the first one it finds. The

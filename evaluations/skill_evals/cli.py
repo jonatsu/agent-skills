@@ -41,7 +41,7 @@ def parser() -> argparse.ArgumentParser:
         prog=PROG,
         description="Run a skill's eval cases as agent runs in Claude Code and Codex. Without --max-runs, print "
         "the plan and start nothing.",
-        epilog=f"example: {PROG} writing-changelogs --case removed-in-minor-release --repeat 1 --max-runs 2",
+        epilog=f"example: {PROG} changelog-writing --case removed-in-minor-release --repeat 1 --max-runs 2",
         allow_abbrev=False,
     )
     result.add_argument("skill", metavar="SKILL", help="a skill's name under skills/, or a path to a skill folder")

@@ -1,6 +1,6 @@
 # Stashes
 
-For linked worktrees, use the `using-git-worktrees` skill.
+For linked worktrees, use the `git-worktrees` skill.
 
 The stash ref belongs to the repository, not one worktree. Prefer a work-in-progress commit on a private branch when
 durable, lane-specific preservation is needed. Honor any narrower repository rule that prohibits stash use.

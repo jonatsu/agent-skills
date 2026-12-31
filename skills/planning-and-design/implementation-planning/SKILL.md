@@ -2,7 +2,7 @@
 name: implementation-planning
 description: Turn an accepted technical design into dependency-ordered, independently verifiable implementation work. Use for implementation plans, task decomposition, affected surfaces, sequencing, migration execution, and adjacent verification; not for unresolved product scope, architecture invention, or implementation itself.
 license: MIT
-compatibility: Requires the writing-documentation and plain-language-writing skills, which shape the plan and its sentences.
+compatibility: Requires the documentation-writing and plain-language-writing skills, which shape the plan and its sentences.
 metadata:
   author: Joonas Onatsu
 ---
@@ -43,7 +43,7 @@ Planning normally requires an accepted technical design. Requirements alone are 
 architecture, interfaces, failure handling, compatibility, or migration choices remain open. A small change may use an
 existing implementation or settled repository convention as design authority when no consequential design decision
 remains. State that basis instead of manufacturing a design document. For a new project with no quality bar and no
-decision to go without one, propose one, with `project-quality` when it is available, or record that the user
+decision to go without one, propose one, with `project-quality-review` when it is available, or record that the user
 declined.
 
 Judge acceptance from the design's substance, not its status label. A document is not accepted for planning when it
@@ -204,7 +204,7 @@ units and dependency order, not just in a closing recommendation:
    or recovery scenarios. Give sensitive or irreversible work deeper scrutiny before coding; name an independent
    `plan-review` run before implementation for a plan with more than one substantive unit or with sensitive or
    irreversible work; skip it only for a smaller plan, or at the user's direction. Name `repo-setup` for a unit that
-   establishes or changes the repository baseline, and `agents-context-docs` for a unit that changes facts the root
+   establishes or changes the repository baseline, and `agent-context-files` for a unit that changes facts the root
    instructions carry.
 2. **During implementation:** perform self-review, the applicable test loop, coding-rule checks, and proportionate
    integration validation. Record observed results; a command written in the plan is not a result.
@@ -215,7 +215,7 @@ units and dependency order, not just in a closing recommendation:
 4. **After corrections:** the implementer owns repairs; the reviewer checks the changed findings and affected evidence.
    Track tier, set by the priority of what the finding breaks, location, concrete failure or violated requirement,
    correction, and blocking status. Required checks and blocking findings must be resolved before the unit closes.
-   Record nonblocking follow-ups with an owner and reason in the repository's ledger, with `work-tracking-docs` when it
+   Record nonblocking follow-ups with an owner and reason in the repository's ledger, with `repo-work-tracking` when it
    is available. Remove each one there once it is done or no longer applies. A blocking finding still open after two
    fix rounds goes to the user instead of a third round, and the unit stays open until they decide.
 5. **At final integration and operational cutover:** review cross-unit behavior, migration and recovery, packaging, and
@@ -230,14 +230,14 @@ surface, add a `security-review` stage for it, run by someone other than the imp
 Whenever an accepted spec, design, or plan governs the outcome, the final integration gate includes a
 conformance review. Dispatch it separately from the code review, so the code reviewer stays focused on correctness,
 unless the small-change exception below applies.
-Its reviewer is a fresh subagent, lane, session, or person. Its brief names `conformance-review` and supplies the
+Its reviewer is a fresh subagent, lane, session, or person. Its brief names `spec-conformance-review` and supplies the
 spec, design, and plan locations and the base and head revisions. Record its material findings in the same
 review record as the code review's. Both close before the gate does, so the conformance review adds a reviewer, not a
 parallel approval path.
 
 The exception is a small, low-impact change with a settled request and acceptance: one independent reviewer may give
-both conclusions, correctness under `change-review` and conformance under `conformance-review`, each reported on its
-own, unless repository policy requires separate reviewers. State that choice and its reason in the plan, as for a
+both conclusions, correctness under `code-change-review` and conformance under `spec-conformance-review`, each reported
+on its own, unless repository policy requires separate reviewers. State that choice and its reason in the plan, as for a
 documented self-review. The gate closes when correctness leaves no blocking finding and conformance leaves no Must fix
 open; each Should fix becomes a tracked follow-up.
 
@@ -255,7 +255,7 @@ work. Neither the implementer nor reviewer may waive a consequential requirement
 
 ## Write for the Reader
 
-Write the plan with `writing-documentation`.
+Write the plan with `documentation-writing`.
 Explain each repository-specific concept, tool, and convention where the plan first relies on it, once. State the basis
 revisions and scope once, in the preamble. Link the spec, design, and plan while preserving their authority.
 The spec owns intended observable behavior, the design owns its technical realization, and the plan owns

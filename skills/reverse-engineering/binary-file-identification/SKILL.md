@@ -1,6 +1,6 @@
 ---
 name: binary-file-identification
-description: Identify the format and container type of an unknown binary file or blob from its magic numbers and byte signatures, with confidence and corroboration. Use when a file has no or a wrong extension, when triaging a firmware dump or carved blob, or when confirming a suspected format with tools such as file, TrID, Siegfried, or DROID. Not for interpreting a binary's compiled code (binary-analysis-patterns) or planning an investigation (reverse-engineering-methodology).
+description: Identify the format and container type of an unknown binary file or blob from its magic numbers and byte signatures, with confidence and corroboration. Use when a file has no or a wrong extension, when triaging a firmware dump or carved blob, or when confirming a suspected format with tools such as file, TrID, Siegfried, or DROID. Not for interpreting a binary's compiled code (binary-analysis-patterns) or planning an investigation (reverse-engineering-methods).
 license: MIT
 compatibility: Needs a hex viewer, either xxd or hexdump, for by-hand inspection. file (libmagic) gives a fast first guess. Registry-grade identification uses Siegfried or DROID; container detection uses binwalk or unblob; TrID is an optional extension-oriented matcher. The skill checks for each tool and reports what is missing.
 metadata:

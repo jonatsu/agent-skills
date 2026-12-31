@@ -299,7 +299,7 @@ directly.
   Callers test the status, never the message text.
 - Write each message to standard error as `<program>: <what failed>; <what to do next>`.
 
-For the wider design of options, messages, and exit statuses, use the `cli-ui-ux` skill.
+For the wider design of options, messages, and exit statuses, use the `cli-ux-design` skill.
 
 ## Device Conditions
 

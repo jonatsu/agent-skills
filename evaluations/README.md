@@ -59,14 +59,14 @@ The command checks that `auth.json` exists and never reads it.
 Without `--max-runs`, the command prints the plan and starts nothing:
 
 ```bash
-just evaluate writing-changelogs
+just evaluate changelog-writing
 ```
 
 The plan ends with the number of agent runs. To start them, give that number or a higher limit. The command refuses a
 plan that is larger than the limit.
 
 ```bash
-just evaluate writing-changelogs --case removed-in-minor-release --repeat 1 --max-runs 2
+just evaluate changelog-writing --case removed-in-minor-release --repeat 1 --max-runs 2
 ```
 
 A loading test (the default) sends each activation case's prompt as it is, and checks whether the agent loaded the
@@ -75,8 +75,8 @@ Each task run then costs one more grading run, which counts against `--max-runs`
 for Codex runs.
 
 ```bash
-just evaluate writing-changelogs --test result
-just evaluate writing-changelogs --test result --baseline HEAD~5
+just evaluate changelog-writing --test result
+just evaluate changelog-writing --test result --baseline HEAD~5
 ```
 
 For a draft skill outside `skills/`, give its folder and its case file:
@@ -112,8 +112,8 @@ run is invalid, or when a run added instructions to the Codex home.
 The summary goes to the terminal, and the same numbers to `summary.json`. This is an invented example:
 
 ```text
-result test of writing-changelogs (abc1234)
-beside it: git-commits-and-recovery, writing-readmes
+result test of changelog-writing (abc1234)
+beside it: git-commits-and-recovery, readme-writing
 versions: promptfoo 0.128.0, claude 2.1.358 (Claude Code)
 baseline: none
 
@@ -237,7 +237,7 @@ status, and the product's arguments after `--` pass through. It refuses your hom
 mkdir -p .scratch/review
 echo 'Review the skill in /inputs/skill and write report.md.' |
   python3 -I evaluations/agent_box/agent_box.py run claude --workdir .scratch/review \
-    --mount skills/documentation/writing-changelogs:/inputs/skill --claude-token-env SKILL_EVALS_CLAUDE_TOKEN -- \
+    --mount skills/documentation/changelog-writing:/inputs/skill --claude-token-env SKILL_EVALS_CLAUDE_TOKEN -- \
     -p --model claude-sonnet-5-5 --dangerously-skip-permissions
 ```
 
@@ -245,6 +245,6 @@ echo 'Review the skill in /inputs/skill and write report.md.' |
 mkdir -p .scratch/review
 echo 'Review the skill in /inputs/skill and write report.md.' |
   python3 -I evaluations/agent_box/agent_box.py run codex --workdir .scratch/review \
-    --mount skills/documentation/writing-changelogs:/inputs/skill --codex-home "$SKILL_EVALS_CODEX_HOME" -- \
+    --mount skills/documentation/changelog-writing:/inputs/skill --codex-home "$SKILL_EVALS_CODEX_HOME" -- \
     exec --skip-git-repo-check --dangerously-bypass-approvals-and-sandbox --model gpt-6.2-sol -
 ```

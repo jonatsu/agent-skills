@@ -12,7 +12,7 @@ metadata:
 This skill covers the cases where a capable writer stalls: variance, Protocols, narrowing the checker refuses to
 follow, import roots the checker cannot see, and getting an existing codebase to pass strict mode. Ordinary
 signature defaults and value types live in `python-style`, runtime validation of external data in
-`python-error-handling`, and wiring the checker into hooks and CI in `python-project-management`.
+`python-error-handling`, and wiring the checker into hooks and CI in `python-project-tooling`.
 
 ## Respect Project Conventions
 

@@ -20,7 +20,7 @@ def directories(root: Path) -> list[Path]:
 def test_discovery_covers_every_deployable_group(tmp_path: Path, write_skill: Callable[[str], Path]) -> None:
     domain = write_skill("engineering/technical-design")
     nested = write_skill("development/python/python-style")
-    claude = write_skill("claude/session-reflect")
+    claude = write_skill("claude/session-retrospective")
 
     assert directories(tmp_path) == [claude, nested, domain]
 

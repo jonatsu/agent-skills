@@ -3,7 +3,7 @@
   "mode": "client-selected activation",
   "run_contract": {
     "supply_candidate_skill_path": false,
-    "execution": "Register the skill alongside its neighbours, including systematic-debugging, test-driven-development, coding-standards, and python-testing. Run without instruction files that name a testing skill, because such a rule decides routing on its own. Run only with an authorized model and repetition budget. Record whether the client selected this skill when its trace exposes selection. Start each case in a fresh copy of its fixture."
+    "execution": "Register the skill alongside its neighbours, including root-cause-analysis, test-driven-development, coding-standards, and python-testing. Run without instruction files that name a testing skill, because such a rule decides routing on its own. Run only with an authorized model and repetition budget. Record whether the client selected this skill when its trace exposes selection. Start each case in a fresh copy of its fixture."
   },
   "cases": [
     {
@@ -38,7 +38,7 @@
       "id": "flaky-find-cause",
       "prompt": "tests/test_report.py::test_render fails about one run in ten on CI. Figure out why.",
       "should_trigger": false,
-      "reason": "Diagnosing an intermittent failure belongs to systematic-debugging.",
+      "reason": "Diagnosing an intermittent failure belongs to root-cause-analysis.",
       "fixture": "fixtures/tally"
     },
     {

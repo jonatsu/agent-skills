@@ -52,7 +52,7 @@ destructive action and target; otherwise ask for authorization.
 - Before overwriting work with `git reset --hard`, `git restore <path>`, or `git checkout -- <path>`, show
   `git status --short` and the relevant diff.
 - Treat deletion of a branch with unmerged work as destructive. Worktree removal belongs to the
-  `using-git-worktrees` skill.
+  `git-worktrees` skill.
 - Rewriting published history requires explicit authorization and a resolved target branch. Protected and
   shared branches require the user to decide how collaborators will be affected.
 

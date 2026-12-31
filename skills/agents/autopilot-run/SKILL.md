@@ -62,8 +62,8 @@ tests or a review for bugs do not show that the document was followed. A plain t
 needs no conformance review.
 
 - Give the review to a fresh subagent where the harness has them. Its brief names each governing document with its
-  revision, and the delivered change. Use the `conformance-review` skill where it is available. If the plan lets one
-  reviewer judge both correctness and conformance, that reviewer's verdict on conformance is enough.
+  revision, and the delivered change. Use the `spec-conformance-review` skill where it is available. If the plan lets
+  one reviewer judge both correctness and conformance, that reviewer's verdict on conformance is enough.
 - Have the report end with a line such as `Open mismatches: 0, waiting for the document's owner: 1`. A mismatch that the
   code can fix is open. One that needs a change of the document waits for its owner, and does not keep the goal from
   being met.
@@ -222,7 +222,7 @@ Nothing in the run ledger is worth keeping once the run ends: landed items and j
 commits. Close out in this order:
 
 1. Move the open items where step 1 settled: each parked question with its options and your recommendation, each
-   blocker with what removes it, and each step the user must run with its instructions. Use `work-tracking-docs`
+   blocker with what removes it, and each step the user must run with its instructions. Use `repo-work-tracking`
    where it is available, and commit them on their own.
 2. Run the closing evidence after that last commit, because a check that passed before a later edit proves nothing.
    Only the conformance review need not run again if nothing but the open items was committed since. Repeat its last

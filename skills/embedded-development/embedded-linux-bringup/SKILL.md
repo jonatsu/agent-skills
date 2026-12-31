@@ -46,8 +46,8 @@ Read a reference when its branch applies.
 | Update installation, boot confirmation, rollback/recovery faults | [Update diagnostics](references/ota-updates.md) |
 | dm-verity mapping, root hash, verified-rootfs boot faults | [Rootfs integrity](references/rootfs-integrity.md) |
 
-Build-system integration belongs to **buildroot-development** or **yocto-openembedded-development**;
-multi-repository build orchestration belongs to **kas-build-orchestration**.
+Build-system integration belongs to **buildroot-development** or **yocto-development**;
+multi-repository build orchestration belongs to **kas-yocto-builds**.
 U-Boot environment, FIT authoring, boot scripts, and bootloader porting belong to **u-boot-development**.
 Keep their runtime interfaces here only where they help locate a target failure.
 General fleet rollout strategy and general-purpose VM management are outside this skill.

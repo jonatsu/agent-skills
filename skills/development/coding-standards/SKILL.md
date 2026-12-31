@@ -1,6 +1,6 @@
 ---
 name: coding-standards
-description: "Write, refactor, and check code against language-agnostic standards: design principles, naming, comments, formatting, types, errors, logging, and code smells. Use before writing a new file or function, when copying or adapting code from another project, when refactoring, when applying the quality gate before a commit, or when reviewing a change for maintainability against these standards. Language-specific style belongs to that language's skill (python-style), a correctness review of a change to change-review, the structure of a system across modules to architecture-review, a whole project's upkeep and usability to project-quality, and writing tests to test-engineering."
+description: "Write, refactor, and check code against language-agnostic standards: design principles, naming, comments, formatting, types, errors, logging, and code smells. Use before writing a new file or function, when copying or adapting code from another project, when refactoring, when applying the quality gate before a commit, or when reviewing a change for maintainability against these standards. Language-specific style belongs to that language's skill (python-style), a correctness review of a change to code-change-review, the structure of a system across modules to architecture-review, a whole project's upkeep and usability to project-quality-review, and writing tests to test-engineering."
 license: MIT
 metadata:
   author: Joonas Onatsu
@@ -21,7 +21,7 @@ adding it.
 
 Code is one surface of a project its people must be able to change, extend, and adapt. Keep each change local, give
 each addition a seam once a second instance of its kind exists, and keep personal paths, hosts, and accounts out of
-code. `project-quality` judges the project as a whole.
+code. `project-quality-review` judges the project as a whole.
 
 Load a reference when its concern is in play:
 

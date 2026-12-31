@@ -1,6 +1,6 @@
 ---
 name: plain-language-writing
-description: "Write, edit, shorten, or review prose a person reads, at the sentence and paragraph level in any language, keeping every claim and the author's voice and removing AI-writing artifacts. Use before writing or finishing documentation, specs, design documents, reports, READMEs, issues, pull request bodies, commit messages, or user-facing errors; for plain-language (ISO 24495-1), readability, or de-bloat passes; and when text reads as AI-generated. Not for document structure or type (writing-documentation), agent instruction files (writing-for-agents), or fiction, poetry, marketing, or chat."
+description: "Write, edit, shorten, or review prose a person reads, at the sentence and paragraph level in any language, keeping every claim and the author's voice and removing AI-writing artifacts. Use before writing or finishing documentation, specs, design documents, reports, READMEs, issues, pull request bodies, commit messages, or user-facing errors; for plain-language (ISO 24495-1), readability, or de-bloat passes; and when text reads as AI-generated. Not for document structure or type (documentation-writing), agent instruction files (writing-for-agents), or fiction, poetry, marketing, or chat."
 license: MIT AND CC-BY-4.0
 metadata:
   author: Joonas Onatsu
@@ -9,7 +9,7 @@ metadata:
 # Plain Language Writing
 
 This skill owns the sentence and the paragraph: whether each sentence adds something the reader needs, and
-whether the reader can take it in on the first pass. `writing-documentation` owns the document around them: its
+whether the reader can take it in on the first pass. `documentation-writing` owns the document around them: its
 type, what belongs in it, and where each concept is explained. A spec, PRD, or design document needs both
 skills, and the skill that owns its content as well.
 

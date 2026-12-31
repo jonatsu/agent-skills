@@ -27,8 +27,8 @@ applying a command or configuration symbol. Read the relevant reference when ent
 | C coding style, checkpatch, sandbox tests, clangd, sending patches | [Coding](references/uboot-coding.md) |
 
 Use **embedded-linux-bringup** for the kernel's device tree, runtime drivers, rootfs integrity, OTA integration, and
-host flashing checks. Use **buildroot-development** for `BR2_TARGET_UBOOT_*`, **yocto-openembedded-development** for
-recipes and `UBOOT_CONFIG`, and **kas-build-orchestration** for kas configuration and checkout orchestration. Use
+host flashing checks. Use **buildroot-development** for `BR2_TARGET_UBOOT_*`, **yocto-development** for
+recipes and `UBOOT_CONFIG`, and **kas-yocto-builds** for kas configuration and checkout orchestration. Use
 **embedded-linux-debugging** to step through U-Boot or SPL with GDB, including reloading symbols after relocation, and
 to decode a U-Boot exception.
 

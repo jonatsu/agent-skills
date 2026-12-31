@@ -37,10 +37,10 @@ debugging; the table below names the owner of each. MAC policy authoring is a st
 | -- | -- |
 | Auditing a built image, running an auditor or an oeqa suite, reading a result, gating in CI | **yocto-security-audit** |
 | CVEs affecting an image, SBOM generation, VEX, a CVE release gate | **yocto-vulnerability-management** |
-| BitBake mechanics, recipes, `.bbappend`, sstate mechanics, licence obligations | **yocto-openembedded-development** |
+| BitBake mechanics, recipes, `.bbappend`, sstate mechanics, licence obligations | **yocto-development** |
 | U-Boot verified boot, FIT verification, console lockdown, boot scripts | **u-boot-development** |
 | Runtime kernel, driver, verity or OTA behaviour on a booted board | **embedded-linux-bringup** |
-| `.kas.yml` orchestration | **kas-build-orchestration** |
+| `.kas.yml` orchestration | **kas-yocto-builds** |
 | Buildroot equivalents | **buildroot-development** |
 
 ### Route the task to a reference

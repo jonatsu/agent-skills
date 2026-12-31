@@ -2,7 +2,7 @@
 
 Use a development sysroot and toolchain that correspond to the target image and configuration.
 A runtime rootfs may lack headers, linker files, and development libraries needed for compilation.
-For package integration or SDK generation, use **buildroot-development** or **yocto-openembedded-development**.
+For package integration or SDK generation, use **buildroot-development** or **yocto-development**.
 
 ## Identify the Toolchain Before Building
 
