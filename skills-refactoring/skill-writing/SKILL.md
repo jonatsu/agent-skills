@@ -227,6 +227,11 @@ checking a need.
 **Files:** Let the skill point to a file outside its folder only if it is an input file of the user, or what the skill
 declares and checks, such as a file of another skill or the settings file of its tool.
 
+**Names and settings:** If the skill comes from the notes or work of one person, team, or project, leave out their
+names, addresses, paths, and settings, also in examples and default values. Use invented ones instead, such as
+`example.com`, or let the agent ask the user. Keep only what everyone who will use the skill shares, such as the address
+of a company's own tool in a skill for that company.
+
 **Common tools need no check,** unless the skill needs a specific version, setting, or account for one. Common tools are
 those you would expect to find installed on a common desktop OS install, on each system that the skill is for. For
 example, `git` and `curl`, `grep` and `jq` on Linux and PowerShell on Windows. If you find any of these missing, ask the
