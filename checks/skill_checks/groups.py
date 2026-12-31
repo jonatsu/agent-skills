@@ -1,10 +1,9 @@
-"""Fail when the README's group table and the skill group folders disagree, or a skill is in no group.
+"""Fail when the README's group table and the skill group folders disagree, or a skill is misplaced.
 
-A skill's group is the path from `skills/` to the folder directly above the skill, such as `nix` or
-`programming-languages/python`. The README's "What's here" table gives one row per group, so a visitor can see what
-the repository covers without opening every folder. A group added, renamed, or emptied without its row leaves the
-README describing a layout that no longer exists. A skill outside `skills/`, or directly in it, has no group and is
-misplaced.
+A skill's group is its folder directly under `skills/`, such as `nix` for `skills/nix/nix-flakes`. The README's
+"What's here" table gives one row per group, so a visitor can see what the repository covers without opening every
+folder. A group added, renamed, or emptied without its row leaves the README describing a layout that no longer
+exists. A skill outside `skills/`, directly in it, or deeper than one group is misplaced.
 """
 
 from __future__ import annotations
@@ -20,13 +19,13 @@ README_NAME = "README.md"
 TABLE_HEADING = "## What's here"
 SKILLS_DIRECTORY = "skills"
 # A row's first cell names its group as a code span with a trailing slash, optionally linked to the folder, such as
-# "| `nix/` | ... |" or "| [`programming-languages/python/`](skills/programming-languages/python/) | ... |".
+# "| `nix/` | ... |" or "| [`nix/`](skills/nix/) | ... |".
 GROUP_CELL = re.compile(r"^\|\s*\[?`([^`]+)/`(?:\]\([^)]*\))?\s*\|")
 
 
 @attrs.frozen
 class GroupTableReport:
-    """Groups that have skills but no row, rows that name no group with skills, and skills in no group."""
+    """Groups that have skills but no row, rows that name no group with skills, and misplaced skills."""
 
     missing_rows: tuple[str, ...]
     stale_rows: tuple[str, ...]
@@ -38,14 +37,14 @@ class GroupTableReport:
 
 
 def skill_groups(sources: tuple[SkillSource, ...], root: Path) -> tuple[frozenset[str], tuple[str, ...]]:
-    """Return the groups that hold skills, and the root-relative directories of the skills in no group."""
+    """Return the groups that hold skills, and the root-relative directories of misplaced skills."""
     groups: set[str] = set()
     misplaced: list[str] = []
     for source in sources:
         relative = source.directory.relative_to(root.resolve())
         match relative.parts:
-            case (top, *group, _) if top == SKILLS_DIRECTORY and group:
-                groups.add("/".join(group))
+            case (top, group, _) if top == SKILLS_DIRECTORY:
+                groups.add(group)
             case _:
                 misplaced.append(relative.as_posix())
     return frozenset(groups), tuple(sorted(misplaced))
@@ -89,7 +88,7 @@ def compare_groups(sources: tuple[SkillSource, ...], root: Path) -> GroupTableRe
 
 def format_group_report(report: GroupTableReport) -> str:
     """Render one line per misplaced skill and per missing or stale row, then the totals."""
-    lines = [f"FAIL  {path}/ is not in a group folder under {SKILLS_DIRECTORY}/" for path in report.misplaced]
+    lines = [f"FAIL  {path}/ is not directly in a group folder under {SKILLS_DIRECTORY}/" for path in report.misplaced]
     lines.extend(
         f"FAIL  {group}/ holds skills but has no row in the {README_NAME} group table" for group in report.missing_rows
     )

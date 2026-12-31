@@ -45,25 +45,11 @@ def test_a_group_without_a_row_and_a_row_without_a_group_are_reported(
 
 
 @pytest.mark.parametrize(
-    "cell",
-    [
-        "`programming-languages/python/`",
-        "[`programming-languages/python/`](skills/programming-languages/python/)",
-    ],
-    ids=["plain", "linked"],
-)
-def test_a_row_names_a_nested_group_by_its_path(tmp_path: Path, write_skill: Callable[[str], Path], cell: str) -> None:
-    write_skill("skills/programming-languages/python/python-style")
-
-    assert _compare(tmp_path, f"## What's here\n\n| {cell} | Python |\n").is_clean
-
-
-@pytest.mark.parametrize(
     "directory",
-    ["nix/tools/nix-flakes", "skills/nix-flakes"],
-    ids=["outside-skills", "directly-in-skills"],
+    ["nix/tools/nix-flakes", "skills/nix-flakes", "skills/languages/python/python-style"],
+    ids=["outside-skills", "directly-in-skills", "in-a-nested-group"],
 )
-def test_a_skill_in_no_group_is_misplaced_and_needs_no_row(
+def test_a_skill_not_directly_in_a_group_is_misplaced_and_needs_no_row(
     tmp_path: Path, write_skill: Callable[[str], Path], directory: str
 ) -> None:
     write_skill(directory)
@@ -86,7 +72,7 @@ def test_the_report_names_each_missing_and_stale_row() -> None:
     report = GroupTableReport(missing_rows=("nix",), stale_rows=("rust",), misplaced=("skills/just",))
 
     assert format_group_report(report) == (
-        "FAIL  skills/just/ is not in a group folder under skills/\n"
+        "FAIL  skills/just/ is not directly in a group folder under skills/\n"
         "FAIL  nix/ holds skills but has no row in the README.md group table\n"
         "FAIL  the README.md group table lists rust/, which holds no skill\n"
         "groups: 1 missing row(s), 1 stale row(s), 1 misplaced skill(s)\n"

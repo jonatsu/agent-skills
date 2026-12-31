@@ -47,7 +47,7 @@ This repository is public.
 Read the focused source before acting:
 
 - `README.md` describes the layout and how the skills are used.
-- `skills/engineering-pipeline/README.md` states the intended flow of the core engineering skills, from idea to verified
+- `docs/engineering-pipeline.md` states the intended flow of the core engineering skills, from idea to verified
   work. Read it before changing a pipeline skill's handoff or scope.
 - [skills-refactoring/SKILL-REFACTORING.md](skills-refactoring/SKILL-REFACTORING.md) sets the procedure for refactoring
   a skill. Read it before starting or resuming one. The file is temporary and goes away or moves once the current
@@ -79,7 +79,6 @@ uv run --frozen skill-checks --help   # each single check over the whole tree, s
 ## Layout
 
 - `skills/` holds every skill, one folder per skill inside a group named for its subject, such as `skills/nix/`.
-  Related groups can share a parent folder, as in `skills/programming-languages/python/`.
 - `skills-refactoring/` holds the refactoring procedure, the rename list, and drafts of new skills until they move to
   `skills/`. Never install or cite a draft. The skill validators skip the drafts; every other hook does not.
 - `checks/` holds the validators and checks behind `just check`, with their tests; `tests/` holds the tests for
@@ -109,8 +108,9 @@ often, and agents act on these documents. Keep every change passing these checks
 - **Name the job accurately, first.** A name is `<subject>-<job>`: the tool, language, or artifact a user names,
   then what the skill does with it, as in `python-testing`, `change-review`, or `sops-secrets`. It covers every
   branch the body serves and claims none it lacks, because an agent sees only the name and description, without
-  the group folder. A name therefore repeats its group's subject where the job needs it, as `python-testing` does
-  in `python/`. When a scope change makes a name inaccurate, raise a rename.
+  the group folder. A name therefore repeats its group's subject where the job needs it, as
+  `embedded-linux-debugging` does in `embedded-development/`. When a scope change makes a name inaccurate, raise a
+  rename.
 - **Then make it easy to remember.** Reuse the collection's job words, so that knowing one name predicts its
   siblings: `-review` for judging one finished change or artifact, `-audit` for judging a whole set,
   `-debugging` for finding a failure's cause, `-testing`, `-style`, `-development` for building with a project or
@@ -125,10 +125,10 @@ often, and agents act on these documents. Keep every change passing these checks
 - **Then by subject.** A skill that fits two subjects goes where a reader would look first. **A skill name must
   stay unique across every group**; `just check` fails on a duplicate, because agents receive every skill flat.
 - **Name a group for its subject,** the area its skills work in, in words that say what that is, such as
-  `embedded-linux`, `version-control`, or `documentation`. Each group covers one subject and sits directly under
-  `skills/`, or one level deeper in a parent folder when at least two groups share that parent's subject. A folder
-  holds either skills or groups, never both. A skill that fits no group starts a new one, because a catch-all such as
-  `tools/` or `utilities/` hides what its skills do.
+  `nix`, `embedded-development`, or `documentation`. Every group sits directly under `skills/` and holds no other
+  group. Put a skill in the group whose subject comes closest, and start a new group only for at least three skills
+  that share a subject no group covers. Never make a catch-all such as `tools/` or `utilities/`, because it hides what
+  its skills do.
 - **Never by how it is loaded.** Whether an agent lists a skill in every session, loads it on demand, or loads it
   only when the user asks is the installer's choice, made by skill name. No directory or file here encodes it: a
   skill sets no invocation control, such as Claude Code's `disable-model-invocation` or a Codex

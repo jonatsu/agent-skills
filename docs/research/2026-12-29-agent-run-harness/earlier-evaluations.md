@@ -7,7 +7,7 @@ comes from session history that is not published, so a reader cannot check it.
 
 There was no single harness. There was a method, used many times, and a row of runner scripts, each written for one
 round and often copied from the one before. The method is in
-[full-evaluation.md](../../../skills/agents/agent-skills/skill-forge/references/full-evaluation.md) and
+[full-evaluation.md][full-evaluation] and
 [the evaluations page](../../evaluations/README.md): one fresh headless session per run, arms that see only the skills
 under test, a fresh copy of a small fixture project, blind grading by a separate Claude Sonnet grader, a script that
 unblinds and tallies, and a dated record.
@@ -134,3 +134,5 @@ Keeping it usable:
 - A harness of your own costs upkeep. Version ranges, undocumented file formats, error strings, and price tables all
   break as the products move. For example, promptfoo refuses a Codex SDK outside its range: `<0.170.0` in 0.126.0 and
   `<0.173.0` in 0.128.0 (read from the package files).
+
+[full-evaluation]: https://github.com/jonatsu/agent-skills/blob/815afb7/agent-skills/skill-forge/references/full-evaluation.md

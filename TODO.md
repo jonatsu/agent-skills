@@ -148,6 +148,26 @@ settle that first. The rename to `spec-writing` waits for both.
 
 Closes when I have used the reworked skill for a real spec and accept the result. Raised 2026-12-31.
 
+### Rethink the Engineering Pipeline
+
+I think the pipeline, the chain of skills from an idea to verified work, is a bit broken and bloated. I want to think
+its design through closely, later and together with the agent. I have ideas on work phases that belong here, such as the
+phases that [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) shows in its README and uses for its
+slash commands. They are not written down yet, so ask me for them first.
+
+Until then:
+
+- [docs/engineering-pipeline.md](docs/engineering-pipeline.md) describes the pipeline as it was built. It moved there
+  unchanged from the old `engineering-pipeline` folder. Whether it stays, changes, or goes is part of this work.
+- The README lists the groups in a plain table, without a workflow order.
+- `planning-and-design`, `development`, and `review` are only subject names, not phases. This work may change which
+  skills they hold.
+
+Look also at the entries that concern single pipeline skills: `incremental-implementation` and `implementation-planning`,
+the skills to retire, the interview skill, requirements, `writing-specs`, and the
+[deferred pipeline designs](#deferred-engineering-pipeline-designs). Closes when we have agreed on what the pipeline is
+for and which skills it needs, and the skills and the document match that. Raised 2026-12-31.
+
 ### Test Briefs on Weaker Models
 
 `prompt-writing` replaced `writing-prompts` on 2026-12-31. I wrote the old one mostly for prompts to subagents, which
@@ -172,9 +192,9 @@ entry is the working notepad for the reorganization.
 
 I want to take these steps in this order. None of them starts before we have agreed on what it covers:
 
-1. Finish the structure of this repository: the skill groups first, then the rest of the layout. All skills stay under
-   `skills/`. Look at how [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) is organized before the
-   layout is settled. Expect the placement rules in `AGENTS.md` to change more than once along the way.
+1. Finish the structure of this repository. The skills stand in fifteen groups directly under `skills/` now. These
+   groups will change again when skills are reworked, because some of their skills rest on a wrong premise or intent.
+   Still open: which of the old test records in `docs/evaluations/` can go.
 2. Replace the old skills with the five new ones. This repository has done it. The installed copies follow in step 4.
 3. Review the names proposed in [SKILL-RENAMES.md](skills-refactoring/SKILL-RENAMES.md) again, then apply them in every
    skill, check, and living document that cites an old name. Dated records keep the old names. General instructions on
@@ -388,7 +408,8 @@ repository rule is enough.
 A Codex co-review on 2026-12-08 said long `parallel:matrix` values, such as image digests, can push a GitLab job name
 past a 255-character limit and stop pipeline creation. The only 255-character limit found in the GitLab CI YAML
 reference was for `workflow:name`, not job names. Confirm a job-name limit in the GitLab docs or by a test pipeline,
-then add it to the matrix bullet in `skills/ci-cd/ci-cd-pipelines/references/gitlab-ci.md`, or drop this entry.
+then add it to the matrix bullet in `skills/git-and-repositories/ci-cd-pipelines/references/gitlab-ci.md`, or drop
+this entry.
 
 ## Decide Branch Protection for `main`
 
@@ -585,7 +606,7 @@ checker's tests and a real render pass. Raised 2026-12-25.
 
 ## `autopilot-run` Close-Out Needs an Armed Eval Case
 
-`skills/agents/agent-workflows/autopilot-run` now keeps the run ledger in an ignored, timestamped working file and
+`skills/agents/autopilot-run` now keeps the run ledger in an ignored, timestamped working file and
 empties it into commits and the TODO ledger at the end of the run. Its only eval case grades the handover, before the
 goal is armed, so nothing yet shows a real run moving open items into TODO, running the closing evidence after that
 commit, and deleting the ledger. Add a case that arms the goal over a short list with one item that must be parked, and
@@ -610,7 +631,7 @@ Each part is missing material in a skill that exists, with the sources to fill i
 
 ### `kasetto-skill-sync` Leaves Out the Scope of Its Commands
 
-Several commands in `skills/agents/agent-skills/kasetto-skill-sync/SKILL.md` stand there without a scope: `kst sync`,
+Several commands in `skills/agents/kasetto-skill-sync/SKILL.md` stand there without a scope: `kst sync`,
 `kst sync --update`, `kst lock -P <name>`, `kst lock --check`, `kst list`, `kst doctor`, and `kst clean`. Without
 `--project`, they use the global lock, unless the config sets `scope: project`. An agent that works on a project can
 then check or change the wrong lock.
@@ -793,7 +814,7 @@ one independently.
 
 ### Session Backtrace
 
-Build `session-backtrace` in `skills/agents/agent-workflows/`: on request ("where are we", "bt"), rebuild the session's
+Build `session-backtrace` in `skills/agents/`: on request ("where are we", "bt"), rebuild the session's
 task stack from its full transcript rather than from the compaction summary, and draw it as a stack with done,
 current, and remaining steps. Feasibility was assessed on 2026-09-30 and deferred by the user. It is a check on
 the task-list, checkpoint, and working-notes rules, and the recovery when a session did not keep them.

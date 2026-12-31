@@ -12,32 +12,21 @@ or adapt, it is the right one.
 
 | Group | Skills for |
 | -- | -- |
-| [`engineering-pipeline/`](skills/engineering-pipeline/) | Taking work from an idea through goals, specs, design, and planning to verified implementation, and `project-quality` for a whole-project review |
-| [`review/`](skills/review/) | Reviewing changes, plans, designs, security, and conformance to a spec |
-| [`development/`](skills/development/) | Coding standards, test strategy, test-first development, and finding a failure's root cause |
-| [`programming-languages/python/`](skills/programming-languages/python/) | Python style, typing, errors, architecture, async, parallelism, testing, and project tooling |
-| [`programming-languages/rust/`](skills/programming-languages/rust/) | Rust style, errors, async, testing, and Unix processes |
-| [`programming-languages/c-and-cpp/`](skills/programming-languages/c-and-cpp/) | C and C++ style and testing |
-| [`programming-languages/shell-scripting/`](skills/programming-languages/shell-scripting/) | Bash and portable POSIX sh scripts |
-| [`ui-ux-design/`](skills/ui-ux-design/) | Command-line interface design, usability, and accessibility |
-| [`documentation/`](skills/documentation/) | Documentation, Markdown rewrapping, and document conversion |
+| [`planning-and-design/`](skills/planning-and-design/) | Ideas, goals, specs, system and technical design, implementation plans, and in-depth research |
+| [`development/`](skills/development/) | Coding standards, step-by-step implementation, test strategy, test-first development, and finding a failure's root cause |
+| [`review/`](skills/review/) | Reviewing changes, plans, designs, security, conformance to a spec, and a whole project's quality |
+| [`programming-languages/`](skills/programming-languages/) | Python, Rust, C and C++, Bash, and portable POSIX sh |
+| [`documentation/`](skills/documentation/) | Writing and organizing documentation, plain-language prose, Markdown rewrapping, and document conversion |
 | [`diagrams/`](skills/diagrams/) | Choosing a diagram and its notation, and diagrams in Mermaid, PlantUML, draw.io, and hand-laid SVG |
-| [`writing/`](skills/writing/) | Plain-language prose |
-| [`research/`](skills/research/) | Exhaustive research from external sources |
-| [`version-control/`](skills/version-control/) | Git commits and recovery, history investigation, worktrees, and GitHub operations |
-| [`ci-cd/`](skills/ci-cd/) | GitHub Actions and GitLab CI pipelines, GitLab runners, and CI/CD secrets |
-| [`repository-maintenance/`](skills/repository-maintenance/) | Repository setup, audits, landing documents, and TODO and backlog ledgers |
+| [`ui-ux-design/`](skills/ui-ux-design/) | Command-line interface design, usability, and accessibility |
+| [`git-and-repositories/`](skills/git-and-repositories/) | Git commits and recovery, history, worktrees, GitHub operations, CI/CD pipelines, repository setup and audits, and TODO and backlog ledgers |
 | [`developer-environment/`](skills/developer-environment/) | mise, Just, GNU Make, and chezmoi |
-| [`containers/`](skills/containers/) | Docker and Podman images and containers |
 | [`nix/`](skills/nix/) | Nix flakes, packaging, NixOS, Home Manager, direnv shells, and Nix secrets |
-| [`linux-administration/`](skills/linux-administration/) | systemd units and networking, and offline apt package downloads |
+| [`system-administration/`](skills/system-administration/) | systemd units and networking, Docker and Podman containers, and offline apt package downloads |
 | [`secrets-and-encryption/`](skills/secrets-and-encryption/) | SOPS, age, and hardware security keys |
-| [`embedded-development/embedded-linux/`](skills/embedded-development/embedded-linux/) | Yocto, Buildroot, kas, U-Boot, the Linux kernel, board bring-up, and device security |
-| [`embedded-development/embedded-debugging/`](skills/embedded-development/embedded-debugging/) | GDB, debug probes and servers, serial consoles, and MCU and embedded Linux debugging |
+| [`embedded-development/`](skills/embedded-development/) | Yocto, Buildroot, kas, U-Boot, the Linux kernel, board bring-up, device security, and debugging with GDB, debug probes, and serial consoles |
 | [`reverse-engineering/`](skills/reverse-engineering/) | Binary and firmware analysis, disassembly, emulation, and protocol reverse engineering |
-| [`agents/agent-context/`](skills/agents/agent-context/) | Agent instruction files, documentation layout for agents, prompts, and context compression |
-| [`agents/agent-skills/`](skills/agents/agent-skills/) | Writing, reviewing, and syncing Agent Skills |
-| [`agents/agent-workflows/`](skills/agents/agent-workflows/) | Subagent dispatch, unattended runs, session handoffs and reflection, and command guards |
+| [`agents/`](skills/agents/) | Agent instruction files, prompts, writing and reviewing Agent Skills, subagents, unattended runs, and session handoffs |
 
 ## How the skills are checked
 
@@ -49,7 +38,7 @@ as agent runs; it is optional, and a fork gets `just check` green without prompt
 
 ## Using a skill
 
-Copy a skill's folder, such as `skills/engineering-pipeline/technical-design/`, into your agent's skills directory, for
+Copy a skill's folder, such as `skills/planning-and-design/technical-design/`, into your agent's skills directory, for
 example `~/.claude/skills/` for Claude Code. The folder works without anything outside itself, but keep its licence
 notices with the copy. The MIT licence requires its notice in every copy, so when the skill's `license` field includes
 `MIT`, copy the root [LICENSE](LICENSE) file along with it. If the folder has a `LICENSE.upstream` file, keep that too.
@@ -92,7 +81,7 @@ licensed.
 
 | Path | Holds |
 | -- | -- |
-| `skills/<group>/<skill>/` | Skills grouped by subject, with some groups inside a parent folder such as `programming-languages/` |
+| `skills/<group>/<skill>/` | Skills grouped by subject |
 | [`skills-refactoring/`](skills-refactoring/) | The refactoring procedure, the rename list, and drafts of new skills, not ready for use yet |
 | [`checks/`](checks/) | The checks behind `just check` and their tests |
 | [`tests/`](tests/) | Tests for scripts bundled inside skills |
@@ -107,7 +96,7 @@ its `ATTRIBUTIONS.md` and ships the upstream licence text as `LICENSE.upstream`.
 
 ## Where to go next
 
-- [Engineering pipeline](skills/engineering-pipeline/README.md): how the core engineering skills fit together, from an
+- [Engineering pipeline](docs/engineering-pipeline.md): how the core engineering skills fit together, from an
   idea to verified work
 - [Reverse engineering](skills/reverse-engineering/README.md): binary and firmware investigation, analysis tools, and
   specialist techniques
