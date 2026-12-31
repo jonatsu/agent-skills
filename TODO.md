@@ -223,29 +223,20 @@ Raised 2026-12-28.
 
 ## Finish the Skill Reorganization
 
-Hold every push of `main` until agent-setup's installer paths are ready. The skills moved under `skills/` in `8b82722`,
-and agent-setup's Kasetto configs still name the old group folders, so its next deploy after a push would fail. This
-entry is the working notepad for the reorganization.
+The new groups, the five new skills, and the new names are published, and agent-setup deploys them. This entry is the
+working notepad for what is left. None of it starts before we have agreed on what it covers:
 
-I want to take these steps in this order. None of them starts before we have agreed on what it covers:
-
-1. Finish the structure of this repository. The skills stand in fifteen groups directly under `skills/` now. These
-   groups will change again when skills are reworked, because some of their skills rest on a wrong premise or intent.
-   Still open: which of the old test records in `docs/evaluations/` can go.
-2. Replace the old skills with the five new ones. This repository has done it. The installed copies follow in step 4.
-3. Rename the skills. Done for all but those that wait for their own rework: `writing-specs`, `writing-for-agents`,
-   `clarifying-interview`, `documentation-architecture`, and `docs-structure-audit`.
-4. Change agent-setup in one hand-off: the group folders and names in its `skills/kasetto/` configs, and every rule,
-   hook, and setting that names an old skill.
-
-Two more things belong here, without a place in that order yet:
-
-- Clean up the Git history of this work with me before the push. The local branch `before-skill-rework` (`815afb7`)
-  holds every skill as it was.
+- Decide which of the old test records in `docs/evaluations/` can go.
+- Rename the skills that wait for their own rework: `writing-specs`, `writing-for-agents`, `clarifying-interview`,
+  `documentation-architecture`, and `docs-structure-audit`.
 - Refactor some of the skills; which ones is not settled yet. The
-  [transcript findings](#skill-fixes-found-by-the-transcript-review) join this under their own plan.
+  [transcript findings](#skill-fixes-found-by-the-transcript-review) join this under their own plan. The groups will
+  change again then, because some of their skills rest on a wrong premise or intent.
 
-Closes when the refactors and renames have landed, `main` is pushed, and agent-setup deploys from the new layout.
+The skills as they were before this work are at `815afb7`. When a group or a skill gets a new name, agent-setup's
+`skills/kasetto/` configs and every rule and hook that names it change right after the push.
+
+Closes when the refactors and the last renames have landed and agent-setup deploys them.
 Raised 2026-12-28.
 
 ## Description and Prose Pass Ledger
