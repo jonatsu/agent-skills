@@ -55,29 +55,32 @@ the report with matters of taste.
 
 ## Open work
 
-- **Next step:** repair round 1 runs, with both reviews and my point about guards in the code. Then the last six test
-  runs on the repaired version: a new change without guards and with too many tests on all four models, and the garden
-  change and the library update on GPT-6.2 Sol.
+- **Next step:** the final review by me. When I call the skill finished: make the switch below, take out this section,
+  and write down what the work taught.
 
-- **Done:** a clean session wrote the first version. Both validators pass.
+- **Done:** a clean session wrote the first version. Both reviews are done, and round 1 repaired their findings,
+  except that `git status` can refresh the index. Round 2 gave the needless tests their own section, and shortened and
+  grouped `SKILL.md`. Both validators pass, and the Git commands work in a throwaway repository. The commands for a
+  pull request are checked only against the help of `gh`.
 
-- **Test runs left:** 6 of 12. Codex hit its usage limit, so its five runs come after the repair. Three made-up
-  changes: a waiting list for garden plots with planted mistakes, a small good change, and a library update that is
-  mixed with two other changes.
+- **Test runs left:** 0 of 12. The two after round 2 come on top. What the runs showed, each on a made-up change:
 
-  - Sonnet 5.6, garden change: the old reviews and the new skill both found all planted bugs. The new report has one
-    verdict, the old one has two.
-  - Haiku 5.5, garden change: found all planted bugs except that a plot can be offered twice.
-  - Sonnet 5.6, library update: found everything.
-  - Sonnet 5.6, small good change: called a short condition that stands in two places a Must fix. Repaired: a
-    maintainability problem is a Must fix only if the next change would probably go wrong because of it. After the
-    repair, the verdict was Ready.
+  - Garden change with planted mistakes: the old reviews and the new skill found all of them with Sonnet 5.6. Sol
+    found all with the new skill. Haiku 5.5 missed that a plot can be offered twice. The new report has one verdict,
+    the old one has two.
+  - Library update, mixed with two other changes: Sonnet found everything. Sol did not say that the misspelled package
+    could be harmful, and left the renamed file out of its split.
+  - Small good change: Sonnet first called a short condition that stands in two places a Must fix. After a repair of
+    that rule, the verdict was Ready.
+  - Change without guards and with needless tests, after round 1: Sonnet, Haiku, Sol, and Terra all asked for the
+    guard in the code, and found the commits although the request named no branch. Sonnet and Haiku named the needless
+    tests, Sol only those that repeat each other, and Terra none.
+  - The same change after round 2: Sol and Terra each named five needless tests, and still asked for the guards.
 
-- **Reviews:** both are done. They agree on the scope, pull requests, the version under review, posting against
-  approving, the example for Medium, and the file on revisions. All of their findings go into round 1, except that
-  `git status` can refresh the index.
+- **Untested:** a real pull request, and posting to one. Staged changes, a pasted patch, a second round, a migration,
+  and a diff of thousands of lines. Whether the skill loads by itself.
 
-- **Repair rounds used:** 1 of 2.
+- **Repair rounds used:** 2 of 2.
 
 - **When the new skill replaces the old one:**
 

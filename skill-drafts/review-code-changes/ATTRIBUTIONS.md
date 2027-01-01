@@ -35,9 +35,9 @@ lean, and naming the move that solves a structural problem. The text was written
 - License: `Apache-2.0`
 - Version: `fa59bc9037741ecfa131aa27938272605710d7b2`
 
-The agent supplied instruction-file compliance as a review check, and the working-tree diff as the default scope. It
-formerly supplied a 0 to 100 confidence rating with a report threshold; the current skill carries none of it. No text
-was copied.
+The agent supplied instruction-file compliance as a review check, and the working-tree diff as a part of the default
+scope. It formerly supplied a 0 to 100 confidence rating with a report threshold; the current skill carries none of it.
+No text was copied.
 
 ### FerroxLabs: wayland `code-reviewer` skill and agent
 
