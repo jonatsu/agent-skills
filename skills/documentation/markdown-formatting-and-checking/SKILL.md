@@ -1,6 +1,6 @@
 ---
 name: markdown-formatting-and-checking
-description: "Rewrap Markdown prose to a line limit and check Markdown files mechanically: broken relative links and heading anchors, links lost in a reference-style conversion, words lost when a document is moved, merged, or split, and code blocks altered by a prose rewrite. Use after editing Markdown when lines run past the limit or a linter reports line length, after moving files or renaming headings, to prove a restructure dropped nothing, and to prove a rewrite left code untouched. Not for wording (plain-language-writing), document structure (documentation-writing), Mermaid rendering (mermaid-diagrams), or setting up or auditing lint configuration (repo-setup, repo-audit)."
+description: "Write Markdown that renders as intended, rewrap its prose to a line limit, and check files mechanically: broken relative links and heading anchors, links lost in a reference-style conversion, words lost when a document is moved, merged, or split, and code blocks altered by a prose rewrite. Use when writing Markdown with tables, nested lists, or code blocks, after editing it when lines run past the limit or a linter reports line length, after moving files or renaming headings, to prove a restructure dropped nothing, and to prove a rewrite left code untouched. Not for wording (plain-language-writing), document structure (documentation-writing), Mermaid rendering (mermaid-diagrams), or setting up or auditing lint configuration (repo-setup, repo-audit)."
 license: MIT
 metadata:
   author: Joonas Onatsu
@@ -8,15 +8,28 @@ metadata:
 
 # Markdown Formatting and Checking
 
-Mechanical rewrites and checks for Markdown files, each one a command with a verdict. Run them after editing
-Markdown and before the repository's own hooks. Wording belongs to `plain-language-writing`, document structure to
-`documentation-writing`, and Mermaid blocks to `mermaid-diagrams`, which carries their render check.
+Traps to avoid while writing Markdown, and mechanical rewrites and checks, each one a command with a verdict. Run the
+commands after editing Markdown and before the repository's own hooks. Wording belongs to `plain-language-writing`,
+document structure to `documentation-writing`, and Mermaid blocks to `mermaid-diagrams`, which carries their render
+check.
 
 Run each bundled script from the project root, where `<skill-dir>` is this skill's folder.
 Use `uv run`, which installs the Markdown parser the script
 declares; plain `python3` works only where `markdown-it-py` and `mdit-py-plugins` are installed. Read a script's
 `--help` before its first call. Each prints one finding per line as `path:line: message`, and exits 0 when it finds
 nothing, 1 when it finds something, and 2 on a usage error or a missing dependency.
+
+## Write Markdown That Renders as Intended
+
+- Find out what will display the file. Tables, task lists, strikethrough, and footnotes work on GitHub, but plain
+  CommonMark shows them as ordinary text.
+- Indent only with ordinary spaces. A non-breaking space looks the same, but moves a nested item out of its list. Find
+  it with `rg -n '\x{00a0}'`.
+- Indent nested content to the column where the text of its parent item starts.
+- Write `|` inside a table cell as `\|`, even in code.
+- Put an empty line before a numbered list that does not start at 1.
+- To show a code block inside another, give the outer fence more backticks.
+- Put a link target that contains parentheses into `<>`.
 
 ## Rewrap Prose
 

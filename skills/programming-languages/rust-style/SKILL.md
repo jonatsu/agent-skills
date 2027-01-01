@@ -49,6 +49,8 @@ A new crate uses edition 2024 and declares `rust-version`. Edition 2024 requires
 and Cargo rejects a lower value. Its default resolver (version 3) prefers dependency versions whose own
 `rust-version` fits yours.
 
+Look up a crate on docs.rs in the version that `Cargo.lock` names.
+
 Read [references/versions.md](references/versions.md) before using a feature from the last few years, such as
 let chains, `if let` guards, `LazyLock`, `#[expect]`, async closures, or `use<..>` bounds, and when moving a
 crate to edition 2024 or reviewing code that relies on edition-specific drop order.

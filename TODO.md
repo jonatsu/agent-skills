@@ -61,45 +61,6 @@ The cleanup of `AGENTS.md` with the new `agent-context-files` is done, and `docs
 left is the section "Writing Documentation". It overlaps with the finished `plain-language-writing`, so shorten it, and
 show me the proposal first. Closes when that is decided. Raised 2027-01-01.
 
-### Take Over Rules From the Old Global Instructions
-
-Recorded 2027-01-01. New, much shorter global instructions wait in agent-setup. The old text can only be switched off
-when each part below has an answer: in a skill and where, there already, or dropped by the user. For each part, compare
-the old text with the skill, and show the user what the skill lacks and whether it is worth adding. Change a skill only
-after their yes. They prefer dropping a rule to carrying one that changes nothing. Then tell the session that works on
-the global instructions.
-
-The old texts are in agent-setup under `agents/`: G is `shared/global-instructions.md`, C is `claude/CLAUDE.md.j2`, W is
-`shared/rules/workflows.md`, and R is `shared/rules/writing.md`.
-
-| What the old text says | Where | New home |
-| -- | -- | -- |
-| How a run without the user is set up, and where it ends | G, "Carrying Work Through" | `autopilot-run`, which probably has it |
-| Which subagents get no instruction files | C, "Claude Code Subagents" | `subagent-delegation` |
-| Which model for which kind of work | C, "Model tiers", and W, "Delegation" | `subagent-delegation` |
-| Whether to delegate at all, how to brief, and how to check the result and the processes left behind | W, "Delegation" | `subagent-delegation`, which lacks the first, and `prompt-writing` |
-| Agree on a layout for tracked files where there is none | W, "Artifacts" | `documentation-architecture` |
-| When to write a plan, thin slices, milestones, and true ledgers | W, "Executing Plans" | `incremental-implementation` and `repo-work-tracking` |
-| What to test, and who writes the tests | W, "Code" | `coding-standards` and `test-engineering` |
-| Words, sentences, lists, formatting, and the plain language standard | R, from "Plain language" on | `plain-language-writing` |
-| Load a skill before a ledger, the stack, shared commands, or the top-level layout changes | G, "Carrying Work Through" | The descriptions of `repo-work-tracking` and `agent-context-files` |
-| Load a skill before a new repository or a worktree | W, "Git" | The descriptions of `repo-setup` and `git-worktrees` |
-| The shared working tree, and commits | W, "Shared Working Tree" and "Commits" | `git-commits-and-recovery`, which probably has it |
-
-Three pieces of `shared/rules/markdown.md` go into `markdown-formatting-and-checking`, which has none of them: which
-renderers drop tables and other extensions, the non-breaking space that breaks an indentation, and the syntax traps. The
-user wants the first and the third there, and did not object to the second. An agent that is about to write Markdown
-would probably not load the skill, so its description needs that as a trigger too. The user sees the wording first.
-
-Three rules from the language rule files are in no skill, or only in some:
-
-- Expand a path that is about to be deleted as `${var:?}`, so that an empty value stops the command. Both shell skills
-  only say to reject empty paths.
-- Without a convention in the project, format Bash with `shfmt -i 2 -ci -bn -sr`. This is the user's taste, so it may
-  belong in the rule file instead of a public skill.
-- Look up a crate on docs.rs in the version that `Cargo.lock` resolves. `rust-async` and `rust-unix-processes` say so,
-  and `rust-style` does not.
-
 ### Merge the Two Code Reviews Into `review-code-changes`
 
 The skill `code-change-review` and the maintainability review in `coding-standards` become one skill, and the two
@@ -318,6 +279,14 @@ descriptions. On 2026-11-16 it drafted a broader description for `cli-ux-design`
 asked. From 2026-11-17 to 2026-12-07, 3 of 4 description edits had it loaded. `skill-writing` now covers descriptions as
 well, so check whether it loads for such a change, against near misses such as an edit of only the body. The hook below
 covers edits, not a description drafted in a proposal.
+
+### Skills That Replaced a Line in the Global Instructions
+
+Recorded 2027-01-02. The old global instructions told agents to load `repo-work-tracking`, `agent-context-files`,
+`repo-setup`, `git-worktrees`, and `subagent-delegation` before such work. The new ones are short, so these skills have
+to load by their descriptions. The descriptions name the right moments, but nobody has tested them. Closes when each one
+loads for most requests that need it, such as the first commit of a new project for `repo-setup`, and stays out of the
+others.
 
 ### Load Skills at the Edit That Needs Them
 

@@ -47,6 +47,8 @@ Before deleting or recursively modifying a path:
 4. Inspect symlinks, mount points, and concurrent replacement when they can change what the path names.
 5. Preview the exact resolved targets when confirmation or a dry run is required.
 
+Write the path in a deleting command as `"${path:?}"`, so that an empty value stops the command.
+
 ## Temporary Resources and Cleanup
 
 POSIX does not specify `mktemp`. When the environment provides it as a declared dependency, verify the required

@@ -1,6 +1,6 @@
 ---
 name: subagent-delegation
-description: Orchestrate delegated work as independent subagent lanes and act on what each returns. Use before dispatching several subagents at once or one substantial task, when a subagent returns blocked, needing context, or with concerns, or when sending review findings back for a fix. Not for writing the brief (prompt-writing) or isolating checkouts (git-worktrees).
+description: Decide whether to delegate work and to which model, run it as independent subagent lanes, and act on what each returns. Use when deciding whether to hand work to a subagent, before dispatching several subagents at once or one substantial task, when a subagent returns blocked, needing context, or with concerns, or when sending review findings back for a fix. Not for writing the brief (prompt-writing) or isolating checkouts (git-worktrees).
 license: MIT
 compatibility: Requires the prompt-writing skill, which writes each lane's brief, and the git-worktrees skill when editing lanes get their own worktrees.
 metadata:
@@ -10,9 +10,21 @@ metadata:
 # Subagent Delegation
 
 Run delegated work as **lanes**: one subagent, one bounded task, one boundary no other lane crosses. You keep the
-decisions, the reviews, and the integration; each lane gets work it can finish without them. Whether to delegate
-at all, and at which tier, is settled before this skill starts. The brief each lane receives is the job of
-`prompt-writing`; load it before writing one.
+decisions, the reviews, and the integration; each lane gets work it can finish without them. The brief each lane
+receives is the job of `prompt-writing`; load it before writing one.
+
+## Decide Whether to Delegate, and to Which Model
+
+Delegate a task if it means a lot of reading for a small result, or if you can do other useful work meanwhile. Keep
+decisions, the final check, and anything that needs the whole conversation.
+
+Unless the user's instructions name a model, take the cheapest one whose result you can check without redoing the
+work. A small model fits a lookup or an edit with one correct form. A mid-range one fits a clear task, such as a
+change with its tests. Use the strongest for open questions and design, and where a mistake would be costly and hard
+to see.
+
+Check whether the subagent gets the project's instruction files. In Claude Code, `Explore` and `Plan` do not, so put
+the rules that they need into the brief.
 
 ## Split the Work
 

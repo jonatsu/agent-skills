@@ -36,6 +36,9 @@ change, that reviewer gives it. Otherwise send it to a fresh subagent or review 
 code reviewer judges correctness and stays on that job. Fix a mismatch in the code as a new slice, then rerun the
 review. Report a mismatch that needs a document changed to that document's owner instead of editing it.
 
+Before a deployment or a test on real hardware, agree with the user on what has to work for it to be worth doing.
+Then name everything that is still missing for that, not only the next slice.
+
 For a long or unattended run, set the finish line first with `autopilot-run`. It writes this closing check into
 the goal, so the harness re-sends it at every stop.
 
@@ -60,6 +63,8 @@ Land one slice at a time, and finish each before starting the next:
 4. **Commit** the verified slice as one logical change, with a message describing it, where commits are
    authorized. Otherwise leave it as one reviewable, checkpointed unit.
 5. **Carry forward** to the next slice, and revisit a landed one only with cause.
+
+A slice is finished when the plan, the TODO list, and every other record that it affects are true again.
 
 Verify each slice before writing the next: a bug carried past its slice makes every later slice suspect and hides
 which change caused it.

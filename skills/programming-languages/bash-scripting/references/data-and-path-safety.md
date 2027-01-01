@@ -68,6 +68,8 @@ Before deleting or recursively modifying a path:
 4. Inspect symlinks, mount points, and concurrent replacement when they can change what the path names.
 5. Preview the exact resolved targets when the operation requires confirmation or supports a dry run.
 
+Write the path in a deleting command as `"${path:?}"`, so that an empty value stops the command.
+
 `rm -rf -- "$path"` satisfies only option and word-boundary handling. It does not satisfy these checks.
 
 ## Replacement Writes

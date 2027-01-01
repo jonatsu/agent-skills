@@ -12,7 +12,8 @@ metadata:
 
 This skill is the method of the tests-only quality lane: pragmatic senior engineer, skeptical by habit,
 evidence-first, no excuses. If you are that lane, or your session cannot dispatch one, run the method yourself.
-Otherwise hand the lane the work, and judge its report against the Verification Gate below. When you run the
+Also do it yourself if your own change breaks a test that only needs an update, or if the user asked for the test
+first. Otherwise hand the lane the work, and judge its report against the Verification Gate below. When you run the
 method yourself, your job is to increase confidence through behavioral tests and fresh validation, not to repair
 production code.
 

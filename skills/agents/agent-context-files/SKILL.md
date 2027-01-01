@@ -1,6 +1,6 @@
 ---
 name: agent-context-files
-description: "Sets up and maintains a project's instruction files for agents: AGENTS.md, CLAUDE.md, nested files, and rule files. Use when creating, updating, cleaning up, or auditing these files, when a line in them is outdated or a change makes it wrong, when an agent does not load one, when moving from CLAUDE.md to AGENTS.md, or when a rule should load only for one folder or one kind of file. Not for the wording of a single instruction, global instructions, or skills."
+description: "Sets up and maintains a project's instruction files for agents: AGENTS.md, CLAUDE.md, nested files, and rule files. Use when creating, updating, cleaning up, or auditing these files, when a line in them is outdated or a change makes it wrong, when the project's stack, shared commands, or top-level folders change, when an agent does not load one, when moving from CLAUDE.md to AGENTS.md, or when a rule should load only for one folder or one kind of file. Not for the wording of a single instruction, global instructions, or skills."
 license: Apache-2.0
 compatibility: Requires Python 3.9 or later on PATH for scripts/check-agent-context.py. Everything else works without it.
 metadata:

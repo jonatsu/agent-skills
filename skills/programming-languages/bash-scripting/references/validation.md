@@ -8,7 +8,8 @@ the user has authorized the dependency change.
 - Parse every affected script with its declared Bash version. `bash -n path/to/script` is the usual minimum.
 - Run ShellCheck with the repository configuration and declared dialect. Read each diagnostic rather than
   suppressing it to obtain a green result.
-- Run the configured formatter, commonly shfmt. Formatting does not prove behavior.
+- Run the configured formatter, commonly shfmt. If the project has no format settings, use `shfmt -i 2 -ci -bn -sr`.
+  Formatting does not prove behavior.
 - Validate embedded Bash in CI or configuration with the owning format's checker as well as Bash tooling when
   practical.
 
