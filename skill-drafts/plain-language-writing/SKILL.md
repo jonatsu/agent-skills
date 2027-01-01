@@ -28,7 +28,9 @@ targets alone unless the user asks for a change.
 Write "because" or "so" only if the source says that one thing leads to the other. "We changed the pump in May. The
 leaks stopped in June" does not become "The leaks stopped because we changed the pump".
 
-A claim such as "robust" that no fact supports stays out of a new text. In an edit, keep it and ask the user.
+A claim such as "twice as fast" that no fact supports stays out of a new text. In an edit, keep it and ask the user.
+Praise that nobody could check, such as "powerful" or "a game changer", is noise. Cut it, also from an existing text,
+and say so in your reply.
 
 Never do more than the user asked. A review reports and changes nothing. A request to polish, proofread, or improve
 the sentences leaves every point where it is. If a point then stands in the wrong place, say so in your reply, and
@@ -40,9 +42,11 @@ Settle three things before you write: who reads the text, what they know already
 afterwards. If you cannot tell, and it would change the text, ask. If nobody can answer, write for somebody who knows
 the field but not this case, and say so in your reply.
 
-Your reader has only this text, and not the conversation, the source, or an earlier draft. A name that you made up, a
-phrase that only the author's circle knows, and a person without a role tell them nothing. Use words that they know,
-or take a short explanation from the source.
+Your reader has only this text, and not the conversation, the source, or an earlier draft. So go through the names,
+people, and phrases that you take from the source, and ask for each one whether this reader knows what it is. "Ask at
+the Thursday round" is clear to the author's circle, but a newcomer does not know what the round is or who is there.
+Use words that the reader knows, or take a short explanation from the source. The same holds for a name that you made
+up.
 
 Then look for what this reader would still have to ask, or could get wrong, including where the source is silent. If
 it warns of a small harm, do you know of a greater one? Tell the user what is missing or contradictory, with the worst
@@ -56,13 +60,16 @@ what a delay costs. State each fact once, where the reader needs it most, and ke
 one point together.
 
 Put first what matters most to the reader, and before everything else what protects people from harm. Even an
-attentive reader overlooks a vital rule in the middle of a page. After that, a guide follows the steps of the task,
-and a page to look things up in starts with what is needed most. A message starts with the news or the question, but
-a request follows its reasons. Inside a group, the main rule comes first, and special cases follow.
+attentive reader overlooks a vital rule in the middle of a page. Something that they must find quickly, such as the
+number for emergencies, gets an item or a paragraph of its own, and does not hang on another point.
 
-An incident does not say what to do. Instead of "Last winter, the pipes froze in an empty flat", start with the rule
-behind it: "Leave the heating on when you go away in winter." The incident can follow as its example. If you worked
-the rule out yourself, tell the user.
+After that, a guide follows the steps of the task, and a page to look things up in starts with what is needed most. A
+message starts with the news or the question, but a request follows its reasons. Inside a group, the main rule comes
+first, and special cases follow.
+
+An incident in the source does not tell the reader what to do or what to expect. Write the rule behind it, and let the
+incident follow as its example: "Leave the heating on when you go away in winter. Last year, the pipes froze in an
+empty flat." If you worked the rule out yourself, tell the user.
 
 If a point fits no group, either a group is missing, or this reader does not need the point. Drop it from an existing
 text only if the user agrees. Do not park it under "General" or "Notes", because nobody knows when to look there.
@@ -96,8 +103,9 @@ as the problem, its cause, and what stays the same.
 
 Give the reasons before the request. Say what happened, what problem that causes, why the obvious way out is not good
 enough, what you ask for, and by when, in short paragraphs. In another order, the reader has to decide before they
-know the reason, and may miss a reason that stands after the deadline. If a second request depends on the first, say
-how. Leave out a step that the source does not support, and number several questions that each need an answer.
+know the reason, and may miss a reason that stands after the deadline. So the opening may name the subject, but it
+does not make the request yet. If a second request depends on the first, say how. Leave out a step that the source
+does not support, and number several questions that each need an answer.
 
 ```text
 Hello Imke,
@@ -217,6 +225,7 @@ Read each finished text once from start to end, as a reader who has nothing else
 even a commit message gets it. The text is ready when all of these are true:
 
 1. The reader cannot miss what matters most, and after one reading, you can say what they should know or do.
+   Each incident follows the rule that it shows.
 2. Each paragraph keeps to the question that its first sentence opens, and no fact comes twice.
 3. Each limit stands out beside its rule.
 4. The text says who or what each name, person, abbreviation, and unusual phrase is, unless this reader knows it.

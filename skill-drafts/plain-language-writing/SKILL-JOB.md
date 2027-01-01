@@ -73,18 +73,18 @@ and regrouping it can break the thread. Nobody has tested yet how well this work
 
 ## Open work
 
-- **Next step:** I read the three new texts and say whether each is good enough to work on. Then a small repair takes in
-  my comments and the four points below, and the two reviews follow. No test runs are left, so a test after the repair
-  needs a new yes.
+- **Next step:** the two reviews, one by Claude and one by Codex, read the same version. Then one repair, the
+  attributions, and the last checks.
 
-- **What the third version still gets wrong,** from 3 runs on Sonnet:
+- **I accepted the three texts of the third version:** each is good enough to work on. A small repair after them has not
+  run in a test yet, and no runs are left:
 
-  - A letter that asks for something makes its request in the first paragraph, and again after the reasons. The advice to
-    open with what the text is about probably causes this.
-  - An edit keeps empty praise such as "game changer", because the draft says to keep an unsupported claim and ask. Empty
-    praise is noise, so an open request should cut it.
-  - An incident still stands without the rule behind it.
-  - Nobody asks what an unexplained phrase from the notes means.
+  - A request no longer stands in the opening, before its reasons.
+  - Empty praise goes, also in an edit. A claim that somebody could check stays, and the agent asks.
+  - The rule comes before the incident, with an example that shows both.
+  - The agent goes through the names, people, and phrases of the source one by one.
+  - Something that the reader must find quickly gets an item of its own. I missed this where the place of a fire
+    extinguisher hung on another rule.
 
 - **Sources are complete:** I asked to work the two articles below into the draft, and a clean session did that together
   with all my comments. The draft now has pairs of worse and better, a part on messages that ask for something, and one
