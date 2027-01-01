@@ -2,7 +2,7 @@
 
 When you run `python tools/report.py`, Python searches for imports in the folder of the script first, here `tools/`. It
 does not search the folder where you typed the command. With `python -m tools.report`, it is the other way round: Python
-searches the current folder first. The options `-P` and `-I` switch both off.
+searches the current folder first. The options `-P` (from Python 3.11) and `-I` switch both off.
 
 ## Choose how to share the code
 
@@ -20,6 +20,10 @@ Use the first way that fits:
 
 If the scripts list their dependencies in a `# /// script` block, each script also needs the dependencies of the shared
 module in its own block. Runners read only the block of the script that they start.
+
+A host application can start several scripts in one Python process. A module that one of them has loaded is then reused
+for the next one, even if that script has a module of the same name in another folder. Give the shared module a name
+that no other script uses for a module of its own.
 
 ## How to add a folder to the import path
 

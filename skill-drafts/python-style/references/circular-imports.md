@@ -26,6 +26,8 @@ annotations at runtime. If so, keep the import at runtime, and choose another re
 - Typer, for the parameters of a command
 - Pydantic, and frameworks that validate or inject values by annotation
 - code that calls `typing.get_type_hints()`
+- code that calls `inspect.signature()`. In Python 3.14, it fails with a `NameError` on a name that exists only under
+  `TYPE_CHECKING`, unless the module has the `__future__` line below.
 
 ```python
 from __future__ import annotations
@@ -59,6 +61,9 @@ former cycle first, in a new process each time:
 python -c "import mypkg.orders"
 python -c "import mypkg.prices"
 ```
+
+If `mypkg/__init__.py` imports one of these modules, such as `orders`, both commands start with that module, and the
+second order is never tried. Then also read the imports that are left, and check that they no longer form a cycle.
 
 If you moved an import into a function, also call that function. Then run the project's tests.
 
