@@ -143,11 +143,10 @@ description and that of `define-goals-and-targets` say where the line is. Raised
 Waits for material that I still have to provide. Do not start, and do not cut single parts out before.
 
 `agent-context-files` decides which facts belong in a repository's `AGENTS.md`, where the file goes, and whether it is
-still true. It also gives advice on wording, such as limits for the length of a sentence, and that overlaps with
-`agent-instruction-writing`, which is to replace [`writing-for-agents`](#look-closer-at-writing-for-agents). In the
-rework, settle which of the two holds each piece of advice, and what the skill says about
-[links](#settle-how-far-agents-navigate-by-links). Closes when I have accepted the reworked skill, and the two do not
-contradict each other. Raised 2027-01-01.
+still true. It also gives advice on wording, such as limits for the length of a sentence, and that overlaps with the new
+version of [`writing-for-agents`](#look-closer-at-writing-for-agents). In the rework, settle which of the two holds each
+piece of advice, and what the skill says about [links](#settle-how-far-agents-navigate-by-links). Closes when I have
+accepted the reworked skill, and the two do not contradict each other. Raised 2027-01-01.
 
 ### Look Closer at `writing-for-agents`
 
@@ -162,7 +161,12 @@ so I expect the same style to work for `AGENTS.md`, rules, and other instruction
 Compare the skill with what we learned, and with "How to write the skill prose" and `references/writing-prose.md` in
 `skill-writing`. Look for advice that we now know to be wrong, unclear, or missing, and for places where the two skills
 disagree. Keep what has helped us, such as its advice on leading words. Then agree with me on what the skill should do
-before anyone writes. If its name changes, choose it in the same work.
+before anyone writes.
+
+On 2027-01-01 I agreed on the job: "Write instructions that agents follow as intended: `AGENTS.md`, rules, subagent
+definitions, and system prompts." Skills leave it, because `skill-writing` covers them. The name stays. A clean session
+has written a new version, which is not in this repository yet. It goes in if it does better in a test than both the old
+version and no skill, and I accept it.
 
 Closes when the skill holds what we know to work, agrees with `skill-writing`, and I have accepted it. Raised
 2027-01-01.
@@ -238,8 +242,8 @@ The new groups, the five new skills, and the new names are published, and agent-
 working notepad for what is left. None of it starts before we have agreed on what it covers:
 
 - Decide which of the old test records in `docs/evaluations/` can go.
-- Rename the skills that wait for their own rework: `writing-specs`, `writing-for-agents`, `clarifying-interview`,
-  `documentation-architecture`, and `docs-structure-audit`.
+- Rename the skills that wait for their own rework: `writing-specs`, `clarifying-interview`,
+  `documentation-architecture`, and `docs-structure-audit`. `writing-for-agents` keeps its name.
 - Refactor some of the skills; which ones is not settled yet. The
   [transcript findings](#skill-fixes-found-by-the-transcript-review) join this under their own plan. The groups will
   change again then, because some of their skills rest on a wrong premise or intent.
