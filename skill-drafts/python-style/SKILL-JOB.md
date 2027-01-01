@@ -32,7 +32,8 @@ because other skills do. It also doesn't choose an application's architecture.
 - Duplicated code is a flaw that I have seen in agents' work. A plain function comes before a class or an interface,
   because agents otherwise add base classes that nobody needs. Shared functions stand at the lowest place that covers all
   their users, so several subpackages can each have their own.
-- The general parts of the rules on clean code also go into `coding-standards`, in the words of that skill.
+- The general parts of the rules on duplication, shared code, and clean code are also in `coding-standards`, in the
+  words of that skill. Both keep them, because agents often load only one of the two.
 - Options use hyphens between words, such as `--this-is-option`, in `argparse` too.
 - Old jobs that stay, shorter where possible: project conventions first, naming, readable code, docstrings, annotations,
   value types, dates and times, files, resources, logging, subprocesses, the choice between `src` and flat layout with
@@ -47,7 +48,7 @@ because other skills do. It also doesn't choose an application's architecture.
 - **Done:** the job is agreed (2027-01-01), a clean Claude session wrote the first version, both reviews are read and
   their findings repaired, and all twelve runs are read.
 - **Next step:** two more runs, one for each model, for the rules on `attrs`, splitting a module, and duplication. Then
-  the final review, and a draft of the general parts for `coding-standards`.
+  the final review.
 - **Runs:** the 12 agreed runs are used, and I agreed to 2 more. All with Claude Sonnet 5.6 and GPT-6.1 Terra.
   - Requests: a new command-line program for a library desk, and a repair with a new option in a small existing project.
   - Without a skill, both models got the layout, times, encodings, the repair, and the restraint in the existing project
