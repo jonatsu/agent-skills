@@ -35,11 +35,10 @@ because other skills do. It also doesn't choose an application's architecture.
 
 ## Open work
 
-- **Done:** the job is agreed (2027-01-01), a clean Claude session wrote the first version, ten runs are read, and both
-  reviews are read.
-- **Next step:** a clean session repairs what the reviews found. Then check its result, and use the last two runs, with
-  a request in other words.
-- **Runs:** 2 of 12 left, with Claude Sonnet 5.6 and GPT-6.1 Terra.
+- **Done:** the job is agreed (2027-01-01), a clean Claude session wrote the first version, both reviews are read and
+  their findings repaired, and all twelve runs are read.
+- **Next step:** agree with me on the rule for splitting a module, and put it in. Then the final review.
+- **Runs:** none of 12 left. They ran with Claude Sonnet 5.6 and GPT-6.1 Terra.
   - Requests: a new command-line program for a library desk, and a repair with a new option in a small existing project.
   - Without a skill, both models got the layout, times, encodings, the repair, and the restraint in the existing project
     right. Neither used Typer, `attrs`, or Google-style docstrings. Terra wrote no annotations and put all logic into the
@@ -49,20 +48,27 @@ because other skills do. It also doesn't choose an application's architecture.
     took `argparse` and dataclasses because the container had no packages and no network. That is a
     reasonable fallback, and the fault was in the test. Both programs install and work.
   - With the old skills, both models used `argparse` in the new program, and neither used `attrs`.
+  - After the repairs, a third request with package access: an installed weekly command and a throwaway script for a
+    choir. Both models took Typer and frozen `attrs` classes for the command and `argparse` for the script, with
+    annotations and thin commands. Both commands install and work. Sonnet wrote tests. Terra wrote none, as before,
+    returned bare tuples from one function, and described no arguments in its docstrings.
 - **Reviews:** both allowed reviews are done, one by Claude and one by Codex. Both say that the skill is ready after
   named repairs.
-  - Being repaired, found by both: no rule for splitting a module into a package, a check of the built package that can
+  - Repaired, found by both: no rule for splitting a module into a package, a check of the built package that can
     pass although a file is missing, a table that hides wrong times, `attrs` in code that gains nothing from it, and gaps
     in the example.
-  - Being repaired, found by one: "regular use" pushes a script to Typer, mutable defaults outside `attrs`, shell quoting
+  - Repaired, found by one: "regular use" pushes a script to Typer, mutable defaults outside `attrs`, shell quoting
     on Windows, two gaps in each reference file, the steps for a new dependency, and conditions that were lost from the
     old skills, such as keeping public names.
   - Removed: the line about Typer 0.36, which is not released.
   - Turned down: rules on structured logging, money, f-strings, `try`/`finally`, and the exit status of subprocesses,
     because agents do these well, or because they come up too rarely.
-- **My comments:** the distinction between a proper command and a script came while the first version was being written.
-  It is in the skill.
-- **Repair rounds used:** the first of two is running.
+- **My comments:**
+  - The distinction between a proper command and a script came while the first version was being written. It is in the
+    skill.
+  - The rule for splitting a module should say that code is organized logically, with related code together and clear
+    boundaries between modules. Not in the skill yet.
+- **Repair rounds used:** one of two.
 - **The switch, after my final yes:**
   - Replace `skills/programming-languages/python-style/`, and remove `skills/programming-languages/python-code-organization/`.
     Git keeps both.
