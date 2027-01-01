@@ -1,0 +1,52 @@
+# The job of `python-style`
+
+## Agreed job
+
+Write a skill that helps an agent write and organize Python code the way I like it, so that I don't have to correct it
+afterwards.
+
+- It covers the code inside a module, and how modules, packages, and scripts fit together.
+- It works for new code, changes, and reviews, in a single script as well as in an installed package.
+- It holds my preferences where Python allows several good ways, and the traps that an agent easily misses. It leaves
+  out what agents do well without being told.
+- An existing project's own conventions come first. A difference from my preferences alone is no defect.
+- Everyday work needs only the main file. What few tasks need is in a reference file.
+- A command-line interface that people use is always made with Typer.
+
+It does not cover tool setup, type-checker problems, error design, async code, parallel work, or how to write tests,
+because other skills do. It also doesn't choose an application's architecture.
+
+## Decisions
+
+- The skill replaces the old `python-style` and `python-code-organization`. General Python style covers how code is
+  organized, so that subject does not need a skill of its own. The name `python-style` stays.
+- Typer is cheap to add and useful, so it is the choice for every new interface for people. An existing project keeps
+  the library that it has.
+- Options use hyphens between words, such as `--this-is-option`, in `argparse` too.
+- Old jobs that stay, shorter where possible: project conventions first, naming, readable code, docstrings, annotations,
+  value types, dates and times, files, resources, logging, subprocesses, the choice between `src` and flat layout with
+  the check of the built package, package names, splitting packages, `__init__.py`, where tests go, and thin entry
+  points.
+- Old jobs that move to reference files: repairing circular imports, and sharing code between standalone scripts.
+- Old jobs that go: the layers of an application, because `architecture-styles` covers them, with one line that points
+  there, and the final checklist, whose checks move to the rules that they belong to.
+
+## Open work
+
+- **Done:** the job is agreed (2027-01-01).
+- **Next step:** run the test requests without a skill, to see what agents do well anyway. Then a clean session writes
+  the first version.
+- **Runs:** at most 12, with Claude Sonnet 5.6 and GPT-6.1 Terra. The first 4 started on 2027-01-01: two requests
+  without a skill on both models. So 8 are left.
+- **Reviews:** one by Claude and one by Codex are allowed. Neither is done.
+- **Repair rounds used:** none of two.
+- **The switch, after my final yes:**
+  - Replace `skills/programming-languages/python-style/`, and remove `skills/programming-languages/python-code-organization/`.
+    Git keeps both.
+  - In this repository, `python-code-organization` becomes `python-style` in the description of `architecture-styles`,
+    in `SKILL.md` and `references/migration-checklist.md` of `python-project-tooling`, and in `python-testing`.
+  - `python-project-tooling` says that small command-line programs without dependencies can use `argparse`. That
+    contradicts the decision about Typer, so the line changes.
+  - In agent-setup: the scoped Python rule names both skills and holds the rule about hyphens, and the settings that
+    list installed skills follow with the deploy.
+  - Remove the entry from `TODO.md`, and add a row to the list of finished skills.

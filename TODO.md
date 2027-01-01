@@ -149,13 +149,19 @@ contradict each other. Raised 2027-01-01.
 
 ### Merge `python-code-organization` Into `python-style`
 
-I don't think that `python-code-organization` earns a skill of its own. `python-style` describes in general terms how I
-like Python code written, and organizing code into a proper structure belongs there.
+In work since 2027-01-01, as the first real use of [`skill-production`](#finish-skill-production). The agreed job, my
+decisions, the state of the work, and the next step are in
+[`skill-drafts/python-style/SKILL-JOB.md`](skill-drafts/python-style/SKILL-JOB.md). Closes when one skill covers both, no
+rule is lost without a reason, and nothing cites the old skill. Raised 2027-01-01.
 
-`python-code-organization` is the longer of the two. So first decide which of its rules help an agent, and which it
-follows without being told. What only some tasks need, such as sharing code between standalone scripts, can go into a
-reference file. The name must still fit the wider job. Closes when one skill covers both, no rule is lost without a
-reason, and nothing cites the old skill. Raised 2027-01-01.
+### Rework `architecture-styles`
+
+This comes right after the merge above. `python-code-organization` has a section on the layers of an application, and it
+goes, because `architecture-styles` covers the subject. What else should change in `architecture-styles` is not settled
+yet, so agree with me on its job first, with [`skill-production`](#finish-skill-production). Check then that nothing from
+that section is missing: where a type belongs that describes the contract between two layers, a note in the repository
+on which layers it has, and the `layers` contract of `import-linter`. Closes when I have accepted the reworked skill.
+Raised 2027-01-01.
 
 ### Rework `writing-specs`
 
