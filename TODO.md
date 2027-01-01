@@ -55,20 +55,15 @@ The skills as they were before this work are at `815afb7`. When a group or a ski
 
 Closes when the refactoring is done and that list is deleted. Raised 2026-12-28.
 
-### Rework `agent-context-files`
+### Spring Cleaning of This Repository's Instruction Files
 
-In work since 2027-01-01. I have material for it, and the job has to be agreed on with that material first. Do not cut
-single parts out before.
-
-`agent-context-files` decides which facts belong in a repository's `AGENTS.md`, where the file goes, and whether it is
-still true. It also gives advice on wording, such as limits for the length of a sentence, and that overlaps with
-`writing-for-agents`. In the rework, settle which of the two holds each piece of advice, and what the skill says about
-[links](#settle-how-far-agents-navigate-by-links). Closes when I have accepted the reworked skill, and the two do not
-contradict each other. Raised 2027-01-01.
+Clean up `AGENTS.md` and `docs/AGENTS.md` with the new `agent-context-files`, as its first real trial. What only looks
+unnecessary comes to me as a proposal first. Closes when I have answered the proposals, the files are cleaned up, and
+what the trial showed about the skill is repaired or recorded. Raised 2027-01-01.
 
 ### Rework `plain-language-writing`
 
-This comes right after `agent-context-files`, because I expect the most from it. It has been very hard to make a skill
+This is the next skill, because I expect the most from it. It has been very hard to make a skill
 with which agents write text that is easy to read and elegant. Agree with me on its job first, and help me to define it
 well. I want to try rules on how prose is grouped, so that its sentences and paragraphs form coherent, logical units.
 Some of the new skills already show this in part. Work on my global instructions also found a trick that may help, and I
@@ -112,7 +107,25 @@ A skill here is expected to go, but only after a closer look at what would be lo
   skill is already long, and its description would then also have to catch questions such as "will this handle the load?".
   It keeps its name until then.
 
+- `prompt-debugging`: I have never seen it used. The recorded sessions since 2026-11-17 agree: no session of Claude Code,
+  Codex, or Oh My Pi loaded it.
+
+- Others that nobody uses. Count the use with the tool that reads recorded sessions, now `just sessions::coverage` in
+  agent-setup, and decide on each with me. A skill for rare work, such as the reverse-engineering ones, can be worth
+  keeping without any use in the last weeks.
+
 Closes when each skill listed is retired or deliberately kept, and nothing cites a retired one. Raised 2026-12-28.
+
+### Move the Session Tool Here From agent-setup
+
+The tool that reads recorded sessions of Claude Code, Codex, and Oh My Pi belongs in this repository, because it mostly
+answers questions about skills: which ones load, and where they failed the work. It is `src/tools/session-scoring/` in
+agent-setup, with the recipes `sessions::extract`, `sessions::coverage`, and `sessions::first-reads`, and the
+repository's own skill `session-skill-audit`. Look first at what still needs it there, and refresh what is
+outdated. It does not know that a skill was renamed, so it lists much-used skills as never used under their new names. This
+repository is public, so check the code, tests, and fixtures for private names before the move. Session text never
+enters this repository. Closes when the tool and its skill work here, `just check` covers them, and agent-setup has no
+copy left. Raised 2027-01-01.
 
 ### Merge `docs-structure-audit` Into `document-organization`
 
@@ -592,9 +605,9 @@ can't be trusted to find a file by itself. A pointer has to say when to open it.
 they help people find their way in the docs a lot, even where an agent gains nothing from them.
 
 This stays out of the definition of progressive disclosure in the new `skill-writing` skill, which covers only the files
-inside a skill. Candidates to change are `documentation-architecture`, `agent-context-files`, and `writing-for-agents`.
-Pick this up when one of them is refactored. Closes when each of them that gives advice on links says what the links do
-for people and what an agent needs besides them. Raised 2026-12-29.
+inside a skill. Candidates to change are `documentation-architecture` and `writing-for-agents`. `agent-context-files`
+has it already. Pick this up when one of them is refactored. Closes when each of them that gives advice on links says
+what the links do for people and what an agent needs besides them. Raised 2026-12-29.
 
 ## Finish the Documentation Skills Restructure
 

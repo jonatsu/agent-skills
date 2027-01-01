@@ -1,611 +1,362 @@
 #!/usr/bin/env python3
-"""Report instruction files that lost their evidence, or grew past budget.
+"""Find mechanical faults in a project's AGENTS.md, CLAUDE.md, and rule files.
 
-Instruction files load on every session, so their size is a recurring cost and
-their oldest rules are the first a model stops reading. The always-loaded instruction file is the `AGENTS.md`
-or `CLAUDE.md` an agent loads in every session. Accretion is invisible to any
-per-addition test, because every passage was justified on the day it arrived. This measures the file rather than the edit. The size ceiling is a
-non-blocking advisory: instruction quality outweighs brevity, so an oversize
-file is reported as a warning and never fails the run. So is the area check,
-which asks an over-budget root file to hand text about its largest top-level
-directories to their own instruction files. The evidence checks (dangling links,
-orphaned findings) are what fail it.
-
-Stdlib only, so the skill stays portable: no package manager, no repository
-commands, and no assumption that the tree is a Git checkout.
+It reports broken references and files that an agent will not load. It changes
+nothing, and it cannot tell whether a line is true or needed.
 """
 
 from __future__ import annotations
 
+import sys
+
+if sys.version_info < (3, 9):  # noqa: UP036
+    sys.exit("check-agent-context.py needs Python 3.9 or later.")
+
 import argparse
 import fnmatch
-import json
 import os
 import re
-import sys
 from collections.abc import Iterator, Sequence
 from pathlib import Path
 from typing import NamedTuple
+from urllib.parse import unquote
 
-DEFAULT_BUDGET = 2000
-DEFAULT_EVIDENCE_DIR = "docs/findings"
-DEFAULT_NAMES = ("AGENTS.md", "CLAUDE.md")
+EXIT_OK = 0
+EXIT_ERRORS = 1
+EXIT_USAGE = 2
 
-# Filenames treated as the evidence directory's own index, covering both common
-# conventions. Only a file directly inside the evidence directory qualifies.
-INDEX_NAMES = ("README.md", "index.md")
+MAX_LINES = 200
+NAMES = ("AGENTS.md", "CLAUDE.md")
+OVERRIDE = "AGENTS.override.md"
+RULE_FOLDERS = (".agents/rules", ".claude/rules")
 
-# Directories whose instruction files are payloads the repository stores rather
-# than context it obeys. Evaluation transcripts and test fixtures both contain
-# realistic AGENTS.md files that must not be measured. The scratch directory
-# holds task artefacts and cloned repositories, so it grows instruction files
-# the repository never obeys; it is untracked, which is why walking the
-# filesystem sees what a git-aware scan would not.
+# Instruction files in these folders are stored by the project, not followed by it.
 DEFAULT_EXCLUDES = (
     "*/fixtures/*",
     "*/testdata/*",
-    "*/evaluations/*",
     "*/node_modules/*",
     "*/vendor/*",
-    "*/.git/*",
+    "*/.venv/*",
     "*/.scratch/*",
 )
 
-# A path inside a directory: the directory name, a slash, then more path. A leading
-# `./` is allowed; `../`, URLs, and deeper segments are not the root's own areas.
-AREA_PATH = re.compile(r"(?<![\w./~-])(?:\./)?([A-Za-z0-9_][\w.-]*)/(?=[\w{<*])")
-AREA_LINE_THRESHOLD = 3
-
-ISO_DATE = re.compile(r"\b20\d{2}-\d{2}-\d{2}\b")
-DATED_HINT = "A dated line is fine when it records a decision; move a measurement or incident to the evidence file."
-
-EXIT_OK = 0
-EXIT_FINDINGS = 1
-EXIT_USAGE = 2
-
-
-class Config(NamedTuple):
-    """Resolved options for one run.
-
-    Attributes:
-        root: Repository root the scan is relative to.
-        budget: Word ceiling applied to any file without an override.
-        budget_for: Per-file ceilings, keyed by root-relative POSIX path.
-        evidence_dir: Root-relative directory holding the evidence files.
-        names: Instruction filenames to treat as context.
-        excludes: Glob patterns matched against "/<root-relative path>".
-    """
-
-    root: Path
-    budget: int
-    budget_for: dict[str, int]
-    evidence_dir: str
-    names: tuple[str, ...]
-    excludes: tuple[str, ...]
+# A fence in a list item can stand further in than three spaces.
+FENCE = re.compile(r"^\s*(`{3,}|~{3,})")
+CODE_SPAN = re.compile(r"(`+)(.+?)\1(?!`)")
+INLINE_LINK = re.compile(r"\]\(\s*(?:<([^>\n]+)>|([^()\s]+(?:\([^()\s]*\)[^()\s]*)*))(?:\s+[\"'][^\n]*?[\"'])?\s*\)")
+LINK_DEFINITION = re.compile(r"^ {0,3}\[[^\]\n]+\]:\s*(?:<([^>\n]+)>|(\S+))", re.MULTILINE)
+URL_SCHEME = re.compile(r"^[A-Za-z][A-Za-z0-9+.-]*:")
+PLAIN_PATH = re.compile(r"(?:\./|\.\./)*[\w.@+-]+(?:/[\w.@+-]+)*/?")
+IMPORT = re.compile(r"(?:^|(?<=\s))@((?:~/|\.{0,2}/)?[\w.-][\w./-]*)", re.MULTILINE)
+PATHS_FIELD = re.compile(r"^paths:", re.MULTILINE)
 
 
 class Finding(NamedTuple):
-    """One reported problem.
+    """One problem: whether it fails the run, its kind, its file, and what is wrong."""
 
-    Attributes:
-        kind: Machine-readable category, also the first output column.
-        path: Root-relative path the finding belongs to.
-        detail: Human-readable specifics.
-    """
-
+    error: bool
     kind: str
     path: str
     detail: str
 
 
-REFERENCE_DEFINITION = re.compile(r"^ {0,3}\[([^\]\n]+)\]:\s*(?:<([^>\n]+)>|(\S+))")
-REFERENCE_LINK = re.compile(r"(?<!!)\[([^\[\]\n]+)\](?:[ \t]*\[([^\[\]\n]*)\])?")
-CODE_SPAN = re.compile(r"(`+)(.*?)\1(?!`)")
-FENCE = re.compile(r"^ {0,3}(`{3,}|~{3,})")
+class Document(NamedTuple):
+    """One instruction file that is not a symbolic link."""
+
+    path: Path
+    relative: str
+    text: str
+    is_rule: bool
 
 
-def _reference_label(label: str) -> str:
-    """Apply Markdown's case-insensitive, whitespace-normalized label matching."""
-    return " ".join(label.split()).casefold()
-
-
-def _routing_text(text: str) -> str:
-    """Expand used reference links while keeping code and definitions out of routes."""
-    lines: list[str] = []
+def without_fences(text: str) -> str:
+    """Remove fenced code blocks, because their paths are often examples."""
+    kept: list[str] = []
     fence = ""
     for line in text.splitlines():
-        marker = FENCE.match(line)
+        match = FENCE.match(line)
         if fence:
-            if marker and marker[1][0] == fence[0] and len(marker[1]) >= len(fence):
+            if match and match[1][0] == fence[0] and len(match[1]) >= len(fence) and not line[match.end() :].strip():
                 fence = ""
-            lines.append("")
-        elif marker:
-            fence = marker[1]
-            lines.append("")
-        else:
-            lines.append(line)
-    definitions: dict[str, str] = {}
-    for line in lines:
-        if match := REFERENCE_DEFINITION.match(line):
-            definitions.setdefault(_reference_label(match[1]), match[2] or match[3])
-
-    def expand(match: re.Match[str]) -> str:
-        if match.string[match.end() :].startswith("("):
-            return match[0]
-        label = match[1] if match[2] in (None, "") else match[2]
-        destination = definitions.get(_reference_label(label))
-        return f"[{match[1]}]({destination})" if destination else match[0]
-
-    prepared: list[str] = []
-    for line in lines:
-        if REFERENCE_DEFINITION.match(line):
-            prepared.append("")
             continue
-        pieces: list[str] = []
-        start = 0
-        for code in CODE_SPAN.finditer(line):
-            pieces.append(REFERENCE_LINK.sub(expand, line[start : code.start()]))
-            # Routing tables also deliberately accept a lone backticked document path.
-            literal = code[0] if re.fullmatch(r"`[^`\s]+\.md`", code[0]) else " " * len(code[0])
-            pieces.append(literal)
-            start = code.end()
-        pieces.append(REFERENCE_LINK.sub(expand, line[start:]))
-        prepared.append("".join(pieces))
-    return "\n".join(prepared)
+        if match:
+            fence = match[1]
+            continue
+        kept.append(line)
+    return "\n".join(kept)
 
 
-def _inside_nested_repository(path: Path, root: Path) -> bool:
-    """Keep a chosen repository separate from nested checkouts and linked worktrees."""
-    current = path.resolve()
-    root = root.resolve()
-    if not current.is_relative_to(root):
+def has_paths_field(text: str) -> bool:
+    """Say whether the frontmatter limits the rule to some files."""
+    if not text.startswith("---\n"):
         return False
-    while current != root:
-        if os.path.lexists(current / ".git"):
-            return True
-        current = current.parent
-    return False
+    frontmatter, separator, _ = text[4:].partition("\n---")
+    return bool(separator) and PATHS_FIELD.search(frontmatter) is not None
 
 
-def _repository_files(root: Path, excludes: tuple[str, ...]) -> Iterator[Path]:
-    """Walk owned files without entering excluded directories or nested repositories."""
-    for directory, names, filenames in os.walk(root):
+def find_imports(text: str) -> list[str]:
+    """Return the `@` imports that Claude Code follows, which are those outside code."""
+    names = IMPORT.findall(CODE_SPAN.sub("", without_fences(text)))
+    return list(dict.fromkeys(name.rstrip(".") for name in names))
+
+
+def real_imports(document: Document) -> Iterator[tuple[str, bool]]:
+    """Yield each import, and whether its file is missing. Leave out `@scope/package` and `@someone`."""
+    for name in find_imports(document.text):
+        in_home = name.startswith("~")
+        found = not in_home and (document.path.parent / name).is_file()
+        if found or name.endswith(".md"):
+            yield name, not found and not in_home
+
+
+def leads_to(path: Path, wanted: Path) -> bool:
+    """Say whether a file is the wanted one, such as through a link, or imports it."""
+    if path.samefile(wanted):
+        return True
+    text = path.read_text(encoding="utf-8", errors="replace")
+    targets = [path.parent / name for name in find_imports(text)]
+    return any(target.is_file() and target.samefile(wanted) for target in targets)
+
+
+def is_excluded(relative: str, excludes: Sequence[str]) -> bool:
+    return any(fnmatch.fnmatch(f"/{relative}", pattern) for pattern in excludes)
+
+
+def stop_at_unreadable(error: OSError) -> None:
+    raise error
+
+
+def project_entries(root: Path, excludes: Sequence[str], skipped: list[str]) -> Iterator[Path]:
+    """Yield files and links. Note other repositories and excluded folders in `skipped` instead of entering them."""
+    for directory, folders, files in os.walk(root, onerror=stop_at_unreadable):
         base = Path(directory)
-        names[:] = [
-            name
-            for name in names
-            if name != ".git"
-            and not os.path.lexists(base / name / ".git")
-            and not any(
-                fnmatch.fnmatch(f"/{(base / name).relative_to(root).as_posix()}/", pattern) for pattern in excludes
-            )
-        ]
-        for name in filenames:
+        kept: list[str] = []
+        for name in sorted(folders):
+            folder = base / name
+            if folder.is_symlink():
+                yield folder
+            elif name != ".git":
+                relative = f"{folder.relative_to(root).as_posix()}/"
+                if os.path.lexists(folder / ".git") or is_excluded(relative, excludes):
+                    skipped.append(relative)
+                else:
+                    kept.append(name)
+        folders[:] = kept
+        for name in sorted(files):
             path = base / name
-            relative = path.relative_to(root).as_posix()
-            if not any(fnmatch.fnmatch(f"/{relative}", pattern) for pattern in excludes):
+            if not is_excluded(path.relative_to(root).as_posix(), excludes):
                 yield path
 
 
-def iter_context_files(config: Config) -> Iterator[tuple[str, Path]]:
-    """Yield (root-relative path, path) for each instruction file to measure.
+def in_rules_folder(relative: str) -> bool:
+    return any(f"/{folder}/" in f"/{relative}" for folder in RULE_FOLDERS)
 
-    Files are discovered rather than listed, so a new nested instruction file
-    is covered the day it appears. Symlinks are skipped: the CLAUDE.md beside an
-    AGENTS.md is usually a link to it, and counting both would double its cost.
-    """
-    for path in sorted(_repository_files(config.root, config.excludes)):
-        if path.name not in config.names:
+
+def is_instruction_entry(relative: str) -> bool:
+    """Match instruction files, rule files, and the rules folder itself when it is a link."""
+    if relative.rsplit("/", 1)[-1] in (*NAMES, OVERRIDE):
+        return True
+    return in_rules_folder(f"{relative}/") and (relative.endswith(".md") or relative.endswith("/rules"))
+
+
+def check_references(document: Document, root: Path) -> Iterator[Finding]:
+    """Check Markdown links and the paths in backticks."""
+    body = without_fences(document.text)
+    prose = CODE_SPAN.sub("", body)
+    folder = document.path.parent
+    targets: list[str] = [a or b for a, b in INLINE_LINK.findall(prose) + LINK_DEFINITION.findall(prose)]
+    for target in dict.fromkeys(targets):
+        name = unquote(target.split("#", 1)[0].split("?", 1)[0])
+        if not name or URL_SCHEME.match(target) or target.startswith("//"):
             continue
-        if path.is_symlink() or not path.is_file():
+        place = root / name.lstrip("/") if name.startswith("/") else folder / name
+        if not place.exists():
+            yield Finding(True, "broken-link", document.relative, f"{target} does not exist")
+
+    for _, span in dict.fromkeys(CODE_SPAN.findall(body)):
+        name = span.strip().removeprefix("@")
+        if "/" not in name or not PLAIN_PATH.fullmatch(name):
             continue
-        relative = path.relative_to(config.root).as_posix()
-        if any(fnmatch.fnmatch(f"/{relative}", pattern) for pattern in config.excludes):
+        if (folder / name).exists() or (root / name).exists():
             continue
-        yield relative, path
-
-
-def evidence_links(text: str, evidence_dir: str) -> list[str]:
-    """Return each distinct reference to an evidence file, in source order.
-
-    Matches prose links and index-table cells alike, because both break the same
-    way. A leading `../` run is kept so the reference resolves against the
-    referring file's own directory. The single-file form, such as
-    `docs/findings.md` beside a `docs/findings/` default, counts too, because the
-    templates route to it before the evidence outgrows one file.
-    """
-    pattern = re.compile(rf"((?:\.\./)*{re.escape(evidence_dir)}(?:/[\w.\-]+\.md|\.md(?![\w-])))")
-    seen: dict[str, None] = {}
-    for match in pattern.findall(_routing_text(text)):
-        seen.setdefault(match, None)
-    return list(seen)
-
-
-MARKDOWN_LINK_DESTINATION = re.compile(r"\]\(<?([^)\s>#]+\.md)(?:#[^)\s>]*)?>?(?:\s[^)]*)?\)")
-
-
-def folder_relative_evidence_links(text: str, path: Path, config: Config) -> list[str]:
-    """Return Markdown links that reach the evidence from the file's own folder without naming its path.
-
-    A nested instruction file links the way it renders, so `docs/AGENTS.md` writes `findings/thing.md` for
-    `docs/findings/thing.md`. The textual match in `evidence_links` cannot see that form.
-    """
-    evidence_root = (config.root / config.evidence_dir).resolve()
-    single_file = evidence_root.with_suffix(".md")
-    seen: dict[str, None] = {}
-    for match in MARKDOWN_LINK_DESTINATION.finditer(_routing_text(text)):
-        destination: str = match[1]
-        if "://" in destination:
-            continue
-        target = (path.parent / destination).resolve()
-        if target == single_file or target.is_relative_to(evidence_root):
-            seen.setdefault(destination, None)
-    return list(seen)
-
-
-def check_links(relative: str, path: Path, text: str, config: Config, referenced: set[str]) -> list[Finding]:
-    """Resolve every evidence reference in one file, recording what it points at."""
-    findings: list[Finding] = []
-    references = dict.fromkeys(evidence_links(text, config.evidence_dir))
-    references.update(dict.fromkeys(folder_relative_evidence_links(text, path, config)))
-    for reference in references:
-        target = (path.parent / reference).resolve()
-        try:
-            resolved = target.relative_to(config.root.resolve()).as_posix()
-        except ValueError:
-            findings.append(Finding("escapes", relative, f"{reference} resolves outside the root"))
-            continue
-        if _inside_nested_repository(target, config.root):
-            continue
-        referenced.add(resolved)
-        if not target.is_file():
-            findings.append(Finding("dangling", relative, reference))
-    return findings
-
-
-def check_budget(relative: str, text: str, config: Config) -> list[Finding]:
-    """Compare a file's word count against its ceiling.
-
-    `str.split` counts markup and fenced code too, so this is a proxy. It is
-    monotonic in the quantity that matters, which is enough for a ceiling.
-    """
-    words = len(text.split())
-    limit = config.budget_for.get(relative, config.budget)
-    if words > limit:
-        return [Finding("oversize", relative, f"{words} words, budget {limit}")]
-    return []
-
-
-def check_dates(relative: str, text: str) -> list[Finding]:
-    """Report ISO dates, which usually mark a measurement that belongs elsewhere.
-
-    Deliberately has no allowlist. A date fixing a rule's origin is legitimate, a
-    date recording a measurement is not, and no regex separates them. An inert
-    allowlist nobody prunes would be worse than a warning somebody reads.
-    """
-    return [
-        Finding("dated", relative, str(number))
-        for number, line in enumerate(text.splitlines(), 1)
-        if ISO_DATE.search(line)
-    ]
-
-
-def check_areas(relative: str, text: str, config: Config) -> list[Finding]:
-    """Report the top-level directories an over-budget root file describes on several lines.
-
-    A root file within its budget keeps its area text: a few lines do not earn a
-    file of their own. Past the budget, the largest areas move first, so the
-    warnings are ordered by line count. A directory counts when it exists, is not excluded or
-    hidden, and at least `AREA_LINE_THRESHOLD` lines of the root file name a
-    path inside it. A path to an instruction file is a link, not area text, so
-    it does not count. The area's own instruction file does not silence the
-    warning: the lines still cost every session until they move into it. Only
-    the root file is measured: a nested file naming paths is already scoped.
-
-    Args:
-        relative: Root-relative path of the file being measured.
-        text: The file's content.
-        config: Resolved options for this run.
-    """
-    if "/" in relative or len(text.split()) <= config.budget_for.get(relative, config.budget):
-        return []
-    instruction_path = re.compile(r"[\w./-]*/(?:" + "|".join(re.escape(name) for name in config.names) + r")(?![\w.-])")
-    lines_per_area: dict[str, int] = {}
-    for line in text.splitlines():
-        for area in set(AREA_PATH.findall(instruction_path.sub(" ", line))):
-            lines_per_area[area] = lines_per_area.get(area, 0) + 1
-    findings: list[Finding] = []
-    for area, count in sorted(lines_per_area.items(), key=lambda item: (-item[1], item[0])):
-        directory = config.root / area
-        if count < AREA_LINE_THRESHOLD or not directory.is_dir():
-            continue
-        if any(fnmatch.fnmatch(f"/{area}/", pattern) for pattern in config.excludes):
-            continue
-        if any(os.path.lexists(directory / name) for name in config.names):
-            move = f"move them into {area}/AGENTS.md"
-        else:
-            move = f"move them to {area}/AGENTS.md with a CLAUDE.md symlink"
-        findings.append(
-            Finding(
-                "area",
-                relative,
-                f"`{area}/` is described in {count} lines of {relative}; {move}, and link it from the root.",
-            )
+        # `origin/main` or `type/scope` is no path. A known first folder, an ending, or a last slash shows one.
+        first = name.split("/", 1)[0]
+        looks_like_path = (
+            name.endswith("/")
+            or Path(name).suffix != ""
+            or first in (".", "..")
+            or (root / first).is_dir()
+            or (folder / first).is_dir()
         )
-    return findings
+        if looks_like_path:
+            yield Finding(False, "missing-path", document.relative, f"`{name}` does not exist")
 
 
-def index_links(text: str) -> list[tuple[str, bool]]:
-    """Return each distinct reference in an index, in source order, marked literal or not.
-
-    An index sits beside what it lists, so it names its entries relatively:
-    `[thing.md](thing.md)` rather than the full root-relative path an instruction
-    file must use. Markdown links and backticked paths are collected alike,
-    because an index table commonly uses either; the flag says which it was.
-    """
-    pattern = re.compile(r"\[[^\]]*\]\(([^)#\s]+\.md)(?:#[^)]*)?\)|`([^`\s]+\.md)`")
-    seen: dict[tuple[str, bool], None] = {}
-    for link, literal in pattern.findall(_routing_text(text)):
-        seen.setdefault((link, False) if link else (literal, True), None)
-    return list(seen)
+def check_imports(document: Document) -> Iterator[Finding]:
+    """Check that each import leads to a file, and that no agent but Claude Code needs it."""
+    for name, missing in real_imports(document):
+        if missing:
+            yield Finding(True, "broken-import", document.relative, f"@{name} does not exist")
+        elif document.path.name == "AGENTS.md":
+            detail = f"only Claude Code loads the text of @{name}, and other agents see just its path"
+            yield Finding(False, "import", document.relative, detail)
 
 
-def resolve_index_reference(reference: str, literal: bool, path: Path, config: Config) -> Path:
-    """Resolve one index entry the way its reader would.
-
-    A Markdown link resolves from the index, as it renders, so a link that only
-    works from the root is broken and reported. A backticked path is not a link,
-    and writing the root-relative path there is the obvious alternative, so it
-    may resolve from either place. The index-relative reading wins, and is what a
-    dangling report names.
-    """
-    candidate = (path.parent / reference).resolve()
-    if candidate.is_file() or not literal:
-        return candidate
-    fallback = (config.root / reference).resolve()
-    return fallback if fallback.is_file() else candidate
-
-
-def check_index(relative: str, path: Path, text: str, config: Config, referenced: set[str]) -> list[Finding]:
-    """Resolve one index's entries, recording the evidence files it reaches.
-
-    Only references landing inside the evidence directory count. An index may
-    cite anything it likes; only its evidence entries make a file reachable.
-    """
-    findings: list[Finding] = []
-    evidence_root = (config.root / config.evidence_dir).resolve()
-    for reference, literal in index_links(text):
-        target = resolve_index_reference(reference, literal, path, config)
-        if _inside_nested_repository(target, config.root):
-            continue
-        if evidence_root not in target.parents:
-            continue
-        resolved = target.relative_to(config.root.resolve()).as_posix()
-        referenced.add(resolved)
-        if not target.is_file():
-            findings.append(Finding("dangling", relative, reference))
-    return findings
-
-
-def iter_index_files(config: Config) -> Iterator[tuple[str, Path]]:
-    """Yield (root-relative path, path) for the evidence directory's own index."""
-    evidence_root = config.root / config.evidence_dir
-    if _inside_nested_repository(evidence_root, config.root):
+def check_rule(document: Document) -> Iterator[Finding]:
+    """Check what makes a rule load in every Claude Code session."""
+    if not has_paths_field(document.text):
+        yield Finding(False, "always-loaded", document.relative, "no `paths` field, so it loads in every session")
         return
-    for name in INDEX_NAMES:
-        path = evidence_root / name
-        if path.is_file():
-            yield path.relative_to(config.root).as_posix(), path
+    for name, missing in real_imports(document):
+        if not missing:
+            detail = f"@{name} loads in every session, although the rule has `paths`"
+            yield Finding(False, "always-loaded", document.relative, detail)
 
 
-def follow_index_hop(config: Config, referenced: set[str]) -> list[Finding]:
-    """Extend `referenced` with what a routed evidence index points at.
+def check_pair(folder: Path, relative: str) -> Iterator[Finding]:
+    """Check an AGENTS.md and a CLAUDE.md that stand side by side as two files."""
+    agents, claude = folder / "AGENTS.md", folder / "CLAUDE.md"
+    if not (agents.is_file() and claude.is_file()) or agents.samefile(claude):
+        return
+    agents_text = agents.read_text(encoding="utf-8", errors="replace")
+    claude_text = claude.read_text(encoding="utf-8", errors="replace")
+    if leads_to(claude, agents):
+        if claude_text.strip() not in ("@AGENTS.md", "@./AGENTS.md"):
+            yield Finding(False, "extra-lines", relative, "only Claude Code gets its lines beside the import")
+        return
+    if agents_text == claude_text:
+        yield Finding(False, "copy", relative, "a copy of the AGENTS.md beside it, so the two can drift apart")
+    else:
+        yield Finding(True, "different", relative, "differs from the AGENTS.md beside it, and agents read only one")
 
-    An instruction file arrives without being asked for; an index does not, so
-    allowing a hop through one trades guaranteed presence for a followed link.
-    Exactly one hop is allowed, and only from an index an instruction file
-    already routes to, which keeps the weakening self-correcting: delete that
-    route and everything the index carried reverts to orphaned.
 
-    The always-loaded file should therefore keep symptoms an agent meets while
-    already in trouble, and leave the ones it looks up deliberately to the index.
+def check_loading(documents: Sequence[Document], root: Path) -> Iterator[Finding]:
+    """Check that Claude Code and Codex get the files."""
+    claude_files = [root / name for name in ("CLAUDE.md", ".claude/CLAUDE.md", "CLAUDE.local.md")]
+    claude_files = [path for path in claude_files if path.is_file()]
+    agents = root / "AGENTS.md"
+    hidden = agents.is_file() and claude_files and not (root / "CLAUDE.md").is_file()
+    if hidden and not any(leads_to(path, agents) for path in claude_files):
+        hiding = claude_files[0].relative_to(root).as_posix()
+        yield Finding(True, "not-loaded", "AGENTS.md", f"Claude Code skips it, because {hiding} exists")
+    entry = root / "AGENTS.md" if (root / "AGENTS.md").is_file() else root / "CLAUDE.md"
+    entry_text = entry.read_text(encoding="utf-8", errors="replace") if entry.is_file() else ""
+    first = claude_files[0].relative_to(root).as_posix() if claude_files else ""
+    if first and first != "CLAUDE.local.md" and not agents.is_file():
+        yield Finding(False, "not-loaded", first, "the root has no AGENTS.md, so Codex gets no instructions")
 
-    Args:
-        config: Resolved options for this run.
-        referenced: Evidence paths seen so far; extended in place.
-
-    Returns:
-        Findings raised by the index's own links, attributed to the index.
-    """
-    findings: list[Finding] = []
-    # Snapshot the instruction files' own routes, so an index another index
-    # names never becomes a second hop.
-    routed = frozenset(referenced)
-    for relative, path in iter_index_files(config):
-        if relative not in routed:
+    for document in documents:
+        folder = document.path.parent
+        if document.is_rule:
+            if ".agents/rules/" in document.relative:
+                before, _, name = document.relative.rpartition(".agents/rules/")
+                linked = root / f"{before}.claude/rules/{name}"
+                if not linked.is_file():
+                    detail = f"Claude Code does not load it, because {before}.claude/rules does not lead to it"
+                    yield Finding(True, "not-loaded", document.relative, detail)
+                elif not leads_to(linked, document.path) and linked.read_bytes() != document.path.read_bytes():
+                    detail = f"differs from {before}.claude/rules/{name}, which Claude Code loads instead"
+                    yield Finding(True, "different", document.relative, detail)
+        elif folder in (root, root / ".claude"):
             continue
-        try:
-            text = path.read_text(encoding="utf-8")
-        except (OSError, UnicodeDecodeError) as error:
-            findings.append(Finding("unreadable", relative, str(error)))
+        elif document.path.name == "AGENTS.md" and claude_files and not (folder / "CLAUDE.md").exists():
+            detail = "Claude Code does not load it, because the root has a CLAUDE.md and this folder has none"
+            yield Finding(True, "not-loaded", document.relative, detail)
+        if document.path.name == "CLAUDE.md" and (folder / "AGENTS.md").is_file():
             continue
-        findings.extend(check_index(relative, path, text, config, referenced))
-    return findings
+        if document.relative not in entry_text:
+            detail = f"the root {entry.name} does not name it, so an agent that loads only the root file misses it"
+            yield Finding(False, "not-named", document.relative, detail)
 
 
-def check_orphans(config: Config, referenced: set[str]) -> list[Finding]:
-    """Report evidence files nothing reaches.
-
-    Reachable means named by an instruction file, or by an evidence index that an
-    instruction file itself names. An unindexed file is unreachable at need
-    regardless of how good its contents are.
-    """
-    evidence_root = config.root / config.evidence_dir
-    if not evidence_root.is_dir() or _inside_nested_repository(evidence_root, config.root):
-        return []
+def check(root: Path, excludes: Sequence[str]) -> tuple[int, list[Finding], list[str]]:
+    """Return the number of instruction files, everything that is wrong with them, and the skipped folders."""
+    skipped: list[str] = []
     findings: list[Finding] = []
-    for path in sorted(evidence_root.glob("*.md")):
-        relative = path.relative_to(config.root).as_posix()
-        if relative not in referenced:
-            findings.append(Finding("orphaned", relative, "no instruction file or index reaches it"))
-    return findings
-
-
-def run_checks(config: Config) -> tuple[list[Finding], list[Finding], int]:
-    """Scan the tree.
-
-    Returns:
-        Failing findings, advisory warnings (oversize, dated lines, and area text in the root), and the
-        number of files measured.
-    """
-    findings: list[Finding] = []
-    warnings: list[Finding] = []
-    referenced: set[str] = set()
-    checked = 0
-
-    for relative, path in iter_context_files(config):
-        try:
-            text = path.read_text(encoding="utf-8")
-        except (OSError, UnicodeDecodeError) as error:
-            findings.append(Finding("unreadable", relative, str(error)))
+    documents: list[Document] = []
+    pair_folders: set[Path] = set()
+    for path in project_entries(root, excludes, skipped):
+        relative = path.relative_to(root).as_posix()
+        if not is_instruction_entry(relative):
             continue
-        checked += 1
-        findings.extend(check_links(relative, path, text, config, referenced))
-        warnings.extend(check_budget(relative, text, config))
-        warnings.extend(check_dates(relative, text))
-        warnings.extend(check_areas(relative, text, config))
+        if path.name in NAMES:
+            pair_folders.add(path.parent)
+        if path.is_symlink():
+            if not path.exists():
+                findings.append(
+                    Finding(True, "broken-symlink", relative, f"leads to {os.readlink(path)}, which is missing")
+                )
+            elif root not in path.resolve().parents:
+                detail = "leads out of the project, so an edit changes it for other projects too"
+                findings.append(Finding(False, "outside", relative, detail))
+            continue
+        if path.name == OVERRIDE:
+            detail = "Codex reads it instead of the AGENTS.md in the same folder"
+            findings.append(Finding(False, "override", relative, detail))
+        text = path.read_text(encoding="utf-8", errors="replace")
+        documents.append(Document(path, relative, text, in_rules_folder(relative)))
 
-    findings.extend(follow_index_hop(config, referenced))
-    findings.extend(check_orphans(config, referenced))
-    return findings, warnings, checked
+    for folder in sorted(pair_folders):
+        findings += check_pair(folder, (folder / "CLAUDE.md").relative_to(root).as_posix())
+    findings += check_loading(documents, root)
+    for document in documents:
+        findings += check_references(document, root)
+        findings += check_imports(document)
+        if document.is_rule:
+            findings += check_rule(document)
+        lines = len(document.text.splitlines())
+        if lines > MAX_LINES:
+            findings.append(Finding(False, "long", document.relative, f"{lines} lines, more than {MAX_LINES}"))
+    findings.sort(key=lambda finding: (not finding.error, finding.path, finding.kind))
+    return len(documents), findings, skipped
 
 
-def parse_budget_override(value: str) -> tuple[str, int]:
-    """Parse one `PATH=N` override, rejecting anything ambiguous."""
-    path, separator, count = value.partition("=")
-    if not separator or not path:
-        raise argparse.ArgumentTypeError(f"expected PATH=N, got {value!r}; for example AGENTS.md=2400")
-    try:
-        return path, int(count)
-    except ValueError:
-        raise argparse.ArgumentTypeError(f"budget for {path!r} must be an integer, got {count!r}") from None
+def describe_skipped(skipped: Sequence[str]) -> str:
+    """Name each skipped folder, or only the shared name of several, such as `fixtures/`."""
+    by_name: dict[str, list[str]] = {}
+    for folder in skipped:
+        by_name.setdefault(f"{Path(folder).name}/", []).append(folder)
+    return ", ".join(
+        folders[0] if len(folders) == 1 else f"{len(folders)} folders {name}"
+        for name, folders in sorted(by_name.items())
+    )
 
 
-def build_parser() -> argparse.ArgumentParser:
-    """Construct the command-line interface."""
+def main(arguments: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="check-agent-context.py",
-        description=("Report instruction files that lost their evidence, or grew past budget."),
-        epilog=(
-            "Findings: dangling (an evidence link that does not resolve), "
-            "orphaned (an evidence file nothing reaches), "
-            "escapes (a link leaving the root), unreadable. An evidence file "
-            "counts as reached when an instruction file names it, or when "
-            f"{' or '.join(INDEX_NAMES)} in the evidence directory does and an "
-            "instruction file names that index. Oversize files, dated lines, and "
-            f"area text in the root file (area: {AREA_LINE_THRESHOLD} or more lines naming paths "
-            "inside one top-level directory, links to instruction files excluded) "
-            "are reported as warnings and never fail the run; area text is reported only when the root file is "
-            "over its budget, largest area first. "
-            f"{DATED_HINT} "
-            "Exit 0 clean, 1 findings, 2 bad invocation. "
-            "Example: check-agent-context.py . --budget-for AGENTS.md=2400"
-        ),
+        allow_abbrev=False,
+        description="Find broken references in AGENTS.md, CLAUDE.md, and rule files, and files that agents do not load.",
+        epilog="Changes nothing. Ends with 0 without errors, 1 with errors, and 2 if it could not run."
+        " Warnings never fail the run.",
     )
-    parser.add_argument("root", nargs="?", default=".", help="repository root (default: .)")
-    parser.add_argument(
-        "--budget",
-        type=int,
-        default=DEFAULT_BUDGET,
-        help=f"word ceiling per instruction file (default: {DEFAULT_BUDGET})",
-    )
-    parser.add_argument(
-        "--budget-for",
-        action="append",
-        default=[],
-        metavar="PATH=N",
-        type=parse_budget_override,
-        help="ceiling for one file; repeatable",
-    )
-    parser.add_argument(
-        "--evidence-dir",
-        default=DEFAULT_EVIDENCE_DIR,
-        help=f"directory holding evidence files (default: {DEFAULT_EVIDENCE_DIR})",
-    )
+    parser.add_argument("root", nargs="?", default=".", type=Path, help="root of the project (default: .)")
     parser.add_argument(
         "--exclude",
         action="append",
         default=[],
         metavar="GLOB",
-        help="skip matching paths, in addition to the built-in defaults; repeatable",
+        help="skip matching paths, such as '*/old/*'; repeatable",
     )
-    parser.add_argument(
-        "--names",
-        default=",".join(DEFAULT_NAMES),
-        help=f"instruction filenames (default: {','.join(DEFAULT_NAMES)})",
-    )
-    parser.add_argument("--json", action="store_true", help="emit machine-readable output on stdout")
-    return parser
+    options = parser.parse_args(arguments)
+    if not options.root.is_dir():
+        parser.error(f"{options.root} is not a folder")
 
-
-def report_text(findings: Sequence[Finding], warnings: Sequence[Finding], checked: int) -> None:
-    """Write the human-readable report to stdout."""
+    try:
+        count, findings, skipped = check(options.root.resolve(), (*DEFAULT_EXCLUDES, *options.exclude))
+    except OSError as error:
+        print(f"check-agent-context.py: cannot read {error.filename}: {error.strerror}", file=sys.stderr)
+        return EXIT_USAGE
     for finding in findings:
-        print(f"{finding.kind:<10} {finding.path}: {finding.detail}")
-    for warning in warnings:
-        print(f"{warning.kind:<10} {warning.path}:{warning.detail}")
-    if any(warning.kind == "dated" for warning in warnings):
-        print(DATED_HINT)
-    print(
-        f"\n{checked} instruction file(s) checked, {len(findings)} finding(s), "
-        f"{len(warnings)} advisory warning(s) to review"
-    )
-
-
-def main(argv: Sequence[str] | None = None) -> int:
-    """Entry point. See module docstring for the contract."""
-    args = build_parser().parse_args(argv)
-
-    root = Path(args.root)
-    if not root.is_dir():
-        print(f"error: not a directory: {args.root}", file=sys.stderr)
-        return EXIT_USAGE
-
-    config = Config(
-        root=root,
-        budget=args.budget,
-        budget_for=dict(args.budget_for),
-        evidence_dir=args.evidence_dir.strip("/"),
-        names=tuple(n.strip() for n in args.names.split(",") if n.strip()),
-        excludes=DEFAULT_EXCLUDES + tuple(args.exclude),
-    )
-    if not config.names:
-        print("error: --names resolved to nothing", file=sys.stderr)
-        return EXIT_USAGE
-
-    findings, warnings, checked = run_checks(config)
-
-    if args.json:
-        print(
-            json.dumps(
-                {
-                    "checked": checked,
-                    "findings": [f._asdict() for f in findings],
-                    "warnings": [w._asdict() for w in warnings],
-                },
-                indent=2,
-            )
-        )
+        print(f"{'error' if finding.error else 'warning'}: {finding.path}: {finding.kind}: {finding.detail}")
+    if skipped:
+        print(f"Skipped, so not checked: {describe_skipped(skipped)}")
+    errors = sum(finding.error for finding in findings)
+    if count or findings:
+        print(f"Checked {count} instruction files: {errors} errors, {len(findings) - errors} warnings.")
     else:
-        report_text(findings, warnings, checked)
-
-    if findings:
-        print(
-            "Relocate evidence into the evidence directory and index it by symptom, then re-run.",
-            file=sys.stderr,
-        )
-        return EXIT_FINDINGS
-    return EXIT_OK
+        print("Found no AGENTS.md, CLAUDE.md, or rule file.")
+    return EXIT_ERRORS if errors else EXIT_OK
 
 
 if __name__ == "__main__":

@@ -7,7 +7,7 @@ measures that contract from the outside: a document no structural route reaches 
 routing entry without a trigger condition cannot be a load/skip classifier, and a line-number reference is
 stale before it is read.
 
-Instruction-file internals (size budgets, evidence indexing) belong to
+Instruction-file internals (broken links, files that no agent loads) belong to
 the agent-context-files skill's check-agent-context.py; run both. Stdlib only, so the
 skill stays portable: no package manager, no repository commands, and no
 assumption that the tree is a Git checkout.

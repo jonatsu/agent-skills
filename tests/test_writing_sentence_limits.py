@@ -16,7 +16,6 @@ from skill_locator import skill_directory
 CANONICAL = ("plain-language-writing", "SKILL.md")
 COPIES = (
     ("documentation-architecture", "references/writing-rules.md"),
-    ("agent-context-files", "SKILL.md"),
     ("session-handoff", "SKILL.md"),
 )
 # A sentence limit as the skills state it: the canonical table's "**20 words per sentence**", and the copies'

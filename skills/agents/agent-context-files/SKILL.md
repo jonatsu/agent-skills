@@ -1,162 +1,200 @@
 ---
 name: agent-context-files
-description: "Create, maintain, and audit a repository's AGENTS.md, CLAUDE.md, scoped agent instructions, and llms.txt. Use for a new repository's orientation, when a change makes that guidance about the stack, shared commands, or top-level areas stale, or when asked to write, fix, or audit those files. Documentation layout and routing belong to documentation-architecture."
+description: "Sets up and maintains a project's instruction files for agents: AGENTS.md, CLAUDE.md, nested files, and rule files. Use when creating, updating, cleaning up, or auditing these files, when a line in them is outdated or a change makes it wrong, when an agent does not load one, when moving from CLAUDE.md to AGENTS.md, or when a rule should load only for one folder or one kind of file. Not for the wording of a single instruction, global instructions, or skills."
 license: Apache-2.0
-compatibility: Requires Python 3.9 or later on PATH for scripts/check-agent-context.py. Every other capability works without it.
+compatibility: Requires Python 3.9 or later on PATH for scripts/check-agent-context.py. Everything else works without it.
 metadata:
   author: Joonas Onatsu
 ---
 
-# Agent Context Files
+# Set up and maintain a project's instruction files
 
-Build and maintain the smallest repository-local context system that gives each intended agent accurate,
-useful guidance.
+**Say what needs to be said, and drop everything else.** A line belongs in these files if agents would do worse without
+it. Every other line costs something: in a study of 138 tasks, such files raised the costs by up to about 20%, and
+agents did not solve significantly more tasks. Agents also follow an outdated line when they notice that the code
+disagrees.
 
-Repository facts are the authority for commands, paths, architecture, and conventions. Verify each claim
-against the repository or label it unverified. Do not infer an ecosystem for a greenfield repository or choose
-between conflicting manifests without evidence.
+This skill does not cover global instructions, such as files in the user's home folder. It covers `AGENTS.override.md`,
+which Codex reads instead of the `AGENTS.md` beside it. Follow the defaults here unless the task needs something else.
+Then change only that part, and tell the user.
 
-## Scope
+Ask before you edit an instruction file that a symbolic link takes from outside the project, because other projects can
+use it too.
 
-This skill covers instruction files and the context around them: root and nested `AGENTS.md` or `CLAUDE.md`
-files, vendor-specific instruction files, and `llms.txt`. **Scope follows the file, not the repository.** A
-ruleset authored here and loaded at user or machine scope is an instruction file, and the tests below bind
-harder there, because every word is charged to every session of every agent rather than to one repository's. A
-tracked file this repository only relays into another environment, such as a deployed copy of something
-authored elsewhere, is a payload rather than context.
+**You notice during other work that a line is wrong:** if it is a fact, correct it in the same change, mention it in one
+line of your reply, and go on. If it is a decision, follow it for now, and ask about it at the end. Leave the rest of the
+file alone.
 
-Instruction files provide guidance. Hooks, permissions, and continuous integration provide deterministic
-enforcement. When a rule must hold every time, propose or identify the enforcement mechanism and use prose
-only to orient the agent.
+**The user asks for work on these files:** do only the part that they asked for. For a review or an audit, change
+nothing, and read `references/audit-report.md`, which has the form of the report.
 
-## Choose the Branch
+## Tell facts from decisions
 
-- **Initialize:** create instruction files or add support for a target agent. Write a root orientation directly when
-  the root instruction file is the only document in scope. When the work also needs a documentation layout or routing
-  decision, start with `documentation-architecture`, which invokes this branch as the executor. Then read
-  [references/initialize.md](references/initialize.md), and load templates only if needed.
-- **Maintain:** make a focused or broad update, repair drift, reconcile files, or migrate topology. Update the
-  affected orientation lines in the same change when the stack, shared commands, or durable top-level areas make them
-  stale or incomplete. Read
-  [references/maintain.md](references/maintain.md).
-- **Audit:** assess validity, loading, usefulness, coherence, or behavioral evidence without assuming edits
-  are wanted. Read [references/audit.md](references/audit.md). This branch's object is instruction files;
-  auditing the documentation system above them (genres, routing coverage, layout) belongs to
-  `documentation-architecture`, which delegates the instruction-file level back here.
+- **A fact** is something that the project shows, such as a command, a path, or a version. Correct and add facts, and
+  remove wrong ones, without asking. Mention it in your reply.
+- **A decision** is something that only a person could have chosen, such as "Ask before a release". Ask before you
+  change or remove one. If nobody can answer, leave it as it is, and report it. Add one only if the user made it. Put
+  your own ideas for rules into your reply.
+- **Some lines hold both.** In "Run `make test` before each push", the command is a fact, and when to run it is a
+  decision. If the command is now `make check`, correct only the command.
+- **If you cannot tell,** or the project does something else than a decision says, treat the line as a decision. The
+  project can be what is wrong.
 
-Read [references/loading-model.md](references/loading-model.md) when the branch must determine filenames,
-precedence, includes, nesting, reload behavior, or symlink support. Load only the relevant client adapters.
+Check a fact where it is defined, such as in the build file or the CI configuration.
 
-## Shared Invariants
+Never run a command that deploys, deletes, or sends something only to check a line. Read its definition instead.
 
-- Establish the target agents and repository boundary before judging topology.
-- Preserve useful non-obvious knowledge, rationale, ordering constraints, failure modes, and generated-content
-  boundaries, routed by when the agent needs them. An obligation the agent must satisfy before it can know it
-  has a problem belongs in the instruction file, as one imperative line. Evidence needed only after a symptom
-  appears belongs in a separate findings file that a symptom index points to. Never delete preserved evidence
-  to shorten an instruction file; relocate it.
-- The symptom index may live outside the instruction file, in the evidence directory's own `README.md`, with the
-  instruction file routing to it. That trade is real rather than free: an instruction file arrives without being asked
-  for, an index only when something follows the route. So keep in the always-loaded instruction file (the `AGENTS.md` or
-  `CLAUDE.md` an agent loads in every session) the symptoms an agent meets **while already in trouble**, and leave the
-  ones it looks up deliberately to the index. A symptom owned by a subtree belongs to that subtree's instruction file
-  and should never reach the root at all.
-- Agents reach most documents by search or by links between documents, and take a route from the always-loaded file for
-  a minority of reads. So a route never delivers a must-follow rule: keep that rule in the always-loaded file or in a
-  file the client loads by itself. Name each routed file for its subject, and put the verbatim error or identifier a
-  search would use in its first lines.
-- **Write in plain language, and size detail to consequence.** Plain language, as ISO 24495-1:2023 defines
-  it, lets the intended readers easily find what they need, understand what they find, and use that
-  information. An instruction file is read under load by something deciding what to do next, often a different
-  agent or model from the one that wrote it. So every sentence carries a fact, a constraint, or an action, and
-  each one leads with the rule rather than its rationale: an agent that stops reading mid-passage must still
-  have the obligation. Prefer the specific term to the general one, ordinary words to impressive ones, and one
-  term per concept. Write complete sentences, one instruction each within 20 words, with any condition first;
-  keep other sentences within 25 words. Omit filler, repetition, hedging, and praise for the repository or its
-  tools. Brevity never costs a constraint, a risk, an ordering dependency, or a trade-off: state what the
-  reader must not get wrong in as much detail as getting it wrong would cost.
-- Never overwrite or automatically reconcile two divergent real context files. Show their unique and
-  conflicting content, explain which clients receive each file, and ask which content should survive.
-- Reuse authorization in the user's request. Ask only when an unresolved choice changes topology, public
-  behavior, compatibility, data preservation, cost, or scope.
-- Create a vendor-specific file only for a target client or a verified repository need; recognizing its name
-  is not a reason.
-- Route to a repository skill by its name and the task that calls for it: "Before adding a service, load the
-  `deploy-service` skill." Each client then loads it through its own skill mechanism. A `SKILL.md` path leads
-  the agent to read the file outside that mechanism, and a client that ranks skills by use never counts it.
-  Give the path only where a maintainer edits the skill.
-- Keep `llms.txt` conditional. It indexes documentation for language models; it is not an instruction file.
-- Report unknown loading behavior and unavailable evidence without blocking useful work for recognized
-  capabilities.
+## Decide which lines belong
 
-For additions, apply two tests. The **cache test** asks whether the agent can recover the fact cheaply from
-the repository or authoritative runtime help. A passage explaining a tool passes only if it would be false in
-some other repository using that tool; otherwise name the tool and keep only what differs here. The **behavior
-test** asks whether the instruction changes likely agent behavior. Retain a derivable fact only when it adds a
-reason, constraint, ordering dependency, or failure mode that the source does not show.
+Write these:
 
-Every root instruction file opens with what the repository is, its boundaries, and its **gotchas**: the traps an agent
-hits during an ordinary edit with no signal at the time, such as a generated file or a file the build ignores. A short
-**orientation** follows, even where its facts are derivable, because an agent without it spends its first steps
-rediscovering them or guesses. The
-orientation names the languages and the main tools, such as "Python 3.12, tests with pytest", with where versions are
-pinned; the command for each repository-wide task, such as build, test everything, lint, format, and run, and the one to
-run before calling work done; and one line per top-level area saying what it holds, linking that area's own `AGENTS.md`
-where it has one. Text that applies to one area, such as how its tests are organised, how to run one test, its fixtures,
-or its traps, stays in the root while the root fits its budget, about 200 lines. Once the root passes it, move the areas
-with the most lines into their own `AGENTS.md`, largest first, until it fits. Even then, a must-follow rule stays at the
-root as one line when an agent can break it from outside the area, or when breaking it is a security or data-loss
-defect. A few lines about an area don't earn a file of their own. Write one line per fact, and leave the runner's full
-recipe list in the runner and the file tree to the filesystem. The cache and behavior tests apply to everything beyond
-the orientation.
+- one plain sentence that says what the project is
+- an exact command that an agent would otherwise get wrong, with what it needs
+- a trap that the next agent would run into too, such as a generated file that looks handwritten
+- a limit or another decision of the user, with its reason
+- a choice that differs from what agents do by default, with one short code example if it is a style
 
-A passage costs its size times how often it loads. A sentence in a root instruction file is paid by every
-session; the same sentence in a document reached by a pointer is paid only when followed. Weigh every addition
-and every cut by that product. An `@path` import moves text without saving any, because the imported file loads
-with the file that imports it. Claude Code's documentation targets under 200 lines per instruction file, since
-longer files reduce adherence, and the checker's default 2,000-word budget sits near that.
+Leave out filler:
 
-Those two tests judge a single addition. The **accretion test** judges the file: an edit that adds an
-obligation must leave the instruction file no longer than it found it, or state what it relocated and where.
-Every passage in a bloated instruction file passed the other two tests on the day it arrived, so neither one
-can detect accumulation. A file that only grows becomes an incident log whose rules compete for attention with
-narrative that no longer changes any decision. Satisfy it by relocating detail, never by cutting a qualifier
-the reader must not get wrong and never by compressing clear guidance into cryptic density: the target is the
-shortest wording that stays clear and complete, not the shortest wording.
+- advertising, and any description of the project beyond that one sentence
+- a file tree, a list of features, or a plain list of commands. Overviews did not help agents find files sooner.
+- general advice that fits any project, such as "write clean code"
+- the story behind a rule, such as dates and incidents. Keep the rule and its reason.
 
-## Completion
+For the wording, use the skill `writing-for-agents` if you have it. Otherwise, write complete sentences that a person
+understands without this conversation, because people read these files too.
 
-For an edit, inspect every changed path and its removed lines. Restore any convention, reason, or gotcha that
-was not deliberately superseded. Verify referenced paths and commands, link targets, intended client coverage,
-generated-content boundaries, and the absence of placeholders. Use a fresh or reload-capable session when live
-loading verification is available; otherwise state the limitation.
+## Put each line where it is needed
 
-Then run `python3 "<skill-dir>/scripts/check-agent-context.py" .` from the project root,
-where `<skill-dir>` is this skill's folder. Resolve every failing finding, and review each advisory
-warning. An `area` warning appears only when the root file is over its budget. It names each top-level directory the
-root describes on three or more lines, largest first. Move the largest until the root fits, or state why those lines are
-orientation. The warning counts lines that name a path, so treat it as a candidate: read those lines, and move only the
-passages that apply to that area alone. Orientation lines and repository-wide rules that name a path stay. A `dated`
-warning is a prompt, not a defect. Keep a date that records a decision (who decided what, and when), such as a
-decision-ledger row or a rule's origin. Move a date that records a measurement or an incident to the evidence file. The
-checker answers the accretion test with a measurement rather than an impression, and it catches the two failures an edit
-cannot see from its own diff: an evidence link that no longer resolves, and an evidence file that nothing reaches. It
-follows exactly one hop through the evidence directory's own index, and only when an instruction file routes to that
-index, so deleting the route reports every file the index carried. Pass `--budget`, `--budget-for`, `--evidence-dir` and
-`--exclude` when the repository's conventions differ from the defaults, and `--help` for the full contract. Report its
-result rather than only that it ran.
+| The line is needed | Put it into |
+| -- | -- |
+| for all work, or a miss does harm | the root `AGENTS.md` |
+| only for work in one folder | an `AGENTS.md` in that folder |
+| only for one kind of file, in any folder | a rule file in `.agents/rules/` |
+| only for one task with several steps | a skill, which the root file names with its task |
+| every time, and a tool can enforce it | a check, a hook, or a permission. Propose it, and keep the line until it exists |
 
-**`--names` is what points the script at a ruleset whose files are not called `AGENTS.md` or `CLAUDE.md`**, so
-pass it whenever the files under review carry their own names. Without it the run measures the default set and
-reports it clean, which reads as a pass for files it never opened. Check the count it prints against the files
-you meant to cover, and exclude any archived copies the names would also match.
+**A rule that must not be missed stands in the root file itself,** even if it is about one folder. A pointer is not
+enough: in real sessions, agents reached under a tenth of the documents through a pointer in the main file.
 
-A script the agent runs is weaker than a gate the repository runs. When the repository has a task runner,
-pre-commit configuration, or continuous integration, propose wiring this check into it, so the next edit is
-measured whether or not an agent loads this skill.
+Do not make a nested file for a few lines. If the root file has more than 200 lines, look for lines to drop or move.
+This is a guide, not a limit.
 
-For an audit, report in the shape [references/audit.md](references/audit.md) sets, keeping mechanical
-validity, loading and topology, content quality, whole-ruleset coherence, maintenance safety, and behavioral
-evidence as separate judgments in its Scope. Do not collapse them into an aggregate score or letter grade.
+These mistakes show no error:
 
-Preserve `ATTRIBUTIONS.md` and `LICENSE.upstream` during every update.
+- **Claude Code does not load a nested `AGENTS.md` without a `CLAUDE.md` beside it** if the root has a `CLAUDE.md`. Put
+  a link beside each one.
+- **Codex, started at the root, loads neither nested files nor rules.** Name each one in a table in the root file that
+  says what to read before which task, and why, as in the example below.
+- **A rule without `paths` loads in every session in Claude Code.** Give it that field, or put its text into the root
+  file.
+- **Text imported with `@` loads in every session,** even from a rule with `paths`. Write the text into the rule itself.
+
+Create the links with these commands:
+
+```sh
+ln -s AGENTS.md CLAUDE.md              # in the root, and in each folder with its own AGENTS.md
+mkdir -p .agents/rules .claude         # in the root, only if the project has rules
+[ -e .claude/rules ] || ln -s ../.agents/rules .claude/rules  # a second link would land inside .agents/rules
+```
+
+If a real `CLAUDE.md`, `.claude/CLAUDE.md`, or `.claude/rules` already exists, or the project is used on Windows, first
+read and follow `references/changing-the-layout.md`. Read it too before you split a file.
+
+Never overwrite or merge an `AGENTS.md` and a `CLAUDE.md` that differ without the user's answer, because each can hold
+decisions that the other lacks. Show what differs, and ask what should stay.
+
+A rule file starts with its `paths`. Add no fields for other agents:
+
+```markdown
+---
+paths:
+  - "**/*.sql"
+---
+
+Name an index `<table>_<columns>_idx`.
+```
+
+Read `references/what-each-agent-loads.md` if the project uses an agent other than Claude Code and Codex, if an agent
+misses a file, or before you call a file never loaded.
+
+## Set up new files
+
+Take the facts from the project's files. Ask the user which limits and traps no file shows. If nobody can answer, leave
+them out, and say so. Write nothing about tools that the project has not chosen yet.
+
+Put these two sentences into each root `AGENTS.md` that you write or clean up, word for word, because this skill is not
+loaded during ordinary changes: "If your change makes a fact in this project's instruction files wrong or missing,
+correct it in the same commit. Ask before you change a rule." If the project keeps only a `CLAUDE.md`, put them there.
+
+This example is for a made-up project. Copy the kind of lines, not the sections or their order:
+
+````markdown
+# Tidewatch
+
+Tidewatch collects water levels from harbor sensors and warns the port office by text message.
+
+If your change makes a fact in this project's instruction files wrong or missing, correct it in the same commit. Ask
+before you change a rule.
+
+## Limits
+
+- Ask before you run `make send-test`, because it sends real messages to the port office.
+- Never edit a migration that is on `main`, because the harbors have already run it. Add a new one.
+
+## Commands and traps
+
+- Run `make check` before each commit. It needs the database that `make db-up` starts.
+- Run one test with `make test T=<name>`. Plain `pytest` skips the sensor tests without a message.
+- `src/codes.py` is generated. Change `codes.csv`, and run `make codes`.
+- Sensors send local time without a zone. Read it with `parse_sensor_time()`, or levels are an hour off in summer.
+
+Name the sensor and the value in each error:
+
+```python
+raise ReadingError(sensor_id, f"level {level_cm} cm is out of range")
+```
+
+Read these before any work on a file there, including a review:
+
+| Before work on | Read | Because |
+| -- | -- | -- |
+| `web/` | `web/AGENTS.md` | how the display works without a network |
+| `*.sql` | `.agents/rules/sql.md` | the names of indexes |
+````
+
+## Clean up old files
+
+Read all instruction files of the project, including those for a single agent, and compare each line with the project.
+Leave the instruction files of vendored code alone. If a file is generated, change its source.
+
+| What you find | What you do |
+| -- | -- |
+| A fact that the project disproves | Correct it, or remove it if nothing takes its place |
+| The same line twice for the same readers | Keep the copy that reaches everyone who needs it |
+| A file that no agent loads | If its name, a note, or the Git history shows that it was switched off on purpose, leave it, and ask. Otherwise, make it load, or move its lines into a file that does |
+| Filler, as listed in "Decide which lines belong" | Remove it without asking, even if it is true. Keep each trap, limit, or decision that stands in it, and each command that an agent would otherwise get wrong |
+| Another true line that looks unnecessary, or would fit better elsewhere | Leave it. Propose the change, with a reason for each line. Name a linter or formatter as the reason only if it fails on a violation and covers the whole line |
+| A decision that looks outdated, or two that contradict each other | Leave it, and ask |
+| A fact that you cannot check | Leave it, and say so |
+
+A missing path alone proves nothing, because a build or a user can create it. Look for what creates it first. Two lines
+with different conditions are not the same line.
+
+## Check the files and report
+
+After you change any of these files, run the check. `<skill-dir>` is the folder of this skill, and `[root]` is the
+project's root:
+
+```sh
+python3 <skill-dir>/scripts/check-agent-context.py [root]
+```
+
+It changes nothing. It names the folders that it skipped. Run it again with one as `[root]` if your task covers
+instruction files there. It ends with 0 if there are no errors, 1 if there are, and 2 if it could not run. It
+cannot tell whether a line is true or needed. Fix the errors that belong to your task, and report the others. Judge
+each warning, because the line can be right. If Python is missing, offer to install it, or check links and paths by
+hand and say so.
+
+Then compare the old and the new text line by line. Name each line that you removed or moved in your reply, with the
+reason or its new place. Add your proposals and open questions.

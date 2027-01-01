@@ -11,3 +11,7 @@ Step 6 of `SKILL.md` says how to keep this file short.
   shows the older rule, and says nothing about the new one.
 - Name a rule with the word that the user would look for. Under a technical name, people read past it and think that
   it is missing.
+- After you add a rule that makes agents ask or propose instead of act, run a whole task again. Some models then leave
+  the work undone and only list it, which can be worse than no skill.
+- If a skill puts a standing line into the user's files, test that line in a session without the skill, because it has to
+  work there alone.

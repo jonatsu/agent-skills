@@ -23,7 +23,7 @@ always-loaded instruction file (the `AGENTS.md` or `CLAUDE.md` an agent loads in
 the documents still tell the truth, and how the whole is measured. Writing one document belongs to
 `documentation-writing`, and auditing how people find and use an existing docs set belongs to
 `docs-structure-audit`. Instruction-file internals (writing and maintaining
-`AGENTS.md`/`CLAUDE.md` content, scoped instructions, `llms.txt`) belong to `agent-context-files`; invoke it as the
+`AGENTS.md`/`CLAUDE.md` content, nested files, and rule files) belong to `agent-context-files`; invoke it as the
 executor for those files. Extracting a repeated procedure into a skill belongs to `skill-writing`.
 
 Repository facts are the authority for current behavior. Accepted requirements are the authority for intended
@@ -45,7 +45,7 @@ existing repository's established conventions outrank this skill's defaults.
 - **Audit:** assess how agents route through the docs and what the decision records cover, without assuming edits are
   wanted. How people find and use the docs is `docs-structure-audit`'s audit. Run the checker (below), read
   [references/walk-test.md](references/walk-test.md) for the behavioral measurement, and delegate instruction-file
-  internals to the `agent-context-files` skill's audit branch. Coverage is a separate question from navigation, and the
+  internals to the `agent-context-files` skill. Coverage is a separate question from navigation, and the
   walk test cannot ask it: compare the decisions the repository visibly made (framework and dependency choices, data
   models, authentication strategies, anything expensive to reverse) against the records in its decisions genre, and
   report an unrecorded one as a gap. Report in the shape that [references/truth-audit.md](references/truth-audit.md)
@@ -128,8 +128,7 @@ Five concerns, in order of leverage. Topology is deliberately last.
 
 1. **Always-loaded file discipline.** The always-loaded file taxes every session of every agent. It carries only
    never-miss rules and the routing index; everything else is a pointer. Grow it from observed failures: every rule in
-   it should trace to a failure it prevents. Apply the `agent-context-files` skill's accretion test to keep it from
-   becoming an incident log.
+   it should trace to a failure it prevents. Keep the rule and its reason, and leave the story of the incident out.
 
    **An always-loaded file over its budget is a routing defect until routing is proven clean.** Diagnose before
    trimming: trimming under budget pressure deletes meaning a word at a time, while moving one route block can free
@@ -191,13 +190,11 @@ or opens with the reader's task and ends on the link. Starting an item with `Rea
 continuation lines in the same list paragraph. A trigger-keyed routing table or a standalone Markdown inclusion link
 also routes. Links in prose paragraphs and incidental backticked paths do not establish reachability. See
 [references/writing-rules.md](references/writing-rules.md) for the exact forms and table headers.
-For the instruction-file level, load `agent-context-files` and follow its bundled check instructions.
+For the instruction-file level, load `agent-context-files` and run its check script.
 Neither substitutes for the other. Propose wiring both into the repository's gates.
 
-**Run both before calling a restructure done, because they can be made to disagree.** Moving an evidence index
-off the always-loaded file satisfies this checker and, unless that file still routes to the index, orphans every
-file that index carried by the other one. The handshake is the route: the always-loaded file names the index, the index
-names the evidence. Losing either end is a finding in one checker and silence in the other.
+**Run both before calling a restructure done.** After you move an evidence index off the always-loaded file, also check
+by hand that the file still names the index, and the index names the evidence. Neither checker reports that loss.
 
 One unreachable parent reports as many findings as it has children, so read a batch of unreachable files as one
 broken route rather than as many problems, and check that the parent's own entries are structural, since a
@@ -214,8 +211,8 @@ efficiency claims are hypotheses.
 - The always-loaded file is no longer than the work found it, or the report states what was relocated and where.
 - Both checkers pass, or every remaining finding is reported with a reason.
 - A root file over its budget has moved its largest areas into their own `AGENTS.md` until it fits, or the report states
-  why those lines are orientation. The `agent-context-files` skill's `check-agent-context.py` reports them as `area`
-  warnings where it is installed.
+  why those lines are orientation. Where it is installed, the `agent-context-files` skill's `check-agent-context.py`
+  warns about a file with more than 200 lines.
 - Structural moves, deferred decisions, and unverified claims are reported explicitly.
 - An audit's measurements sit in a dated review (in `<reviews-folder>`) where the
   repository keeps evidence or the user asked for one, and otherwise in the report.

@@ -14,8 +14,8 @@ the skill when redistributing it.
 - License: `Apache-2.0`
 - Version: `claude-md-management` plugin 1.0.0
 
-Adapted: the evidence discipline, audit workflow, content-quality guidance, and template ideas derive from the
-upstream skill, modified into a framework-neutral, unscored workflow.
+Adapted: checking each line against the project and the audit without scores derive from the upstream skill. Earlier
+versions of this skill also adapted its content guidance and templates.
 
 ### Matt Pocock: `writing-for-agents` skill
 
@@ -23,7 +23,8 @@ upstream skill, modified into a framework-neutral, unscored workflow.
 - License: `MIT`
 - Version: read 2026-08-26
 
-The cache and behavior tests adopt ideas from this source and express them independently. No prose was copied.
+Earlier versions had two tests for a line, based on ideas from this source. The question whether agents would do worse
+without a line continues one of them. No prose was copied.
 
 ### Netresearch DTT GmbH: `agent-rules-skill`
 
@@ -31,8 +32,8 @@ The cache and behavior tests adopt ideas from this source and express them indep
 - License: `MIT AND CC-BY-SA-4.0`
 - Version: read 2026-08-26
 
-No prose was copied due to the content license. Independently expressed ideas cover per-directory adapters,
-imperative pointers, generated-content boundaries, and removed-line preservation.
+No prose was copied due to the content license. Independently expressed ideas: a link beside each nested file, the source
+of generated text, and naming each removed line.
 
 ### Denis Shiryaev: `agents-best-practices`
 
@@ -41,8 +42,7 @@ imperative pointers, generated-content boundaries, and removed-line preservation
 - License: `MIT`
 - Version: read 2026-08-27
 
-No prose was copied. Independently expressed ideas distinguish prompt guidance from code enforcement and identify
-prompt patterns that claim authority they do not hold.
+No prose was copied. Independently expressed idea: what a tool can enforce does not depend on an instruction.
 
 ### agentydragon: `ducktape` skills `knowledge_hygiene` and `verify_docs`
 
@@ -50,9 +50,8 @@ prompt patterns that claim authority they do not hold.
 - License: `AGPL-3.0-only`
 - Version: `4ad338af25ea537dc7f817390b2e25c2a7a903f0`
 
-No prose was copied or adapted due to the license. Independently expressed ideas: cost as size times load
-frequency, the "true in any repository using the tool" test, self-duplication through file inclusion, tool and field
-descriptions as always-loaded text, and a rule repeated for emphasis counting as one rule.
+No prose was copied or adapted due to the license. Independently expressed ideas: advice that fits any project is left
+out, and the same line is kept once. Earlier versions used more ideas from it.
 
 ### GitHub: Adding Repository Custom Instructions for GitHub Copilot
 
@@ -60,8 +59,7 @@ descriptions as always-loaded text, and a rule repeated for emphasis counting as
 - License: `CC-BY-4.0`
 - Version: read 2026-12-03
 
-Independently expressed idea: an instruction file names the tech stack, the main folders, and the exact steps for each
-build and test task, which shaped the orientation's Stack, Layout, and Commands sections. No text was copied.
+It shaped the sections on the stack, the layout, and the commands in earlier versions. No text was copied.
 
 ### Gloaguen et al.: "Evaluating AGENTS.md" (ETH Zurich)
 
@@ -69,9 +67,7 @@ build and test task, which shaped the orientation's Stack, Layout, and Commands 
 - License: `LicenseRef-Proprietary`
 - Version: v3, 2026-09-29
 
-The study found that repository overviews in context files did not help agents reach the relevant files sooner and
-that context files raised inference cost. It kept Layout to one purpose line per area instead of an overview or a
-file tree. No text was copied.
+The skill uses its findings on cost, solved tasks, and overviews of the repository. No text was copied.
 
 ### Chad Stamm (RUMO): "How to Create Context Documents for AI Agents"
 
@@ -79,9 +75,32 @@ file tree. No text was copied.
 - License: `LicenseRef-Proprietary`
 - Version: read 2026-11-18
 
-Nothing was copied due to the license. Independently expressed ideas: a written instruction for what to do when
-unsure, and hard limits backed by the tool's permission settings, both behind the template's `Boundaries`
-section.
+Nothing was copied due to the license. Its ideas were behind a section of the template in earlier versions.
+
+### Xu and Wu: "Stale Instruction Files Override the Code in Coding Agents"
+
+- Source: <https://arxiv.org/abs/2610.30571>
+- License: `LicenseRef-Proprietary`
+- Version: v1, 2026-10-22
+
+The skill uses its finding that agents follow an outdated line even when they notice that the code disagrees. No text was
+copied.
+
+### Addy Osmani: `context-engineering` skill
+
+- Source: <https://github.com/addyosmani/agent-skills>, `skills/context-engineering/`
+- License: `MIT`
+- Version: `abeb209c43eb9fff62ab078d48c16d8d11d6257c`
+
+Independently expressed idea: one short code example shows a style better than a description of it. No text was copied.
+
+### Jake Van Clief and David McDermott: Interpretable Context Methodology
+
+- Source: <https://github.com/RinDig/Interpretable-Context-Methodology> and <https://arxiv.org/abs/2603.16021>
+- License: `MIT`
+- Version: `02ba5d85c7871b75c7c702a2d8da6524723d53d4`
+
+Independently expressed idea: a table that says what to read for which task, and why. No text was copied.
 
 ### ISO: ISO 24495-1:2023, Plain language, Part 1: Governing principles and guidelines
 
@@ -90,9 +109,9 @@ section.
 - License: `LicenseRef-Proprietary`
 - Version: first edition, 2023-06
 
-ISO holds the copyright, and the standard is not free to redistribute. The plain-language rule and the
-instruction-file template's `Writing` section restate its definition of plain language, which the International
-Plain Language Federation also publishes. No other text was copied.
+ISO holds the copyright, and the standard is not free to redistribute. Earlier versions
+restated its definition of plain language, which the International Plain Language Federation also publishes. No other text
+was copied.
 
 ### ASD: ASD-STE100 Simplified Technical English
 
@@ -101,8 +120,7 @@ Plain Language Federation also publishes. No other text was copied.
 - Version: Issue 9, 2025-01-15
 
 ASD holds the copyright, and the standard is free to obtain but not free to redistribute. It informed the
-sentence limits and the condition before its command. The skill does not implement the standard, and no rule
-text was copied.
+sentence limits of earlier versions. No rule text was copied.
 
 ## Upstream License Notice
 
