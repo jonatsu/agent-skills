@@ -73,11 +73,18 @@ and regrouping it can break the thread. Nobody has tested yet how well this work
 
 ## Open work
 
-- **Next step:** the two reviews, one by Claude and one by Codex, read the same version. Then one repair, the
-  attributions, and the last checks.
+- **Next step:** I read the fourth version and say whether it is finished. Then follows the switch described below.
 
-- **I accepted the three texts of the third version:** each is good enough to work on. A small repair after them has not
-  run in a test yet, and no runs are left:
+- **The two reviews are done,** both of the same version. They call the main idea sound. One repair took in what would
+  change a fact or mislead an agent: pairs in the table that changed a duty or a deadline, points that disappear from a
+  new text without a word, rules made up from an incident, praise cut from a text that was only to be polished, a warning
+  far from its step, and overlapping verdicts in a review report.
+
+- **Not taken from the reviews:** an argument that is badly ordered itself still keeps its order, and the agent tells me.
+  A missing fact does not stop the delivery of a text, because the agent reports it first.
+
+- **I accepted the three texts of the third version:** each is good enough to work on. A small repair after them, and the
+  one after the reviews, have not run in a test yet. No runs are left. The small one:
 
   - A request no longer stands in the opening, before its reasons.
   - Empty praise goes, also in an edit. A claim that somebody could check stays, and the agent asks.
@@ -114,9 +121,9 @@ and regrouping it can break the thread. Nobody has tested yet how well this work
 - **Test runs left:** 0 of 24 after the three texts, in Claude Code and Codex, each with an everyday and a weaker
   model. I pick the best text without knowing which version wrote it.
 
-- **Reviews:** one by Claude and one by Codex, both open.
+- **Reviews:** one by Claude and one by Codex, both done.
 
-- **Repair rounds used:** 0 of 2. The change from my comments and sources came before the reviews, so it
+- **Repair rounds used:** 1 of 2. The change from my comments and sources came before the reviews, so it
   does not count.
 
 - **Comments of the user,** all of them in the third version. From the second version:

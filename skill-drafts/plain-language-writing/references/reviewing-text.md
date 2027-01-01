@@ -18,8 +18,9 @@ either.
 Write the report in this order, and leave out a part that has no content:
 
 1. Verdict: "Ready", "Ready after changes", or "Not ready", and one sentence that says whether the intended reader can
-   use the text. "Ready" means that no "Must fix" finding is open. "Ready after changes" means that fixing the findings
-   is enough. "Not ready" means that the text needs rework, or a decision that only the author can make.
+   use the text. "Ready" means that no "Must fix" finding is open, even if other findings are. If a "Must fix"
+   finding is open, the verdict is "Ready after changes" when fixing the findings is enough, and "Not ready" when the
+   text needs rework, or a decision that only the author can make.
 2. Scope: what you read, how, and for which reader you judged it.
 3. Findings: the most serious first, numbered F1, F2, and so on. Each one names its level, the place, the problem and
    what it does to the reader, the words that show it, and a fix.
@@ -29,8 +30,8 @@ Write the report in this order, and leave out a part that has no content:
 
 Give each finding one of three levels. "Must fix" means that the reader gets something wrong or cannot use the text.
 "Should fix" means that the reader gets there with effort that the text could save them. "Consider" is an optional
-improvement. Report at most five of these, and say how many you left out. Give no scores or grades, because nobody
-measured anything.
+improvement. Report at most five "Consider" findings, and say how many of these you left out. Report all findings of
+the other two levels. Give no scores or grades, because nobody measured anything.
 
 If the user wants the report saved, put it where the project keeps its reviews, or in
 `docs/reviews/YYYY-MM-DD-<subject>.md` if it has no such place.

@@ -153,8 +153,9 @@ short lines. The deadline comes last, after its reason.
 The meter app saves each reading on the phone before it sends it. So you can keep working in a cellar without a signal,
 and the app sends the readings when the phone is online again. Until then, it shows them in grey.
 
-Sometimes two people read the same meter while one of them is offline. The server then uses the later reading and marks
-the meter for a check. It does not delete the earlier one, because only the customer can say which of the two is right.
+Sometimes two people read the same meter while one of them is offline. The server then uses the reading that was taken
+later and marks the meter for a check. It does not delete the earlier one, because only the customer can say which of
+the two is right.
 ```
 
 Each paragraph takes one situation, and its first sentence shows which. The second builds on the first: only a reader
