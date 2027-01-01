@@ -125,9 +125,6 @@ A skill here is expected to go, but only after a closer look at what would be lo
   skill is already long, and its description would then also have to catch questions such as "will this handle the load?".
   It keeps its name until then.
 
-- Others that nobody uses. Count the use with `just sessions-coverage`, and decide on each with me. A skill for rare work,
-  such as the reverse-engineering ones, can be worth keeping without any use in the last weeks.
-
 Closes when each skill listed is retired or deliberately kept, and nothing cites a retired one. Raised 2026-12-28.
 
 ### Merge `docs-structure-audit` Into `document-organization`
