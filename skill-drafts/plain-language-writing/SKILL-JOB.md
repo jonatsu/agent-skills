@@ -73,8 +73,9 @@ and regrouping it can break the thread. Nobody has tested yet how well this work
 
 ## Open work
 
-- **Next step:** so many points were open that I could not judge which text of a pair is better. So a clean session
-  repairs the skill and shortens it, and the last 3 runs write the three texts again on Sonnet. I look at those.
+- **Next step:** the third version takes in all my comments and the findings of the second round, and is shorter than
+  the second. The last 3 runs write the three texts again on Sonnet, and I say whether each is good enough to work on.
+  Then the two reviews follow. A test after them needs a new yes, because no runs are left.
 
 - **Sources are complete:** I asked to work the two articles below into the draft, and a clean session did that together
   with all my comments. The draft now has pairs of worse and better, a part on messages that ask for something, and one
@@ -101,7 +102,7 @@ and regrouping it can break the thread. Nobody has tested yet how well this work
   to read, each on Sonnet with no skill, the old one, and the new one. The help page and the regrouped page also run on
   Terra with the new skill. On Haiku, a request only to polish sentences shows whether the skill leaves the order alone.
 
-- **Test runs left:** 3 of 24 after the second round, in Claude Code and Codex, each with an everyday and a weaker
+- **Test runs left:** 0 of 24 after the three texts, in Claude Code and Codex, each with an everyday and a weaker
   model. I pick the best text without knowing which version wrote it.
 
 - **Reviews:** one by Claude and one by Codex, both open.
@@ -109,7 +110,7 @@ and regrouping it can break the thread. Nobody has tested yet how well this work
 - **Repair rounds used:** 0 of 2. The change from my comments and sources came before the reviews, so it
   does not count.
 
-- **Comments of the user,** all of them in the second version, except for these two, which correct it:
+- **Comments of the user,** all of them in the third version. From the second version:
 
   - Every limitation or constraint has to stand out, not only one that costs the reader something.
   - Say each fact once. My email names the church hall twice, but that is one example, and I did not think it through. A

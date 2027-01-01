@@ -1,10 +1,10 @@
 # Worked examples for longer texts
 
-The first three examples show an edit. Two of them regroup a page, and one keeps the order of an argument. The three
-texts after them are good from the start, and each has a different shape. All content is made up. Copy the way of
-working, not the headings, the length, or the order, because those come from what each reader needs.
+The first three examples show an edit. Two of them regroup a page, and one keeps the order of an argument. The two
+texts after them are good from the start. All content is made up. Copy the way of working, not the headings, the
+length, or the order, because those come from what each reader needs.
 
-**Contents:** Rules in better groups, A page with better sections, An argument that keeps its order, Three good texts
+**Contents:** Rules in better groups, A page with better sections, An argument that keeps its order, Two good texts
 with different shapes.
 
 ## Rules in better groups
@@ -12,8 +12,8 @@ with different shapes.
 A workshop lends tools to its members. Before:
 
 ```text
-**Loans:** Members can borrow up to three tools for a week. The drill press stays in the workshop, because it is
-too heavy to carry safely. Late tools cost 2 euros a day.
+**Loans:** Members can borrow up to three tools for a week. The drill press stays in the workshop, because the courses
+need it every day. Late tools cost 2 euros a day.
 
 **Notes:** You can extend a loan once, by email. Return tools clean, because the next member may collect them the
 same day. Hand tools such as hammers do not count towards the three. You pay nothing for a delay if you tell us
@@ -24,17 +24,21 @@ After:
 
 ```text
 You can borrow up to three tools for a week. Hand tools such as hammers do not count towards the three. The drill
-press stays in the workshop, because it is too heavy to carry safely.
+press stays in the workshop, because the courses need it every day.
 
 If you need a tool for longer, you can extend the loan once, by email. You cannot extend it if another member is
-waiting for the tool. **A late tool costs 2 euros a day, unless you tell us about the delay before the loan ends.**
+waiting for the tool. A late tool costs 2 euros a day. You pay nothing if you tell us about the delay before the loan
+ends.
 
 Return tools clean, because the next member may collect them the same day.
 ```
 
 The sentences changed little. Each paragraph now answers one question: what can I borrow, what if I need it for longer,
-and how do I return it? Each limit follows its rule, and the text speaks to the reader. The first sentences do the work
-of the bold labels, so bold is free for the one limit that costs a reader money.
+and how do I return it? The first sentences do the work of the bold labels. Each limit stands out because it has a
+sentence of its own right after its rule. None is bold, because a fee of 2 euros does no real harm.
+
+A member who wants to extend a loan would still have to ask for the email address. The old rules do not give it, so the
+agent tells the user and adds nothing.
 
 ## A page with better sections
 
@@ -65,7 +69,7 @@ After:
 ```markdown
 # Scheduled reports
 
-A schedule sends a report to the people you choose, on the days and at the time that you pick.
+A schedule sends a report regularly to the people you choose.
 
 ## Create a schedule
 
@@ -84,14 +88,10 @@ Reports are sent as PDF files. Files over 20 MB are not sent. The receivers get 
 A schedule stops after three failed deliveries. To start it again, open it and choose "Resume".
 ```
 
-"General" and "Notes" held points for three different purposes, so a reader had to search all sections for each of them.
-Now each section serves one purpose, and its heading names it. The role stands before the first step, because a reader
-without it cannot start. The two sentences about the time zone are together again, and so are the two about the file
-size and the two about a stopped schedule.
-
-The page now opens with a sentence that says what a schedule does for the reader. It uses only what the old page said.
-The edit changed few other sentences, mostly in their links, such as "that time zone" and "start it again", because
-those sentences have new neighbours. A comparison with the old page shows that all eleven points are still there.
+"General" and "Notes" held points for three different purposes. Now each section serves one, and its heading names it.
+The role stands before the first step, because a reader without it cannot start. The facts about the time zone, the file
+size, and a stopped schedule each stand together again. A comparison with the old page shows that all eleven points are
+still there, and that each covers as much as before.
 
 One fact was missing from the start, and the edit did not make it up. The agent tells the user instead: "The page does
 not say whether anybody is told when a schedule stops. Without that, a reader may believe that the reports still go out.
@@ -117,13 +117,14 @@ euros a year. Last year, the council spent 24,000 euros on the station car park.
 ```
 
 The order stayed, because each step needs the one before it. With the cost at the start, the reader would learn a price
-before they know what it is for. The edit took out the run-up, turned nouns into verbs with somebody who acts, and
-named two relations with "but" and "so".
+before they know what it is for. The edit took out the run-up, and turned nouns into verbs with somebody who acts. It
+could write "so" about the taxis, because the old text calls them "the consequence".
 
-The last sentence hints that the council can afford the bus. The letter does not say so, and the edit did not add it.
-The agent tells the user instead: "The comparison with the car park is only implied. Do you want to state it?"
+The last two sentences only stand side by side. They hint that the council can afford the bus, but the letter does not
+say so. The agent does not add it, and asks the user: "The comparison with the car park is only implied. Do you want to
+state it?"
 
-## Three good texts with different shapes
+## Two good texts with different shapes
 
 ### A message with several questions
 
@@ -133,19 +134,18 @@ Hello Noor,
 The hall is booked for our film evening on 14 March. Before I can send the invitations, I need three answers from you:
 
 1. Which film do we show, "Harbour Lights" or "The Long Field"?
-2. Who opens the hall at 18:00, you or Piet?
+2. Who opens the hall at 18:00, you or the caretaker?
 3. Which snacks do we sell, popcorn or pretzels?
 
-Please write to me by Wednesday, 24 February. The invitations go out on the Friday after that, so that people have two
-weeks to reply.
+The invitations go out on Friday, 26 February, so that people have two weeks to reply. Please write to me by the
+Wednesday before, 24 February.
 
 Best wishes,
 Sam
 ```
 
-Noor first learns what the questions are for. Each of them needs an answer of its own, so they are numbered, and Noor
-can reply with three short lines. They have the same form, which makes them quick to read. The deadline comes last,
-together with its reason.
+Noor first learns what the questions are for. They are numbered and have the same form, so Noor can reply with three
+short lines. The deadline comes last, after its reason.
 
 ### An explanation of how something works
 
@@ -159,23 +159,4 @@ the meter for a check. It does not delete the earlier one, because only the cust
 
 Each paragraph takes one situation, and its first sentence shows which. The second builds on the first: only a reader
 who knows that the app can send a reading late understands how two readings can meet. The subject is nearly always the
-app or the server, which does something. In the second paragraph, the limit follows the rule at once: what the server
-does, and then what it does not do.
-
-### A short instruction with a list
-
-```text
-Lend out the projector only as a complete set, because borrowers cannot come back for a missing cable in the evening.
-Check that the bag holds:
-
-- the projector
-- the power cable
-- the HDMI cable
-- the remote control with its batteries
-
-Then write the name of the borrower and the return date into the lending book. A loan lasts three days. The office can
-allow a longer one.
-```
-
-The four things in the bag are separate items that somebody ticks off, so they are a list. The reason and the rule about
-longer loans depend on the sentences around them, so they stay in sentences.
+app or the server, which does something.
