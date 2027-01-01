@@ -63,11 +63,8 @@ what the trial showed about the skill is repaired or recorded. Raised 2027-01-01
 
 ### Rework `plain-language-writing`
 
-This is the next skill, because I expect the most from it. It has been very hard to make a skill
-with which agents write text that is easy to read and elegant. Agree with me on its job first, and help me to define it
-well. I want to try rules on how prose is grouped, so that its sentences and paragraphs form coherent, logical units.
-Some of the new skills already show this in part. Work on my global instructions also found a trick that may help, and I
-bring a summary of it. Closes when I have accepted the reworked skill. Raised 2027-01-01.
+The job is agreed since 2027-01-01, and stands with the next step in
+[its record](skill-drafts/plain-language-writing/SKILL-JOB.md). Closes when I have accepted the reworked skill.
 
 ### Rework `architecture-styles`
 
