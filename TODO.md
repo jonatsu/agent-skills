@@ -140,14 +140,14 @@ Closes when each skill listed is retired or deliberately kept, and nothing cites
 
 ### Move the Session Tool Here From agent-setup
 
-The tool that reads recorded sessions of Claude Code, Codex, and Oh My Pi belongs in this repository, because it mostly
-answers questions about skills: which ones load, and where they failed the work. It is `src/tools/session-scoring/` in
-agent-setup, with the recipes `sessions::extract`, `sessions::coverage`, and `sessions::first-reads`, and the
-repository's own skill `session-skill-audit`. Look first at what still needs it there, and refresh what is
-outdated. It does not know that a skill was renamed, so it lists much-used skills as never used under their new names. This
-repository is public, so check the code, tests, and fixtures for private names before the move. Session text never
-enters this repository. Closes when the tool and its skill work here, `just check` covers them, and agent-setup has no
-copy left. Raised 2027-01-01.
+The tool that reads recorded sessions of Claude Code, Codex, and Oh My Pi belongs in this repository, because it
+mostly answers questions about skills: which ones load, and where they failed the work. It is
+`src/tools/session-scoring/` in agent-setup, with the recipes `sessions::extract`, `sessions::coverage`, and
+`sessions::first-reads`, and the repository's own skill `session-skill-audit`. Look first at what still needs it
+there, and refresh what is outdated. It reads skill renames from this repository's Git history. This repository is
+public, so check the code, tests, and fixtures for private names before the move. Session text never enters this
+repository. Closes when the tool and its skill work here, `just check` covers them, and agent-setup has no copy left.
+Raised 2027-01-01.
 
 ### Merge `docs-structure-audit` Into `document-organization`
 
