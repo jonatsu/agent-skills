@@ -77,7 +77,8 @@ uv run --frozen skill-checks --help   # each single check over the whole tree, s
 
 ## Layout
 
-- `skills/` holds every skill, one folder per skill inside a group named for its subject, such as `skills/nix/`.
+- `skills/` holds every skill, one folder per skill inside a group named for its subject, such as `skills/nix/`. A
+  skill's `JOB.md`, where it has one, records its agreed job and the user's decisions about it.
 - `.agents/skills/` holds the skills for work in this repository itself, such as `skill-production`. They may rely on
   this repository's files, and nobody installs them elsewhere. `.claude/skills` is a symlink to this folder, so that
   Claude Code finds them too.

@@ -20,10 +20,6 @@ agreeing on its job to my final review. It came here as a draft on 2027-01-01, o
 It works as a skill already, but I have not accepted it. In this order:
 
 - I read it closely, together with the agent, and we settle what has to change.
-- Settle how many reviews it asks for. I think of one from each agent, at least.
-- Settle where it keeps the record of a skill's job and the learnings. It names `docs/skill-jobs/` and
-  `docs/skill-learnings.md`, which do not exist, and I am not sure that they are good places.
-- Say that these files are public, so private details stay out of them, and where an unfinished skill is kept.
 - Use it once for a real skill, and repair what went wrong.
 
 Closes when I have accepted it after that first real use. Raised 2027-01-01.

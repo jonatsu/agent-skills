@@ -45,7 +45,7 @@ them. Do not ask for either again.
 ## 1. Agree on the job
 
 Load `skill-writing` first, because its rules on third-party skills and on whether a skill is worth writing apply from
-here on. Read `docs/skill-learnings.md` and the skill's record, if they exist.
+here on. Read `references/learnings.md`, and the skill's record if it has one.
 
 If the skill exists, read all of it, and list every job that it does. The proposal says for each one whether it stays,
 changes, or goes. The user cannot object to a loss that nobody mentions.
@@ -65,7 +65,7 @@ recommend. Use at most about 150 words. For a simple skill, one sentence can be 
 - what the skill is for, for whom, and where it stops, in the user's own words where you have them
 - what you added yourself
 - what a yes also covers: the highest number of test runs, including repeats after repairs, with their agents and
-  models, and whether a model of another company may read the skill and its record
+  models, and the two reviews, one by Claude and one by Codex, which both read the skill and its record
 
 Leave out how the skill will work and how you will proceed. Write "never" only for something without exceptions, and say
 what stays allowed beside it. Otherwise, the skill becomes stricter than the user wants.
@@ -81,19 +81,24 @@ An example of a whole proposal, for a rework. The subject is made up, and the fo
 > I added the limit of 80 people and the removal of the cost estimate.
 >
 > A yes also covers up to 12 test runs in Claude Code and Codex, each with an everyday and a weaker model, and one
-> review by a model of another company.
+> review each by Claude and Codex.
 >
 > Is this right, or what should change?
 
 ## 2. Keep a record of what is decided
 
-After the yes, write the skill's record, `docs/skill-jobs/<skill>.md`. It holds:
+Keep an unfinished skill, with its record, in `skills-refactoring/<skill>/`. For a rework, the old version stays in
+`skills/` meanwhile. Move the new one to its group under `skills/` when the user calls it finished.
+
+After the yes, write the skill's record, `JOB.md` in the skill's own folder. It holds:
 
 - the job, in the agreed wording
 - each decision of the user with its reason, including proposals that they turned down and flaws that they accepted
 - while the work is open, the next step and the number of test runs that are left
 
 Add each new decision when it is made. Only the user changes the job or a decision, so ask before an edit that would.
+
+`JOB.md` and the learnings are public. Write each decision so that it names no private project, person, or path.
 
 After every edit, compare the whole skill with the record, not only the changed lines. A row of edits that each look
 sensible can still remove what mattered most.
@@ -116,8 +121,10 @@ tests.
    them part of the next repair.
 2. **Try it out** before anyone polishes the text, because a skill can read well and still fail in use. Use real tasks
    from the job, with an everyday model and a weaker one. Repair what failed.
-3. **Review:** another clean session checks the skill against the record. For a new skill, use a model of another
-   company if the user allowed it. One such review is enough.
+3. **Review:** two clean sessions check the same version of the skill against the record, one in Claude Code and one in
+   Codex, because models of different companies find different mistakes. Collect the findings of both before you repair
+   anything. One review from each is enough. If one of them is missing or the user did not allow it, use only the
+   other, and say so in the final review.
 4. **Repair** only what has a reason from "Decide when to stop editing" below. Then check the changed passages, not the
    whole skill again.
 
@@ -160,14 +167,15 @@ Give the user:
   If you find nothing, say so
 - the known flaws and anything still open, and whether you recommend finishing or another edit
 
-Always wait for the user to call the skill finished before you put it on `main` or push it. Passing checks do not
-replace that. Treat each comment as a reason for an edit, add each decision to the record, and show the result again.
+Always wait for the user to call the skill finished before you move it to `skills/`, because people install skills from
+there. Passing checks do not replace that. Treat each comment as a reason for an edit, add each decision to the record,
+and show the result again.
 
 ## 6. Keep what the work taught
 
 When the user calls the skill finished, take the next step and the number of runs out of the record. Then work out what
 would have made this work shorter or its result better, and would also help with a different skill. Distill it into
-`docs/skill-learnings.md`, in one or two sentences for each learning: what to do, and why.
+`references/learnings.md`, in one or two sentences for each learning: what to do, and why.
 
 Keep that file short. Join a new learning with a similar one, and correct or remove one that this work disproved. It is
 fine to add nothing. If a learning belongs in this skill or one of the three above, propose that change to the user.
