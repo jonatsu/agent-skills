@@ -52,7 +52,12 @@ It works for Claude Code, Codex, and other agents. It does not cover global inst
 
 ## Open work
 
-- **Next step:** read the first round of test runs, and repair what failed. Then the two reviews.
+- **Next step:** my answer to the question whether a cleanup may remove obvious filler. Then the repair, and the two
+  reviews.
+- **What the first round showed:** adding a second agent, starting from nothing, and the line for upkeep all worked. The
+  cleanup failed on Sonnet and Terra. They left advertising, a file tree, and general advice in place, and only proposed
+  to remove them, because the job says that a line which only looks unnecessary is a proposal. Sonnet did better without
+  the skill. Haiku and Sol removed the filler, and no run lost a decision.
 - **Done:** the job, the record, the first version by a clean session, and the script. `ATTRIBUTIONS.md` is still the old
   one.
 - **Test runs left:** 5 of 16. The agents are Claude Code and Codex, each with an everyday model (Sonnet 5.6, GPT-6.2 Sol)
