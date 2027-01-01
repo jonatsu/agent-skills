@@ -123,9 +123,9 @@ misses a file, or before you call a file never loaded.
 Take the facts from the project's files. Ask the user which limits and traps no file shows. If nobody can answer, leave
 them out, and say so. Write nothing about tools that the project has not chosen yet.
 
-Put this line into each root `AGENTS.md` that you write or clean up, word for word, because this skill is not loaded
-during ordinary changes: "If your change makes something here wrong, correct it in the same commit." If the project
-keeps only a `CLAUDE.md`, put the line there.
+Put these two sentences into each root `AGENTS.md` that you write or clean up, word for word, because this skill is not
+loaded during ordinary changes: "If your change makes a fact in this project's instruction files wrong or missing,
+correct it in the same commit. Ask before you change a rule." If the project keeps only a `CLAUDE.md`, put them there.
 
 This example is for a made-up project. Copy the kind of lines, not the sections or their order:
 
@@ -134,7 +134,8 @@ This example is for a made-up project. Copy the kind of lines, not the sections 
 
 Tidewatch collects water levels from harbor sensors and warns the port office by text message.
 
-If your change makes something here wrong, correct it in the same commit.
+If your change makes a fact in this project's instruction files wrong or missing, correct it in the same commit. Ask
+before you change a rule.
 
 ## Limits
 

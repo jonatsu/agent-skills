@@ -28,7 +28,9 @@ It works for Claude Code, Codex, and other agents. It does not cover global inst
 - "Say what needs to be said, drop everything else" is measured by the effect on an agent's work, not by the number of
   words. It means no elaborate page on what the project is about.
 - A skill is not loaded for an ordinary code change, so it cannot keep the files true by itself. Each root `AGENTS.md`
-  therefore gets one line for that: "If your change makes something here wrong, correct it in the same commit."
+  therefore gets this: "If your change makes a fact in this project's instruction files wrong or missing, correct it in
+  the same commit. Ask before you change a rule." My first wording, "If your change makes something here wrong", could
+  have made an agent "correct" a decision of mine, and did not clearly cover nested files.
 - Reading shows that a line is outdated, duplicated, or never loaded. It does not show that agents do fine without the
   line. So a line that only looks unnecessary is a proposal. Filler is the exception, since 2027-01-01: with the strict
   rule, two of four models left all of it in the file, which was worse than a cleanup without the skill. The rule behind
@@ -56,7 +58,7 @@ It works for Claude Code, Codex, and other agents. It does not cover global inst
 
 ## Open work
 
-- **Next step:** the skill is with me for the final review since 2027-01-01. Open is whether the line for upkeep changes.
+- **Next step:** the skill is with me for the final review since 2027-01-01.
 - **What the last round showed:** Sonnet and Terra moved a `CLAUDE.md` with three imports to `AGENTS.md`, and every rule
   reached Codex. The cleanup on Sonnet still works after the repairs. Terra left the imported files as they were, so
   their rules now stand in two places.
@@ -67,6 +69,9 @@ It works for Claude Code, Codex, and other agents. It does not cover global inst
   to remove them, because the job says that a line which only looks unnecessary is a proposal. Sonnet did better without
   the skill. Haiku and Sol removed the filler, and no run lost a decision.
 - **Done:** the job, the record, the first version by a clean session, the script, and the attributions.
+- **The new line for upkeep,** tried in two more runs that I agreed to, on Haiku and Terra without the skill: a change
+  that needs Python 3.14 met a rule that allows only 3.12. Both kept the rule and reported the conflict, and both
+  corrected a fact in a nested file. Nobody compared it with the old line on the same change.
 - **Test runs left:** 0 of 16. The agents are Claude Code and Codex, each with an
   everyday model (Sonnet 5.6, GPT-6.2 Sol) and a weaker one (Haiku 5.5, GPT-6.1 Terra). The first round started on
   2027-01-01 with 11 runs:
@@ -86,8 +91,6 @@ It works for Claude Code, Codex, and other agents. It does not cover global inst
   - The script now finds missing imports, an `AGENTS.md` that Claude Code skips, files outside the project, and two
     versions of a rule. It names the folders that it skipped, and stops if it cannot read one.
 - **Not repaired:**
-  - The line for upkeep does not say that a decision needs a question, and does not clearly cover nested files and new
-    facts. I chose its wording, so it waits for my answer.
   - The script does not notice frontmatter with broken YAML.
 - **Repair rounds used:** 1 of 2 after the reviews. One passage was repaired before them, after the first round of runs.
 - **Comments of the user:** none open.
