@@ -50,11 +50,22 @@ the report with matters of taste.
 
 ## Open work
 
-- **Next step:** a clean session writes the first version. Then up to 12 test runs in Claude Code and Codex, each with an
-  everyday and a weaker model, compare the two old reviews with the new one on the same changes with planted bugs. Then
-  one review each by Claude and Codex.
+- **Next step:** judge the five Codex runs and both reviews, and do repair round 1.
 
-- **Test runs left:** 12 of 12.
+- **Done:** a clean session wrote the first version. Both validators pass.
+
+- **Test runs left:** 1 of 12, when the five Codex runs are finished. Three made-up changes: a waiting list for garden
+  plots with planted mistakes, a small good change, and a library update that is mixed with two other changes.
+
+  - Sonnet 5.6, garden change: the old reviews and the new skill both found all planted bugs. The new report has one
+    verdict, the old one has two.
+  - Haiku 5.5, garden change: found all planted bugs except that a plot can be offered twice.
+  - Sonnet 5.6, library update: found everything.
+  - Sonnet 5.6, small good change: called a short condition that stands in two places a Must fix. Repaired: a
+    maintainability problem is a Must fix only if the next change would probably go wrong because of it. After the
+    repair, the verdict was Ready.
+
+- **Reviews:** both check the version after this repair.
 
 - **Repair rounds used:** 0 of 2.
 
