@@ -55,9 +55,20 @@ The skills as they were before this work are at `815afb7`. When a group or a ski
 
 Closes when the refactoring is done and that list is deleted. Raised 2026-12-28.
 
+### Rework `agent-context-files`
+
+In work since 2027-01-01. I have material for it, and the job has to be agreed on with that material first. Do not cut
+single parts out before.
+
+`agent-context-files` decides which facts belong in a repository's `AGENTS.md`, where the file goes, and whether it is
+still true. It also gives advice on wording, such as limits for the length of a sentence, and that overlaps with
+`writing-for-agents`. In the rework, settle which of the two holds each piece of advice, and what the skill says about
+[links](#settle-how-far-agents-navigate-by-links). Closes when I have accepted the reworked skill, and the two do not
+contradict each other. Raised 2027-01-01.
+
 ### Rework `architecture-styles`
 
-This is the next skill to work on. `python-code-organization` had a section on the layers of an application. That
+This comes after `agent-context-files`. `python-code-organization` had a section on the layers of an application. That
 skill is gone since 2027-01-01, and the section went with it, because `architecture-styles` covers the subject. Its
 last version is in Git: `git show 4742e69:skills/programming-languages/python-code-organization/SKILL.md`. What else
 should change in `architecture-styles` is not settled yet, so agree with me on its job first. Check then that nothing
@@ -155,16 +166,6 @@ produced, and agree on a short description of the skill's job. That description 
 settle that first. The rename to `spec-writing` waits for both.
 
 Closes when I have used the reworked skill for a real spec and accept the result. Raised 2026-12-31.
-
-### Rework `agent-context-files`
-
-Waits for material that I still have to provide. Do not start, and do not cut single parts out before.
-
-`agent-context-files` decides which facts belong in a repository's `AGENTS.md`, where the file goes, and whether it is
-still true. It also gives advice on wording, such as limits for the length of a sentence, and that overlaps with
-`writing-for-agents`. In the rework, settle which of the two holds each piece of advice, and what the skill says about
-[links](#settle-how-far-agents-navigate-by-links). Closes when I have accepted the reworked skill, and the two do not
-contradict each other. Raised 2027-01-01.
 
 ### Rethink the Engineering Pipeline
 
