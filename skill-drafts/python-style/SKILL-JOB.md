@@ -11,7 +11,8 @@ afterwards.
   out what agents do well without being told.
 - An existing project's own conventions come first. A difference from my preferences alone is no defect.
 - Everyday work needs only the main file. What few tasks need is in a reference file.
-- A command-line interface that people use is always made with Typer, unless the project already uses something else.
+- A proper command, which people call with flags, `--help`, and so on, is made with Typer. A script with a simple calling
+  interface uses `argparse`. A project that already uses something else keeps it.
 
 It does not cover tool setup, type-checker problems, error design, async code, parallel work, or how to write tests,
 because other skills do. It also doesn't choose an application's architecture.
@@ -20,8 +21,8 @@ because other skills do. It also doesn't choose an application's architecture.
 
 - The skill replaces the old `python-style` and `python-code-organization`. General Python style covers how code is
   organized, so that subject does not need a skill of its own. The name `python-style` stays.
-- Typer is cheap to add and useful, so it is the choice for every new interface for people. An existing project keeps
-  the library that it has.
+- Typer is cheap to add and useful, so it is the default for a command-line program in its own right. `argparse` is a good
+  default for a script that only needs a few arguments. An existing project keeps the library that it has.
 - Options use hyphens between words, such as `--this-is-option`, in `argparse` too.
 - Old jobs that stay, shorter where possible: project conventions first, naming, readable code, docstrings, annotations,
   value types, dates and times, files, resources, logging, subprocesses, the choice between `src` and flat layout with
@@ -41,14 +42,16 @@ because other skills do. It also doesn't choose an application's architecture.
     right. Neither used Typer, `attrs`, or Google-style docstrings. Terra wrote no annotations and put all logic into the
     command line.
 - **Reviews:** one by Claude and one by Codex are allowed. Neither is done.
+- **My comments:** the distinction between a proper command and a script came while the first version was being written.
+  Check that the skill has it before the next runs.
 - **Repair rounds used:** none of two.
 - **The switch, after my final yes:**
   - Replace `skills/programming-languages/python-style/`, and remove `skills/programming-languages/python-code-organization/`.
     Git keeps both.
   - In this repository, `python-code-organization` becomes `python-style` in the description of `architecture-styles`,
     in `SKILL.md` and `references/migration-checklist.md` of `python-project-tooling`, and in `python-testing`.
-  - `python-project-tooling` says that small command-line programs without dependencies can use `argparse`. That
-    contradicts the decision about Typer, so the line changes.
+  - `python-project-tooling` has a line of its own on Typer and `argparse`. It gets the same distinction, or a pointer to
+    `python-style`.
   - In agent-setup: the scoped Python rule names both skills and holds the rule about hyphens, and the settings that
     list installed skills follow with the deploy.
   - Remove the entry from `TODO.md`, and add a row to the list of finished skills.
