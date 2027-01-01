@@ -46,14 +46,35 @@ whether they want to change the number.
 
 ## Fit the effort to the change
 
-- **A small change that leaves the job as it is,** such as one passage: a clear request is the agreement. Read the
-  skill's record, which step 2 describes, if it has one. If the change goes against a decision there, ask first. Make
-  the change yourself with `skill-writing`, and compare the skill with the record. Show the user the result before it
-  goes to `main`. Skip the steps below.
-- **A new skill, a changed job, or a rework of larger parts:** follow all the steps.
+- **Work that is already open,** such as "Go on with the draft from yesterday": find the draft in `skill-drafts/`, and
+  read it with its record. If it is not there, look for a record with a section "Open work" in `skills/` and
+  `.agents/skills/`. That section, which step 2 describes, says what is done and what comes next. Go on with the next
+  step, and repeat nothing that is done. If more than one draft fits the request, ask which one the user means. If the
+  record has no such section, ask what is already done before you start a run or a review.
+- **A small change,** such as one passage, or an addition to the job that fits in one sentence and leaves every old job
+  as it is: follow "How to make a small change" below, and skip the numbered steps.
+- **A new skill, a merge, a split, any other changed job, or a rework of larger parts:** follow all the steps.
 - **No skill is needed:** say so in step 1, with the reason and a better way. That is a good result too. If the user
   agrees, stop there. For an existing skill, still name each job that would be lost, and retire it as the repository's
   rules say.
+
+### How to make a small change
+
+Read the skill's record, which step 2 describes, if it has one. If the change goes against a decision there, ask first.
+Then take the first case that fits:
+
+- **The user gave the exact text,** such as "Change 'five days' to 'seven days'": the request is the agreement. Make the
+  change and show it, without waiting for an answer.
+- **The change adds to the job:** say in one sentence what the new job is, and offer a test run. Wait for the user's yes
+  to the job before you edit. Start the run only if they agree to it too. Then show the result.
+- **You choose the wording:** show the user the new text, and wait for their yes before you put it into the skill.
+
+Make the change yourself with `skill-writing`, and compare the skill with the record. Then add to the record what the
+user decided. If the skill has no record, compare it with its old version instead, and do not start a record.
+
+If a draft in `skill-drafts/` will replace this skill, alone or as part of a merge, make the same change in the draft
+and its record. Otherwise, the change is lost when the draft replaces the skill. If the change does not fit the draft,
+ask the user.
 
 ## 1. Agree on the job
 
@@ -64,7 +85,11 @@ Then find out what makes the skill useful: what would an agent get wrong, or not
 about the project, a trap in a tool, or a preference of the user. One such thing can be enough. Name it in the proposal.
 
 If the skill exists, read all of it, and list every job that it does. The proposal says for each one whether it stays,
-changes, or goes. The user cannot object to a loss that nobody mentions.
+changes, or goes. The user cannot object to a loss that nobody mentions. For a merge, do this for each of the skills.
+
+**For a merge, a split, or a new name of an existing skill,** read `references/renaming-and-merging.md` of
+`skill-writing`, and do its steps 1 to 3 before the proposal. Put the questions from its step 3 into the proposal. Do
+these steps and the later switch yourself, because a clean session sees only a few files.
 
 If you doubt that a skill is needed, for example because an everyday model may already do the task well, suggest a test
 before the proposal: one or two real requests in clean sessions, with an everyday model and without the skill. Always ask
@@ -76,9 +101,14 @@ proposal, and say in it what you doubt.
 corrected them, and what was still missing.
 
 When you know what the user wants, write a complete proposal, and let them correct it. Fill each gap with what you
-recommend. Use at most about 150 words. For a simple skill, one sentence can be enough. The proposal says:
+recommend. Use at most about 150 words, not counting the old jobs. Always name every old job, however long the list
+gets, because a shortened list hides a loss. For a simple skill, one sentence can be enough. The proposal says:
 
+- for a new skill, the name that you recommend, with the other good ones beside it. Choose them as section "Write the
+  name and description" of `skill-writing` says. The user decides
 - what the skill is for, for whom, and where it stops, in the user's own words where you have them
+- for a merge, a split, or a new name, what becomes of each skill: which name stays, what happens to the folder of a
+  skill that disappears, and which skill the places that name it will name instead
 - what makes it useful
 - what you added yourself
 - what a yes also covers: the highest number of test runs, including repeats after repairs, with their agents and
@@ -107,18 +137,31 @@ An example of a whole proposal, for a rework. The subject is made up, and the fo
 
 ## 2. Keep a record of what is decided
 
-Keep an unfinished skill, with its record, in `skill-drafts/<skill>/`. For a rework, the old version stays in
-`skills/` meanwhile. Move the new one to its group under `skills/` when the user calls it finished.
+Keep an unfinished skill, with its record, in `skill-drafts/<skill>/`. For a rework, a merge, or a split, each old
+version stays in its place meanwhile. When the user calls the new one finished, move it to `.agents/skills/` if it is
+for this repository only, and otherwise to its group under `skills/`.
 
-After the yes, write the skill's record, `SKILL-JOB.md` in the skill's own folder. It holds:
+After the yes, write the skill's record, `SKILL-JOB.md` in the skill's own folder. If an old version has a record, start
+from its decisions, because they still hold unless the user changed them. The record holds:
 
 - the job, in the agreed wording
 - each decision of the user with its reason, including proposals that they turned down and flaws that they accepted
-- while the work is open, the next step and the number of test runs that are left
+- while the work is open, a section "Open work", from which a new session can go on without this conversation:
+  - the next step, and which steps are done
+  - the number of test runs that are left, the agents and models that the user agreed to, and the reviews that they
+    allowed
+  - the request of each run and what it showed, what each review found, and what became of each finding
+  - each comment of the user, and whether the skill takes it into account yet
+  - the number of repair rounds that are used
+  - for a merge, a split, or a new name, each place that has to change in the switch, and how
 
 Add each new decision when it is made. Only the user changes the job or a decision, so ask before an edit that would.
 
-`SKILL-JOB.md` and the learnings are public. Write each decision so that it names no private project, person, or path.
+Update "Open work" before you start a run or a review, and as soon as anything in it changes. The session can end at any
+time, and the next one would otherwise pay for the same work again.
+
+`SKILL-JOB.md` and the learnings are public. Write everything in them so that it names no private project, person, or
+path.
 
 After every edit, compare the whole skill with the record, not only the changed lines. A row of edits that each look
 sensible can still remove what mattered most.
@@ -130,15 +173,23 @@ global instructions, and without other installed skills, because those can bring
 It gets only the files and skills that its task needs. A subagent is usually not clean, because it gets the global
 instructions and can load every installed skill.
 
-The commands for Claude Code and Codex are in section "Run Both Agents Without Personal Instructions" of
-`docs/evaluations/2026-12-28-skill-detail-and-clean-runs/README.md`. They hide all skills, so copy the ones that the task
-needs into the session's folder, and name their paths in the brief. Afterwards, check in the log which skills the session
-loaded. If you cannot start a clean session, do the part yourself, and tell the user so in the final review.
+**Before you start a clean session, read and follow `references/clean-sessions.md`.** It has the commands for Claude
+Code and Codex. They hide all skills, so copy the ones that the task needs into the session's folder, and name their
+paths in the brief. Afterwards, check in the log which skills the session loaded.
 
-Each brief names the record, the rules of the repository, the skill to use, and the old version if there is one. It says
-that the job is agreed, that nobody can answer questions, and that the session starts no test runs. Always keep the test
-requests and the expected results away from the writer and the reviewer, because the skill is otherwise fitted to the
-tests.
+Give a session that only reviews read-only access. Never give a session full access without the user's yes, because it
+could then change anything on the computer.
+
+If you cannot start a clean session for writing or for a repair, do that part yourself, and tell the user so in the
+final review. For a review, do what point 3 below says.
+
+Each brief names the record, the rules of the repository, the skill to use, and each old version if there is one. It
+says that the job is agreed, that nobody can answer questions, and that the session starts no test runs. For a merge, a
+split, or a new name, it also says that the session writes only the new skill, and that you make the switch.
+
+Always keep the test requests and the expected results away from the writer and the reviewer, because the skill is
+otherwise fitted to the tests. So give them a copy of the record without its section "Open work", which also holds the
+findings of the other review.
 
 1. **Write:** one clean session writes the first version. Compare it with the record, and send back what is missing. Then
    tell the user where it is, that it is untested, and that reading it now is optional. Users often notice only in a
@@ -149,7 +200,8 @@ tests.
 3. **Review:** two clean sessions check the same version of the skill against the record, one in Claude Code and one in
    Codex, because models of different companies find different mistakes. Collect the findings of both before you repair
    anything. One review from each is enough. If one of them is missing or the user did not allow it, use only the
-   other, and say so in the final review.
+   other, and say so in the final review. If both are missing, check the skill yourself with `skill-review`, and say
+   that too. Your own check never counts as one of the two reviews, because you know things that the skill does not say.
 4. **Repair** only what has a reason from "Decide when to stop editing" below. Then check the changed passages, not the
    whole skill again.
 
@@ -169,6 +221,7 @@ An edit needs one of these reasons:
 - You can show with a realistic request that the text does harm.
 - A part of the job or a decision is missing.
 - The user commented on it.
+- A validator or a command of the skill fails in the checks of step 5.
 
 If you only doubt how an agent will read a passage, settle it with one of the agreed runs before you change the text.
 
@@ -178,9 +231,20 @@ missing part of the job is no such flaw.
 If nothing open has such a reason, go to step 5. After the review, do at most two rounds, each with one repair and one
 check of the changed passages. Then go to step 5 with what is still open, even if the last check found something new,
 because a check almost always does. If one rule needs a second repair, put its old wording back, or settle it once for
-all its cases.
+all its cases. Never put back a wording that failed at the agreed job, because it would fail again. What still fails
+after the two rounds goes to the user as open.
 
 ## 5. Hand over for the final review
+
+After the last edit, and before the user gets the skill, do these two checks yourself. A clean session without a shell
+cannot do them, and the repository's checks skip `skill-drafts/`.
+
+- Run `just skill-check <skill-dir>`, which also works on a draft.
+- Try each command of the skill that has not run yet, as step 4 of section "Check the skill draft" of `skill-writing`
+  says.
+
+Repair what fails, and run that check once more. This does not count as one of the two rounds. Name as open what still
+fails and what you could not run.
 
 Give the user:
 
@@ -192,15 +256,19 @@ Give the user:
   If you find nothing, say so
 - the known flaws and anything still open, and whether you recommend finishing or another edit
 
-Always wait for the user to call the skill finished before you move it to `skills/`, because people install skills from
-there. Passing checks do not replace that. Treat each comment as a reason for an edit, add each decision to the record,
-and show the result again.
+Always wait for the user to call the skill finished before you move it out of `skill-drafts/`, because people install
+skills from `skills/`, and agents in this repository load those in `.agents/skills/`. Passing checks do not replace
+that. Treat each comment as a reason for an edit, add each decision to the record, and show the result again.
+
+When the user calls the skill finished, move it as step 2 says. For a merge, a split, or a new name, make the whole
+switch now, and no part of it earlier: read and follow steps 5 to 7 of `references/renaming-and-merging.md` of
+`skill-writing`. Do with each old skill, and each place that names it, what the user agreed to in the proposal.
 
 ## 6. Keep what the work taught
 
-When the user calls the skill finished, take the next step and the number of runs out of the record. Then work out what
-would have made this work shorter or its result better, and would also help with a different skill. Distill it into
-`references/learnings.md`, in one or two sentences for each learning: what to do, and why.
+When the user has called the skill finished and it is in its place, take the section "Open work" out of the record. Then
+work out what would have made this work shorter or its result better, and would also help with a different skill.
+Distill it into `references/learnings.md`, in one or two sentences for each learning: what to do, and why.
 
 Keep that file short. Join a new learning with a similar one, and correct or remove one that this work disproved. It is
 fine to add nothing. If a learning belongs in this skill or one of the three above, propose that change to the user.

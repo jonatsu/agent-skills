@@ -477,7 +477,8 @@ tested my global instructions where it is now. The move includes these steps:
   [agentskills.io](https://agentskills.io/skill-creation/evaluating-skills), and make the schema check follow.
 - Clean the program for a public repository. `just check` must still pass without Podman or a login.
 - Remove `evaluations/`, Node from `mise.toml`, and every recipe, setting, and document line that names them.
-- Let `skill-production` point to the test bench for clean sessions, instead of the record of 2026-12-28.
+- Let `skill-production` use the test bench for clean sessions, if it does that better than the commands in its
+  `references/clean-sessions.md`.
 
 Done when `just evaluate` or its successor runs a skill's cases through the bench and promptfoo is gone.
 
