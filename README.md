@@ -74,8 +74,8 @@ wires both to Git. On `git commit`, Secretlint rejects a message that contains a
 other than the noreply and reserved example ones. On `git push`, an identity check fails if any commit you publish
 carries another address.
 
-[AGENTS.md](AGENTS.md) holds the authoring rules: where a new skill goes, how it is reviewed, and how it is
-licensed.
+[AGENTS.md](AGENTS.md) holds the authoring rules, such as how a skill is reviewed and licensed.
+[docs/skill-conventions.md](docs/skill-conventions.md) says how a skill is named and where it goes.
 
 ## Layout
 

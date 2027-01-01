@@ -1,7 +1,36 @@
 # Skill Conventions
 
-Rules for particular kinds of skill content. `AGENTS.md` routes here before an edit that needs them; the
-rust-examples check and the attributions hook fail what breaks the matching section.
+How a skill is named and where it goes, and rules for particular kinds of skill content. `AGENTS.md` routes here before
+an edit that needs them; the rust-examples check and the attributions hook fail what breaks the matching section.
+
+## Naming and Placing a Skill
+
+- **Choose a name as `skill-writing` says,** in section "Write the name and description". The names here show all three
+  forms: `prompt-writing`, `define-goals-and-targets`, and `systemd-units`.
+- **Make the name work without its group,** because an agent sees only the name and description. Repeat the group's
+  subject where the job needs it, as `embedded-linux-debugging` does in `embedded-development/`.
+- **In a name of thing and job, use these job words:** `-writing` for producing a text, `-review` for judging one
+  finished thing, `-audit` for judging a whole set, `-debugging` for finding the cause of a failure, `-testing`,
+  `-setup`, `-style`, `-development` for building with a project or framework, `-architecture` for how a system or set
+  is organized, and `-standards` for a policy that artifacts must meet.
+- **Rename a skill when its name misleads or breaks these rules.** Rename it in its own commit, and update every
+  reference here in that commit, because other skills and documents cite it by name.
+- **First by who uses it.** A skill that is only for work in this repository goes in `.agents/skills/`, and may rely on
+  this repository's files. An unfinished one starts in `skill-drafts/`, and an archived one lives on the `archived`
+  branch, never on `main`.
+- **Then by coupling.** Agent-agnostic skills go in a subject group under `skills/`. A skill that works with only one
+  agent, because it is about that agent's own files or features, goes in a directory named for that agent.
+- **Then by subject.** A skill that fits two subjects goes where a reader would look first. **A skill name must
+  stay unique across every group**; `just check` fails on a duplicate, because agents receive every skill flat.
+- **Name a group for its subject,** the area its skills work in, in words that say what that is, such as
+  `nix`, `embedded-development`, or `documentation`. Every group sits directly under `skills/` and holds no other
+  group. Put a skill in the group whose subject comes closest, and start a new group only for at least three skills
+  that share a subject no group covers. Never make a catch-all such as `tools/` or `utilities/`, because it hides what
+  its skills do.
+- **Never by how it is loaded.** Whether an agent lists a skill in every session, loads it on demand, or loads it
+  only when the user asks is the installer's choice, made by skill name. No directory or file here encodes it: a
+  skill sets no invocation control, such as Claude Code's `disable-model-invocation` or a Codex
+  `agents/openai.yaml` policy.
 
 ## Review Report Shape
 
