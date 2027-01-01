@@ -5,7 +5,8 @@ uv := 'uv run --frozen'
 # Keeps Python's __pycache__ folders out of the skills, whose scripts the tests import.
 export PYTHONPYCACHEPREFIX := justfile_directory() / ".cache/pycache"
 
-# Every check and test; run before calling work done.
+# Every check and test, side by side; run before calling work done.
+[parallel]
 check: secrets hooks test
 
 # The whole history scanned for secrets. The betterleaks hook reads only staged changes, so the hooks do not.
@@ -16,9 +17,16 @@ secrets:
 hooks:
     {{ uv }} pre-commit run --all-files
 
-# The checks' own tests and the bundled-script tests.
-test:
+# The checks' own tests and the bundled-script tests, side by side.
+[parallel]
+test: test-checks test-scripts
+
+# The tests of the repository's own programs.
+test-checks:
     {{ uv }} pytest -q
+
+# The tests of the scripts bundled inside skills.
+test-scripts:
     {{ uv }} python -m unittest discover -s tests -t tests
 
 # Run a skill's eval cases as agent runs; prints the plan until --max-runs is given. See evaluations/README.md.
