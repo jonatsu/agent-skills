@@ -89,6 +89,11 @@ def main(
 A package lists its dependencies in `pyproject.toml`. A single script lists them in a `# /// script` block at its top,
 which only a runner such as `uv run <script>` reads. Plain `python` ignores it.
 
+`uv run` creates a `.venv` and a `uv.lock` in the nearest folder with a `pyproject.toml`, even if that file only
+configures a tool such as Ruff. `uv run --project <folder>` does the same in that folder. So run it from the root of the
+project whose environment you want. For a script without dependencies, use `uv run --no-project <script>`, which leaves
+nothing behind.
+
 ## Command-line programs
 
 The way the program is called decides. Help or a few flags alone decide nothing.

@@ -51,3 +51,5 @@ because other skills do. It also doesn't choose an application's architecture.
   - Terra wrote no tests for its new programs. That is left to `python-testing`.
   - Both reviews read the version before the rules on splitting, `attrs`, duplication, shared code, clean code, and type
     hints.
+- On 2027-01-01, I added the trap that `uv run` leaves a `.venv` and a `uv.lock` in any folder with a `pyproject.toml`.
+  It was tried with uv 0.13.13. `--locked` and `--frozen` still leave the `.venv`, and only `--no-project` leaves nothing.
