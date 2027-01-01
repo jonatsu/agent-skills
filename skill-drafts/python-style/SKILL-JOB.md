@@ -29,6 +29,10 @@ because other skills do. It also doesn't choose an application's architecture.
   and its checks by hand.
 - A module is split by responsibility, not by length. Code is organized logically, with related code together and clear
   boundaries between modules.
+- Duplicated code is a flaw that I have seen in agents' work. A plain function comes before a class or an interface,
+  because agents otherwise add base classes that nobody needs. Shared functions stand at the lowest place that covers all
+  their users, so several subpackages can each have their own.
+- The general parts of the rules on clean code also go into `coding-standards`, in the words of that skill.
 - Options use hyphens between words, such as `--this-is-option`, in `argparse` too.
 - Old jobs that stay, shorter where possible: project conventions first, naming, readable code, docstrings, annotations,
   value types, dates and times, files, resources, logging, subprocesses, the choice between `src` and flat layout with
@@ -42,8 +46,8 @@ because other skills do. It also doesn't choose an application's architecture.
 
 - **Done:** the job is agreed (2027-01-01), a clean Claude session wrote the first version, both reviews are read and
   their findings repaired, and all twelve runs are read.
-- **Next step:** two more runs, one for each model, for the rules on `attrs` and on splitting a module. They wait until
-  the test bench is free. Then the final review.
+- **Next step:** two more runs, one for each model, for the rules on `attrs`, splitting a module, and duplication. Then
+  the final review, and a draft of the general parts for `coding-standards`.
 - **Runs:** the 12 agreed runs are used, and I agreed to 2 more. All with Claude Sonnet 5.6 and GPT-6.1 Terra.
   - Requests: a new command-line program for a library desk, and a repair with a new option in a small existing project.
   - Without a skill, both models got the layout, times, encodings, the repair, and the restraint in the existing project
@@ -73,9 +77,7 @@ because other skills do. It also doesn't choose an application's architecture.
   - The distinction between a proper command and a script came while the first version was being written. It is in the
     skill.
   - The two comments on splitting a module and on `attrs` are under "Decisions", and in the skill.
-  - I have seen some unnecessary duplication of code. I asked whether a rule on interfaces and classes helps, how to group
-    shared functions in one place, and for advice on clean and elegant Python. Not in the skill yet. The two runs wait
-    for it.
+  - The rules on duplication, shared functions, and clean code are in the skill, as I agreed.
 - **Repair rounds used:** one of two.
 - **The switch, after my final yes:**
   - Replace `skills/programming-languages/python-style/`, and remove `skills/programming-languages/python-code-organization/`.

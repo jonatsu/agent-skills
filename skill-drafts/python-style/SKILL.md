@@ -117,6 +117,21 @@ Typer has three traps:
 - **Readable code:** use the words of the subject, one for each thing. Prefer guard clauses to deep nesting. Add nothing
   for a later need. Keep error texts and keys in one piece, so that a search finds them. Keep the public names of
   working code, including names that a package re-exports, because callers use them.
+- **Duplication:** before you write a function, search the project for one that does the same. If two places hold the
+  same rule, so that a change to one must also be made in the other, keep it in one place. Leave code alone that only
+  looks similar and changes for different reasons. Use the first of these that fits:
+  1. a function, with the differences as parameters
+  2. a class, if several functions pass the same data around
+  3. a `Protocol` with one class for each variant, if the same `if` on a kind or type comes up in several places
+  4. a base class, only if the variants share real code and each one can stand in for the base
+- **Separate deciding from doing:** let functions take values and return values, and keep files, network, and the clock
+  at the edges.
+- **Clear calls:** make options and booleans keyword-only, as in `export(tracks, *, overwrite=False)`. If a boolean
+  switches between two different jobs, write two functions.
+- **Loops:** use a comprehension for one simple step, and a loop for several steps or side effects. Iterate over the
+  items, with `enumerate` or `zip(strict=True)`, not over indexes.
+- **Tables instead of chains:** if a long `if`/`elif` only maps a value to another value, use a dictionary.
+- **No empty layers:** leave out a class with only one method and no state, and a function that only calls another one.
 - **Docstrings:** add `Args`, `Returns`, and `Raises` for what the signature does not say, such as units, limits,
   ownership, side effects, and errors. Leave out a section that only repeats the signature.
 - **Annotations:** use the newest syntax that the project's oldest Python version supports.
@@ -176,6 +191,11 @@ class Player:
   `__init__.py` re-exports the public names, including `main` for an entry point `mypkg.report:main`.
 - **Subpackages:** divide a package when its modules form groups that do not import each other, with at least two modules
   in each.
+- **Shared code:** put a function where all its users can reach it, and no higher. With one user, it stays in that
+  module. If several modules of one subpackage use it, it goes into a module of that subpackage. If several subpackages
+  use it, it moves up to the package that holds them all, and the old copies go. Name the module for its subject, such as
+  `dates.py` or `csv_files.py`, not `utils.py`. Shared code never imports from the parts that use it, and one subpackage
+  never takes a helper from inside another. The example below this list shows the places.
 - **`__init__.py`:** leave it empty, or use it to re-export public names, initialize the package, or choose code for a
   platform. List re-exports in `__all__`, and take them only from modules below. Every import of the package runs this
   file, so put no work into it that can fail.
@@ -186,6 +206,17 @@ class Player:
   algorithm its own module, so that tests can call it.
 - **Imports:** let them point in one direction, without wildcards. For the layers of an application, use the skill
   `architecture-styles` if you have it.
+
+Each shared module stands at the lowest place that covers all its users:
+
+```text
+shop/
+    money.py              # used by orders and billing
+    orders/
+        addresses.py      # used only inside orders
+    billing/
+        tax_numbers.py    # used only inside billing
+```
 
 **If an import is circular,** or you want to move an import into a function or under `TYPE_CHECKING`, first read
 `references/circular-imports.md`. It has the order of repairs and the check.
