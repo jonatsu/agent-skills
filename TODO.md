@@ -145,9 +145,6 @@ A skill here is expected to go, but only after a closer look at what would be lo
   skill is already long, and its description would then also have to catch questions such as "will this handle the load?".
   It keeps its name until then.
 
-- `prompt-debugging`: I have never seen it used. The recorded sessions since 2026-11-17 agree: no session of Claude Code,
-  Codex, or Oh My Pi loaded it.
-
 - Others that nobody uses. Count the use with the tool that reads recorded sessions, now `just sessions::coverage` in
   agent-setup, and decide on each with me. A skill for rare work, such as the reverse-engineering ones, can be worth
   keeping without any use in the last weeks.
@@ -531,22 +528,6 @@ The `skills/reverse-engineering/` group has no `evals/` folder, and its client d
 measured. Its native tools (Ghidra with its MCP server, radare2, TShark, Volatility, angr, Z3, and Triton) were not
 installed when the group was reviewed on 2026-10-18, so their paths never ran. Smoke-test each with a disposable
 program and synthetic input before a live target. agent-setup's installer does not deploy the group yet.
-
-### `prompt-debugging`
-
-`prompt-debugging` (renamed from `prompt-optimizer` on 2026-09-28) is `Ready` on static review, with its model
-behavior unmeasured; its workflow and fixtures derive from observed failures, but it has not been exercised as a
-skill (deferred to protect the weekly Codex allowance). When allowance and a decision justify it:
-
-- Run the seven package cases in Claude Code and Codex with the skill supplied explicitly; require correct
-  layer classification before judging the proposed repair.
-- Compare with no skill on denied candidate reads, future-turn leakage, and over-compliance — the cases that
-  establish whether it prevents prompt edits the base model would otherwise make.
-- Test discovery without naming the skill: observed prompt failure, prompt-revision comparison, new-prompt
-  authoring, static prompt review, repository instruction maintenance, and Agent Skill authoring.
-- Inspect traces for preflight, fixture-before-prompt ordering, one-hypothesis repair, and budget stops; a
-  correct final diff fails if the trace edited before preserving the failure.
-- Report token and allowance use from a first run before expanding to a full matrix or repetitions.
 
 ### `context-compression`
 
