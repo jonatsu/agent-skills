@@ -66,6 +66,41 @@ overlap, and show me the proposal first. Closes when that is decided. Raised 202
 The job is agreed since 2027-01-01, and stands with the next step in
 [its record](skill-drafts/plain-language-writing/SKILL-JOB.md). Closes when I have accepted the reworked skill.
 
+### Take Over Rules From the Old Global Instructions
+
+Recorded 2027-01-01. New, much shorter global instructions wait in agent-setup. The old text can only be switched off
+when each part below has an answer: in a skill and where, there already, or dropped by the user. For each part, compare
+the old text with the skill, and show the user what the skill lacks and whether it is worth adding. Change a skill only
+after their yes. They prefer dropping a rule to carrying one that changes nothing. Then tell the session that works on
+the global instructions.
+
+The old texts are in agent-setup under `agents/`: G is `shared/global-instructions.md`, C is `claude/CLAUDE.md.j2`, W is
+`shared/rules/workflows.md`, and R is `shared/rules/writing.md`.
+
+| What the old text says | Where | New home |
+| -- | -- | -- |
+| Make test data up, and never take it from the logs of another project | G, "Authority and Safety" | `test-engineering`, which lacks it. The user wants to see the wording first |
+| How a run without the user is set up, and where it ends | G, "Carrying Work Through" | `autopilot-run`, which probably has it |
+| Which subagents get no instruction files | C, "Claude Code Subagents" | `subagent-delegation` |
+| Which model for which kind of work | C, "Model tiers", and W, "Delegation" | `subagent-delegation` |
+| Whether to delegate at all, how to brief, and how to check the result and the processes left behind | W, "Delegation" | `subagent-delegation`, which lacks the first, and `prompt-writing` |
+| Agree on a layout for tracked files where there is none | W, "Artifacts" | `documentation-architecture` |
+| When to write a plan, thin slices, milestones, and true ledgers | W, "Executing Plans" | `incremental-implementation` and `repo-work-tracking` |
+| What to test, and who writes the tests | W, "Code" | `coding-standards` and `test-engineering` |
+| Words, sentences, lists, formatting, and the plain language standard | R, from "Plain language" on | `plain-language-writing` |
+| Load a skill before a ledger, the stack, shared commands, or the top-level layout changes | G, "Carrying Work Through" | The descriptions of `repo-work-tracking` and `agent-context-files` |
+| Load a skill before a new repository or a worktree | W, "Git" | The descriptions of `repo-setup` and `git-worktrees` |
+| The shared working tree, and commits | W, "Shared Working Tree" and "Commits" | `git-commits-and-recovery`, which probably has it |
+
+Three rules from the language rule files are in no skill, or only in some:
+
+- Expand a path that is about to be deleted as `${var:?}`, so that an empty value stops the command. Both shell skills
+  only say to reject empty paths.
+- Without a convention in the project, format Bash with `shfmt -i 2 -ci -bn -sr`. This is the user's taste, so it may
+  belong in the rule file instead of a public skill.
+- Look up a crate on docs.rs in the version that `Cargo.lock` resolves. `rust-async` and `rust-unix-processes` say so,
+  and `rust-style` does not.
+
 ### Rework `architecture-styles`
 
 This comes after `plain-language-writing`. `python-code-organization` had a section on the layers of an application. That
