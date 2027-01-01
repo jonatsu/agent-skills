@@ -166,7 +166,7 @@ Before choosing where a new document goes or what to call it, load `documentatio
 A requirements specification, PRD, SRS, or technical design has its own content owner. `writing-specs` owns
 intended behavior and acceptance, and `technical-design` owns how a system realizes it. That skill decides what the
 document must contain. This skill still governs how it reads: the authority map, concepts explained where first
-relied on, document-level noise cut, and `plain-language-writing`'s sentence rules and reader-ready pass.
+relied on, document-level noise cut, and `plain-language-writing`'s advice on wording and its reader-ready pass.
 
 `technical-design` sets the bar a design document must meet before its handoff.
 
@@ -197,8 +197,8 @@ Continue the sequence. Surface a conflict between two schemes rather than pickin
 Repository requirements outrank the profile. The profile outranks this skill's defaults for whatever it covers with
 evidence, because consistency across a set serves the reader more than one improved page. A template is not a house
 style. When an evidenced convention makes a document harder to read, follow it and name the cost to the user. A house
-style governs structure, register, terminology, and date format, and it never relaxes `plain-language-writing`'s
-sentence rules.
+style governs structure, register, terminology, and date format, and it never makes a sentence
+harder to read than `plain-language-writing` allows.
 
 ## Cut Document-Level Noise
 

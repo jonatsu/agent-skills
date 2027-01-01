@@ -58,13 +58,8 @@ Closes when the refactoring is done and that list is deleted. Raised 2026-12-28.
 ### Spring Cleaning of This Repository's Instruction Files
 
 The cleanup of `AGENTS.md` with the new `agent-context-files` is done, and `docs/AGENTS.md` needed no change. What is
-left is the section "Writing Documentation". Shorten it after `plain-language-writing` is finished, because the two will
-overlap, and show me the proposal first. Closes when that is decided. Raised 2027-01-01.
-
-### Rework `plain-language-writing`
-
-The job is agreed since 2027-01-01, and stands with the next step in
-[its record](skill-drafts/plain-language-writing/SKILL-JOB.md). Closes when I have accepted the reworked skill.
+left is the section "Writing Documentation". It overlaps with the finished `plain-language-writing`, so shorten it, and
+show me the proposal first. Closes when that is decided. Raised 2027-01-01.
 
 ### Take Over Rules From the Old Global Instructions
 
@@ -108,7 +103,7 @@ Three rules from the language rule files are in no skill, or only in some:
 
 ### Rework `architecture-styles`
 
-This comes after `plain-language-writing`. `python-code-organization` had a section on the layers of an application. That
+`python-code-organization` had a section on the layers of an application. That
 skill is gone since 2027-01-01, and the section went with it, because `architecture-styles` covers the subject. Its
 last version is in Git: `git show 4742e69:skills/programming-languages/python-code-organization/SKILL.md`. What else
 should change in `architecture-styles` is not settled yet, so agree with me on its job first. Check then that nothing
