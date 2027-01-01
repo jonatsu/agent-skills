@@ -95,6 +95,12 @@ and regrouping it can break the thread. Nobody has tested yet how well this work
     introduction, is needless.
   - Bold on plain labels such as "Database" is pointless.
   - In the email that I chose, each step has a short paragraph, and the two questions are numbered.
+  - Rules and instructions speak to the reader, briefly: "Don't smoke in the car", and "Sign up with Ines" instead of "and
+    you sign up for it with Ines". A page that tells people what they may and must do needs this most.
+  - Ask how somebody who reads quickly could get it wrong. Two cars had names, and the third was only "a van", so a reader
+    could take one of the named cars for the van. Name things of one kind in the same way.
+  - Ask what the reader could do wrong because a fact is missing. Nothing said which fuel the cars use. The agent must not
+    invent it, but has to report it, and put the gap with the worst result first.
 
   I also send more sources. From
   [the prose guidelines of David Randall](https://www.nas.org/blogs/article/twenty-five-guidelines-for-writing-prose/):
