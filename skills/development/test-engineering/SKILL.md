@@ -201,6 +201,9 @@ still trusted a year later.
   that the mocks agree.
 - Make tests order-independent and self-seeding; shared mutable fixtures are the usual cause when they are
   not.
+- Make test data up. Never copy it from real logs, databases, or another project, because names, addresses, and
+  keys then end up in the Git history, where they are hard to remove. If a failure only shows with real data,
+  rebuild the smallest input that still triggers it, with invented values.
 - Synchronize on the condition, never on the clock. Wait for the state you need: the element, the row, the
   log line, the exit. A fixed sleep is too long on a fast machine and too short on a loaded one. It is the
   largest single source of flake.

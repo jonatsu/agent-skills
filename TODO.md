@@ -74,7 +74,6 @@ The old texts are in agent-setup under `agents/`: G is `shared/global-instructio
 
 | What the old text says | Where | New home |
 | -- | -- | -- |
-| Make test data up, and never take it from the logs of another project | G, "Authority and Safety" | `test-engineering`, which lacks it. The user wants to see the wording first |
 | How a run without the user is set up, and where it ends | G, "Carrying Work Through" | `autopilot-run`, which probably has it |
 | Which subagents get no instruction files | C, "Claude Code Subagents" | `subagent-delegation` |
 | Which model for which kind of work | C, "Model tiers", and W, "Delegation" | `subagent-delegation` |
