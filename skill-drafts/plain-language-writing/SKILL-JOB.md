@@ -20,12 +20,18 @@ It does not decide which documents a project needs, and it does not cover instru
 
 - I want text that is easy to read and elegant. The old version has about 4,300 words, and nearly all of them repair
   single sentences. What it lacks is how ideas belong together.
+
 - Prose for people has no bold starters, unless a specific emphasis is wanted. So the first sentence of a paragraph has
   to show what the paragraph is about.
+
 - The limits of 20 and 25 words for a sentence become a guide. Texts that I find good go over them.
+
 - The long lists of the marks of AI writing shrink to a short check at the end.
+
 - The worked rewrites give way to a few good texts, and to pairs of before and after about grouping.
+
 - These old jobs stay, most of them shorter:
+
   - writing, editing, shortening, and reviewing prose in any language
   - keeping every claim, number, condition, and quotation
   - doing only what was asked, so that a review reports and does not rewrite
@@ -35,6 +41,10 @@ It does not decide which documents a project needs, and it does not cover instru
   - matching a voice from a sample
   - "they" for a person whose pronouns are not known
   - the plain language standard ISO 24495-1 as the aim, without teaching the standard
+
+- The skill covers the common core that lets an agent write a decent text to work on from there. Good writing depends
+  heavily on its context, and no skill covers every case. What one kind of text needs, such as safety instructions, is
+  handled separately.
 
 ## What grouping means
 
@@ -105,6 +115,15 @@ and regrouping it can break the thread. Nobody has tested yet how well this work
   - Say each fact once. My email names the church hall twice, but that is one example, and I did not think it through. A
     second mention with a slightly different job rarely bothers anybody, but the skill should steer away from it. It
     easily leads to needless repetition, or scatters the important facts, figures, and reasons.
+
+  From the second choice, on a page about laser cutters. Only the general point behind these belongs in the skill: a text
+  can hold every fact of its source and still leave its reader with a question or in danger.
+
+  - "The evening with Ruth" came from the notes, and no text says what it is. Nobody noticed.
+  - The text says that PVC harms the machine, but not that its fumes harm people.
+  - "Ask Ruth" does not say who Ruth is, or whom to ask when Ruth is away.
+  - I overlooked the rule never to leave a laser alone, and the place of the fire extinguisher, where they stood in the
+    middle of the page. What protects people comes first.
 
   From my first choice:
 
