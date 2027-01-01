@@ -125,7 +125,7 @@ repos:
         name: mypy (skill checks)
         entry: uv run --frozen mypy
         language: system
-        files: ^checks/
+        files: ^(checks|sessions)/
         types: [python]
         pass_filenames: false
       # The skill checks read the whole tree, so each runs once whenever a file it reads changes.

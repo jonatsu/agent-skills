@@ -52,6 +52,21 @@ evaluate-box-test:
 evaluate-install:
     npm --prefix {{ quote(justfile_directory() / "evaluations") }} ci --ignore-scripts
 
+# How many recorded agent sessions on this computer used each skill. See sessions/README.md.
+[positional-arguments]
+sessions-coverage *args:
+    @PYTHONPATH=sessions {{ uv }} python -m sessionlib.cli coverage "$@"
+
+# Counts and excerpts of recorded sessions, for a review; holds private text. Pass --out DIR under .scratch/.
+[positional-arguments]
+sessions-extract *args:
+    @PYTHONPATH=sessions {{ uv }} python -m sessionlib.cli extract "$@"
+
+# Where agents could have seen each document's path before they read it. Pass --out DIR under .scratch/.
+[positional-arguments]
+sessions-first-reads *args:
+    @PYTHONPATH=sessions {{ uv }} python -m sessionlib.cli first-reads "$@"
+
 # Both validators over one skill: the Agent Skills specification, then this repository's policy.
 skill-check skill:
     {{ uv }} skill-checks validate {{ quote(skill) }}

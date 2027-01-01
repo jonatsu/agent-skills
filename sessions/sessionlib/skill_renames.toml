@@ -1,0 +1,8 @@
+# Skills whose successor Git cannot see, because the new text replaced the old in one commit.
+#
+# Every other rename is read from the history of the skills repository, so a renamed folder needs
+# no line here. Nor does a skill that was split, or merged into another: its use is not the other's.
+[renames]
+"note-for-later" = "work-tracking-docs"
+"defining-goals" = "define-goals-and-targets"
+"writing-prompts" = "prompt-writing"

@@ -88,6 +88,7 @@ carries another address.
 | [`checks/`](checks/) | The checks behind `just check` and their tests |
 | [`tests/`](tests/) | Tests for scripts bundled inside skills |
 | [`evaluations/`](evaluations/README.md) | Optional agent runs of the skills' eval cases |
+| [`sessions/`](sessions/README.md) | Reports on which skills your recorded agent sessions used |
 | [`docs/`](docs/) | Dated evaluations, reviews, and research, the findings, and the skill conventions |
 
 ## Licensing

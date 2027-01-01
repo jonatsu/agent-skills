@@ -14,6 +14,7 @@ Read these before any work on the subject, including a review:
 | how one core engineering skill hands over to the next | `docs/engineering-pipeline.md` | the flow from an idea to verified work |
 | `docs/` | `docs/AGENTS.md` | when a dated record is worth writing, and where it goes |
 | runs of eval cases, such as `just evaluate <skill>` | `evaluations/README.md` | the setup, and how many agent runs a command starts |
+| `sessions/`, or its reports | `sessions/README.md` | the rules for its counts, and how private session text stays out of this public repository |
 | an archived skill | `archived/README.md` on the `archived` branch | the archive procedure, and which reviews are deferred |
 | a failure of a tool or a check here | `docs/findings/README.md` | known problems by symptom |
 
