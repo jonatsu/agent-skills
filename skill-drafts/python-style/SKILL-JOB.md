@@ -24,6 +24,11 @@ because other skills do. It also doesn't choose an application's architecture.
 - Typer is cheap to add and useful, so it is the default for a command-line program in its own right. `argparse` is a good
   default for a script that only needs a few arguments. An existing project keeps the library that it has.
 - If packages cannot be installed, such as without a network, `argparse` and frozen dataclasses are a reasonable fallback.
+- Frozen dataclasses are the default for values with fixed fields. I use `attrs` when the code uses its more advanced
+  parts, such as field validators and setters, because that is a real gain. Until now, the skill had `attrs` by default
+  and its checks by hand.
+- A module is split by responsibility, not by length. Code is organized logically, with related code together and clear
+  boundaries between modules.
 - Options use hyphens between words, such as `--this-is-option`, in `argparse` too.
 - Old jobs that stay, shorter where possible: project conventions first, naming, readable code, docstrings, annotations,
   value types, dates and times, files, resources, logging, subprocesses, the choice between `src` and flat layout with
@@ -37,8 +42,9 @@ because other skills do. It also doesn't choose an application's architecture.
 
 - **Done:** the job is agreed (2027-01-01), a clean Claude session wrote the first version, both reviews are read and
   their findings repaired, and all twelve runs are read.
-- **Next step:** agree with me on the rules for splitting a module and for `attrs`, and put them in. Then the final review.
-- **Runs:** none of 12 left. They ran with Claude Sonnet 5.6 and GPT-6.1 Terra.
+- **Next step:** two more runs, one for each model, for the rules on `attrs` and on splitting a module. They wait until
+  the test bench is free. Then the final review.
+- **Runs:** the 12 agreed runs are used, and I agreed to 2 more. All with Claude Sonnet 5.6 and GPT-6.1 Terra.
   - Requests: a new command-line program for a library desk, and a repair with a new option in a small existing project.
   - Without a skill, both models got the layout, times, encodings, the repair, and the restraint in the existing project
     right. Neither used Typer, `attrs`, or Google-style docstrings. Terra wrote no annotations and put all logic into the
@@ -66,10 +72,7 @@ because other skills do. It also doesn't choose an application's architecture.
 - **My comments:**
   - The distinction between a proper command and a script came while the first version was being written. It is in the
     skill.
-  - The rule for splitting a module should say that code is organized logically, with related code together and clear
-    boundaries between modules. Not in the skill yet.
-  - I typically use `attrs` when the code uses its more advanced parts, such as field validators and setters, and that
-    is a real gain. The skill says the opposite now: `attrs` by default, and checks by hand. Not in the skill yet.
+  - The two comments on splitting a module and on `attrs` are under "Decisions", and in the skill.
 - **Repair rounds used:** one of two.
 - **The switch, after my final yes:**
   - Replace `skills/programming-languages/python-style/`, and remove `skills/programming-languages/python-code-organization/`.

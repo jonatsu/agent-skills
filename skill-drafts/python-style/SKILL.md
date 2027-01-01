@@ -18,10 +18,9 @@ has not made. If a task needs something else, change only that part, and tell th
 
 - **Typer** for a proper command that people call by its own name, and **`argparse`** for a script with a few
   arguments. Section "Command-line programs" says how to tell them apart.
-- **Frozen `attrs` classes** for the internal values of a program or package that have fixed fields, not plain
-  dictionaries or tuples. Use a frozen dataclass in a small script, and for a single small value type in an existing
-  project that does not use `attrs`. For data from outside that needs a schema, use the skill `python-error-handling`
-  if you have it.
+- **Frozen dataclasses** for internal values with fixed fields, not plain dictionaries or tuples. Use `attrs` when the
+  class uses what a dataclass lacks, such as field validators, converters, or checks when a field is set. For data from
+  outside that needs a schema, use the skill `python-error-handling` if you have it.
 - **Google-style docstrings** for every public module, class, and function.
 - **Annotations** on all parameters and return values, including `-> None`.
 - **A thin command function.** Other functions read the input and make the decisions. Only the command line reads
@@ -34,16 +33,16 @@ structure, not its subject. In a larger package, `Track` and the two functions b
 """Command line of `playlist`, which finds tracks that are too long."""
 
 import json
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Annotated
 
 import typer
-from attrs import frozen
 
 app = typer.Typer()
 
 
-@frozen
+@dataclass(frozen=True)
 class Track:
     """One track of a playlist."""
 
@@ -98,7 +97,7 @@ The way the program is called decides. Help or a few flags alone decide nothing.
 - **Use `argparse` for a script:** somebody or a program starts the file by its path, and it does one job, such as
   `python convert.py tracks.csv tracks.json`, however often it runs. Without arguments, it needs no library.
 - **If the project already has a command-line library,** keep it, including for new commands.
-- **If third-party packages are forbidden or cannot be installed,** use `argparse` and frozen dataclasses, and say so in
+- **If third-party packages are forbidden or cannot be installed,** use `argparse` and dataclasses, and say so in
   your reply.
 
 Put hyphens between the words of an option, such as `--dry-run`, in `argparse` too. Typer makes this name from
@@ -121,12 +120,14 @@ Typer has three traps:
 - **Docstrings:** add `Args`, `Returns`, and `Raises` for what the signature does not say, such as units, limits,
   ownership, side effects, and errors. Leave out a section that only repeats the signature.
 - **Annotations:** use the newest syntax that the project's oldest Python version supports.
-- **Value types:** write `field(factory=list)`, because `attrs` accepts `= []` and all instances then share the list. A
-  dataclass needs `field(default_factory=list)`. A function parameter with `=[]` keeps its entries between calls, so use
-  `None` as the default. Change a copy with `attrs.evolve`. Both objects then share a list field, unless you pass a new
-  list. Use a mutable class if updates are its purpose, a dictionary if the keys are data, and an enum for a closed set
-  of states. When strings become an enum, keep the stored values. Write checks by hand, not as `attrs` validators or
-  converters.
+- **Value types:** use a mutable class if updates are its purpose, a dictionary if the keys are data, and an enum for a
+  closed set of states. When strings become an enum, keep the stored values. Change a copy of a frozen object with
+  `dataclasses.replace` or `attrs.evolve`. Both objects then share a list field, unless you pass a new list.
+- **Mutable defaults:** a dataclass needs `field(default_factory=list)`. In `attrs`, write `field(factory=list)`, because
+  it accepts `= []` and all instances then share the list. A function parameter with `=[]` keeps its entries between
+  calls, so use `None` as the default.
+- **Checks on fields:** use `attrs` validators and converters, as in the example below this list. They stop at the first
+  error. If the user should see all errors at once, write the checks by hand.
 - **Dependencies:** first use a helper that the project already has. Then try the standard library, unless a preference
   above names a library. Before you add or install a package, look whether the project declares it. Install it in
   the project's own way, such as `uv sync`. Add a new package in every place that lists the dependencies, and name it in
@@ -145,6 +146,19 @@ Typer has three traps:
   own features, and then quote every outside value for the shell that really runs. `shlex.quote` fits only POSIX
   shells, not those of Windows.
 
+This class checks its field with `attrs`:
+
+```python
+from attrs import define, field, validators
+
+
+@define
+class Player:
+    """Playback settings. A wrong volume is refused, also when it is set later."""
+
+    volume: int = field(default=50, validator=[validators.ge(0), validators.le(100)])
+```
+
 ## Modules, packages, and entry points
 
 - **Layout:** use `src/` for a new package that will be installed. A flat layout is valid too, so keep an existing one.
@@ -153,11 +167,15 @@ Typer has three traps:
   data files that the package needs, and run the installed command. Neither `import mypkg` alone nor an editable install
   shows that a file is missing.
 - **Package names:** name a package for its responsibility, such as `billing`, not `utils`, `common`, or `models`.
-- **Splits:** turn a large module into a few plain modules, each with one responsibility. One may import another,
-  as long as the imports point in one direction. Keep the old public import paths and entry points working. If
-  `mypkg/report.py` becomes a package, its `__init__.py` re-exports the public names, including `main` for an entry
-  point `mypkg.report:main`. Divide a package into subpackages when its modules form groups that do not import each
-  other, with at least two modules in each.
+- **Splits:** organize code logically, with related code together and clear boundaries between modules. Split a module
+  when it has more than one responsibility, not because it is long. Put together what works on the same data or changes
+  for the same reason, and name each part for what it does. A boundary is clear if other modules need only a few public
+  names from it. If two parts need each other's private names, they belong together. Imports between the parts point in
+  one direction.
+- **After a split,** the old public import paths and entry points still work. If `mypkg/report.py` becomes a package, its
+  `__init__.py` re-exports the public names, including `main` for an entry point `mypkg.report:main`.
+- **Subpackages:** divide a package when its modules form groups that do not import each other, with at least two modules
+  in each.
 - **`__init__.py`:** leave it empty, or use it to re-export public names, initialize the package, or choose code for a
   platform. List re-exports in `__all__`, and take them only from modules below. Every import of the package runs this
   file, so put no work into it that can fail.
