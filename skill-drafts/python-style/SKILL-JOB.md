@@ -23,6 +23,7 @@ because other skills do. It also doesn't choose an application's architecture.
   organized, so that subject does not need a skill of its own. The name `python-style` stays.
 - Typer is cheap to add and useful, so it is the default for a command-line program in its own right. `argparse` is a good
   default for a script that only needs a few arguments. An existing project keeps the library that it has.
+- If packages cannot be installed, such as without a network, `argparse` and frozen dataclasses are a reasonable fallback.
 - Options use hyphens between words, such as `--this-is-option`, in `argparse` too.
 - Old jobs that stay, shorter where possible: project conventions first, naming, readable code, docstrings, annotations,
   value types, dates and times, files, resources, logging, subprocesses, the choice between `src` and flat layout with
@@ -43,8 +44,8 @@ because other skills do. It also doesn't choose an application's architecture.
     command line.
   - With the new skill, both models got everything in the existing project right again. In the new program, Terra used
     Typer, frozen `attrs` classes, annotations, and docstrings, but wrote no tests. Sonnet wrote better docstrings, and
-    took `argparse` and dataclasses because the container had no packages and no network. The skill now says what to do
-    then. Both programs install and work.
+    took `argparse` and dataclasses because the container had no packages and no network. That is a
+    reasonable fallback, and the fault was in the test. Both programs install and work.
   - With the old skills, both models used `argparse` in the new program, and neither used `attrs`.
 - **Reviews:** one by Claude and one by Codex are allowed. Both started on
   2027-01-01.

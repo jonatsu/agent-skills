@@ -24,10 +24,6 @@ has not made. If a task needs something else, change only that part, and tell th
 - **Annotations** on all parameters and return values, including `-> None`.
 - **A thin command function.** Other functions read the input and make the decisions.
 
-Keep these choices if Typer or `attrs` is not installed, because the user can install it later. Add it to the
-dependencies and try to install it. If that fails, such as without a network, still write the code with it, test the
-parts that run without it, and say in your reply what you could not run.
-
 This module of a small command `playlist` shows them together. Copy its structure, not its subject. In a larger package,
 `Track` and the two functions below it stand in a module of their own:
 
@@ -97,7 +93,8 @@ which only a runner such as `uv run <script>` reads. Plain `python` ignores it.
   arguments, such as `python convert.py tracks.csv tracks.json`. Without arguments, it needs no library.
 - **If both could fit,** take Typer if the program will be installed or people will use it regularly.
 - **If the project already has a command-line library,** keep it, including for new commands.
-- **If the user or project forbids third-party packages,** use `argparse`, and say so in your reply.
+- **If third-party packages are forbidden or cannot be installed,** use `argparse` and frozen dataclasses, and say so in
+  your reply.
 
 Put hyphens between the words of an option, such as `--dry-run`, in `argparse` too. Typer makes this name from
 `dry_run`. Keep the option names of an existing program, because its callers use them.
