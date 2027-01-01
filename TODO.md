@@ -234,9 +234,9 @@ Raised 2026-12-28.
 
 ## Description and Prose Pass Ledger
 
-Every skill gets two passes: `skill-writing` on its description, and `writing-for-agents` over the whole
-package. These skills have no recorded pass. Give each one both passes at its next change, as `AGENTS.md`
-requires, and remove it from this list in the same commit. A mechanical sweep that only renames another skill
+Every skill gets a pass with `skill-writing` over its description and the whole package. These skills have no
+recorded pass. Give each one its pass at its next change, as `AGENTS.md` requires, and remove it from this list in
+the same commit. A mechanical sweep that only renames another skill
 does not count as a skill's next change.
 
 - development: `c-cpp-style`, `rust-async`, `rust-error-handling`, `rust-style`, `rust-unix-processes`;

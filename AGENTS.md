@@ -133,9 +133,9 @@ often, and agents act on these documents. Keep every change passing these checks
 
 **Always:**
 
-- Use `skill-writing` and `writing-for-agents` when drafting or making any change to a skill or its description, before
-  the draft is shown. Invoke each one for every new draft, even when an earlier draft in the session loaded it: a
-  compaction drops their text, and reading one of their reference files does not load the skill.
+- Use `skill-writing` when drafting or making any change to a skill or its description, before the draft is shown.
+  Invoke it for every new draft, even when an earlier draft in the session loaded it: a compaction drops its text, and
+  reading one of its reference files does not load the skill.
 - Use `skill-review` for every skill review. It governs assessment and evidence; `skill-writing` governs the shape of a
   proposed repair and any separately authorized edit.
 - Keep every skill self-contained: no link, path or script reference may leave its folder. A script in one skill
