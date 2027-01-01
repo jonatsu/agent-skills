@@ -79,6 +79,9 @@ uv run --frozen skill-checks --help   # each single check over the whole tree, s
 ## Layout
 
 - `skills/` holds every skill, one folder per skill inside a group named for its subject, such as `skills/nix/`.
+- `.agents/skills/` holds the skills for work in this repository itself, such as `skill-production`. They may rely on
+  this repository's files, and nobody installs them elsewhere. `.claude/skills` is a symlink to this folder, so that
+  Claude Code finds them too.
 - `skills-refactoring/` holds the refactoring procedure and drafts of new skills until they move to
   `skills/`. Never install or cite a draft. The skill validators skip the drafts; every other hook does not.
 - `checks/` holds the validators and checks behind `just check`, with their tests; `tests/` holds the tests for

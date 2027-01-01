@@ -11,6 +11,23 @@ embedded skills' campaign in `docs/evaluations/skills/2026-09-16-embedded-skill-
 below to "agent-setup" name that repository. Archived reviews still deferred are the rows marked "Review is
 deferred" in `archived/README.md` on the `archived` branch.
 
+## Finish `skill-production`
+
+This comes before the other skill work, because every later rework can then follow it.
+
+[`skill-production`](.agents/skills/skill-production/SKILL.md) leads the work on a skill in this repository, from
+agreeing on its job to my final review. It came here as a draft on 2027-01-01, out of the private materials repository.
+It works as a skill already, but I have not accepted it. In this order:
+
+- I read it closely, together with the agent, and we settle what has to change.
+- Settle what it replaces in [SKILL-REFACTORING.md](skills-refactoring/SKILL-REFACTORING.md). That file describes another
+  procedure for the same work, and also lists the finished skills, which has to stay somewhere.
+- Create the homes that it names, `docs/skill-jobs/` and `docs/skill-learnings.md`, and say in
+  [docs/AGENTS.md](docs/AGENTS.md) what belongs in them.
+- Use it once for a real skill, and repair what went wrong.
+
+Closes when I have accepted it after that first real use. Raised 2027-01-01.
+
 ## Prove the New Skills in Real Use
 
 `skill-writing` and `skill-review` replaced `skill-forge` and `writing-skill-descriptions`. The originals are on the
@@ -44,18 +61,6 @@ The record of [skill detail and clean headless
 runs](docs/evaluations/2026-12-28-skill-detail-and-clean-runs/README.md) holds the commands for clean runs and the
 next test for global instructions. Closes when I have used both skills for real work and the open points above are
 tested or dropped. Raised 2026-12-28.
-
-## Turn the Way These Skills Are Made Into a Skill
-
-The new skills come from a process that works well: describe the job, let clean sessions write and review, test on real
-work and on planted flaws, and give each repair to a clean editor. So far, it lives in working notes outside this
-repository, and neither I nor the next agent can easily find our way through them. Two steps, in this order:
-
-- Write a strict, general contract for the process: the steps and their order, what each one needs and leaves behind,
-  who decides, and where each file goes. Then sort the working notes by it.
-- Turn the contract into a reusable skill.
-
-Closes when the skill has been used to make another skill. Raised 2026-12-30.
 
 ## Refactor the Skills
 
@@ -158,15 +163,6 @@ like Python code written, and organizing code into a proper structure belongs th
 follows without being told. What only some tasks need, such as sharing code between standalone scripts, can go into a
 reference file. The name must still fit the wider job. Closes when one skill covers both, no rule is lost without a
 reason, and nothing cites the old skill. Raised 2027-01-01.
-
-### Review the `skill-production` Draft
-
-Another session is writing `skill-production`, the skill that leads the making of a skill, in the private materials
-repository. I want to look at it closely here, together with the agent, before it counts as complete.
-
-That session loaded the old `skill-forge` on its own while it worked, because the old skills are still installed and
-nobody told it not to. Check the draft for rules that came from `skill-forge` and contradict `skill-writing`,
-`skill-review`, or `prompt-writing`. Closes when I have accepted the draft. Raised 2027-01-01.
 
 ### Rework `writing-specs`
 

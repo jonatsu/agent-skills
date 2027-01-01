@@ -3,7 +3,8 @@
 A skill's group is its folder directly under `skills/`, such as `nix` for `skills/nix/nix-flakes`. The README's
 "What's here" table gives one row per group, so a visitor can see what the repository covers without opening every
 folder. A group added, renamed, or emptied without its row leaves the README describing a layout that no longer
-exists. A skill outside `skills/`, directly in it, or deeper than one group is misplaced.
+exists. A skill outside `skills/`, directly in it, or deeper than one group is misplaced. Skills for work in this
+repository itself are the exception: they sit directly in `.agents/skills/` and need no row.
 """
 
 from __future__ import annotations
@@ -18,6 +19,7 @@ from skill_checks.catalog import SkillCatalogError, SkillSource
 README_NAME = "README.md"
 TABLE_HEADING = "## What's here"
 SKILLS_DIRECTORY = "skills"
+LOCAL_SKILLS_DIRECTORY = (".agents", "skills")
 # A row's first cell names its group as a code span with a trailing slash, optionally linked to the folder, such as
 # "| `nix/` | ... |" or "| [`nix/`](skills/nix/) | ... |".
 GROUP_CELL = re.compile(r"^\|\s*\[?`([^`]+)/`(?:\]\([^)]*\))?\s*\|")
@@ -45,6 +47,8 @@ def skill_groups(sources: tuple[SkillSource, ...], root: Path) -> tuple[frozense
         match relative.parts:
             case (top, group, _) if top == SKILLS_DIRECTORY:
                 groups.add(group)
+            case (*parents, _) if tuple(parents) == LOCAL_SKILLS_DIRECTORY:
+                continue
             case _:
                 misplaced.append(relative.as_posix())
     return frozenset(groups), tuple(sorted(misplaced))

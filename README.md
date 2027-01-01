@@ -82,6 +82,7 @@ licensed.
 | Path | Holds |
 | -- | -- |
 | `skills/<group>/<skill>/` | Skills grouped by subject |
+| [`.agents/skills/`](.agents/skills/) | Skills for work in this repository itself, not for installing |
 | [`skills-refactoring/`](skills-refactoring/) | The refactoring procedure and drafts of new skills, not ready for use yet |
 | [`checks/`](checks/) | The checks behind `just check` and their tests |
 | [`tests/`](tests/) | Tests for scripts bundled inside skills |

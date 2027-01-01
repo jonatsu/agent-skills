@@ -46,8 +46,8 @@ def test_a_group_without_a_row_and_a_row_without_a_group_are_reported(
 
 @pytest.mark.parametrize(
     "directory",
-    ["nix/tools/nix-flakes", "skills/nix-flakes", "skills/languages/python/python-style"],
-    ids=["outside-skills", "directly-in-skills", "in-a-nested-group"],
+    ["nix/tools/nix-flakes", "skills/nix-flakes", "skills/languages/python/python-style", ".agents/skills/nix/flakes"],
+    ids=["outside-skills", "directly-in-skills", "in-a-nested-group", "in-a-group-of-local-skills"],
 )
 def test_a_skill_not_directly_in_a_group_is_misplaced_and_needs_no_row(
     tmp_path: Path, write_skill: Callable[[str], Path], directory: str
@@ -58,6 +58,14 @@ def test_a_skill_not_directly_in_a_group_is_misplaced_and_needs_no_row(
 
     assert report == GroupTableReport(missing_rows=(), stale_rows=(), misplaced=(directory,))
     assert not report.is_clean
+
+
+def test_a_skill_for_this_repository_needs_no_group_and_no_row(
+    tmp_path: Path, write_skill: Callable[[str], Path]
+) -> None:
+    write_skill(".agents/skills/skill-production")
+
+    assert _compare(tmp_path, "## What's here\n").is_clean
 
 
 def test_rows_outside_the_section_are_ignored() -> None:
