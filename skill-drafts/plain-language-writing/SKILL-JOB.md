@@ -75,7 +75,12 @@ and regrouping it can break the thread. Nobody has tested yet how well this work
   writing task runs with the old skill, the new one, and none. I pick the best text without knowing which is which.
 - **Reviews:** one by Claude and one by Codex, both open.
 - **Repair rounds used:** 0 of 2.
-- **Comments of the user:** none open.
+- **Comments of the user:** I send more sources. The draft does not take them into account yet. From
+  [the prose guidelines of David Randall](https://www.nas.org/blogs/article/twenty-five-guidelines-for-writing-prose/):
+  - Paragraphs of an explanation or an argument that can change places without harm have no thread.
+  - Keep the same subject through a sentence, and end it on the concrete word that matters.
+  - Name who does what, and show a quality with a fact instead of an adjective.
+  - A text delivers what its title and opening promise.
 - **When the new version replaces the old one:**
   - The sentence limits also stand in `documentation-architecture` and `session-handoff`, and
     `tests/test_writing_sentence_limits.py` keeps them in step. They become a guide there too.
