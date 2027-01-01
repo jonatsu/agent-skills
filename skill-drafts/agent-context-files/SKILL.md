@@ -14,8 +14,12 @@ it. Every other line costs something: in a study of 138 tasks, such files raised
 agents did not solve significantly more tasks. Agents also follow an outdated line when they notice that the code
 disagrees.
 
-This skill does not cover global instructions, such as files in the user's home folder. Follow the defaults here unless
-the task needs something else. Then change only that part, and tell the user.
+This skill does not cover global instructions, such as files in the user's home folder. It covers `AGENTS.override.md`,
+which Codex reads instead of the `AGENTS.md` beside it. Follow the defaults here unless the task needs something else.
+Then change only that part, and tell the user.
+
+Ask before you edit an instruction file that a symbolic link takes from outside the project, because other projects can
+use it too.
 
 **You notice during other work that a line is wrong:** if it is a fact, correct it in the same change, mention it in one
 line of your reply, and go on. If it is a decision, follow it for now, and ask about it at the end. Leave the rest of the
@@ -54,7 +58,7 @@ Leave out filler:
 
 - advertising, and any description of the project beyond that one sentence
 - a file tree, a list of features, or a plain list of commands. Overviews did not help agents find files sooner.
-- general advice that fits any project, such as "write clean code", and what a linter or formatter already enforces
+- general advice that fits any project, such as "write clean code"
 - the story behind a rule, such as dates and incidents. Keep the rule and its reason.
 
 For the wording, use the skill `writing-for-agents` if you have it. Otherwise, write complete sentences that a person
@@ -81,7 +85,7 @@ These mistakes show no error:
 - **Claude Code does not load a nested `AGENTS.md` without a `CLAUDE.md` beside it** if the root has a `CLAUDE.md`. Put
   a link beside each one.
 - **Codex, started at the root, loads neither nested files nor rules.** Name each one in a table in the root file that
-  says what to read before which change, and why, as in the example below.
+  says what to read before which task, and why, as in the example below.
 - **A rule without `paths` loads in every session in Claude Code.** Give it that field, or put its text into the root
   file.
 - **Text imported with `@` loads in every session,** even from a rule with `paths`. Write the text into the rule itself.
@@ -91,11 +95,11 @@ Create the links with these commands:
 ```sh
 ln -s AGENTS.md CLAUDE.md              # in the root, and in each folder with its own AGENTS.md
 mkdir -p .agents/rules .claude         # in the root, only if the project has rules
-ln -s ../.agents/rules .claude/rules
+[ -e .claude/rules ] || ln -s ../.agents/rules .claude/rules  # a second link would land inside .agents/rules
 ```
 
-If a real `CLAUDE.md` or `.claude/rules` already exists, or the project is used on Windows, first read and follow
-`references/changing-the-layout.md`. Read it too before you split a file.
+If a real `CLAUDE.md`, `.claude/CLAUDE.md`, or `.claude/rules` already exists, or the project is used on Windows, first
+read and follow `references/changing-the-layout.md`. Read it too before you split a file.
 
 Never overwrite or merge an `AGENTS.md` and a `CLAUDE.md` that differ without the user's answer, because each can hold
 decisions that the other lacks. Show what differs, and ask what should stay.
@@ -120,7 +124,8 @@ Take the facts from the project's files. Ask the user which limits and traps no 
 them out, and say so. Write nothing about tools that the project has not chosen yet.
 
 Put this line into each root `AGENTS.md` that you write or clean up, word for word, because this skill is not loaded
-during ordinary changes: "If your change makes something here wrong, correct it in the same commit."
+during ordinary changes: "If your change makes something here wrong, correct it in the same commit." If the project
+keeps only a `CLAUDE.md`, put the line there.
 
 This example is for a made-up project. Copy the kind of lines, not the sections or their order:
 
@@ -149,9 +154,9 @@ Name the sensor and the value in each error:
 raise ReadingError(sensor_id, f"level {level_cm} cm is out of range")
 ```
 
-Read these before you change a file there:
+Read these before any work on a file there, including a review:
 
-| Before you change | Read | Because |
+| Before work on | Read | Because |
 | -- | -- | -- |
 | `web/` | `web/AGENTS.md` | how the display works without a network |
 | `*.sql` | `.agents/rules/sql.md` | the names of indexes |
@@ -166,9 +171,9 @@ Leave the instruction files of vendored code alone. If a file is generated, chan
 | -- | -- |
 | A fact that the project disproves | Correct it, or remove it if nothing takes its place |
 | The same line twice for the same readers | Keep the copy that reaches everyone who needs it |
-| A file that no agent loads | Make it load, or move its lines into a file that does |
-| Filler, as listed in "Decide which lines belong" | Remove it without asking, even if it is true. Keep each command, trap, limit, or decision that stands in it |
-| Another true line that looks unnecessary, or would fit better elsewhere | Leave it. Propose the change, with a reason for each line |
+| A file that no agent loads | If its name, a note, or the Git history shows that it was switched off on purpose, leave it, and ask. Otherwise, make it load, or move its lines into a file that does |
+| Filler, as listed in "Decide which lines belong" | Remove it without asking, even if it is true. Keep each trap, limit, or decision that stands in it, and each command that an agent would otherwise get wrong |
+| Another true line that looks unnecessary, or would fit better elsewhere | Leave it. Propose the change, with a reason for each line. Name a linter or formatter as the reason only if it fails on a violation and covers the whole line |
 | A decision that looks outdated, or two that contradict each other | Leave it, and ask |
 | A fact that you cannot check | Leave it, and say so |
 
@@ -184,10 +189,11 @@ project's root:
 python3 <skill-dir>/scripts/check-agent-context.py [root]
 ```
 
-It changes nothing. It ends with 0 if there are no errors, 1 if there are, and 2 if it was called wrongly. It cannot
-tell whether a line is true or needed. Fix the errors that belong to your task, and report the others. Judge each
-warning, because the line can be right. If Python is missing, offer to install it, or check links and paths by hand and
-say so.
+It changes nothing. It names the folders that it skipped. Run it again with one as `[root]` if your task covers
+instruction files there. It ends with 0 if there are no errors, 1 if there are, and 2 if it could not run. It
+cannot tell whether a line is true or needed. Fix the errors that belong to your task, and report the others. Judge
+each warning, because the line can be right. If Python is missing, offer to install it, or check links and paths by
+hand and say so.
 
 Then compare the old and the new text line by line. Name each line that you removed or moved in your reply, with the
 reason or its new place. Add your proposals and open questions.

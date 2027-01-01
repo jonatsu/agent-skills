@@ -27,13 +27,13 @@ EXIT_USAGE = 2
 
 MAX_LINES = 200
 NAMES = ("AGENTS.md", "CLAUDE.md")
+OVERRIDE = "AGENTS.override.md"
 RULE_FOLDERS = (".agents/rules", ".claude/rules")
 
 # Instruction files in these folders are stored by the project, not followed by it.
 DEFAULT_EXCLUDES = (
     "*/fixtures/*",
     "*/testdata/*",
-    "*/evaluations/*",
     "*/node_modules/*",
     "*/vendor/*",
     "*/.venv/*",
@@ -93,25 +93,43 @@ def has_paths_field(text: str) -> bool:
     return bool(separator) and PATHS_FIELD.search(frontmatter) is not None
 
 
+def find_imports(text: str) -> list[str]:
+    """Return the `@` imports that Claude Code follows, which are those outside code."""
+    return list(dict.fromkeys(IMPORT.findall(CODE_SPAN.sub("", without_fences(text)))))
+
+
+def leads_to(path: Path, wanted: Path) -> bool:
+    """Say whether a file is the wanted one, such as through a link, or imports it."""
+    if path.samefile(wanted):
+        return True
+    text = path.read_text(encoding="utf-8", errors="replace")
+    targets = [path.parent / name for name in find_imports(text)]
+    return any(target.is_file() and target.samefile(wanted) for target in targets)
+
+
 def is_excluded(relative: str, excludes: Sequence[str]) -> bool:
     return any(fnmatch.fnmatch(f"/{relative}", pattern) for pattern in excludes)
 
 
-def project_entries(root: Path, excludes: Sequence[str]) -> Iterator[Path]:
-    """Yield files and links, without entering linked folders, other repositories, or excluded folders."""
-    for directory, folders, files in os.walk(root):
+def stop_at_unreadable(error: OSError) -> None:
+    raise error
+
+
+def project_entries(root: Path, excludes: Sequence[str], skipped: list[str]) -> Iterator[Path]:
+    """Yield files and links. Note other repositories and excluded folders in `skipped` instead of entering them."""
+    for directory, folders, files in os.walk(root, onerror=stop_at_unreadable):
         base = Path(directory)
         kept: list[str] = []
         for name in sorted(folders):
             folder = base / name
             if folder.is_symlink():
                 yield folder
-            elif (
-                name != ".git"
-                and not os.path.lexists(folder / ".git")
-                and not is_excluded(f"{folder.relative_to(root).as_posix()}/", excludes)
-            ):
-                kept.append(name)
+            elif name != ".git":
+                relative = f"{folder.relative_to(root).as_posix()}/"
+                if os.path.lexists(folder / ".git") or is_excluded(relative, excludes):
+                    skipped.append(relative)
+                else:
+                    kept.append(name)
         folders[:] = kept
         for name in sorted(files):
             path = base / name
@@ -125,7 +143,7 @@ def in_rules_folder(relative: str) -> bool:
 
 def is_instruction_entry(relative: str) -> bool:
     """Match instruction files, rule files, and the rules folder itself when it is a link."""
-    if relative.rsplit("/", 1)[-1] in NAMES:
+    if relative.rsplit("/", 1)[-1] in (*NAMES, OVERRIDE):
         return True
     return in_rules_folder(f"{relative}/") and (relative.endswith(".md") or relative.endswith("/rules"))
 
@@ -163,12 +181,26 @@ def check_references(document: Document, root: Path) -> Iterator[Finding]:
             yield Finding(False, "missing-path", document.relative, f"`{name}` does not exist")
 
 
+def check_imports(document: Document) -> Iterator[Finding]:
+    """Check that each import leads to a file, and that no agent but Claude Code needs it."""
+    for name in find_imports(document.text):
+        # `@scope/package` and `@someone` look like imports too. A file or a Markdown ending shows a real one.
+        found = not name.startswith("~") and (document.path.parent / name).is_file()
+        if not found and not name.endswith(".md"):
+            continue
+        if not found and not name.startswith("~"):
+            yield Finding(True, "broken-import", document.relative, f"@{name} does not exist")
+        elif document.path.name == "AGENTS.md":
+            detail = f"only Claude Code loads the text of @{name}, and other agents see just its path"
+            yield Finding(False, "import", document.relative, detail)
+
+
 def check_rule(document: Document) -> Iterator[Finding]:
     """Check what makes a rule load in every Claude Code session."""
     if not has_paths_field(document.text):
         yield Finding(False, "always-loaded", document.relative, "no `paths` field, so it loads in every session")
         return
-    for name in dict.fromkeys(IMPORT.findall(CODE_SPAN.sub("", without_fences(document.text)))):
+    for name in find_imports(document.text):
         if "/" in name or name.endswith(".md"):
             detail = f"@{name} loads in every session, although the rule has `paths`"
             yield Finding(False, "always-loaded", document.relative, detail)
@@ -181,7 +213,9 @@ def check_pair(folder: Path, relative: str) -> Iterator[Finding]:
         return
     agents_text = agents.read_text(encoding="utf-8", errors="replace")
     claude_text = claude.read_text(encoding="utf-8", errors="replace")
-    if "AGENTS.md" in {name.replace("./", "", 1) for name in IMPORT.findall(claude_text)}:
+    if leads_to(claude, agents):
+        if claude_text.strip() not in ("@AGENTS.md", "@./AGENTS.md"):
+            yield Finding(False, "extra-lines", relative, "only Claude Code gets its lines beside the import")
         return
     if agents_text == claude_text:
         yield Finding(False, "copy", relative, "a copy of the AGENTS.md beside it, so the two can drift apart")
@@ -191,11 +225,18 @@ def check_pair(folder: Path, relative: str) -> Iterator[Finding]:
 
 def check_loading(documents: Sequence[Document], root: Path) -> Iterator[Finding]:
     """Check that Claude Code and Codex get the files."""
-    claude_at_root = any((root / name).is_file() for name in ("CLAUDE.md", ".claude/CLAUDE.md", "CLAUDE.local.md"))
+    claude_files = [root / name for name in ("CLAUDE.md", ".claude/CLAUDE.md", "CLAUDE.local.md")]
+    claude_files = [path for path in claude_files if path.is_file()]
+    agents = root / "AGENTS.md"
+    hidden = agents.is_file() and claude_files and not (root / "CLAUDE.md").is_file()
+    if hidden and not any(leads_to(path, agents) for path in claude_files):
+        hiding = claude_files[0].relative_to(root).as_posix()
+        yield Finding(True, "not-loaded", "AGENTS.md", f"Claude Code skips it, because {hiding} exists")
     entry = root / "AGENTS.md" if (root / "AGENTS.md").is_file() else root / "CLAUDE.md"
     entry_text = entry.read_text(encoding="utf-8", errors="replace") if entry.is_file() else ""
-    if entry.name == "CLAUDE.md" and entry.is_file():
-        yield Finding(False, "not-loaded", "CLAUDE.md", "no AGENTS.md beside it, so Codex gets no instructions")
+    first = claude_files[0].relative_to(root).as_posix() if claude_files else ""
+    if first and first != "CLAUDE.local.md" and not agents.is_file():
+        yield Finding(False, "not-loaded", first, "the root has no AGENTS.md, so Codex gets no instructions")
 
     for document in documents:
         folder = document.path.parent
@@ -206,9 +247,12 @@ def check_loading(documents: Sequence[Document], root: Path) -> Iterator[Finding
                 if not linked.is_file():
                     detail = f"Claude Code does not load it, because {before}.claude/rules does not lead to it"
                     yield Finding(True, "not-loaded", document.relative, detail)
-        elif folder == root:
+                elif not leads_to(linked, document.path) and linked.read_bytes() != document.path.read_bytes():
+                    detail = f"differs from {before}.claude/rules/{name}, which Claude Code loads instead"
+                    yield Finding(True, "different", document.relative, detail)
+        elif folder in (root, root / ".claude"):
             continue
-        elif document.path.name == "AGENTS.md" and claude_at_root and not (folder / "CLAUDE.md").exists():
+        elif document.path.name == "AGENTS.md" and claude_files and not (folder / "CLAUDE.md").exists():
             detail = "Claude Code does not load it, because the root has a CLAUDE.md and this folder has none"
             yield Finding(True, "not-loaded", document.relative, detail)
         if document.path.name == "CLAUDE.md" and (folder / "AGENTS.md").is_file():
@@ -218,12 +262,13 @@ def check_loading(documents: Sequence[Document], root: Path) -> Iterator[Finding
             yield Finding(False, "not-named", document.relative, detail)
 
 
-def check(root: Path, excludes: Sequence[str]) -> tuple[int, list[Finding]]:
-    """Return the number of instruction files and everything that is wrong with them."""
+def check(root: Path, excludes: Sequence[str]) -> tuple[int, list[Finding], list[str]]:
+    """Return the number of instruction files, everything that is wrong with them, and the skipped folders."""
+    skipped: list[str] = []
     findings: list[Finding] = []
     documents: list[Document] = []
     pair_folders: set[Path] = set()
-    for path in project_entries(root, excludes):
+    for path in project_entries(root, excludes, skipped):
         relative = path.relative_to(root).as_posix()
         if not is_instruction_entry(relative):
             continue
@@ -234,7 +279,13 @@ def check(root: Path, excludes: Sequence[str]) -> tuple[int, list[Finding]]:
                 findings.append(
                     Finding(True, "broken-symlink", relative, f"leads to {os.readlink(path)}, which is missing")
                 )
+            elif root not in path.resolve().parents:
+                detail = "leads out of the project, so an edit changes it for other projects too"
+                findings.append(Finding(False, "outside", relative, detail))
             continue
+        if path.name == OVERRIDE:
+            detail = "Codex reads it instead of the AGENTS.md in the same folder"
+            findings.append(Finding(False, "override", relative, detail))
         text = path.read_text(encoding="utf-8", errors="replace")
         documents.append(Document(path, relative, text, in_rules_folder(relative)))
 
@@ -243,12 +294,25 @@ def check(root: Path, excludes: Sequence[str]) -> tuple[int, list[Finding]]:
     findings += check_loading(documents, root)
     for document in documents:
         findings += check_references(document, root)
+        findings += check_imports(document)
         if document.is_rule:
             findings += check_rule(document)
         lines = len(document.text.splitlines())
         if lines > MAX_LINES:
             findings.append(Finding(False, "long", document.relative, f"{lines} lines, more than {MAX_LINES}"))
-    return len(documents), sorted(findings, key=lambda finding: (not finding.error, finding.path, finding.kind))
+    findings.sort(key=lambda finding: (not finding.error, finding.path, finding.kind))
+    return len(documents), findings, skipped
+
+
+def describe_skipped(skipped: Sequence[str]) -> str:
+    """Name each skipped folder, or only the shared name of several, such as `fixtures/`."""
+    by_name: dict[str, list[str]] = {}
+    for folder in skipped:
+        by_name.setdefault(f"{Path(folder).name}/", []).append(folder)
+    return ", ".join(
+        folders[0] if len(folders) == 1 else f"{len(folders)} folders {name}"
+        for name, folders in sorted(by_name.items())
+    )
 
 
 def main(arguments: Sequence[str] | None = None) -> int:
@@ -256,7 +320,7 @@ def main(arguments: Sequence[str] | None = None) -> int:
         prog="check-agent-context.py",
         allow_abbrev=False,
         description="Find broken references in AGENTS.md, CLAUDE.md, and rule files, and files that agents do not load.",
-        epilog="Changes nothing. Ends with 0 without errors, 1 with errors, and 2 if it was called wrongly."
+        epilog="Changes nothing. Ends with 0 without errors, 1 with errors, and 2 if it could not run."
         " Warnings never fail the run.",
     )
     parser.add_argument("root", nargs="?", default=".", type=Path, help="root of the project (default: .)")
@@ -271,11 +335,17 @@ def main(arguments: Sequence[str] | None = None) -> int:
     if not options.root.is_dir():
         parser.error(f"{options.root} is not a folder")
 
-    count, findings = check(options.root.resolve(), (*DEFAULT_EXCLUDES, *options.exclude))
+    try:
+        count, findings, skipped = check(options.root.resolve(), (*DEFAULT_EXCLUDES, *options.exclude))
+    except OSError as error:
+        print(f"check-agent-context.py: cannot read {error.filename}: {error.strerror}", file=sys.stderr)
+        return EXIT_USAGE
     for finding in findings:
         print(f"{'error' if finding.error else 'warning'}: {finding.path}: {finding.kind}: {finding.detail}")
+    if skipped:
+        print(f"Skipped, so not checked: {describe_skipped(skipped)}")
     errors = sum(finding.error for finding in findings)
-    if count:
+    if count or findings:
         print(f"Checked {count} instruction files: {errors} errors, {len(findings) - errors} warnings.")
     else:
         print("Found no AGENTS.md, CLAUDE.md, or rule file.")

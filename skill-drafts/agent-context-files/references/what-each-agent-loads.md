@@ -27,12 +27,15 @@ instruction files it has.
 - It reads `AGENTS.md` by itself since version 2.1.277, but not if the start folder or a folder above it has a
   `CLAUDE.md`, a `.claude/CLAUDE.md`, or a `CLAUDE.local.md`. So keep the `CLAUDE.md` link.
 - `CLAUDE.local.md` holds the personal instructions of one user. Leave it alone.
+- It replaces an `@` import, such as `@docs/testing.md`, with the text of that file, including in an `AGENTS.md`. It
+  ignores an `@` inside backticks or a fenced code block.
 - An `@` import can itself import files, up to four levels deep.
 
 ## Codex
 
 - It reads the files once, at the start. Start a new session after a change.
 - An `AGENTS.override.md` replaces the `AGENTS.md` in the same folder.
+- It does not follow an `@` import, and sees only the path. This was read in the source of 0.180.0.
 - All files together may have 32 KiB by default (`project_doc_max_bytes`). Codex cuts the file that goes over, and skips
   the ones after it.
 - It reads `CLAUDE.md` only if its setting `project_doc_fallback_filenames` names that file.
