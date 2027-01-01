@@ -46,6 +46,10 @@ It does not decide which documents a project needs, and it does not cover instru
   heavily on its context, and no skill covers every case. What one kind of text needs, such as safety instructions, is
   handled separately.
 
+- The tone is relaxed and matter-of-fact, the way an experienced person explains something to a colleague they respect.
+  Formal texts keep their own tone. I took this over from my global writing rules, together with two smaller points: the
+  meaning comes before an internal key, and a lasting text names a group instead of counting it.
+
 ## What grouping means
 
 Regrouping one long text made it much easier for me to read, although almost no sentence changed. It worked like this:
@@ -73,7 +77,8 @@ and regrouping it can break the thread. Nobody has tested yet how well this work
 
 ## Open work
 
-- **Next step:** I read the fourth version and say whether it is finished. Then follows the switch described below.
+- **Next step:** 3 more runs, to which I agreed on top of the 24, write the three texts again with the fifth version. I
+  read the skill and say whether it is finished. Then follows the switch described below.
 
 - **The two reviews are done,** both of the same version. They call the main idea sound. One repair took in what would
   change a fact or mislead an agent: pairs in the table that changed a duty or a deadline, points that disappear from a

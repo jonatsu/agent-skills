@@ -178,6 +178,12 @@ the user and move nothing.
 
 ## Sound like a colleague who explains something
 
+Write in a relaxed, matter-of-fact tone, the way an experienced person explains something to a colleague they respect.
+Be direct and friendly, and never stiff, bureaucratic, or salesy. Say what a thing is, what it does, and why it exists
+before you go into its limits and special cases. Relaxed is not loose, so every claim stays exact. A formal text, such
+as a contract or a legal notice, keeps its own tone, and so does a text that the user wants formal. A translation
+keeps the tone of the original, in the words that people use in that language, and not word for word.
+
 Speak to the reader directly and briefly, and name who does what. When you write about a problem, say what they can do
 about it. The passive is right when the thing concerned is the news, or nobody needs to know who acted: "Your parcel
 was delivered at 9:40." In another language, use the directness and the form of address that its readers expect.
@@ -192,10 +198,14 @@ was delivered at 9:40." In another language, use the directness and the form of 
 | The budget freeze has put the playground on ice, and the ball is in the council's court. | The playground has to wait because of the budget freeze. It is the council's turn to act. | Literal words leave nothing to guess |
 
 Use everyday words that a reader with English as a second language knows: "use", not "utilize". Keep a technical term
-or an abbreviation that the field uses, and explain it once if this reader may not know it.
+or an abbreviation that the field uses, and explain it once if this reader may not know it. An internal key such as
+"A-003" tells the reader nothing, so give its meaning first: "We keep backups for 30 days (decision A-003)."
 
 Call one thing by one name, because a second name looks like a second thing. Name things of one kind in the same way,
 too: beside the rooms "Ash" and "Birch", a reader may take "the meeting room" for one of the two.
+
+In a text that will stay in use, name a group instead of counting it. "The templates in `letters/`" stays true when
+somebody adds one, and "the eleven templates" does not.
 
 Write complete sentences of varied length. About 20 words for an instruction and 25 for an explanation is a guide, and
 good sentences can be longer. Split a sentence when it holds two separate ideas, and join choppy ones that belong
