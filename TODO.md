@@ -37,8 +37,8 @@ with [our own cases that are worth reusing](docs/research/2026-12-29-testing-age
 and rewrite anything from a private session.
 
 `skill-writing` may use too many plain words. Clear explanations help with complex tasks, but where a misunderstanding
-costs little, an instruction can be shorter and use a leading word. Let a clean run judge both skills with
-`writing-for-agents`, and take only what improves them.
+costs little, an instruction can be shorter and use a leading word. Let a clean run look for such places in both
+skills, and take only what improves them.
 
 The record of [skill detail and clean headless
 runs](docs/evaluations/2026-12-28-skill-detail-and-clean-runs/README.md) holds the commands for clean runs and the
@@ -61,8 +61,9 @@ Closes when the skill has been used to make another skill. Raised 2026-12-30.
 
 Refactor skills one at a time by the procedure in [SKILL-REFACTORING.md](skills-refactoring/SKILL-REFACTORING.md). The
 procedure is still a draft, so no refactoring starts until I have confirmed it. Which skills to refactor is not settled
-yet. Closes when the refactoring is done and the procedure has moved to a permanent home or been deleted. Raised
-2026-12-28.
+yet. The same file lists the [finished skills](skills-refactoring/SKILL-REFACTORING.md#finished-skills).
+
+Closes when the refactoring is done and the procedure has moved to a permanent home or been deleted. Raised 2026-12-28.
 
 ### Separate `incremental-implementation` From `implementation-planning`
 
@@ -143,33 +144,10 @@ description and that of `define-goals-and-targets` say where the line is. Raised
 Waits for material that I still have to provide. Do not start, and do not cut single parts out before.
 
 `agent-context-files` decides which facts belong in a repository's `AGENTS.md`, where the file goes, and whether it is
-still true. It also gives advice on wording, such as limits for the length of a sentence, and that overlaps with the new
-version of [`writing-for-agents`](#look-closer-at-writing-for-agents). In the rework, settle which of the two holds each
-piece of advice, and what the skill says about [links](#settle-how-far-agents-navigate-by-links). Closes when I have
-accepted the reworked skill, and the two do not contradict each other. Raised 2027-01-01.
-
-### Look Closer at `writing-for-agents`
-
-Start this once the [reorganization](#finish-the-skill-reorganization) is finished and the new skills are deployed.
-
-`writing-for-agents` is a copy of
-[Matt Pocock's skill](https://github.com/mattpocock/skills/blob/main/skills/productivity/writing-for-agents/SKILL.md),
-and it is still close to the original, with some wording changed. Since then, the work on `skill-writing` has shown which
-style of writing makes agents do the intended task, with examples and test runs. A skill is an instruction to an agent,
-so I expect the same style to work for `AGENTS.md`, rules, and other instructions.
-
-Compare the skill with what we learned, and with "How to write the skill prose" and `references/writing-prose.md` in
-`skill-writing`. Look for advice that we now know to be wrong, unclear, or missing, and for places where the two skills
-disagree. Keep what has helped us, such as its advice on leading words. Then agree with me on what the skill should do
-before anyone writes.
-
-On 2027-01-01 I agreed on the job: "Write instructions that agents follow as intended: `AGENTS.md`, rules, subagent
-definitions, and system prompts." Skills leave it, because `skill-writing` covers them. The name stays. A clean session
-has written a new version, which is not in this repository yet. It goes in if it does better in a test than both the old
-version and no skill, and I accept it.
-
-Closes when the skill holds what we know to work, agrees with `skill-writing`, and I have accepted it. Raised
-2027-01-01.
+still true. It also gives advice on wording, such as limits for the length of a sentence, and that overlaps with
+`writing-for-agents`. In the rework, settle which of the two holds each piece of advice, and what the skill says about
+[links](#settle-how-far-agents-navigate-by-links). Closes when I have accepted the reworked skill, and the two do not
+contradict each other. Raised 2027-01-01.
 
 ### Merge `python-code-organization` Into `python-style`
 
@@ -243,7 +221,7 @@ working notepad for what is left. None of it starts before we have agreed on wha
 
 - Decide which of the old test records in `docs/evaluations/` can go.
 - Rename the skills that wait for their own rework: `writing-specs`, `clarifying-interview`,
-  `documentation-architecture`, and `docs-structure-audit`. `writing-for-agents` keeps its name.
+  `documentation-architecture`, and `docs-structure-audit`.
 - Refactor some of the skills; which ones is not settled yet. The
   [transcript findings](#skill-fixes-found-by-the-transcript-review) join this under their own plan. The groups will
   change again then, because some of their skills rest on a wrong premise or intent.

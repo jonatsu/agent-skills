@@ -3,6 +3,21 @@
 This file is temporary, and the process below is still a draft. Once the refactoring is over, we decide whether to merge
 it into a skill, `AGENTS.md`, or another home. "I" and "me" are the repository's author, and "you" is the agent.
 
+## Finished Skills
+
+These skills have been rewritten or replaced, and I have accepted the result. A new name or a small fix alone does not
+count. Add a row in the commit that puts the new version into `skills/`. What is still to do is in
+[TODO.md](../TODO.md), under "Refactor the Skills".
+
+| Skill | Replaces | Finished |
+| -- | -- | -- |
+| `skill-writing` | `skill-forge`, `writing-skill-descriptions` | 2026-12-31 |
+| `skill-review` | The review part of `skill-forge` | 2026-12-31 |
+| `prompt-writing` | `writing-prompts` | 2026-12-31 |
+| `define-goals-and-targets` | `defining-goals` | 2026-12-31 |
+| `autopilot-run` | Its own old version, and the goal conditions of `defining-goals` | 2026-12-31 |
+| `writing-for-agents` | Its own old version, which was adapted from Matt Pocock | 2027-01-01 |
+
 ## Procedure
 
 1. We interactively iterate together about what I want, and you work with me providing suggestions and recommendations

@@ -1,166 +1,185 @@
 ---
 name: writing-for-agents
-description: Write or revise prose an agent reads, such as a skill body, AGENTS.md, CLAUDE.md, a shared rule file, or a document reached by a pointer. Use when wording a pointer, deciding what to inline and what to disclose behind one, writing steps and their completion criteria, or pruning such a document. Not for delegation briefs or prompts (prompt-writing), skill descriptions (skill-writing), or instruction-file layout and loading (agent-context-files).
+description: "Writes and changes standing instructions for agents: AGENTS.md, CLAUDE.md, rule files, subagent definitions, and system prompts. Use when adding, rewording, moving, or shortening such text, when the user wants agents to do something differently from now on, or when agents keep missing or misreading an instruction. Not for skills, prompts for a single task, or deciding which facts about a repository belong in its AGENTS.md and whether they are still true."
 license: MIT
 metadata:
-  author: Matt Pocock
+  author: Joonas Onatsu
 ---
 
-Reference for writing any document an agent consumes: a skill, an `AGENTS.md` / `CLAUDE.md`, a doc reached by a pointer.
-The packaging differs; the writing does not: the same levers make each one predictable, since the agent takes the same
-_process_ every run rather than producing the same output.
+# Write instructions for agents
 
-When the document you're writing is a skill, read [`SKILL-MECHANICS.md`](SKILL-MECHANICS.md) for the invocation choice
-(model-invoked or user-invoked), its frontmatter field, and router skills. Load `skill-writing` for the rest of a skill's
-frontmatter and package rules.
+This skill is for text that agents get again in many sessions. Below, "the agent" is the one that will read your text.
+It has not seen this conversation, and it does not know what went wrong before.
 
-## Context pointers
+The skill covers how each instruction is worded, where it stands, and what to leave out. It does not cover skills,
+prompts for one task, or which facts belong in a repository's `AGENTS.md`, where that file goes, and whether it is still
+true. If you have a skill for such a part, use it for that part.
 
-A **context pointer** is a reference held in the agent's context that names some out-of-context material and encodes the
-condition for reaching it. A skill's description is one; a line in `AGENTS.md` naming a doc is the same object. The
-pointer's _wording_, not its target, decides when the agent reaches the material, and how reliably. A must-have target
-behind a weakly worded pointer is a variance bug: sharpen the wording first, and inline the material only if sharpening
-fails.
+Follow the advice here unless the task needs something else. Then change only that part, and tell the user.
 
-A pointer does two jobs: state what the material is, and list the **branches** that should trigger reaching it (a branch
-is a distinct case the document handles, so different runs take different paths through it). Every word of an
-always-loaded pointer costs on every turn, so it earns even harder pruning than the body:
+**Write only what the user decided or a source shows,** because later sessions follow every line as the user's decision.
+Put your own ideas for more rules into your reply, not into the text. If the user leaves the content to you, as in
+"write a system prompt for our help desk", write what the job needs, and list in your reply the rules that you chose.
 
-- **Front-load the leading word**: the pointer is where it does its triggering work.
-- **One trigger per branch.** Synonyms that rename a single branch are one branch written twice; collapse them and keep
-  only genuinely distinct branches.
-- **Cut identity the body already carries.**
+## Before you write
 
-## The two loads
+1. **Read the whole text that you will change,** and the other instructions that the same agent gets, as far as you can
+   open them. If one of them already covers the subject, change it there instead of adding a second rule, unless the
+   user named another file or means agents that do not get this one. Then use the named file, or one that they all get.
+   If some would get it twice, keep the copy with more readers, and say so. If two contradict each other and the request
+   does not settle it, ask the user which one holds. If nobody can answer, leave both as they are, and report them.
+2. **Settle three things for each instruction:** the situation, what the agent does then, and which cases are exempt.
+   Ask if a fact is missing that only the user knows, such as an amount or a permission. If nobody can answer, keep the
+   user's own words at that place, and propose a value in your reply.
+3. **If the request comes from one incident, write for the situation behind it.** For example, an assistant told a guest
+   from memory that the lentil soup has no gluten, and it does:
+   - Too narrow: "Do not say that the lentil soup is free of gluten."
+   - Too wide: "Never answer questions about ingredients."
+   - Right: "Answer questions about allergens only from `allergens.csv`. If a dish is not in it, say that you do not
+     know, and offer to ask the kitchen."
 
-Every document and pointer you add spends one of two budgets:
+**For a subagent definition or a system prompt,** also read `references/subagents-and-system-prompts.md` now. It lists
+what such a text must settle, with an example of each.
 
-- **Context load** is the cost of always-loaded material on the agent's window: an `AGENTS.md` line, a skill
-  description, anything sitting in context every turn, spending tokens and attention whether or not it fires.
-- **Cognitive load** is the cost on the human: which documents exist and when to reach for each. The human is the index.
-  Not a cost to minimise: it is the price of human agency; spend it where human judgement matters, remove it where it
-  does not.
+## Decide what to leave out
 
-Material reached only through a pointer escapes context load at the price of the pointer's own line; material with no
-pointer at all rides entirely on cognitive load.
+Ask about each sentence that you add: "What would the agent do wrong without it?" If you have no answer, leave it out,
+because it takes attention from the others. This is usually too much:
 
-## Information hierarchy
+- **What agents do anyway,** unless the user asked for it: "Write friendly and correct answers."
+- **What the agent finds where it looks anyway,** such as a list of all files or commands. Keep what nobody can look
+  up: the reason for a choice, an unwritten agreement, or a trap without an error message, such as "The export skips
+  members without a postcode and does not report it."
+- **History:** "Since the mix-up in March, we no longer use the old price list." Write how things are: "Take prices from
+  `prices.csv`."
+- **A second copy of a rule for the same readers,** even a shorter one. The copies drift apart, and a summary loses
+  the exceptions.
+- **Passwords and keys.** Name the place where they are stored.
 
-A document is built from two content types: **steps** (the ordered actions the agent performs) and **reference**
-(definitions, rules, facts consulted on demand). The two mix freely: all steps (a recipe), all reference (a review's
-rules, this skill), or both. The core decision is where each piece sits on the **information hierarchy**, a ladder
-ranked by how immediately the agent needs the material:
+If something must hold every time, such as a spending limit, propose a check, a permission, or a block in the tool,
+because an agent can miss any instruction. Let the message of the block name the right way.
 
-1. **In-file step** is the primary tier: what the agent does, in order.
-2. **In-file reference** is consulted on demand. Often a legitimately flat peer-set (every rule of a review on one
-   rung), which is a fine arrangement, not a smell.
-3. **Disclosed reference** is pushed out into a separate file, reached by a context pointer, loaded only when the
-   pointer fires. Spans a sibling file in the same folder through fully external reference that lives anywhere and any
-   document can point at.
+## Word each instruction
 
-Push too little down and the top bloats; push too much and you hide material the agent actually needs. That tension is
-the whole decision.
+The limits and file names in the examples stand for facts from the user. Do not invent such facts to make a vague rule
+exact.
 
-**Progressive disclosure** is the move down the ladder (out of the main file and behind a pointer) so the top stays
-legible. Not primarily a token optimisation: it is how the hierarchy is protected. Branching is the cleanest disclosure
-test: inline what every branch needs, and push behind a pointer what only some branches reach. When a document has
-steps, in-file reference that should be disclosed buries them and turns attending to them into a coin-flip: a variance
-lever, not just a legibility one.
+**Name a situation that the agent can see, and an action.** Words such as "carefully" or "if appropriate" name neither.
 
-**Co-location** is the within-file companion: where the ladder decides _how far down_ a piece sits, co-location decides
-_what sits beside it_ once there. Keep a concept's definition, rules, and caveats under one heading rather than
-scattered, so reading one part brings its neighbours with it. The test: the document should read like documentation
-written for the agent. Grouped material reads that way; scattered material does not. (Distinct from duplication: that
-repeats one meaning in two places; scattering fragments one meaning across many.)
+- Weak: "Be careful with large refunds."
+- Better: "If a refund is over 200 euros, prepare it and leave it to the accountant. Send smaller refunds yourself."
 
-**Sprawl** is the failure mode here: a document simply too long, even when every line is live and unique. Attention
-thins across the excess, and every extra line is one more to keep relevant. The cure is the ladder: disclose reference
-behind pointers, and split by branch or sequence so each path carries only what it needs.
+**Keep a rule about behavior general,** not a list of cases. Name what the agent can notice in itself or the
+conversation, what it does then, and where that stops.
 
-## Steps and completion criteria
+- Weak: "Be patient." Each agent thinks that it is.
+- Better: "If you are about to repeat an explanation, ask which step is unclear instead. If the learner wants only the
+  solution, give it."
 
-Every step ends on a **completion criterion**, the condition that tells the agent the work is done. Two properties make
-it a lever:
+**Limit a ban to the exact action.** Say why, what is still allowed, and what to do instead. Agents can take a bare
+"never" further than you mean, and the reason helps them with cases that you did not name.
 
-- **Clarity**: can the agent tell done from not-done? A vague bound ("understanding reached") invites **premature
-  completion**: ending the step before it is genuinely done, attention slipping to _being done_. The visible steps still
-  ahead (the **post-completion steps**) supply the pull; the criterion's clarity is the resistance. Defend in order:
-  **sharpen the bound first** (local and cheap); only if it is irreducibly fuzzy _and_ you observe the rush, hide the
-  later steps by splitting the sequence. Hiding only works across a real context boundary (a hand-off or a subagent
-  dispatch; an inline call leaves the later steps in context and clears nothing).
-- **Demand**: how much it requires. "Every modified model accounted for" forces thorough work where "produce a change
-  list" does not. Demand drives **legwork** (the digging the agent does within the work, latent in the wording rather
-  than written as its own step), and it is not step-bound: "every rule applied" binds a body of flat reference just as
-  "every step done" binds a sequence, which is how an all-reference document still carries an exhaustiveness bar.
+- Weak: "Never touch the photo archive."
+- Better: "Do not edit or delete scans in `archive/`, because they are the only copies. You may add new scans. Write
+  corrections into `archive/notes.csv`."
 
-The strongest criteria are both checkable and exhaustive.
+**Say whether a number is a limit or a guide,** because an agent can read any number as a limit. For a limit, say what
+gives way.
 
-## When to split
+- Weak: "Exhibit labels: three sentences."
+- Better, as a guide: "Write about three sentences for an exhibit label. Use more if visitors would otherwise
+  misunderstand the object."
+- Better, as a limit: "Write at most 60 words, because the printed label holds no more. If the text is too long, cut the
+  history of the object first."
 
-Splitting one document into two spends one of the two loads, so split only when the cut earns it:
+**Name the cases that need a question, and how the turn ends.** An agent that has misunderstood feels sure, so "if
+unclear" does not stop it. "Only after approval" can also fail, because it does not say what to do until then.
 
-- **By sequence**: split a run of steps where the post-completion steps tempt the agent to rush the one in front of it.
-  Keeping them out of view drives more legwork on the current task. Beware the reverse: merging sequences exposes each
-  step's later steps to what follows, inviting premature completion.
-- **By invocation**, skill-specific: see [`SKILL-MECHANICS.md`](SKILL-MECHANICS.md).
+- Weak: "Ask if a booking is unclear, and book only after approval."
+- Better: "For a booking with outside guests or for more than one day, end your turn with the room, the dates, and the
+  question whether to book. Make all other bookings without asking."
 
-## Leading words
+**Say when the work is done, for the whole amount.** Otherwise, the agent can stop after a part.
 
-A **leading word** is a compact concept already living in the model's pretraining that the agent thinks with while
-running the document (_lesson_, _fog of war_, _tracer bullets_). Repeated as a token, never as a sentence, it
-accumulates a distributed definition and anchors a whole region of behaviour in the fewest tokens, by recruiting priors
-the model already holds. Coining your own works if you define it clearly, but a made-up word recruits no priors: you pay
-in definition tokens what a pretrained word gives free; reach for an existing word first.
+- Weak: "Adapt the recipes to the new oven."
+- Better: "Adapt the baking time in the recipes in `recipes/`. You are done when each recipe is either changed or listed
+  in your reply with the reason why it stayed the same."
 
-It anchors twice. In the body, _execution_: the agent reaches for the same behaviour every time the word appears, and
-inside flat reference it focuses attention on a class of thing to look for. In a pointer, _invocation_: when the same
-word lives in your prompts, your docs, and your codebase, the agent links that shared language to the material and
-reaches it more reliably.
+**Show an example where words leave a choice open,** such as a format, a tone, or a judgement. Agents often follow
+examples better than rules, but can copy a single one too closely. So give two that differ, and say what may vary.
 
-Look for a triad spelled out at three sites, or a pointer that spends a sentence gesturing at one idea. Each can
-collapse into a single token:
+- Weak: "Use meaningful names for the photos."
+- Better: "Name each photo by place, subject, and time, such as `oslo-harbor-1962.jpg` or `unknown-wedding-1910s.jpg`.
+  Write `unknown` for a missing part."
 
-- "fast, deterministic, low-overhead" → _tight_ (a _tight_ loop).
-- "a loop you believe in" → _red_, turning a fuzzy gate into a binary observable state (the loop goes _red_ on the bug,
-  or it doesn't).
+**Use complete sentences and ordinary words.** A few more words cost less than a misread instruction. Established terms
+such as "root cause" are fine. Replace a term that you made up with what it means.
 
-You win twice: fewer tokens, and a sharper hook for the agent to hang its thinking on.
+- Weak: "Contracts: two-pass rule, except renewals."
+- Better: "Read each new contract twice, once for the dates and once for the amounts. For a renewal, read only the pages
+  that changed."
 
-**Negation** is the failure mode beside this lever: steering by prohibition drags the forbidden behaviour into context
-and makes it _more_ available, not less. _Don't think of an elephant_, and the elephant is all there is; the negation is
-a weak modifier the strongly-activated concept overruns, so the ban half-reads as an instruction to do the thing. Prompt
-the **positive**: state the target behaviour ("write one-line comments") so the banned one is never spoken. A
-prohibition earns its place only as a hard guardrail you cannot phrase positively; even then, pair it with the positive
-target so attention lands on what to do.
+**Leave out pressure,** such as capitals, "CRITICAL", or the same rule again in stronger words. It does not say what to
+do, and an agent can then apply the rule where it does not fit.
 
-## Pruning
+## Put each instruction in the right place
 
-- Keep each meaning in a **single source of truth**: one authoritative place, so changing the behaviour is a one-place
-  edit. **Duplication** (the same meaning in more than one place) costs maintenance and tokens, and inflates a meaning's
-  prominence on the ladder past its real rank. (The accidental inverse of a leading word, which repeats a token on
-  purpose, never the meaning.)
-- The **environment** is a source of truth too (`package.json` scripts, config files, the directory layout, `--help`
-  output), and a document that restates it is a **cache**: a copy of a lookup, earning its load only when the lookup is
-  expensive. Cache what the agent cannot find by looking: the unwritten convention, the reason behind a choice, the
-  gotcha no config confesses. Leave the one-file, one-command lookups to the environment, where they cannot go stale.
-- Point a rule at the **authoritative source** for what it asks for, such as the tool's own documentation, never at one
-  file in the tree that happens to show it. That file changes for its own reasons, and the rule silently starts
-  teaching whatever the file says next.
-- Check every line for **relevance**: does it still bear on what the document does? A line loses relevance by never
-  bearing on the task (mere exposition, or a branch that should be disclosed) or by going stale as the behaviour or
-  world it describes changes. Shorter documents are easier to keep relevant. Without a pruning discipline the default
-  fate is **sediment**: stale layers that settle because adding feels safe and removing feels risky, until you must core
-  down through them to find what is still live.
-- Hunt **no-ops** sentence by sentence: an instruction the model already obeys by default pays load to say nothing. The
-  test (does it change behaviour versus the default?) is model-relative, not reader-relative: two people disagreeing
-  about a no-op disagree about the default, and settle it by running the document, not by debate. When a sentence fails,
-  delete the whole sentence rather than trim words from it. The test also grades leading words: a word too weak to beat
-  the default (_be thorough_ when the agent is already thorough-ish) is a no-op, and the fix is a stronger word
-  (_relentless_), not a different technique.
+- **Choose the text that the agent has when it needs the rule.** Text that loads in every session costs attention in
+  every session, so keep it for what most sessions need or what prevents harm. Products differ in what they load and
+  when. Look it up in the product's documentation, or tell the user that you did not check it.
+- **Keep one subject together.** Put a limit or an exception directly after its rule, not into a section of its own.
+- **Put a rule before the work that it governs.** If a miss does real harm, give the rule its own short paragraph before
+  the steps, with its reason, because a rule inside a step is easy to miss. Do this for one or two rules in a text. More
+  of them become one more list.
+- **Move what only some cases need into another file.** Of a limit that prevents harm, move only the details, because
+  other tasks can cause it without opening the file. The wording of the pointer decides whether the agent opens it, so
+  name the case and what the file holds:
+  - Weak: "See `substitutes.md` for more information."
+  - Better: "Before you replace an ingredient, read `substitutes.md`. It lists the replacements that are unsafe for
+    guests with allergies."
 
-## Finishing a document
+## Change existing text
 
-A document is done when each lever above has been applied to it and left no open finding: every pointer's
-wording tested against its branches, every step ending on a completion criterion, every prohibition stated
-positively or kept as a guardrail with its positive target, every repeated meaning reduced to one source, and
-every sentence tested as a no-op.
+- **Change only what the request needs.** Leave other lines as they are, even if you would word them differently. If one
+  seems wrong or useless, tell the user, because it can have a reason that you do not see.
+- **Write the new state only.** Leave out "now", "no longer", and "changed from".
+- **Change every place that depends on the rule,** including examples and other files.
+- **Compare the old and the new text line by line.** Each rule, condition, exception, and reason is still there, or your
+  reply names it as dropped. Look closely at places where you shortened a rule or replaced it with a pointer, which is
+  not enough for a limit that prevents harm. If you rewrote a whole section and can use a subagent, give it both
+  versions, and ask which rules were lost or changed.
+
+## Repair an instruction that agents miss
+
+Do not start with stronger words, a repetition, or one more rule. First find the cause. Look at the record of a session
+where it went wrong, if there is one, and answer these questions in order:
+
+1. **Did the agent have the text at that moment?** If not, improve the pointer to it. If that fails or a miss does harm,
+   move the rule into a text that the agent always has.
+2. **Does another rule, an example, or the task say something else?** Settle which one holds, as "Before you write"
+   says, and change the other.
+3. **Can the text be read so that the agent did nothing wrong?** Reword that place, or add an example.
+4. **Is it hard to notice?** Find a rule in the same text that agents do follow, and compare the two: place, length,
+   situation, and action. Change what differs.
+5. **Is none of this the cause?** Propose a check or a block that does not depend on the agent's attention.
+
+Without a record, tell the user that the cause is a guess.
+
+Example: a translation agent often ignores the glossary. The rule is the third point inside step 4, "Polish the text".
+
+- Weak repair: "IMPORTANT: ALWAYS use the glossary!!!"
+- Better repair: take the rule out of step 4, and write before the steps: "Before you translate a chapter, list the
+  words in it that are in `glossary.csv`, and use the translations given there. Readers notice when a name changes
+  between chapters."
+
+The rule now comes before the work, names an action, and leaves a list that shows whether it was followed.
+
+## Check the text and report
+
+Read the finished text as an agent that has nothing else. For each instruction that you wrote, go through one ordinary
+case and one case at its edge. Fix the text if the agent would have to guess, or would do something that the user does
+not want. Check that each file, command, and tool that you name exists.
+
+In your reply, give the new or changed text and its place, what you dropped, what you assumed, and your proposals. This
+check finds unclear text, but only a trial in a fresh session shows whether agents follow it. Say that it is untried,
+and offer a trial if a miss would be costly.
