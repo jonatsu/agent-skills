@@ -1,19 +1,30 @@
-# AGENTS.md: agent-skills
+# agent-skills
 
-Instructions for agents working in this repository; `CLAUDE.md` is a symlink to this file. The repository holds
-skill packages and the checks behind `just check`, nothing that installs them. Decide names, layout, and content
-by what serves the skills and their readers; how a tool installs or selects them is that tool's concern, never a
-constraint here. The repository stands alone: describe it on its own terms, and name a repository that installs or
-consumes these skills only in `TODO.md` and other ledgers that track work between the two.
+This public repository holds skills for AI agents, and the checks behind `just check`.
+
+If your change makes a fact in this project's instruction files wrong or missing, correct it in the same commit. Ask
+before you change a rule.
+
+Read these before any work on the subject, including a review:
+
+| Before work on | Read | Because |
+| -- | -- | -- |
+| a new or reworked skill | the skill `skill-production`, and `skills-refactoring/SKILL-REFACTORING.md` | how we agree on its job, test it, and review it, and which skills are finished |
+| how one core engineering skill hands over to the next | `docs/engineering-pipeline.md` | the flow from an idea to verified work |
+| `docs/` | `docs/AGENTS.md` | when a dated record is worth writing, and where it goes |
+| runs of eval cases, such as `just evaluate <skill>` | `evaluations/README.md` | the setup, and how many agent runs a command starts |
+| an archived skill | `archived/README.md` on the `archived` branch | the archive procedure, and which reviews are deferred |
+| a failure of a tool or a check here | `docs/findings/README.md` | known problems by symptom |
 
 ## Boundaries
 
-This repository is public.
-
+- Decide names, layout, and content by what serves the skills and their readers. How a tool installs or selects them is
+  that tool's concern, never a constraint here.
+- The repository stands alone. Describe it on its own terms, and name a repository that installs or consumes these skills
+  only in `TODO.md` and other ledgers that track work between the two.
 - Never commit a secret, a customer or client name or detail, a personal path, an email address, or an internal
   host, in a file or a commit message. Hooks catch secrets, your home directory path, and email addresses
-  outside the noreply and reserved example domains; names, client details, and hosts are your responsibility,
-  as are commit messages.
+  outside the noreply and reserved example domains, in both. Names, client details, and hosts are your responsibility.
   Use reserved example values (`example.com`, `/home/user`) in a skill's examples.
 - Material drawn from the author's private or work projects can carry their vocabulary without their name:
   project, product, host, layer, machine, or configuration names, and paths into them. Before committing work
@@ -32,76 +43,29 @@ This repository is public.
 
 ## Gotchas
 
+- Run `just check` before calling work done.
 - **Run both validators, never one.** The specification validator passes a file that breaks every repository policy,
-  and the policy validator does not check frontmatter shape. `just skill-check` runs both, even when the first fails.
-  Report them separately; never describe one as covering the other.
+  and the policy validator does not check frontmatter shape. `just skill-check <skill-dir>` runs both, even when the
+  first fails. Report them separately; never describe one as covering the other.
 - **Commit only when no subagent is editing this checkout.** Pre-commit stashes unstaged changes while its hooks run,
   and edits made in that window are lost. Give an editing subagent its own worktree.
 - **Check by hand any reference that is not a Markdown link or a script path.** `just check` matches only those, line
   by line, so any other reference that leaves a skill's folder passes unseen.
 - **Run `uv run --frozen pre-commit run --files <your paths>` instead of `just check` while another session has
   uncommitted work here.** The whole-tree hooks reformat its files, and that cannot be undone.
-
-## Focused Sources
-
-Read the focused source before acting:
-
-- `README.md` describes the layout and how the skills are used.
-- `docs/engineering-pipeline.md` states the intended flow of the core engineering skills, from idea to verified
-  work. Read it before changing a pipeline skill's handoff or scope.
-- [skills-refactoring/SKILL-REFACTORING.md](skills-refactoring/SKILL-REFACTORING.md) lists the skills that the current
-  refactoring has finished. The `skill-production` skill says how to work on one.
-- `archived/README.md` on the `archived` branch defines the archive procedure, and its "Review is deferred" rows
-  record which reviews are still outstanding.
-- `TODO.md` holds the skill backlog and unevaluated candidate sources.
-- [docs/findings/README.md](docs/findings/README.md) indexes past findings by symptom. Open the matching note when its
-  symptom appears.
-
-## Stack
-
-- Skills are Markdown with YAML frontmatter; their bundled scripts are mostly Python and Bash.
-- The checks under `checks/` are Python 3.11 or later, run through `uv` with the committed `uv.lock`; the Rust skills'
-  examples build with Rust and clippy. `mise.toml` pins every tool version.
-- The optional runs under `evaluations/` use promptfoo, pinned in `evaluations/package-lock.json`, on Node.
-
-## Commands
-
-```bash
-just check                     # history secrets scan, every commit-stage hook, both test suites; run before calling work done
-just skill-check <skill-dir>   # both validators over one skill
-just test                      # the checks' own tests and the bundled-script tests
-just evaluate <skill>          # plan the agent runs of a skill's eval cases; --max-runs starts them
-uv run --frozen pre-commit run --files <paths>   # the hooks over only the files you changed
-uv run --frozen skill-checks --help   # each single check over the whole tree, such as spec or rust-examples
-```
-
-## Layout
-
-- `skills/` holds every skill, one folder per skill inside a group named for its subject, such as `skills/nix/`. A
-  skill's `SKILL-JOB.md`, where it has one, records its agreed job and the user's decisions about it.
-- `.agents/skills/` holds the skills for work in this repository itself, such as `skill-production`. They may rely on
-  this repository's files, and nobody installs them elsewhere. `.claude/skills` is a symlink to this folder, so that
-  Claude Code finds them too.
-- `skill-drafts/` holds unfinished skills, one folder each, until they are finished and move to their place. Never
-  install or cite a draft, except as a copy in a test project that is removed afterwards. The skill validators skip the
-  drafts, so run `just skill-check` on one yourself; every other hook covers them.
-- `skills-refactoring/` holds the list of finished skills, and goes away when the refactoring ends.
-- `checks/` holds the validators and checks behind `just check`, with their tests; `tests/` holds the tests for
-  scripts bundled inside skills.
-- `docs/` holds dated evaluations, reviews, and research, the findings, and `docs/skill-conventions.md`; see
-  [docs/AGENTS.md](docs/AGENTS.md).
-- `evaluations/` runs skills' eval cases as real agent runs; see [evaluations/README.md](evaluations/README.md).
-- Archived skills live on the `archived` branch, never on `main`.
+- **The skill validators skip `skill-drafts/`,** so run `just skill-check` on a draft yourself. Never install or cite a
+  draft, except as a copy in a test project that is removed afterwards.
+- **A skill's `SKILL-JOB.md` holds its agreed job and the user's decisions.** Read it before you change the skill.
 
 ## Quality Bar
 
 Adaptable, changeable, and documented come first: people copy these skills into their own setups, agents change them
 often, and agents act on these documents. Keep every change passing these checks:
 
-- A skill copied alone works: no reference leaves its folder, `compatibility` declares every sibling skill and
-  outside tool it needs, and its licence terms travel with it. Notes for the person installing it, such as the tool
-  versions it was tested with and the tools it rejects with the reasons, go in a `README.md` beside its `SKILL.md`,
-  shaped as the Skill READMEs section of [docs/skill-conventions.md](docs/skill-conventions.md) says.
+- A skill copied alone works, and `compatibility` declares every sibling skill and outside tool it needs. Notes for the
+  person installing it, such as the tool versions it was tested with and the tools it rejects with the reasons, go in a
+  `README.md` beside its `SKILL.md`, shaped as the Skill READMEs section of
+  [docs/skill-conventions.md](docs/skill-conventions.md) says.
 - A fork gets `just check` green from the README alone, with its own identity. Walk that path again whenever the
   README's setup section changes.
 - Every bundled script has a test under `tests/` that fails when its exit status breaks. The `script-tests` hook
@@ -120,7 +84,10 @@ often, and agents act on these documents. Keep every change passing these checks
   is organized, and `-standards` for a policy that artifacts must meet.
 - **Rename a skill when its name misleads or breaks these rules.** Rename it in its own commit, and update every
   reference here in that commit, because other skills and documents cite it by name.
-- **By coupling.** Agent-agnostic skills go in a subject group under `skills/`. A skill that works with only one
+- **First by who uses it.** A skill that is only for work in this repository goes in `.agents/skills/`, and may rely on
+  this repository's files. An unfinished one starts in `skill-drafts/`, and an archived one lives on the `archived`
+  branch, never on `main`.
+- **Then by coupling.** Agent-agnostic skills go in a subject group under `skills/`. A skill that works with only one
   agent, because it is about that agent's own files or features, goes in a directory named for that agent.
 - **Then by subject.** A skill that fits two subjects goes where a reader would look first. **A skill name must
   stay unique across every group**; `just check` fails on a duplicate, because agents receive every skill flat.

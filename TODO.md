@@ -57,9 +57,14 @@ Closes when the refactoring is done and that list is deleted. Raised 2026-12-28.
 
 ### Spring Cleaning of This Repository's Instruction Files
 
-Clean up `AGENTS.md` and `docs/AGENTS.md` with the new `agent-context-files`, as its first real trial. What only looks
-unnecessary comes to me as a proposal first. Closes when I have answered the proposals, the files are cleaned up, and
-what the trial showed about the skill is repaired or recorded. Raised 2027-01-01.
+The first cleanup of `AGENTS.md` with the new `agent-context-files` is done, and `docs/AGENTS.md` needed no change. Two
+proposals are open:
+
+- Move the section "Naming and Placing a Skill" to `docs/skill-conventions.md`, and name it in the table of the root
+  file. Only work that names, moves, or adds a skill needs it, and it is a fifth of the file.
+- Shorten "Writing Documentation" after `plain-language-writing` is finished, because the two will overlap.
+
+Closes when I have answered both, and what the trial showed about the skill is repaired or recorded. Raised 2027-01-01.
 
 ### Rework `plain-language-writing`
 
