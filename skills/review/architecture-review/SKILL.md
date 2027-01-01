@@ -1,6 +1,6 @@
 ---
 name: architecture-review
-description: Review a software architecture for soundness, whether a design document, ADR, or spec before it is built, or an existing system's structure. Use when asked whether a design or architecture is sound, to review a design or ADR before committing to it, or what breaks if a structural decision is wrong. A spec's requirements and acceptance go to writing-specs, writing a design to technical-design, a whole project's upkeep and usability to project-quality-review, and a code change to code-change-review.
+description: Review a software architecture for soundness, whether a design document, ADR, or spec before it is built, or an existing system's structure. Use when asked whether a design or architecture is sound, to review a design or ADR before committing to it, or what breaks if a structural decision is wrong. A spec's requirements and acceptance go to writing-specs, writing a design to technical-design, a whole project's upkeep and usability to project-quality-review, and a code change to review-code-changes.
 license: MIT
 metadata:
   author: Joonas Onatsu

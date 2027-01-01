@@ -61,13 +61,6 @@ The cleanup of `AGENTS.md` with the new `agent-context-files` is done, and `docs
 left is the section "Writing Documentation". It overlaps with the finished `plain-language-writing`, so shorten it, and
 show me the proposal first. Closes when that is decided. Raised 2027-01-01.
 
-### Merge the Two Code Reviews Into `review-code-changes`
-
-The skill `code-change-review` and the maintainability review in `coding-standards` become one skill, and the two
-review subagents in agent-setup become one. The job is agreed since 2027-01-01, and stands with the next step in
-[its record](skill-drafts/review-code-changes/SKILL-JOB.md). Another session merges the subagents when the skill is
-finished. Closes when both are done.
-
 ### Bring the Attributions Pattern Into `skill-writing` and `skill-review`
 
 Recorded 2027-01-02. When the two skills replaced `skill-forge`, the pattern for crediting a third-party skill did not
@@ -119,7 +112,7 @@ skill works when it is copied alone. Raised 2026-12-28.
 
 ### Skills That Assume a Language Server
 
-`coding-standards`, `code-change-review`, `plan-review`, and `architecture-review` tell agents to use the references or
+`coding-standards`, `review-code-changes`, `plan-review`, and `architecture-review` tell agents to use the references or
 definitions of a language server. Agents often have none, and mine have none since 2027-01-01. The skills should name it
 only as an option beside a text search. Closes when each of the four works without one. Raised 2027-01-01.
 
@@ -456,7 +449,7 @@ On 2026-12-13, an upgrade command in one of my projects refused its normal case:
 between the device and the desired configuration, but an upgrade normally runs because that configuration has
 changed. Every review had checked the code against the design, and none checked the design against the system's
 realistic state when the command runs. That project's instructions now require such a walk. Consider making it
-a step of `skills/review/architecture-review` (and perhaps `code-change-review`): walk each command or flow through its
+a step of `skills/review/architecture-review` (and perhaps `review-code-changes`): walk each command or flow through its
 realistic preconditions, such as pending changes, version skew between components, an interrupt, and a rollback, and
 judge whether the design's rules serve the normal case. Closes when the skill carries the step, or I decide the
 repository rule is enough.

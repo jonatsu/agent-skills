@@ -1,6 +1,6 @@
 ---
 name: project-quality-review
-description: Review a whole project for how easily its people use, adapt, and maintain it, fix the findings the user approves, or set a new project's quality bar. Use when asked whether a project is maintainable or user-friendly, to refresh an existing project as a whole, for a question that crosses setup, docs, interfaces, and code, such as whether a newcomer can get it running from a clean checkout, or to set the qualities a new project must keep. Checker and tracked-file audits go to repo-audit, a single change to code-change-review, a system's structure to architecture-review, and one surface alone to its own skill, such as coding-standards or cli-ux-design.
+description: Review a whole project for how easily its people use, adapt, and maintain it, fix the findings the user approves, or set a new project's quality bar. Use when asked whether a project is maintainable or user-friendly, to refresh an existing project as a whole, for a question that crosses setup, docs, interfaces, and code, such as whether a newcomer can get it running from a clean checkout, or to set the qualities a new project must keep. Checker and tracked-file audits go to repo-audit, a single change to review-code-changes, a system's structure to architecture-review, and one surface alone to its own skill, such as coding-standards or cli-ux-design.
 license: MIT
 metadata:
   author: Joonas Onatsu

@@ -228,7 +228,7 @@ When a unit touches authentication, authorization, secrets, input parsing, deser
 surface, add a `security-review` stage for it, run by someone other than the implementer.
 
 Whenever an accepted spec, design, or plan governs the outcome, the final integration gate includes a
-conformance review. Dispatch it separately from the code review, so the code reviewer stays focused on correctness,
+conformance review. Dispatch it separately from the code review, so the code reviewer stays focused on the code,
 unless the small-change exception below applies.
 Its reviewer is a fresh subagent, lane, session, or person. Its brief names `spec-conformance-review` and supplies the
 spec, design, and plan locations and the base and head revisions. Record its material findings in the same
@@ -236,10 +236,10 @@ review record as the code review's. Both close before the gate does, so the conf
 parallel approval path.
 
 The exception is a small, low-impact change with a settled request and acceptance: one independent reviewer may give
-both conclusions, correctness under `code-change-review` and conformance under `spec-conformance-review`, each reported
-on its own, unless repository policy requires separate reviewers. State that choice and its reason in the plan, as for a
-documented self-review. The gate closes when correctness leaves no blocking finding and conformance leaves no Must fix
-open; each Should fix becomes a tracked follow-up.
+both conclusions, the code under `review-code-changes` and conformance under `spec-conformance-review`, each reported
+on its own, unless repository policy requires separate reviewers. State that choice and its reason in the plan, as for
+a documented self-review. The gate closes when neither leaves a Must fix open; each Should fix becomes a tracked
+follow-up.
 
 By default, plan one focused independent review per substantive unit, then the final integration code review for
 multi-unit changes, and the conformance review whenever an accepted spec, design, or plan governs the outcome. Hand each

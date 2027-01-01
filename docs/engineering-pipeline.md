@@ -182,7 +182,7 @@ The plan names an independent review after each substantive unit and at final in
 that reviewer in its own way, as a subagent or a separate session. A review skill the implementer runs in its own
 session is a self-review: it fills an independent gate only where the plan allows a documented self-review for that
 unit, as `implementation-planning` does for small, low-impact changes.
-Whichever supplies it, `code-change-review` holds the method a correctness reviewer applies.
+Whichever supplies it, `review-code-changes` holds the method: correctness first, then maintainability.
 
 ## Skills used at any stage
 

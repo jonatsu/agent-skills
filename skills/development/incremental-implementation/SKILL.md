@@ -33,7 +33,7 @@ project records a quality bar, rerun the bar's checks the work touched, as a pla
 Dispatch the review after the last slice lands. When the plan assigns both conclusions to one reviewer for a small
 change, that reviewer gives it. Otherwise send it to a fresh subagent or review lane whose brief names
 `spec-conformance-review` and supplies each governing document with its revision and the delivered change. The
-code reviewer judges correctness and stays on that job. Fix a mismatch in the code as a new slice, then rerun the
+code reviewer judges the code and stays on that job. Fix a mismatch in the code as a new slice, then rerun the
 review. Report a mismatch that needs a document changed to that document's owner instead of editing it.
 
 Before a deployment or a test on real hardware, agree with the user on what has to work for it to be worth doing.
@@ -69,13 +69,10 @@ A slice is finished when the plan, the TODO list, and every other record that it
 Verify each slice before writing the next: a bug carried past its slice makes every later slice suspect and hides
 which change caused it.
 
-Beyond the review stages the plan places, decide from the code's complexity and the project's size whether a
-maintainability review should join the correctness review. An example is a review against `coding-standards` beside the
-`code-change-review` correctness review. When unsure, ask the user, or on an unattended run decide and record the call.
+A code review at the stages that the plan places covers correctness and maintainability, as `review-code-changes` does.
 When a slice touches authentication, authorization, secrets, input parsing, deserialization, or an agent's tool surface,
-have someone other than the implementer run `security-review` on it before the next slice builds on it. Fold its
-findings in before the next slice builds on the code. A correctness review alone misses the naming, placement, and
-comments that make the next change hard to find.
+have someone other than the implementer run `security-review` on it, and fold its findings in, before the next slice
+builds on it.
 
 ## Keep Every Slice Landable
 

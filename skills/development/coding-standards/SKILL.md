@@ -1,6 +1,6 @@
 ---
 name: coding-standards
-description: "Write, refactor, and check code against language-agnostic standards: design principles, naming, comments, formatting, types, errors, logging, and code smells. Use before writing a new file or function, when copying or adapting code from another project, when refactoring, when applying the quality gate before a commit, or when reviewing a change for maintainability against these standards. Language-specific style belongs to that language's skill (python-style), a correctness review of a change to code-change-review, the structure of a system across modules to architecture-review, a whole project's upkeep and usability to project-quality-review, and writing tests to test-engineering."
+description: "Write, refactor, and check code against language-agnostic standards: design principles, naming, comments, formatting, types, errors, logging, and code smells. Use before writing a new file or function, when copying or adapting code from another project, when refactoring, or when applying the quality gate before a commit. Language-specific style belongs to that language's skill (python-style), a review of a change to review-code-changes, the structure of a system across modules to architecture-review, a whole project's upkeep and usability to project-quality-review, and writing tests to test-engineering."
 license: MIT
 metadata:
   author: Joonas Onatsu
@@ -29,7 +29,6 @@ Load a reference when its concern is in play:
   `references/solid-and-quality.md`.
 - Comment content, annotations, and worked examples: `references/comments.md`.
 - Testing standards and the solve-the-problem-not-the-test rule: `references/testing-standards.md`.
-- Reviewing a change for maintainability, with its method and report: `references/maintainability-review.md`.
 
 A language-specific rule always wins over a default here where the two differ.
 
