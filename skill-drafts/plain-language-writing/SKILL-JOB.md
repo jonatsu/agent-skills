@@ -99,7 +99,14 @@ and regrouping it can break the thread. Nobody has tested yet how well this work
 - **Repair rounds used:** 0 of 2. The change from my comments and sources came before the reviews, so it
   does not count.
 
-- **Comments of the user,** all of them in the second version. From my choice:
+- **Comments of the user,** all of them in the second version, except for these two, which correct it:
+
+  - Every limitation or constraint has to stand out, not only one that costs the reader something.
+  - Say each fact once. My email names the church hall twice, but that is one example, and I did not think it through. A
+    second mention with a slightly different job rarely bothers anybody, but the skill should steer away from it. It
+    easily leads to needless repetition, or scatters the important facts, figures, and reasons.
+
+  From my first choice:
 
   - A limit that costs the reader something if they miss it has to stand out, for example in bold. I overlooked "files
     over 5 GB are left out" in the middle of a paragraph, although the text had it.
@@ -107,7 +114,6 @@ and regrouping it can break the thread. Nobody has tested yet how well this work
     In the email, I overlooked them after the deadline. My own version runs: event, problem, why the other way out is
     not good enough, request, second request, deadline.
   - Say how a second request depends on the first: "If the heating issue can be sorted out, we would also need …".
-  - A repeated fact is not noise if it has a different job the second time, such as the reason for a deadline.
   - A page says at the start what it is about. A heading right under the title, or for a few sentences that belong to the
     introduction, is needless.
   - Bold on plain labels such as "Database" is pointless.
