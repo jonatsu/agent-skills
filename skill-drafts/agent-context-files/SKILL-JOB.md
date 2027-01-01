@@ -12,8 +12,10 @@ loaded when needed. People can read them too.
   file. A table says what to read before which task, and why. What a check, a hook, or a skill does better goes there.
 - **Keep it true.** Agents correct, add, and remove facts in the same change, without asking, and mention it in one
   line. They ask before they change a rule that the user decided.
-- **Clean up old files.** Agents fix what is provably outdated, duplicated, or never loaded. They propose what only looks
-  unnecessary, each with a reason, and the user decides.
+- **Clean up old files.** Agents fix what is provably outdated, duplicated, or never loaded. They remove filler without
+  asking, and name it in their reply: advertising and long descriptions of the project, file trees, feature lists, plain
+  lists of commands, general advice, and the story behind a rule. Anything else that only looks unnecessary is a proposal
+  with a reason, and the user decides.
 
 It works for Claude Code, Codex, and other agents. It does not cover global instructions.
 
@@ -28,7 +30,9 @@ It works for Claude Code, Codex, and other agents. It does not cover global inst
 - A skill is not loaded for an ordinary code change, so it cannot keep the files true by itself. Each root `AGENTS.md`
   therefore gets one line for that: "If your change makes something here wrong, correct it in the same commit."
 - Reading shows that a line is outdated, duplicated, or never loaded. It does not show that agents do fine without the
-  line. So a line that only looks unnecessary is a proposal.
+  line. So a line that only looks unnecessary is a proposal. Filler is the exception, since 2027-01-01: with the strict
+  rule, two of four models left all of it in the file, which was worse than a cleanup without the skill. The rule behind
+  a story stays, with its reason.
 - Nobody drops a line silently. I have had to put back points that were dropped without telling me.
 - I read these files myself to see whether they are good, so they have to be clear to a person too. Links between
   documents are useful for people. For an agent, a pointer has to say when to open the file, and a rule that must not be
@@ -52,22 +56,22 @@ It works for Claude Code, Codex, and other agents. It does not cover global inst
 
 ## Open work
 
-- **Next step:** my answer to the question whether a cleanup may remove obvious filler. Then the repair, and the two
-  reviews.
+- **Next step:** read the two reviews, which started on 2027-01-01, and repair what has a reason.
+- **What the second round showed:** with the repaired passage, Sonnet and Terra cut the file from 83 lines to 34 and 29.
+  The filler went, and every decision stayed.
 - **What the first round showed:** adding a second agent, starting from nothing, and the line for upkeep all worked. The
   cleanup failed on Sonnet and Terra. They left advertising, a file tree, and general advice in place, and only proposed
   to remove them, because the job says that a line which only looks unnecessary is a proposal. Sonnet did better without
   the skill. Haiku and Sol removed the filler, and no run lost a decision.
-- **Done:** the job, the record, the first version by a clean session, and the script. `ATTRIBUTIONS.md` is still the old
-  one.
-- **Test runs left:** 5 of 16. The agents are Claude Code and Codex, each with an everyday model (Sonnet 5.6, GPT-6.2 Sol)
+- **Done:** the job, the record, the first version by a clean session, the script, and the attributions.
+- **Test runs left:** 3 of 16. The agents are Claude Code and Codex, each with an everyday model (Sonnet 5.6, GPT-6.2 Sol)
   and a weaker one (Haiku 5.5, GPT-6.1 Terra). The first round started on 2027-01-01 with 11 runs:
   - cleaning up a grown file: the new skill on all four, and the old skill and no skill on Sonnet
   - adding a second agent to a project: Sonnet and Terra
   - starting from nothing: Haiku and Sol
   - an ordinary change, without the skill, in a project whose `AGENTS.md` has the line for upkeep: Haiku
 - **Reviews:** one by Claude and one by Codex, both open.
-- **Repair rounds used:** 0 of 2.
+- **Repair rounds used:** 0 of 2 after the reviews. One passage was repaired before them, after the first round of runs.
 - **Comments of the user:** none open.
 - **Real trial:** when the skill is finished, I want a spring cleaning of this repository's own instruction files with it.
   What looks unnecessary there comes to me as a proposal first.

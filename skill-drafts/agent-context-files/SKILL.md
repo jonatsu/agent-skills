@@ -50,11 +50,12 @@ Write these:
 - a limit or another decision of the user, with its reason
 - a choice that differs from what agents do by default, with one short code example if it is a style
 
-Leave these out:
+Leave out filler:
 
-- an overview of the project, a file tree, or a list of all commands. Overviews did not help agents find files sooner.
-- general advice, and what a linter or formatter already enforces
-- the story behind a rule, such as dates and incidents. Keep the reason.
+- advertising, and any description of the project beyond that one sentence
+- a file tree, a list of features, or a plain list of commands. Overviews did not help agents find files sooner.
+- general advice that fits any project, such as "write clean code", and what a linter or formatter already enforces
+- the story behind a rule, such as dates and incidents. Keep the rule and its reason.
 
 For the wording, use the skill `writing-for-agents` if you have it. Otherwise, write complete sentences that a person
 understands without this conversation, because people read these files too.
@@ -166,7 +167,8 @@ Leave the instruction files of vendored code alone. If a file is generated, chan
 | A fact that the project disproves | Correct it, or remove it if nothing takes its place |
 | The same line twice for the same readers | Keep the copy that reaches everyone who needs it |
 | A file that no agent loads | Make it load, or move its lines into a file that does |
-| A true line that looks unnecessary, or would fit better elsewhere | Leave it. Propose the change, with a reason for each line |
+| Filler, as listed in "Decide which lines belong" | Remove it without asking, even if it is true. Keep each command, trap, limit, or decision that stands in it |
+| Another true line that looks unnecessary, or would fit better elsewhere | Leave it. Propose the change, with a reason for each line |
 | A decision that looks outdated, or two that contradict each other | Leave it, and ask |
 | A fact that you cannot check | Leave it, and say so |
 

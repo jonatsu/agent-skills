@@ -2,8 +2,10 @@
 
 "Tried" marks what was tried on 2027-01-01 with Claude Code 2.1.358 and Codex 0.180.0. Everything else was read in the
 documentation or source on 2026-12-04, and not tried: Claude Code 2.1.336, Codex 0.174.0, OpenCode 2.4.4 and 1.19.6, Pi
-1.8.0, and Oh My Pi 19.4.3. Before you rely on something that was not tried, or for an agent that is not listed, look in
-the agent's documentation. Say what you could not check.
+1.8.0, and Oh My Pi 19.4.3. Antigravity's documentation was read on 2027-01-01.
+
+Before you rely on something that was not tried, or for an agent that is not listed, look in the agent's documentation.
+Say what you could not check.
 
 | Agent | In the start folder and above | Nested file below the start folder | Rule in `.agents/rules` |
 | -- | -- | -- | -- |
@@ -12,7 +14,7 @@ the agent's documentation. Say what you could not check.
 | OpenCode 2 | `AGENTS.md`. `CLAUDE.md` only in a folder without `AGENTS.md` | When it reads a file or lists a folder there | No |
 | Pi | `AGENTS.md`, otherwise `CLAUDE.md` | No | No |
 | Oh My Pi | Both names, one file for each folder | No, but its prompt can list the paths | Only with the fields `globs` and `description` |
-| Antigravity | Not known here | Not known here | Skips a rule without the field `trigger` |
+| Antigravity | `AGENTS.md`, up to the root of the repository | No | Skips a rule without the field `trigger` |
 
 An agent that does not load a nested file or a rule by itself depends on the table in the root file. Do not add the
 fields of Oh My Pi and Antigravity, because this skill does not support them yet.

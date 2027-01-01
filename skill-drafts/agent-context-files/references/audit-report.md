@@ -12,7 +12,7 @@ Change nothing during an audit. Run the check script, and compare each line with
    from it, the evidence, the fix, and one tier:
    - **Must fix:** agents act wrongly or miss a rule. Examples are a wrong command, a contradiction, a file that an
      agent of the project does not load, and two files that differ.
-   - **Should fix:** the files cost more or go stale sooner than they need to, such as through duplicates.
+   - **Should fix:** the files cost more or go stale sooner than they need to, such as through duplicates or filler.
    - **Consider:** optional. Report at most five, and say how many you left out. Put all lines that only look
      unnecessary into one of these findings, each with its reason.
 4. **Unverified:** what you suspect but could not show, each with the check that would settle it.
