@@ -101,6 +101,13 @@ Three rules from the language rule files are in no skill, or only in some:
 - Look up a crate on docs.rs in the version that `Cargo.lock` resolves. `rust-async` and `rust-unix-processes` say so,
   and `rust-style` does not.
 
+### Merge the Two Code Reviews Into `review-code-changes`
+
+The skill `code-change-review` and the maintainability review in `coding-standards` become one skill, and the two
+review subagents in agent-setup become one. The job is agreed since 2027-01-01, and stands with the next step in
+[its record](skill-drafts/review-code-changes/SKILL-JOB.md). Another session merges the subagents when the skill is
+finished. Closes when both are done.
+
 ### Rework `architecture-styles`
 
 `python-code-organization` had a section on the layers of an application. That
@@ -116,7 +123,11 @@ reworked skill. Raised 2027-01-01.
 I want to look at this skill soon. On 2027-01-01, it got rules on merging duplicates, shared code, boolean switches,
 lookup tables, empty layers, and keeping decisions apart from files and the network. Nobody has tested them yet.
 `python-style` carries the same rules for Python, so compare the two when one changes. What else should change is not
-settled, so agree with me on the job first. Closes when I have accepted the reworked skill. Raised 2027-01-01.
+settled, so agree with me on the job first. Three points from the skill `code-review-and-quality` in
+<https://github.com/addyosmani/agent-skills>, at commit `abeb209`, are worth a place here. A refactoring has to reduce
+what a reader keeps in mind, and not only move it. A special case does not belong into code that has nothing to do
+with it. Name the usual remedy for each structural problem. Closes when I have accepted the reworked skill. Raised
+2027-01-01.
 
 ### Separate `incremental-implementation` From `implementation-planning`
 
