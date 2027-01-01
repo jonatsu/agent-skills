@@ -63,8 +63,8 @@ and regrouping it can break the thread. Nobody has tested yet how well this work
 
 ## Open work
 
-- **Next step:** the spring cleaning of this repository's instruction files comes first. Then step 3 of
-  `skill-production`: a clean session writes the first version.
+- **Next step:** read the first version, which a clean session has been writing since 2027-01-01, and compare it with
+  this record. Then try it out.
 - **Done:** the job and this record.
 - **Test runs left:** 24 of 24, in Claude Code and Codex, each with an everyday and a weaker model. The same short
   writing task runs with the old skill, the new one, and none. I pick the best text without knowing which is which.
@@ -76,4 +76,6 @@ and regrouping it can break the thread. Nobody has tested yet how well this work
     `tests/test_writing_sentence_limits.py` keeps them in step. They become a guide there too.
   - `documentation-writing` and `repo-community-docs` cannot work without this skill, so check that it still gives them
     what they need.
+  - Other skills name parts of this one: "the reader-ready pass" in many of them, its "sentence rules" in
+    `documentation-writing`, and the "deletion test" in `git-commits-and-recovery`. Check each of these names.
   - My global writing rules repeat many of the old rules. Changing those is separate work.
