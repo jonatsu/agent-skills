@@ -63,8 +63,8 @@ and regrouping it can break the thread. Nobody has tested yet how well this work
 
 ## Open work
 
-- **Next step:** 9 runs try the second version on harder tasks. Then I compare its texts with those of the old skill,
-  without knowing which is which, and the two reviews follow.
+- **Next step:** I compare three pairs of texts from the old and the new skill, without knowing which is which. Then one
+  repair takes in my comments and the findings of the second round, and the two reviews follow.
 
 - **Sources are complete:** I asked to work the two articles below into the draft, and a clean session did that together
   with all my comments. The draft now has pairs of worse and better, a part on messages that ask for something, and one
@@ -73,6 +73,10 @@ and regrouping it can break the thread. Nobody has tested yet how well this work
 - **Second round, 9 runs:** a guide from loose notes with a missing fact that can do harm, a request with scattered
   reasons, and a tiring page for a reception, each on Sonnet with the old skill and the new one. The first two also run
   on Terra, and a request only to polish sentences runs on Haiku.
+
+- **What the second round showed,** without the pairs that I compare: all 9 runs finished. Terra put a reason after the
+  request that it supports, and stated as a cause what the notes only put side by side. Haiku left the order alone and
+  offered to regroup, but a new "them" narrowed a rule about all tools to the motor tools.
 
 - **My choice, without knowing the versions:** the new skill won for the regrouped page, and the old one for the help page
   and the email.
