@@ -11,7 +11,7 @@ afterwards.
   out what agents do well without being told.
 - An existing project's own conventions come first. A difference from my preferences alone is no defect.
 - Everyday work needs only the main file. What few tasks need is in a reference file.
-- A command-line interface that people use is always made with Typer.
+- A command-line interface that people use is always made with Typer, unless the project already uses something else.
 
 It does not cover tool setup, type-checker problems, error design, async code, parallel work, or how to write tests,
 because other skills do. It also doesn't choose an application's architecture.
@@ -33,11 +33,13 @@ because other skills do. It also doesn't choose an application's architecture.
 
 ## Open work
 
-- **Done:** the job is agreed (2027-01-01).
-- **Next step:** run the test requests without a skill, to see what agents do well anyway. Then a clean session writes
-  the first version.
-- **Runs:** at most 12, with Claude Sonnet 5.6 and GPT-6.1 Terra. The first 4 started on 2027-01-01: two requests
-  without a skill on both models. So 8 are left.
+- **Done:** the job is agreed (2027-01-01), and two requests ran without a skill.
+- **Next step:** a clean session writes the first version. Then the same two requests run with it.
+- **Runs:** 8 of 12 left, with Claude Sonnet 5.6 and GPT-6.1 Terra.
+  - Requests: a new command-line program for a library desk, and a repair with a new option in a small existing project.
+  - Without a skill, both models got the layout, times, encodings, the repair, and the restraint in the existing project
+    right. Neither used Typer, `attrs`, or Google-style docstrings. Terra wrote no annotations and put all logic into the
+    command line.
 - **Reviews:** one by Claude and one by Codex are allowed. Neither is done.
 - **Repair rounds used:** none of two.
 - **The switch, after my final yes:**
