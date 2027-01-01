@@ -47,5 +47,5 @@ They skip the full process. In each case, the record is updated if the skill has
 
 ## Open work
 
-- The first use on a real skill, the merge of `python-code-organization` into `python-style`. I accept the skill only
-  after that.
+- The first use on a real skill is done: `python-code-organization` is merged into `python-style`. My decision whether I
+  accept the skill is open.

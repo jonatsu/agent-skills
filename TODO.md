@@ -17,10 +17,10 @@ This comes before the other skill work, because every later rework can then foll
 
 [`skill-production`](.agents/skills/skill-production/SKILL.md) leads the work on a skill in this repository, from
 agreeing on its job to my final review. It came here as a draft on 2027-01-01, out of the private materials repository.
-I have read it closely, and my comments are in it. What is left is to use it once for a real skill, and to repair what
-went wrong.
+I have read it closely, and my comments are in it. Its first real use is done: `python-code-organization` is merged into
+`python-style`. What is left is to repair what went wrong there, and to look at its length, which is about 280 lines.
 
-Closes when I have accepted it after that first real use. Raised 2027-01-01.
+Closes when I have accepted it. Raised 2027-01-01.
 
 ## Prove the New Skills in Real Use
 
@@ -147,21 +147,15 @@ still true. It also gives advice on wording, such as limits for the length of a 
 [links](#settle-how-far-agents-navigate-by-links). Closes when I have accepted the reworked skill, and the two do not
 contradict each other. Raised 2027-01-01.
 
-### Merge `python-code-organization` Into `python-style`
-
-In work since 2027-01-01, as the first real use of [`skill-production`](#finish-skill-production). The agreed job, my
-decisions, the state of the work, and the next step are in
-[`skill-drafts/python-style/SKILL-JOB.md`](skill-drafts/python-style/SKILL-JOB.md). Closes when one skill covers both, no
-rule is lost without a reason, and nothing cites the old skill. Raised 2027-01-01.
-
 ### Rework `architecture-styles`
 
-This comes right after the merge above. `python-code-organization` has a section on the layers of an application, and it
-goes, because `architecture-styles` covers the subject. What else should change in `architecture-styles` is not settled
-yet, so agree with me on its job first, with [`skill-production`](#finish-skill-production). Check then that nothing from
-that section is missing: where a type belongs that describes the contract between two layers, a note in the repository
-on which layers it has, and the `layers` contract of `import-linter`. Closes when I have accepted the reworked skill.
-Raised 2027-01-01.
+This is the next skill to work on. `python-code-organization` had a section on the layers of an application. That
+skill is gone since 2027-01-01, and the section went with it, because `architecture-styles` covers the subject. Its
+last version is in Git: `git show 4742e69:skills/programming-languages/python-code-organization/SKILL.md`. What else
+should change in `architecture-styles` is not settled yet, so agree with me on its job first, with
+[`skill-production`](#finish-skill-production). Check then that nothing from that section is missing: where a type
+belongs that describes the contract between two layers, a note in the repository on which layers it has, and the
+`layers` contract of `import-linter`. Closes when I have accepted the reworked skill. Raised 2027-01-01.
 
 ### Rework `writing-specs`
 

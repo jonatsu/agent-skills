@@ -66,7 +66,7 @@ rest.
 
 Prefer tests through public behavior. Direct tests of complex internal logic are appropriate when they isolate
 meaningful edge cases without excessive setup. Do not delete a branch merely because current public-interface tests do
-not reach it. If extraction improves cohesion, use `python-code-organization` to define a focused internal interface.
+not reach it. If extraction improves cohesion, use `python-style` to define a focused internal interface.
 
 ## Fixtures
 

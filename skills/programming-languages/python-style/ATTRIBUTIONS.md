@@ -12,5 +12,5 @@
 - Version: `07155927c4a44cf97b050ea4f728fce840822ce9`
 
 The repository declares no license for these rules, so all rights remain with its author. It informed the guidance on
-resource ownership, standard logging with deferred formatting, guard clauses, and conditional enums. Nothing was
-copied.
+resource ownership, standard logging with deferred formatting, guard clauses, conditional enums, and small internal
+modules for complex algorithms. Nothing was copied.

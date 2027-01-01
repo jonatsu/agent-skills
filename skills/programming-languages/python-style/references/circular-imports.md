@@ -13,7 +13,7 @@ Use the first repair that fits:
 
 1. **The import goes through the package itself.** If `mypkg/__init__.py` re-exports names from `mypkg/orders.py`, and
    `orders.py` imports from `mypkg`, import from the module that defines the name instead, such as `mypkg.prices`.
-2. **Only annotations need the import.** Move it under `if TYPE_CHECKING:`, after the check in the next section.
+2. **Only type hints (annotations) need the import.** Move it under `if TYPE_CHECKING:`, after the check in the next section.
 3. **Both modules need the same piece.** Move that piece into a module that both can import and that imports neither.
 4. **One side can be replaced.** Describe what the caller needs as a `Protocol`, and pass the implementation in. The
    caller then never imports it.

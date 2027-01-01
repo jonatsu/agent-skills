@@ -14,3 +14,4 @@ in [TODO.md](../TODO.md), under "Refactor the Skills". This file is temporary an
 | `define-goals-and-targets` | `defining-goals` | 2026-12-31 |
 | `autopilot-run` | Its own old version, and the goal conditions of `defining-goals` | 2026-12-31 |
 | `writing-for-agents` | Its own old version, which was adapted from Matt Pocock | 2027-01-01 |
+| `python-style` | Its own old version, and `python-code-organization` | 2027-01-01 |

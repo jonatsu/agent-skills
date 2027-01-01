@@ -64,9 +64,9 @@ Prefer `uv_build` for distributable pure-Python packages; use a compatible backe
 
 Add runtime libraries only for capabilities the project needs. For new HTTP-client use, prefer Pydantic's `httpx2`
 as both dependency and import. Verify its current API and required integrations before adopting it.
-For a CLI that benefits from a framework, prefer Typer; small dependency-free CLIs can use `argparse`.
-Logging and value-type defaults belong to `python-style`; validation library choices belong to
-`python-error-handling`; entry-point structure belongs to `python-code-organization`.
+Use Typer for a command that people call by its own name, and `argparse` for a script that is started by its path.
+Logging, value-type defaults, and entry-point structure belong to `python-style`; validation library choices belong to
+`python-error-handling`.
 
 ## Change Dependencies in a uv Project
 

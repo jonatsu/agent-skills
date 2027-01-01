@@ -7,3 +7,9 @@ Step 6 of `SKILL.md` says how to keep this file short.
   new one is better.
 - Before a test run, check that the agent can do what the skill asks: the packages, tools, files, and network are there.
   An agent cannot follow an instruction without them, and the run then shows a fault of the test, not of the skill.
+- Show the user each preference that comes from an old skill, and ask whether it is still theirs. An old text does not
+  prove that, and the user otherwise notices it only in the finished skill.
+- Before you test a new rule, look for an older rule in the skill that goes first in that situation. The run otherwise
+  shows the older rule, and says nothing about the new one.
+- Name a rule with the word that the user would look for. Under a technical name, people read past it and think that
+  it is missing.

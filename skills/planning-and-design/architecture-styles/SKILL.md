@@ -1,6 +1,6 @@
 ---
 name: architecture-styles
-description: "Choose and apply an application architecture style: layered, hexagonal (ports and adapters), Clean or Onion, or functional core and imperative shell. Use when structuring an application around its domain, deciding whether a style is worth its cost, placing interfaces to databases or services, keeping ORM and framework types out of the core, or testing through fakes. Not for the design document (technical-design), Python package layout (python-code-organization), or architecture review (architecture-review)."
+description: "Choose and apply an application architecture style: layered, hexagonal (ports and adapters), Clean or Onion, or functional core and imperative shell. Use when structuring an application around its domain, deciding whether a style is worth its cost, placing interfaces to databases or services, keeping ORM and framework types out of the core, or testing through fakes. Not for the design document (technical-design), Python package layout (python-style), or architecture review (architecture-review)."
 license: MIT
 metadata:
   author: Joonas Onatsu

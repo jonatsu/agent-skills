@@ -3,7 +3,7 @@
 ## Before Touching Anything
 
 - [ ] Commit or branch first, so the migration is one reviewable diff and is trivially abandonable.
-- [ ] Decide the layout, `src/` or flat, using `python-code-organization`. A flat layout needs
+- [ ] Decide the layout, `src/` or flat, using `python-style`. A flat layout needs
   `[tool.uv.build-backend] module-root = ""`.
 - [ ] Record the current interpreter floor. `requires-python` has to match what the code already assumes.
 
