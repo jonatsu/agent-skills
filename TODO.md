@@ -11,17 +11,6 @@ embedded skills' campaign in `docs/evaluations/skills/2026-09-16-embedded-skill-
 below to "agent-setup" name that repository. Archived reviews still deferred are the rows marked "Review is
 deferred" in `archived/README.md` on the `archived` branch.
 
-## Finish `skill-production`
-
-This comes before the other skill work, because every later rework can then follow it.
-
-[`skill-production`](.agents/skills/skill-production/SKILL.md) leads the work on a skill in this repository, from
-agreeing on its job to my final review. It came here as a draft on 2027-01-01, out of the private materials repository.
-I have read it closely, and my comments are in it. Its first real use is done: `python-code-organization` is merged into
-`python-style`. What is left is to repair what went wrong there, and to look at its length, which is about 280 lines.
-
-Closes when I have accepted it. Raised 2027-01-01.
-
 ## Prove the New Skills in Real Use
 
 `skill-writing` and `skill-review` replaced `skill-forge` and `writing-skill-descriptions`. The originals are on the
@@ -39,8 +28,9 @@ local branch `before-skill-rework` and in Git history. What is known about the n
   never loaded it in six runs.
 - With and without the skill, Sonnet changed another skill without asking, in 3 of 3 runs where nobody could answer.
   `skill-writing` does not say what to do then.
-- Nobody has tried a large edit of an existing skill with `skill-writing`, or a doubtful gain, an expired trap, or a
-  partly useful skill with `skill-review`.
+- Clean sessions have rewritten `writing-for-agents` and `python-style` with `skill-writing`, and repaired them. Their
+  reviews with `skill-review` found gaps that mattered, and most of them held up.
+- Nobody has tried `skill-review` on a doubtful gain, an expired trap, or a partly useful skill.
 
 Record what goes wrong in real use here, and repair one cause at a time. Better cases come from real sessions: start
 with [our own cases that are worth reusing](docs/research/2026-12-29-testing-agent-skills/our-cases.md) and the
@@ -51,17 +41,36 @@ and rewrite anything from a private session.
 costs little, an instruction can be shorter and use a leading word. Let a clean run look for such places in both
 skills, and take only what improves them.
 
-The record of [skill detail and clean headless
-runs](docs/evaluations/2026-12-28-skill-detail-and-clean-runs/README.md) holds the commands for clean runs and the
-next test for global instructions. Closes when I have used both skills for real work and the open points above are
-tested or dropped. Raised 2026-12-28.
+Closes when the open points above are tested or dropped. Raised 2026-12-28.
 
 ## Refactor the Skills
 
-Refactor skills one at a time with [`skill-production`](#finish-skill-production). Which skills to refactor is not settled
-yet. [SKILL-REFACTORING.md](skills-refactoring/SKILL-REFACTORING.md) lists the finished ones.
+Refactor skills one at a time with [`skill-production`](.agents/skills/skill-production/SKILL.md). The entries below
+are the ones settled so far, and the next one comes first. Which others to refactor is open. Some groups will change
+again too, because some of their skills rest on a wrong premise or intent.
+[SKILL-REFACTORING.md](skills-refactoring/SKILL-REFACTORING.md) lists the finished skills.
+
+The skills as they were before this work are at `815afb7`. When a group or a skill gets a new name, agent-setup's
+`skills/kasetto/` configs and every rule and hook that names it change right after the push.
 
 Closes when the refactoring is done and that list is deleted. Raised 2026-12-28.
+
+### Rework `architecture-styles`
+
+This is the next skill to work on. `python-code-organization` had a section on the layers of an application. That
+skill is gone since 2027-01-01, and the section went with it, because `architecture-styles` covers the subject. Its
+last version is in Git: `git show 4742e69:skills/programming-languages/python-code-organization/SKILL.md`. What else
+should change in `architecture-styles` is not settled yet, so agree with me on its job first. Check then that nothing
+from that section is missing: where a type belongs that describes the contract between two layers, a note in the
+repository on which layers it has, and the `layers` contract of `import-linter`. Closes when I have accepted the
+reworked skill. Raised 2027-01-01.
+
+### Rework `coding-standards`
+
+I want to look at this skill soon. On 2027-01-01, it got rules on merging duplicates, shared code, boolean switches,
+lookup tables, empty layers, and keeping decisions apart from files and the network. Nobody has tested them yet.
+`python-style` carries the same rules for Python, so compare the two when one changes. What else should change is not
+settled, so agree with me on the job first. Closes when I have accepted the reworked skill. Raised 2027-01-01.
 
 ### Separate `incremental-implementation` From `implementation-planning`
 
@@ -137,26 +146,6 @@ Compare them on real documents: the `PRODUCT.md` files of [OpenSwarm](https://gi
 before the proposed rename of `writing-specs` to `spec-writing`. Closes when one skill owns both documents, and its
 description and that of `define-goals-and-targets` say where the line is. Raised 2026-12-31.
 
-### Rework `agent-context-files`
-
-Waits for material that I still have to provide. Do not start, and do not cut single parts out before.
-
-`agent-context-files` decides which facts belong in a repository's `AGENTS.md`, where the file goes, and whether it is
-still true. It also gives advice on wording, such as limits for the length of a sentence, and that overlaps with
-`writing-for-agents`. In the rework, settle which of the two holds each piece of advice, and what the skill says about
-[links](#settle-how-far-agents-navigate-by-links). Closes when I have accepted the reworked skill, and the two do not
-contradict each other. Raised 2027-01-01.
-
-### Rework `architecture-styles`
-
-This is the next skill to work on. `python-code-organization` had a section on the layers of an application. That
-skill is gone since 2027-01-01, and the section went with it, because `architecture-styles` covers the subject. Its
-last version is in Git: `git show 4742e69:skills/programming-languages/python-code-organization/SKILL.md`. What else
-should change in `architecture-styles` is not settled yet, so agree with me on its job first, with
-[`skill-production`](#finish-skill-production). Check then that nothing from that section is missing: where a type
-belongs that describes the contract between two layers, a note in the repository on which layers it has, and the
-`layers` contract of `import-linter`. Closes when I have accepted the reworked skill. Raised 2027-01-01.
-
 ### Rework `writing-specs`
 
 The specs that `writing-specs` produces go in the right general direction, but the skill still needs a lot of rework.
@@ -166,6 +155,16 @@ produced, and agree on a short description of the skill's job. That description 
 settle that first. The rename to `spec-writing` waits for both.
 
 Closes when I have used the reworked skill for a real spec and accept the result. Raised 2026-12-31.
+
+### Rework `agent-context-files`
+
+Waits for material that I still have to provide. Do not start, and do not cut single parts out before.
+
+`agent-context-files` decides which facts belong in a repository's `AGENTS.md`, where the file goes, and whether it is
+still true. It also gives advice on wording, such as limits for the length of a sentence, and that overlaps with
+`writing-for-agents`. In the rework, settle which of the two holds each piece of advice, and what the skill says about
+[links](#settle-how-far-agents-navigate-by-links). Closes when I have accepted the reworked skill, and the two do not
+contradict each other. Raised 2027-01-01.
 
 ### Rethink the Engineering Pipeline
 
@@ -201,24 +200,6 @@ a weaker one, and what we know comes from strong models:
 Test this with A/B runs: the same task and files, two versions of the brief that differ in one point, on the models
 that subagents really use, with a strong model as the comparison. Agree on the number of runs before they start.
 Closes when the main advice for weaker models in `prompt-writing` rests on such a test or is marked as untested.
-Raised 2026-12-28.
-
-## Finish the Skill Reorganization
-
-The new groups, the five new skills, and the new names are published, and agent-setup deploys them. This entry is the
-working notepad for what is left. None of it starts before we have agreed on what it covers:
-
-- Decide which of the old test records in `docs/evaluations/` can go.
-- Rename the skills that wait for their own rework: `writing-specs`, `clarifying-interview`,
-  `documentation-architecture`, and `docs-structure-audit`.
-- Refactor some of the skills; which ones is not settled yet. The
-  [transcript findings](#skill-fixes-found-by-the-transcript-review) join this under their own plan. The groups will
-  change again then, because some of their skills rest on a wrong premise or intent.
-
-The skills as they were before this work are at `815afb7`. When a group or a skill gets a new name, agent-setup's
-`skills/kasetto/` configs and every rule and hook that names it change right after the push.
-
-Closes when the refactors and the last renames have landed and agent-setup deploys them.
 Raised 2026-12-28.
 
 ## Description and Prose Pass Ledger
@@ -272,10 +253,8 @@ edit. A Claude Code transcript recount from 2026-11-17 to 2026-12-07, excluding 
 agent-setup's `skill_reminder` hook (`b2e4cafd`, deployed 2026-12-07, Claude Code only) now adds a one-line,
 non-blocking reminder at an edit when the matching skill has not loaded: the language's test skill or
 `test-engineering` for a test file, `repo-work-tracking` for a TODO, backlog, roadmap or changelog, and
-`writing-skill-descriptions` for a `description:` line in a `SKILL.md`. That name has to become `skill-writing`.
-Recount Claude Code sessions after 2026-12-07 once about 15 sessions have edited tests. Done when that recount shows
-each skill loading before the edit
-in most sessions.
+`skill-writing` for a `description:` line in a `SKILL.md`. Recount Claude Code sessions after 2026-12-07 once about 15
+sessions have edited tests. Done when that recount shows each skill loading before the edit in most sessions.
 
 `root-cause-analysis` had no own-initiative load in that window, and `repo-setup` five. Neither has a file edit to
 hook, so record whether the hook's results suggest another trigger point for them.
@@ -483,7 +462,8 @@ tested my global instructions where it is now. The move includes these steps:
 Done when `just evaluate` or its successor runs a skill's cases through the bench and promptfoo is gone.
 
 The run-heavy records in `docs/evaluations/` (`cli-ux-skills`, `define-goal-project-goals`, both pipeline rounds, and
-`project-quality-review`) stay as input for those runs. They can go once `just evaluate` covers their cases.
+`project-quality-review`) stay as input for those runs. They can go once `just evaluate` covers their cases. Decide then
+with me which of the other old test records can go.
 
 ### Reverse-Engineering Set
 
