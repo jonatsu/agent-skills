@@ -37,7 +37,7 @@ because other skills do. It also doesn't choose an application's architecture.
 
 - **Done:** the job is agreed (2027-01-01), a clean Claude session wrote the first version, both reviews are read and
   their findings repaired, and all twelve runs are read.
-- **Next step:** agree with me on the rule for splitting a module, and put it in. Then the final review.
+- **Next step:** agree with me on the rules for splitting a module and for `attrs`, and put them in. Then the final review.
 - **Runs:** none of 12 left. They ran with Claude Sonnet 5.6 and GPT-6.1 Terra.
   - Requests: a new command-line program for a library desk, and a repair with a new option in a small existing project.
   - Without a skill, both models got the layout, times, encodings, the repair, and the restraint in the existing project
@@ -68,6 +68,8 @@ because other skills do. It also doesn't choose an application's architecture.
     skill.
   - The rule for splitting a module should say that code is organized logically, with related code together and clear
     boundaries between modules. Not in the skill yet.
+  - I typically use `attrs` when the code uses its more advanced parts, such as field validators and setters, and that
+    is a real gain. The skill says the opposite now: `attrs` by default, and checks by hand. Not in the skill yet.
 - **Repair rounds used:** one of two.
 - **The switch, after my final yes:**
   - Replace `skills/programming-languages/python-style/`, and remove `skills/programming-languages/python-code-organization/`.
