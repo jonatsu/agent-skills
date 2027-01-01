@@ -58,6 +58,9 @@ Leave out filler:
 
 - advertising, and any description of the project beyond that one sentence
 - a file tree, a list of features, or a plain list of commands. Overviews did not help agents find files sooner.
+  - A comment in such a list can hold a trap. Turn `just render  # rewrites all files, needs network` into "`just render`
+    rewrites all files and needs the network", and drop the commands without one.
+  - If such an overview says which part may use which, keep that as a limit.
 - general advice that fits any project, such as "write clean code"
 - the story behind a rule, such as dates and incidents. Keep the rule and its reason.
 
@@ -125,7 +128,8 @@ them out, and say so. Write nothing about tools that the project has not chosen 
 
 Put these two sentences into each root `AGENTS.md` that you write or clean up, word for word, because this skill is not
 loaded during ordinary changes: "If your change makes a fact in this project's instruction files wrong or missing,
-correct it in the same commit. Ask before you change a rule." If the project keeps only a `CLAUDE.md`, put them there.
+correct it in the same commit. Ask before you change a rule." This is the only rule that you add without asking. Name it
+in your reply. If the project keeps only a `CLAUDE.md`, put the sentences there.
 
 This example is for a made-up project. Copy the kind of lines, not the sections or their order:
 
@@ -172,11 +176,13 @@ Leave the instruction files of vendored code alone. If a file is generated, chan
 | -- | -- |
 | A fact that the project disproves | Correct it, or remove it if nothing takes its place |
 | The same line twice for the same readers | Keep the copy that reaches everyone who needs it |
+| The same line in the root file and in a nested one | The root copy reaches everyone, so drop the nested one. If only work in that folder needs the line, keep the nested copy instead |
 | A file that no agent loads | If its name, a note, or the Git history shows that it was switched off on purpose, leave it, and ask. Otherwise, make it load, or move its lines into a file that does |
 | Filler, as listed in "Decide which lines belong" | Remove it without asking, even if it is true. Keep each trap, limit, or decision that stands in it, and each command that an agent would otherwise get wrong |
 | Another true line that looks unnecessary, or would fit better elsewhere | Leave it. Propose the change, with a reason for each line. Name a linter or formatter as the reason only if it fails on a violation and covers the whole line |
 | A decision that looks outdated, or two that contradict each other | Leave it, and ask |
 | A fact that you cannot check | Leave it, and say so |
+| The same wrong fact in another document, such as the README | Mention it in your reply, and leave it as it is |
 
 A missing path alone proves nothing, because a build or a user can create it. Look for what creates it first. Two lines
 with different conditions are not the same line.

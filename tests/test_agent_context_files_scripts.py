@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -142,6 +143,16 @@ class CheckAgentContextTests(unittest.TestCase):
             {"CLAUDE.md": "AGENTS.md"},
         )
         self._assert_result(root, EXIT_OK, set())
+
+    @unittest.skipUnless(shutil.which("git"), "needs Git")
+    def test_missing_path_that_git_ignores_is_not_a_finding(self) -> None:
+        root = self._project(
+            {"AGENTS.md": "Logs go to `.cache/`, and results to `out/`.\n", ".gitignore": ".cache/\n"},
+            {"CLAUDE.md": "AGENTS.md"},
+        )
+        subprocess.run(["git", "init", "-q", str(root)], check=True)
+        self.assertEqual(_run(str(root)).stdout.count("missing-path"), 1)
+        self.assertIn("`out/`", _run(str(root)).stdout)
 
     def test_fence_inside_a_list_item_hides_its_examples(self) -> None:
         root = self._project(

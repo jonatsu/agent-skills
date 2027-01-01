@@ -16,6 +16,7 @@ import argparse
 import fnmatch
 import os
 import re
+import subprocess
 from collections.abc import Iterator, Sequence
 from pathlib import Path
 from typing import NamedTuple
@@ -159,6 +160,16 @@ def is_instruction_entry(relative: str) -> bool:
     return in_rules_folder(f"{relative}/") and (relative.endswith(".md") or relative.endswith("/rules"))
 
 
+def is_ignored(root: Path, name: str) -> bool:
+    """Say whether Git ignores a path, which is then often missing in a fresh clone."""
+    # A missing folder matches a pattern such as `.cache/` only with its last slash, which a Path would drop.
+    command = ["git", "-C", str(root), "check-ignore", "-q", "--", name]
+    try:
+        return subprocess.run(command, check=False, capture_output=True).returncode == 0
+    except OSError:  # Git is not installed.
+        return False
+
+
 def check_references(document: Document, root: Path) -> Iterator[Finding]:
     """Check Markdown links and the paths in backticks."""
     body = without_fences(document.text)
@@ -188,7 +199,7 @@ def check_references(document: Document, root: Path) -> Iterator[Finding]:
             or (root / first).is_dir()
             or (folder / first).is_dir()
         )
-        if looks_like_path:
+        if looks_like_path and not is_ignored(root, name):
             yield Finding(False, "missing-path", document.relative, f"`{name}` does not exist")
 
 

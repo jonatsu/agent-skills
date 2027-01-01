@@ -61,21 +61,6 @@ The cleanup of `AGENTS.md` with the new `agent-context-files` is done, and `docs
 left is the section "Writing Documentation". Shorten it after `plain-language-writing` is finished, because the two will
 overlap, and show me the proposal first. Closes when that is decided. Raised 2027-01-01.
 
-### Repair What the First Trials of `agent-context-files` Showed
-
-Two real cleanups on 2027-01-01 showed these gaps. The new wording comes to me as a draft first.
-
-- The upkeep line contains "Ask before you change a rule", while the skill allows only rules that the user made. It has
-  to say that this line is the exception.
-- Comments in a list of commands can hold traps, such as "rewrites files" or "needs network". An example should show how
-  such a list becomes a few lines.
-- A list of modules that also says which part may use which holds limits, so that part stays.
-- A line in both the root file and a nested one needs an answer: the root copy reaches everyone.
-- Nothing says what to do with the same wrong fact in another document, such as the README.
-- The script warns about a missing path that Git ignores, such as `.scratch/`.
-
-Closes when each is repaired or declined. Raised 2027-01-01.
-
 ### Rework `plain-language-writing`
 
 The job is agreed since 2027-01-01, and stands with the next step in
