@@ -73,8 +73,8 @@ and regrouping it can break the thread. Nobody has tested yet how well this work
 
 ## Open work
 
-- **Next step:** I compare three pairs of texts from the old and the new skill, without knowing which is which. Then one
-  repair takes in my comments and the findings of the second round, and the two reviews follow.
+- **Next step:** so many points were open that I could not judge which text of a pair is better. So a clean session
+  repairs the skill and shortens it, and the last 3 runs write the three texts again on Sonnet. I look at those.
 
 - **Sources are complete:** I asked to work the two articles below into the draft, and a clean session did that together
   with all my comments. The draft now has pairs of worse and better, a part on messages that ask for something, and one
@@ -124,6 +124,8 @@ and regrouping it can break the thread. Nobody has tested yet how well this work
   - "Ask Ruth" does not say who Ruth is, or whom to ask when Ruth is away.
   - I overlooked the rule never to leave a laser alone, and the place of the fire extinguisher, where they stood in the
     middle of the page. What protects people comes first.
+  - The text tells that a member had to pay 740 euros last year, but not the rule behind it: whoever breaks a machine
+    because they ignore the instructions pays for the repair. The incident is only the example.
 
   From my first choice:
 
