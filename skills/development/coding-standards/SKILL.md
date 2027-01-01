@@ -44,11 +44,15 @@ A language-specific rule always wins over a default here where the two differ.
 - Defensive coding: add checks for failures that can actually occur, and trust internal code and framework
   guarantees for those that cannot.
 - YAGNI: build only what the current task needs. Solve the problem you have now, and add an abstraction when the
-  second use arrives.
+  second use arrives. Leave out empty layers too: a class with one method and no state, or a function that only calls
+  another one.
 - DRY: give each piece of knowledge one authoritative definition, and consolidate a duplicate rather than
   editing both copies. DRY governs knowledge, not lines that look alike; couple two things only when they share
   one reason to change. Same business logic in two places must be fixed; similar code that may evolve apart is
-  left alone.
+  left alone. Before you write a function, search the project for one that does the same. To merge duplicates, use the
+  first of these that fits: a function with the differences as parameters, a type that holds the data several functions
+  pass around, an interface with one implementation per variant when the same condition on a kind recurs in several
+  places, or a base class when the variants share real code and each can stand in for the base.
 
 ## Immutability
 
@@ -78,12 +82,20 @@ src/
   <feature>/        # one directory per feature or domain, owning its logic
   core/ | domain/   # business rules, independent of I/O and frameworks
   adapters/ | io/   # boundaries: HTTP, database, filesystem, external services
-  shared/ | utils/  # small, dependency-free helpers reused across features
+  shared/           # small helpers that several features use, in files named for their subject
   types/            # shared type and interface definitions, where the language separates them
 tests/
   unit/             # fast, isolated tests of pure logic
   integration/      # tests across real boundaries and wired components
 ```
+
+### Shared code
+
+Put shared code at the lowest level that covers all its users. With one user, it stays in that file. When several files
+of one feature use it, it belongs to that feature. When several features use it, move it up to the level that holds them
+all, and delete the copies. Each feature can have shared code of its own, but never takes a helper from inside another
+feature. Name the file for its subject, such as `dates` or `money`, rather than `utils`. Shared code never imports from
+its users.
 
 ### File size and cohesion
 
@@ -92,6 +104,9 @@ extract a module; keep a larger file only when it is one cohesive unit that resi
 the same limits. Bulk that is data rather than authored logic is the exception: generated code, snapshots,
 fixtures, vendored sources, or a large inline test corpus. There the size is content to store rather than code
 to read.
+
+A boundary between two files is clear when each needs only a few public names from the other. Parts that need each
+other's private details belong together.
 
 ### Formatting
 
@@ -150,7 +165,17 @@ the parameter list short; past three or four parameters, bundle the related ones
 
 Keep each function at one level of abstraction: a function that calls named steps does not also open a connection
 or build a query inline. Let a function either change state or answer a question, not both, so a caller can ask
-without causing an effect.
+without causing an effect. Keep decisions in functions that take values and return values, and keep files, network, and
+the clock at the edges.
+
+### Boolean Switches
+
+When a boolean parameter switches a function between two different jobs, write two functions. Where the language allows
+it, pass options by name, so the call explains itself.
+
+### Long Mapping Chains
+
+When a long chain of conditions only maps one value to another, use a lookup table.
 
 ### Hardcoded Values
 
