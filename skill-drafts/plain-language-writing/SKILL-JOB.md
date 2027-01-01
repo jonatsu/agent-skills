@@ -77,8 +77,11 @@ and regrouping it can break the thread. Nobody has tested yet how well this work
 
 ## Open work
 
-- **Next step:** 3 more runs, to which I agreed on top of the 24, write the three texts again with the fifth version. I
-  read the skill and say whether it is finished. Then follows the switch described below.
+- **Next step:** I read the fifth version and say whether it is finished. Then follows the switch described below.
+
+- **The last 3 runs,** with the fifth version on Sonnet: a request comes once and after its reasons, and empty praise goes
+  from an open edit. Known flaws, in spite of two repairs: no run asked what an unexplained phrase from the notes means,
+  an incident still stood without its rule, and only some runs name a danger that the notes leave out.
 
 - **The two reviews are done,** both of the same version. They call the main idea sound. One repair took in what would
   change a fact or mislead an agent: pairs in the table that changed a duty or a deadline, points that disappear from a

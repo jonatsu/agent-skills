@@ -179,7 +179,7 @@ the user and move nothing.
 ## Sound like a colleague who explains something
 
 Write in a relaxed, matter-of-fact tone, the way an experienced person explains something to a colleague they respect.
-Be direct and friendly, and never stiff, bureaucratic, or salesy. Say what a thing is, what it does, and why it exists
+Be direct and friendly, not stiff, bureaucratic, or salesy. Say what a thing is, what it does, and why it exists
 before you go into its limits and special cases. Relaxed is not loose, so every claim stays exact. A formal text, such
 as a contract or a legal notice, keeps its own tone, and so does a text that the user wants formal. A translation
 keeps the tone of the original, in the words that people use in that language, and not word for word.
