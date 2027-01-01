@@ -20,10 +20,10 @@ agreeing on its job to my final review. It came here as a draft on 2027-01-01, o
 It works as a skill already, but I have not accepted it. In this order:
 
 - I read it closely, together with the agent, and we settle what has to change.
-- Settle what it replaces in [SKILL-REFACTORING.md](skills-refactoring/SKILL-REFACTORING.md). That file describes another
-  procedure for the same work, and also lists the finished skills, which has to stay somewhere.
-- Create the homes that it names, `docs/skill-jobs/` and `docs/skill-learnings.md`, and say in
-  [docs/AGENTS.md](docs/AGENTS.md) what belongs in them.
+- Settle how many reviews it asks for. I think of one from each agent, at least.
+- Settle where it keeps the record of a skill's job and the learnings. It names `docs/skill-jobs/` and
+  `docs/skill-learnings.md`, which do not exist, and I am not sure that they are good places.
+- Say that these files are public, so private details stay out of them, and where an unfinished skill is kept.
 - Use it once for a real skill, and repair what went wrong.
 
 Closes when I have accepted it after that first real use. Raised 2027-01-01.
@@ -64,11 +64,10 @@ tested or dropped. Raised 2026-12-28.
 
 ## Refactor the Skills
 
-Refactor skills one at a time by the procedure in [SKILL-REFACTORING.md](skills-refactoring/SKILL-REFACTORING.md). The
-procedure is still a draft, so no refactoring starts until I have confirmed it. Which skills to refactor is not settled
-yet. The same file lists the [finished skills](skills-refactoring/SKILL-REFACTORING.md#finished-skills).
+Refactor skills one at a time with [`skill-production`](#finish-skill-production). Which skills to refactor is not settled
+yet. [SKILL-REFACTORING.md](skills-refactoring/SKILL-REFACTORING.md) lists the finished ones.
 
-Closes when the refactoring is done and the procedure has moved to a permanent home or been deleted. Raised 2026-12-28.
+Closes when the refactoring is done and that list is deleted. Raised 2026-12-28.
 
 ### Separate `incremental-implementation` From `implementation-planning`
 

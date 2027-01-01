@@ -49,9 +49,8 @@ Read the focused source before acting:
 - `README.md` describes the layout and how the skills are used.
 - `docs/engineering-pipeline.md` states the intended flow of the core engineering skills, from idea to verified
   work. Read it before changing a pipeline skill's handoff or scope.
-- [skills-refactoring/SKILL-REFACTORING.md](skills-refactoring/SKILL-REFACTORING.md) sets the procedure for refactoring
-  a skill. Read it before starting or resuming one. The file is temporary and goes away or moves once the current
-  refactoring is over.
+- [skills-refactoring/SKILL-REFACTORING.md](skills-refactoring/SKILL-REFACTORING.md) lists the skills that the current
+  refactoring has finished. The `skill-production` skill says how to work on one.
 - `archived/README.md` on the `archived` branch defines the archive procedure, and its "Review is deferred" rows
   record which reviews are still outstanding.
 - `TODO.md` holds the skill backlog and unevaluated candidate sources.
@@ -82,7 +81,7 @@ uv run --frozen skill-checks --help   # each single check over the whole tree, s
 - `.agents/skills/` holds the skills for work in this repository itself, such as `skill-production`. They may rely on
   this repository's files, and nobody installs them elsewhere. `.claude/skills` is a symlink to this folder, so that
   Claude Code finds them too.
-- `skills-refactoring/` holds the refactoring procedure and drafts of new skills until they move to
+- `skills-refactoring/` holds the list of finished skills, and drafts of new skills until they move to
   `skills/`. Never install or cite a draft. The skill validators skip the drafts; every other hook does not.
 - `checks/` holds the validators and checks behind `just check`, with their tests; `tests/` holds the tests for
   scripts bundled inside skills.
