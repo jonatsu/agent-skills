@@ -73,6 +73,9 @@ because other skills do. It also doesn't choose an application's architecture.
   - The distinction between a proper command and a script came while the first version was being written. It is in the
     skill.
   - The two comments on splitting a module and on `attrs` are under "Decisions", and in the skill.
+  - I have seen some unnecessary duplication of code. I asked whether a rule on interfaces and classes helps, how to group
+    shared functions in one place, and for advice on clean and elegant Python. Not in the skill yet. The two runs wait
+    for it.
 - **Repair rounds used:** one of two.
 - **The switch, after my final yes:**
   - Replace `skills/programming-languages/python-style/`, and remove `skills/programming-languages/python-code-organization/`.
