@@ -66,9 +66,17 @@ still true. It also gives advice on wording, such as limits for the length of a 
 [links](#settle-how-far-agents-navigate-by-links). Closes when I have accepted the reworked skill, and the two do not
 contradict each other. Raised 2027-01-01.
 
+### Rework `plain-language-writing`
+
+This comes right after `agent-context-files`, because I expect the most from it. It has been very hard to make a skill
+with which agents write text that is easy to read and elegant. Agree with me on its job first, and help me to define it
+well. I want to try rules on how prose is grouped, so that its sentences and paragraphs form coherent, logical units.
+Some of the new skills already show this in part. Work on my global instructions also found a trick that may help, and I
+bring a summary of it. Closes when I have accepted the reworked skill. Raised 2027-01-01.
+
 ### Rework `architecture-styles`
 
-This comes after `agent-context-files`. `python-code-organization` had a section on the layers of an application. That
+This comes after `plain-language-writing`. `python-code-organization` had a section on the layers of an application. That
 skill is gone since 2027-01-01, and the section went with it, because `architecture-styles` covers the subject. Its
 last version is in Git: `git show 4742e69:skills/programming-languages/python-code-organization/SKILL.md`. What else
 should change in `architecture-styles` is not settled yet, so agree with me on its job first. Check then that nothing
