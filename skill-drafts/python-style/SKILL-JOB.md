@@ -34,16 +34,20 @@ because other skills do. It also doesn't choose an application's architecture.
 
 ## Open work
 
-- **Done:** the job is agreed (2027-01-01), a clean Claude session wrote the first version, its example and its facts are
-  tested, and six more runs have started.
-- **Next step:** read the results of the runs, and repair what failed. Then the two reviews.
+- **Done:** the job is agreed (2027-01-01), a clean Claude session wrote the first version, and ten runs are read.
+- **Next step:** read the two reviews, and repair what they show. Then the last two runs, with a request in other words.
 - **Runs:** 2 of 12 left, with Claude Sonnet 5.6 and GPT-6.1 Terra.
   - Requests: a new command-line program for a library desk, and a repair with a new option in a small existing project.
   - Without a skill, both models got the layout, times, encodings, the repair, and the restraint in the existing project
     right. Neither used Typer, `attrs`, or Google-style docstrings. Terra wrote no annotations and put all logic into the
     command line.
-  - Started, and not read yet: both requests with the new skill on both models, and the first one with the old skills.
-- **Reviews:** one by Claude and one by Codex are allowed. Neither is done.
+  - With the new skill, both models got everything in the existing project right again. In the new program, Terra used
+    Typer, frozen `attrs` classes, annotations, and docstrings, but wrote no tests. Sonnet wrote better docstrings, and
+    took `argparse` and dataclasses because the container had no packages and no network. The skill now says what to do
+    then. Both programs install and work.
+  - With the old skills, both models used `argparse` in the new program, and neither used `attrs`.
+- **Reviews:** one by Claude and one by Codex are allowed. Both started on
+  2027-01-01.
 - **My comments:** the distinction between a proper command and a script came while the first version was being written.
   It is in the skill.
 - **Repair rounds used:** none of two.

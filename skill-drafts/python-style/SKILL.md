@@ -24,6 +24,10 @@ has not made. If a task needs something else, change only that part, and tell th
 - **Annotations** on all parameters and return values, including `-> None`.
 - **A thin command function.** Other functions read the input and make the decisions.
 
+Keep these choices if Typer or `attrs` is not installed, because the user can install it later. Add it to the
+dependencies and try to install it. If that fails, such as without a network, still write the code with it, test the
+parts that run without it, and say in your reply what you could not run.
+
 This module of a small command `playlist` shows them together. Copy its structure, not its subject. In a larger package,
 `Track` and the two functions below it stand in a module of their own:
 
