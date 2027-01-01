@@ -73,9 +73,18 @@ and regrouping it can break the thread. Nobody has tested yet how well this work
 
 ## Open work
 
-- **Next step:** the third version takes in all my comments and the findings of the second round, and is shorter than
-  the second. The last 3 runs write the three texts again on Sonnet, and I say whether each is good enough to work on.
-  Then the two reviews follow. A test after them needs a new yes, because no runs are left.
+- **Next step:** I read the three new texts and say whether each is good enough to work on. Then a small repair takes in
+  my comments and the four points below, and the two reviews follow. No test runs are left, so a test after the repair
+  needs a new yes.
+
+- **What the third version still gets wrong,** from 3 runs on Sonnet:
+
+  - A letter that asks for something makes its request in the first paragraph, and again after the reasons. The advice to
+    open with what the text is about probably causes this.
+  - An edit keeps empty praise such as "game changer", because the draft says to keep an unsupported claim and ask. Empty
+    praise is noise, so an open request should cut it.
+  - An incident still stands without the rule behind it.
+  - Nobody asks what an unexplained phrase from the notes means.
 
 - **Sources are complete:** I asked to work the two articles below into the draft, and a clean session did that together
   with all my comments. The draft now has pairs of worse and better, a part on messages that ask for something, and one
