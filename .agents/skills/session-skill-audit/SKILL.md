@@ -15,8 +15,8 @@ This skill is for the `agent-skills` repository, and runs its `just` recipes fro
 user's own session history on this computer.
 
 **Never put session content into a tracked file, a commit message, or an issue,** because this repository is public.
-That covers quoted text, file and project names, paths, and session ids. Show them to the user in the conversation
-only.
+That covers quoted text, file and project names, paths, and session ids. Show them to the user in the conversation, or
+in a file under `.scratch/`, which Git ignores.
 
 **The finding is the product, not the score.** A session that went badly is only interesting once you can name
 what would have prevented it. Every judgment below ends in that name or it is discarded.
@@ -29,8 +29,6 @@ what would have prevented it. Every judgment below ends in that name or it is di
 just sessions-coverage                                                # which skills load, per agent
 just sessions-extract --out .scratch/<YYYY-MM-DD>-session-audit --limit 20
 ```
-
-Keep the output under `.scratch/`, which Git ignores.
 
 `sessions-extract` reads Claude Code, Codex and Oh-My-Pi histories. It finds Oh-My-Pi sessions under
 `$PI_CODING_AGENT_DIR` or `~/.omp/agent`, and skips any that `omp gc` has compressed, so name those as a
@@ -100,8 +98,11 @@ Then route each finding:
 | Nothing exists that would have prevented it | a new skill, or an accepted cost stated as such |
 
 Report the findings to the user in the conversation. For each one, give the cause, the number of sessions that showed
-it, and where the repair belongs. If the user wants a repair of a skill here tracked, describe what the skill lacks in
-`TODO.md`, in general words and without the session it came from.
+it, and where the repair belongs. If the user wants to keep the report, save it as
+`.scratch/<YYYY-MM-DD>-session-audit-report.md`, and tell them that a cleanup of that folder can delete it.
 
-Then delete the extraction folder, because it holds private session text. The audit ends at the report: each repair is a
-separate change that the user has to agree to.
+If the user wants a repair of a skill here tracked, describe what the skill lacks in `TODO.md`, in general words and
+without the session it came from.
+
+Then delete the extraction folder, because it holds private session text. The audit ends at the report: each repair is
+a separate change that the user has to agree to.

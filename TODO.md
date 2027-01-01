@@ -125,22 +125,10 @@ A skill here is expected to go, but only after a closer look at what would be lo
   skill is already long, and its description would then also have to catch questions such as "will this handle the load?".
   It keeps its name until then.
 
-- Others that nobody uses. Count the use with the tool that reads recorded sessions, now `just sessions::coverage` in
-  agent-setup, and decide on each with me. A skill for rare work, such as the reverse-engineering ones, can be worth
-  keeping without any use in the last weeks.
+- Others that nobody uses. Count the use with `just sessions-coverage`, and decide on each with me. A skill for rare work,
+  such as the reverse-engineering ones, can be worth keeping without any use in the last weeks.
 
 Closes when each skill listed is retired or deliberately kept, and nothing cites a retired one. Raised 2026-12-28.
-
-### Move the Session Tool Here From agent-setup
-
-The tool that reads recorded sessions of Claude Code, Codex, and Oh My Pi belongs in this repository, because it
-mostly answers questions about skills: which ones load, and where they failed the work. It is
-`src/tools/session-scoring/` in agent-setup, with the recipes `sessions::extract`, `sessions::coverage`, and
-`sessions::first-reads`, and the repository's own skill `session-skill-audit`. Look first at what still needs it
-there, and refresh what is outdated. It reads skill renames from this repository's Git history. This repository is
-public, so check the code, tests, and fixtures for private names before the move. Session text never enters this
-repository. Closes when the tool and its skill work here, `just check` covers them, and agent-setup has no copy left.
-Raised 2027-01-01.
 
 ### Merge `docs-structure-audit` Into `document-organization`
 
