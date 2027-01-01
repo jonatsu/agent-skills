@@ -63,25 +63,49 @@ and regrouping it can break the thread. Nobody has tested yet how well this work
 
 ## Open work
 
-- **Next step:** I choose the best text of each task, without knowing which version wrote it. Then the two reviews start.
+- **Next step:** I read the draft, and send more sources. Then one repair takes in all comments below, and the changed
+  parts run again before the two reviews.
+
+- **My choice, without knowing the versions:** the new skill won for the regrouped page, and the old one for the help page
+  and the email.
+
 - **What the first round showed:** all 12 runs finished, and the new skill lost no fact. Terra grouped both pages well.
   Haiku polished only the sentences, left the order alone, and offered to split the badly grouped part. On Sonnet, the
   texts of all three versions are good, so the tasks may be too easy to show a clear difference.
+
 - **Done:** the job, this record, and the first version by a clean session. It covers each part of the job.
+
 - **First round, 12 runs:** a help page and an email from loose notes, and a badly grouped page that should become easier
   to read, each on Sonnet with no skill, the old one, and the new one. The help page and the regrouped page also run on
   Terra with the new skill. On Haiku, a request only to polish sentences shows whether the skill leaves the order alone.
+
 - **Test runs left:** 12 of 24, in Claude Code and Codex, each with an everyday and a weaker model. The same short
   writing task runs with the old skill, the new one, and none. I pick the best text without knowing which is which.
+
 - **Reviews:** one by Claude and one by Codex, both open.
+
 - **Repair rounds used:** 0 of 2.
-- **Comments of the user:** I send more sources. The draft does not take them into account yet. From
+
+- **Comments of the user,** none of them in the draft yet. From my choice:
+
+  - A limit that costs the reader something if they miss it has to stand out, for example in bold. I overlooked "files
+    over 5 GB are left out" in the middle of a paragraph, although the text had it.
+  - The facts that support a request stand beside the request. In the email, I overlooked them after the deadline.
+  - A page says at the start what it is about. A heading right under the title, or for a few sentences that belong to the
+    introduction, is needless.
+  - Bold on plain labels such as "Database" is pointless.
+  - In the email that I chose, each step has a short paragraph, and the two questions are numbered.
+
+  I also send more sources. From
   [the prose guidelines of David Randall](https://www.nas.org/blogs/article/twenty-five-guidelines-for-writing-prose/):
+
   - Paragraphs of an explanation or an argument that can change places without harm have no thread.
   - Keep the same subject through a sentence, and end it on the concrete word that matters.
   - Name who does what, and show a quality with a fact instead of an adjective.
   - A text delivers what its title and opening promise.
+
 - **When the new version replaces the old one:**
+
   - The sentence limits also stand in `documentation-architecture` and `session-handoff`, and
     `tests/test_writing_sentence_limits.py` keeps them in step. They become a guide there too.
   - `documentation-writing` and `repo-community-docs` cannot work without this skill, so check that it still gives them
