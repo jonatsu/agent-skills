@@ -90,7 +90,11 @@ and regrouping it can break the thread. Nobody has tested yet how well this work
 
   - A limit that costs the reader something if they miss it has to stand out, for example in bold. I overlooked "files
     over 5 GB are left out" in the middle of a paragraph, although the text had it.
-  - The facts that support a request stand beside the request. In the email, I overlooked them after the deadline.
+  - The facts that support a request come right before it, so that the reader knows why it matters before they are asked.
+    In the email, I overlooked them after the deadline. My own version runs: event, problem, why the other way out is
+    not good enough, request, second request, deadline.
+  - Say how a second request depends on the first: "If the heating issue can be sorted out, we would also need …".
+  - A repeated fact is not noise if it has a different job the second time, such as the reason for a deadline.
   - A page says at the start what it is about. A heading right under the title, or for a few sentences that belong to the
     introduction, is needless.
   - Bold on plain labels such as "Database" is pointless.
