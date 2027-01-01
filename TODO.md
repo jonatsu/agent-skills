@@ -92,6 +92,11 @@ The old texts are in agent-setup under `agents/`: G is `shared/global-instructio
 | Load a skill before a new repository or a worktree | W, "Git" | The descriptions of `repo-setup` and `git-worktrees` |
 | The shared working tree, and commits | W, "Shared Working Tree" and "Commits" | `git-commits-and-recovery`, which probably has it |
 
+Three pieces of `shared/rules/markdown.md` go into `markdown-formatting-and-checking`, which has none of them: which
+renderers drop tables and other extensions, the non-breaking space that breaks an indentation, and the syntax traps. The
+user wants the first and the third there, and did not object to the second. An agent that is about to write Markdown
+would probably not load the skill, so its description needs that as a trigger too. The user sees the wording first.
+
 Three rules from the language rule files are in no skill, or only in some:
 
 - Expand a path that is about to be deleted as `${var:?}`, so that an empty value stops the command. Both shell skills
