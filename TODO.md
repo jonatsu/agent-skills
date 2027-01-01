@@ -98,6 +98,12 @@ First compare both skills with their first versions, `568a69b` and `b2b4fb5`, an
 each one is for. Then give each rule one owner. Closes when each description and body covers only its own half, and each
 skill works when it is copied alone. Raised 2026-12-28.
 
+### Skills That Assume a Language Server
+
+`coding-standards`, `code-change-review`, `plan-review`, and `architecture-review` tell agents to use the references or
+definitions of a language server. Agents often have none, and mine have none since 2027-01-01. The skills should name it
+only as an option beside a text search. Closes when each of the four works without one. Raised 2027-01-01.
+
 ### Skills to Retire
 
 A skill here is expected to go, but only after a closer look at what would be lost.
