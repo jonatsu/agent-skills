@@ -85,7 +85,9 @@ Then find out what makes the skill useful: what would an agent get wrong, or not
 about the project, a trap in a tool, or a preference of the user. One such thing can be enough. Name it in the proposal.
 
 If the skill exists, read all of it, and list every job that it does. The proposal says for each one whether it stays,
-changes, or goes. The user cannot object to a loss that nobody mentions. For a merge, do this for each of the skills.
+changes, or goes. The user cannot object to a loss that nobody mentions. Also list each preference that the old skill
+states, such as a favorite library, and ask in the proposal whether it is still the user's. An old text does not prove
+that, and the user may otherwise notice it only in the finished skill. For a merge, do this for each of the skills.
 
 **For a merge, a split, or a new name of an existing skill,** read `references/renaming-and-merging.md` of
 `skill-writing`, and do its steps 1 to 3 before the proposal. Put the questions from its step 3 into the proposal. Do

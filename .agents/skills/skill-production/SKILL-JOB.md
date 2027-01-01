@@ -44,8 +44,3 @@ They skip the full process. In each case, the record is updated if the skill has
 - If I give the exact text, such as "change five days to seven", the agent makes the change and shows it, without waiting.
 - If the agent chooses the wording, it shows the text and waits for my yes.
 - A small addition to the job gets one sentence about the new job, my yes, the edit, and a test run if I agree to one.
-
-## Open work
-
-- The first use on a real skill is done: `python-code-organization` is merged into `python-style`. My decision whether I
-  accept the skill is open.
