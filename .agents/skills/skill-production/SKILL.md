@@ -212,6 +212,12 @@ problem, where it showed, and what must stay. Do not pass on finished wording, i
 proposes, because its mistakes would go into the skill unseen. If the repair changes what an agent does, try it with a
 request that uses other words than the new text and the failed request.
 
+**Group the instructions by the behavior that they ask for,** not by topic or by when they were added. After a few
+repairs, rules about the same behavior often stand far apart, and the user can hardly see what the skill does. Put
+them together under a heading that says what to do, and order the groups by the course of the task. Ask for this in
+the brief of the writer. Check it again after the last repair, and compare rule by rule afterwards, because a move can
+lose one.
+
 ## 4. Decide when to stop editing
 
 The skill is good enough when it does its whole job, well with everyday models and decently with weaker ones. The job

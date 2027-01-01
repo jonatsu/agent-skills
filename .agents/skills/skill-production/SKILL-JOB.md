@@ -44,3 +44,5 @@ They skip the full process. In each case, the record is updated if the skill has
 - If I give the exact text, such as "change five days to seven", the agent makes the change and shows it, without waiting.
 - If the agent chooses the wording, it shows the text and waits for my yes.
 - A small addition to the job gets one sentence about the new job, my yes, the edit, and a test run if I agree to one.
+- Instructions about the same behavior stand together, under a heading that says what to do. This made a long text with
+  instructions much easier for me to read. Nobody has tested whether agents follow grouped rules better.

@@ -8,7 +8,8 @@ instructions and no skills, and the sessions changed nothing.
 
 ## Prepare the folder of the session
 
-1. Make a folder `<work>` with only the files that the task needs, and a list of them.
+1. Make a folder `<work>` outside this repository, with only the files that the task needs, and a list of them. From a
+   folder inside it, Codex read other files of the repository, and the record's open work could be among them.
 2. Both commands hide all skills. So copy the skills that the task needs into `<work>`, and name them in the brief by
    path.
 3. Copy the record without its section "Open work".

@@ -15,3 +15,7 @@ Step 6 of `SKILL.md` says how to keep this file short.
   the work undone and only list it, which can be worse than no skill.
 - If a skill puts a standing line into the user's files, test that line in a session without the skill, because it has to
   work there alone.
+- Before a test, compare its subject with the examples in the skill. If both are about the same thing, the agent can copy
+  the example, and the run proves nothing.
+- If the user finds many flaws in both texts of a pair, stop asking which is better. Repair the skill first, and then ask
+  for each new text whether it is good enough to work on.
