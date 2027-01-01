@@ -46,10 +46,9 @@ because other skills do. It also doesn't choose an application's architecture.
 ## Open work
 
 - **Done:** the job is agreed (2027-01-01), a clean Claude session wrote the first version, both reviews are read and
-  their findings repaired, and all twelve runs are read.
-- **Next step:** two more runs, one for each model, for the rules on `attrs`, splitting a module, and duplication. Then
-  the final review.
-- **Runs:** the 12 agreed runs are used, and I agreed to 2 more. All with Claude Sonnet 5.6 and GPT-6.1 Terra.
+  their findings repaired, my later rules are in, and all fourteen runs are read.
+- **Next step:** my final review.
+- **Runs:** the 12 agreed runs and my 2 extra ones are used. All with Claude Sonnet 5.6 and GPT-6.1 Terra.
   - Requests: a new command-line program for a library desk, and a repair with a new option in a small existing project.
   - Without a skill, both models got the layout, times, encodings, the repair, and the restraint in the existing project
     right. Neither used Typer, `attrs`, or Google-style docstrings. Terra wrote no annotations and put all logic into the
@@ -63,8 +62,14 @@ because other skills do. It also doesn't choose an application's architecture.
     choir. Both models took Typer and frozen `attrs` classes for the command and `argparse` for the script, with
     annotations and thin commands. Both commands install and work. Sonnet wrote tests. Terra wrote none, as before,
     returned bare tuples from one function, and described no arguments in its docstrings.
+  - With the rules on splitting, `attrs`, and duplication: tidy a large module, make settings refuse wrong values, and
+    extend a small tool, in an existing project without dependencies. Both models split the module by responsibility,
+    kept the old imports and the command working, and reused an existing function. Neither took `attrs` for the checks.
+    Both wrote them by hand on a dataclass, which fits the rule that an existing project keeps its value types. So the
+    `attrs` rule has not been tried in new code. Of a rule that stood in two modules, Sonnet told the user, and Terra said
+    nothing.
 - **Reviews:** both allowed reviews are done, one by Claude and one by Codex. Both say that the skill is ready after
-  named repairs.
+  named repairs. They read the version before my later rules.
   - Repaired, found by both: no rule for splitting a module into a package, a check of the built package that can
     pass although a file is missing, a table that hides wrong times, `attrs` in code that gains nothing from it, and gaps
     in the example.
