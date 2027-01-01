@@ -83,7 +83,8 @@ licensed.
 | -- | -- |
 | `skills/<group>/<skill>/` | Skills grouped by subject |
 | [`.agents/skills/`](.agents/skills/) | Skills for work in this repository itself, not for installing |
-| [`skills-refactoring/`](skills-refactoring/) | The list of refactored skills, and drafts of new skills that are not ready for use yet |
+| `skill-drafts/<skill>/` | Unfinished skills, not ready for use yet |
+| [`skills-refactoring/`](skills-refactoring/) | The list of refactored skills, until the refactoring ends |
 | [`checks/`](checks/) | The checks behind `just check` and their tests |
 | [`tests/`](tests/) | Tests for scripts bundled inside skills |
 | [`evaluations/`](evaluations/README.md) | Optional agent runs of the skills' eval cases |

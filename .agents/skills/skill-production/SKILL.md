@@ -22,7 +22,7 @@ the wrong skill. If nobody can answer, stop after the proposal.
 
 - `skill-writing` for writing, editing, and test runs
 - `skill-review` for checking
-- `prompt-writing` for the brief of each session that writes or checks
+- `prompt-writing` for the brief of each session that writes or checks the skill
 
 Load each one before the step that needs it. If it is not in your list of skills, read its `SKILL.md` under `skills/` in
 this repository. If it is not there either, ask the user how to go on. If the work is on one of the three, use its last
@@ -30,6 +30,19 @@ finished version as your guide, not the draft.
 
 The agreed job is the summary that `skill-writing` asks for, and the agreed number of test runs is the user's yes to
 them. Do not ask for either again.
+
+## Find out what the user wants
+
+A message about a skill can be a request for a change, a question, or a thought. The user may also have more in mind than
+they wrote, because you work much faster than they can write.
+
+- If they ask a question, answer it, and change nothing.
+- If you cannot tell whether they want a change, or what should change, say in one or two sentences what you understood.
+  Then ask whether they want to add or change something, and wait for the answer.
+- If the change is clear, go on without asking.
+
+For example, "Does this skill really need two reviews?" can be a question or a wish for one review. Answer it, and ask
+whether they want to change the number.
 
 ## Fit the effort to the change
 
@@ -44,8 +57,11 @@ them. Do not ask for either again.
 
 ## 1. Agree on the job
 
-Load `skill-writing` first, because its rules on third-party skills and on whether a skill is worth writing apply from
-here on. Read `references/learnings.md`, and the skill's record if it has one.
+Load `skill-writing` first, because its rules on third-party skills apply from here on. Read `references/learnings.md`,
+and the skill's record if it has one.
+
+Then find out what makes the skill useful: what would an agent get wrong, or not know, without it? That can be a fact
+about the project, a trap in a tool, or a preference of the user. One such thing can be enough. Name it in the proposal.
 
 If the skill exists, read all of it, and list every job that it does. The proposal says for each one whether it stays,
 changes, or goes. The user cannot object to a loss that nobody mentions.
@@ -56,13 +72,14 @@ the user before you start these runs, because no yes covers them yet. If the res
 there is no skill. If they are not, use what went wrong for the proposal. If the user does not want the test, write the
 proposal, and say in it what you doubt.
 
-**Before you write the proposal, read `references/job-examples.md`.** It shows three jobs that users agreed to, how they
+**Before you write the proposal, read `references/job-examples.md`.** It shows jobs that users agreed to, how they
 corrected them, and what was still missing.
 
-Write a complete proposal, and let the user correct it. Do not start with questions: fill each gap with what you
+When you know what the user wants, write a complete proposal, and let them correct it. Fill each gap with what you
 recommend. Use at most about 150 words. For a simple skill, one sentence can be enough. The proposal says:
 
 - what the skill is for, for whom, and where it stops, in the user's own words where you have them
+- what makes it useful
 - what you added yourself
 - what a yes also covers: the highest number of test runs, including repeats after repairs, with their agents and
   models, and the two reviews, one by Claude and one by Codex, which both read the skill and its record
@@ -76,6 +93,9 @@ An example of a whole proposal, for a rework. The subject is made up, and the fo
 > It gives them a shopping list and steps that fit their pots and ovens. It does not plan menus. It never says that a
 > dish is free of an allergen, but it may point out ingredients that often cause allergies.
 >
+> It is useful because agents otherwise multiply everything, also the salt and the cooking time, and forget how much a
+> pot holds.
+>
 > Of the old jobs, scaling and the shopping list stay. The cost estimate goes, because its prices are out of date.
 >
 > I added the limit of 80 people and the removal of the cost estimate.
@@ -87,10 +107,10 @@ An example of a whole proposal, for a rework. The subject is made up, and the fo
 
 ## 2. Keep a record of what is decided
 
-Keep an unfinished skill, with its record, in `skills-refactoring/<skill>/`. For a rework, the old version stays in
+Keep an unfinished skill, with its record, in `skill-drafts/<skill>/`. For a rework, the old version stays in
 `skills/` meanwhile. Move the new one to its group under `skills/` when the user calls it finished.
 
-After the yes, write the skill's record, `JOB.md` in the skill's own folder. It holds:
+After the yes, write the skill's record, `SKILL-JOB.md` in the skill's own folder. It holds:
 
 - the job, in the agreed wording
 - each decision of the user with its reason, including proposals that they turned down and flaws that they accepted
@@ -98,17 +118,22 @@ After the yes, write the skill's record, `JOB.md` in the skill's own folder. It 
 
 Add each new decision when it is made. Only the user changes the job or a decision, so ask before an edit that would.
 
-`JOB.md` and the learnings are public. Write each decision so that it names no private project, person, or path.
+`SKILL-JOB.md` and the learnings are public. Write each decision so that it names no private project, person, or path.
 
 After every edit, compare the whole skill with the record, not only the changed lines. A row of edits that each look
 sensible can still remove what mattered most.
 
 ## 3. Have the skill written, tried out, and checked
 
-Give the writing and the review to clean sessions. A clean session starts without this conversation, and gets only the
-files and skills that its task needs. In `skill-writing`, `references/claude-code.md` and `references/codex.md` say how
-to start one, and whether a subagent counts. If you cannot start one, do the part yourself, and tell the user so in the
-final review.
+Give the writing and the review to clean sessions. A clean session starts without this conversation, without the user's
+global instructions, and without other installed skills, because those can bring in rules that do not belong to the task.
+It gets only the files and skills that its task needs. A subagent is usually not clean, because it gets the global
+instructions and can load every installed skill.
+
+The commands for Claude Code and Codex are in section "Run Both Agents Without Personal Instructions" of
+`docs/evaluations/2026-12-28-skill-detail-and-clean-runs/README.md`. They hide all skills, so copy the ones that the task
+needs into the session's folder, and name their paths in the brief. Afterwards, check in the log which skills the session
+loaded. If you cannot start a clean session, do the part yourself, and tell the user so in the final review.
 
 Each brief names the record, the rules of the repository, the skill to use, and the old version if there is one. It says
 that the job is agreed, that nobody can answer questions, and that the session starts no test runs. Always keep the test
@@ -180,6 +205,10 @@ would have made this work shorter or its result better, and would also help with
 Keep that file short. Join a new learning with a similar one, and correct or remove one that this work disproved. It is
 fine to add nothing. If a learning belongs in this skill or one of the three above, propose that change to the user.
 Remove the learning from the file once the skill has it.
+
+If the agreed job is a good example that shows something `references/job-examples.md` does not show yet, add it there
+with a made-up subject. Say what the user corrected and what was still missing. If it shows the same as an existing one,
+keep the better of the two.
 
 The work is done when the user has called the skill finished, the record and the learnings are up to date, and the
 change is in the repository as its rules say.

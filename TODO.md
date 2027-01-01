@@ -17,10 +17,8 @@ This comes before the other skill work, because every later rework can then foll
 
 [`skill-production`](.agents/skills/skill-production/SKILL.md) leads the work on a skill in this repository, from
 agreeing on its job to my final review. It came here as a draft on 2027-01-01, out of the private materials repository.
-It works as a skill already, but I have not accepted it. In this order:
-
-- I read it closely, together with the agent, and we settle what has to change.
-- Use it once for a real skill, and repair what went wrong.
+I have read it closely, and my comments are in it. What is left is to use it once for a real skill, and to repair what
+went wrong.
 
 Closes when I have accepted it after that first real use. Raised 2027-01-01.
 
@@ -479,6 +477,7 @@ tested my global instructions where it is now. The move includes these steps:
   [agentskills.io](https://agentskills.io/skill-creation/evaluating-skills), and make the schema check follow.
 - Clean the program for a public repository. `just check` must still pass without Podman or a login.
 - Remove `evaluations/`, Node from `mise.toml`, and every recipe, setting, and document line that names them.
+- Let `skill-production` point to the test bench for clean sessions, instead of the record of 2026-12-28.
 
 Done when `just evaluate` or its successor runs a skill's cases through the bench and promptfoo is gone.
 

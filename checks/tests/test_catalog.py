@@ -32,7 +32,7 @@ def test_discovery_covers_every_deployable_group(tmp_path: Path, write_skill: Ca
         "checks/tests/fixture",
         "review/example/evals/fixtures/x",
         ".scratch/research/upstream/skills/x",
-        "skills-refactoring/x",
+        "skill-drafts/x",
     ],
 )
 def test_discovery_skips_non_deployable_trees(

@@ -15,8 +15,8 @@ from skill_checks.git_index import candidate_files
 SKILL_FILE_NAME = "SKILL.md"
 # Top-level directories that hold no deployable skill: the script tests, this tooling,
 # version-control or environment state, `.scratch`, where sessions keep untracked working copies such as
-# third-party skills under evaluation, and `skills-refactoring`, which holds drafts until they move to `skills`.
-EXCLUDED_TOP_LEVEL = frozenset({"tests", "checks", ".git", ".venv", ".github", ".scratch", "skills-refactoring"})
+# third-party skills under evaluation, and `skill-drafts`, which holds skills until they are finished.
+EXCLUDED_TOP_LEVEL = frozenset({"tests", "checks", ".git", ".venv", ".github", ".scratch", "skill-drafts"})
 
 
 class SkillCatalogError(Exception):

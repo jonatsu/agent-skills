@@ -1,6 +1,6 @@
 # Examples of agreeing on the job of a skill
 
-Three ways to get from an idea to a job that the user agrees to. The skills and people in them are made up. Take over
+Ways to get from an idea to a job that the user agrees to. The skills and people in them are made up. Take over
 how the texts are built and how the talk went, not their subjects, sentences, or number of points.
 
 They show only the part about the job. The example in `SKILL.md` shows a whole proposal, with what a yes also covers.
@@ -11,7 +11,7 @@ They show only the part about the job. The example in `SKILL.md` shows a whole p
 | corrects your proposal, or the skill covers two kinds of requests | Example 2 |
 | thinks in tasks, or begins a list | Example 3 |
 
-In all three, the user's own words are the core. The agent adds little, and says what it added.
+In all of them, the user's own words are the core. The agent adds little, and says what it added.
 
 ## Example 1: a short text that was enough to start
 
