@@ -1,10 +1,40 @@
 # Worked examples for longer texts
 
-The first two examples show an edit, one that regroups a page and one that keeps the order of an argument. The three
+The first three examples show an edit. Two of them regroup a page, and one keeps the order of an argument. The three
 texts after them are good from the start, and each has a different shape. All content is made up. Copy the way of
 working, not the headings, the length, or the order, because those come from what each reader needs.
 
-**Contents:** A page with better sections, An argument that keeps its order, Three good texts with different shapes.
+**Contents:** Rules in better groups, A page with better sections, An argument that keeps its order, Three good texts
+with different shapes.
+
+## Rules in better groups
+
+A workshop lends tools to its members. Before:
+
+```text
+**Loans:** Members can borrow up to three tools for a week. The drill press stays in the workshop, because it is
+too heavy to carry safely. Late tools cost 2 euros a day.
+
+**Notes:** You can extend a loan once, by email. Return tools clean, because the next member may collect them the
+same day. Hand tools such as hammers do not count towards the three. You pay nothing for a delay if you tell us
+before the loan ends. An extension is not possible if another member is waiting for the tool.
+```
+
+After:
+
+```text
+You can borrow up to three tools for a week. Hand tools such as hammers do not count towards the three. The drill
+press stays in the workshop, because it is too heavy to carry safely.
+
+If you need a tool for longer, you can extend the loan once, by email. You cannot extend it if another member is
+waiting for the tool. **A late tool costs 2 euros a day, unless you tell us about the delay before the loan ends.**
+
+Return tools clean, because the next member may collect them the same day.
+```
+
+The sentences changed little. Each paragraph now answers one question: what can I borrow, what if I need it for longer,
+and how do I return it? Each limit follows its rule, and the text speaks to the reader. The first sentences do the work
+of the bold labels, so bold is free for the one limit that costs a reader money.
 
 ## A page with better sections
 
@@ -35,6 +65,8 @@ After:
 ```markdown
 # Scheduled reports
 
+A schedule sends a report to the people you choose, on the days and at the time that you pick.
+
 ## Create a schedule
 
 You need the role "Editor" to create a schedule. Open the report, choose "Schedule", and pick the days and the time. The
@@ -57,8 +89,13 @@ Now each section serves one purpose, and its heading names it. The role stands b
 without it cannot start. The two sentences about the time zone are together again, and so are the two about the file
 size and the two about a stopped schedule.
 
-The edit changed few sentences. It changed links, such as "that time zone" and "start it again", because those sentences
-have new neighbours. A comparison with the old page shows that all eleven points are still there.
+The page now opens with a sentence that says what a schedule does for the reader. It uses only what the old page said.
+The edit changed few other sentences, mostly in their links, such as "that time zone" and "start it again", because
+those sentences have new neighbours. A comparison with the old page shows that all eleven points are still there.
+
+One fact was missing from the start, and the edit did not make it up. The agent tells the user instead: "The page does
+not say whether anybody is told when a schedule stops. Without that, a reader may believe that the reports still go out.
+Do you know how it works?"
 
 ## An argument that keeps its order
 
@@ -88,23 +125,27 @@ The agent tells the user instead: "The comparison with the car park is only impl
 
 ## Three good texts with different shapes
 
-### A message that needs an answer
+### A message with several questions
 
 ```text
 Hello Noor,
 
-The new chairs will arrive on 14 March, a week later than planned. That is two days after the opening, so we need other
-seats for that evening.
+The hall is booked for our film evening on 14 March. Before I can send the invitations, I need three answers from you:
 
-The school next door can lend us 60 folding chairs. They cost nothing, but we would have to collect them ourselves on
-the 11th. Shall I reserve them? The school needs an answer by Thursday.
+1. Which film do we show, "Harbour Lights" or "The Long Field"?
+2. Who opens the hall at 18:00, you or Piet?
+3. Which snacks do we sell, popcorn or pretzels?
+
+Please write to me by Wednesday, 24 February. The invitations go out on the Friday after that, so that people have two
+weeks to reply.
 
 Best wishes,
 Sam
 ```
 
-The first paragraph gives the news and what follows from it. The second holds everything that Noor needs for the
-decision: the offer, its limit, the question, and the deadline. No heading or list would make this easier.
+Noor first learns what the questions are for. Each of them needs an answer of its own, so they are numbered, and Noor
+can reply with three short lines. They have the same form, which makes them quick to read. The deadline comes last,
+together with its reason.
 
 ### An explanation of how something works
 
@@ -116,9 +157,10 @@ Sometimes two people read the same meter while one of them is offline. The serve
 the meter for a check. It does not delete the earlier one, because only the customer can say which of the two is right.
 ```
 
-Each paragraph takes one situation, and its first sentence shows which. The subject is nearly always the app or the
-server, which does something. In the second paragraph, the limit follows the rule at once: what the server does, and
-then what it does not do.
+Each paragraph takes one situation, and its first sentence shows which. The second builds on the first: only a reader
+who knows that the app can send a reading late understands how two readings can meet. The subject is nearly always the
+app or the server, which does something. In the second paragraph, the limit follows the rule at once: what the server
+does, and then what it does not do.
 
 ### A short instruction with a list
 

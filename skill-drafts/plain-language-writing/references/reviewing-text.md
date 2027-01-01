@@ -7,9 +7,11 @@ Read the text once from start to end as its reader, and note where you had to st
 again with the six points of "The reader-ready pass" in `SKILL.md`. Look at the grouping before the sentences, because
 one point in the wrong place often explains several weak sentences.
 
-Report a problem only if a reader could misread the passage, lose the thread, or miss something they need. A wording
-that you would only have chosen differently is no finding. A mark of AI writing, such as an em dash, can be a finding
-about the text, but it never shows who wrote it. A phrase that the text quotes or discusses is no finding either.
+Report a problem only if a reader could misread the passage, lose the thread, or miss something they need. That can also
+be a fact that the text lacks, if the reader could do something wrong without it. Name the gap, and do not fill it. A
+wording that you would only have chosen differently is no finding. A mark of AI writing, such as an em dash, can be a
+finding about the text, but it never shows who wrote it. A phrase that the text quotes or discusses is no finding
+either.
 
 ## Form of the report
 

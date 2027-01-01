@@ -63,8 +63,16 @@ and regrouping it can break the thread. Nobody has tested yet how well this work
 
 ## Open work
 
-- **Next step:** I read the draft, and send more sources. Then one repair takes in all comments below, and the changed
-  parts run again before the two reviews.
+- **Next step:** 9 runs try the second version on harder tasks. Then I compare its texts with those of the old skill,
+  without knowing which is which, and the two reviews follow.
+
+- **Sources are complete:** I asked to work the two articles below into the draft, and a clean session did that together
+  with all my comments. The draft now has pairs of worse and better, a part on messages that ask for something, and one
+  on missing facts.
+
+- **Second round, 9 runs:** a guide from loose notes with a missing fact that can do harm, a request with scattered
+  reasons, and a tiring page for a reception, each on Sonnet with the old skill and the new one. The first two also run
+  on Terra, and a request only to polish sentences runs on Haiku.
 
 - **My choice, without knowing the versions:** the new skill won for the regrouped page, and the old one for the help page
   and the email.
@@ -79,14 +87,15 @@ and regrouping it can break the thread. Nobody has tested yet how well this work
   to read, each on Sonnet with no skill, the old one, and the new one. The help page and the regrouped page also run on
   Terra with the new skill. On Haiku, a request only to polish sentences shows whether the skill leaves the order alone.
 
-- **Test runs left:** 12 of 24, in Claude Code and Codex, each with an everyday and a weaker model. The same short
-  writing task runs with the old skill, the new one, and none. I pick the best text without knowing which is which.
+- **Test runs left:** 3 of 24 after the second round, in Claude Code and Codex, each with an everyday and a weaker
+  model. I pick the best text without knowing which version wrote it.
 
 - **Reviews:** one by Claude and one by Codex, both open.
 
-- **Repair rounds used:** 0 of 2.
+- **Repair rounds used:** 0 of 2. The change from my comments and sources came before the reviews, so it
+  does not count.
 
-- **Comments of the user,** none of them in the draft yet. From my choice:
+- **Comments of the user,** all of them in the second version. From my choice:
 
   - A limit that costs the reader something if they miss it has to stand out, for example in bold. I overlooked "files
     over 5 GB are left out" in the middle of a paragraph, although the text had it.
