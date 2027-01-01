@@ -63,10 +63,15 @@ and regrouping it can break the thread. Nobody has tested yet how well this work
 
 ## Open work
 
-- **Next step:** read the first version, which a clean session has been writing since 2027-01-01, and compare it with
-  this record. Then try it out.
-- **Done:** the job and this record.
-- **Test runs left:** 24 of 24, in Claude Code and Codex, each with an everyday and a weaker model. The same short
+- **Next step:** I choose the best text of each task, without knowing which version wrote it. Then the two reviews start.
+- **What the first round showed:** all 12 runs finished, and the new skill lost no fact. Terra grouped both pages well.
+  Haiku polished only the sentences, left the order alone, and offered to split the badly grouped part. On Sonnet, the
+  texts of all three versions are good, so the tasks may be too easy to show a clear difference.
+- **Done:** the job, this record, and the first version by a clean session. It covers each part of the job.
+- **First round, 12 runs:** a help page and an email from loose notes, and a badly grouped page that should become easier
+  to read, each on Sonnet with no skill, the old one, and the new one. The help page and the regrouped page also run on
+  Terra with the new skill. On Haiku, a request only to polish sentences shows whether the skill leaves the order alone.
+- **Test runs left:** 12 of 24, in Claude Code and Codex, each with an everyday and a weaker model. The same short
   writing task runs with the old skill, the new one, and none. I pick the best text without knowing which is which.
 - **Reviews:** one by Claude and one by Codex, both open.
 - **Repair rounds used:** 0 of 2.
