@@ -333,21 +333,40 @@ including the rules that keep the results good. It never fixes these items on th
 have had to be redone. Once the plan is agreed, each skill's open items are checked when that skill is refactored
 (decided 2026-12-28).
 
-On 2026-12-26 I reviewed my agent session transcripts for corrections and for mistakes the agents admitted. About 15
-patterns call for changes to skill text, and most of them are still open. Most happen in cases the skill already
-covers:
+On 2026-12-26 I reviewed my agent session transcripts for corrections and for mistakes the agents admitted. Most of the
+mistakes below happened although the skill covers the case. The names are today's. Nobody has compared the rows with the
+skills that were rewritten since, so check first whether a row is still true.
 
-- procedures a first-time reader cannot follow (`documentation-writing`);
-- commit messages that ignore the repository's format (`git-commits-and-recovery`);
-- cryptic names for new commands and directories (`cli-ux-design`, `coding-standards`);
-- spec items that fail a common-sense check (`writing-specs`);
-- slow, repeated verification loops during implementation and hardware bring-up, where the fix may belong in
-  `root-cause-analysis` or my global instructions rather than `test-engineering`.
+| Skill | Mistake | Times | What could help |
+| -- | -- | -- | -- |
+| `documentation-writing` | Steps that a first-time reader cannot follow | 15 | The guide is done when somebody followed it from a clean start with nothing else |
+| `documentation-writing` | Settings and reasons without an explanation | 6 | Say for each setting what it is, why this value, and what it protects against |
+| `documentation-writing` | Details that repeat or tell the history | 3 |  |
+| `documentation-writing` | Text of merge requests without full links and plain lists | 1 |  |
+| `git-commits-and-recovery` | Messages that ignore the format of the repository | 14 | Read the bodies of recent commits and the templates too, not only the subjects. Do the same for a message that I paste myself |
+| `git-commits-and-recovery` | A branch and a merge request for every small change | 8 | Say when small fixes share a branch, and name that branch by what it holds |
+| `cli-ux-design` | Cryptic names for commands, recipes, and folders | 10 | Put each new name beside its neighbors, and say how a newcomer tells them apart |
+| `coding-standards` | Cryptic names in code | 6 | The same as for `cli-ux-design` |
+| `writing-specs` | Items that fail a check by common sense | 5 | Check before each batch is shown, not once at the end |
+| `writing-specs` | Devices that belong to one person, named by person and not by role | 1 |  |
+| `plain-language-writing` | Measured numbers without what measured them | 5 | Name the tool and the unit at the first use |
+| `define-goals-and-targets` | Details of the implementation, or the state of the work, in goals | 3 | Say the end state without the way to it |
+| `usability-engineering` | Tedious steps, or steps where mistakes are easy | 3 | Walk through it, and count prompts, typed values, and stops |
+| `skill-writing` | A skill described by how good its result should be | 3 | Name the job |
+| `skill-writing` | One session taken as enough ground for a skill, or facts of one project left in a general one | 7 |  |
+| `writing-for-agents` | Rules worded for the one machine or product where it happened | 3 | Name the kind of case |
+| `writing-for-agents` | No look at what a new rule costs, or at what still covers a rule that gets cut | 4 |  |
+| `test-engineering` | A check called blocked, without asking what it protects | 2 |  |
+| `repo-work-tracking` | Entries in an issue tracker without what an entry needs | 1 | A harmless point may also stay unrecorded |
+| `agent-context-files` | Nothing on where repeated records live | 1 |  |
+| `autopilot-run` | The check before a run looks at prompts, not at what the run needs | 1 |  |
+| The skills on code and design | My own machine, client, or names built into things that are meant to be general | 34 |  |
 
-The plan has to answer two known problems. Adding more of the same wording grows the instruction load without fixing the
-failures, and no harness yet measures whether a change helps. The full list, with counts and suggested fixes, is in my
-private notes outside this repository, filed under the skill names in use on 2026-12-26. Done when each item has landed
-or been declined.
+One more mistake has no home yet: agents repeat slow checks again and again while they work on code or hardware (15
+times). It may fit `root-cause-analysis`, or need no rule at all. I decide.
+
+The plan has to answer two known problems. More of the same wording makes the skills longer without fixing the mistakes,
+and nothing measures yet whether a change helps. Done when each item has landed or been declined.
 
 ## Collect Failure Patterns and Turn Them Into Eval Cases
 
