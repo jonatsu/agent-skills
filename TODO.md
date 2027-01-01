@@ -138,6 +138,17 @@ Compare them on real documents: the `PRODUCT.md` files of [OpenSwarm](https://gi
 before the proposed rename of `writing-specs` to `spec-writing`. Closes when one skill owns both documents, and its
 description and that of `define-goals-and-targets` say where the line is. Raised 2026-12-31.
 
+### Rework `agent-context-files`
+
+Waits for material that I still have to provide. Do not start, and do not cut single parts out before.
+
+`agent-context-files` decides which facts belong in a repository's `AGENTS.md`, where the file goes, and whether it is
+still true. It also gives advice on wording, such as limits for the length of a sentence, and that overlaps with
+`agent-instruction-writing`, which is to replace [`writing-for-agents`](#look-closer-at-writing-for-agents). In the
+rework, settle which of the two holds each piece of advice, and what the skill says about
+[links](#settle-how-far-agents-navigate-by-links). Closes when I have accepted the reworked skill, and the two do not
+contradict each other. Raised 2027-01-01.
+
 ### Look Closer at `writing-for-agents`
 
 Start this once the [reorganization](#finish-the-skill-reorganization) is finished and the new skills are deployed.
