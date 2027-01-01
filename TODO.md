@@ -107,6 +107,22 @@ review subagents in agent-setup become one. The job is agreed since 2027-01-01, 
 [its record](skill-drafts/review-code-changes/SKILL-JOB.md). Another session merges the subagents when the skill is
 finished. Closes when both are done.
 
+### Bring the Attributions Pattern Into `skill-writing` and `skill-review`
+
+Recorded 2027-01-02. When the two skills replaced `skill-forge`, the pattern for crediting a third-party skill did not
+come along. `skill-writing` only says to read the license, record the source, and keep the required notices.
+`skill-review` only checks the source and the notices. Anyone who uses the skills outside this repository does not learn:
+
+- how to tell copied or adapted material from an idea that led to independent text, and what each one needs
+- what an entry in `ATTRIBUTIONS.md` holds: the source, its license, the exact version, what was taken, and what changed
+- when the license text or a notice has to travel with the skill, such as in `LICENSE.upstream`
+- what to do with a source that has no license, or whose license does not allow the use
+
+[docs/attributions.md](docs/attributions.md) has all of this for this repository. The skills need their own shorter
+version, because each skill has to work when it is copied alone. Decide what is a general rule and what is only a
+convention here, such as the file names. Show me the wording first. Closes when a session that adapts a third-party skill
+with `skill-writing` leaves a correct record, and `skill-review` reports one that is missing or wrong.
+
 ### Rework `architecture-styles`
 
 `python-code-organization` had a section on the layers of an application. That
