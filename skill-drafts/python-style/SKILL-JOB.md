@@ -34,16 +34,18 @@ because other skills do. It also doesn't choose an application's architecture.
 
 ## Open work
 
-- **Done:** the job is agreed (2027-01-01), and two requests ran without a skill.
-- **Next step:** a clean session writes the first version. Then the same two requests run with it.
-- **Runs:** 8 of 12 left, with Claude Sonnet 5.6 and GPT-6.1 Terra.
+- **Done:** the job is agreed (2027-01-01), a clean Claude session wrote the first version, its example and its facts are
+  tested, and six more runs have started.
+- **Next step:** read the results of the runs, and repair what failed. Then the two reviews.
+- **Runs:** 2 of 12 left, with Claude Sonnet 5.6 and GPT-6.1 Terra.
   - Requests: a new command-line program for a library desk, and a repair with a new option in a small existing project.
   - Without a skill, both models got the layout, times, encodings, the repair, and the restraint in the existing project
     right. Neither used Typer, `attrs`, or Google-style docstrings. Terra wrote no annotations and put all logic into the
     command line.
+  - Started, and not read yet: both requests with the new skill on both models, and the first one with the old skills.
 - **Reviews:** one by Claude and one by Codex are allowed. Neither is done.
 - **My comments:** the distinction between a proper command and a script came while the first version was being written.
-  Check that the skill has it before the next runs.
+  It is in the skill.
 - **Repair rounds used:** none of two.
 - **The switch, after my final yes:**
   - Replace `skills/programming-languages/python-style/`, and remove `skills/programming-languages/python-code-organization/`.
