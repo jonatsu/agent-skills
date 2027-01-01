@@ -56,8 +56,10 @@ It works for Claude Code, Codex, and other agents. It does not cover global inst
 
 ## Open work
 
-- **Next step:** read the last three runs, which started on 2027-01-01: moving a `CLAUDE.md` with imports (Sonnet,
-  Terra) and the cleanup (Sonnet). Then do the final checks, and hand the skill over.
+- **Next step:** the skill is with me for the final review since 2027-01-01. Open is whether the line for upkeep changes.
+- **What the last round showed:** Sonnet and Terra moved a `CLAUDE.md` with three imports to `AGENTS.md`, and every rule
+  reached Codex. The cleanup on Sonnet still works after the repairs. Terra left the imported files as they were, so
+  their rules now stand in two places.
 - **What the second round showed:** with the repaired passage, Sonnet and Terra cut the file from 83 lines to 34 and 29.
   The filler went, and every decision stayed.
 - **What the first round showed:** adding a second agent, starting from nothing, and the line for upkeep all worked. The
@@ -65,7 +67,7 @@ It works for Claude Code, Codex, and other agents. It does not cover global inst
   to remove them, because the job says that a line which only looks unnecessary is a proposal. Sonnet did better without
   the skill. Haiku and Sol removed the filler, and no run lost a decision.
 - **Done:** the job, the record, the first version by a clean session, the script, and the attributions.
-- **Test runs left:** 0 of 16, when the last three are finished. The agents are Claude Code and Codex, each with an
+- **Test runs left:** 0 of 16. The agents are Claude Code and Codex, each with an
   everyday model (Sonnet 5.6, GPT-6.2 Sol) and a weaker one (Haiku 5.5, GPT-6.1 Terra). The first round started on
   2027-01-01 with 11 runs:
   - cleaning up a grown file: the new skill on all four, and the old skill and no skill on Sonnet

@@ -163,7 +163,7 @@ def check_references(document: Document, root: Path) -> Iterator[Finding]:
             yield Finding(True, "broken-link", document.relative, f"{target} does not exist")
 
     for _, span in dict.fromkeys(CODE_SPAN.findall(body)):
-        name = span.strip()
+        name = span.strip().removeprefix("@")
         if "/" not in name or not PLAIN_PATH.fullmatch(name):
             continue
         if (folder / name).exists() or (root / name).exists():
