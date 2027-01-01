@@ -114,6 +114,18 @@ and regrouping it can break the thread. Nobody has tested yet how well this work
   - Name who does what, and show a quality with a fact instead of an adjective.
   - A text delivers what its title and opening promise.
 
+  From [WebAIM's guidelines](https://webaim.org/techniques/writing/), which I find especially good because of their
+  concrete pairs of worse and better. Their text is under copyright, so the examples have to be our own:
+
+  - Show rules for sentences with short pairs of worse and better too, not only the grouping with long ones.
+  - A short example can show two subjects that take turns sentence by sentence, and then stand apart.
+  - Tell the reader directly what to do, and after a problem, what they can do about it.
+  - Short is not the same as clear. Keep the detail that the reader needs.
+  - Say things positively, or with one "not". Give items in a row the same form.
+  - The passive is right if the thing concerned is the news.
+  - Cut a hedge that says nothing, and keep a real doubt.
+  - If many small edits have made a passage choppy, write it anew.
+
 - **When the new version replaces the old one:**
 
   - The sentence limits also stand in `documentation-architecture` and `session-handoff`, and
