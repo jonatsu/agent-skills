@@ -340,9 +340,6 @@ skills that were rewritten since, so check first whether a row is still true.
 | `autopilot-run` | The check before a run looks at prompts, not at what the run needs | 1 |  |
 | The skills on code and design | My own machine, client, or names built into things that are meant to be general | 34 |  |
 
-One more mistake has no home yet: agents repeat slow checks again and again while they work on code or hardware (15
-times). It may fit `root-cause-analysis`, or need no rule at all. I decide.
-
 The plan has to answer two known problems. More of the same wording makes the skills longer without fixing the mistakes,
 and nothing measures yet whether a change helps. Done when each item has landed or been declined.
 

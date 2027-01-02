@@ -284,6 +284,6 @@ has to work for every valid input, not only for the tested ones.
    sign or the real danger, and each branch without which the result stays the same.
 2. If a file that you added code to, or kept new code out of, has more than about 400 lines, follow "Long files".
 3. Correct each comment and document that your change made wrong.
-4. Before each commit and at the end, run the project's own checks: tests, linter, type checker, build, and secrets
-   scan. Fix what your change broke. If a check still fails or cannot run, do not silence it. Name it in your reply,
-   with the reason.
+4. While you work, run only the checks that your change can affect, and run all of them once before the commit: the
+   project's own tests, linter, type checker, build, and secrets scan. Fix what your change broke. If a check still
+   fails or cannot run, do not silence it. Name it in your reply, with the reason.

@@ -57,6 +57,8 @@ It does not review changes, design systems, or plan tests.
     nothing to do with it. Each structural problem is named with its usual remedy. These three come from the skill
     `code-review-and-quality` in <https://github.com/addyosmani/agent-skills>, at commit
     `abeb209c43eb9fff62ab078d48c16d8d11d6257c`.
+- While an agent works, it runs only the checks that its change can affect, and all of them once before the commit. In
+  past sessions, agents repeated slow checks again and again.
 - Old parts that stay, shorter where possible: simplicity, scope, no speculative code, duplication, shared code, types,
   errors, configuration, global state, dead code, licenses of copied code, nesting, long functions, mixed levels,
   boolean switches, mapping chains, hardcoded values, formatting, logging, the performance list, the checks before a
