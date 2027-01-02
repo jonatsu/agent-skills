@@ -51,6 +51,9 @@ the report with matters of taste.
     lock file.
   - A change that is too big or mixes two things gets a suggestion for splitting it.
 - Not taken from there: response times, rules for disputes between people, the table of excuses, the checklist that
-  repeats the text, and fixed numbers of lines.
+  repeats the text, and fixed numbers of lines for the size of a change.
+- The review asks for the same things as `coding-standards`, so that code written by it passes the review. An interface
+  to an outside service is no needless layer, bringing the rules of all kinds together for a new kind belongs to that
+  change, and one more branch in a repeated condition or new code in a file that is already too long is a finding.
 - Flaws that I accepted after the test runs: a weaker model can miss a bug that shows only when a function is called
   twice, and GPT-6.2 Sol reported a misspelled package in a lock file without a warning that it can be harmful.

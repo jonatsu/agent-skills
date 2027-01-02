@@ -72,7 +72,8 @@ Never switch branches, stash, or reset to get the right version, because another
 2. Read the tests next.
 3. If the change mixes two things, such as a refactoring and new behavior, or is too big to check every hunk with care,
    read and follow "How to suggest a split" in `references/large-diffs.md`. Suggest one as a Consider finding, and
-   review the change anyway.
+   review the change anyway. A refactoring that gives the new part its place, such as bringing the rules of all kinds
+   together first, belongs to the same change. Ask at most for a commit of its own.
 
 ## First pass: find what does not work
 
@@ -161,7 +162,8 @@ the first pass. Skip generated code, lock files, and vendored sources, but not m
 
 - Does the project, the standard library, or an installed dependency already do this? Search before you answer.
 - Does the task need each new option, parameter, layer, and setting? One with a single value, caller, or implementation
-  can usually go.
+  can usually go. An interface to an outside service, such as a payment service, can stay with one implementation if a
+  test or a second provider has to replace that service.
 - Does a check guard against a failure that cannot occur? That is only the last row of the table on guards, not a rare
   case. An assertion of something that no type can express may stay.
 - Did something stay behind, such as an unused function, or the old way beside the new one?
@@ -200,6 +202,19 @@ Name the move that solves the problem:
   put this rule into the module that owns it, or let the caller pass the value.
 - **Logic for one feature in shared code,** which no second feature would need. Move: put it into the feature, and keep
   only the general part shared.
+
+### Check where the change put its code
+
+Do both steps for every change that adds a function, a class, or a branch:
+
+1. **Count the lines of each file that got a new function or class.** If it has more than about 400 lines and more than
+   one responsibility, or more than about 800 lines, report it. Move: put the new code into a module of its own, and
+   propose the split of the old file. A few lines inside an existing function are fine.
+2. **For each new branch on a kind, such as `elif kind == …`, search the project for the name of an existing kind.** If
+   several functions repeat the condition, report it. Move: bring the rules of all kinds together in one table or behind
+   one interface, and add the new kind there.
+
+Each is usually a Should fix.
 
 ### Check the code against the standards
 
