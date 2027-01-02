@@ -84,10 +84,10 @@ It does not review changes, design systems, or plan tests.
   tests of behavior, and code that works for every valid input.
 - **Done:** `review-code-changes` asks for the same things since commit `8fad9e7`. It is not deployed yet, because both
   skills go out together.
-- **Next step:** use the last run, such as Sol or Terra on a small fix whose wrong rule also stands in a second function.
-  Then show the result for the final review, as step 5 of `skill-production` says.
-- **Left:** 1 test run, in Claude Code (Sonnet 5.6, Haiku 5.5) or Codex (GPT-6.2 Sol, GPT-6.1 Terra), and 1 repair round.
-- **Accepted limits so far:** GPT Sol still protects small programs a little too much.
+- **Done:** the last run. Haiku fixed a limit whose rule also stood in a mail text, gave the rule one home, and left a
+  look-alike number alone. The code of the worked example was run too: both versions do the same in eight cases.
+- **Next step:** the final review by the user. All 12 test runs are used, and 1 repair round is left.
+- **Known flaws, not accepted yet:** GPT Sol still protects small programs a little too much.
 - **When the skill is finished:**
   - replace the old version in `skills/development/coding-standards/`, and close its entry in `TODO.md`
   - move what `test-engineering` lacks from the old `references/testing-standards.md` into it, after showing the user:
