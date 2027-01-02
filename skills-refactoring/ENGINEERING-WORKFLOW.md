@@ -124,6 +124,15 @@ An entry says what it is, where it is, and what to take from it.
   by Addy Osmani,** as a counterexample to our many skills. One skill of about 2,700 words leads from the request to the
   implementation, and points to other skills for the details of planning and building.
 
+## Ideas
+
+An idea here is not decided. An entry says what it would change, what I think of it, and what is still open.
+
+- **Agree on a short frame before anything is written.** It says what the work is and for whom, what happens if it
+  fails and which failures are fine, the smallest version worth having, and which documents the work gets, with their
+  rough length. If the work outgrows the frame, the agent comes back to the user instead of adding a file. I think this
+  could be a workable path. Still open: how the agent judges the size, and which skill holds the frame.
+
 ## Jobs That Are Ready
 
 A skill gets an entry here when we have agreed on its job. Then it goes through
