@@ -123,6 +123,12 @@ An entry says what it is, where it is, and what to take from it.
 - **[`spec-driven-development`](https://github.com/addyosmani/agent-skills/blob/abeb209c43eb9fff62ab078d48c16d8d11d6257c/skills/spec-driven-development/SKILL.md)
   by Addy Osmani,** as a counterexample to our many skills. One skill of about 2,700 words leads from the request to the
   implementation, and points to other skills for the details of planning and building.
+- **[`writing-plans`](https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/writing-plans/SKILL.md)
+  and
+  [`brainstorming`](https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/brainstorming/SKILL.md)
+  in Superpowers, by Jesse Vincent,** as another example of how to define a workflow. `brainstorming` says how big the
+  work is before it writes, and the size decides between no document, a short design, and a full one. Spec and design
+  are one document. `writing-plans` compares the length of the plan with the length of the spec.
 
 ## Ideas
 
