@@ -139,6 +139,20 @@ An idea here is not decided. An entry says what it would change, what I think of
   rough length. If the work outgrows the frame, the agent comes back to the user instead of adding a file. I think this
   could be a workable path. Still open: how the agent judges the size, and which skill holds the frame.
 
+- **First sketch of the skills,** proposed by an agent and not agreed yet:
+
+  - **The leading skill** agrees on the frame, chooses the shortest way through the pipeline, and says where the user
+    approves something. It leaves the details to the others, so that it stays small.
+  - **One skill for specs and designs,** from `writing-specs` and `technical-design`. By default, both are one document.
+    Separate ones are for complex projects.
+  - **One skill for plans,** from `implementation-planning`.
+  - **One skill that reviews these documents,** from `plan-review`, `architecture-review`, and the review part of
+    `writing-specs`.
+  - `incremental-implementation`, `review-code-changes`, `security-review`, and the skills for goals, ideas, interviews,
+    tests, and autopilot runs stay separate.
+  - Still open: where the check of the finished work against its documents belongs, which is `spec-conformance-review`
+    now.
+
 ## Jobs That Are Ready
 
 A skill gets an entry here when we have agreed on its job. Then it goes through
@@ -146,4 +160,6 @@ A skill gets an entry here when we have agreed on its job. Then it goes through
 
 ## Decisions
 
-None yet.
+- **A small leading skill, and skills behind it that also work alone.** The leading skill shows the whole way, in the
+  style of Osmani's `spec-driven-development`, which I think covers what I need. I can still start in the middle, for
+  example with a finished `PLAN.md`. A plain chain, where each skill only hands over to the next, was the other choice.
