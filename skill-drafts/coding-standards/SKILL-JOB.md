@@ -76,10 +76,13 @@ It does not review changes, design systems, or plan tests.
   to split the long file.
 - **Done:** a clean session repaired the five. In the retest with a new task, Sonnet and Sol both moved the rules of all
   kinds into one table first, and then added the new kind as one entry. Sol still protects a little too much.
-- **Running:** one review by Claude and one by Codex.
-- **Next step:** collect both, and repair once. `SKILL.md` has about 3,660 words, so that repair also shortens it.
-- **Left:** 1 test run, in Claude Code (Sonnet 5.6, Haiku 5.5) or Codex (GPT-6.2 Sol, GPT-6.1 Terra), and two repair
-  rounds after the reviews.
+- **Done:** both reviews, each with the verdict "ready after changes". Main findings: a small fix misses a second copy of
+  the same bug, the worked example changes behavior without saying so and invents a reason, and a payment does not fit
+  into one transaction with its order.
+- **Running:** repair round 1 of 2 after the reviews, in a clean session, which also shortens `SKILL.md`.
+- **Next step:** check the changed passages, use the last run, and show the result for the final review.
+- **Left:** 1 test run, in Claude Code (Sonnet 5.6, Haiku 5.5) or Codex (GPT-6.2 Sol, GPT-6.1 Terra), and one repair
+  round after the running one.
 - **When the skill is finished:**
   - replace the old version in `skills/development/coding-standards/`, and close its entry in `TODO.md`
   - move what `test-engineering` lacks from the old `references/testing-standards.md` into it, after showing the user:
@@ -87,4 +90,6 @@ It does not review changes, design systems, or plan tests.
     running each check over all affected files at once
   - propose the check of long files for `python-style`, whose text now says to split a module "not because it is long",
     and for `review-code-changes`, which does not mention the length of files
-  - compare with `references/short-standards.md` of `review-code-changes`
+  - propose for `review-code-changes`: an interface at a border to an outside service is no needless layer, bringing
+    repeated rules together for a new kind belongs to that change, and its `references/short-standards.md` lacks long
+    files, names compared with their neighbors, organization, and private details in general code
