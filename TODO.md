@@ -5,10 +5,11 @@ priority first; settled and low-priority entries sit at the bottom. An entry lea
 handled elsewhere, or stale; Git history keeps it, and anything a later reader needs moves to its durable home
 first.
 
-Reviews are recorded in the author's private configuration repository, which also deploys the skills: the
-completed 2026-09 review in its `docs/evaluations/skills/2026-09-shared-skill-review.md`, and the restored
-embedded skills' campaign in `docs/evaluations/skills/2026-09-16-embedded-skill-review-ledger.md`. References
-below to "agent-setup" name that repository. Archived reviews still deferred are the rows marked "Review is
+Reviews are recorded in the author's private configuration repository, which also deploys the skills. Two of them are
+only in its Git history, last in commit `7de1371f`: the completed 2026-09 review in
+`docs/evaluations/skills/2026-09-shared-skill-review.md`, and the restored embedded skills' campaign in
+`docs/evaluations/skills/2026-09-16-embedded-skill-review-ledger.md`. References below to "agent-setup" name that
+repository. Archived reviews still deferred are the rows marked "Review is
 deferred" in `archived/README.md` on the `archived` branch.
 
 ## Prove the New Skills in Real Use
@@ -699,6 +700,20 @@ material than to hardening's configure-and-verify lane. Decide placement as part
 Related and unfinished: post-quantum crypto has no upstream answer either; the two Yocto-native candidates
 (`meta-oqs`, `meta-quantum-safe`) are both self-described as experimental and never compared.
 
+### Testing a Yocto Build
+
+I noticed on 2026-09-08 that no skill covers how to test a Yocto build and what it produces: `oe-selftest`, `ptest`,
+`testexport`, `runqemu` as a test harness, and tests for reproducible builds. `yocto-security-audit` covers `testimage`,
+but only for security tests. Open is whether the rest belongs in `yocto-development` or in a skill of its own. My notes
+are in agent-setup: `git show 7de1371f:docs/research/embedded-skills/testing-coverage.md`. Done when a skill covers it,
+or I have declined it.
+
+### `oelint-adv` in `yocto-development`
+
+`oelint-adv` checks Yocto recipes for common mistakes. It is a candidate for `yocto-development`, and I have not decided
+on it. My notes are in agent-setup: `git show 7de1371f:docs/research/embedded-skills/tooling-candidates.md`. Done when it
+is in the skill, or declined.
+
 ### Better Sources for Testing Timing and Interrupts in MCU Firmware
 
 The C and C++ testing skill's advice on testing MCU timing, interrupt handlers, and concurrency rests on thin
@@ -787,6 +802,12 @@ against ST's CMSIS headers and HAL, so take the outline only. Its errors double 
 Ideas worth keeping: work deferred from an ISR to a task, task notifications instead of a semaphore when one task
 waits, BASEPRI-aware critical sections, stack painting below the stack pointer, unused pins set to analog mode,
 and clock gating per peripheral.
+
+### Embedded Work in QEMU
+
+A skill for running and testing embedded systems in QEMU. I have not decided on it. My notes are in agent-setup:
+`git show 7de1371f:docs/research/embedded-skills/qemu-skill-candidate.md`. Done when the skill exists, or I have declined
+it.
 
 ### Assembly Skills for Non-Arm Cores
 
