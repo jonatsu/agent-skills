@@ -176,7 +176,8 @@ Applies to `TEST-IMPLEMENTATION`, `VALIDATION`, `REGRESSION`, and `BUG-REPRO`.
 06. Red step: for new behavior or bug reproduction, run and record expected fail.
 07. Implementation: edit only tests and test-only support files, plus any explicitly authorized mutation,
     restored before the verdict.
-08. Green step: run the focused test.
+08. Green step: run the focused test. Then run all test files that the change affects, in one command, so that you
+    see every failure at once.
 09. Evidence: read command output, failures, warnings, skips, and exit status.
 10. Verdict: report what passed, failed, remains unverified, and why.
 
@@ -200,6 +201,16 @@ still trusted a year later.
 - Keep the code you are trying to prove real. Mock only at the boundary you do not own (third-party network,
   payment provider, clock), not at the boundary you do; a test whose collaborators are all mocks proves only
   that the mocks agree.
+- If the code has to be right for a huge range of inputs, as a parser or an encoder does, write one property-based
+  test or fuzz target instead of many examples. Both generate inputs. A property-based test checks a rule that holds
+  for all of them, such as that decoding an encoded value gives the value back. Keep separate examples for known
+  bugs, for old formats that still have to work, and for results that you know from the specification. A round trip
+  also passes if the encoder and the decoder share a mistake, and a fuzz target that only looks for crashes misses a
+  wrong result.
+- If a user runs the code or another program calls it, have one test that runs all of it from start to end, such as
+  the real command with a real file. Add none if an existing test does this. If a change affects how two parts work
+  together, test them together. Unit tests with mocks can all pass while the parts do not fit.
+- Test the wording of help text and other output for people only if a program relies on it or the project requires it.
 - Make tests order-independent and self-seeding; shared mutable fixtures are the usual cause when they are
   not.
 - Make test data up. Never copy it from real logs, databases, or another project, because names, addresses, and

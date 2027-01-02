@@ -126,19 +126,6 @@ from that section is missing: where a type belongs that describes the contract b
 repository on which layers it has, and the `layers` contract of `import-linter`. Closes when I have accepted the
 reworked skill. Raised 2027-01-01.
 
-### Fit `python-style` and `test-engineering` to the New `coding-standards`
-
-`coding-standards` was replaced on 2027-01-02. Two skills that are loaded with it do not fit it yet:
-
-- `python-style` says to split a module "not because it is long". I have seen agents let files grow past 1,500 lines, so
-  it needs the same check for long files. Its list against duplication also starts with a plain function, and "the first
-  one that fits" can leave the same condition on a kind in several functions.
-- `test-engineering` lacks four points that stood in the old `references/testing-standards.md`, last in commit
-  `f2059ef`: property-based tests and fuzzing, one run of the whole path from end to end, when help text deserves a
-  test, and running each check over all affected files at once.
-
-Show me the wording first. Closes when both are changed, or I have declined a point.
-
 ### Separate `incremental-implementation` From `implementation-planning`
 
 I'm keeping both names, but the original intent may have been lost along the way, so both skills need a closer look. They

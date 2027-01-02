@@ -28,10 +28,12 @@ because other skills do. It also doesn't choose an application's architecture.
   parts, such as field validators and setters, because that is a real gain. Until now, the skill had `attrs` by default
   and its checks by hand.
 - A module is split by responsibility, not by length. Code is organized logically, with related code together and clear
-  boundaries between modules.
-- Duplicated code is a flaw that I have seen in agents' work. A plain function comes before a class or an interface,
-  because agents otherwise add base classes that nobody needs. Shared functions stand at the lowest place that covers all
-  their users, so several subpackages can each have their own.
+  boundaries between modules. The length says when to check, at about 400 and 800 lines, because I have seen agents
+  write more than 1,500 lines into one file that should have been split long before.
+- Duplicated code is a flaw that I have seen in agents' work. If the same condition on a kind stands in several
+  functions, its rules go into one place: a dictionary if only values differ, otherwise a `Protocol`. Without such a
+  sign, a plain function comes first, because agents otherwise add base classes that nobody needs. Shared functions
+  stand at the lowest place that covers all their users, so several subpackages can each have their own.
 - The general parts of the rules on duplication, shared code, and clean code are also in `coding-standards`, in the
   words of that skill. Both keep them, because agents often load only one of the two.
 - Type hints are a preference of their own. The skill calls them by that everyday name, because I looked for it and read

@@ -126,12 +126,15 @@ Typer has three traps:
 - **Duplication:** before you write a function, search the project for one that does the same. If two places hold the
   same rule, so that a change to one must also be made in the other, keep it in one place. Leave code alone that only
   looks similar and changes for different reasons. Use the first of these that fits:
-  1. a function, with the differences as parameters
-  2. a class, if several functions pass the same data around
-  3. a `Protocol` with one class for each variant, if the same `if` on a kind or type comes up in several places
-  4. a base class, only if the variants share real code and each one can stand in for the base
-- **Separate deciding from doing:** let functions take values and return values, and keep files, network, and the clock
-  at the edges.
+  1. **The same `if` on a kind or type stands in two or more functions:** put the rules for all kinds in one place. If
+     the kinds differ only in values, use a dictionary with one frozen dataclass for each kind. If they differ in what
+     they do, use a `Protocol` with one class for each kind. Do this before you add another kind. If it would change a
+     public name, a stored format, or more than about 400 lines, only add the kind, and propose the rest.
+  2. **Several functions pass the same data around:** use a class.
+  3. **The variants share real code, and each one can stand in for the base:** use a base class.
+  4. **Anything else:** use a function, with the differences as parameters.
+- **Separate deciding from doing:** let the functions that calculate or decide take values and return values. Leave
+  files, the network, and the clock to the functions that call them.
 - **Clear calls:** make options and booleans keyword-only, as in `export(tracks, *, overwrite=False)`. If a boolean
   switches between two different jobs, write two functions.
 - **Loops:** use a comprehension for one simple step, and a loop for several steps or side effects. Iterate over the
@@ -191,11 +194,18 @@ class Player:
   data files that the package needs, and run the installed command. Neither `import mypkg` alone nor an editable install
   shows that a file is missing.
 - **Package names:** name a package for its responsibility, such as `billing`, not `utils`, `common`, or `models`.
-- **Splits:** organize code logically, with related code together and clear boundaries between modules. Split a module
-  when it has more than one responsibility, not because it is long. Put together what works on the same data or changes
-  for the same reason, and name each part for what it does. A boundary is clear if other modules need only a few public
-  names from it. If two parts need each other's private names, they belong together. Imports between the parts point in
-  one direction.
+- **Splits:** keep code together that works on the same data or changes for the same reason, and name each module for
+  what it does. Responsibilities decide where to split a module, and its length tells you when to check. A fix, or a few
+  lines that belong inside an existing function or class, go there. Before you add anything else, count the lines of the
+  module:
+  - **More than about 400, or your change takes it past that:** name the responsibilities in the module, including that
+    of the new code. If there is more than one, put the new code into a module of its own, or split the module.
+  - **More than about 800:** split the module, unless it is really one unit, such as generated code or a long table.
+  - **The split would move more lines than the task adds or changes:** put only the new code into its own module, and
+    propose the split in your reply. If you wrote the module in this task, split it anyway.
+- **Boundaries:** other modules need only a few public names from a module. If two parts need each other's private names,
+  they belong together. Imports between the parts point in one direction. If both need the same helper, move it into a
+  third module.
 - **After a split,** the old public import paths and entry points still work. If `mypkg/report.py` becomes a package, its
   `__init__.py` re-exports the public names, including `main` for an entry point `mypkg.report:main`.
 - **Subpackages:** divide a package when its modules form groups that do not import each other, with at least two modules
