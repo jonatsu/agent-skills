@@ -244,9 +244,17 @@ after the two rounds goes to the user as open.
 
 ## 5. Hand over for the final review
 
-After the last edit, and before the user gets the skill, do these two checks yourself. A clean session without a shell
-cannot do them, and the repository's checks skip `skill-drafts/`.
+After the last edit, and before the user gets the skill, do these three checks yourself. A clean session without a shell
+cannot do the last two, and the repository's checks skip `skill-drafts/`.
 
+- Read the skill once only for its words, as an agent that has never seen this work. Ask these questions about each term,
+  and if one has no clear answer in the text, use plain words, or add an example where the term first stands:
+  - **Of what, or to what?** "A check at the entry": the entry to what? "Keep files at the edges": the edges of what?
+  - **For whom?** "A public name": public to whom?
+  - **Which one, or what kind?** "A condition on a kind": a kind of what?
+  - **What would I do now?** "Give the rule one home" is a picture. "Put the rule in one place" is an action.
+  - **Does this mean my project too?** "Business rules" sounds as if a driver or a small script had none.
+  - **Is this the same thing as before?** "Border" here and "boundary" there can look like two things.
 - Run `just skill-check <skill-dir>`, which also works on a draft.
 - Try each command of the skill that has not run yet, as step 4 of section "Check the skill draft" of `skill-writing`
   says.
