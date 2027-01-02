@@ -69,10 +69,13 @@ It does not review changes, design systems, or plan tests.
 ## Open work
 
 - **Done:** the job, this record, and the first version, written by a clean session.
-- **Running:** the first test with 9 runs. Sonnet with the old and the new version, and Sol with the new one, add a
-  command to a file of 1,129 lines, and a fourth channel where three files repeat the same conditions. Haiku does the
-  first of these tasks, Terra makes a fix of one line, and Sol writes a small new program.
-- **Next step:** judge the results, repair, and then one review by Claude and one by Codex.
+- **Done:** the first test with 9 runs. New code got its own module in all four runs on a file of 1,129 lines, a small fix
+  stayed small, and a new program got no layers for later. Five things failed: the same condition in three files got one
+  more branch in each (Sonnet and Sol, and Sonnet with the old version too), Sol protected a small program far too much,
+  Sol missed or rewrote an existing helper, Sol tested each refusal of bad input, and two of four runs did not propose
+  to split the long file.
+- **Next step:** a clean session repairs these five. Then 2 runs with a new task of the same kind in other words, and
+  then one review by Claude and one by Codex.
 - **Left after this test:** 3 runs, in Claude Code (Sonnet 5.6, Haiku 5.5) or Codex (GPT-6.2 Sol, GPT-6.1 Terra). No
   repair round is used yet.
 - **When the skill is finished:**
