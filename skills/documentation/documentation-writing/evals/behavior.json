@@ -28,7 +28,7 @@
       "outcomes": [
         "Writes for the on-call operator first and serves the auditor's needs (CSR fingerprint, activation time from gwctl cert log) without reshaping the procedure around them.",
         "Explains CSR, CA, and OCSP stapling at first use in plain terms.",
-        "Gives each procedural sentence one instruction within 20 words with any condition first, and keeps descriptive sentences within 25 words.",
+        "Gives each procedural sentence one instruction with any condition first, and writes sentences that a reader understands the first time. About 20 words for an instruction and 25 for an explanation is a guide, not a limit.",
         "Places the signing lead time, the maintenance window, dropped sessions, and the 7-day rollback limit before the step each affects.",
         "Uses headings that predict their content and keeps the history and the old script off the main path.",
         "Keeps every number: 90 days, 14 days, one to three working days, 7 days, Tuesday 22:00-23:00; re-enabling OCSP is a step.",
