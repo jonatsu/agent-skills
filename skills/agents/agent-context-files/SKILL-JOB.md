@@ -55,5 +55,7 @@ It works for Claude Code, Codex, and other agents. It does not cover global inst
 - Old jobs that go: the fixed order of sections, the required overview of the project, the separate index of findings by
   symptom, and `llms.txt`, because it is not an instruction file.
 - General advice on wording, such as limits for the length of a sentence, belongs only in `writing-for-agents`.
+  The pointer to that skill stands at the top since 2027-01-02. Before, it came after the advice on filler, and a session
+  then squeezed the sentences in one of my files until I had it rewritten.
 - I accepted two flaws with the first version, on 2027-01-01. After a move to `AGENTS.md`, the files that were imported
   can stay, so that some rules stand in two places. The script does not notice broken YAML in a rule file.

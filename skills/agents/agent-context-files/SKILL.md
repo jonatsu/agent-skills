@@ -14,6 +14,10 @@ it. Every other line costs something: in a study of 138 tasks, such files raised
 agents did not solve significantly more tasks. Agents also follow an outdated line when they notice that the code
 disagrees.
 
+**Before you write or reword a line, load the skill `writing-for-agents`,** if you have it, and follow it for the
+wording. Drop whole lines that nobody needs, but do not squeeze the ones that stay. Write them as complete sentences
+that a person understands without this conversation, because people read these files too.
+
 This skill does not cover global instructions, such as files in the user's home folder. It covers `AGENTS.override.md`,
 which Codex reads instead of the `AGENTS.md` beside it. Follow the defaults here unless the task needs something else.
 Then change only that part, and tell the user.
@@ -63,9 +67,6 @@ Leave out filler:
   - If such an overview says which part may use which, keep that as a limit.
 - general advice that fits any project, such as "write clean code"
 - the story behind a rule, such as dates and incidents. Keep the rule and its reason.
-
-For the wording, use the skill `writing-for-agents` if you have it. Otherwise, write complete sentences that a person
-understands without this conversation, because people read these files too.
 
 ## Put each line where it is needed
 
