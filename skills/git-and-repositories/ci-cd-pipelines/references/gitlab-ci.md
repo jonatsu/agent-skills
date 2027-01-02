@@ -70,8 +70,8 @@ branch, so a feature dated 19.5 or later may not exist on a self-managed instanc
 - Prefer `spec:inputs` over pipeline variables for parameters; inputs are fixed when the pipeline is created.
 - Leave GitLab Functions (`run:`) out of generated pipelines; the docs mark them experimental.
 - `parallel:matrix` puts every variable's value in the job name, so a matrix variable holding an image digest makes
-  the names unreadable. Keep long values out of the matrix, and write separate jobs that share a template through
-  `extends`.
+  the names unreadable. A job name can also have at most 255 characters. Keep long values out of the matrix, and write
+  separate jobs that share a template through `extends`.
 
 ## Cache and Artifacts
 
