@@ -68,12 +68,18 @@ It does not review changes, design systems, or plan tests.
 
 ## Open work
 
-- **Next step:** a clean session writes the first version. Done so far: the job and this record.
-- **Left:** 12 test runs in Claude Code (Sonnet 5.6, Haiku 5.5) and Codex (GPT-6.2 Sol, GPT-6.1 Terra), including some with
-  the old version for comparison. One review by Claude and one by Codex. No repair round is used yet.
+- **Done:** the job, this record, and the first version, written by a clean session.
+- **Running:** the first test with 9 runs. Sonnet with the old and the new version, and Sol with the new one, add a
+  command to a file of 1,129 lines, and a fourth channel where three files repeat the same conditions. Haiku does the
+  first of these tasks, Terra makes a fix of one line, and Sol writes a small new program.
+- **Next step:** judge the results, repair, and then one review by Claude and one by Codex.
+- **Left after this test:** 3 runs, in Claude Code (Sonnet 5.6, Haiku 5.5) or Codex (GPT-6.2 Sol, GPT-6.1 Terra). No
+  repair round is used yet.
 - **When the skill is finished:**
   - replace the old version in `skills/development/coding-standards/`, and close its entry in `TODO.md`
-  - move what `test-engineering` lacks from the old `references/testing-standards.md` into it, after showing the user
+  - move what `test-engineering` lacks from the old `references/testing-standards.md` into it, after showing the user:
+    property-based tests and fuzzing, one run of the whole path from end to end, when help text deserves a test, and
+    running each check over all affected files at once
   - propose the check of long files for `python-style`, whose text now says to split a module "not because it is long",
     and for `review-code-changes`, which does not mention the length of files
   - compare with `references/short-standards.md` of `review-code-changes`
