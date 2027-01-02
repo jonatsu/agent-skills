@@ -8,9 +8,9 @@ metadata:
 
 # Coding standards
 
-These are defaults for code in any language. The project comes first: its instruction files, such as `AGENTS.md`,
-and the conventions of the surrounding code. Then comes the skill for the language, and then this skill. If a task
-needs something else, change only that part, and tell the user.
+These are general guidelines on how to design software, and defaults for code in any language. The project comes first:
+its instruction files, such as `AGENTS.md`, and the conventions of the surrounding code. Then comes the skill for the
+language, and then this skill. If a task needs something else, change only that part, and tell the user.
 
 ## Before you write code
 
