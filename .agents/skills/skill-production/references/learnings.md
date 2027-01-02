@@ -23,3 +23,5 @@ Step 6 of `SKILL.md` says how to keep this file short.
   such a line, and answered it as soon as it had a heading.
 - Plan a round of grouping and shortening after the reviews. Each finding adds text, and after a repair the skill can be
   half as long again.
+- Before you add a rule, ask what goes wrong if an agent follows it too eagerly, and give the rule the visible sign that
+  calls for it. "Make code reusable" alone leads to layers that nobody needs. "When a second place needs it" does not.
