@@ -74,8 +74,31 @@ Recorded 2027-01-02, after a session used the skill on a repository that keeps m
 - The skill does not say what to do with instruction files that are only material, such as those in test projects. The
   session also says that Claude Code can load such a `CLAUDE.md` when it reads a file beside it. Check that in the
   documentation first.
+- From the reviews of the skill: the checker does not notice when the files together pass the 32 KiB that Codex loads by
+  default, or when a `GEMINI.md` differs from the `AGENTS.md` beside it. The steps for a move to `AGENTS.md` leave out
+  subfolders that have only a `CLAUDE.md`.
 
 Show me the wording for the skill first. Closes when each point is fixed or declined.
+
+### Open Points in the Finished Skills
+
+Recorded 2027-01-02 from my local notes on the finished skills (`records/` there). None of these made a test run fail.
+
+- **No record of my decisions:** `skill-writing`, `skill-review`, `prompt-writing`, `define-goals-and-targets`,
+  `autopilot-run`, and `writing-for-agents` have no `SKILL-JOB.md`, so the next edit can undo something that I decided.
+  The notes hold the decisions, in `2026-12-first-five-skills/` and `writing-for-agents/`.
+- **`skill-writing`:** its advice on test cases lacks three things that we agreed on: how a real failure becomes a case,
+  how to test a review skill with planted flaws, and how to judge cases that exist already. A large edit of an existing
+  skill was never tested with it.
+- **`prompt-writing`:** the research example in `references/examples.md` asks for sources "preferably from the last two
+  years", which the user in the example never said. The skill itself forbids such an addition.
+- **`prompt-writing` and `define-goals-and-targets`:** the notes `later-*.md` list small points, each with the sign that
+  would bring it back.
+- **`document-conversion`:** in one run, Codex loaded it for merging two PDF files, where it should stay out.
+- **`review-code-changes`:** nobody has tried some Git and `gh` commands in its reference files, such as `git fetch` of
+  a merge request on GitLab. It is also open whether a changelog that could not be read is enough for "Not ready".
+
+Closes when each point is done or declined.
 
 ### Bring the Attributions Pattern Into `skill-writing` and `skill-review`
 
@@ -811,6 +834,13 @@ against ST's CMSIS headers and HAL, so take the outline only. Its errors double 
 Ideas worth keeping: work deferred from an ISR to a task, task notifications instead of a semaphore when one task
 waits, BASEPRI-aware critical sections, stack painting below the stack pointer, unused pins set to analog mode,
 and clock gating per peripheral.
+
+### General Linux Security
+
+A skill for hardening a Linux system that does not depend on how it was built: kernel options, compiler flags, limits
+for `systemd` services, and what verified boot protects. The Yocto security skills cover only their own build system. My
+local notes have a list of unchecked leads, in `records/2026-09-08-yocto-security/general-linux-security-leads.md`. Done
+when the skill exists, or I have declined it.
 
 ### Embedded Work in QEMU
 
