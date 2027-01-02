@@ -16,3 +16,6 @@ in [TODO.md](../TODO.md), under "Refactor the Skills". This file is temporary an
 | `writing-for-agents` | Its own old version, which was adapted from Matt Pocock | 2027-01-01 |
 | `python-style` | Its own old version, and `python-code-organization` | 2027-01-01 |
 | `agent-context-files` | Its own old version | 2027-01-01 |
+| `plain-language-writing` | Its own old version | 2027-01-01 |
+| `review-code-changes` | `code-change-review`, and the maintainability review | 2027-01-02 |
+| `coding-standards` | Its own old version | 2027-01-02 |

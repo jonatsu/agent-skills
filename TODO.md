@@ -62,6 +62,21 @@ The cleanup of `AGENTS.md` with the new `agent-context-files` is done, and `docs
 left is the section "Writing Documentation". It overlaps with the finished `plain-language-writing`, so shorten it, and
 show me the proposal first. Closes when that is decided. Raised 2027-01-01.
 
+### Repairs for `agent-context-files` From Its Use on Another Repository
+
+Recorded 2027-01-02, after a session used the skill on a repository that keeps many instruction files as test material.
+
+- `check-agent-context.py` reported 62 errors and 251 warnings there, none about the real file. `--exclude 'closed/*'`
+  has no effect, because the script matches each pattern against the path with a leading `/`. `--exclude '*/closed/*'`
+  works. Either accept the plain form, or say in the help that a pattern starts with `*/`.
+- The checker warns about a missing path when a line names a folder first and then its subfolders, such as "in
+  `reports/`: `old/`".
+- The skill does not say what to do with instruction files that are only material, such as those in test projects. The
+  session also says that Claude Code can load such a `CLAUDE.md` when it reads a file beside it. Check that in the
+  documentation first.
+
+Show me the wording for the skill first. Closes when each point is fixed or declined.
+
 ### Bring the Attributions Pattern Into `skill-writing` and `skill-review`
 
 Recorded 2027-01-02. When the two skills replaced `skill-forge`, the pattern for crediting a third-party skill did not
@@ -193,6 +208,9 @@ Closes when I have used the reworked skill for a real spec and accept the result
 
 ### Rethink the Engineering Pipeline
 
+[skills-refactoring/ENGINEERING-WORKFLOW.md](skills-refactoring/ENGINEERING-WORKFLOW.md) keeps track of this work. I
+describe the problems there first.
+
 I think the pipeline, the chain of skills from an idea to verified work, is a bit broken and bloated. I want to think
 its design through closely, later and together with the agent. I have ideas on work phases that belong here, such as the
 phases that [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) shows in its README and uses for its
@@ -205,11 +223,13 @@ Until then:
 - The README lists the groups in a plain table, without a workflow order.
 - `planning-and-design`, `development`, and `review` are only subject names, not phases. This work may change which
   skills they hold.
+- Two companion skills wait for this design. One would show a Markdown plan visually for a person to review, in any
+  agent. The other would keep design records up to date over their lifetime, with the useful parts of the archived
+  `design-forge`. Start the second one only with evidence that it is needed.
 
 Look also at the entries that concern single pipeline skills: `incremental-implementation` and `implementation-planning`,
-the skills to retire, the interview skill, requirements, `writing-specs`, and the
-[deferred pipeline designs](#deferred-engineering-pipeline-designs). Closes when we have agreed on what the pipeline is
-for and which skills it needs, and the skills and the document match that. Raised 2026-12-31.
+the skills to retire, the interview skill, requirements, and `writing-specs`. Closes when we have agreed on what the
+pipeline is for and which skills it needs, and the skills and the document match that. Raised 2026-12-31.
 
 ### Test Briefs on Weaker Models
 
@@ -438,20 +458,20 @@ realistic preconditions, such as pending changes, version skew between component
 judge whether the design's rules serve the normal case. Closes when the skill carries the step, or I decide the
 repository rule is enough.
 
-## `ci-cd-pipelines` Matrix Job-Name Length Unverified
-
-A Codex co-review on 2026-12-08 said long `parallel:matrix` values, such as image digests, can push a GitLab job name
-past a 255-character limit and stop pipeline creation. The only 255-character limit found in the GitLab CI YAML
-reference was for `workflow:name`, not job names. Confirm a job-name limit in the GitLab docs or by a test pipeline,
-then add it to the matrix bullet in `skills/git-and-repositories/ci-cd-pipelines/references/gitlab-ci.md`, or drop
-this entry.
-
 ## Decide Branch Protection for `main`
 
-`main` has no branch protection or ruleset, so the `check` workflow is not a required status and a pull request,
-including a Dependabot one, can merge before CI passes. Decide whether to require the `check` status, and whether to
-block force-pushes to `main`. Raised by the 2026-12-05 checker audit; I chose to decide it separately. Closes when a
-ruleset exists or the decision not to add one is recorded here.
+`main` has no branch protection or ruleset (checked again on 2027-01-02), so the `check` workflow is not a required
+status and a pull request, including a Dependabot one, can merge before CI passes. Decide whether to require the `check`
+status, and whether to block force-pushes to `main`. Raised by the 2026-12-05 checker audit; I chose to decide it
+separately. Closes when a ruleset exists or the decision not to add one is recorded here.
+
+## Merge the Open Dependabot Pull Requests
+
+On 2027-01-02, 16 pull requests from Dependabot are open, the oldest since 2026-12-11. All of them pass the checks. Look
+closer at two things. `betterleaks` goes from 1.10.1 to 2.0.3, a new major version of the scanner that keeps secrets out.
+`mdit-py-plugins` and `markdown-it-py` each have two, one for `uv` and one for pre-commit, and both places need the same
+version. Settle the [Rust examples check](#decide-the-future-of-the-rust-examples-check) first, because the five for it
+may not be needed. Closes when each one is merged or closed, and `just check` passes on `main`.
 
 ## Decide the Future of the Rust Examples Check
 
@@ -461,7 +481,8 @@ defect fixed before its commit leaves no trace. The examples have not changed si
 second when nothing changed, and about 38 seconds in CI without a cache.
 
 The upkeep costs more than the runs. Ten of the 48 Dependabot pull requests were for its host package,
-`checks/rust_examples/`, and their merges once broke its lockfile (fixed in `1f6ebbc`). The options are:
+`checks/rust_examples/`, and their merges once broke its lockfile (fixed in `1f6ebbc`). On 2027-01-02, 5 of the 16 open
+ones are for it again. The options are:
 
 - keep it, but drop the `cargo` block from `.github/dependabot.yml` and bump the crates by hand when a Rust skill is
   revised; a crate release that breaks an example then shows up later;
@@ -588,8 +609,8 @@ that write individual documents, design or audit the documentation set, and revi
   guide to running a debug image on a platform, development environment setup, and an architecture overview with
   diagrams are easy to find for their respective tasks. Agents have reached for the fallback tree too early.
   Reuse the [placement evaluation](skills/documentation/documentation-architecture/evals/behavior.json) to check that
-  behavior. See the [documentation skills restructure](#finish-the-documentation-skills-restructure) for applying the
-  same navigation and ownership principles to people and agents.
+  behavior. `documentation-architecture` has to lead a new contributor from the README to the right procedure, and an
+  agent from `AGENTS.md` to the guidance for the same task.
 - **Keep the skills and their output focused.** `documentation-writing` has grown long and hard to apply.
   Check whether agents find the rules they need. Check the resulting docs for plain language, easy-to-find facts,
   figures and commands, and prose that earns its space. Cut jargon that obscures meaning, buzzwords, filler, and
@@ -605,7 +626,12 @@ that write individual documents, design or audit the documentation set, and revi
 
 Record which path each reader took, where they looked or got stuck, and what they could verify. For description
 changes, test whether realistic requests load the skill, including requests that describe a problem without naming
-the document or skill. Raised 2026-12-11.
+the document or skill.
+
+Each kind of documentation work has one owning skill now, and `documentation-writing` routes to them. The
+[merge of `docs-structure-audit`](#merge-docs-structure-audit-into-document-organization) and the question of
+[links](#settle-how-far-agents-navigate-by-links) concern the same skills, so take the three up together. Closes when
+each point above holds on a real project task, or I drop it. Raised 2026-12-11.
 
 ## Settle How Far Agents Navigate by Links
 
@@ -618,14 +644,6 @@ This stays out of the definition of progressive disclosure in the new `skill-wri
 inside a skill. Candidates to change are `documentation-architecture` and `writing-for-agents`. `agent-context-files`
 has it already. Pick this up when one of them is refactored. Closes when each of them that gives advice on links says
 what the links do for people and what an agent needs besides them. Raised 2026-12-29.
-
-## Finish the Documentation Skills Restructure
-
-Each kind of documentation work now has one owning skill, and `documentation-writing` routes to them from its
-table.
-
-Close when `documentation-architecture` guides a new contributor from the README to the right
-procedure and an agent from `AGENTS.md` to the guidance for the same task. Raised 2026-12-11.
 
 ## Refresh the PlantUML Image Pins
 
@@ -736,7 +754,7 @@ one behavior through risk, level, size, oracle, taxonomy sweep, and non-goal, in
 
 ## New Skill Candidates
 
-Skills nobody needs yet, each with what is known. CI/CD, which is needed soon, has its own entry above.
+Skills nobody needs yet, each with what is known.
 
 ### MCP Server
 
@@ -757,16 +775,6 @@ result is worth keeping. The post says that the skill was never tried with a mod
 sells testing tools. It advises several narrow skills instead of one for all of QA, so decide the scope first, and where
 the border to `test-engineering` runs. Closes when a QA skill is in use, or I decide that `test-engineering` should
 cover it. Raised 2026-12-29.
-
-### GNU Make
-
-No skill teaches GNU Make, though the kernel, U-Boot, and Buildroot skills all drive it. Write one from the GNU
-Make manual. Cover layout, pattern rules, header dependencies with `-MMD -MP`, and order-only prerequisites for
-directories. Also cover special targets such as `.DELETE_ON_ERROR`, and debugging with `-n`, `-p`, and
-`--debug`.
-[github/awesome-copilot `instructions/makefile.instructions.md`](https://github.com/github/awesome-copilot/blob/93fc8b9ee3ef56b9b5e7261e6ce92d314cb2c1cf/instructions/makefile.instructions.md)
-(MIT, read 2026-11-26) is a mostly sound outline. Its advice to order prerequisites by how often they change
-has no basis in the manual.
 
 ### Git Town
 
@@ -806,7 +814,8 @@ and clock gating per peripheral.
 
 ### Embedded Work in QEMU
 
-A skill for running and testing embedded systems in QEMU. I have not decided on it. My notes are in agent-setup:
+A skill for running and testing embedded systems in QEMU. I have not decided on it. `qemu-emulation` exists, but it
+covers reverse engineering: how to run an unknown binary or firmware to study it. My notes are in agent-setup:
 `git show 7de1371f:docs/research/embedded-skills/qemu-skill-candidate.md`. Done when the skill exists, or I have declined
 it.
 
@@ -949,11 +958,3 @@ assessed yet, and which ones need Windows is unknown. `skills/secrets-and-encryp
 laid out for the addition: its YubiKey, Nitrokey 3, and OnlyKey references keep their operating-system facts under a
 `## Linux` heading, so a `## Windows` section can sit beside it, while the vendor CLIs that run on both stay in the
 shared sections. Its `compatibility` field says Linux and would change with that section.
-
-## Deferred Engineering Pipeline Designs
-
-The planning and design skills refactor deferred two companions until the pipeline's artifacts stabilized:
-
-- **A visual-plan companion** that renders a canonical Markdown plan for human review, portable across agents.
-- **Document governance**: a lifecycle and maintenance workflow for design records, with the useful parts of the
-  archived `design-forge` corpus contract. Start it only with evidence that the job is needed.
