@@ -8,16 +8,111 @@ It is temporary, like the [list of finished skills](SKILL-REFACTORING.md). How t
 [docs/engineering-pipeline.md](../docs/engineering-pipeline.md). Keep everything here free of private projects, because
 this repository is public.
 
-**Next step:** I describe the problems. Nobody proposes a new workflow or changes one of these skills before that.
+**Next step:** Put into words what the right proportion is, as the first problem below says. I look for examples of
+specs that I consider good, for projects of different complexity. More problems can still come.
+
+## What the Workflow Should Do
+
+Projects start from different points. Some start with a brainstorming and a few plans. Some start with a single
+`PLAN.md`, because I already know more or less what I want to do. Others start with requirements and specs, and go on to
+detailed designs and implementation plans.
+
+Where to start and how much to write depends heavily on how complex the task is. From each starting point, the work
+should still go through the same core pipeline:
+
+1. many kinds of input
+2. one or several designs
+3. a design review
+4. one or several implementation plans, with or without milestones
+5. plan reviews
+6. implementation slices
+7. the implementation, and what follows it
 
 ## Problems
 
-Nothing is written down yet. An entry says what goes wrong, in which skill or between which ones, and an example if
-there is one.
+An entry says what goes wrong, in which skill or between which ones, and an example if there is one. The examples come
+from the specs and designs of two projects that were written with these skills: a small home project, and a larger tool
+for agents.
+
+### Nothing Tells Agents How to Fit a Spec or Design to the Task
+
+This is the main problem. A complex project needs a more complex design, and separate specs and designs for its
+subsystems are fine there. A simple one does not need them. The amount of text, the number of files, and the form of
+the document should all follow from the task.
+
+The skills already ask for this, but they do not say what it means:
+
+- `writing-specs` says to keep a bounded spec in one file "while a reader can load and review it comfortably".
+- `technical-design` says to use "the smallest design depth that settles the consequential system choices".
+- The pipeline document has "Proportion" as a principle.
+
+None of them has the agent decide with the user, before it writes, how much this project deserves. They test each
+requirement on its own, but never the whole.
+
+### Specs and Designs Try to Close Every Hole
+
+The goals of the home project ask for something robust that tolerates faults and recovers by itself. That is a lot to
+ask, and it needs careful specs. But the specs try to cover every single case, as if the project were the backbone of a
+country's banking system.
+
+Each failure gets its own mechanism, and each one has a reason, but nobody adds up what all of them cost to build, run,
+and understand. A rule that every addition has to earn its upkeep did not stop this, because it was applied to one
+addition at a time.
+
+### Too Many Files for the Size of the Project
+
+The home project has eight spec files and two more for decisions and old numbers, and a design for each part. They were
+split because one file became too long. The real question was why it became so long. For a project of that size, I would
+take one file over many.
+
+The skills make this grow: `writing-specs` splits a large spec by domain, and `technical-design` then proposes one
+design file for each domain.
+
+### Too Many Requirements Are a Must
+
+The home project has about 170 requirements, and 104 of them are a Must. Nobody can follow them all, and the priorities
+no longer help to decide what to build first.
+
+### The Documents Miss What the User Wants Most
+
+- **The everyday use is missing.** In the home project, the most common task became the heaviest path: a full test run
+  of about 50 minutes for each change, however small. The designs of the tool for agents show none of its commands as an
+  agent would see them, although ease of use for agents is one of its goals.
+- **There is no smallest useful version,** and no order of value.
+- **What is general and what belongs to one person's setup is mixed,** so somebody else cannot tell what to reuse.
+- **The product that already works is left out.** New designs do not say how far they are from it, or what the rewrite
+  costs and brings.
+
+### Decisions Are Made Too Early or Too Quietly
+
+- **Specs contain design,** such as programming languages and internal test details.
+- **An expensive requirement does not go back to the user.** One Must helped to bring in a permanent background process
+  with its own database. The document does not ask whether a weaker requirement would do.
+- **A limit that defeats a goal stands near the end of a design,** where the user can easily miss it.
+- **Designs are accepted while their basic assumptions are untested,** where a small prototype could have settled them.
+
+### The Documents Are Hard to Read
+
+- One requirement holds several rules, exceptions, and references to other files.
+- Requirements, acceptance criteria, and the evidence for each Must say the same thing three times.
+- Designs explain at length why other options lost, but show no example and no ordinary use from start to end.
+- A document says "accepted" although its main idea was dropped later, and only another file says so.
+
+### A Likely Cause
+
+The process mostly asks what is missing and what could go wrong, so each round of writing and review adds something.
+Four questions are missing or come too late:
+
+- What does a normal day with this look like for its user?
+- What is the smallest version worth having?
+- What does the whole thing cost to build, run, and understand?
+- Which requirement should become weaker, because its solution is too expensive?
 
 ## Material
 
-Nothing is collected yet. An entry says what it is, where it is, and what to take from it.
+An entry says what it is, where it is, and what to take from it.
+
+- **Examples of good specs for projects of different complexity.** I will look for them.
 
 ## Jobs That Are Ready
 
