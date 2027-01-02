@@ -2,6 +2,9 @@
 
 Use this for a file whose comments are the task, and when it is hard to decide whether a comment should stay.
 
+**If the task is only about comments,** change no code, not even a name. If a rename or a new function would make a
+comment unnecessary, keep the comment, and propose that change in your reply.
+
 ## Clean up the comments of an old file
 
 Starting again from nothing is more reliable than editing a pile of comments that never earned their place.
@@ -22,7 +25,7 @@ Starting again from nothing is more reliable than editing a pile of comments tha
 - the choice of an algorithm that is not obvious, with its name and why it fits
 - what a regular expression matches, in plain words
 - an outside constraint, such as a rate limit, a bug in a library, or a required order
-- the source or the reason of a constant
+- the source or the reason of a constant, if the code, its history, or the documentation shows it
 - a unit or a scale that neither the name nor the type shows
 - an unusual construct at which a fluent reader would stop
 
@@ -80,7 +83,8 @@ SECURITY: the caller must check this path before it reaches the file system
 - a repetition of the name of a function or a variable
 - a label without a fact that a reader can check, such as "Important", "Main logic", or "end if". "Retries only on 5xx
   responses" can stay
-- numbered steps through a long function. Extract each step into a function whose name says what the label said
+- numbered steps through a long function. If the task includes the code, extract each step into a function whose name
+  says what the label said. If only comments may change, keep the labels, and propose the functions in your reply
 - a remark about the comment itself or the layout of the file
 
 ## Keep comments from going stale

@@ -117,8 +117,8 @@ and never to check outside data with them, because assertions can be disabled. N
 - License: `CC-BY-NC-ND-4.0`
 - Version: first edition, O'Reilly, 2020
 
-The chapter supplied the rule to test behavior, and the rule that a bug fix includes the test case that was missing.
-Nothing was copied.
+The chapter supplied the rule that a bug fix includes the test case that was missing. It formerly supplied the rule to
+test behavior; the current skill carries none of that rule. Nothing was copied.
 
 ### Kent Beck: answer on how much to test
 

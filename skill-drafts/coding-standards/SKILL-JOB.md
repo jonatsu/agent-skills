@@ -79,17 +79,21 @@ It does not review changes, design systems, or plan tests.
 - **Done:** both reviews, each with the verdict "ready after changes". Main findings: a small fix misses a second copy of
   the same bug, the worked example changes behavior without saying so and invents a reason, and a payment does not fit
   into one transaction with its order.
-- **Running:** repair round 1 of 2 after the reviews, in a clean session, which also shortens `SKILL.md`.
-- **Next step:** check the changed passages, use the last run, and show the result for the final review.
-- **Left:** 1 test run, in Claude Code (Sonnet 5.6, Haiku 5.5) or Codex (GPT-6.2 Sol, GPT-6.1 Terra), and one repair
-  round after the running one.
+- **Done:** repair round 1 of 2 after the reviews, by a clean session. It covers all findings that I took on, and
+  `SKILL.md` has about 3,500 words. Three short rules that it had cut are back: parameters for SQL and shell commands,
+  tests of behavior, and code that works for every valid input.
+- **Done:** `review-code-changes` asks for the same things since commit `8fad9e7`. It is not deployed yet, because both
+  skills go out together.
+- **Next step:** use the last run, such as Sol or Terra on a small fix whose wrong rule also stands in a second function.
+  Then show the result for the final review, as step 5 of `skill-production` says.
+- **Left:** 1 test run, in Claude Code (Sonnet 5.6, Haiku 5.5) or Codex (GPT-6.2 Sol, GPT-6.1 Terra), and 1 repair round.
+- **Accepted limits so far:** GPT Sol still protects small programs a little too much.
 - **When the skill is finished:**
   - replace the old version in `skills/development/coding-standards/`, and close its entry in `TODO.md`
   - move what `test-engineering` lacks from the old `references/testing-standards.md` into it, after showing the user:
     property-based tests and fuzzing, one run of the whole path from end to end, when help text deserves a test, and
     running each check over all affected files at once
-  - propose the check of long files for `python-style`, whose text now says to split a module "not because it is long",
-    and for `review-code-changes`, which does not mention the length of files
-  - propose for `review-code-changes`: an interface at a border to an outside service is no needless layer, bringing
-    repeated rules together for a new kind belongs to that change, and its `references/short-standards.md` lacks long
-    files, names compared with their neighbors, organization, and private details in general code
+  - propose for `python-style`: the check of long files, because its text now says to split a module "not because it is
+    long", and the row on kinds before the plain function in its list against duplication, because "the first one that
+    fits" otherwise leaves repeated conditions scattered
+  - deploy it together with `review-code-changes`
