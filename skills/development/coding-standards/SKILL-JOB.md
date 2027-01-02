@@ -67,35 +67,9 @@ It does not review changes, design systems, or plan tests.
   log files, which is too specific. Searching with a language server becomes optional, with text search as the normal way.
 - The general rules on duplication and shared code are also in `python-style`, in the words of that skill. Both keep
   them, because agents often load only one of the two.
-
-## Open work
-
-- **Done:** the job, this record, and the first version, written by a clean session.
-- **Done:** the first test with 9 runs. New code got its own module in all four runs on a file of 1,129 lines, a small fix
-  stayed small, and a new program got no layers for later. Five things failed: the same condition in three files got one
-  more branch in each (Sonnet and Sol, and Sonnet with the old version too), Sol protected a small program far too much,
-  Sol missed or rewrote an existing helper, Sol tested each refusal of bad input, and two of four runs did not propose
-  to split the long file.
-- **Done:** a clean session repaired the five. In the retest with a new task, Sonnet and Sol both moved the rules of all
-  kinds into one table first, and then added the new kind as one entry. Sol still protects a little too much.
-- **Done:** both reviews, each with the verdict "ready after changes". Main findings: a small fix misses a second copy of
-  the same bug, the worked example changes behavior without saying so and invents a reason, and a payment does not fit
-  into one transaction with its order.
-- **Done:** repair round 1 of 2 after the reviews, by a clean session. It covers all findings that I took on, and
-  `SKILL.md` has about 3,500 words. Three short rules that it had cut are back: parameters for SQL and shell commands,
-  tests of behavior, and code that works for every valid input.
-- **Done:** `review-code-changes` asks for the same things since commit `8fad9e7`. It is not deployed yet, because both
-  skills go out together.
-- **Done:** the last run. Haiku fixed a limit whose rule also stood in a mail text, gave the rule one home, and left a
-  look-alike number alone. The code of the worked example was run too: both versions do the same in eight cases.
-- **Next step:** the final review by the user. All 12 test runs are used, and 1 repair round is left.
-- **Known flaws, not accepted yet:** GPT Sol still protects small programs a little too much.
-- **When the skill is finished:**
-  - replace the old version in `skills/development/coding-standards/`, and close its entry in `TODO.md`
-  - move what `test-engineering` lacks from the old `references/testing-standards.md` into it, after showing the user:
-    property-based tests and fuzzing, one run of the whole path from end to end, when help text deserves a test, and
-    running each check over all affected files at once
-  - propose for `python-style`: the check of long files, because its text now says to split a module "not because it is
-    long", and the row on kinds before the plain function in its list against duplication, because "the first one that
-    fits" otherwise leaves repeated conditions scattered
-  - deploy it together with `review-code-changes`
+- I accepted the skill on 2027-01-02 with these limits:
+  - GPT Sol protects small programs a little too much.
+  - All test tasks were in Python, and each ran once per model. The old version did not run on the later ones.
+  - The main file has about 3,600 words, more than the old one.
+- The words "business rules", "home", "edges", and other terms that raise a question were replaced, because agents could
+  think that a rule is not about their project.

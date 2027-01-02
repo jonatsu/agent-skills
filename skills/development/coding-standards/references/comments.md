@@ -1,16 +1,24 @@
-# Commenting Standards
+# How to write comments
 
-A comment earns its place by carrying reasoning the code cannot show on its own. It explains why the code
-exists or behaves as it does: a constraint, a trade-off, a rejected alternative, a gotcha. It leaves what the
-code does and how it does it to the code, which a fluent reader of the language already sees. Silence is the
-correct output when the code needs no comment, not a gap to fill.
+A comment tells the reader what the code cannot show. Most code needs none, because its names and structure say enough.
+This file says which comments are worth writing, and shows good and bad ones. At the end, it has the steps to clean up
+the comments of an old file.
 
-Before writing a comment, ask whether a better name would remove the need. When it would, rename the variable,
-function, or constant instead. A comment is the fallback for reasoning that naming cannot carry.
+## Comments worth writing
 
-## Explain Why, Not What
+- the reason for a rule that the code cannot explain, such as why orders close at noon
+- the choice of an algorithm that is not obvious, with its name and why it fits
+- what a regular expression matches, in plain words
+- an outside constraint, such as a rate limit, a bug in a library, or a required order
+- the source or the reason of a constant, if the code, its history, or the documentation shows it
+- a unit or a scale that neither the name nor the type shows
+- an unusual construct at which a fluent reader would stop
+- in the doc-comment of a public function, what the signature cannot say: units, valid ranges, side effects, errors, and
+  who owns or closes a resource
 
-Bad, because it restates what the code already shows:
+## Good and bad comments
+
+Bad, because it repeats what the code already shows:
 
 ```python
 # check if user is admin
@@ -18,100 +26,93 @@ if user.role == "admin":
     ...
 ```
 
-Good, because it carries a constraint the code cannot show:
+Good, because it carries a constraint that the code cannot show:
 
 ```python
-# Billing exports stay admin-only until the SOC 2 audit closes.
+# Billing exports stay admin-only until the security audit is finished.
 if user.role == "admin":
     ...
 ```
 
-Bad, because it narrates the mechanics:
+Bad, because it retells the mechanics:
 
 ```python
 # loop through items and sum the non-refund values
 total = sum(item.value for item in items if not item.is_refund)
 ```
 
-Good, because the reason is not obvious from the code:
+Good, because the reason is not obvious:
 
 ```python
-# Refunds carry negative values that would double-count against gross revenue.
+# Each refund is already subtracted from the item that it belongs to.
 total = sum(item.value for item in items if not item.is_refund)
 ```
 
-Keep a comment short and prefer one line. Write the non-obvious why: why the obvious approach fails and this
-one works.
+Bad, because the doc-comment repeats the signature:
 
-## Comments Worth Writing
-
-- Business logic whose rule is not visible in the code, such as a progressive tax bracket or an eligibility
-  cutoff.
-- A non-obvious algorithm choice, such as naming the algorithm and why it fits the problem.
-- A regex, with a plain statement of what it matches.
-- An external constraint or gotcha, such as an API rate limit, a library bug, or an ordering requirement.
-- A configuration constant, with the source or reasoning behind its value.
-- A value's unit or scale, where the code leaves it unclear, such as a raw timeout whose API does not name the unit.
-- An unusual construct a fluent reader would stop at, with what it does and why it is used here.
-- A public API doc-comment: parameters, return shape, and error conditions, which is a contract for callers who
-  will not read the implementation.
-
-## Annotations
-
-Use a labelled annotation for work left undone or a hazard. Name the condition that resolves it, so the note is
-actionable rather than a standing reminder:
-
-```text
-TODO: replace with proper user authentication after the security review lands
-FIXME: connection pool leaks under sustained load; investigate before the next release
-HACK: works around a bug in library v2.1.0; remove after the upgrade
-NOTE: assumes UTC for every timestamp in this module
-WARNING: mutates the argument in place rather than returning a copy
-SECURITY: validate this input against injection before it reaches the query
+```python
+def postage_cents(weight_grams: int) -> int:
+    """Return the postage in cents for the weight in grams."""
 ```
 
-## Anti-Patterns
+Good, because it says what a caller has to know:
 
-- Commented-out code. Delete it; version control keeps the committed history.
-- Changelog and plan comments, such as who changed a line and when, or which features a file will gain later, file
-  headers included. History belongs in version control, and plans in the project's ledger. An annotation for
-  unfinished work or a hazard in the code at hand stays, with its resolving condition.
-- A comment that only names a well-known entry, such as a standard port, a common flag, or a familiar library call,
-  or repeats a value the context already makes obvious. A reason the entry must have that value still earns one.
-- Decorative dividers and banner comments. They add visual noise and no meaning.
-- A comment that restates the function or variable name.
-- A label with no checkable fact, such as "Important", "Main logic", or an end marker like "end if". Keep a
-  label only when it states something a reader could verify, such as "retries only on 5xx responses".
-- Emoji and capitals for emphasis. Use the annotation vocabulary above when a comment needs weight.
-- Numbered step comments narrating a long function. When the flow needs step labels to be followed, extract each
-  step into a function whose name says what the label said.
-- A comment that is worth keeping but too long. Deciding to keep it and deciding its length are separate tests:
-  cut it to the sentence that carries the reason.
-- A comment about the comment itself or the file's layout, such as why a note sits on its own line. It explains
-  nothing about the code; keep only what explains the code.
+```python
+def postage_cents(weight_grams: int) -> int:
+    """Charge each started 500 grams. Raise ValueError above 30 kg, which the carrier refuses."""
+```
 
-## Keep Comments From Going Stale
+## Comments to leave out
 
-A comment about the code beside it gets corrected by the next person editing that code. A comment about anything
-else rots silently, so avoid the forms that go wrong without anything failing:
+- code that is commented out, because version control keeps the history
+- who changed what and when, and which features will come later, including in file headers
+- a name for something well known, such as a standard port, unless it gives the reason for the value
+- dividers, banners, emoji, and capitals for emphasis
+- a repetition of the name of a function or a variable
+- a label without a fact that a reader can check, such as "Important", "Main logic", or "end if". "Retries only on 5xx
+  responses" can stay
+- numbered steps through a long function. If the task includes the code, extract each step into a function whose name
+  says what the label said. If only comments may change, keep the labels, and propose the functions in your reply
+- a remark about the comment itself or the layout of the file
 
-- Describe a setting's role and leave its current value to the code. A retention window, port, size, or delay
-  goes stale the moment someone re-tunes the code, so the code stays the source of truth for the number: write
-  "retention is tuned below", not "30-day retention".
-- State a predicate in place of a countable inventory of other files, such as "any module that reads X without a
-  fallback" in place of "seven modules do X: a, b, c". An inventory changes truth whenever any unrelated file
-  changes, and a reader cannot tell a stale list from a current one. The reader derives the set from the
-  predicate. This governs prose docs as much as comments.
-- State the configuration as it stands, not the debugging story that produced it. Once a bug is resolved,
-  comment the resulting choice and why it holds, not the conflict you hit and worked around. The process belongs
-  in version control, not the source.
+## Labels for unfinished work and hazards
 
-## Cleaning Up a Legacy File
+Name the condition that ends the note, or a fact that a reader can check:
 
-In a file whose cleanup is the task, strip the existing comments first, except license and copyright headers,
-shebang and encoding lines, and tool directives such as `# noqa`, `# type: ignore`, `// @ts-ignore`, and
-`// eslint-disable`, which change how tools treat the code. Then add each removed comment back only after
-justifying it against the rules above. Confirm afterwards that the code tokens are unchanged, keep any line
-break a removed comment carried, and run the build and tests: in some languages, such as JavaScript with automatic
-semicolon insertion, removing a comment's line break can change how the code parses. Rebuilding the set from nothing
-is more reliable than editing a pile of comments that never earned their place.
+```text
+TODO: replace with the user's own login after the security review
+FIXME: the connection pool leaks under sustained load; repair before the next release
+HACK: works around a bug in version 2.1.0 of the library; remove after the upgrade
+NOTE: assumes UTC for every time in this module
+WARNING: changes the argument in place and returns no copy
+SECURITY: the caller must check this path before it reaches the file system
+```
+
+## Keep comments from going stale
+
+The next person who edits the code also corrects the comment beside it. A comment about anything else goes wrong without
+an error.
+
+- Describe what a setting is for, and leave its value to the code: "retention is set below", not "30 days of retention".
+- Describe a group by its rule, not as a list of files: "any module that reads X without a fallback", not "seven modules
+  do this: a, b, c".
+- Describe the result and why it holds, not the search for the bug that led to it.
+- Point to something outside the file only if that prevents an editing mistake. Name a mechanism if you can, otherwise a
+  stable name, and a path only as the last choice. Leave out line numbers.
+
+## How to clean up the comments of an old file
+
+**If the task is only about comments,** change no code, not even a name. If a rename or a new function would make a
+comment unnecessary, keep the comment, and propose that change in your reply.
+
+Starting again from nothing is more reliable than editing a pile of comments that never earned their place.
+
+1. Remove the existing comments, except these, which have a legal or technical effect:
+   - license and copyright headers
+   - shebang and encoding lines
+   - instructions to tools, such as `# noqa`, `# type: ignore`, `// @ts-ignore`, and `// eslint-disable`
+2. Keep each line break that a removed comment carried. In some languages, such as JavaScript with its automatic
+   semicolons, a missing line break can change how the code is parsed.
+3. Go through the removed comments, and put back each one that passes the rules above. Shorten it to the sentence that
+   carries the reason.
+4. Check in the diff that only comments changed. Then run the build and the tests.

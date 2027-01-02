@@ -88,16 +88,18 @@ from that section is missing: where a type belongs that describes the contract b
 repository on which layers it has, and the `layers` contract of `import-linter`. Closes when I have accepted the
 reworked skill. Raised 2027-01-01.
 
-### Rework `coding-standards`
+### Fit `python-style` and `test-engineering` to the New `coding-standards`
 
-I want to look at this skill soon. On 2027-01-01, it got rules on merging duplicates, shared code, boolean switches,
-lookup tables, empty layers, and keeping decisions apart from files and the network. Nobody has tested them yet.
-`python-style` carries the same rules for Python, so compare the two when one changes. What else should change is not
-settled, so agree with me on the job first. Three points from the skill `code-review-and-quality` in
-<https://github.com/addyosmani/agent-skills>, at commit `abeb209`, are worth a place here. A refactoring has to reduce
-what a reader keeps in mind, and not only move it. A special case does not belong into code that has nothing to do
-with it. Name the usual remedy for each structural problem. Closes when I have accepted the reworked skill. Raised
-2027-01-01.
+`coding-standards` was replaced on 2027-01-02. Two skills that are loaded with it do not fit it yet:
+
+- `python-style` says to split a module "not because it is long". I have seen agents let files grow past 1,500 lines, so
+  it needs the same check for long files. Its list against duplication also starts with a plain function, and "the first
+  one that fits" can leave the same condition on a kind in several functions.
+- `test-engineering` lacks four points that stood in the old `references/testing-standards.md`, last in commit
+  `f2059ef`: property-based tests and fuzzing, one run of the whole path from end to end, when help text deserves a
+  test, and running each check over all affected files at once.
+
+Show me the wording first. Closes when both are changed, or I have declined a point.
 
 ### Separate `incremental-implementation` From `implementation-planning`
 
@@ -113,9 +115,9 @@ skill works when it is copied alone. Raised 2026-12-28.
 
 ### Skills That Assume a Language Server
 
-`coding-standards`, `review-code-changes`, `plan-review`, and `architecture-review` tell agents to use the references or
+`review-code-changes`, `plan-review`, and `architecture-review` tell agents to use the references or
 definitions of a language server. Agents often have none, and mine have none since 2027-01-01. The skills should name it
-only as an option beside a text search. Closes when each of the four works without one. Raised 2027-01-01.
+only as an option beside a text search. Closes when each of the three works without one. Raised 2027-01-01.
 
 ### Skills to Retire
 
@@ -325,7 +327,6 @@ skills that were rewritten since, so check first whether a row is still true.
 | `git-commits-and-recovery` | Messages that ignore the format of the repository | 14 | Read the bodies of recent commits and the templates too, not only the subjects. Do the same for a message that I paste myself |
 | `git-commits-and-recovery` | A branch and a merge request for every small change | 8 | Say when small fixes share a branch, and name that branch by what it holds |
 | `cli-ux-design` | Cryptic names for commands, recipes, and folders | 10 | Put each new name beside its neighbors, and say how a newcomer tells them apart |
-| `coding-standards` | Cryptic names in code | 6 | The same as for `cli-ux-design` |
 | `writing-specs` | Items that fail a check by common sense | 5 | Check before each batch is shown, not once at the end |
 | `writing-specs` | Devices that belong to one person, named by person and not by role | 1 |  |
 | `plain-language-writing` | Measured numbers without what measured them | 5 | Name the tool and the unit at the first use |
@@ -339,7 +340,7 @@ skills that were rewritten since, so check first whether a row is still true.
 | `repo-work-tracking` | Entries in an issue tracker without what an entry needs | 1 | A harmless point may also stay unrecorded |
 | `agent-context-files` | Nothing on where repeated records live | 1 |  |
 | `autopilot-run` | The check before a run looks at prompts, not at what the run needs | 1 |  |
-| The skills on code and design | My own machine, client, or names built into things that are meant to be general | 34 |  |
+| The skills on code and design | My own machine, client, or names built into things that are meant to be general | 34 | `coding-standards` has a rule on this now |
 
 The plan has to answer two known problems. More of the same wording makes the skills longer without fixing the mistakes,
 and nothing measures yet whether a change helps. Done when each item has landed or been declined.

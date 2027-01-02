@@ -20,7 +20,8 @@ Step 6 of `SKILL.md` says how to keep this file short.
 - If the user finds many flaws in both texts of a pair, stop asking which is better. Repair the skill first, and then ask
   for each new text whether it is good enough to work on.
 - If a question matters to the user, give it a short section of its own, and not one line in a list. Weaker models skipped
-  such a line, and answered it as soon as it had a heading.
+  such a line, and answered it as soon as it had a heading. The same holds for a sign that only a table names: ask for it
+  in the steps that come before the work.
 - Plan a round of grouping and shortening after the reviews. Each finding adds text, and after a repair the skill can be
   half as long again.
 - Before you add a rule, ask what goes wrong if an agent follows it too eagerly, and give the rule the visible sign that

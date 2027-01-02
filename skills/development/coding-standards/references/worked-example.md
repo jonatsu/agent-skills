@@ -69,8 +69,8 @@ def process(path, flag):
         print(f"Open fees: {total_late_fees_cents(loans, today)} cents")
 ```
 
-The fee rule has one home. Two functions calculate without a file, a clock, or a `print`, so a test can call them with
-plain values. Only `process` reads the file, asks for the date, and prints.
+The fee rule stands in one place. Two functions calculate without a file, a clock, or a `print`, so a test can call them
+with plain values. Only `process` reads the file, asks for the date, and prints.
 
 ## What stayed, and what was left out on purpose
 
