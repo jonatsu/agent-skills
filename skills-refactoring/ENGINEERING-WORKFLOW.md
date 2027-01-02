@@ -8,8 +8,9 @@ It is temporary, like the [list of finished skills](SKILL-REFACTORING.md). How t
 [docs/engineering-pipeline.md](../docs/engineering-pipeline.md). Keep everything here free of private projects, because
 this repository is public.
 
-**Next step:** Put into words what the right proportion is, as the first problem below says. I look for examples of
-specs that I consider good, for projects of different complexity. More problems can still come.
+**Next step:** I review the proposals for the workflow, which an agent prepares with opinions from other models. Then we
+agree on the job of the leading skill. No skill changes before that. I still look for examples of specs that I consider
+good, for projects of different complexity.
 
 ## What the Workflow Should Do
 
@@ -139,7 +140,7 @@ An idea here is not decided. An entry says what it would change, what I think of
   rough length. If the work outgrows the frame, the agent comes back to the user instead of adding a file. I think this
   could be a workable path. Still open: how the agent judges the size, and which skill holds the frame.
 
-- **First sketch of the skills,** proposed by an agent and not agreed yet:
+- **First sketch of the skills,** proposed by an agent. The number of skills looks about right to me:
 
   - **The leading skill** agrees on the frame, chooses the shortest way through the pipeline, and says where the user
     approves something. It leaves the details to the others, so that it stays small.
