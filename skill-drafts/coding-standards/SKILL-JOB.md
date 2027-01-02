@@ -74,10 +74,12 @@ It does not review changes, design systems, or plan tests.
   more branch in each (Sonnet and Sol, and Sonnet with the old version too), Sol protected a small program far too much,
   Sol missed or rewrote an existing helper, Sol tested each refusal of bad input, and two of four runs did not propose
   to split the long file.
-- **Next step:** a clean session repairs these five. Then 2 runs with a new task of the same kind in other words, and
-  then one review by Claude and one by Codex.
-- **Left after this test:** 3 runs, in Claude Code (Sonnet 5.6, Haiku 5.5) or Codex (GPT-6.2 Sol, GPT-6.1 Terra). No
-  repair round is used yet.
+- **Done:** a clean session repaired the five. In the retest with a new task, Sonnet and Sol both moved the rules of all
+  kinds into one table first, and then added the new kind as one entry. Sol still protects a little too much.
+- **Running:** one review by Claude and one by Codex.
+- **Next step:** collect both, and repair once. `SKILL.md` has about 3,660 words, so that repair also shortens it.
+- **Left:** 1 test run, in Claude Code (Sonnet 5.6, Haiku 5.5) or Codex (GPT-6.2 Sol, GPT-6.1 Terra), and two repair
+  rounds after the reviews.
 - **When the skill is finished:**
   - replace the old version in `skills/development/coding-standards/`, and close its entry in `TODO.md`
   - move what `test-engineering` lacks from the old `references/testing-standards.md` into it, after showing the user:
