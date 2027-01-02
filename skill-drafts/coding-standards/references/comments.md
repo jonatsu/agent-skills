@@ -21,7 +21,7 @@ Starting again from nothing is more reliable than editing a pile of comments tha
 
 ## Comments worth writing
 
-- a business rule whose reason is not visible in the code, such as a cutoff date
+- the reason for a rule that the code cannot explain, such as why orders close at noon
 - the choice of an algorithm that is not obvious, with its name and why it fits
 - what a regular expression matches, in plain words
 - an outside constraint, such as a rate limit, a bug in a library, or a required order

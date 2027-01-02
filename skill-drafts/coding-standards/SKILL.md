@@ -64,7 +64,8 @@ reply.
   - **Liskov Substitution:** Inherit only if the subtype can stand in for its base type without refusing a call or
     surprising a caller.
   - **Interface Segregation:** Give an interface only the calls that its users need.
-  - **Dependency Inversion:** Pass a connection or a service into the business rules, so that they do not create it.
+  - **Dependency Inversion:** Code that decides or calculates something, such as a price, gets its database connection
+    or service passed in. It does not create one itself.
 
 **If KISS and SOLID disagree,** a sign from this table decides. Look for each sign in the code and the task, and ignore
 one that you only expect. Start with the row on kinds, because one shared function or an enum alone leaves such
