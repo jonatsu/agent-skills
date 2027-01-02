@@ -98,6 +98,13 @@ no longer help to decide what to build first.
 - Designs explain at length why other options lost, but show no example and no ordinary use from start to end.
 - A document says "accepted" although its main idea was dropped later, and only another file says so.
 
+### The Workflow Is Splintered into Many Skills
+
+The steps of the workflow, and above all its reviews, are spread over many skills. Six skills only review: plans,
+architecture, code changes, security, conformance with the spec, and the quality of a whole project. `writing-specs` has
+a review part of its own too. From an idea to a reviewed plan, eight skills with about 23,700 words can take part, and
+no skill shows the whole way. Only the pipeline document does, and agents do not load it.
+
 ### A Likely Cause
 
 The process mostly asks what is missing and what could go wrong, so each round of writing and review adds something.
@@ -113,6 +120,9 @@ Four questions are missing or come too late:
 An entry says what it is, where it is, and what to take from it.
 
 - **Examples of good specs for projects of different complexity.** I will look for them.
+- **[`spec-driven-development`](https://github.com/addyosmani/agent-skills/blob/abeb209c43eb9fff62ab078d48c16d8d11d6257c/skills/spec-driven-development/SKILL.md)
+  by Addy Osmani,** as a counterexample to our many skills. One skill of about 2,700 words leads from the request to the
+  implementation, and points to other skills for the details of planning and building.
 
 ## Jobs That Are Ready
 
